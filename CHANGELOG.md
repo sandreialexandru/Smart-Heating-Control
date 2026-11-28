@@ -9,6 +9,11 @@ GitHub releases.
 
 ### New
 
+- 🌀 **Another device heats the room**: a room field for the devices the
+  person uses to heat it (e.g. a split A/C, `climate` entities). While one
+  heats (in heat mode; in auto only while it says it heats), the room steps
+  back as with a window open on frost protection, nothing is learned
+  meanwhile and the reason says which device heats. SHC only reads them.
 - 📊 **What SHC did**, in the statistics of the panel: the hours the house was
   kept below its schedule by each rule (away, empty rooms, optimal stop, a
   window open), from four new house sensors (*Time away* and the others),

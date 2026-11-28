@@ -59,6 +59,7 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 | `out_of_season` | În afara sezonului de încălzire |
 | `valve_exercise` | Mișcarea robinetelor |
 | `window_open` | Fereastră deschisă |
+| `other_heat` | Alt dispozitiv încălzește camera |
 | `manual_override` | Modificare manuală |
 | `vacation` | Vacanță |
 | `house_away` | Mod plecat |

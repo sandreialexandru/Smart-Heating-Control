@@ -59,6 +59,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | `out_of_season` | Outside the heating season |
 | `valve_exercise` | Valve exercise |
 | `window_open` | Window open |
+| `other_heat` | Another device heats the room |
 | `manual_override` | Manual change |
 | `vacation` | Vacation |
 | `house_away` | Mode away |

@@ -229,6 +229,7 @@ rămâne goală; cineva prezent imediat după o repornire contează pe loc, făr
 | **Senzori de fereastră** | Ferestrele și ușile camerei. Oricare deschisă = fereastră deschisă. |
 | **Ferestre din alte camere** | Ferestre care răcesc și camera aceasta, de exemplu ușa de balcon din sufragerie pentru hol. |
 | **Detectează ferestrele deschise din temperatură** | O scădere rapidă a temperaturii e tratată ca fereastră deschisă 15 minute. Util pentru camere fără senzori de fereastră. |
+| **Alte dispozitive care încălzesc camera** | Dispozitive folosite de om pentru a încălzi camera, de exemplu un split (entități `climate`, nu dispozitive ale camerei). Cât unul încălzește, camera se retrage. Vezi [alt dispozitiv încălzește camera](09-ferestre-manual-siguranta.ro.md#alt-dispozitiv-încălzește-camera). |
 
 Al doilea formular, **Ferestre: întârzieri și acțiune**:
 

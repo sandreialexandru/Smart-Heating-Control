@@ -226,6 +226,7 @@ after presence of*.
 | **Window sensors** | The windows and doors of the room. Any open = window open. |
 | **Windows of other rooms** | Windows that also cool this room, e.g. the living room balcony door for the hall. |
 | **Detect open windows from the temperature** | A quick temperature drop counts as an open window for 15 minutes. Useful for rooms without window sensors. |
+| **Other devices that heat the room** | Devices you use yourself to heat this room, e.g. a split A/C (`climate` entities, not one of the room's own devices). While one heats, the room steps back. See [another device heats the room](09-windows-manual-safety.md#another-device-heats-the-room). |
 
 The second form, **Windows: delays and action**:
 

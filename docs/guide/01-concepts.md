@@ -97,7 +97,8 @@ They are checked from top to bottom, and the first one that applies decides:
    against limescale.
 4. **Mode Off / Summer / outside the season**: heating off (with Off, only
    frost protection).
-5. **Window open**.
+5. **Window open**, or **another device heats the room** (right under the
+   window; see [chapter 9](09-windows-manual-safety.md#another-device-heats-the-room)).
 6. **Manual change**.
 7. **Vacation**: `away`.
 8. **Presence**: far → `away`, nearby → `eco` (or a fixed temperature).

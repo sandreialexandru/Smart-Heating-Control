@@ -97,7 +97,8 @@ verifică de sus în jos, iar prima care se aplică decide:
    câteva minute, contra depunerilor.
 4. **Mod Oprit / Vară / în afara sezonului**: încălzire oprită (la Oprit, doar
    antiîngheț).
-5. **Fereastră deschisă**.
+5. **Fereastră deschisă**, sau **alt dispozitiv încălzește camera** (imediat sub
+   fereastră; vezi [capitolul 9](09-ferestre-manual-siguranta.ro.md#alt-dispozitiv-încălzește-camera)).
 6. **Modificare manuală**.
 7. **Vacanță**: `away`.
 8. **Prezență**: departe → `away`, aproape → `eco` (sau o temperatură fixă).

@@ -43,6 +43,54 @@ than* (30 minutes by default) while heating is needed, you get an alert.
 
 While a window or door sensor is open, nothing is learned.
 
+## Another device heats the room
+
+A room can have **other devices that heat it**, used by the person, e.g. a
+split A/C switched on by hand when only that room needs heat or when the
+solar panels produce (the room's field *Other devices that heat the room*,
+`climate` entities that are not devices of the room). SHC only reads them: it
+never switches them, schedules them or chooses an energy.
+
+While one of them heats, the room **steps back**, as with a window open on
+frost protection:
+
+- its own devices get the frost protection (valves and relays close, TRVs go
+  to the frost temperature; a device of its own that cannot go that low, e.g.
+  an A/C with a minimum of 16 °C, is turned off), so the room does not ask for
+  heat and the boiler stops if it ran only for it; it is not kept open or
+  topped up for the heat of the boiler either;
+- frost protection still applies;
+- nothing is learned meanwhile, so the heating speed and the optimal start of
+  the room stay right;
+- the room shows the reason, e.g. *Heated by another device: Haier Office*,
+  with its arc in grey;
+- there are no delays, no alert for a long open window, and it is not counted
+  as time with a window open.
+
+When it stops, the room goes back to its schedule, presence and manual changes.
+
+**When it counts as heating:**
+
+| State of the device | Counts |
+| --- | --- |
+| *Heat* | yes, also when it reached its temperature and idles, or defrosts |
+| *Heat/Cool* or *Auto* | only while its `hvac_action` says *heating*, *preheating* or *defrosting* (it may cool; without `hvac_action` it does not count) |
+| *Cool*, *Dry*, *Fan only*, *Off* | no |
+| unknown or unavailable | the last state known is kept (as for the presence); after a restart, with nothing known yet, it does not count |
+
+**Its place in the [order of the rules](01-concepts.md#the-order-of-the-rules):**
+right under the window. A pause, the modes *Off* and *Summer*, the time out of
+season and an open window win over it; it wins over a manual change, the
+vacation, the presence and the schedule. As with a window, a manual change is
+set again when it stops (one *Until next reevaluation* ends when it starts or
+stops heating). The weekly valve exercise waits until it stops.
+
+**Example.** The office has a radiator on an on / off valve and a split. At
+18 °C the radiator heats and the boiler runs only for the office. The split is
+switched on: the valve closes and the boiler stops. Switched off in the
+evening: the office follows its schedule again and the radiator heats if the
+room is below its target.
+
 ## Manual changes
 
 A **manual change** is any change made by a person: on the thermostat, on the
@@ -88,7 +136,7 @@ limit is tried again after a day, so a new setting on the device is seen.
 | Choice | Ends |
 | --- | --- |
 | **Fixed duration** (default, 2 hours) | after *Fixed duration* hours |
-| **Until next reevaluation** | when something important changes: the schedule level, the profile, the presence, someone on the way home, the vacation or its preheating, a window, the mode, the warm-outside cutoff, the season. The periodic check does not end it. |
+| **Until next reevaluation** | when something important changes: the schedule level, the profile, the presence, someone on the way home, the vacation or its preheating, a window, another device heating the room, the mode, the warm-outside cutoff, the season. The periodic check does not end it. |
 
 **Example with *Until next reevaluation*.** It is 20:00, the schedule asks for
 `home` 21 °C until 22:00, and you set 23 °C on the thermostat. The change holds
@@ -119,7 +167,7 @@ conditioner and a radiator, floor heating and a TRV) *Only that thermostat* is
 the better choice.
 
 **If a more important rule steps in.** If a window opens during a manual change
-(or frost protection steps in, or the mode changes), the devices follow that
+(or another device heats the room, frost protection steps in, or the mode changes), the devices follow that
 rule. When it ends, the manual value is set again: the value from the card /
 service, or what you set on the device (mode, preset, temperature, relay on /
 off). For a relay, setting it again respects the minimum on / off time. The card

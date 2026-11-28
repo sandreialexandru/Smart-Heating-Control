@@ -270,7 +270,7 @@ aplică stabilește nivelul.
 2. **Pauză**
 3. **Mișcarea robinetelor** – în orice mod, nu cu o fereastră deschisă
 4. **Mod Oprit / Vară / în afara sezonului**
-5. **Fereastră deschisă** (antiîngheț sub minimul entității termostatului: oprit, dacă se poate opri)
+5. **Fereastră deschisă** (antiîngheț sub minimul entității termostatului: oprit, dacă se poate opri); imediat sub ea, **alt dispozitiv încălzește camera** (opțiunea camerei `other_heat`, entități `climate`: modul heat contează, heat_cool / auto doar cu hvac_action heating / preheating / defrosting, necunoscut sau indisponibil păstrează ultima stare cunoscută, nimic cunoscut după o repornire = nu încălzește): antiîngheț ca la fereastră (oprit sub dispozitiv), fără ajustări, fără ținut deschis sau completare, fără învățare, mișcarea robinetelor amânată, o modificare manuală pusă la loc după ea (una până la următoarea reevaluare se încheie când pornește sau se oprește); motivul `other_heat` cu entitatea
 6. **Modificare manuală**
 7. **Vacanță** (o zi fără profil activ: antiîngheț, peste `away`)
 8. **Modul Plecat** – `away` (o zi fără profil activ: antiîngheț)

@@ -268,7 +268,7 @@ applies sets the level.
 2. **Pause**
 3. **Valve exercise** – in every mode, not with a window open
 4. **Mode Off / Summer / out of season**
-5. **Window open** (frost protection below the minimum of the thermostat entity: off, if it can be turned off)
+5. **Window open** (frost protection below the minimum of the thermostat entity: off, if it can be turned off); right under it, **another device heats the room** (room option `other_heat`, `climate` entities: heat mode counts, heat_cool / auto only with hvac_action heating / preheating / defrosting, unknown or unavailable keeps the last state known, nothing known after a restart = not heating): frost protection as for the window (off below the device), not adjusted, kept open or topped up, no learning, valve exercise postponed, a manual change set again after it (one until the next reevaluation ends when it starts or stops); reason `other_heat` with the entity
 6. **Manual change**
 7. **Vacation** (a day without an active profile: frost protection, above `away`)
 8. **Mode Away** – `away` (a day without an active profile: frost protection)

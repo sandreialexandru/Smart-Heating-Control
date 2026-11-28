@@ -44,6 +44,54 @@ necesară, apare o alertă.
 
 Cât timp un senzor de fereastră sau ușă e deschis, nu se învață nimic.
 
+## Alt dispozitiv încălzește camera
+
+O cameră poate avea **alte dispozitive care o încălzesc**, folosite de om, de
+exemplu un split pornit de mână când doar camera aceea are nevoie de căldură
+sau când panourile solare produc (câmpul camerei *Alte dispozitive care
+încălzesc camera*, entități `climate` care nu sunt dispozitive ale camerei).
+SHC doar le citește: nu le pornește, nu le programează și nu alege o energie.
+
+Cât unul dintre ele încălzește, camera **se retrage**, ca la o fereastră
+deschisă pe antiîngheț:
+
+- dispozitivele ei primesc antiînghețul (robinetele și releele se închid,
+  TRV-urile trec pe temperatura de antiîngheț; un dispozitiv propriu care nu
+  coboară atât, de exemplu un AC cu minimul 16 °C, e oprit), deci camera nu
+  cere căldură, iar centrala se oprește dacă mergea doar pentru ea; nici nu e
+  ținută deschisă sau completată pentru căldura centralei;
+- antiînghețul se aplică în continuare;
+- nu se învață nimic între timp, deci viteza de încălzire și pornirea
+  anticipată a camerei rămân corecte;
+- camera arată motivul, de exemplu *Încălzită de alt dispozitiv: Haier Birou*,
+  cu arcul gri;
+- nu există întârzieri, nici alertă de fereastră lăsată deschisă, și nu se
+  numără ca timp cu fereastra deschisă.
+
+Când se oprește, camera revine la program, prezență și modificări manuale.
+
+**Când se socotește că încălzește:**
+
+| Starea dispozitivului | Contează |
+| --- | --- |
+| *Încălzire* (*Heat*) | da, și când a ajuns la temperatură și stă, sau face dezghețul |
+| *Încălzire/Răcire* sau *Auto* | doar cât `hvac_action` spune *heating*, *preheating* sau *defrosting* (poate și răci; fără `hvac_action` nu contează) |
+| *Răcire*, *Uscare*, *Doar ventilator*, *Oprit* | nu |
+| necunoscut sau indisponibil | se păstrează ultima stare cunoscută (ca la prezență); după o repornire, fără nimic cunoscut încă, nu contează |
+
+**Locul în [ordinea regulilor](01-concepte.ro.md#ordinea-regulilor):** imediat
+sub fereastră. Pauza, modurile *Oprit* și *Vară*, perioada din afara sezonului
+și o fereastră deschisă au prioritate; ea are prioritate față de o modificare
+manuală, vacanță, prezență și program. Ca la fereastră, o modificare manuală e
+pusă la loc când se oprește (una *Până la următoarea reevaluare* se încheie când
+dispozitivul începe sau se oprește din încălzit). Mișcarea săptămânală a
+robinetelor așteaptă până se oprește.
+
+**Exemplu.** Biroul are un calorifer pe un robinet on / off și un split. La
+18 °C caloriferul încălzește și centrala merge doar pentru birou. Se pornește
+splitul: robinetul se închide și centrala se oprește. Seara splitul e oprit:
+biroul urmează din nou programul, iar caloriferul încălzește dacă e sub țintă.
+
 ## Modificările manuale
 
 O **modificare manuală** e orice schimbare făcută de o persoană: pe termostat,
@@ -90,7 +138,7 @@ ca o setare nouă pe dispozitiv să fie văzută.
 | Alegere | Se termină |
 | --- | --- |
 | **Durată fixă** (implicit, 2 ore) | după *Durată fixă* ore |
-| **Până la următoarea reevaluare** | când se schimbă ceva important: nivelul din program, profilul, prezența, cineva e pe drum spre casă, vacanța sau preîncălzirea ei, o fereastră, modul, oprirea când e cald, sezonul. Verificarea periodică nu o termină. |
+| **Până la următoarea reevaluare** | când se schimbă ceva important: nivelul din program, profilul, prezența, cineva e pe drum spre casă, vacanța sau preîncălzirea ei, o fereastră, alt dispozitiv care încălzește camera, modul, oprirea când e cald, sezonul. Verificarea periodică nu o termină. |
 
 **Exemplu cu *Până la următoarea reevaluare*.** E 20:00, programul cere `home`
 21 °C până la 22:00, iar cineva pune 23 °C pe termostat. Schimbarea ține până la
@@ -121,8 +169,8 @@ feluri diferite (aer condiționat și calorifer, încălzire în pardoseală și
 e mai potrivit *Doar acel termostat*.
 
 **Dacă o regulă mai importantă intervine.** Dacă în timpul unei modificări
-manuale se deschide o fereastră (sau intervine antiînghețul, sau se schimbă
-modul), dispozitivele se schimbă după acea regulă. Când regula se termină,
+manuale se deschide o fereastră (sau alt dispozitiv încălzește camera, intervine
+antiînghețul, sau se schimbă modul), dispozitivele se schimbă după acea regulă. Când regula se termină,
 valoarea manuală e pusă din nou: valoarea din card / serviciu, sau ce s-a pus
 pe dispozitiv (mod, preset, temperatură, releu pornit / oprit). La un releu,
 refacerea respectă timpul minim pornit / oprit. Cardul arată *revine după: …*

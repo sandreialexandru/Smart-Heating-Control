@@ -58,3 +58,22 @@ test("the same cold: hours per degree between the targets and outside, the last 
   eq(r.chosenFirst, "", "the first period has none before it");
   eq(r.warm, "", "outside warmer than the targets: no comparison");
 });
+
+// ---------------------------------------------------------------- another device heats the room
+test("other heat: the reason names the device, the arc is grey with the rule, the device listed with its mode", async (p) => {
+  await mount(p, {}, {
+    rooms: [{ id: "r1", name: "Bedroom", state: "other_heat", reasonKey: "other_heat", reasonParams: { entity: "climate.split" }, heating: false, demand: false, target: 7, devices: [["climate.split", "other_heat"]] }],
+    extra: [["climate.split", "heat", { friendly_name: "Haier Office", hvac_action: "heating" }]],
+  });
+  const r = await p.evaluate(() => {
+    const sr = card.shadowRoot;
+    const g = sr.querySelector(".hero .gauge");
+    return { text: sr.querySelector(".chip.line")?.innerText || "", blocked: g.classList.contains("blocked"), why: g.querySelector(".gsub.why")?.innerText || "" };
+  });
+  ok(r.text.includes("Heated by another device: Haier Office"), r.text);
+  ok(r.blocked && r.why.length > 0, JSON.stringify(r));
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-key="details-r1"]').click());
+  await p.waitForTimeout(150);
+  const rows = await p.evaluate(() => [...card.shadowRoot.querySelectorAll(".details.devices .dev")].map((el) => el.innerText.replace(/\s+/g, " ").trim()));
+  ok(rows.length === 1 && /^Haier Office Other heat \S/.test(rows[0]), JSON.stringify(rows));
+});

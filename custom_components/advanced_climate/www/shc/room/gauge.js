@@ -3,8 +3,9 @@
 import { PRESET_COLORS } from "../core/constants.js";
 import { esc, num } from "../core/format.js";
 
-// The rules under which the room may not heat: the arc goes grey and says why.
-const BLOCKED = new Set(["window_open", "pause", "mode_off", "summer", "out_of_season", "outdoor_cutoff"]);
+// The rules under which the room may not heat (or another device heats it): the arc
+// goes grey and says why.
+const BLOCKED = new Set(["window_open", "other_heat", "pause", "mode_off", "summer", "out_of_season", "outdoor_cutoff"]);
 
 export const GaugeMixin = (Base) =>
   class extends Base {

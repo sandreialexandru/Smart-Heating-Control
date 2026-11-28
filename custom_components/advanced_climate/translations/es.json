@@ -643,12 +643,14 @@
           "data": {
             "window_sensors": "Sensores de ventana",
             "linked_window_sensors": "Ventanas de otras habitaciones",
-            "window_drop_detect": "Detectar ventanas abiertas por la temperatura"
+            "window_drop_detect": "Detectar ventanas abiertas por la temperatura",
+            "other_heat": "Otros aparatos que calientan la habitación"
           },
           "data_description": {
             "window_sensors": "Ventanas y puertas de esta habitación. Déjalo vacío si no hay ninguna (la detección por bajada de temperatura de abajo puede ayudar).",
             "linked_window_sensors": "Ventanas de otras habitaciones que también enfrían esta, p. ej., la puerta del balcón del salón para el recibidor.",
-            "window_drop_detect": "Trata una bajada rápida de temperatura como una ventana abierta durante 15 minutos. Útil para habitaciones sin sensores de ventana."
+            "window_drop_detect": "Trata una bajada rápida de temperatura como una ventana abierta durante 15 minutos. Útil para habitaciones sin sensores de ventana.",
+            "other_heat": "Aparatos que usas tú para calentar esta habitación, p. ej. un split de aire acondicionado. Mientras uno calienta (en modo calor; en auto solo mientras indica que calienta), la habitación no calienta con sus propios aparatos, como con una ventana abierta en antiheladas, y no se aprende nada. SHC solo los lee, nunca los acciona. No un aparato de esta habitación."
           }
         },
         "schedule": {
@@ -802,7 +804,8 @@
         "level_name_is_key": "El nombre “{name}” es el nombre de otro nivel dentro de la programación (home, sleep, eco, away, comfort, activity, frost): elige otro.",
         "calibration_sensor_required": "La calibración de la válvula termostática escribe la temperatura de la habitación en la válvula, así que necesita un sensor de temperatura de la habitación. Añade uno o pon la calibración en Desactivada.",
         "calibration_entities_required": "Elige las entidades numéricas de la válvula termostática en las que escribe la calibración (el desfase o la entrada de temperatura externa), o pon la calibración en Desactivada en la página anterior.",
-        "entity_is_circuit": "{entity} es un relé de circuito de {owner}. No puede ser también un dispositivo de una habitación ni de otro circuito."
+        "entity_is_circuit": "{entity} es un relé de circuito de {owner}. No puede ser también un dispositivo de una habitación ni de otro circuito.",
+        "other_heat_own_device": "Un aparato de esta habitación no puede ser también su otro calor."
       }
     },
     "scenario": {
@@ -883,6 +886,7 @@
           "out_of_season": "Fuera de temporada",
           "valve_exercise": "Antibloqueo de válvulas",
           "window_open": "Ventana abierta",
+          "other_heat": "Calentada por otro aparato",
           "manual_override": "Cambio manual",
           "vacation": "Vacaciones",
           "house_away": "Modo ausente",

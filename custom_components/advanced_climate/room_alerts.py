@@ -30,6 +30,7 @@ from .const import (
     CONF_WINDOW_SENSORS,
     MODE_OFF,
     MODE_SUMMER,
+    RULE_OTHER_HEAT,
     RULE_PAUSE,
     RULE_SAFETY,
     RULE_VALVE_EXERCISE,
@@ -228,8 +229,10 @@ class RoomAlerts:
             and temp is not None
             and target is not None
             and not self.window_open
+            and self.other_heat is None
             and not house.paused
-            and rule not in (RULE_SAFETY, RULE_WINDOW, RULE_PAUSE, RULE_VALVE_EXERCISE)
+            and rule
+            not in (RULE_SAFETY, RULE_WINDOW, RULE_OTHER_HEAT, RULE_PAUSE, RULE_VALVE_EXERCISE)
         )
         run = self._no_effect_run
         if not watching or temp >= target - (NO_EFFECT_CLEAR if run else NO_EFFECT_BELOW):  # type: ignore[operator]

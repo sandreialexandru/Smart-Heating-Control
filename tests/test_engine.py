@@ -916,3 +916,64 @@ class KeepOpenLimitsTest(unittest.TestCase):
         levels = {**LEVELS, "away": 5.0}
         d = engine.decide(inputs(keep_open=True, mode=const.MODE_VACATION, level_temp=levels.get))
         self.assertEqual((d.key, d.params["temperature"]), ("keep_open", 7.0))
+
+
+class OtherHeatTest(unittest.TestCase):
+    """Another device heats the room: it steps back like a window on frost protection."""
+
+    def decide(self, **kwargs) -> engine.Decision:
+        return engine.decide(inputs(other_heat="climate.split", **kwargs))
+
+    def test_frost_protection_with_the_device_named(self) -> None:
+        d = self.decide()
+        self.assertEqual(d.rule, const.RULE_OTHER_HEAT)
+        self.assertEqual(d.key, "other_heat")
+        self.assertEqual(d.target.kind, "temperature")
+        self.assertAlmostEqual(d.target.temperature, 7.0)
+        self.assertEqual(d.params, {"entity": "climate.split"})
+
+    def test_over_a_manual_change_vacation_presence_and_schedule(self) -> None:
+        for extra in (
+            {"override_active": True},
+            {"vacation_active": True},
+            {"presence": "far"},
+            {"schedule_preset": "comfort"},
+            {"arriving": True, "presence": "far"},
+        ):
+            self.assertEqual(self.decide(**extra).rule, const.RULE_OTHER_HEAT, extra)
+
+    def test_under_pause_mode_off_summer_season_and_a_window(self) -> None:
+        self.assertEqual(self.decide(paused=True).rule, const.RULE_PAUSE)
+        self.assertEqual(self.decide(mode=const.MODE_OFF).rule, const.RULE_MODE_OFF)
+        self.assertEqual(self.decide(mode=const.MODE_SUMMER).rule, const.RULE_SUMMER)
+        self.assertEqual(self.decide(season_active=False).rule, const.RULE_OUT_OF_SEASON)
+        self.assertEqual(self.decide(window_open=True).rule, const.RULE_WINDOW)
+
+    def test_the_window_action_off_does_not_turn_it_off(self) -> None:
+        """Only the window has that option: the other heat keeps the frost protection."""
+        d = self.decide(window_action=const.WINDOW_ACTION_OFF)
+        self.assertEqual(d.target.kind, "temperature")
+
+    def test_turned_off_when_the_frost_protection_is_below_the_device(self) -> None:
+        self.assertEqual(self.decide(device_min=16.0).target.kind, "off")
+        self.assertEqual(
+            self.decide(device_min=16.0, supports_off=False).target.kind, "temperature"
+        )
+
+    def test_postpones_the_valve_exercise(self) -> None:
+        self.assertEqual(self.decide(valve_exercise=True).rule, const.RULE_OTHER_HEAT)
+        self.assertEqual(engine.decide(inputs(valve_exercise=True)).rule, const.RULE_VALVE_EXERCISE)
+
+    def test_not_kept_open_topped_up_or_adjusted(self) -> None:
+        for extra in ({"keep_open": True}, {"top_up": True}, {"cutoff_active": True}):
+            d = self.decide(**extra)
+            self.assertEqual(d.rule, const.RULE_OTHER_HEAT, extra)
+            self.assertAlmostEqual(d.target.temperature, 7.0)
+            self.assertEqual(d.key, "other_heat")
+
+    def test_safety_still_holds_the_frost_protection(self) -> None:
+        d = self.decide(current_temp=5.0)
+        self.assertGreaterEqual(d.target.temperature or 0, 7.0)
+
+    def test_nothing_without_it(self) -> None:
+        self.assertEqual(engine.decide(inputs(other_heat=None)).rule, const.RULE_SCHEDULE)

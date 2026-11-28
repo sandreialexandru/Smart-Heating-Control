@@ -643,12 +643,14 @@
           "data": {
             "window_sensors": "Raamsensoren",
             "linked_window_sensors": "Ramen van andere kamers",
-            "window_drop_detect": "Open ramen herkennen aan de temperatuur"
+            "window_drop_detect": "Open ramen herkennen aan de temperatuur",
+            "other_heat": "Andere apparaten die de kamer verwarmen"
           },
           "data_description": {
             "window_sensors": "Ramen en deuren van deze kamer. Laat leeg als die er niet zijn (de herkenning aan een temperatuurdaling hieronder kan helpen).",
             "linked_window_sensors": "Ramen van andere kamers die deze kamer ook afkoelen, bijvoorbeeld de balkondeur van de woonkamer voor de gang.",
-            "window_drop_detect": "Ziet een snelle temperatuurdaling 15 minuten lang als een open raam. Handig voor kamers zonder raamsensoren."
+            "window_drop_detect": "Ziet een snelle temperatuurdaling 15 minuten lang als een open raam. Handig voor kamers zonder raamsensoren.",
+            "other_heat": "Apparaten die je zelf gebruikt om deze kamer te verwarmen, bv. een split-airco. Zolang er een verwarmt (in verwarmingsmodus; in auto alleen zolang het meldt dat het verwarmt), verwarmt de kamer niet met haar eigen apparaten, zoals bij een open raam op vorstbeveiliging, en wordt er niets geleerd. SHC leest ze alleen, het schakelt ze nooit. Geen apparaat van deze kamer."
           }
         },
         "schedule": {
@@ -802,7 +804,8 @@
         "level_name_is_key": "De naam '{name}' is in het schema al de naam van een ander niveau (home, sleep, eco, away, comfort, activity, frost): kies een andere.",
         "calibration_sensor_required": "De kalibratie schrijft de kamertemperatuur in de radiatorkraan en heeft dus een temperatuursensor in de kamer nodig. Voeg er een toe, of zet de kalibratie op Uit.",
         "calibration_entities_required": "Kies de number-entiteiten van de radiatorkraan waarin de kalibratie schrijft (de offset of de externe temperatuur), of zet de kalibratie op de vorige pagina op Uit.",
-        "entity_is_circuit": "{entity} is een circuitrelais van {owner}. Het kan niet ook een apparaat van een kamer of een ander circuit zijn."
+        "entity_is_circuit": "{entity} is een circuitrelais van {owner}. Het kan niet ook een apparaat van een kamer of een ander circuit zijn.",
+        "other_heat_own_device": "Een apparaat van deze kamer kan niet ook haar andere warmte zijn."
       }
     },
     "scenario": {
@@ -883,6 +886,7 @@
           "out_of_season": "Buiten het stookseizoen",
           "valve_exercise": "Kranen doorbewegen",
           "window_open": "Raam open",
+          "other_heat": "Verwarmd door een ander apparaat",
           "manual_override": "Handmatige wijziging",
           "vacation": "Vakantie",
           "house_away": "Modus afwezig",

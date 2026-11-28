@@ -97,6 +97,7 @@ from .const import (
     CONF_OPTIMAL_START_MAX,
     CONF_OPTIMAL_STOP,
     CONF_OPTIMAL_STOP_MINUTES,
+    CONF_OTHER_HEAT,
     CONF_OUTDOOR_SENSOR,
     CONF_OVERRIDE_HOURS,
     CONF_OVERRIDE_MODE,
@@ -2197,12 +2198,19 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
                     ["binary_sensor", "input_boolean"], multiple=True
                 ),
                 _req(CONF_WINDOW_DROP_DETECT, d, ROOM_DEFAULTS): _bool(),
+                _req(CONF_OTHER_HEAT, d, ROOM_DEFAULTS): _entity("climate", multiple=True),
             }
         )
+        errors: dict[str, str] = {}
         if user_input is not None:
-            self._data = _merge(self._data, schema, self._kept(user_input))
-            return await self.async_step_windows_details()
-        return self.async_show_form(step_id="windows", data_schema=schema)
+            # A device of the room cannot be the other heat of the same room.
+            own = set(as_list(self._data.get(CONF_CLIMATES)))
+            if own & set(as_list(user_input.get(CONF_OTHER_HEAT))):
+                errors[CONF_OTHER_HEAT] = "other_heat_own_device"
+            else:
+                self._data = _merge(self._data, schema, self._kept(user_input))
+                return await self.async_step_windows_details()
+        return self.async_show_form(step_id="windows", data_schema=schema, errors=errors)
 
     async def async_step_windows_details(
         self, user_input: dict[str, Any] | None = None

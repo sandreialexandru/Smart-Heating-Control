@@ -643,12 +643,14 @@
           "data": {
             "window_sensors": "Senzori de fereastră",
             "linked_window_sensors": "Ferestre din alte camere",
-            "window_drop_detect": "Detectează ferestrele deschise din temperatură"
+            "window_drop_detect": "Detectează ferestrele deschise din temperatură",
+            "other_heat": "Alte dispozitive care încălzesc camera"
           },
           "data_description": {
             "window_sensors": "Ferestrele și ușile camerei. Lasă gol dacă nu ai senzori (te poate ajuta detecția din temperatură de mai jos).",
             "linked_window_sensors": "Ferestre din alte camere care răcesc și camera asta, de ex. ușa de balcon din living pentru hol.",
-            "window_drop_detect": "O scădere bruscă a temperaturii contează ca fereastră deschisă timp de 15 minute. Util pentru camere fără senzori de fereastră."
+            "window_drop_detect": "O scădere bruscă a temperaturii contează ca fereastră deschisă timp de 15 minute. Util pentru camere fără senzori de fereastră.",
+            "other_heat": "Dispozitive folosite de om pentru a încălzi camera, de exemplu un split. Cât unul încălzește (în modul încălzire; în auto doar cât spune că încălzește), camera nu încălzește din dispozitivele ei, ca la o fereastră deschisă pe antiîngheț, și nu se învață nimic între timp. SHC doar le citește, nu le comandă. Nu un dispozitiv al camerei."
           }
         },
         "schedule": {
@@ -802,7 +804,8 @@
         "level_name_is_key": "Numele „{name}” e numele intern al altui nivel în program (home, sleep, eco, away, comfort, activity, frost): alege altul.",
         "calibration_sensor_required": "Calibrarea TRV scrie temperatura camerei în TRV, deci are nevoie de un senzor de temperatură al camerei. Adaugă unul sau pune calibrarea pe Oprit.",
         "calibration_entities_required": "Alege entitățile number ale TRV-ului în care scrie calibrarea (offset-ul sau intrarea de temperatură externă), sau pune calibrarea pe Oprit în pagina anterioară.",
-        "entity_is_circuit": "{entity} e releul unui circuit al casei {owner}. Nu poate fi și dispozitivul unei camere sau alt circuit."
+        "entity_is_circuit": "{entity} e releul unui circuit al casei {owner}. Nu poate fi și dispozitivul unei camere sau alt circuit.",
+        "other_heat_own_device": "Un dispozitiv al camerei nu poate fi și altă căldură a ei."
       }
     },
     "scenario": {
@@ -883,6 +886,7 @@
           "out_of_season": "În afara sezonului",
           "valve_exercise": "Mișcarea robinetelor",
           "window_open": "Fereastră deschisă",
+          "other_heat": "Încălzită de alt dispozitiv",
           "manual_override": "Modificare manuală",
           "vacation": "Vacanță",
           "house_away": "Mod plecat",

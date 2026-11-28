@@ -643,12 +643,14 @@
           "data": {
             "window_sensors": "Fenstersensoren",
             "linked_window_sensors": "Fenster anderer Räume",
-            "window_drop_detect": "Offene Fenster an der Temperatur erkennen"
+            "window_drop_detect": "Offene Fenster an der Temperatur erkennen",
+            "other_heat": "Andere Geräte, die den Raum heizen"
           },
           "data_description": {
             "window_sensors": "Fenster und Türen dieses Raums. Leer lassen, wenn es keine gibt (die Erkennung am Temperaturabfall unten kann helfen).",
             "linked_window_sensors": "Fenster anderer Räume, die diesen Raum mit abkühlen, z. B. die Balkontür im Wohnzimmer für den Flur.",
-            "window_drop_detect": "Behandelt einen schnellen Temperaturabfall 15 Minuten lang als offenes Fenster. Nützlich für Räume ohne Fenstersensoren."
+            "window_drop_detect": "Behandelt einen schnellen Temperaturabfall 15 Minuten lang als offenes Fenster. Nützlich für Räume ohne Fenstersensoren.",
+            "other_heat": "Geräte, mit denen du diesen Raum selbst heizt, z. B. ein Split-Klimagerät. Solange eines heizt (im Heizmodus; in Auto nur, solange es heizen meldet), heizt der Raum nicht mit seinen eigenen Geräten, wie bei einem offenen Fenster mit Frostschutz, und es wird nichts gelernt. SHC liest sie nur, es schaltet sie nie. Kein Gerät dieses Raums."
           }
         },
         "schedule": {
@@ -802,7 +804,8 @@
         "level_name_is_key": "Der Name „{name}“ ist im Zeitplan schon der Name einer anderen Stufe (home, sleep, eco, away, comfort, activity, frost): Wähle einen anderen.",
         "calibration_sensor_required": "Die Kalibrierung schreibt die Raumtemperatur ins Heizkörperthermostat und braucht daher einen Temperatursensor im Raum. Füge einen hinzu oder stelle die Kalibrierung auf Aus.",
         "calibration_entities_required": "Wähle die number-Entitäten des Heizkörperthermostats, in die die Kalibrierung schreibt (Offset oder externe Temperatur), oder stelle die Kalibrierung auf der vorigen Seite auf Aus.",
-        "entity_is_circuit": "{entity} ist ein Kreisrelais von {owner}. Es kann nicht zusätzlich Gerät eines Raums oder ein anderer Kreis sein."
+        "entity_is_circuit": "{entity} ist ein Kreisrelais von {owner}. Es kann nicht zusätzlich Gerät eines Raums oder ein anderer Kreis sein.",
+        "other_heat_own_device": "Ein Gerät dieses Raums kann nicht zugleich seine andere Wärme sein."
       }
     },
     "scenario": {
@@ -883,6 +886,7 @@
           "out_of_season": "Außerhalb der Heizperiode",
           "valve_exercise": "Ventilbewegung",
           "window_open": "Fenster offen",
+          "other_heat": "Von einem anderen Gerät beheizt",
           "manual_override": "Manuelle Änderung",
           "vacation": "Urlaub",
           "house_away": "Modus abwesend",

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from typing import Any
 
+import pytest
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import SOURCE_USER
 from homeassistant.core import HomeAssistant
@@ -251,39 +252,44 @@ async def test_after_a_restart_nothing_known_is_not_heating(
     await _unload(hass, entry)
 
 
-async def test_over_a_manual_change_which_ends_with_it(
+async def test_over_a_manual_change_which_comes_back_after_it(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory
 ) -> None:
-    """As with a window: the split wins over a manual change, and its change ends it."""
+    """As with a window: the split wins over a manual change, set again when it stops."""
     entry = await _house(hass, freezer)
     await hass.services.async_call(
         DOMAIN, "set_override", {"room": "Office", "temperature": 23}, blocking=True
     )
     await _tick(hass, freezer, 5)
     assert _decision(hass).state == "manual_override"
+    assert _on(hass, "input_boolean.office_valve")
     _split(hass, "heat", "heating")
     await _tick(hass, freezer, 5)
     assert _decision(hass).state == "other_heat"
+    assert not _on(hass, "input_boolean.office_valve")
     _split(hass, "off")
     await _tick(hass, freezer, 5)
-    assert _decision(hass).state == "schedule"
+    assert _decision(hass).state == "manual_override"
+    assert _on(hass, "input_boolean.office_valve")
     await _unload(hass, entry)
 
 
 async def test_nothing_is_learned_while_it_heats(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """The stretches with the split heating are disturbed: thrown away."""
     entry = await _house(hass, freezer)
     room = _room(entry, "Office")
     seen: list[bool] = []
-    observe = room.learner.observe
+    learner = type(room.learner)
+    original = learner.observe
 
-    def spy(now, heating, temp, outdoor, disturbed, *args):
-        seen.append(disturbed)
-        return observe(now, heating, temp, outdoor, disturbed, *args)
+    def spy_method(self, now, heating, temp, outdoor, disturbed, *args):
+        if self is room.learner:
+            seen.append(disturbed)
+        return original(self, now, heating, temp, outdoor, disturbed, *args)
 
-    room.learner.observe = spy  # type: ignore[method-assign]
+    monkeypatch.setattr(learner, "observe", spy_method)
     await _tick(hass, freezer, 60)
     assert seen and not any(seen)
     seen.clear()

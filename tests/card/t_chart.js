@@ -388,7 +388,8 @@ test("the day on one line: its profile and the next change on the bar of the day
     return { meta: sr.querySelectorAll(".chart-card .meta").length, text: line && line.innerText.replace(/\s+/g, " "), bar: !!sr.querySelector(".today .tbar") };
   });
   eq(r.meta, 0, "no row under the chart");
-  ok(r.bar && /Today · workday/.test(r.text) && /Next \d\d:\d\d → Sleep/.test(r.text), JSON.stringify(r));
+  // After midnight (the fixture puts the change 2 h ahead) the day is said too.
+  ok(r.bar && /Today · workday/.test(r.text) && /Next (\w+ )?\d\d:\d\d → Sleep/.test(r.text), JSON.stringify(r));
 });
 
 test("no profile today: the day says frost protection, with the next change, without a bar", async (p) => {

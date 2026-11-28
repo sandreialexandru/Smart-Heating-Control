@@ -956,13 +956,13 @@ class OtherHeatTest(unittest.TestCase):
 
     def test_turned_off_when_the_frost_protection_is_below_the_device(self) -> None:
         self.assertEqual(self.decide(device_min=16.0).target.kind, "off")
-        self.assertEqual(self.decide(device_min=16.0, supports_off=False).target.kind, "temperature")
+        self.assertEqual(
+            self.decide(device_min=16.0, supports_off=False).target.kind, "temperature"
+        )
 
     def test_postpones_the_valve_exercise(self) -> None:
         self.assertEqual(self.decide(valve_exercise=True).rule, const.RULE_OTHER_HEAT)
-        self.assertEqual(
-            engine.decide(inputs(valve_exercise=True)).rule, const.RULE_VALVE_EXERCISE
-        )
+        self.assertEqual(engine.decide(inputs(valve_exercise=True)).rule, const.RULE_VALVE_EXERCISE)
 
     def test_not_kept_open_topped_up_or_adjusted(self) -> None:
         for extra in ({"keep_open": True}, {"top_up": True}, {"cutoff_active": True}):

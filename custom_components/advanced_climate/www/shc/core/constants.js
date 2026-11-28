@@ -1,7 +1,7 @@
 // Constants of the card and the panel.
 
 // Decisions that last only a while: the planned part of the chart shows the schedule.
-export const TEMPORARY_RULES = ["window_open", "frost_protection", "valve_exercise"];
+export const TEMPORARY_RULES = ["window_open", "other_heat", "frost_protection", "valve_exercise"];
 
 // Decisions that hold until something changes: the plan keeps them.
 export const FLAT_RULES = [

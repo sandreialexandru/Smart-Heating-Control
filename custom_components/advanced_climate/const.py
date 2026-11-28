@@ -89,6 +89,8 @@ RULE_SUMMER: Final = "summer"
 RULE_OUT_OF_SEASON: Final = "out_of_season"
 RULE_VALVE_EXERCISE: Final = "valve_exercise"
 RULE_WINDOW: Final = "window_open"
+# Another device the person uses heats the room (a split in heat mode): the room steps back.
+RULE_OTHER_HEAT: Final = "other_heat"
 RULE_OVERRIDE: Final = "manual_override"
 RULE_VACATION: Final = "vacation"
 RULE_HOUSE_AWAY: Final = "house_away"
@@ -111,6 +113,7 @@ RULES: Final = (
     RULE_OUT_OF_SEASON,
     RULE_VALVE_EXERCISE,
     RULE_WINDOW,
+    RULE_OTHER_HEAT,
     RULE_OVERRIDE,
     RULE_VACATION,
     RULE_HOUSE_AWAY,
@@ -356,6 +359,9 @@ CONF_OCCUPANCY_MINUTES: Final = "occupancy_minutes"
 CONF_OCCUPANCY_RETURN_MINUTES: Final = "occupancy_return_minutes"
 OCCUPANCY_RETURN_MAX: Final = 60  # minutes
 CONF_WINDOW_SENSORS: Final = "window_sensors"
+# Other devices that heat the room, used by the person (climate entities): while one
+# heats, the room does not heat from its own system.
+CONF_OTHER_HEAT: Final = "other_heat"
 CONF_LINKED_WINDOW_SENSORS: Final = "linked_window_sensors"
 CONF_WINDOW_OPEN_DELAY: Final = "window_open_delay"
 CONF_WINDOW_CLOSE_DELAY: Final = "window_close_delay"
@@ -446,6 +452,7 @@ ROOM_DEFAULTS: Final = {
     CONF_OCCUPANCY_MINUTES: 30,
     CONF_OCCUPANCY_RETURN_MINUTES: 0,
     CONF_WINDOW_SENSORS: [],
+    CONF_OTHER_HEAT: [],
     CONF_LINKED_WINDOW_SENSORS: [],
     CONF_WINDOW_OPEN_DELAY: 60,
     CONF_WINDOW_CLOSE_DELAY: 30,

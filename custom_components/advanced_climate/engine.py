@@ -45,6 +45,7 @@ from .const import (
     RULE_NEARBY,
     RULE_OPTIMAL_START,
     RULE_OPTIMAL_STOP,
+    RULE_OTHER_HEAT,
     RULE_OUT_OF_SEASON,
     RULE_OVERRIDE,
     RULE_PAUSE,
@@ -156,6 +157,8 @@ class RoomInputs:
     # target heats up to it (room option *Top up while the heat source runs*):
     # its TRVs get ``keep_open_temp`` like a room kept open.
     top_up: bool = False
+    # Another device heats the room (its entity id), or None.
+    other_heat: str | None = None
 
 
 @dataclass(slots=True)
@@ -201,7 +204,7 @@ def base_decision(inputs: RoomInputs) -> Decision:
         )
     # The valves are exercised in every mode (above all in summer), but not
     # with a window open.
-    if inputs.valve_exercise and not inputs.window_open:
+    if inputs.valve_exercise and not inputs.window_open and inputs.other_heat is None:
         return Decision(
             RULE_VALVE_EXERCISE,
             Target(
@@ -244,6 +247,23 @@ def base_decision(inputs: RoomInputs) -> Decision:
             Target(KIND_TEMPERATURE, temperature=inputs.frost_temp),
             "Window open: frost protection",
             key="window_frost",
+        )
+    if inputs.other_heat is not None:
+        # Another device heats the room: it steps back as for a window open on frost
+        # protection (turned off when the frost protection is below the device).
+        below_device = (
+            inputs.supports_off
+            and inputs.device_min is not None
+            and inputs.frost_temp < inputs.device_min - 0.05
+        )
+        return Decision(
+            RULE_OTHER_HEAT,
+            _off(inputs)
+            if below_device
+            else Target(KIND_TEMPERATURE, temperature=inputs.frost_temp),
+            f"Heated by another device ({inputs.other_heat})",
+            key="other_heat",
+            params={"entity": inputs.other_heat},
         )
     if inputs.override_active:
         return Decision(
@@ -410,6 +430,7 @@ def decide(inputs: RoomInputs) -> Decision:
             RULE_MODE_OFF,
             RULE_VALVE_EXERCISE,
             RULE_WINDOW,
+            RULE_OTHER_HEAT,
             RULE_OVERRIDE,
             # Heating off (frost protection on a device that cannot be turned off).
             RULE_SUMMER,

@@ -19,6 +19,8 @@ export const ReasonMixin = (Base) =>
         current: temp(p.current),
         value: temp(p.value),
         limited: temp(p.limited),
+        // The other device that heats the room, by its name.
+        name: p.entity ? this._hass?.states?.[p.entity]?.attributes?.friendly_name || p.entity : "",
         would: p.preset ? `${this._presetName(a, p.preset)}${num(p.temperature) !== null ? ` ${this._temp(p.temperature)}` : ""}` : temp(p.temperature),
       };
       const fill = (text) => text.replace(/\{(\w+)\}/g, (m, k) => (values[k] !== undefined ? values[k] : m));
@@ -147,6 +149,7 @@ export const ReasonMixin = (Base) =>
     _ruleIcon(rule) {
       const icons = {
         window_open: "window-open-variant",
+        other_heat: "air-conditioner",
         manual_override: "hand-back-right-outline",
         schedule: "calendar-clock",
         optimal_start: "calendar-clock",

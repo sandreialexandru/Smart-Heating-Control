@@ -11,6 +11,7 @@ const DEVICE_ICONS = {
   humidity: "water-percent",
   window: "window-closed-variant",
   window_linked: "window-closed-variant",
+  other_heat: "air-conditioner",
   occupancy: "motion-sensor",
   calibration: "tune-vertical",
 };
@@ -244,6 +245,9 @@ export const DetailsMixin = (Base) =>
         value = parts.join(" ") || st.state;
       } else if (role === "window" || role === "window_linked") {
         value = this._t(st.state === "on" ? "dev_open" : "dev_closed");
+      } else if (role === "other_heat") {
+        // Its mode as Home Assistant says it (Heat, Off…).
+        value = this._label(st);
       } else if (role === "occupancy") {
         value = this._t(st.state === "on" ? "dev_present" : "dev_clear");
       } else if (role === "switch") {

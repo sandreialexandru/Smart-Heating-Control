@@ -256,7 +256,12 @@ class RoomOptimal:
         """Minutes until the target is reached, as learned (None when not heating up)."""
         if self.current_temp is None or self.target_temperature is None:
             return None
-        if self.decision is None or self.decision.target.kind == KIND_OFF or self.window_open:
+        if (
+            self.decision is None
+            or self.decision.target.kind == KIND_OFF
+            or self.window_open
+            or self.other_heat is not None
+        ):
             return None
         gap = self.target_temperature - self.current_temp
         if gap <= 0:

@@ -643,12 +643,14 @@
           "data": {
             "window_sensors": "Capteurs de fenêtre",
             "linked_window_sensors": "Fenêtres d'autres pièces",
-            "window_drop_detect": "Détecter les fenêtres ouvertes par la température"
+            "window_drop_detect": "Détecter les fenêtres ouvertes par la température",
+            "other_heat": "Autres appareils qui chauffent la pièce"
           },
           "data_description": {
             "window_sensors": "Fenêtres et portes de cette pièce. Laissez vide s'il n'y en a pas (la détection par chute de température ci-dessous peut aider).",
             "linked_window_sensors": "Fenêtres d'autres pièces qui refroidissent aussi celle-ci, par exemple la porte du balcon du salon pour le couloir.",
-            "window_drop_detect": "Considère une chute rapide de température comme une fenêtre ouverte pendant 15 minutes. Utile pour les pièces sans capteur de fenêtre."
+            "window_drop_detect": "Considère une chute rapide de température comme une fenêtre ouverte pendant 15 minutes. Utile pour les pièces sans capteur de fenêtre.",
+            "other_heat": "Appareils que vous utilisez vous-même pour chauffer cette pièce, p. ex. une climatisation split. Tant que l’un chauffe (en mode chauffage ; en auto seulement tant qu’il indique chauffer), la pièce ne chauffe pas avec ses propres appareils, comme avec une fenêtre ouverte en hors-gel, et rien n’est appris. SHC les lit seulement, il ne les commande jamais. Pas un appareil de cette pièce."
           }
         },
         "schedule": {
@@ -802,7 +804,8 @@
         "level_name_is_key": "Le nom « {name} » est déjà celui d'un autre niveau dans le planning (home, sleep, eco, away, comfort, activity, frost) : choisissez-en un autre.",
         "calibration_sensor_required": "Le calibrage écrit la température de la pièce dans la tête thermostatique : il lui faut donc un capteur de température dans la pièce. Ajoutez-en un, ou réglez le calibrage sur Désactivé.",
         "calibration_entities_required": "Choisissez les entités number de la tête dans lesquelles le calibrage écrit (le décalage ou la température externe), ou réglez le calibrage sur Désactivé à la page précédente.",
-        "entity_is_circuit": "{entity} est un relais de circuit de {owner}. Il ne peut pas aussi être un appareil d'une pièce ou un autre circuit."
+        "entity_is_circuit": "{entity} est un relais de circuit de {owner}. Il ne peut pas aussi être un appareil d'une pièce ou un autre circuit.",
+        "other_heat_own_device": "Un appareil de cette pièce ne peut pas être aussi son autre chauffage."
       }
     },
     "scenario": {
@@ -883,6 +886,7 @@
           "out_of_season": "Hors saison",
           "valve_exercise": "Dégommage des vannes",
           "window_open": "Fenêtre ouverte",
+          "other_heat": "Chauffée par un autre appareil",
           "manual_override": "Modification manuelle",
           "vacation": "Vacances",
           "house_away": "Mode absent",

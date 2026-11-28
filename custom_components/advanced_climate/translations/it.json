@@ -643,12 +643,14 @@
           "data": {
             "window_sensors": "Sensori delle finestre",
             "linked_window_sensors": "Finestre di altre stanze",
-            "window_drop_detect": "Riconosci le finestre aperte dalla temperatura"
+            "window_drop_detect": "Riconosci le finestre aperte dalla temperatura",
+            "other_heat": "Altri dispositivi che riscaldano la stanza"
           },
           "data_description": {
             "window_sensors": "Finestre e porte di questa stanza. Lascia vuoto se non ce ne sono (il riconoscimento dal calo di temperatura qui sotto può aiutare).",
             "linked_window_sensors": "Finestre di altre stanze che raffreddano anche questa, per esempio la porta del balcone del soggiorno per il corridoio.",
-            "window_drop_detect": "Tratta un calo rapido di temperatura come una finestra aperta per 15 minuti. Utile per le stanze senza sensori delle finestre."
+            "window_drop_detect": "Tratta un calo rapido di temperatura come una finestra aperta per 15 minuti. Utile per le stanze senza sensori delle finestre.",
+            "other_heat": "Dispositivi che usi tu per riscaldare questa stanza, ad es. un condizionatore split. Finché uno riscalda (in modalità riscaldamento; in auto solo finché indica che riscalda), la stanza non riscalda con i propri dispositivi, come con una finestra aperta in antigelo, e non si impara nulla. SHC li legge soltanto, non li comanda mai. Non un dispositivo di questa stanza."
           }
         },
         "schedule": {
@@ -802,7 +804,8 @@
         "level_name_is_key": "Il nome \"{name}\" è già il nome di un altro livello nel programma (home, sleep, eco, away, comfort, activity, frost): scegline un altro.",
         "calibration_sensor_required": "La calibrazione scrive la temperatura della stanza nella valvola termostatica, quindi serve un sensore di temperatura nella stanza. Aggiungine uno o imposta la calibrazione su Spento.",
         "calibration_entities_required": "Scegli le entità number della valvola in cui scrive la calibrazione (l'offset o la temperatura da sensore remoto), oppure imposta la calibrazione su Spento nella pagina precedente.",
-        "entity_is_circuit": "{entity} è un relè di circuito di {owner}. Non può essere anche un dispositivo di una stanza o un altro circuito."
+        "entity_is_circuit": "{entity} è un relè di circuito di {owner}. Non può essere anche un dispositivo di una stanza o un altro circuito.",
+        "other_heat_own_device": "Un dispositivo di questa stanza non può essere anche il suo altro calore."
       }
     },
     "scenario": {
@@ -883,6 +886,7 @@
           "out_of_season": "Fuori stagione",
           "valve_exercise": "Movimento delle valvole",
           "window_open": "Finestra aperta",
+          "other_heat": "Riscaldata da un altro dispositivo",
           "manual_override": "Modifica manuale",
           "vacation": "Vacanza",
           "house_away": "Modalità fuori casa",

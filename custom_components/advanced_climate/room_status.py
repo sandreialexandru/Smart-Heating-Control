@@ -22,6 +22,7 @@ from .const import (
     CONF_HYSTERESIS,
     CONF_LINKED_WINDOW_SENSORS,
     CONF_OCCUPANCY_SENSORS,
+    CONF_OTHER_HEAT,
     CONF_TEMP_SENSORS,
     CONF_WINDOW_SENSORS,
     PRESETS,
@@ -114,6 +115,7 @@ class RoomStatus:
             ("humidity", as_list(cfg.get(CONF_HUMIDITY_SENSOR))),
             ("window", as_list(cfg.get(CONF_WINDOW_SENSORS))),
             ("window_linked", as_list(cfg.get(CONF_LINKED_WINDOW_SENSORS))),
+            ("other_heat", as_list(cfg.get(CONF_OTHER_HEAT))),
             ("occupancy", as_list(cfg.get(CONF_OCCUPANCY_SENSORS))),
             ("calibration", as_list(cfg.get(CONF_CALIBRATION_ENTITIES))),
         )

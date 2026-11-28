@@ -8,11 +8,14 @@ from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
+from homeassistant.components.climate import HVACAction, HVACMode
 from homeassistant.config_entries import ConfigSubentry
 from homeassistant.const import (
     ATTR_TEMPERATURE,
     STATE_OFF,
     STATE_ON,
+    STATE_UNAVAILABLE,
+    STATE_UNKNOWN,
 )
 from homeassistant.core import Event, EventStateChangedData, State, callback
 from homeassistant.exceptions import HomeAssistantError
@@ -51,6 +54,7 @@ from .const import (
     CONF_OPTIMAL_START_MAX,
     CONF_OPTIMAL_STOP,
     CONF_OPTIMAL_STOP_MINUTES,
+    CONF_OTHER_HEAT,
     CONF_PRESET_MAP,
     CONF_PRESET_NAMES,
     CONF_PROFILE_DAYS,
@@ -278,6 +282,10 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self.next_wakeup: datetime | None = None
         # The window state after the delays, and a quick drop of the temperature.
         self.window = WindowState()
+        # Another device the person uses heats the room (its entity id), and the
+        # last state known of each (kept while one is unknown or unavailable).
+        self.other_heat: str | None = None
+        self._other_heat_known: dict[str, bool] = {}
         self.temp_drop = TemperatureDrop()
         # What the thermostats held before the window took the room, and until
         # when a device may still report those values as its own: a sleepy TRV
@@ -455,6 +463,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         tracked |= set(as_list(cfg.get(CONF_TEMP_SENSORS)))
         tracked |= set(as_list(cfg.get(CONF_WINDOW_SENSORS)))
         tracked |= set(as_list(cfg.get(CONF_LINKED_WINDOW_SENSORS)))
+        tracked |= set(as_list(cfg.get(CONF_OTHER_HEAT)))
         tracked |= set(as_list(cfg.get(CONF_OCCUPANCY_SENSORS)))
         if cfg.get(CONF_SCHEDULE_SOURCE) == SCHEDULE_HELPER and cfg.get(CONF_SCHEDULE_HELPER):
             tracked.add(cfg[CONF_SCHEDULE_HELPER])
@@ -805,6 +814,31 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         ]
         return aggregate(values, self.config[CONF_TEMP_AGGREGATION])
 
+    def _other_heat_now(self) -> str | None:
+        """The other device that heats the room now (the first one), or None.
+
+        In heat mode it counts, also when it reached its temperature and idles or
+        defrosts: it keeps the room. In heat_cool or auto only while hvac_action
+        says it heats (it may cool, and without hvac_action it cannot be told).
+        An unknown or unavailable state keeps the last one known, as the presence
+        does; nothing known (e.g. after a restart) counts as not heating.
+        """
+        found = None
+        for entity_id in as_list(self.config.get(CONF_OTHER_HEAT)):
+            st = self.hass.states.get(entity_id)
+            if st is None or st.state in (STATE_UNKNOWN, STATE_UNAVAILABLE):
+                heats = self._other_heat_known.get(entity_id, False)
+            else:
+                heats = st.state == HVACMode.HEAT or (
+                    st.state in (HVACMode.HEAT_COOL, HVACMode.AUTO)
+                    and st.attributes.get("hvac_action")
+                    in (HVACAction.HEATING, HVACAction.PREHEATING, HVACAction.DEFROSTING)
+                )
+                self._other_heat_known[entity_id] = heats
+            if heats and found is None:
+                found = entity_id
+        return found
+
     def _window_sensor_open(self) -> bool:
         """A window or door sensor of the room (or a linked one) is open right now."""
         sensors = as_list(self.config.get(CONF_WINDOW_SENSORS)) + as_list(
@@ -1003,9 +1037,9 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         local = dt_util.as_local(now)  # the day and time of the exercise are local
         if WEEKDAYS[local.weekday()] != self.config[CONF_VALVE_DAY]:
             return False
-        if self.house.paused or self.window_open or self.override_active:
-            # Postponed: it starts when the pause or the manual change ends, or
-            # the window closes.
+        if self.house.paused or self.window_open or self.other_heat or self.override_active:
+            # Postponed: it starts when the pause or the manual change ends, the
+            # window closes or the other device stops heating.
             return False
         start = parse_clock(self.config[CONF_VALVE_TIME])
         start_dt = local.replace(hour=start.hour, minute=start.minute, second=0, microsecond=0)
@@ -1153,6 +1187,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         lasts until it changes (see ``_check_override``).
         """
         house = self.house
+        self.other_heat = self._other_heat_now()
         vacation = house.vacation_active(now)
         preheat = not vacation and house.vacation_preheating(now)
         signature = (
@@ -1164,6 +1199,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             preset,
             state.profile if state else None,
             self.window_open,
+            self.other_heat,
             house.cutoff_active,
             house.season_active,
         )
@@ -1210,6 +1246,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             keep_open=house.keep_open_room == self.id,
             keep_open_temp=self._keep_open_temp(),
             top_up=self.id in house.top_up_rooms,
+            other_heat=self.other_heat,
         )
 
     @property
@@ -1319,13 +1356,15 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         # Not in mode Off or Summer, nor outside the heating season.
         if house.season_active and house.mode not in (MODE_OFF, MODE_SUMMER):
             outdoor = house.outdoor_now
-            # An episode is not used with a window open, when the outdoor
+            # An episode is not used with a window open or another device heating
+            # the room, when the outdoor
             # temperature of a house that has one became unknown, when the
             # state of the heat source is unknown, or during the valve exercise.
             # Nor while the TRVs are kept open for the heat source (the leftover
             # heat would look like a room that cools slowly).
             disturbed = (
                 self._window_sensor_open()
+                or self.other_heat is not None
                 or (house.outdoor_configured and outdoor is None)
                 or self.source_unknown
                 or self._exercise_until is not None

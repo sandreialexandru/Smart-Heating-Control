@@ -643,12 +643,14 @@
           "data": {
             "window_sensors": "Window sensors",
             "linked_window_sensors": "Windows of other rooms",
-            "window_drop_detect": "Detect open windows from the temperature"
+            "window_drop_detect": "Detect open windows from the temperature",
+            "other_heat": "Other devices that heat the room"
           },
           "data_description": {
             "window_sensors": "Windows and doors of this room. Leave empty if there are none (the temperature drop detection below can help).",
             "linked_window_sensors": "Windows of other rooms that also cool this one, e.g. the living room balcony door for the hall.",
-            "window_drop_detect": "Treats a quick temperature drop as an open window for 15 minutes. Useful for rooms without window sensors."
+            "window_drop_detect": "Treats a quick temperature drop as an open window for 15 minutes. Useful for rooms without window sensors.",
+            "other_heat": "Devices you use yourself to heat this room, e.g. a split A/C. While one heats (in heat mode; in auto only while it says it heats), the room does not heat from its own devices, as with a window open on frost protection, and nothing is learned meanwhile. SHC only reads them, it never switches them. Not a device of this room."
           }
         },
         "schedule": {
@@ -802,7 +804,8 @@
         "level_name_is_key": "The name “{name}” is the name of another level inside the schedule (home, sleep, eco, away, comfort, activity, frost): choose another one.",
         "calibration_sensor_required": "TRV calibration writes the room temperature into the TRV, so it needs a temperature sensor of the room. Add one, or set the calibration to Off.",
         "calibration_entities_required": "Pick the TRV number entities the calibration writes to (the offset or the external temperature input), or set the calibration to Off on the previous page.",
-        "entity_is_circuit": "{entity} is a circuit relay of {owner}. It cannot also be a device of a room or another circuit."
+        "entity_is_circuit": "{entity} is a circuit relay of {owner}. It cannot also be a device of a room or another circuit.",
+        "other_heat_own_device": "A device of this room cannot also be its other heat."
       }
     },
     "scenario": {
@@ -883,6 +886,7 @@
           "out_of_season": "Out of season",
           "valve_exercise": "Valve exercise",
           "window_open": "Window open",
+          "other_heat": "Heated by another device",
           "manual_override": "Manual change",
           "vacation": "Vacation",
           "house_away": "Mode away",

@@ -1,0 +1,1299 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Heating Control",
+        "description": "Skapa huset. Lägg sedan till rum med ”Lägg till rum”. Övriga inställningar finns i integrationens alternativ.",
+        "data": {
+          "temperature_unit": "Temperaturenhet",
+          "name": "Namn",
+          "persons": "Personer",
+          "nearby_zones": "Zoner i närområdet",
+          "home_rule": "Huset räknas som Hemma när"
+        },
+        "data_description": {
+          "temperature_unit": "Ange husets temperaturer i den här enheten. Du kan byta enhet under Konfigurera om. Värdena räknas om automatiskt.",
+          "name": "Visas på enheterna och på kortet.",
+          "persons": "Välj personer vars position avgör husets närvaroläge: Hemma, Närområde eller Borta. Lämna tomt om närvaro ska ignoreras. Då räknas huset alltid som Hemma och följer schemat.",
+          "nearby_zones": "Zoner som räknas till närvaroläget Närområde, till exempel din stad. Där används normalt ekonominivån. När alla är utanför hemmet och de valda zonerna gäller närvaroläget Borta och bortanivån. Lämna tomt om du bara vill skilja mellan Hemma och Borta.",
+          "home_rule": "”Minst en” passar de flesta hushåll. Med ”Alla” sänks uppvärmningen så fort någon går hemifrån."
+        }
+      },
+      "reconfigure": {
+        "title": "Temperaturenhet",
+        "description": "Husets temperaturer i inställningar, temperaturnivåer och kort visas i den här enheten. Värdena räknas om automatiskt.",
+        "data": {
+          "temperature_unit": "Temperaturenhet"
+        },
+        "data_description": {
+          "temperature_unit": "Ange husets temperaturer i den här enheten. Du kan byta enhet under Konfigurera om. Värdena räknas om automatiskt."
+        }
+      },
+      "heating": {
+        "title": "Uppvärmning av hela huset",
+        "data": {
+          "source": "Värms av"
+        },
+        "description": "Välj termostaten eller reläet som värmer hela huset. Enheten blir zonen {zone} och använder husets inställningar. Om rummen har separat uppvärmning, till exempel radiatortermostater, element eller luftkonditionering, välj ”Varje rum värms separat” och lägg till rummen med ”Lägg till rum”.",
+        "data_description": {
+          "source": "Välj en Generic Thermostat, en annan termostat (Nest, Tado, Hive …) eller ett relä som startar pannan. Om uppvärmningen sker separat via radiatortermostater, radiatorventiler, elelement, luftkonditionering eller golvvärmezoner väljer du ”Varje rum värms separat”. Lägg då till varje rum med dess egen enhet. För radiatortermostater väljer du pannans relä eller termostaten som startar pannan som värmekälla."
+        }
+      },
+      "heating_devices": {
+        "title": "Enheter",
+        "data": {
+          "climates": "Termostater",
+          "switches": "Strömbrytare (reläer)",
+          "command_mode": "Kommando",
+          "trv_boost": "Forcerad värmestyrning via rumsgivare"
+        },
+        "data_description": {
+          "climates": "Termostaten som styr pannan, t.ex. Generic Thermostat-entiteten (climate.climate).",
+          "switches": "Endast när ett relä värmer huset direkt, utan termostat.",
+          "command_mode": "Endast för andra termostater än Generic Thermostat. Se rumsinställningarna för skillnaden.",
+          "trv_boost": "När husets rumsgivare visar ett värmebehov enligt hysteresen får termostaten eller radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur). Då fortsätter de att värma tills huset är varmt. Annars får de börvärdet. Detta är användbart om enheten mäter på en plats som är för varm eller kall, som en termostat i hallen eller en radiatortermostat intill radiatorn. Funktionen kräver en temperaturgivare och kommandot Temperatur. Alternativet ”Starta och stoppa värmekällan med dess börvärde” gäller i stället en termostat som bara startar pannan för rum med egna radiatortermostater. Välj då ”Varje rum värms separat” och välj termostaten som värmekälla."
+        }
+      },
+      "heating_on_off": {
+        "title": "På/av-styrning",
+        "data": {
+          "temperature_sensors": "Temperaturgivare",
+          "hysteresis": "Hysteres",
+          "min_on_minutes": "Minsta gångtid",
+          "min_off_minutes": "Minsta avstängningstid",
+          "inertia_control": "Använd den inlärda termiska trögheten"
+        },
+        "description": "Integrationen slår på och av uppvärmningen runt börvärdet.",
+        "data_description": {
+          "temperature_sensors": "Rumsgivare ersätter termostatens givare, vilket ger bättre mätning om termostaten sitter nära en värmekälla. Lämna tomt för att använda termostatens givare. Reläer kräver en separat givare.",
+          "hysteresis": "Uppvärmningen startar under börvärdet minus det här värdet och stannar över börvärdet plus värdet.",
+          "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
+          "min_off_minutes": "Minsta avstängningstid mellan två starter.",
+          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termostat",
+        "data": {
+          "hysteresis": "Hysteres"
+        },
+        "description": "Termostaten håller temperaturen. Integrationen skickar temperaturnivån eller temperaturen.",
+        "data_description": {
+          "hysteresis": "Termostaten rapporterar inte att den värmer (hvac_action saknas). Precis som ett relä räknas den som aktiv från att temperaturen ligger så här långt under börvärdet tills den ligger så här långt över. Det används för värmebehov, pannstyrning, uppvärmningstid och inlärning samt som komfortmarginal för optimerat stopp."
+        }
+      },
+      "heating_boost": {
+        "title": "Forcerad värmestyrning via rumsgivare",
+        "description": "När huset har värmebehov får termostaten eller radiatortermostaterna temperaturen nedan. Annars får de börvärdet. Rumsgivarna registrerar värmebehov från börvärdet minus hysteres till börvärdet plus hysteres.",
+        "data": {
+          "temperature_sensors": "Temperaturgivare",
+          "trv_boost_temperature": "Temperatur vid uppvärmning",
+          "hysteresis": "Hysteres",
+          "inertia_control": "Använd den inlärda termiska trögheten"
+        },
+        "data_description": {
+          "temperature_sensors": "Rumsgivarna avgör värmebehovet i stället för givarna i termostaten eller radiatortermostaterna.",
+          "trv_boost_temperature": "Skickas till termostaten eller radiatortermostaterna när huset har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och enhetens maxtemperaturer. Lämna tomt för husets maxtemperatur.",
+          "hysteresis": "Rumsgivarna anger värmebehov under börvärdet minus det här värdet och avslutar det över börvärdet plus värdet.",
+          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå hysteresens övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Hysteresgränserna gäller fortfarande. När funktionen är avstängd styr enbart hysteresen."
+        }
+      }
+    },
+    "error": {
+      "no_devices": "Välj minst en enhet.",
+      "sensor_required": "Reläer behöver en temperaturgivare i rummet.",
+      "entity_in_room": "{entity} styrs redan av {owner}. Varje enhet kan bara styras av ett rum.",
+      "entity_is_source": "{entity} är värmekällan för {owner}. Det kan inte också vara en enhet i ett rum.",
+      "entity_is_gt_heater": "{entity} är reläet till en Generic Thermostat som används av {owner}. Det går inte heller att kontrollera här.",
+      "room_sensor_is_outdoor": "{entity} är utetemperaturgivare för {owner}. Välj en givare i rummet.",
+      "boost_sensor_required": "Forcerad värmestyrning via rumsgivare behöver en temperaturgivare.",
+      "boost_temperature_only": "Forcerad värmestyrning via rumsgivare fungerar endast med kommandot Temperatur.",
+      "entity_is_circuit": "{entity} är ett värmekretsrelä för {owner}. Det kan inte samtidigt vara en rumsenhet eller tillhöra en annan värmekrets."
+    },
+    "abort": {
+      "reconfigure_successful": "Sparad."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Alternativ för Smart Heating Control",
+        "menu_options": {
+          "heating": "Uppvärmning av hela huset",
+          "presence": "Närvaro",
+          "calendar": "Arbetsdagar och kalender",
+          "weather": "Väder och uppvärmningssäsong",
+          "energy": "Energi",
+          "boiler": "Värmekälla och värmebehov",
+          "behavior": "Manuella ändringar, semester och gränser",
+          "alerts": "Varningar"
+        }
+      },
+      "presence": {
+        "title": "Närvaro",
+        "data": {
+          "persons": "Personer",
+          "home_rule": "Huset räknas som Hemma när",
+          "nearby_zones": "Zoner i närområdet",
+          "nearby_geometric": "Använd GPS-koordinater för närområdeszoner",
+          "departure_delay": "Fördröjning vid avresa",
+          "arrival_delay": "Fördröjning vid ankomst",
+          "presence_sensors": "Närvarosensorer",
+          "guest_expire_hours": "Avsluta gästläget efter",
+          "proximity_distance": "Avståndssensor från Proximity",
+          "proximity_direction": "Riktningssensor från Proximity",
+          "travel_time": "Restidssensorer"
+        },
+        "data_description": {
+          "persons": "Välj personer vars position avgör husets närvaroläge: Hemma, Närområde eller Borta. Lämna tomt om närvaro ska ignoreras. Då räknas huset alltid som Hemma och följer schemat.",
+          "home_rule": "”Minst en” passar de flesta hushåll. Med ”Alla” sänks uppvärmningen så fort någon går hemifrån.",
+          "nearby_zones": "Zoner som räknas till närvaroläget Närområde, till exempel din stad. Där används normalt ekonominivån. När alla är utanför hemmet och de valda zonerna gäller närvaroläget Borta och bortanivån. Lämna tomt om du bara vill skilja mellan Hemma och Borta.",
+          "nearby_geometric": "Använder GPS-koordinater för att räkna en person i en zon inom en närområdeszon som Närområde, till exempel på ett kontor i staden. Stäng av om personerna saknar GPS-position.",
+          "departure_delay": "Hur länge alla måste vara borta innan värmen sänks. Undviker att reagera på korta resor (handla, gå ut med hunden).",
+          "arrival_delay": "Ange vanligtvis 0 så att uppvärmningen återupptas när någon kommer hem. Höj värdet om GPS ibland rapporterar Hemma av misstag.",
+          "presence_sensors": "En aktiv sensor eller brytare gör att huset räknas som Hemma. Exempel är mmWave, rörelsesensorer och en brytare för personer utan telefon. Lämna tomt om alla använder Home Assistant-appen.",
+          "guest_expire_hours": "Gästläget håller huset i läget Hemma och stängs av efter så här många timmar. 0 innebär att du stänger av det manuellt.",
+          "proximity_distance": "Avståndssensor från integrationen Proximity för förvärmning på vägen hem. Använd helst också riktningssensorn. För flera personer väljer du sensorn som visar det kortaste avståndet. Lämna tomt om du inte använder Proximity.",
+          "proximity_direction": "Riktningssensor från Proximity. För flera personer väljer du färdriktningen för den närmaste personen. När sensorn är vald måste riktningen visa att personen är på väg hem för att förvärmningen ska starta. Det gäller även när restiden används.",
+          "travel_time": "Restid hem från exempelvis Waze eller Google Travel Time. Ange en sensor per person. Den kortaste restiden används, utom för personer som redan är hemma (omkring 0 minuter). Restiden visar avstånd i minuter. En person som stannar i närområdet kan därför hålla huset varmt. Proximity rekommenderas eftersom den även visar färdriktningen."
+        }
+      },
+      "calendar": {
+        "title": "Arbetsdagar och kalender",
+        "data": {
+          "workday_sensor": "Arbetsdagssensor",
+          "calendar": "Kalender",
+          "day_boundary": "Schemadagen börjar"
+        },
+        "data_description": {
+          "workday_sensor": "Sensor från integrationen Workday så att helgdagar följer helgprofilen. Utan sensorn räknas måndag–fredag som arbetsdagar.",
+          "calendar": "Valfritt. En kalenderhändelse vars titel är ett profilnamn (t.ex. home_office) eller en temperaturnivå (t.ex. away) aktiverar profilen eller nivån under händelsen. Lämna tomt om du inte använder en kalender.",
+          "day_boundary": "Standard är 00:00. Ändra vid exempelvis nattskift om natten ska tillhöra föregående schemadag."
+        }
+      },
+      "weather": {
+        "title": "Väder och uppvärmningssäsong",
+        "data": {
+          "outdoor_sensor": "Utetemperaturgivare",
+          "weather": "Väderenhet",
+          "cutoff_enabled": "Stäng av värmen när det är varmt ute",
+          "forecast_enabled": "Använd prognosen",
+          "season_mode": "Uppvärmningssäsong",
+          "compensation_enabled": "Utomhuskompensering",
+          "window_ignore_above": "Ignorera öppna fönster över temperaturgränsen"
+        },
+        "data_description": {
+          "outdoor_sensor": "Utetemperatur för gränsen för varmt ute, uppvärmningssäsongen och utomhuskompenseringen. Väderenhetens temperatur används om fältet lämnas tomt.",
+          "weather": "Används för väderprognosen, solvärmetillskottet och som utetemperatur om ingen utomhusgivare finns.",
+          "cutoff_enabled": "Stänger av uppvärmningen när den genomsnittliga utetemperaturen når gränsvärdet. Kräver en utetemperaturgivare eller en väderentitet.",
+          "forecast_enabled": "Använder medelvärdet för de kommande prognostimmarna. När uppvärmningen har stängts av på grund av den uppmätta medeltemperaturen kan den återupptas när prognosens medelvärde är högst avstängningsgränsen minus hysteresen. När uppvärmningen är igång stängs den av i förväg om prognosen når avstängningsgränsen. Den förblir av tills prognosen faller till gränsen minus hysteresen. Funktionen kräver en väderentitet med timprognos och att ”Stäng av värmen när det är varmt ute” är aktiverat.",
+          "season_mode": "'Alltid' om du byter säsong med sommarläget. \"Mellan datum\" eller \"Automatisk\" för att stoppa uppvärmningen utanför säsongen av sig själv. \"Automatisk\" behöver en utomhussensor eller en väderenhet.",
+          "compensation_enabled": "Höjer börvärdet något när det är mycket kallt ute och väggarna blir kallare. Kräver en utetemperaturgivare eller en väderentitet. Låt vara avstängt om rummen håller temperaturen bra.",
+          "window_ignore_above": "Öppna fönster sänker inte uppvärmningen när det är så här varmt ute. En utetemperaturgivare eller väderentitet krävs. Lämna tomt för att alltid reagera på öppna fönster."
+        }
+      },
+      "energy": {
+        "title": "Energi",
+        "data": {
+          "price_sensor": "Energiprissensor",
+          "pv_sensor": "Överskott av solel"
+        },
+        "data_description": {
+          "price_sensor": "Sensor för rörligt energipris. Lämna tomt om priset är fast.",
+          "pv_sensor": "Effekt som matas ut på elnätet (W). Används med elvärme eller värmepump."
+        }
+      },
+      "boiler": {
+        "title": "Värmekälla och värmebehov",
+        "data": {
+          "boiler_entity": "Värmekälla",
+          "secondary_source": "Sekundär värmekälla"
+        },
+        "data_description": {
+          "boiler_entity": "Välj pannan eller reläet som startar värmekällan om rummen saknar egen styrning av den, till exempel om de har radiatortermostater eller zonventiler. Integrationen startar värmekällan vid värmebehov och räknar inlärning och uppvärmningstid medan den är igång. Välj aldrig ett relä som redan används av Generic Thermostat. Om radiatortermostater används med en panna som startas av en termostat utanför Home Assistant blir inlärningen osäker. Optimerad start och optimerat stopp rekommenderas då inte. Lämna tomt för att använda systemet utan värmekälla. Du kan fortfarande välja kretsreläer för pannans zonventiler i nästa steg.",
+          "secondary_source": "Valfritt. Välj en sekundär värmekälla om en primär källa är vald. Den sekundära, till exempel en värmepump bredvid pannan, värmer samma rum och värmekretsar. Endast en värmekälla är aktiv åt gången. När den sekundära värmekällan används förblir den primära avstängd. Välj källa på kortet eller via husets värmekällentitet, manuellt, via en automation eller automatiskt enligt nästa stegs kriterium. Om den valda källan är otillgänglig används den andra. Lämna tomt om du bara har en värmekälla."
+        },
+        "description": "Gäller hus där rummen inte kan starta värmekällan själva, till exempel med radiatortermostater eller zonventiler. Integrationen startar värmekällan vid värmebehov. Vid inlärning och beräkning av uppvärmningstid räknas endast tiden då värmekällan är aktiv.\n\n⚠️ Om alla radiatorer har radiatortermostater måste vattnet kunna cirkulera genom en automatisk bypass, en intern bypass i pannan eller en radiator utan radiatortermostat. Radiatortermostaterna stänger vid börvärdet och värmekällan kan fortsätta tills minsta gångtid har nåtts."
+      },
+      "behavior": {
+        "title": "Manuella ändringar, semester och gränser",
+        "data": {
+          "override_mode": "Giltighet för manuella ändringar",
+          "override_scope": "Manuell ändring gäller för",
+          "vacation_preheat_hours": "Förvärmning före semesterns slut",
+          "auto_vacation_hours": "Aktivera semesterläge efter frånvaro",
+          "frost_temp": "Frostskydd",
+          "max_temp": "Högsta tillåtna temperatur",
+          "reevaluation_minutes": "Kontrollintervall"
+        },
+        "data_description": {
+          "override_mode": "Regeln gäller för varje manuell ändring. ”Bestämd tidsperiod” behåller ändringen så många timmar som anges i nästa steg. Med ”Till nästa omvärdering” upphör ändringen när schemat, närvaron, ett fönster eller läget ändras. Den regelbundna kontrollen avslutar inte ändringen.",
+          "override_scope": "”Endast aktuellt rum” passar de flesta hushåll. ”Hela huset” kopierar en manuell ändring till alla rum. Använd det alternativet endast om varje rum har egna ventiler.",
+          "vacation_preheat_hours": "Schemat återupptas så här många timmar före semesterns slut, så att huset är varmt när du kommer hem.",
+          "auto_vacation_hours": "Semesterläget aktiveras automatiskt när samtliga valda personer har varit utanför närområdet så här länge. Med 0 kan semesterläget bara aktiveras manuellt.",
+          "frost_temp": "Används med ett öppet fönster eller av-läge. Rum med Generic Thermostat använder i stället sin lägsta temperatur.",
+          "max_temp": "Den här integrationens temperaturnivåer, justeringar och manuella ändringar får aldrig överskrida temperaturen.",
+          "reevaluation_minutes": "Kontrollerar regelbundet att enheten fortfarande följer beslutet och skickar kommandot igen vid behov. Ändringar tillämpas direkt. Ett intervall på 5–15 minuter brukar passa."
+        }
+      },
+      "alerts": {
+        "title": "Varningar",
+        "data": {
+          "notify_critical": "Mottagare av viktiga varningar",
+          "notify_warning": "Mottagare av varningar",
+          "notify_info": "Mottagare av information",
+          "notify_resolved": "Meddela när en varning upphör",
+          "quiet_start": "Tysta timmar börjar",
+          "quiet_end": "Tysta timmar slutar",
+          "pause_remind_hours": "Påminn vid paus längre än",
+          "alert_window_minutes": "Varna vid öppet fönster längre än",
+          "alert_unavailable_minutes": "Varna vid otillgänglig enhet längre än",
+          "alert_silent_hours": "Varna när temperaturvärden uteblir i",
+          "alert_no_effect_hours": "Varna vid utebliven värmeeffekt efter",
+          "battery_threshold": "Varna vid batterinivå under",
+          "verify_commands": "Verifiera kommandon",
+          "room_diff_alert": "Varna vid temperaturunderskott över"
+        },
+        "data_description": {
+          "notify_critical": "Skickas direkt, även under tysta timmar, när uppvärmningen uteblir för att värmekällan eller en termostat är otillgänglig. Välj telefoner (notify.mobile_app_...) eller andra aviseringstjänster. För e-post anger du adresserna efter tjänsten, till exempel notify.me_gmail_com: ana@example.com, ion@example.com (Google Mail kräver dem). Lämna tomt för aviseringar i Home Assistant.",
+          "notify_warning": "Något som behöver uppmärksammas, till exempel ett öppet fönster, låg batterinivå, en givare som inte fungerar, frostskydd i ett rum, att uppvärmningen fortfarande är pausad, ett rum som är kallare än de andra eller en inställning som inte fungerar. Ange e-postadresser efter tjänsten enligt exemplet ovan. Lämna tomt för aviseringar i Home Assistant.",
+          "notify_info": "Meddelar till exempel när uppvärmningssäsongen börjar eller slutar, en planerad semester börjar, huset förvärms inför hemkomsten, automatisk semester börjar eller slutar eller gästläget upphör automatiskt. Lämna tomt om du inte vill ha sådana aviseringar.",
+          "notify_resolved": "Meddelar de valda mottagarna när vissa varningar upphör, till exempel när en enhet fungerar igen, ett fönster stängs eller ett batteri har bytts ut. För mobiltjänster av typen notify.mobile_app_* ersätter det nya meddelandet varningen.",
+          "quiet_start": "Från denna tidpunkt skickas endast de viktiga varningarna; de andra väntar tills de tysta timmarna tar slut och skickas bara om de fortfarande gäller. Lämna båda tomma för inga tysta timmar.",
+          "quiet_end": "De tysta timmarna slutar vid den här tiden, vid behov nästa morgon.",
+          "pause_remind_hours": "Skickar en varning när uppvärmningen har varit pausad så här länge och sedan en gång om dagen om den fortfarande är pausad. 0 innebär att inga påminnelser skickas.",
+          "alert_window_minutes": "Varnar när ett fönster står öppet så länge medan uppvärmning behövs.",
+          "alert_unavailable_minutes": "Varning när en termostat eller givare är otillgänglig så länge.",
+          "alert_silent_hours": "Varnar när en temperaturgivare fortfarande är tillgänglig men inte har rapporterat något värde, inte ens ett oförändrat värde, på så här länge. Ett tomt batteri eller förlorad signal kan göra att det senaste värdet ligger kvar. Givaren används igen när den rapporterar. Under tiden används övriga givare, annars termostaten och i sista hand ekonominivån. 0 stänger av funktionen. Öka tiden för givare som bara rapporterar vid temperaturändringar och för mall- eller gruppsensorer som bara uppdateras när en av de underliggande givarna ändras.",
+          "alert_no_effect_hours": "Varnar när rummet har värmts så här länge, ligger tydligt under börvärdet och temperaturen stiger betydligt långsammare än den inlärda modellen förväntar sig. Det kan bero på en ventil som fastnat, en värmekälla som inte startar eller ett öppet fönster utan sensor. Varningen kräver att rummet har lärt sig sin modell. Annars går det exempelvis inte att skilja långsam golvvärme från ett fel. 0 stänger av funktionen.",
+          "battery_threshold": "Varnar när batterinivån i en rumsenhet, till exempel en radiatortermostat eller sensor, sjunker under gränsen.",
+          "verify_commands": "Kontrollerar efter 2 minuter att enheten accepterade kommandot, försöker igen en gång och varnar sedan. Stäng endast av om en enhet rapporterar sitt tillstånd långsamt.",
+          "room_diff_alert": "Varnar när rumstemperaturen förblir mer än det angivna värdet under rummets börvärde medan andra rum är varma. Det kan bero på en ventil som fastnat eller ett öppet fönster. 0 stänger av funktionen. Inställningen är bara användbar med flera rum."
+        }
+      },
+      "heating": {
+        "title": "Uppvärmning av hela huset",
+        "data": {
+          "source": "Värms av"
+        },
+        "description": "Välj termostaten eller reläet som värmer hela huset. Enheten blir zonen {zone} och använder husets inställningar. Om rummen har separat uppvärmning, till exempel radiatortermostater, element eller luftkonditionering, välj ”Varje rum värms separat” och lägg till rummen med ”Lägg till rum”.",
+        "data_description": {
+          "source": "Välj en Generic Thermostat, en annan termostat (Nest, Tado, Hive …) eller ett relä som startar pannan. Om uppvärmningen sker separat via radiatortermostater, radiatorventiler, elelement, luftkonditionering eller golvvärmezoner väljer du ”Varje rum värms separat”. Lägg då till varje rum med dess egen enhet. För radiatortermostater väljer du pannans relä eller termostaten som startar pannan som värmekälla."
+        }
+      },
+      "heating_devices": {
+        "title": "Enheter",
+        "data": {
+          "climates": "Termostater",
+          "switches": "Strömbrytare (reläer)",
+          "command_mode": "Kommando",
+          "trv_boost": "Forcerad värmestyrning via rumsgivare"
+        },
+        "data_description": {
+          "climates": "Termostaten som styr pannan, t.ex. Generic Thermostat-entiteten (climate.climate).",
+          "switches": "Endast när ett relä värmer huset direkt, utan termostat.",
+          "command_mode": "Endast för andra termostater än Generic Thermostat. Se rumsinställningarna för skillnaden.",
+          "trv_boost": "När husets rumsgivare visar ett värmebehov enligt hysteresen får termostaten eller radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur). Då fortsätter de att värma tills huset är varmt. Annars får de börvärdet. Detta är användbart om enheten mäter på en plats som är för varm eller kall, som en termostat i hallen eller en radiatortermostat intill radiatorn. Funktionen kräver en temperaturgivare och kommandot Temperatur. Alternativet ”Starta och stoppa värmekällan med dess börvärde” gäller i stället en termostat som bara startar pannan för rum med egna radiatortermostater. Välj då ”Varje rum värms separat” och välj termostaten som värmekälla."
+        }
+      },
+      "heating_on_off": {
+        "title": "På/av-styrning",
+        "data": {
+          "temperature_sensors": "Temperaturgivare",
+          "hysteresis": "Hysteres",
+          "min_on_minutes": "Minsta gångtid",
+          "min_off_minutes": "Minsta avstängningstid",
+          "inertia_control": "Använd den inlärda termiska trögheten"
+        },
+        "description": "Integrationen slår på och av uppvärmningen runt börvärdet.",
+        "data_description": {
+          "temperature_sensors": "Rumsgivare ersätter termostatens givare, vilket ger bättre mätning om termostaten sitter nära en värmekälla. Lämna tomt för att använda termostatens givare. Reläer kräver en separat givare.",
+          "hysteresis": "Uppvärmningen startar under börvärdet minus det här värdet och stannar över börvärdet plus värdet.",
+          "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
+          "min_off_minutes": "Minsta avstängningstid mellan två starter.",
+          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termostat",
+        "data": {
+          "hysteresis": "Hysteres"
+        },
+        "description": "Termostaten håller temperaturen. Integrationen skickar temperaturnivån eller temperaturen.",
+        "data_description": {
+          "hysteresis": "Termostaten rapporterar inte att den värmer (hvac_action saknas). Precis som ett relä räknas den som aktiv från att temperaturen ligger så här långt under börvärdet tills den ligger så här långt över. Det används för värmebehov, pannstyrning, uppvärmningstid och inlärning samt som komfortmarginal för optimerat stopp."
+        }
+      },
+      "presence_details": {
+        "title": "Förvärmning på väg hem",
+        "data": {
+          "arrival_distance": "Avstånd för förvärmning",
+          "arrival_minutes": "Förvärm inom restiden"
+        },
+        "data_description": {
+          "arrival_distance": "Med avståndssensorn kan förvärmningen starta när avståndet hem är högst det här värdet. Om en riktningssensor har konfigurerats måste den också visa att personen är på väg hem.",
+          "arrival_minutes": "Med restidssensorn kan förvärmningen starta när restiden hem är högst så här många minuter. Om en riktningssensor har konfigurerats måste den också visa att personen är på väg hem."
+        }
+      },
+      "weather_details": {
+        "title": "Gränser för väder och uppvärmningssäsong",
+        "data": {
+          "cutoff_temp": "Avstängningstemperatur utomhus",
+          "cutoff_hysteresis": "Hysteres för avstängning",
+          "cutoff_avg_hours": "Beräkna medelvärdet över",
+          "forecast_hours": "Prognostimmar",
+          "season_start": "Säsongsstart (MM-DD)",
+          "season_end": "Säsongsslut (MM-DD)",
+          "season_days": "Automatisk uppvärmningssäsong: dagar i följd",
+          "season_temp": "Temperaturgräns för automatisk uppvärmningssäsong",
+          "compensation_below": "Kompensera under",
+          "compensation_offset": "Utomhuskompensering"
+        },
+        "data_description": {
+          "cutoff_temp": "Uppvärmningen stannar när utomhusmedeltemperaturen når eller överskrider gränsen.",
+          "cutoff_hysteresis": "Uppvärmningen startar igen när utetemperaturen är högst avstängningsgränsen minus det här värdet. Det förhindrar täta växlingar runt gränsen. Samma gräns används för prognosens medelvärde.",
+          "cutoff_avg_hours": "Avstängningen utgår från de senaste timmarnas medeltemperatur så att en solig eftermiddag inte stoppar uppvärmningen.",
+          "forecast_hours": "Hur många prognostimmar som ingår i medelvärdet. Varje prognosvärde gäller sin timme. Fram till nästa prognostimme används den uppmätta temperaturen. Fler timmar stänger av uppvärmningen tidigare inför en varm period.",
+          "season_start": "Säsongens första dag: månad och dag, t.ex. 10-15.",
+          "season_end": "Säsongens sista dag: månad och dag, t.ex. 04-15.",
+          "season_days": "Dagar i rad under (eller över) tröskeln innan säsongen börjar (eller slutar).",
+          "season_temp": "Daglig genomsnittlig utomhustemperatur som startar eller avslutar säsongen.",
+          "compensation_below": "Utetemperatur under vilken kompensationen läggs till.",
+          "compensation_offset": "Antal grader som läggs till börvärdet (t.ex. 0,5)."
+        }
+      },
+      "energy_details": {
+        "title": "Gränsvärden för energi",
+        "data": {
+          "price_high": "Högt pris från",
+          "price_high_offset": "Justering vid högt pris",
+          "price_low": "Lågt pris upp till",
+          "price_low_offset": "Justering vid lågt pris",
+          "pv_threshold": "Justera vid överskott från",
+          "pv_offset": "Justering med överskott"
+        },
+        "data_description": {
+          "price_high": "Vid eller över detta pris tillämpas högprisjusteringen.",
+          "price_high_offset": "Vanligtvis negativ, t.ex. -1° medan energi är dyrt.",
+          "price_low": "Vid eller under detta pris tillämpas lågprisjusteringen.",
+          "price_low_offset": "Vanligtvis positiv, t.ex. +1° medan energin är billig (elvärme, värmepump).",
+          "pv_threshold": "Överskott från vilket justeringen tillämpas.",
+          "pv_offset": "Grader läggs till när det finns överskott (t.ex. +1)."
+        }
+      },
+      "boiler_details": {
+        "title": "Värmekälla",
+        "data": {
+          "boiler_min_rooms": "Antal rum som krävs för att starta värmekällan",
+          "boiler_min_on": "Värmekällans minsta gångtid",
+          "boiler_min_off": "Värmekällans minsta avstängningstid",
+          "keep_last_open": "Håll sista radiatortermostaten öppen",
+          "circuits": "Reläer för värmekretsar",
+          "boiler_boost": "Starta och stoppa värmekällan med dess börvärde",
+          "boiler_idle_temp": "Värmekällans temperatur i viloläge",
+          "source_criterion": "Automatiskt val av värmekälla"
+        },
+        "data_description": {
+          "boiler_min_rooms": "Hur många rum måste begära värme för att starta den. 1 = valfritt rum. Sekundära rum (Kan starta husets värmekälla av) räknas inte.",
+          "boiler_min_on": "Minsta gångtid begränsar korta driftcykler. 0 (standard) innebär att värmekällan stannar när inget rum har värmebehov. Längre gångtid kräver bypass eller en radiator utan radiatortermostat.",
+          "boiler_min_off": "Minsta paus mellan starterna.",
+          "keep_last_open": "När värmebehovet upphör hålls radiatortermostaterna i det sista rummet som behövde värme öppna. De får rummets maxtemperatur eller lämnas på, så att restvärmen i värmekällan och rören kan cirkulera som genom en bypass. Ventilerna slipper då öppna och stänga igen under natten. Det upphör när något rum behöver värme eller en regel med högre prioritet tar över, till exempel öppet fönster, manuell ändring, paus, husets läge eller varmt ute. Rummet har inget värmebehov under tiden, men kan bli varmare än börvärdet. Tiden ingår inte i inlärningen. Av som standard.",
+          "circuits": "Gäller en panna med flera värmekretsar, till exempel golvvärme och radiatorer, där varje krets har ett eget pump- eller zonventilsrelä. Välj sedan krets för varje rum som använder värmekällan. Vid värmebehov slås kretsreläet på före pannan. När inget rum behöver värme stannar pannan före reläet. Pannan startar inte för ett rum vars värmekrets är avstängd. Lämna tomt om inga värmekretsar används.",
+          "boiler_boost": "En termostat som används som värmekälla (t.ex. Hive, Nest, Tado eller Generic Thermostat) startar pannan utifrån sitt eget börvärde och sin egen givare. Med alternativet på (standard) behåller termostaten värmeläget. Den får husets maxtemperatur för att starta och temperaturen i viloläge för att stanna. Vilotemperaturen är som standard husets frostskyddstemperatur och skyddar även om Home Assistant stannar. Ett manuellt inställt börvärde ersätts. Med alternativet av växlar bara termostatens läge (värme eller av). En termostat utan börvärde styrs alltid via läget. ”Forcerad värmestyrning via rumsgivare” gäller i stället en termostat som värmer hela huset själv.",
+          "boiler_idle_temp": "Gäller när ”Starta och stoppa värmekällan med dess börvärde” är på. Värdet skickas till termostaten när inget rum har värmebehov. Lämna tomt för husets frostskyddstemperatur så att pannan förblir avstängd. Med ett högre värde, till exempel 17,5 °C, kan termostaten hålla temperaturen i sitt eget område med sin egen givare. Det är användbart om den även värmer radiatorer utan radiatortermostat. Värdet måste vara lägre än husets maxtemperatur.",
+          "source_criterion": "I läget Automatisk kan den sekundära värmekällan väljas vid överskott av solel, kyla, lågt elpris eller när en vald på/av-entitet är på. Gränserna för överskott och lågt pris finns under Energi. Temperaturgränsen anges i nästa steg. Bara alternativ som huset har konfigurerats för visas. Med Ingen (standard) väljer du värmekälla manuellt eller via en automation. Vid överskott av solel bör du använda panelernas produktion eller ett överskottsvärde som räknar in värmepumpens effekt. En exportgivare sjunker när värmepumpen startar, vilket kan få källorna att växla fram och tillbaka."
+        }
+      },
+      "boiler_circuits": {
+        "title": "Värmekretsar",
+        "data": {
+          "circuits": "Reläer för värmekretsar"
+        },
+        "data_description": {
+          "circuits": "Välj reläerna för värmekretsarnas zonventiler eller pumpar, till exempel ett per våning. Välj sedan krets i varje rums inställningar. Reläet är på medan något rum i värmekretsen har värmebehov. Lämna tomt om inga värmekretsar används."
+        },
+        "description": "Gäller zonventiler som själva startar pannan när de öppnar, till exempel en ventil per våning. Integrationen öppnar värmekretsens ventil när något av dess rum har värmebehov och stänger den när inget rum behöver värme. Pannan följer ventilernas läge."
+      },
+      "behavior_details": {
+        "title": "Manuella ändringar",
+        "data": {
+          "override_hours": "Giltighetstid"
+        },
+        "data_description": {
+          "override_hours": "Hur länge en manuell ändring gäller."
+        }
+      },
+      "heating_boost": {
+        "title": "Forcerad värmestyrning via rumsgivare",
+        "description": "När huset har värmebehov får termostaten eller radiatortermostaterna temperaturen nedan. Annars får de börvärdet. Rumsgivarna registrerar värmebehov från börvärdet minus hysteres till börvärdet plus hysteres.",
+        "data": {
+          "temperature_sensors": "Temperaturgivare",
+          "trv_boost_temperature": "Temperatur vid uppvärmning",
+          "hysteresis": "Hysteres",
+          "inertia_control": "Använd den inlärda termiska trögheten"
+        },
+        "data_description": {
+          "temperature_sensors": "Rumsgivarna avgör värmebehovet i stället för givarna i termostaten eller radiatortermostaterna.",
+          "trv_boost_temperature": "Skickas till termostaten eller radiatortermostaterna när huset har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och enhetens maxtemperaturer. Lämna tomt för husets maxtemperatur.",
+          "hysteresis": "Rumsgivarna anger värmebehov under börvärdet minus det här värdet och avslutar det över börvärdet plus värdet.",
+          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå hysteresens övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Hysteresgränserna gäller fortfarande. När funktionen är avstängd styr enbart hysteresen."
+        }
+      },
+      "boiler_source": {
+        "title": "Automatiskt val av värmekälla",
+        "description": "Värmekällan byts först när villkoret har varit stabilt under växlingstiden.",
+        "data": {
+          "source_criterion_entity": "Entitet som styr valet",
+          "source_cold_below": "Använd sekundär värmekälla under",
+          "source_switch_minutes": "Växlingstid"
+        },
+        "data_description": {
+          "source_criterion_entity": "På väljer den sekundära värmekällan och av väljer den primära. Använd exempelvis en binär mallsensor eller en hjälpare av typen Växla.",
+          "source_cold_below": "Utetemperatur under vilken den sekundära värmekällan används, till exempel pannan när den primära värmepumpen inte längre räcker till.",
+          "source_switch_minutes": "Hur länge det nya tillståndet måste gälla innan värmekällan byts (standard 15 min). Det hindrar täta växlingar vid till exempel moln eller korta prisändringar. Med 0 eller vid manuellt val sker växlingen direkt."
+        }
+      }
+    },
+    "error": {
+      "invalid_month_day": "Använd formatet MM-DD, t.ex. 10-15.",
+      "no_devices": "Välj minst en enhet.",
+      "sensor_required": "Reläer behöver en temperaturgivare i rummet.",
+      "outdoor_required": "Behöver en utomhustemperatursensor eller en väderenhet (ovan).",
+      "weather_required": "Prognosen behöver en väderenhet (ovan).",
+      "cutoff_required": "Aktivera ”Stäng av värmen när det är varmt ute” för att använda väderprognosen.",
+      "entity_in_room": "{entity} styrs redan av {owner}. Varje enhet kan bara styras av ett rum.",
+      "entity_is_source": "{entity} är värmekällan för {owner}. Det kan inte också vara en enhet i ett rum.",
+      "entity_is_gt_heater": "{entity} är reläet till en Generic Thermostat som används av {owner}. Det går inte heller att kontrollera här.",
+      "outdoor_is_room_sensor": "{entity} är temperaturgivare för {owner}. Välj en annan givare för utetemperaturen.",
+      "room_sensor_is_outdoor": "{entity} är utetemperaturgivare för {owner}. Välj en givare i rummet.",
+      "boost_sensor_required": "Forcerad värmestyrning via rumsgivare behöver en temperaturgivare.",
+      "boost_temperature_only": "Forcerad värmestyrning via rumsgivare fungerar endast med kommandot Temperatur.",
+      "invalid_recipient": "”{recipient}” kan inte användas: skriv en aviseringstjänst (notify.name), eventuellt följt av e-postadresser, t.ex. notify.me_gmail_com: ana@example.com, ion@example.com.",
+      "idle_not_below_max": "Temperaturen i viloläge måste vara lägre än husets maxtemperatur.",
+      "entity_is_circuit": "{entity} är ett värmekretsrelä för {owner}. Det kan inte samtidigt vara en rumsenhet eller tillhöra en annan värmekrets.",
+      "circuit_is_source": "Värmekällan kan inte också vara ett kretsrelä.",
+      "secondary_without_primary": "Den sekundära källan behöver en värmekälla.",
+      "secondary_is_primary": "Den sekundära källan måste vara en annan enhet än värmekällan.",
+      "criterion_is_source": "Kriteriet kan inte vara en av värmekällorna."
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Rum",
+      "initiate_flow": {
+        "user": "Lägg till rum",
+        "reconfigure": "Konfigurera om rummet"
+      },
+      "step": {
+        "basics": {
+          "title": "Rum",
+          "data": {
+            "name": "Namn",
+            "area": "Område",
+            "source": "Värms av"
+          },
+          "data_description": {
+            "name": "Visas på enheterna och på kortet.",
+            "area": "Valfritt. Kopplar rummet till ett område i Home Assistant.",
+            "source": "Generic Thermostat behåller sina förinställningar och temperaturer. Integrationen väljer bara förinställning. För andra termostater och radiatortermostater väljer du kommandot i nästa steg. Reläer slås på och av av integrationen."
+          }
+        },
+        "devices": {
+          "title": "Enheter",
+          "data": {
+            "climates": "Termostater",
+            "switches": "Strömbrytare (reläer)",
+            "command_mode": "Kommando",
+            "trv_boost": "Forcerad värmestyrning via rumsgivare",
+            "use_house_source": "Använder husets värmekälla"
+          },
+          "data_description": {
+            "climates": "Termostaterna i rummet. Om du väljer flera får alla samma kommando.",
+            "switches": "Reläerna som värmer detta rum.",
+            "command_mode": "Temperatur: integrationen skickar temperaturnivåns börvärde, vilket passar de flesta radiatortermostater. En radiatortermostat i auto (eget schema) växlas till värmeläge. Förinställning: varje temperaturnivå använder en förinställning och dess temperatur i termostaten. På/av: integrationen reglerar temperaturen genom att slå på och av termostaten.",
+            "trv_boost": "När rummet har värmebehov får radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur), så att de förblir öppna tills rummet är varmt. Annars får de börvärdet. Värmebehovet avgörs av rumsgivaren med hänsyn till hysteresen. Funktionen kräver en rumsgivare och kommandot Temperatur.",
+            "use_house_source": "På: rummet värms av husets värmekälla, till exempel via radiatorer kopplade till pannan. Vid värmebehov startar rummet pannan, om du inte gör rummet sekundärt i nästa steg. Rummet värms bara medan pannan är igång. Av: rummet använder sin egen värmekälla, till exempel elelement, värmepump eller luftkonditionering, och startar inte pannan."
+          }
+        },
+        "house_source": {
+          "title": "Husets värmekälla",
+          "data": {
+            "starts_house_source": "Kan starta husets värmekälla",
+            "circuit": "Värmekrets",
+            "top_up": "Stödvärme vid panndrift"
+          },
+          "data_description": {
+            "starts_house_source": "På (standard): rummet kan starta husets värmekälla vid värmebehov. Av: rummet är sekundärt. När temperaturen ligger under börvärdet öppnas radiatortermostater, ventiler eller reläer, men rummet får bara värme när pannan redan går för ett annat rum. Det passar till exempel en inglasad balkong, ett gästrum, en hall eller ett förråd. Vid milt väder kan pannan gå så lite att rummet ligger under börvärdet i flera timmar. Frostskyddet får fortfarande starta pannan. Rummet räknas inte in i minsta antalet rum som krävs för att starta värmekällan.",
+            "circuit": "Välj rummets värmekrets bland husets kretsar. Pumpens eller zonventilens relä slås på före pannan när rummet har värmebehov och slås av efter pannan när inget rum i kretsen längre behöver värme. Lämna tomt om rummet saknar värmekrets.",
+            "top_up": "Av som standard. Med funktionen på öppnas rummets radiatortermostat eller relä när pannan redan går för andra rum och rumstemperaturen ligger under börvärdet men inom hysteresen (0,3 °C som standard). Rummet kan då nå börvärdet utan att pannan behöver starta på nytt. Rummet startar eller håller inte igång pannan och räknas inte in i kravet på antal rum. Om rummet tillhör en värmekrets måste den redan vara öppen. Funktionen används inte vid manuell ändring, öppet fönster, paus eller optimerat stopp. Sekundära rum kan på så sätt ta vara på värme när pannan går för andra rum i stället för att förbli under börvärdet till nästa start."
+          }
+        },
+        "room_circuit": {
+          "title": "Värmekrets",
+          "data": {
+            "circuit": "Värmekrets"
+          },
+          "data_description": {
+            "circuit": "Välj rummets värmekrets bland husets kretsar. Reläet till zonventilen eller pumpen slås på när rummet har värmebehov och stängs av när inget rum i kretsen behöver värme. Lämna tomt om rummet saknar värmekrets."
+          }
+        },
+        "control_on_off": {
+          "title": "På/av-styrning",
+          "description": "Integrationen slår på och av uppvärmningen runt börvärdet.",
+          "data": {
+            "hysteresis": "Hysteres",
+            "min_on_minutes": "Minsta gångtid",
+            "min_off_minutes": "Minsta avstängningstid",
+            "inertia_control": "Använd den inlärda termiska trögheten"
+          },
+          "data_description": {
+            "hysteresis": "Uppvärmningen startar under börvärdet minus det här värdet och stannar över börvärdet plus värdet.",
+            "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
+            "min_off_minutes": "Minsta avstängningstid mellan två starter.",
+            "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen."
+          }
+        },
+        "control_thermostat": {
+          "title": "Termostat",
+          "description": "Termostaten håller temperaturen. Integrationen skickar temperaturnivån eller temperaturen.",
+          "data": {
+            "hysteresis": "Hysteres"
+          },
+          "data_description": {
+            "hysteresis": "Termostaten rapporterar inte att den värmer (hvac_action saknas). Precis som ett relä räknas den som aktiv från att temperaturen ligger så här långt under börvärdet tills den ligger så här långt över. Det används för värmebehov, pannstyrning, uppvärmningstid och inlärning samt som komfortmarginal för optimerat stopp."
+          }
+        },
+        "levels": {
+          "title": "Temperaturnivåer",
+          "data": {
+            "nearby_mode": "När ingen är hemma och någon är i närområdet",
+            "nearby_not_above_schedule": "Använd högst schemats temperatur",
+            "name_home": "Namn på temperaturnivån home",
+            "name_sleep": "Namn på temperaturnivån sleep",
+            "name_eco": "Namn på temperaturnivån eco",
+            "name_away": "Namn på temperaturnivån away",
+            "name_comfort": "Namn på temperaturnivån comfort",
+            "name_activity": "Namn på temperaturnivån activity",
+            "device_home": "Termostatens förinställning för home",
+            "device_sleep": "Termostatens förinställning för sleep",
+            "device_eco": "Termostatens förinställning för eco",
+            "device_away": "Termostatens förinställning för away",
+            "device_comfort": "Termostatens förinställning för comfort",
+            "device_activity": "Termostatens förinställning för activity",
+            "temp_home": "Temperatur för home",
+            "temp_sleep": "Temperatur för sleep",
+            "temp_eco": "Temperatur för eco",
+            "temp_away": "Temperatur för away",
+            "temp_comfort": "Temperatur för comfort",
+            "temp_activity": "Temperatur för activity"
+          },
+          "description": "Temperaturnivåerna har fasta roller: home (Hemma), sleep (Natt), eco (Ekonomi, för närområdet), away (Borta, utanför närområdet eller vid semester), comfort (Komfort) och activity (Aktivitet).",
+          "data_description": {
+            "nearby_mode": "Ekonominivån: använder börvärdet för Ekonomi. Fast temperatur: välj temperatur i nästa steg. Med Generic Thermostat används då ingen förinställning.",
+            "nearby_not_above_schedule": "På: om schemat anger en lägre temperatur än inställningen för närområdet används schemat. Då blir det till exempel inte varmare för att någon är i stan än när någon är hemma på natten. Av: inställningen för närområdet gäller.",
+            "name_home": "Namn som används för temperaturnivån i schemat och på kortet. Behåll standardnamnet om du inte behöver ett eget.",
+            "name_sleep": "Namn som används för temperaturnivån i schemat och på kortet. Behåll standardnamnet om du inte behöver ett eget.",
+            "name_eco": "Namn som används för temperaturnivån i schemat och på kortet. Behåll standardnamnet om du inte behöver ett eget.",
+            "name_away": "Namn som används för temperaturnivån i schemat och på kortet. Behåll standardnamnet om du inte behöver ett eget.",
+            "name_comfort": "Namn som används för temperaturnivån i schemat och på kortet. Behåll standardnamnet om du inte behöver ett eget.",
+            "name_activity": "Namn som används för temperaturnivån i schemat och på kortet. Behåll standardnamnet om du inte behöver ett eget.",
+            "device_home": "Välj termostatens förinställning för temperaturnivån (hittade förinställningar: {presets}). Termostaten håller temperaturen för den valda förinställningen. Lämna tomt om termostaten saknar en passande förinställning. Då skickas temperaturen som du anger nedan. Den visas även om termostaten inte rapporterar förinställningens temperatur.",
+            "device_sleep": "Välj termostatens förinställning för temperaturnivån (hittade förinställningar: {presets}). Termostaten håller temperaturen för den valda förinställningen. Lämna tomt om termostaten saknar en passande förinställning. Då skickas temperaturen som du anger nedan. Den visas även om termostaten inte rapporterar förinställningens temperatur.",
+            "device_eco": "Välj termostatens förinställning för temperaturnivån (hittade förinställningar: {presets}). Termostaten håller temperaturen för den valda förinställningen. Lämna tomt om termostaten saknar en passande förinställning. Då skickas temperaturen som du anger nedan. Den visas även om termostaten inte rapporterar förinställningens temperatur.",
+            "device_away": "Välj termostatens förinställning för temperaturnivån (hittade förinställningar: {presets}). Termostaten håller temperaturen för den valda förinställningen. Lämna tomt om termostaten saknar en passande förinställning. Då skickas temperaturen som du anger nedan. Den visas även om termostaten inte rapporterar förinställningens temperatur.",
+            "device_comfort": "Välj termostatens förinställning för temperaturnivån (hittade förinställningar: {presets}). Termostaten håller temperaturen för den valda förinställningen. Lämna tomt om termostaten saknar en passande förinställning. Då skickas temperaturen som du anger nedan. Den visas även om termostaten inte rapporterar förinställningens temperatur.",
+            "device_activity": "Välj termostatens förinställning för temperaturnivån (hittade förinställningar: {presets}). Termostaten håller temperaturen för den valda förinställningen. Lämna tomt om termostaten saknar en passande förinställning. Då skickas temperaturen som du anger nedan. Den visas även om termostaten inte rapporterar förinställningens temperatur.",
+            "temp_home": "Temperaturnivåns börvärde. Du kan ändra det på kortet.",
+            "temp_sleep": "Temperaturnivåns börvärde. Du kan ändra det på kortet.",
+            "temp_eco": "Temperaturnivåns börvärde. Du kan ändra det på kortet.",
+            "temp_away": "Temperaturnivåns börvärde. Du kan ändra det på kortet.",
+            "temp_comfort": "Temperaturnivåns börvärde. Du kan ändra det på kortet.",
+            "temp_activity": "Temperaturnivåns börvärde. Du kan ändra det på kortet."
+          }
+        },
+        "sensors": {
+          "title": "Sensorer",
+          "data": {
+            "temperature_sensors": "Temperaturgivare",
+            "calibration_mode": "Kalibrering av radiatortermostat",
+            "occupancy_sensors": "Närvarosensorer",
+            "humidity_sensor": "Fuktsensor"
+          },
+          "data_description": {
+            "temperature_sensors": "Rumsgivare ersätter termostatens givare, vilket ger bättre mätning om termostaten sitter nära en värmekälla. Lämna tomt för att använda termostatens givare. Reläer kräver en separat givare.",
+            "calibration_mode": "Kräver en rumstemperaturgivare ovan. Med Korrigeringsvärde justeras radiatortermostatens givare. Med Extern temperatur skickas rumstemperaturen till radiatortermostaten om den stöder det. Välj annars Av.",
+            "occupancy_sensors": "Rörelse- eller närvarosensorer i rummet. Om rummet står tomt en tid används ekonominivån även när någon är hemma. Lämna tomt om rummet bara ska följa schemat.",
+            "humidity_sensor": "Används för att bedöma mögelrisk. Luftfuktigheten i rummet och utetemperaturen används för att beräkna luftfuktigheten vid den kallaste väggen. Båda mätvärdena krävs för att en varning ska kunna skickas."
+          }
+        },
+        "sensors_gt": {
+          "title": "Sensorer",
+          "description": "En Generic Thermostat håller temperaturen med sensorn i sin egen konfiguration, så integrationen använder den också. För att använda en annan sensor, ändra den i Generic Thermostat-inställningarna.",
+          "data": {
+            "occupancy_sensors": "Närvarosensorer",
+            "humidity_sensor": "Fuktsensor"
+          },
+          "data_description": {
+            "occupancy_sensors": "Rörelse- eller närvarosensorer i rummet. Om rummet står tomt en tid används ekonominivån även när någon är hemma. Lämna tomt om rummet bara ska följa schemat.",
+            "humidity_sensor": "Används för att bedöma mögelrisk. Luftfuktigheten i rummet och utetemperaturen används för att beräkna luftfuktigheten vid den kallaste väggen. Båda mätvärdena krävs för att en varning ska kunna skickas."
+          }
+        },
+        "windows": {
+          "title": "Fönster och dörrar",
+          "data": {
+            "window_sensors": "Fönstersensorer",
+            "linked_window_sensors": "Fönster i andra rum",
+            "window_drop_detect": "Identifiera öppna fönster vid temperaturfall",
+            "other_heat": "Andra enheter som värmer rummet"
+          },
+          "data_description": {
+            "window_sensors": "Sensorer för fönster och dörrar i rummet. Lämna tomt om inga finns. Då kan du använda detektering av temperaturfall nedan.",
+            "linked_window_sensors": "Fönster eller dörrar i andra rum som också kyler det här rummet, till exempel vardagsrummets balkongdörr om den kyler hallen.",
+            "window_drop_detect": "Ett snabbt temperaturfall räknas som ett öppet fönster i 15 minuter. Det är användbart i rum utan fönstersensorer.",
+            "other_heat": "Välj andra enheter som du själv använder för att värma rummet, till exempel en fast luftkonditionering med separat ute- och innedel. När en sådan enhet värmer, i värmeläge eller i auto när den rapporterar aktiv uppvärmning, gör rummets egna enheter uppehåll. Frostskydd gäller som vid öppet fönster och inlärningen pausas. SHC läser bara de här enheternas tillstånd. Välj enheter som inte redan styrs av rummet."
+          }
+        },
+        "schedule": {
+          "title": "Schema",
+          "data": {
+            "schedule_source": "Schemakälla",
+            "optimal_start": "Optimerad start",
+            "optimal_stop": "Optimerat stopp"
+          },
+          "data_description": {
+            "schedule_source": "Internt schema: ange det här eller redigera det på kortet. Hjälparen Schema i Home Assistant: växlar mellan två temperaturnivåer.",
+            "optimal_start": "Startar uppvärmningen i förväg så att nästa temperaturnivå nås i tid. Det tar några dagar att lära in uppvärmningshastigheten.",
+            "optimal_stop": "Sänker börvärdet inför nästa, svalare temperaturnivå så tidigt som rummet kan svalna inom komfortmarginalen för den aktuella nivån. Hur snabbt rummet svalnar lärs in under perioder utan värmebehov. Inställningen visas när en utetemperaturgivare eller väderentitet har valts för huset."
+          }
+        },
+        "extras": {
+          "title": "Extra",
+          "data": {
+            "device_change": "Manuell ändring på en termostat",
+            "solar_offset": "Solvärmetillskott",
+            "valve_exercise": "Ventilmotionering"
+          },
+          "data_description": {
+            "device_change": "Gäller rum med flera termostater. Med ”Bara den termostaten” gäller den manuella temperaturen eller förinställningen enbart där du ändrade den. Med ”Hela rummet” skickas ändringen till varje termostat som om den gjorts på kortet, inom respektive enhets gränser och temperaturkorrigering. En förinställning som motsvarar en temperaturnivå aktiverar nivån. Av och förinställningar utan motsvarande nivå, som boost, gäller bara på den termostat där de valdes. Om du använder ”Hela rummet” bör du stänga av termostaternas egna funktioner som ändrar börvärdet och använda rummets fönstersensorer i stället.",
+            "solar_offset": "Ett negativt värde (t.ex. −1) sänker börvärdet när solen skiner. Det passar rum som värms av solen. Inställningen visas om huset har en väderentitet. 0 stänger av justeringen. För optimerad start och stopp lär sig integrationen ändå hur mycket solen värmer rummet.",
+            "valve_exercise": "Öppnar radiatortermostaterna helt i fem minuter en gång i veckan för att motverka kalkavlagringar. Det sker i alla lägen, även på sommaren. Paus, manuell ändring eller öppet fönster skjuter upp motioneringen till senare samma dag. Motioneringen skapar inget värmebehov."
+          }
+        },
+        "levels_nearby": {
+          "title": "Närområde",
+          "data": {
+            "nearby_temp": "Fast temperatur i närområdet"
+          },
+          "data_description": {
+            "nearby_temp": "Temperaturen skickas när ingen är hemma och någon är i närområdet. Du kan ändra den på kortet."
+          }
+        },
+        "sensors_details": {
+          "title": "Sensorer: detaljer",
+          "data": {
+            "temperature_aggregation": "Sammanvägning av flera givare",
+            "calibration_entities": "Entiteter för kalibrering",
+            "occupancy_minutes": "Använd ekonominivån när rummet har varit tomt i",
+            "occupancy_return_minutes": "Återgå från ekonominivån efter rumsnärvaro i",
+            "hysteresis": "Hysteres"
+          },
+          "data_description": {
+            "temperature_aggregation": "Välj medelvärdet, det lägsta värdet eller medianen när det finns flera givare.",
+            "calibration_entities": "Radiatortermostatens numeriska entiteter för korrigeringsvärde eller extern temperatur.",
+            "occupancy_minutes": "Hur länge rummet måste stå tomt innan ekonominivån används.",
+            "occupancy_return_minutes": "Hur länge kontinuerlig rumsnärvaro måste registreras för att schemat ska börja gälla igen efter ekonominivån. Med 0 återgår rummet direkt. Vid ett kortare besök behålls ekonominivån och tidtagningen börjar om vid nästa besök. En rörelsesensor som slår av mellan rörelserna börjar om varje gång. En mmWave-närvarosensor eller en rörelsesensor med lång frånslagsfördröjning passar därför bättre.",
+            "hysteresis": "Med en rumsgivare styr värdet frostskyddets hysteres. Under frostskyddstemperaturen får radiatortermostaterna ett högre börvärde för att öppna, tills temperaturen når frostskydd plus det här värdet. Med ”Stödvärme vid panndrift” får rummet extra värme medan pannan går för andra rum när det ligger mindre än det här värdet under sitt börvärde och ännu inte har eget värmebehov."
+          }
+        },
+        "windows_details": {
+          "title": "Fönster: fördröjningar och åtgärder",
+          "data": {
+            "window_open_delay": "Fördröjning vid öppning",
+            "window_close_delay": "Fördröjning vid stängning",
+            "window_action": "När ett fönster är öppet",
+            "window_drop_degrees": "Temperaturfall",
+            "window_drop_minutes": "Inom"
+          },
+          "data_description": {
+            "window_open_delay": "Hur länge ett fönster måste vara öppet innan uppvärmningen reagerar. Kortare vädring ignoreras.",
+            "window_close_delay": "Väntetid efter att fönstret har stängts innan uppvärmningen återupptas.",
+            "window_action": "Frostskydd håller en lägsta temperatur. Stäng av stoppar uppvärmningen.",
+            "window_drop_degrees": "Minsta temperaturfall som räknas som ett öppet fönster.",
+            "window_drop_minutes": "Tidsintervall inom vilket temperaturfallet måste ske."
+          }
+        },
+        "schedule_internal": {
+          "title": "Schema",
+          "data": {
+            "schedule": "Schema"
+          },
+          "description": "Ange en profil per rad: `profile: HH:MM preset, HH:MM preset`. Välj dagar och aktivera profilerna under Schema på kortet. Befintliga profiler med namnen workday, weekend eller mon … sun behåller sina dagar. {error}",
+          "data_description": {
+            "schedule": "Till exempel `workday: 00:00 sleep, 06:00 home, 22:00 sleep`. Schemat är enklare att redigera på kortet."
+          }
+        },
+        "schedule_helper": {
+          "title": "Hjälparen Schema",
+          "data": {
+            "schedule_helper": "Hjälparen Schema",
+            "helper_on_preset": "Temperaturnivå när hjälparen är på",
+            "helper_off_preset": "Temperaturnivå när hjälparen är av"
+          },
+          "data_description": {
+            "schedule_helper": "Välj en hjälpare av typen Schema i Home Assistant (Inställningar → Hjälpare).",
+            "helper_on_preset": "Temperaturnivå när hjälparen är på.",
+            "helper_off_preset": "Temperaturnivå när hjälparen är av."
+          }
+        },
+        "schedule_optimal": {
+          "title": "Optimerad start och stopp",
+          "data": {
+            "optimal_start_max_minutes": "Starta högst så här långt i förväg",
+            "optimal_stop_minutes": "Stoppa högst så här långt i förväg",
+            "stop_tolerance": "Tolerans för optimerat stopp"
+          },
+          "data_description": {
+            "optimal_start_max_minutes": "Startar aldrig tidigare än så här.",
+            "optimal_stop_minutes": "Högsta tillåtna försprång. Tills avsvalningen har lärts in börjar den lägre temperaturnivån så här långt i förväg.",
+            "stop_tolerance": "För termostater som rapporterar hvac_action: hur långt under den aktuella temperaturnivån rummet får svalna före nästa planerade ändring (komfortmarginalen). Med 0 får temperaturen inte sjunka under nivån. Uppvärmningen stoppas då i förväg bara om rummet är varmare än börvärdet."
+          }
+        },
+        "extras_valves": {
+          "title": "Ventilmotionering",
+          "data": {
+            "valve_exercise_day": "Dag",
+            "valve_exercise_time": "Tid"
+          },
+          "data_description": {
+            "valve_exercise_day": "Dag för ventilmotioneringen.",
+            "valve_exercise_time": "Tid för ventilmotioneringen (bäst när ingen behöver värme)."
+          }
+        },
+        "control_boost": {
+          "title": "Forcerad värmestyrning via rumsgivare",
+          "description": "Vid värmebehov får radiatortermostaterna värdet ”Temperatur vid uppvärmning”. Annars får de börvärdet. Rumsgivaren registrerar värmebehov från börvärdet minus hysteres till börvärdet plus hysteres.",
+          "data": {
+            "trv_boost_temperature": "Temperatur vid uppvärmning",
+            "hysteresis": "Hysteres",
+            "inertia_control": "Använd den inlärda termiska trögheten"
+          },
+          "data_description": {
+            "trv_boost_temperature": "Skickas till radiatortermostaterna så länge rummet har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och termostaternas maxtemperaturer. Lämna tomt för husets maxtemperatur.",
+            "hysteresis": "Rumsgivaren anger värmebehov under börvärdet minus det här värdet och avslutar det över börvärdet plus värdet.",
+            "inertia_control": "När rummets termiska tröghet har lärts in kan uppvärmningen stanna tidigare om restvärmen väntas räcka till hysteresens övre gräns. Den kan också starta tidigare om rummet annars skulle nå den nedre gränsen innan värmen kommer fram. Hysteresgränserna gäller fortfarande. Med funktionen av styr enbart hysteresen."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Sparad."
+      },
+      "error": {
+        "no_devices": "Välj minst en enhet.",
+        "duplicate_names": "Två temperaturnivåer har samma namn.",
+        "invalid_schedule": "Ogiltigt schema.",
+        "helper_required": "Välj en hjälpare av typen Schema.",
+        "sensor_required": "Reläer behöver en temperaturgivare i rummet.",
+        "entity_in_room": "{entity} styrs redan av {owner}. Varje enhet kan bara styras av ett rum.",
+        "entity_is_source": "{entity} är värmekällan för {owner}. Det kan inte också vara en enhet i ett rum.",
+        "entity_is_gt_heater": "{entity} är reläet till en Generic Thermostat som används av {owner}. Det går inte heller att kontrollera här.",
+        "room_sensor_is_outdoor": "{entity} är utetemperaturgivare för {owner}. Välj en givare i rummet.",
+        "humidity_sensor_is_outdoor": "{entity} finns på enheten för utomhussensorn eller väderenheten för {owner}: den mäter utomhus. Välj en fuktgivare i rummet.",
+        "boost_sensor_required": "Forcerad värmestyrning via rumsgivare kräver en temperaturgivare i rummet.",
+        "boost_temperature_only": "Forcerad värmestyrning via rumsgivare fungerar endast med kommandot Temperatur.",
+        "invalid_level_name": "Nivånamnet \"{name}\" kan inte användas i schemat: använd bokstäver, siffror, mellanslag, \"_\" eller \"-\" (ingen \",\" \":\" \"#\").",
+        "level_name_is_key": "Namnet \"{name}\" är namnet på en annan nivå i schemat (home, sleep, eco, away, comfort, activity, frost): välj en annan.",
+        "calibration_sensor_required": "Radiatortermostatens kalibrering kräver en givare som mäter rumstemperaturen. Lägg till en rumsgivare eller ställ in kalibreringen på Av.",
+        "calibration_entities_required": "Välj radiatortermostatens numeriska entiteter för korrigeringsvärde eller extern temperatur. Du kan också stänga av kalibreringen på föregående sida.",
+        "entity_is_circuit": "{entity} är ett värmekretsrelä för {owner}. Det kan inte samtidigt vara en rumsenhet eller tillhöra en annan värmekrets.",
+        "other_heat_own_device": "En enhet som styrs av rummet kan inte samtidigt vara en separat värmekälla för rummet."
+      }
+    },
+    "scenario": {
+      "entry_type": "Scenario",
+      "initiate_flow": {
+        "user": "Lägg till scenario",
+        "reconfigure": "Konfigurera om scenario"
+      },
+      "step": {
+        "rooms": {
+          "title": "Scenario",
+          "description": "Ett scenario aktiverar valda profiler i flera rum samtidigt. Aktivera scenariot via husets scenarioentitet eller en automation. Effekten i varje rum är densamma som när du väljer profiler manuellt.",
+          "data": {
+            "name": "Namn",
+            "rooms": "Rum"
+          },
+          "data_description": {
+            "name": "Visas i husets scenarioväljare, till exempel Hemmakontor.",
+            "rooms": "Endast rum med egna scheman kan väljas. Övriga rum behåller sina profiler."
+          }
+        },
+        "profiles": {
+          "title": "Profiler för {scenario}",
+          "description": "Välj vilka profiler som ska aktiveras i varje rum. Övriga aktiva profiler för samma dagar inaktiveras, precis som på kortet. De valda profilerna i ett rum får inte omfatta samma dagar."
+        }
+      },
+      "error": {
+        "name_required": "Ange ett namn.",
+        "name_taken": "Ett annat scenario i huset har redan det här namnet.",
+        "rooms_required": "Välj minst ett rum.",
+        "profiles_required": "Välj minst en profil.",
+        "profiles_overlap": "Profilerna överlappar: {overlap}. Välj profiler för olika dagar."
+      },
+      "abort": {
+        "reconfigure_successful": "Scenariot sparades.",
+        "house_not_loaded": "Huset har inte startat. Scenarier går att redigera när det är igång.",
+        "no_rooms": "Det finns inget rum med eget schema i det här huset."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "presence": {
+        "name": "Närvaro",
+        "state": {
+          "home": "Hemma",
+          "nearby": "Närområde",
+          "far": "Borta"
+        }
+      },
+      "outdoor_average": {
+        "name": "Medeltemperatur ute"
+      },
+      "heating_runtime": {
+        "name": "Uppvärmningstid"
+      },
+      "time_away": {
+        "name": "Tid i bortaläge"
+      },
+      "time_unoccupied": {
+        "name": "Tid med tomma rum"
+      },
+      "time_optimal_stop": {
+        "name": "Tid med optimerat stopp"
+      },
+      "time_window": {
+        "name": "Tid med öppet fönster"
+      },
+      "decision": {
+        "name": "Beslut",
+        "state": {
+          "starting": "Startar",
+          "frost_protection": "Frostskydd",
+          "maximum_temperature": "Maximal temperatur",
+          "pause": "Paus",
+          "mode_off": "Avstängt",
+          "summer": "Sommarläge",
+          "out_of_season": "Utanför uppvärmningssäsongen",
+          "valve_exercise": "Ventilmotionering",
+          "window_open": "Fönster öppet",
+          "other_heat": "Värms av en annan enhet",
+          "manual_override": "Manuell ändring",
+          "vacation": "Semester",
+          "house_away": "Bortaläge",
+          "presence_far": "Utanför närområdet",
+          "presence_nearby": "Närområde",
+          "room_unoccupied": "Tomt rum",
+          "sensor_fallback": "Sensor otillgänglig",
+          "schedule": "Schema",
+          "optimal_start": "Optimerad start",
+          "optimal_stop": "Optimerat stopp",
+          "outdoor_cutoff": "Varmt ute"
+        }
+      },
+      "target_temperature": {
+        "name": "Börvärde"
+      },
+      "room_temperature": {
+        "name": "Rumstemperatur"
+      },
+      "next_change": {
+        "name": "Nästa ändring"
+      },
+      "heating_rate": {
+        "name": "Uppvärmningshastighet"
+      },
+      "cooling_rate": {
+        "name": "Avsvalningshastighet"
+      }
+    },
+    "binary_sensor": {
+      "heating_season": {
+        "name": "Uppvärmningssäsong"
+      },
+      "outdoor_cutoff": {
+        "name": "Varmt ute"
+      },
+      "heat_demand": {
+        "name": "Värmebehov"
+      },
+      "window_open": {
+        "name": "Fönster öppet"
+      },
+      "manual_override": {
+        "name": "Manuell ändring"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Läge",
+        "state": {
+          "auto": "Auto",
+          "away": "Borta",
+          "vacation": "Semester",
+          "off": "Av",
+          "summer": "Sommar"
+        }
+      },
+      "scenario": {
+        "name": "Scenario"
+      },
+      "schedule_profile": {
+        "name": "Schemaprofil",
+        "state_attributes": {
+          "today": {
+            "name": "Används i dag"
+          }
+        }
+      },
+      "heat_source": {
+        "name": "Värmekälla",
+        "state": {
+          "auto": "Automatisk",
+          "primary": "Primär",
+          "secondary": "Sekundär"
+        },
+        "state_attributes": {
+          "active": {
+            "name": "Används",
+            "state": {
+              "primary": "Primär",
+              "secondary": "Sekundär"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "pause": {
+        "name": "Paus"
+      },
+      "guest_mode": {
+        "name": "Gästläge"
+      },
+      "child_lock": {
+        "name": "Barnlås"
+      }
+    },
+    "number": {
+      "level_home": {
+        "name": "Temperaturnivå Hemma"
+      },
+      "level_sleep": {
+        "name": "Temperaturnivå Natt"
+      },
+      "level_eco": {
+        "name": "Temperaturnivå Ekonomi"
+      },
+      "level_away": {
+        "name": "Temperaturnivå Borta"
+      },
+      "level_comfort": {
+        "name": "Temperaturnivå Komfort"
+      },
+      "level_activity": {
+        "name": "Temperaturnivå Aktivitet"
+      },
+      "level_nearby": {
+        "name": "Temperatur i närområdet"
+      },
+      "level_custom": {
+        "name": "Temperaturnivå {name}"
+      }
+    },
+    "datetime": {
+      "vacation_start": {
+        "name": "Semesterstart"
+      },
+      "vacation_end": {
+        "name": "Semesterslut"
+      }
+    },
+    "button": {
+      "clear_overrides": {
+        "name": "Återställ manuella ändringar"
+      },
+      "reevaluate": {
+        "name": "Omvärdera"
+      },
+      "clear_vacation": {
+        "name": "Ta bort semester"
+      },
+      "clear_override": {
+        "name": "Ta bort manuell ändring"
+      },
+      "reset_learning": {
+        "name": "Återställ inlärning"
+      }
+    }
+  },
+  "selector": {
+    "home_rule": {
+      "options": {
+        "any": "Minst en person är hemma",
+        "all": "Alla är hemma"
+      }
+    },
+    "season_mode": {
+      "options": {
+        "always": "Alltid",
+        "dates": "Mellan datum",
+        "auto": "Automatisk (utetemperatur)"
+      }
+    },
+    "override_mode": {
+      "options": {
+        "fixed": "Bestämd tidsperiod",
+        "until_next_reevaluation": "Till nästa omvärdering"
+      }
+    },
+    "override_scope": {
+      "options": {
+        "room": "Endast aktuellt rum",
+        "house": "Hela huset"
+      }
+    },
+    "source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Annan termostat eller radiatortermostat",
+        "switch": "Strömbrytare (relä)"
+      }
+    },
+    "house_source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Annan termostat för hela huset",
+        "switch": "Strömbrytare (relä)",
+        "none": "Varje rum värms separat (radiatortermostat, element eller luftkonditionering)"
+      }
+    },
+    "command_mode": {
+      "options": {
+        "temperature": "Temperatur",
+        "preset": "Förinställning",
+        "hvac_mode": "På/av (HVAC-läge)"
+      }
+    },
+    "nearby_mode": {
+      "options": {
+        "preset": "Ekonominivån",
+        "temperature": "Fast temperatur"
+      }
+    },
+    "aggregation": {
+      "options": {
+        "mean": "Genomsnitt",
+        "min": "Lägsta värdet",
+        "median": "Median"
+      }
+    },
+    "calibration": {
+      "options": {
+        "off": "Av",
+        "offset": "Korrigeringsvärde",
+        "external": "Extern temperaturingång"
+      }
+    },
+    "window_action": {
+      "options": {
+        "frost": "Frostskydd",
+        "off": "Stäng av"
+      }
+    },
+    "schedule_source": {
+      "options": {
+        "internal": "Internt schema",
+        "helper": "Hjälparen Schema"
+      }
+    },
+    "preset": {
+      "options": {
+        "home": "Hemma",
+        "sleep": "Natt",
+        "eco": "Ekonomi",
+        "away": "Borta",
+        "comfort": "Komfort",
+        "activity": "Aktivitet"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Måndag",
+        "tue": "Tisdag",
+        "wed": "Onsdag",
+        "thu": "Torsdag",
+        "fri": "Fredag",
+        "sat": "Lördag",
+        "sun": "Söndag"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "source_criterion": {
+      "options": {
+        "none": "Ingen (manuellt eller via automation)",
+        "pv_surplus": "Överskott av solel",
+        "cold": "Kallt ute",
+        "cheap_power": "Lågt elpris",
+        "entity": "Egen entitet"
+      }
+    },
+    "device_change": {
+      "options": {
+        "device": "Endast den termostaten",
+        "room": "Hela rummet"
+      }
+    }
+  },
+  "services": {
+    "set_override": {
+      "name": "Gör en manuell ändring",
+      "description": "Ställ in en temperaturnivå eller temperatur som gäller som manuell ändring.",
+      "fields": {
+        "room": {
+          "name": "Rum",
+          "description": "Rummets namn eller ID."
+        },
+        "entity_id": {
+          "name": "Entiteter",
+          "description": "En entitet i rummet, till exempel termostaten."
+        },
+        "preset": {
+          "name": "Förinställning",
+          "description": "Temperaturnivå som ska användas."
+        },
+        "temperature": {
+          "name": "Temperatur",
+          "description": "Ange temperaturen i husets enhet (°C eller °F)."
+        },
+        "duration_hours": {
+          "name": "Varaktighet",
+          "description": "Antal timmar. Lämna tomt för att använda inställningen för manuella ändringar."
+        }
+      }
+    },
+    "clear_override": {
+      "name": "Ta bort manuell ändring",
+      "description": "Återgå till automatisk styrning. Lämna tomt för att återställa alla rum.",
+      "fields": {
+        "room": {
+          "name": "Rum",
+          "description": "Rummets namn eller ID."
+        },
+        "entity_id": {
+          "name": "Entiteter",
+          "description": "En entitet i rummet, till exempel termostaten."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Ange semester",
+      "description": "Ange semesterperioden. Lämna fälten tomma för att ta bort den.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Hus",
+          "description": "Behövs endast med flera hus."
+        },
+        "start": {
+          "name": "Semesterstart",
+          "description": "Semesterstart."
+        },
+        "end": {
+          "name": "Semesterslut",
+          "description": "Semesterns slut (förvärmningen startar tidigare)."
+        }
+      }
+    },
+    "reevaluate": {
+      "name": "Omvärdera",
+      "description": "Omvärdera alla rum nu.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Hus",
+          "description": "Behövs endast med flera hus."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Ställ in schema",
+      "description": "Ersätt schemat i ett rum.",
+      "fields": {
+        "room": {
+          "name": "Rum",
+          "description": "Rummets namn eller ID."
+        },
+        "entity_id": {
+          "name": "Entiteter",
+          "description": "En entitet i rummet, till exempel termostaten."
+        },
+        "schedule": {
+          "name": "Schema",
+          "description": "Till exempel `workday: 00:00 sleep, 06:00 home, 22:00 sleep`"
+        },
+        "profiles": {
+          "name": "Profiler",
+          "description": "Objekt med profilnamn som nycklar och en lista över tidpunkter och förinställningar per profil. Används av kortet."
+        },
+        "profile_days": {
+          "name": "Profildagar",
+          "description": "Dagar och aktiveringsstatus per profil: profilnamn → dagar (all, workday, weekend eller en lista med mon … sun) och aktiverad (true/false). Används av kortet. Aktiva profiler får inte överlappa."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "house_not_found": {
+      "message": "Det finns inget Smart Heating Control-hus med ID {entry}."
+    },
+    "house_ambiguous": {
+      "message": "Ange config_entry_id när flera hus är konfigurerade."
+    },
+    "room_not_found": {
+      "message": "Inget matchande rum."
+    },
+    "preset_or_temperature": {
+      "message": "Ange antingen en förinställning eller en temperatur."
+    },
+    "unknown_preset": {
+      "message": "Okänd förinställning {preset}."
+    },
+    "vacation_order": {
+      "message": "Slutet måste vara efter starten."
+    },
+    "schedule_or_profiles": {
+      "message": "Ange schema eller profiler."
+    },
+    "schedule_external": {
+      "message": "Rummet använder hjälparen Schema. Redigera schemat i hjälparen."
+    },
+    "invalid_schedule": {
+      "message": "Ogiltigt schema: {error}"
+    },
+    "temperature_invalid": {
+      "message": "Ange temperaturen som ett tal."
+    },
+    "duration_invalid": {
+      "message": "Varaktigheten måste vara mellan {min} och {max} timmar."
+    }
+  },
+  "issues": {
+    "scenario_problem": {
+      "title": "Scenario {scenario} kunde inte aktiveras för alla rum",
+      "description": "I huset {house} hoppas följande rum över när scenariot **{scenario}** väljs: {details}.\n\nKonfigurera om scenariot under Inställningar → Enheter och tjänster → Smart Heating Control, eller ta bort det. Meddelandet försvinner när problemet är åtgärdat."
+    }
+  }
+}

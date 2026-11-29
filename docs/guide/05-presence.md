@@ -125,6 +125,20 @@ Apart from the presence of the house, a room can have **occupancy sensors**
 It applies only when the schedule asks for a level warmer than `eco`: e.g. at
 night, with `sleep` colder than `eco`, the room stays on `sleep`.
 
+**When people come back.** Occupancy is for "someone is home, but not in this
+room". While the whole house is gone (everybody far or nearby, the *Away* or
+*Vacation* mode), the rooms are empty because of the house, not because nobody
+uses them. So:
+
+- on the way back (someone on the way home, or the preheating before the end
+  of a vacation) a room with occupancy sensors counts as occupied and preheats
+  with the others, however long the drive or the preheating;
+- once someone is home, its count starts from the return: it goes to `eco`
+  only if nobody enters it for *Eco after no occupancy for* minutes after it.
+
+Guest mode counts as someone home. After a restart this starts only with the
+next departure and return.
+
 **Example.** The office has a motion sensor. You work until 12:00, then leave
 the room. At 12:30 the office goes to `eco`; when you come back in, it returns
 to the schedule at once.

@@ -125,6 +125,21 @@ mmWave). Dacă nu detectează pe nimeni *Eco după lipsă de ocupare de* minute
 Se aplică doar când programul cere un nivel mai cald decât `eco`: de exemplu
 noaptea, cu `sleep` mai rece decât `eco`, camera rămâne pe `sleep`.
 
+**La întoarcerea acasă.** Ocuparea e pentru „e cineva acasă, dar nu în camera
+asta”. Cât toată casa e plecată (toată lumea departe sau aproape, modul
+*Plecat* sau *Vacanță*), camerele sunt goale din cauza casei, nu pentru că nu
+le folosește nimeni. Așa că:
+
+- pe drumul înapoi (cineva e pe drum spre casă, sau preîncălzirea dinainte de
+  sfârșitul unei vacanțe) o cameră cu senzori de ocupare e socotită ocupată și
+  se încălzește odată cu celelalte, oricât ar dura drumul sau preîncălzirea;
+- odată ce e cineva acasă, numărătoarea ei pornește de la întoarcere: trece pe
+  `eco` doar dacă nu intră nimeni în ea *Eco după lipsă de ocupare de* minute
+  după aceea.
+
+Modul oaspeți se socotește ca cineva acasă. După o repornire, asta începe abia
+de la următoarea plecare și întoarcere.
+
 **Exemplu.** Biroul are un senzor de mișcare. Cineva lucrează până la 12:00, apoi
 iese din cameră. La 12:30 biroul trece pe `eco`; la următoarea intrare revine
 imediat pe program.

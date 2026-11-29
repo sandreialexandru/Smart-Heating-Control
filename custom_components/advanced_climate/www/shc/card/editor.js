@@ -48,6 +48,7 @@ export const EDITOR_PERIODS = {
   fr: {"day": "Jour", "week": "Semaine", "month": "Mois"},
   it: {"day": "Giorno", "week": "Settimana", "month": "Mese"},
   es: {"day": "Día", "week": "Semana", "month": "Mes"},
+  sv: {"day": "Dag", "week": "Vecka", "month": "Månad"},
 };
 
 export const EDITOR_LABELS = {
@@ -155,5 +156,20 @@ export const EDITOR_LABELS = {
     collapsed: "Habitaciones plegadas al inicio",
     compact: "Compacta: un mosaico por habitación, toca para abrir",
     runtime_period: "Tiempo de calefacción mostrado para (toca el valor en la tarjeta para cambiarlo)",
+  },
+  sv: {
+    title: "Titel",
+    rooms: "Rum (beslutssensorer, lämna tomt för alla)",
+    show_title: "Visa titel",
+    show_house: "Huset: närvaro, läge, paus, gästläge och semester",
+    show_rooms: "Rum",
+    show_timeline: "Diagram: senaste 24 och kommande 12 timmar",
+    show_quick_override: "Tillfällig ändring",
+    show_levels: "Temperaturnivåer",
+    show_details: "Detaljer",
+    show_schedule_editor: "Schemaredigerare",
+    collapsed: "Fäll ihop rum som standard",
+    compact: "Kompakt vy: en ruta per rum. Tryck för att expandera.",
+    runtime_period: "Period för uppvärmningstid (tryck på kortets värde för att ändra)",
   },
 };

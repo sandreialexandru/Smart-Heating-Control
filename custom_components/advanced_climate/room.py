@@ -34,6 +34,7 @@ from .const import (
     COMMAND_TEMPERATURE,
     CONF_AREA,
     CONF_BOILER_ENTITY,
+    CONF_CALENDAR,
     CONF_CIRCUIT,
     CONF_CLIMATES,
     CONF_COMMAND_MODE,
@@ -96,6 +97,8 @@ from .const import (
     PRESENCE_FAR,
     PRESENCE_HOME,
     PRESENCE_NEARBY,
+    PRESET_AWAY,
+    PRESET_ECO,
     PRESET_FROST,
     PRESETS,
     ROOM_DEFAULTS,
@@ -629,6 +632,23 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         if config_entry is None or config_entry.domain != GT_DOMAIN:
             return {}
         return dict(config_entry.options)
+
+    def used_levels(self) -> list[str]:
+        """The levels this room can get: the ones of its schedule, plus away and eco.
+
+        Away and eco are set by the rules too (the Away mode, the vacation, people
+        nearby, an empty room, sensors that fail), so they are always counted. An
+        event of the house calendar can name any level: then all of them count.
+        """
+        if self.house.options.get(CONF_CALENDAR):
+            return list(PRESETS)
+        used = {PRESET_AWAY, PRESET_ECO}
+        cfg = self.config
+        if cfg.get(CONF_SCHEDULE_SOURCE) == SCHEDULE_HELPER and cfg.get(CONF_SCHEDULE_HELPER):
+            used |= {cfg[CONF_HELPER_ON_PRESET], cfg[CONF_HELPER_OFF_PRESET]}
+        else:
+            used |= {slot.preset for slots in self.schedule.profiles.values() for slot in slots}
+        return [p for p in PRESETS if p in used]
 
     def level_temp(self, preset: str) -> float | None:
         """Return the temperature of a level, if known."""

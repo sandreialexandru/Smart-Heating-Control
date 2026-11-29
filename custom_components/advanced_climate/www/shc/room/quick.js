@@ -37,9 +37,17 @@ export const QuickMixin = (Base) =>
       );
     }
 
-    /** Temperatures of the levels the integration sets (number entities). */
+    /** Temperatures of the levels the integration sets (number entities): only the
+     * levels the room can get (its schedule, plus away and eco); the temperature
+     * when someone is nearby is not a level and stays. */
     _levelsHtml(a, e) {
-      const numbers = Object.entries(e).filter(([k]) => k.startsWith("level_"));
+      const used = Array.isArray(a.used_levels) ? a.used_levels : null;
+      const numbers = Object.entries(e).filter(
+        ([k]) => {
+          const level = k.replace("level_", "");
+          return k.startsWith("level_") && (!used || !(a.presets || []).includes(level) || used.includes(level));
+        }
+      );
       if (!numbers.length) return "";
       const rows = numbers
         .map(([k, id]) => {

@@ -102,3 +102,18 @@ test("other heat: no chip for another rule", async (p) => {
   await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom" }] });
   eq(await p.evaluate(() => card.shadowRoot.querySelectorAll(".chip.soft.heat").length), 0, "none");
 });
+
+test("levels: only the ones the room can get, and the nearby temperature", async (p) => {
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", attrs: { used_levels: ["home", "sleep", "eco", "away"] } }] });
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-key="levels-r1"]').click());
+  await p.waitForTimeout(150);
+  const shown = await p.evaluate(() => [...card.shadowRoot.querySelectorAll(".numfield.level input")].map((i) => i.dataset.entity.replace(/^.*_level_/, "")));
+  eq(shown.join(","), "home,eco,away,sleep,nearby", "comfort and activity hidden");
+});
+
+test("levels: all of them without the list (an older integration)", async (p) => {
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom" }] });
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-key="levels-r1"]').click());
+  await p.waitForTimeout(150);
+  eq(await p.evaluate(() => card.shadowRoot.querySelectorAll(".numfield.level input").length), 7, "all seven");
+});

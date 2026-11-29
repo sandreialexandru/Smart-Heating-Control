@@ -58,6 +58,10 @@ GitHub releases.
 
 ### Changed
 
+- 🎚️ **Only the levels a room uses** in the *Levels* of the card: the ones of
+  its schedule, plus *away* and *eco* (the rules set them too); with a house
+  calendar all of them, since an event can name any level (#27).
+
 - 🎨 **Clearer card and panel**: the heating time in the statistics in the
   colour of heating, as in the chart and the hours (the starts asked a lighter
   shade of it); the profile of the day and the next change on one line over the

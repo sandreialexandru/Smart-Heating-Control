@@ -35,7 +35,7 @@ async def _gone_far(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None
     await _minutes(hass, freezer, 11)
     assert hass.states.get("sensor.home_presence").state == "far"
     await _minutes(hass, freezer, 120)
-    assert _state(hass) == "far"
+    assert _state(hass) == "presence_far"
 
 
 async def test_on_the_way_home_the_room_preheats_and_counts_from_the_return(
@@ -162,7 +162,7 @@ async def test_a_restart_while_gone_then_the_return(
     await _gone_far(hass, freezer)
     assert await hass.config_entries.async_reload(entry.entry_id)
     await _tick(hass, freezer, 15)
-    assert _state(hass) == "far"
+    assert _state(hass) == "presence_far"
     hass.states.async_set("person.andrei", "home")
     await _tick(hass, freezer, 15)
     assert _state(hass) == "schedule"

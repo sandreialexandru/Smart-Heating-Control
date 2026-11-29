@@ -17,11 +17,25 @@ export const RoomMixin = (Base) =>
             sub ? ` · ${esc(sub)}` : ""
           }</span>`
         : "";
+      // Another device heats the room: Now says so, the chip right under it says which
+      // and what it does (its mode, its target; a tap opens it). Elsewhere the reason
+      // keeps the name (no chip there).
+      const other = a.reason_key === "other_heat" ? this._state(a.reason_params?.entity) : null;
       const chips = [
         `<span class="chip line"><span class="clabel">${esc(this._t("now_tag"))}</span><span class="cval">${esc(
-          this._reasonText(a)
+          other ? this._t("r_other_heat_now") : this._reasonText(a)
         )}</span>${etaLine}${this._preheatLine(a)}</span>`,
       ];
+      if (other) {
+        const target = num(other.attributes.temperature);
+        const parts = [other.attributes.friendly_name || other.entity_id, this._label(other)];
+        if (target !== null) parts.push(this._temp(target));
+        chips.push(
+          `<span class="chip soft heat link" ${this._more(other.entity_id)}>${this._icon(
+            this._otherHeatIcon(other.entity_id)
+          )}<span>${esc(parts.join(" · "))}</span></span>`
+        );
+      }
       // Next: the next change of level and when.
       if (a.next_change) {
         const level = a.next_preset ? num(a.levels?.[a.next_preset]) : null;

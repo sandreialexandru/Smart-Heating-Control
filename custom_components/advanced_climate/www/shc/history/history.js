@@ -54,7 +54,9 @@ export const HistoryMixin = (Base) =>
               t: Date.parse(d.time),
               room: r.room_id,
               kind: "decision",
-              html: `<span class="ph-ico">${this._icon(this._ruleIcon(d.rule))}</span><span class="ph-text"><b>${esc(names[r.room_id])}</b> ${esc(text)}</span>`,
+              html: `<span class="ph-ico">${this._icon(
+                d.rule === "other_heat" ? this._otherHeatIcon(d.reason_params?.entity) : this._ruleIcon(d.rule)
+              )}</span><span class="ph-text"><b>${esc(names[r.room_id])}</b> ${esc(text)}</span>`,
             });
           }
         }

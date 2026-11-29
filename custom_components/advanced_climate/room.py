@@ -93,6 +93,9 @@ from .const import (
     MODE_SUMMER,
     MODE_VACATION,
     OCCUPANCY_RETURN_MAX,
+    PRESENCE_FAR,
+    PRESENCE_HOME,
+    PRESENCE_NEARBY,
     PRESET_FROST,
     PRESETS,
     ROOM_DEFAULTS,
@@ -305,6 +308,10 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         # Since when someone is present in a room that is in eco for no occupancy.
         self._present_since: datetime | None = None
         self._occupancy_wakeup: datetime | None = None
+        # The house at the last evaluation for the occupancy: gone (far, nearby,
+        # Away, Vacation), returning (on the way home, vacation preheating) or
+        # home; None until known after a start (#52).
+        self._house_away: str | None = None
         self._started_at = dt_util.utcnow()
         self._exercise_until: datetime | None = None
         self._relay_on: bool | None = None
@@ -900,6 +907,38 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             if not self._stopped:
                 self._window_timer = async_call_later(self.hass, delay, _recheck)
 
+    def _note_return(self, now: datetime, house: House, vacation: bool) -> None:
+        """People come back: the occupancy of the room starts again (#52).
+
+        Room occupancy is for "someone is home, but not in this room". While the
+        whole house is gone (everybody far or nearby, the Away or Vacation mode)
+        the rooms are empty because of the house, not because nobody uses them.
+        So while the house is on its way back (someone on the way home, or the
+        preheating before the end of a vacation) a room with occupancy sensors
+        counts as occupied, and once someone is home its count starts from then:
+        it goes to eco only if nobody enters it for *Eco after no occupancy for*
+        after the return. Guest mode counts as someone home. Not after a start:
+        an empty room stays empty over a restart (#46).
+        """
+        presence = house.presence_state or PRESENCE_HOME
+        if house.guest:
+            state = PRESENCE_HOME
+        elif house.mode in (MODE_AWAY, MODE_VACATION) or vacation:
+            state = "gone"
+        elif presence in (PRESENCE_FAR, PRESENCE_NEARBY):
+            state = "returning" if house.arriving or house.vacation_preheating(now) else "gone"
+        else:
+            state = PRESENCE_HOME
+        if (
+            self._house_away in ("gone", "returning")
+            and state in ("returning", PRESENCE_HOME)
+            and as_list(self.config.get(CONF_OCCUPANCY_SENSORS))
+        ):
+            self._last_occupied = now
+            self._present_since = None
+            self._occupancy_restored = False
+        self._house_away = state
+
     def _room_unoccupied(self, now: datetime) -> bool:
         """True when the room counts as empty (eco for no occupancy).
 
@@ -1206,6 +1245,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self.signature = signature
         self._check_override(now, signature)
         valve = self._valve_exercise_due(now)
+        self._note_return(now, house, vacation)
 
         return RoomInputs(
             now=now,

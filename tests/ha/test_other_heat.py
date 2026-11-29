@@ -72,7 +72,7 @@ async def _house(
         }
 
     rooms = [
-        ("Office", relay("office", other_heat=["climate.split"], **office)),
+        ("Office", relay("office", **{"other_heat": ["climate.split"], **office})),
         ("Bedroom", relay("bedroom")),
         ("Hall", {"source": "climate", "climates": ["climate.trv"], "command_mode": "temperature"}),
     ]
@@ -387,3 +387,30 @@ async def test_the_form_refuses_a_device_of_the_room(hass: HomeAssistant) -> Non
     assert result["type"] is FlowResultType.CREATE_ENTRY
     data = next(sub for sub in entry.subentries.values() if sub.title == "Den").data
     assert data["other_heat"] == ["climate.split"]
+
+
+async def test_two_other_devices_any_one_counts_the_first_named(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """More than one other device: any one heating is enough, the reason names the
+    first one that heats in the order chosen, the last state known kept for each."""
+    _split(hass, "off", entity="climate.stove")
+    entry = await _house(hass, freezer, other_heat=["climate.split", "climate.stove"])
+    room = _room(entry, "Office")
+    _split(hass, "heat", entity="climate.stove")
+    await _tick(hass, freezer, 5)
+    assert room.other_heat == "climate.stove"
+    _split(hass, "heat", "idle")
+    await _tick(hass, freezer, 5)
+    assert room.other_heat == "climate.split"
+    assert _decision(hass).attributes["reason_params"] == {"entity": "climate.split"}
+    _split(hass, "off")
+    hass.states.async_set("climate.stove", "unavailable", {})
+    await _tick(hass, freezer, 60)
+    assert room.other_heat == "climate.stove", "its last state known"
+    assert not _on(hass, "input_boolean.office_valve")
+    _split(hass, "off", entity="climate.stove")
+    await _tick(hass, freezer, 5)
+    assert room.other_heat is None
+    assert _on(hass, "input_boolean.office_valve")
+    await _unload(hass, entry)

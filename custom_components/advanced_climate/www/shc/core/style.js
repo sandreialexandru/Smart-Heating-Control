@@ -578,6 +578,9 @@ export const STYLE = `
   .chip.line .cval { font-weight: 500; display: inline-flex; align-items: baseline; gap: 6px; }
   .chip.line .cval .dot { width: 8px; height: 8px; align-self: center; }
   .chip.line .csub { font-size: 0.88em; color: var(--ac-muted); }
+  /* The device that heats the room instead: in the colour of heat. */
+  .chip.soft.heat { background: color-mix(in srgb, var(--ac-hot) 12%, transparent); }
+  .chip.soft.heat ha-icon { color: var(--ac-hot); }
   /* The optimal start got there early: a tick in green; late: plain. */
   .chip.line .csub.preheat { display: inline-flex; align-items: center; gap: 4px; }
   .chip.line .csub.preheat ha-icon { --mdc-icon-size: 15px; flex: none; }

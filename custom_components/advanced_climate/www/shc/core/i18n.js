@@ -3504,6 +3504,7 @@ export const TEXT = {
     r_window_off: "Fönster öppet: uppvärmning av",
     r_window_frost: "Fönster öppet: frostskydd",
     r_other_heat: "Uppvärmd av en annan enhet: {name}",
+    r_other_heat_now: "Uppvärmd av en annan enhet",
     r_override: "Manuell ändring gäller",
     r_vacation: "Semester",
     r_house_away: "Bortaläge: ingen är hemma",

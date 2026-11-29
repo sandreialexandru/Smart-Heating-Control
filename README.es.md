@@ -71,7 +71,7 @@ que ha ganado y el motivo, un evento en cada cambio y un diagnóstico con las
 **Se adapta a tu casa.** Generic Thermostat (solo se elige el preajuste; tu
 termostato sigue funcionando como antes), válvulas termostáticas calibradas
 con un sensor de la habitación, otros termostatos, relés. °C o °F por casa. En
-español, inglés, rumano, alemán, neerlandés, francés e italiano.
+español, inglés, rumano, alemán, neerlandés, francés, italiano y sueco.
 
 ## La tarjeta
 
@@ -188,8 +188,8 @@ La documentación está en inglés y en rumano.
 
 ## Traducciones
 
-Integración y tarjeta: inglés, rumano, alemán, neerlandés, francés, italiano
-y español. Documentación: inglés y rumano.
+Integración y tarjeta: inglés, rumano, alemán, neerlandés, francés, italiano,
+español y sueco. Documentación: inglés y rumano.
 
 Los textos en español son nuevos. ¿Algo suena raro o lo dirías de otra
 manera? Ayúdanos en [este issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

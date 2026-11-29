@@ -117,3 +117,16 @@ test("levels: all of them without the list (an older integration)", async (p) =>
   await p.waitForTimeout(150);
   eq(await p.evaluate(() => card.shadowRoot.querySelectorAll(".numfield.level input").length), 7, "all seven");
 });
+
+test("other heat: its icon on the folded room and on the compact tile", async (p) => {
+  const rooms = [{ id: "r1", name: "Bedroom", state: "other_heat", reasonKey: "other_heat", reasonParams: { entity: "climate.split" }, heating: false, demand: false, target: 7, devices: [["climate.split", "other_heat"]] }];
+  const extra = [["climate.split", "heat", { friendly_name: "Haier Office", hvac_action: "heating", temperature: 22 }]];
+  await mount(p, { collapsed: true }, { rooms, extra });
+  const folded = await p.evaluate(() => { const i = card.shadowRoot.querySelector(".cicon.hot"); return i && [i.title, i.querySelector("ha-icon").getAttribute("icon")]; });
+  ok(folded && /Haier Office/.test(folded[0]) && folded[1] === "mdi:heat-wave", JSON.stringify(folded));
+  await mount(p, { compact: true }, { rooms, extra });
+  const tile = await p.evaluate(() => { const i = card.shadowRoot.querySelector(".tile .tstat.hot"); return i && i.querySelector("ha-icon").getAttribute("icon"); });
+  eq(tile, "mdi:heat-wave", "tile");
+  await mount(p, { compact: true }, { rooms: [{ id: "r1", name: "Bedroom" }] });
+  eq(await p.evaluate(() => card.shadowRoot.querySelectorAll(".tstat.hot").length), 0, "not for another rule");
+});

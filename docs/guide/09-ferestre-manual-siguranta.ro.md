@@ -68,7 +68,9 @@ deschisă pe antiîngheț:
   temperatura setată; o atingere îl deschide, de exemplu ca să fie oprit).
   Iconița lui e cea setată pe entitate, altfel una neutră de căldură, la
   *Acum*, *Detalii* și *Istoric*. Unde nu e chip (Istoric, senzorul de decizie)
-  motivul îl numește: *Încălzită de alt dispozitiv: Haier Birou*;
+  motivul îl numește: *Încălzită de alt dispozitiv: Haier Birou*. O cameră
+  strânsă și o placă compactă arată aceeași iconiță, ca la fereastra deschisă,
+  cu motivul la trecerea mouse-ului;
 - nu există întârzieri, nici alertă de fereastră lăsată deschisă, și nu se
   numără ca timp cu fereastra deschisă.
 

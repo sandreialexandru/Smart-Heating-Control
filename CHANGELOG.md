@@ -18,7 +18,8 @@ GitHub releases.
   back as with a window open on frost protection, nothing is learned
   meanwhile and the reason says which device heats. SHC only reads them.
   Under *Now*, a chip shows that device with its mode and target (a tap opens
-  it), with its own icon when one is set on it (#51).
+  it), with its own icon when one is set on it; the same icon on a folded room
+  and a compact tile (#51).
 - 📊 **What SHC did**, in the statistics of the panel: the hours the house was
   kept below its schedule by each rule (away, empty rooms, optimal stop, a
   window open), from four new house sensors (*Time away* and the others),

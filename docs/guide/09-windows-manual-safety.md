@@ -67,7 +67,9 @@ frost protection:
   name, its mode, the temperature it is set to; a tap opens it, e.g. to switch
   it off). Its icon is the one set on the entity, else a neutral heat icon, in
   *Now*, *Details* and *History*. Where there is no chip (History, the decision
-  sensor) the reason names it: *Heated by another device: Haier Office*;
+  sensor) the reason names it: *Heated by another device: Haier Office*. A
+  folded room and a compact tile show the same icon, like the open window, with
+  the reason as its tooltip;
 - there are no delays, no alert for a long open window, and it is not counted
   as time with a window open.
 

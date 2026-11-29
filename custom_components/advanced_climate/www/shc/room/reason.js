@@ -1,6 +1,6 @@
 // Why a room has its target, what comes next, why it does not heat, how long until warm.
 
-import { num } from "../core/format.js";
+import { esc, num } from "../core/format.js";
 
 export const ReasonMixin = (Base) =>
   class extends Base {
@@ -152,6 +152,13 @@ export const ReasonMixin = (Base) =>
     _otherHeatIcon(entityId) {
       const own = entityId ? this._state(entityId)?.attributes?.icon : null;
       return typeof own === "string" && own.startsWith("mdi:") ? own.slice(4) : "heat-wave";
+    }
+
+    /** The small icon of a folded room or a tile while another device heats it
+     * (``cls``: ``cicon`` or ``tstat``); the reason, with its name, as the title. */
+    _otherHeatStat(a, cls) {
+      if (a.reason_key !== "other_heat") return "";
+      return `<span class="${cls} hot" title="${esc(this._reasonText(a))}">${this._icon(this._otherHeatIcon(a.reason_params?.entity))}</span>`;
     }
 
     /** Icon of the rule that decides the room. */

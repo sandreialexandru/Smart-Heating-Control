@@ -63,10 +63,20 @@ async def test_on_the_way_home_the_room_preheats_and_counts_from_the_return(
     # Home: nobody walks in, eco 30 minutes after the return, not before.
     hass.states.async_set("person.andrei", "home")
     hass.states.async_set("sensor.distance", "0", KM)
-    await _minutes(hass, freezer, 29)
+    await _minutes(hass, freezer, 1)
+    room = next(iter(entry.runtime_data.rooms.values()))
+    seen = (
+        hass.states.get("sensor.home_presence").state,
+        entry.runtime_data.arriving,
+        room._house_away,
+        room._last_occupied,
+        room._occupancy_wakeup,
+    )
+    assert seen[:3] == ("home", False, "home"), seen
+    await _minutes(hass, freezer, 28)
     assert _state(hass) == "schedule"
     await _minutes(hass, freezer, 2)
-    assert _state(hass) == "room_unoccupied"
+    assert _state(hass) == "room_unoccupied", (seen, room._last_occupied, room._occupancy_wakeup)
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
 

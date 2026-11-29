@@ -11,7 +11,7 @@ const DEVICE_ICONS = {
   humidity: "water-percent",
   window: "window-closed-variant",
   window_linked: "window-closed-variant",
-  other_heat: "air-conditioner",
+  other_heat: "heat-wave",
   occupancy: "motion-sensor",
   calibration: "tune-vertical",
 };
@@ -256,7 +256,8 @@ export const DetailsMixin = (Base) =>
         const unit = st.attributes?.unit_of_measurement || "";
         value = `${st.state}${unit ? ` ${unit}` : ""}`;
       }
-      return { st, name, value, bad, icon: DEVICE_ICONS[role] || "devices" };
+      const icon = role === "other_heat" ? this._otherHeatIcon(entityId) : DEVICE_ICONS[role] || "devices";
+      return { st, name, value, bad, icon };
     }
 
     /** The entities of the room with their state now; an unavailable one stands out (opens its dialog). */

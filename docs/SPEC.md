@@ -137,7 +137,7 @@ per-room occupancy.
 | Departure delay | 10 min | Wait before the house state changes after the last person leaves |
 | Arrival delay | 0 min | Wait before someone counts as arrived |
 | Presence sensors | none | mmWave / motion / switches keep the house state *home* |
-| Room occupancy | off | The room goes to eco after X minutes without occupancy (30 by default); it follows the schedule again after Y minutes of presence without a break (0 by default = at once; a shorter presence keeps eco and the count starts again) |
+| Room occupancy | off | The room goes to eco after X minutes without occupancy (30 by default); it follows the schedule again after Y minutes of presence without a break (0 by default = at once; a shorter presence keeps eco and the count starts again); while the house is gone (far, nearby, Away, Vacation) it does not count: on the way back (arriving, vacation preheating) the room counts as occupied, and its count starts again when someone is home (#52) |
 | Guest mode | off | Forces *home*, with optional automatic expiry; wins over every vacation (mode, dates, automatic), which goes on when it is turned off |
 
 `unknown` / `unavailable` person states are treated as "no change", never as a
@@ -268,7 +268,7 @@ applies sets the level.
 2. **Pause**
 3. **Valve exercise** – in every mode, not with a window open
 4. **Mode Off / Summer / out of season**
-5. **Window open** (frost protection below the minimum of the thermostat entity: off, if it can be turned off); right under it, **another device heats the room** (room option `other_heat`, `climate` entities: heat mode counts, heat_cool / auto only with hvac_action heating / preheating / defrosting, unknown or unavailable keeps the last state known, nothing known after a restart = not heating): frost protection as for the window (off below the device), not adjusted, kept open or topped up, no learning, valve exercise postponed, a manual change set again after it (one until the next reevaluation ends when it starts or stops); reason `other_heat` with the entity
+5. **Window open** (frost protection below the minimum of the thermostat entity: off, if it can be turned off); right under it, **another device heats the room** (room option `other_heat`, `climate` entities: heat mode counts, heat_cool / auto only with hvac_action heating / preheating / defrosting, unknown or unavailable keeps the last state known, nothing known after a restart = not heating): frost protection as for the window (off below the device), not adjusted, kept open or topped up, no learning, valve exercise postponed, a manual change set again after it (one until the next reevaluation ends when it starts or stops); reason `other_heat` with the entity; the card: Now without the name and a chip under it (name, mode, target, more-info; colour of heat), the icon of the entity when set (mdi) else mdi:heat-wave in Now, Details and History
 6. **Manual change**
 7. **Vacation** (a day without an active profile: frost protection, above `away`)
 8. **Mode Away** – `away` (a day without an active profile: frost protection)

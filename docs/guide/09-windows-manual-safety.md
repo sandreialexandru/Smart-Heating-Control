@@ -62,8 +62,12 @@ frost protection:
 - frost protection still applies;
 - nothing is learned meanwhile, so the heating speed and the optimal start of
   the room stay right;
-- the room shows the reason, e.g. *Heated by another device: Haier Office*,
-  with its arc in grey;
+- the room shows the reason, with its arc in grey: under *Now* the card says
+  *Heated by another device*, with a chip for that device right under it (its
+  name, its mode, the temperature it is set to; a tap opens it, e.g. to switch
+  it off). Its icon is the one set on the entity, else a neutral heat icon, in
+  *Now*, *Details* and *History*. Where there is no chip (History, the decision
+  sensor) the reason names it: *Heated by another device: Haier Office*;
 - there are no delays, no alert for a long open window, and it is not counted
   as time with a window open.
 

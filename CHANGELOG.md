@@ -14,6 +14,8 @@ GitHub releases.
   heats (in heat mode; in auto only while it says it heats), the room steps
   back as with a window open on frost protection, nothing is learned
   meanwhile and the reason says which device heats. SHC only reads them.
+  Under *Now*, a chip shows that device with its mode and target (a tap opens
+  it), with its own icon when one is set on it (#51).
 - 📊 **What SHC did**, in the statistics of the panel: the hours the house was
   kept below its schedule by each rule (away, empty rooms, optimal stop, a
   window open), from four new house sensors (*Time away* and the others),
@@ -86,6 +88,11 @@ GitHub releases.
 
 ### Fixed
 
+- 🚶 **Rooms with occupancy sensors when people come back** (#52): on the way
+  home and during the preheating before the end of a vacation they now count
+  as occupied and preheat with the others; once someone is home their count
+  starts from the return, instead of staying on Eco until someone walks in
+  after hours of an empty house.
 - 🔕 **No sensor alerts at each restart** ([#48](https://github.com/sandreialexandru/Smart-Heating-Control/issues/48)):
   right after Home Assistant starts, the alert for unavailable temperature
   sensors waits for the first periodic check (*Periodic check every*), so

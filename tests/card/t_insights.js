@@ -60,20 +60,45 @@ test("the same cold: hours per degree between the targets and outside, the last 
 });
 
 // ---------------------------------------------------------------- another device heats the room
-test("other heat: the reason names the device, the arc is grey with the rule, the device listed with its mode", async (p) => {
+test("other heat: Now says it, a chip under it names the device with its mode and target, the arc grey, the device listed", async (p) => {
   await mount(p, {}, {
     rooms: [{ id: "r1", name: "Bedroom", state: "other_heat", reasonKey: "other_heat", reasonParams: { entity: "climate.split" }, heating: false, demand: false, target: 7, devices: [["climate.split", "other_heat"]] }],
-    extra: [["climate.split", "heat", { friendly_name: "Haier Office", hvac_action: "heating" }]],
+    extra: [["climate.split", "heat", { friendly_name: "Haier Office", hvac_action: "heating", temperature: 22 }]],
   });
   const r = await p.evaluate(() => {
     const sr = card.shadowRoot;
     const g = sr.querySelector(".hero .gauge");
-    return { text: sr.querySelector(".chip.line")?.innerText || "", blocked: g.classList.contains("blocked"), why: g.querySelector(".gsub.why")?.innerText || "" };
+    const chip = sr.querySelector(".chip.soft.heat");
+    return {
+      now: sr.querySelector(".chip.line .cval")?.innerText || "",
+      chip: chip?.innerText || "",
+      icon: chip?.querySelector("ha-icon")?.getAttribute("icon"),
+      opens: chip?.getAttribute("data-action") === "more" && chip?.getAttribute("data-entity") === "climate.split",
+      blocked: g.classList.contains("blocked"),
+    };
   });
-  ok(r.text.includes("Heated by another device: Haier Office"), r.text);
-  ok(r.blocked && r.why.length > 0, JSON.stringify(r));
+  eq(r.now, "Heated by another device", "Now without the name");
+  ok(/^Haier Office · heat · 22\.0°$/.test(r.chip), r.chip);
+  eq(r.icon, "mdi:heat-wave", "a neutral heat icon");
+  ok(r.opens && r.blocked, JSON.stringify(r));
   await p.evaluate(() => card.shadowRoot.querySelector('[data-key="details-r1"]').click());
   await p.waitForTimeout(150);
-  const rows = await p.evaluate(() => [...card.shadowRoot.querySelectorAll(".details.devices .dev")].map((el) => el.innerText.replace(/\s+/g, " ").trim()));
-  ok(rows.length === 1 && /^Haier Office Other heat \S/.test(rows[0]), JSON.stringify(rows));
+  const rows = await p.evaluate(() => [...card.shadowRoot.querySelectorAll(".details.devices .dev")].map((el) => [el.innerText.replace(/\s+/g, " ").trim(), el.querySelector("ha-icon").getAttribute("icon")]));
+  ok(rows.length === 1 && /^Haier Office Other heat \S/.test(rows[0][0]) && rows[0][1] === "mdi:heat-wave", JSON.stringify(rows));
+});
+
+test("other heat: its own icon when one was set on it, in Now and Details", async (p) => {
+  await mount(p, {}, {
+    rooms: [{ id: "r1", name: "Bedroom", state: "other_heat", reasonKey: "other_heat", reasonParams: { entity: "climate.stove" }, heating: false, demand: false, target: 7, devices: [["climate.stove", "other_heat"]] }],
+    extra: [["climate.stove", "heat", { friendly_name: "Pellet stove", icon: "mdi:fireplace" }]],
+  });
+  eq(await p.evaluate(() => card.shadowRoot.querySelector(".chip.soft.heat ha-icon").getAttribute("icon")), "mdi:fireplace", "Now");
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-key="details-r1"]').click());
+  await p.waitForTimeout(150);
+  eq(await p.evaluate(() => card.shadowRoot.querySelector(".details.devices .dev ha-icon").getAttribute("icon")), "mdi:fireplace", "Details");
+});
+
+test("other heat: no chip for another rule", async (p) => {
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom" }] });
+  eq(await p.evaluate(() => card.shadowRoot.querySelectorAll(".chip.soft.heat").length), 0, "none");
 });

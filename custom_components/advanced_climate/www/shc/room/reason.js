@@ -145,11 +145,20 @@ export const ReasonMixin = (Base) =>
       return this._t("heat_default").replace("{value}", `${Math.round(value ?? 60)} min/1${unit}`);
     }
 
+    /**
+     * The icon of another device that heats a room: its own, when one was set on
+     * it (an mdi icon), else a neutral heat icon; the same in Now, Details and History.
+     */
+    _otherHeatIcon(entityId) {
+      const own = entityId ? this._state(entityId)?.attributes?.icon : null;
+      return typeof own === "string" && own.startsWith("mdi:") ? own.slice(4) : "heat-wave";
+    }
+
     /** Icon of the rule that decides the room. */
     _ruleIcon(rule) {
       const icons = {
         window_open: "window-open-variant",
-        other_heat: "air-conditioner",
+        other_heat: "heat-wave",
         manual_override: "hand-back-right-outline",
         schedule: "calendar-clock",
         optimal_start: "calendar-clock",

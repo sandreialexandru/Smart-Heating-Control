@@ -63,8 +63,12 @@ deschisă pe antiîngheț:
 - antiînghețul se aplică în continuare;
 - nu se învață nimic între timp, deci viteza de încălzire și pornirea
   anticipată a camerei rămân corecte;
-- camera arată motivul, de exemplu *Încălzită de alt dispozitiv: Haier Birou*,
-  cu arcul gri;
+- camera arată motivul, cu arcul gri: la *Acum* cardul spune *Încălzită de alt
+  dispozitiv*, cu un chip pentru acel dispozitiv chiar dedesubt (numele, modul,
+  temperatura setată; o atingere îl deschide, de exemplu ca să fie oprit).
+  Iconița lui e cea setată pe entitate, altfel una neutră de căldură, la
+  *Acum*, *Detalii* și *Istoric*. Unde nu e chip (Istoric, senzorul de decizie)
+  motivul îl numește: *Încălzită de alt dispozitiv: Haier Birou*;
 - nu există întârzieri, nici alertă de fereastră lăsată deschisă, și nu se
   numără ca timp cu fereastra deschisă.
 

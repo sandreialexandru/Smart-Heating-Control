@@ -139,7 +139,7 @@ opțională a fiecărei camere.
 | Întârziere la plecare | 10 min | Așteptare înainte ca starea casei să se schimbe după plecarea ultimei persoane |
 | Întârziere la sosire | 0 min | Așteptare înainte ca cineva să fie considerat sosit |
 | Senzori de prezență | niciunul | mmWave / mișcare / comutatoare țin starea casei *acasă* |
-| Ocuparea camerei | oprită | Camera trece pe eco după X minute fără ocupare (implicit 30); revine la program după Y minute de prezență fără întrerupere (implicit 0 = imediat; o prezență mai scurtă păstrează eco, iar numărătoarea reîncepe) |
+| Ocuparea camerei | oprită | Camera trece pe eco după X minute fără ocupare (implicit 30); revine la program după Y minute de prezență fără întrerupere (implicit 0 = imediat; o prezență mai scurtă păstrează eco, iar numărătoarea reîncepe); cât casa e plecată (departe, aproape, Plecat, Vacanță) nu se numără: pe drumul înapoi (spre casă, preîncălzirea vacanței) camera e socotită ocupată, iar numărătoarea reîncepe când e cineva acasă (#52) |
 | Mod oaspeți | oprit | Forțează *acasă*, cu expirare automată opțională; are prioritate față de orice vacanță (mod, date, automată), care continuă când e oprit |
 
 Stările `unknown` / `unavailable` ale persoanelor sunt tratate ca „nicio
@@ -270,7 +270,7 @@ aplică stabilește nivelul.
 2. **Pauză**
 3. **Mișcarea robinetelor** – în orice mod, nu cu o fereastră deschisă
 4. **Mod Oprit / Vară / în afara sezonului**
-5. **Fereastră deschisă** (antiîngheț sub minimul entității termostatului: oprit, dacă se poate opri); imediat sub ea, **alt dispozitiv încălzește camera** (opțiunea camerei `other_heat`, entități `climate`: modul heat contează, heat_cool / auto doar cu hvac_action heating / preheating / defrosting, necunoscut sau indisponibil păstrează ultima stare cunoscută, nimic cunoscut după o repornire = nu încălzește): antiîngheț ca la fereastră (oprit sub dispozitiv), fără ajustări, fără ținut deschis sau completare, fără învățare, mișcarea robinetelor amânată, o modificare manuală pusă la loc după ea (una până la următoarea reevaluare se încheie când pornește sau se oprește); motivul `other_heat` cu entitatea
+5. **Fereastră deschisă** (antiîngheț sub minimul entității termostatului: oprit, dacă se poate opri); imediat sub ea, **alt dispozitiv încălzește camera** (opțiunea camerei `other_heat`, entități `climate`: modul heat contează, heat_cool / auto doar cu hvac_action heating / preheating / defrosting, necunoscut sau indisponibil păstrează ultima stare cunoscută, nimic cunoscut după o repornire = nu încălzește): antiîngheț ca la fereastră (oprit sub dispozitiv), fără ajustări, fără ținut deschis sau completare, fără învățare, mișcarea robinetelor amânată, o modificare manuală pusă la loc după ea (una până la următoarea reevaluare se încheie când pornește sau se oprește); motivul `other_heat` cu entitatea; cardul: Acum fără nume și un chip dedesubt (nume, mod, țintă, more-info; culoarea căldurii), iconița entității când e setată (mdi), altfel mdi:heat-wave, la Acum, Detalii și Istoric
 6. **Modificare manuală**
 7. **Vacanță** (o zi fără profil activ: antiîngheț, peste `away`)
 8. **Modul Plecat** – `away` (o zi fără profil activ: antiîngheț)

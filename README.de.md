@@ -191,7 +191,7 @@ Die Dokumentation gibt es auf Englisch und Rumänisch.
 
 ## Übersetzungen
 
-Integration und Karte: Englisch, Rumänisch, Deutsch, Niederländisch,
+Integration und Karte: Englisch (auch britisches Englisch), Rumänisch, Deutsch, Niederländisch,
 Französisch, Italienisch, Spanisch und Schwedisch. Dokumentation: Englisch und Rumänisch.
 
 Die deutschen Texte sind neu. Klingt etwas seltsam oder nicht so, wie du es

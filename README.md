@@ -183,7 +183,7 @@ Download the file and open it in a browser.
 
 ## Translations
 
-The integration and the card: English, Romanian, German, Dutch, French, Italian, Spanish and Swedish. The documentation: English and Romanian.
+The integration and the card: English (also British English, with holiday for vacation), Romanian, German, Dutch, French, Italian, Spanish and Swedish. The documentation: English and Romanian.
 
 The German, Dutch, French, Italian, Spanish and Swedish texts are new: if you speak one of them, help make them sound right in [this issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
 

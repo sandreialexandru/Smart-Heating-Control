@@ -194,7 +194,7 @@ La documentation est en anglais et en roumain.
 
 ## Traductions
 
-Intégration et carte : anglais, roumain, allemand, néerlandais, français,
+Intégration et carte : anglais (aussi britannique), roumain, allemand, néerlandais, français,
 italien, espagnol et suédois. Documentation : anglais et roumain.
 
 Les textes en français sont nouveaux. Quelque chose sonne bizarre ou vous le

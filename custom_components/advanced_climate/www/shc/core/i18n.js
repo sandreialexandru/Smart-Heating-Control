@@ -3580,8 +3580,28 @@ export const TEXT = {
   },
 };
 
-/** Language of the user (two letters), for the texts. */
-export const textLanguage = (hass) => (hass?.locale?.language || hass?.language || "en").slice(0, 2);
+/** British English: a vacation is a holiday, and a public holiday a bank holiday. */
+export const BRITISH = "en-GB";
+export const british = (text) =>
+  text
+    .replace(/(?<!bank )\b(holidays?)\b/g, "bank $1")
+    .replace(/\bvacation/g, "holiday")
+    .replace(/\bVacation/g, "Holiday");
+
+/** The same texts in British English. */
+export const britishTexts = (texts) => Object.fromEntries(Object.entries(texts).map(([k, v]) => [k, british(v)]));
+
+TEXT[BRITISH] = britishTexts(TEXT.en);
+
+/** Language of the texts for a language of Home Assistant: British English has its
+ * own, every other language its two letters. */
+export const languageOf = (language) => {
+  const full = String(language || "en");
+  return full.toLowerCase() === BRITISH.toLowerCase() ? BRITISH : full.slice(0, 2);
+};
+
+/** Language of the user, for the texts. */
+export const textLanguage = (hass) => languageOf(hass?.locale?.language || hass?.language);
 
 /** A text in the language of the user, else in English, else its key. */
 export const translate = (hass, key) => (TEXT[textLanguage(hass)] || TEXT.en)[key] ?? TEXT.en[key] ?? key;

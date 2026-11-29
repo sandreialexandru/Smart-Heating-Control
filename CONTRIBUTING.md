@@ -51,7 +51,10 @@ show how many houses an idea would help.
   [Ideas discussions](https://github.com/sandreialexandru/Smart-Heating-Control/discussions/categories/ideas).
   The same three questions as for a request apply, and a PR is easier to
   accept when the approach was agreed before the code was written.
-- **Fixes and translations are welcome directly.**
+- **Fixes and translations are welcome directly.** `translations/en-GB.json`
+  is not written by hand: it is `en.json` in British English (holiday for
+  vacation, bank holiday for a public holiday), made again after a change of
+  `en.json`; a test checks it.
 - **What a PR brings with it:** tests for what it changes and a line in the
   *Unreleased* section of `CHANGELOG.md`. The documentation is updated by the
   project; the version is not changed in a PR: it is set at release.

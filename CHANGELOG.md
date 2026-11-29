@@ -9,6 +9,10 @@ GitHub releases.
 
 ### New
 
+- 🇬🇧 **British English**: with Home Assistant in English (United Kingdom),
+  the integration, the card, the notifications and Repairs say holiday for
+  vacation and bank holiday for a public holiday (#54).
+
 - 🇸🇪 **Swedish language support** for the integration, card, panel, visual
   card editor, notifications and Repairs.
 

@@ -130,3 +130,12 @@ test("other heat: its icon on the folded room and on the compact tile", async (p
   await mount(p, { compact: true }, { rooms: [{ id: "r1", name: "Bedroom" }] });
   eq(await p.evaluate(() => card.shadowRoot.querySelectorAll(".tstat.hot").length), 0, "not for another rule");
 });
+
+test("British English: holiday for vacation, the rest in English", async (p) => {
+  await mount(p, {}, { lang: "en-GB" });
+  const text = await p.evaluate(() => card.shadowRoot.innerHTML);
+  ok(/Holiday/.test(text) && !/Vacation/.test(text), "holiday");
+  ok(/Bedroom/.test(text) && /Heating|heating/.test(text), "English otherwise");
+  await mount(p, {}, { lang: "en-US" });
+  ok(/Vacation/.test(await p.evaluate(() => card.shadowRoot.innerHTML)), "American English keeps vacation");
+});

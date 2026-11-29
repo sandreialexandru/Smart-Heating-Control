@@ -187,7 +187,7 @@ De documentatie is in het Engels en Roemeens.
 
 ## Vertalingen
 
-Integratie en kaart: Engels, Roemeens, Duits, Nederlands, Frans,
+Integratie en kaart: Engels (ook Brits-Engels), Roemeens, Duits, Nederlands, Frans,
 Italiaans, Spaans en Zweeds. Documentatie: Engels en Roemeens.
 
 De Nederlandse teksten zijn nieuw. Klinkt iets vreemd of zou jij het anders

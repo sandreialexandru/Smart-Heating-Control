@@ -1,5 +1,7 @@
 // The visual editor of the card: the fields and their labels in every language.
 
+import { BRITISH, britishTexts } from "../core/i18n.js";
+
 // ---------------------------------------------------------------------- editor
 export const EDITOR_SCHEMA = [
   { name: "title", selector: { text: {} } },
@@ -173,3 +175,6 @@ export const EDITOR_LABELS = {
     runtime_period: "Period för uppvärmningstid (tryck på kortets värde för att ändra)",
   },
 };
+
+EDITOR_LABELS[BRITISH] = britishTexts(EDITOR_LABELS.en);
+EDITOR_PERIODS[BRITISH] = EDITOR_PERIODS.en;

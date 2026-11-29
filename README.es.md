@@ -188,7 +188,7 @@ La documentación está en inglés y en rumano.
 
 ## Traducciones
 
-Integración y tarjeta: inglés, rumano, alemán, neerlandés, francés, italiano,
+Integración y tarjeta: inglés (también británico), rumano, alemán, neerlandés, francés, italiano,
 español y sueco. Documentación: inglés y rumano.
 
 Los textos en español son nuevos. ¿Algo suena raro o lo dirías de otra

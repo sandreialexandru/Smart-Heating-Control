@@ -187,7 +187,7 @@ La documentazione è in inglese e in rumeno.
 
 ## Traduzioni
 
-Integrazione e scheda: inglese, rumeno, tedesco, olandese, francese,
+Integrazione e scheda: inglese (anche britannico), rumeno, tedesco, olandese, francese,
 italiano, spagnolo e svedese. Documentazione: inglese e rumeno.
 
 I testi in italiano sono nuovi. Qualcosa suona strano o lo diresti in un

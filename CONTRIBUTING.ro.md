@@ -51,7 +51,10 @@ arată câte case ar ajuta o idee.
   [discuțiile Ideas](https://github.com/sandreialexandru/Smart-Heating-Control/discussions/categories/ideas).
   Se aplică aceleași trei întrebări ca la o cerere, iar un PR se acceptă mai
   ușor când abordarea a fost stabilită înainte de a scrie codul.
-- **Corecturile și traducerile sunt binevenite direct.**
+- **Corecturile și traducerile sunt binevenite direct.** `translations/en-GB.json`
+  nu se scrie de mână: e `en.json` în engleza britanică (holiday pentru
+  vacation, bank holiday pentru o sărbătoare legală), refăcut după o modificare
+  a lui `en.json`; un test verifică asta.
 - **Ce aduce un PR odată cu el:** teste pentru ce schimbă și un rând în
   secțiunea *Unreleased* din `CHANGELOG.md`. Documentația se actualizează în
   cadrul proiectului; versiunea nu se schimbă într-un PR: se stabilește la

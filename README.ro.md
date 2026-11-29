@@ -186,7 +186,7 @@ Fișierul se descarcă și se deschide într-un browser.
 
 ## Traduceri
 
-Integrarea și cardul: română, engleză, germană, olandeză, franceză, italiană, spaniolă și suedeză. Documentația: română și engleză.
+Integrarea și cardul: română, engleză (și engleza britanică, cu holiday în loc de vacation), germană, olandeză, franceză, italiană, spaniolă și suedeză. Documentația: română și engleză.
 
 Textele în germană, olandeză, franceză, italiană, spaniolă și suedeză sunt noi: dacă vorbești una dintre ele, ajută la verificarea lor în [acest issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
 

@@ -23,7 +23,7 @@ import { thinPoints } from "./chart/data.js";
 import { ShcBase } from "./core/base.js";
 import { DEFAULTS } from "./core/constants.js";
 import { esc } from "./core/format.js";
-import { TEXT } from "./core/i18n.js";
+import { languageOf, TEXT } from "./core/i18n.js";
 import { STYLE } from "./core/style.js";
 
 const CARD_VERSION = "2.7.1rc16";
@@ -31,7 +31,7 @@ const CARD_VERSION = "2.7.1rc16";
 class SmartHeatingControlCard extends ShcBase {
   /** Visual editor of the card (Home Assistant form). */
   static getConfigForm() {
-    const lang = (document.querySelector("home-assistant")?.hass?.locale?.language || navigator.language || "en").slice(0, 2);
+    const lang = languageOf(document.querySelector("home-assistant")?.hass?.locale?.language || navigator.language);
     const labels = EDITOR_LABELS[lang] || EDITOR_LABELS.en;
     const periods = EDITOR_PERIODS[lang] || EDITOR_PERIODS.en;
     return {

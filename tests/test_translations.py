@@ -54,7 +54,9 @@ class NotificationTextsTest(unittest.TestCase):
             return module
 
         alerts = load("alerts")
-        self.assertEqual(set(alerts.TEXTS), {"en", "ro", "de", "nl", "fr", "it", "es", "sv"})
+        self.assertEqual(
+            set(alerts.TEXTS), {"en", "en-GB", "ro", "de", "nl", "fr", "it", "es", "sv"}
+        )
         self.assertEqual(set(alerts.WEEKDAYS), set(alerts.TEXTS))
         for lang, texts in alerts.TEXTS.items():
             with self.subTest(language=lang):
@@ -68,12 +70,46 @@ class NotificationTextsTest(unittest.TestCase):
         self.assertEqual(alerts.language("sv"), "sv")
         self.assertEqual(alerts.language("sv-SE"), "sv")
         self.assertEqual(alerts.language("pt"), "en")
+        self.assertEqual(alerts.language("en-GB"), "en-GB")
+        self.assertEqual(alerts.language("en-gb"), "en-GB")
+        self.assertEqual(alerts.language("en-US"), "en")
+        self.assertEqual(
+            alerts.alert_text("en-GB", "auto_vacation_on", {}, "x"),
+            "Everyone has been away for a long time: the automatic holiday started.",
+        )
+        self.assertEqual(alerts.TEXTS["en-GB"]["free_days"], "free days (bank holidays)")
         text = alerts.alert_text("fr", "battery_low", {"device": "TRV", "level": 9}, "x")
         self.assertEqual(text, "Batterie faible sur TRV (9 %).")
         text = alerts.alert_text(
             "de", "schedule_gap", {"days": ["sat", "sun"], "free_days": True}, "x"
         )
         self.assertIn("Samstag, Sonntag, freie Tage (Feiertage)", text)
+
+
+class BritishTest(unittest.TestCase):
+    """en-GB.json is en.json in British English: a vacation is a holiday, a public
+    holiday a bank holiday. After a change of en.json it is made again from it."""
+
+    def test_made_from_english(self) -> None:
+        import importlib.util
+
+        spec = importlib.util.spec_from_file_location("alerts", ROOT / "alerts.py")
+        assert spec and spec.loader
+        alerts = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(alerts)
+
+        def british(value):
+            if isinstance(value, dict):
+                return {k: british(v) for k, v in value.items()}
+            return alerts.british(value)
+
+        english = json.loads((ROOT / "translations" / "en.json").read_text())
+        made = json.loads((ROOT / "translations" / "en-GB.json").read_text())
+        self.assertEqual(made, british(english))
+        self.assertEqual(made["entity"]["select"]["mode"]["state"]["vacation"], "Holiday")
+        self.assertEqual(
+            alerts.british("bank holidays and a vacation"), "bank holidays and a holiday"
+        )
 
 
 class ScenarioTextsTest(unittest.TestCase):

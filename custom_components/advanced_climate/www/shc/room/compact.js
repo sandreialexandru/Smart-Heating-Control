@@ -33,6 +33,7 @@ export const CompactMixin = (Base) =>
         a.heat_demand ? this._flame(heating, null, false, false) : "",
         this._alertIcon(a),
         a.window_open ? `<span class="tstat warn" title="${esc(this._t("window"))}">${this._icon("window-open-variant")}</span>` : "",
+        this._otherHeatStat(a, "tstat"),
         this._moldIcon(a, "tstat"),
         a.override ? `<span class="tstat" title="${esc(this._t("override"))}">${this._icon("hand-back-right-outline")}</span>` : "",
         this._guestOn(a) ? `<span class="tstat teal" title="${esc(this._t("guests_banner"))}">${this._icon("account-group-outline")}</span>` : "",

@@ -306,12 +306,13 @@ export const RoomMixin = (Base) =>
       return `<span class="pill preset"><span class="dot"></span>${esc(this._presetName(a, a.preset))}${target}</span>`;
     }
 
-    /** Small icons of a folded room: heating, window open, manual change. */
+    /** Small icons of a folded room: heating, window open, another device heating, manual change. */
     _statusIcons(a) {
       const icons = [];
       if (a.heat_demand) icons.push(this._flame(!!a.heating, null, true));
       if ((a.alerts || []).length) icons.push(this._alertIcon(a, true));
       if (a.window_open) icons.push(`<span class="cicon warn" title="${esc(this._t("window"))}">${this._icon("window-open-variant")}</span>`);
+      icons.push(this._otherHeatStat(a, "cicon"));
       icons.push(this._moldIcon(a, "cicon"));
       if (a.override) icons.push(`<span class="cicon" title="${esc(`${this._t("override")} ${this._overrideUntil(a)}`)}">${this._icon("hand-back-right-outline")}</span>`);
       if (this._guestOn(a)) icons.push(`<span class="cicon teal" title="${esc(this._t("guests_banner"))}">${this._icon("account-group-outline")}</span>`);

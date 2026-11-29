@@ -6,8 +6,9 @@ notifications use the same texts here, in the language of Home Assistant.
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, time
-from typing import Any
+from typing import Any, Final
 
 # How much an alert matters: important ones are sent at once (also in the quiet
 # hours), warnings are held until the quiet hours end, information too.
@@ -632,11 +633,33 @@ WEEKDAYS: dict[str, dict[str, str]] = {
     },
 }  # fmt: skip
 
+BRITISH: Final = "en-GB"
+# British English: a vacation is a holiday, and a public holiday a bank holiday.
+_BRITISH_WORDS: Final = (
+    (re.compile(r"(?<!bank )\b(holidays?)\b"), r"bank \1"),
+    (re.compile(r"\bvacation"), "holiday"),
+    (re.compile(r"\bVacation"), "Holiday"),
+)
+
+
+def british(text: str) -> str:
+    """An English text in British English."""
+    for pattern, word in _BRITISH_WORDS:
+        text = pattern.sub(word, text)
+    return text
+
+
+TEXTS[BRITISH] = {k: british(v) for k, v in TEXTS["en"].items()}
+WEEKDAYS[BRITISH] = WEEKDAYS["en"]
+
 
 def language(hass_language: str | None) -> str:
     """The language of the texts: the one of Home Assistant when there are
-    texts in it, English otherwise."""
-    lang = str(hass_language or "").lower()[:2]
+    texts in it, English otherwise (British English has its own)."""
+    full = str(hass_language or "")
+    if full.lower() == BRITISH.lower():
+        return BRITISH
+    lang = full.lower()[:2]
     return lang if lang in TEXTS else "en"
 
 

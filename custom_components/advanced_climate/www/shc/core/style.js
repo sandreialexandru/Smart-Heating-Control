@@ -650,6 +650,7 @@ export const STYLE = `
     flex: none; background: var(--ac-surface-2); color: var(--primary-text-color); }
   .tstat ha-icon, .cicon ha-icon, .alerticon ha-icon { --mdc-icon-size: 16px; }
   .tstat.warn, .cicon.warn { background: color-mix(in srgb, var(--warning-color, #f0ad4e) 18%, transparent); color: var(--ac-warn-fg); }
+  .tstat.hot, .cicon.hot { background: color-mix(in srgb, var(--ac-hot) 18%, transparent); color: var(--ac-hot); }
   .tstat.teal, .cicon.teal { background: color-mix(in srgb, var(--ac-teal) 18%, transparent); color: color-mix(in srgb, var(--ac-teal) 75%, var(--primary-text-color)); }
   .alerticon { background: color-mix(in srgb, var(--ac-err) 16%, transparent); color: var(--ac-err-fg); }
   .alerticon.warn { background: color-mix(in srgb, var(--warning-color, #f0ad4e) 18%, transparent); color: var(--ac-warn-fg); }

@@ -341,3 +341,17 @@ Detalii: [capitolul 9](09-ferestre-manual-siguranta.ro.md) și
 | Alertă când o cameră rămâne mai rece cu | 0 (oprit) | Alertă când o cameră rămâne cu atâtea grade sub țintă în timp ce altele sunt calde (robinet blocat, fereastră deschisă). Apare doar cu mai multe camere. |
 
 Lista alertelor: [capitolul 9](09-ferestre-manual-siguranta.ro.md#alertele).
+
+### Afișare în panou și în card
+
+Ce arată casa în panoul SHC și în card, pentru toți cei care le folosesc. Se
+salvează fără reîncărcarea integrării.
+
+| Setare | Implicit | Ce face |
+| --- | --- | --- |
+| Butoanele de mod afișate | toate | Modurile care au buton. Auto se afișează mereu, la fel și modul activ, chiar dacă e debifat, ca un mod pus de o automatizare să se vadă. Entitatea modului păstrează toate modurile: automatizările și scripturile merg ca înainte. |
+| Persoanele | pornit | Pozele persoanelor de lângă prezență. |
+| Valorile casei | pornit | Afară, sezon, cerere de căldură și timp de încălzire. |
+| Butoanele afișate | toate | Pauză, Oaspeți, Vacanță, Reevaluează, Automat. Un buton pornit (pauza, modul oaspeți, o vacanță setată) se afișează chiar dacă e debifat, ca să se vadă și să poată fi oprit. |
+
+Cardul își păstrează opțiunea proprie *Casa*, pentru tot blocul.

@@ -77,6 +77,21 @@ MODE_OFF: Final = "off"
 MODE_SUMMER: Final = "summer"
 MODES: Final = (MODE_AUTO, MODE_AWAY, MODE_VACATION, MODE_OFF, MODE_SUMMER)
 
+# What the panel and the card show of the house (options, Display); Auto and the
+# active mode are always shown, and so is a button that is on.
+CONF_SHOWN_MODES: Final = "shown_modes"
+CONF_SHOW_PEOPLE: Final = "show_people"
+CONF_SHOW_HOUSE_VALUES: Final = "show_house_values"
+CONF_SHOWN_BUTTONS: Final = "shown_buttons"
+HIDABLE_MODES: Final = (MODE_AWAY, MODE_VACATION, MODE_OFF, MODE_SUMMER)
+HOUSE_BUTTONS: Final = ("pause", "guests", "vacation", "reevaluate", "automatic")
+DISPLAY_KEYS: Final = (
+    CONF_SHOWN_MODES,
+    CONF_SHOW_PEOPLE,
+    CONF_SHOW_HOUSE_VALUES,
+    CONF_SHOWN_BUTTONS,
+)
+
 # ---------------------------------------------------------------------------
 # Decision rules (state of the decision sensor)
 # ---------------------------------------------------------------------------
@@ -263,6 +278,10 @@ HOUSE_DEFAULTS: Final = {
     CONF_ARRIVAL_DISTANCE: 10.0,
     CONF_ARRIVAL_MINUTES: 20,
     CONF_DAY_BOUNDARY: "00:00:00",
+    CONF_SHOWN_MODES: list(HIDABLE_MODES),
+    CONF_SHOW_PEOPLE: True,
+    CONF_SHOW_HOUSE_VALUES: True,
+    CONF_SHOWN_BUTTONS: list(HOUSE_BUTTONS),
     CONF_CUTOFF_ENABLED: False,
     CONF_CUTOFF_TEMP: 18.0,
     CONF_CUTOFF_HYSTERESIS: 1.0,

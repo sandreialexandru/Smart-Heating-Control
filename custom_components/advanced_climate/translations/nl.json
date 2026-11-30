@@ -126,7 +126,8 @@
           "energy": "Energie",
           "boiler": "Warmtebron en warmtevraag",
           "behavior": "Handmatige wijzigingen, vakantie en grenzen",
-          "alerts": "Meldingen"
+          "alerts": "Meldingen",
+          "display": "Weergave in het paneel en de kaart"
         }
       },
       "presence": {
@@ -451,6 +452,21 @@
           "source_criterion_entity": "Aan: de tweede bron verwarmt; uit: de eerste. Bijvoorbeeld een template binary sensor of een input boolean.",
           "source_cold_below": "Buitentemperatuur waaronder de tweede bron verwarmt (bijv. de ketel als de warmtepomp de eerste bron is en het niet meer aankan).",
           "source_switch_minutes": "Hoe lang het criterium veranderd moet blijven voordat de bron wisselt (standaard 15 min), zodat een wolk of een korte prijswijziging de bronnen niet heen en weer schakelt. 0 = meteen. Een met de hand gekozen bron wisselt meteen."
+        }
+      },
+      "display": {
+        "title": "Weergave in het paneel en de kaart",
+        "data": {
+          "shown_modes": "Getoonde modusknoppen",
+          "show_people": "Personen",
+          "show_house_values": "Waarden van het huis",
+          "shown_buttons": "Getoonde knoppen"
+        },
+        "data_description": {
+          "shown_modes": "Auto wordt altijd getoond, net als de actieve modus, ook als die niet aangevinkt is. De modus-entiteit houdt alle modi, voor automatiseringen.",
+          "show_people": "De foto's van de personen naast de aanwezigheid.",
+          "show_house_values": "Buiten, seizoen, warmtevraag en verwarmingstijd.",
+          "shown_buttons": "Een knop die aan staat (pauze, gasten, een ingestelde vakantie) wordt ook zonder vinkje getoond, zodat hij te zien is en uitgezet kan worden."
         }
       }
     },
@@ -1156,6 +1172,23 @@
       "options": {
         "device": "Alleen die thermostaat",
         "room": "De hele kamer"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Afwezig",
+        "vacation": "Vakantie",
+        "off": "Uit",
+        "summer": "Zomer"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pauze",
+        "guests": "Gasten",
+        "vacation": "Vakantie",
+        "reevaluate": "Opnieuw beoordelen",
+        "automatic": "Automatisch (handmatige wijzigingen wissen)"
       }
     }
   },

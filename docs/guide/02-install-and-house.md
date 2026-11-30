@@ -341,3 +341,17 @@ Details: [chapter 9](09-windows-manual-safety.md) and
 | Alert when a room stays colder than | 0 (off) | Alert when a room stays this many degrees below its target while others are warm (stuck valve, open window). Shown only with more than one room. |
 
 The list of alerts: [chapter 9](09-windows-manual-safety.md#the-alerts).
+
+### Display in the panel and the card
+
+What the house shows in the SHC panel and in the card, for everyone who uses
+them. Saved without reloading the integration.
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Mode buttons shown | all | The modes that get a button. Auto is always shown, and so is the active mode even when it is unticked, so a mode set by an automation is seen. The mode entity keeps every mode: automations and scripts work as before. |
+| People | on | The pictures of the people next to the presence. |
+| Values of the house | on | Outdoor, season, heat demand and heating time. |
+| Buttons shown | all | Pause, Guests, Vacation, Reevaluate, Automatic. A button that is on (the pause, guest mode, a vacation set) is shown even when it is unticked, so it can be seen and stopped. |
+
+The card keeps its own *House* option, for the whole block.

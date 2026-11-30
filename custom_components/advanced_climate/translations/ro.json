@@ -126,7 +126,8 @@
           "energy": "Energie",
           "boiler": "Sursa de căldură și cererea de căldură",
           "behavior": "Modificări manuale, vacanță și limite",
-          "alerts": "Alerte"
+          "alerts": "Alerte",
+          "display": "Afișare în panou și în card"
         }
       },
       "presence": {
@@ -451,6 +452,21 @@
           "source_criterion_entity": "On: încălzește sursa secundară; off: cea principală. De exemplu un binary sensor template sau un input boolean.",
           "source_cold_below": "Temperatura de afară sub care încălzește sursa secundară (de exemplu centrala, când pompa de căldură e sursa principală și nu mai face față).",
           "source_switch_minutes": "Cât trebuie să rămână schimbat criteriul până se schimbă sursa (implicit 15 min), ca un nor sau o variație scurtă de preț să nu comute sursele de colo-colo. 0 = imediat. O sursă aleasă de mână se schimbă imediat."
+        }
+      },
+      "display": {
+        "title": "Afișare în panou și în card",
+        "data": {
+          "shown_modes": "Butoanele de mod afișate",
+          "show_people": "Persoanele",
+          "show_house_values": "Valorile casei",
+          "shown_buttons": "Butoanele afișate"
+        },
+        "data_description": {
+          "shown_modes": "Auto se afișează mereu, la fel și modul activ, chiar dacă e debifat. Entitatea modului păstrează toate modurile, pentru automatizări.",
+          "show_people": "Pozele persoanelor de lângă prezență.",
+          "show_house_values": "Afară, sezon, cerere de căldură și timp de încălzire.",
+          "shown_buttons": "Un buton pornit (pauză, oaspeți, o vacanță setată) se afișează chiar dacă e debifat, ca să se vadă și să poată fi oprit."
         }
       }
     },
@@ -1156,6 +1172,23 @@
       "options": {
         "device": "Doar acel termostat",
         "room": "Toată camera"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Plecat",
+        "vacation": "Vacanță",
+        "off": "Oprit",
+        "summer": "Vară"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pauză",
+        "guests": "Oaspeți",
+        "vacation": "Vacanță",
+        "reevaluate": "Reevaluează",
+        "automatic": "Automat (anulează modificările manuale)"
       }
     }
   },

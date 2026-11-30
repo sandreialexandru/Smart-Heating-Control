@@ -948,3 +948,23 @@ test("statistics: without the rule sensors, no block of what SHC did", async (p)
   eq(await inPanel(p, (sr) => sr.querySelectorAll(".ps-rule").length), 0, "none");
   await p.evaluate(() => localStorage.removeItem("shc-panel-tab"));
 });
+
+test("display: the house shows only what its options keep, the active mode and a button that is on always", async (p) => {
+  const display = { modes: ["away"], people: false, values: false, buttons: ["pause"] };
+  await openPanel(p, { rooms: [{ id: "r1", name: "Bedroom" }], mode: "summer", guest: true, display });
+  const got = await inPanel(p, (sr) => ({
+    modes: [...sr.querySelectorAll(".pbar .seg")].map((b) => b.dataset.option),
+    people: sr.querySelectorAll(".pbar .avatars").length,
+    values: sr.querySelectorAll(".pbar .pb-stats").length,
+    buttons: [...sr.querySelectorAll(".pbar .abtn span")].map((s) => s.textContent),
+  }));
+  eq(got.modes.join(","), "auto,away,summer", "Auto, the ticked one and the active one");
+  eq(got.people + got.values, 0, "no people, no values");
+  eq(got.buttons.join(","), "Pause,Guests", "Pause ticked, Guests on");
+});
+
+test("display: everything without the options (an older integration)", async (p) => {
+  await openPanel(p, { rooms: [{ id: "r1", name: "Bedroom" }] });
+  eq(await inPanel(p, (sr) => sr.querySelectorAll(".pbar .seg").length), 5, "five modes");
+  eq(await inPanel(p, (sr) => sr.querySelectorAll(".pbar .pb-stats").length), 1, "values");
+});

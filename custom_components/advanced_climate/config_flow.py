@@ -131,6 +131,10 @@ from .const import (
     CONF_SEASON_START,
     CONF_SEASON_TEMP,
     CONF_SECONDARY_SOURCE,
+    CONF_SHOW_HOUSE_VALUES,
+    CONF_SHOW_PEOPLE,
+    CONF_SHOWN_BUTTONS,
+    CONF_SHOWN_MODES,
     CONF_SOLAR_OFFSET,
     CONF_SOURCE,
     CONF_SOURCE_COLD_BELOW,
@@ -173,8 +177,10 @@ from .const import (
     DEVICE_CHANGE_ROOM,
     DOMAIN,
     GT_DOMAIN,
+    HIDABLE_MODES,
     HOME_RULE_ALL,
     HOME_RULE_ANY,
+    HOUSE_BUTTONS,
     HOUSE_DEFAULTS,
     NEARBY_PRESET,
     NEARBY_TEMPERATURE,
@@ -453,6 +459,31 @@ def _calendar_schema(v: dict[str, Any]) -> vol.Schema:
             _opt(CONF_WORKDAY_SENSOR, v): _entity("binary_sensor"),
             _opt(CONF_CALENDAR, v): _entity("calendar"),
             _req(CONF_DAY_BOUNDARY, v, d): selector.TimeSelector(),
+        }
+    )
+
+
+def _checks(options: tuple[str, ...], key: str) -> selector.SelectSelector:
+    """Check boxes whose labels come from the translations (``key``)."""
+    return selector.SelectSelector(
+        selector.SelectSelectorConfig(
+            options=list(options),
+            translation_key=key,
+            multiple=True,
+            mode=selector.SelectSelectorMode.LIST,
+        )
+    )
+
+
+def _display_schema(v: dict[str, Any]) -> vol.Schema:
+    """What the panel and the card show of the house."""
+    d = HOUSE_DEFAULTS
+    return vol.Schema(
+        {
+            _req(CONF_SHOWN_MODES, v, d): _checks(HIDABLE_MODES, CONF_SHOWN_MODES),
+            _req(CONF_SHOW_PEOPLE, v, d): _bool(),
+            _req(CONF_SHOW_HOUSE_VALUES, v, d): _bool(),
+            _req(CONF_SHOWN_BUTTONS, v, d): _checks(HOUSE_BUTTONS, CONF_SHOWN_BUTTONS),
         }
     )
 
@@ -1252,6 +1283,7 @@ class AdvancedClimateOptionsFlow(_UnitForms, _HouseHeatingSteps, OptionsFlow):
             "boiler",
             "behavior",
             "alerts",
+            "display",
         ]
         if self._whole_house_starts_source():
             menu.remove("boiler")  # the whole house starts the boiler itself
@@ -1600,6 +1632,15 @@ class AdvancedClimateOptionsFlow(_UnitForms, _HouseHeatingSteps, OptionsFlow):
     ) -> ConfigFlowResult:
         """Duration of manual changes (fixed duration only)."""
         return self._second("behavior_details", _behavior_details(self._pending_values), user_input)
+
+    async def async_step_display(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """What the panel and the card show of the house (applied without a reload)."""
+        schema = _display_schema(self._values)
+        if user_input is not None:
+            return self._save(schema, user_input)
+        return self.async_show_form(step_id="display", data_schema=schema)
 
     async def async_step_alerts(self, user_input: dict[str, Any] | None = None) -> ConfigFlowResult:
         """Notifications."""

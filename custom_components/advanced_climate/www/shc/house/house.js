@@ -5,6 +5,24 @@ import { esc, num } from "../core/format.js";
 
 export const HouseMixin = (Base) =>
   class extends Base {
+    /** What is shown of the house (its options, Display); everything without them. */
+    _display(house) {
+      const d = this._state(house.entities.presence)?.attributes?.display || {};
+      return {
+        modes: Array.isArray(d.modes) ? d.modes : null,
+        people: d.people !== false,
+        values: d.values !== false,
+        buttons: Array.isArray(d.buttons) ? d.buttons : null,
+      };
+    }
+
+    /** The mode buttons shown: Auto, the ticked ones, and the active one always. */
+    _modeOptions(house, mode) {
+      const { modes } = this._display(house);
+      const options = mode?.attributes?.options || ["auto", "away", "vacation", "off", "summer"];
+      return options.filter((opt) => opt === "auto" || !modes || modes.includes(opt) || mode?.state === opt);
+    }
+
     /** House block: presence, outdoor, mode, pause, guests, vacation and buttons. */
     _houseHtml(house) {
       const e = house.entities;
@@ -18,9 +36,10 @@ export const HouseMixin = (Base) =>
       const runtime = this._state(e.heating_runtime);
       const pause = this._state(e.pause);
 
-      const { avatars, overlap, who } = this._people(house);
+      const display = this._display(house);
+      const { avatars, overlap, who } = display.people ? this._people(house) : {};
 
-      const modeOptions = mode?.attributes?.options || ["auto", "away", "vacation", "off", "summer"];
+      const modeOptions = this._modeOptions(house, mode);
       const modeCount = modeOptions.length;
       const modes = modeOptions
         .map(
@@ -90,14 +109,18 @@ export const HouseMixin = (Base) =>
                 }</div>`
               : ""
           }
-          <div class="stats ${runtime ? "" : "three"}">
+          ${
+            display.values
+              ? `<div class="stats ${runtime ? "" : "three"}">
             ${stat("weather-partly-cloudy", this._outdoorLabel(outdoor), this._temp(outdoor?.state), "", e.outdoor_average)}
             ${stat("calendar-range", this._t("season"), onOff(season), "", e.heating_season)}
             ${this._demandStat(demand, e.heat_demand, onOff)}
             ${runtime ? this._runtimeStat(e.heating_runtime) : ""}
-          </div>
+          </div>`
+              : ""
+          }
           ${this._cutoffHtml(outdoor, cutoff, e.outdoor_cutoff, mode, season, pause)}
-          <div class="hactions">${actionsHtml}</div>
+          ${actionsHtml ? `<div class="hactions">${actionsHtml}</div>` : ""}
           ${vacPanel}
         </section>`;
     }
@@ -170,16 +193,21 @@ export const HouseMixin = (Base) =>
           icon
         )}<span>${esc(label)}</span></button>`;
       const fold = (key) => `data-action="fold" data-key="${esc(key)}" aria-expanded="${!!this._open[key]}"`;
+      // A button unticked in the options of the house is not shown, unless it is on.
+      const { buttons } = this._display(house);
+      const shown = (key, on = false) => !buttons || buttons.includes(key) || on;
       return [
-        pause
+        pause && shown("pause", pause.state === "on")
           ? abtn("pause", this._t("pause"), `data-action="toggle" data-entity="${esc(e.pause)}" role="switch" aria-checked="${pause.state === "on"}"`, pause.state === "on" ? "warn on" : "warn")
           : "",
-        guest
+        guest && shown("guests", guestOn)
           ? abtn("account-group-outline", this._t("guests"), `data-action="toggle" data-entity="${esc(e.guest_mode)}" role="switch" aria-checked="${guestOn}"`, `teal ${guestOn ? "on" : ""}`)
           : "",
-        abtn("airplane", this._t("vacation"), fold(vacKey), `blue ${vacationSet ? "on" : ""} ${this._open[vacKey] ? "open" : ""}`),
-        e.reevaluate ? abtn("refresh", this._t("reevaluate"), `data-action="press" data-entity="${esc(e.reevaluate)}"`) : "",
-        e.clear_overrides
+        shown("vacation", vacationSet || !!this._open[vacKey])
+          ? abtn("airplane", this._t("vacation"), fold(vacKey), `blue ${vacationSet ? "on" : ""} ${this._open[vacKey] ? "open" : ""}`)
+          : "",
+        e.reevaluate && shown("reevaluate") ? abtn("refresh", this._t("reevaluate"), `data-action="press" data-entity="${esc(e.reevaluate)}"`) : "",
+        e.clear_overrides && shown("automatic")
           ? abtn("restore", this._t("auto_short"), `data-action="press" data-entity="${esc(e.clear_overrides)}"`, "", this._t("clear_all"))
           : "",
       ].filter(Boolean);

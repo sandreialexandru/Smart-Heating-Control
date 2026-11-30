@@ -126,7 +126,8 @@
           "energy": "Énergie",
           "boiler": "Source de chaleur et demande de chaleur",
           "behavior": "Modifications manuelles, vacances et limites",
-          "alerts": "Alertes"
+          "alerts": "Alertes",
+          "display": "Affichage dans le panneau et la carte"
         }
       },
       "presence": {
@@ -451,6 +452,21 @@
           "source_criterion_entity": "Marche : la source secondaire chauffe ; arrêt : la principale. Par exemple un binary sensor template ou un input boolean.",
           "source_cold_below": "Température extérieure en dessous de laquelle la source secondaire chauffe (par ex. la chaudière, quand la pompe à chaleur est la source principale et ne suffit plus).",
           "source_switch_minutes": "Combien de temps le critère doit rester changé avant que la source change (15 min par défaut), pour qu'un nuage ou une brève variation de prix ne fasse pas basculer les sources sans cesse. 0 = tout de suite. Une source choisie à la main change tout de suite."
+        }
+      },
+      "display": {
+        "title": "Affichage dans le panneau et la carte",
+        "data": {
+          "shown_modes": "Boutons de mode affichés",
+          "show_people": "Personnes",
+          "show_house_values": "Valeurs de la maison",
+          "shown_buttons": "Boutons affichés"
+        },
+        "data_description": {
+          "shown_modes": "Auto est toujours affiché, ainsi que le mode actif même s'il est décoché. L'entité du mode garde tous les modes, pour les automatisations.",
+          "show_people": "Les photos des personnes à côté de la présence.",
+          "show_house_values": "Extérieur, saison, demande de chaleur et temps de chauffe.",
+          "shown_buttons": "Un bouton activé (pause, invités, des vacances réglées) reste affiché même décoché, pour qu'on le voie et qu'on puisse l'arrêter."
         }
       }
     },
@@ -1156,6 +1172,23 @@
       "options": {
         "device": "Seulement ce thermostat",
         "room": "Toute la pièce"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Absent",
+        "vacation": "Vacances",
+        "off": "Arrêt",
+        "summer": "Été"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pause",
+        "guests": "Invités",
+        "vacation": "Vacances",
+        "reevaluate": "Réévaluer",
+        "automatic": "Automatique (effacer les modifications manuelles)"
       }
     }
   },

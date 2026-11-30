@@ -126,7 +126,8 @@
           "energy": "Energía",
           "boiler": "Fuente de calor y demanda de calor",
           "behavior": "Cambios manuales, vacaciones y límites",
-          "alerts": "Alertas"
+          "alerts": "Alertas",
+          "display": "Visualización en el panel y la tarjeta"
         }
       },
       "presence": {
@@ -451,6 +452,21 @@
           "source_criterion_entity": "Activada: calienta la fuente secundaria; desactivada: la principal. Por ejemplo, un sensor binario de plantilla o un ayudante interruptor (input_boolean).",
           "source_cold_below": "Temperatura exterior por debajo de la cual calienta la fuente secundaria (p. ej., la caldera, cuando la bomba de calor es la fuente principal y ya no da abasto).",
           "source_switch_minutes": "Cuánto tiempo debe mantenerse cambiado el criterio antes de que cambie la fuente (por defecto, 15 min), para que una nube o un cambio breve de precio no hagan cambiar las fuentes una y otra vez. 0 = al momento. Una fuente elegida a mano cambia al momento."
+        }
+      },
+      "display": {
+        "title": "Visualización en el panel y la tarjeta",
+        "data": {
+          "shown_modes": "Botones de modo mostrados",
+          "show_people": "Personas",
+          "show_house_values": "Valores de la casa",
+          "shown_buttons": "Botones mostrados"
+        },
+        "data_description": {
+          "shown_modes": "Automático se muestra siempre, y también el modo activo aunque esté desmarcado. La entidad del modo conserva todos los modos, para las automatizaciones.",
+          "show_people": "Las fotos de las personas junto a la presencia.",
+          "show_house_values": "Exterior, temporada, demanda de calor y tiempo de calefacción.",
+          "shown_buttons": "Un botón activado (pausa, invitados, unas vacaciones fijadas) se muestra aunque esté desmarcado, para que se vea y se pueda apagar."
         }
       }
     },
@@ -1156,6 +1172,23 @@
       "options": {
         "device": "Solo ese termostato",
         "room": "Toda la habitación"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Ausente",
+        "vacation": "Vacaciones",
+        "off": "Apagado",
+        "summer": "Verano"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pausa",
+        "guests": "Invitados",
+        "vacation": "Vacaciones",
+        "reevaluate": "Reevaluar",
+        "automatic": "Automático (borrar cambios manuales)"
       }
     }
   },

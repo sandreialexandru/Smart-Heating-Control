@@ -126,7 +126,8 @@
           "energy": "Energia",
           "boiler": "Fonte di calore e richiesta di calore",
           "behavior": "Modifiche manuali, vacanze e limiti",
-          "alerts": "Avvisi"
+          "alerts": "Avvisi",
+          "display": "Visualizzazione nel pannello e nella scheda"
         }
       },
       "presence": {
@@ -451,6 +452,21 @@
           "source_criterion_entity": "On: scalda la fonte secondaria; off: la principale. Per esempio un binary sensor template o un input boolean.",
           "source_cold_below": "Temperatura esterna sotto la quale scalda la fonte secondaria (per esempio la caldaia, quando la pompa di calore è la fonte principale e non ce la fa più).",
           "source_switch_minutes": "Quanto il criterio deve restare cambiato prima che la fonte cambi (predefinito 15 min), così una nuvola o una breve variazione di prezzo non fa alternare le fonti. 0 = subito. Una fonte scelta a mano cambia subito."
+        }
+      },
+      "display": {
+        "title": "Visualizzazione nel pannello e nella scheda",
+        "data": {
+          "shown_modes": "Pulsanti di modalità mostrati",
+          "show_people": "Persone",
+          "show_house_values": "Valori della casa",
+          "shown_buttons": "Pulsanti mostrati"
+        },
+        "data_description": {
+          "shown_modes": "Auto è sempre mostrato, e anche la modalità attiva quando non è spuntata. L'entità della modalità mantiene tutte le modalità, per le automazioni.",
+          "show_people": "Le foto delle persone accanto alla presenza.",
+          "show_house_values": "Esterno, stagione, richiesta di calore e tempo di riscaldamento.",
+          "shown_buttons": "Un pulsante attivo (pausa, ospiti, una vacanza impostata) è mostrato anche se non spuntato, così si vede e si può spegnere."
         }
       }
     },
@@ -1156,6 +1172,23 @@
       "options": {
         "device": "Solo quel termostato",
         "room": "Tutta la stanza"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Fuori casa",
+        "vacation": "Vacanza",
+        "off": "Spento",
+        "summer": "Estate"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pausa",
+        "guests": "Ospiti",
+        "vacation": "Vacanza",
+        "reevaluate": "Rivaluta",
+        "automatic": "Automatico (cancella le modifiche manuali)"
       }
     }
   },

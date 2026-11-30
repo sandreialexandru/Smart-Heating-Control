@@ -9,6 +9,12 @@ GitHub releases.
 
 ### New
 
+- 👁️ **What the house shows** (options of the house, *Display in the panel and
+  the card*): the mode buttons, the people, the values of the house and the
+  buttons, in the panel and in the card. Auto, the active mode and a button that
+  is on are always shown; the mode entity keeps every mode, for automations.
+  Saved without a reload (#54).
+
 - 🇬🇧 **British English**: with Home Assistant in English (United Kingdom),
   the integration, the card, the notifications and Repairs say holiday for
   vacation and bank holiday for a public holiday (#54).

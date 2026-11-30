@@ -126,7 +126,8 @@
           "energy": "Energie",
           "boiler": "Wärmequelle und Wärmebedarf",
           "behavior": "Manuelle Änderungen, Urlaub und Grenzen",
-          "alerts": "Warnungen"
+          "alerts": "Warnungen",
+          "display": "Anzeige im Panel und in der Karte"
         }
       },
       "presence": {
@@ -451,6 +452,21 @@
           "source_criterion_entity": "Ein: Die zweite Quelle heizt; aus: die erste. Zum Beispiel ein Template-Binärsensor oder ein Input Boolean.",
           "source_cold_below": "Außentemperatur, unter der die zweite Quelle heizt (z. B. der Kessel, wenn die Wärmepumpe die erste Quelle ist und nicht mehr ausreicht).",
           "source_switch_minutes": "Wie lange das Kriterium geändert bleiben muss, bevor die Quelle wechselt (Standard 15 min), damit eine Wolke oder eine kurze Preisänderung die Quellen nicht hin und her schaltet. 0 = sofort. Eine von Hand gewählte Quelle wechselt sofort."
+        }
+      },
+      "display": {
+        "title": "Anzeige im Panel und in der Karte",
+        "data": {
+          "shown_modes": "Angezeigte Modus-Schaltflächen",
+          "show_people": "Personen",
+          "show_house_values": "Werte des Hauses",
+          "shown_buttons": "Angezeigte Schaltflächen"
+        },
+        "data_description": {
+          "shown_modes": "Auto wird immer angezeigt, ebenso der aktive Modus, auch wenn er abgewählt ist. Die Modus-Entität behält alle Modi, für Automatisierungen.",
+          "show_people": "Die Bilder der Personen neben der Anwesenheit.",
+          "show_house_values": "Außen, Saison, Wärmeanforderung und Heizzeit.",
+          "shown_buttons": "Eine eingeschaltete Schaltfläche (Pause, Gäste, ein gesetzter Urlaub) wird auch abgewählt angezeigt, damit sie sichtbar ist und ausgeschaltet werden kann."
         }
       }
     },
@@ -1156,6 +1172,23 @@
       "options": {
         "device": "Nur dieses Thermostat",
         "room": "Der ganze Raum"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Abwesend",
+        "vacation": "Urlaub",
+        "off": "Aus",
+        "summer": "Sommer"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pause",
+        "guests": "Gäste",
+        "vacation": "Urlaub",
+        "reevaluate": "Neu bewerten",
+        "automatic": "Automatisch (manuelle Änderungen löschen)"
       }
     }
   },

@@ -27,7 +27,7 @@
       states[id] = { entity_id: id, state: String(state), attributes, last_updated: iso(now) + (o.tick || 0), last_changed: iso(now), context: {} };
     };
     st(he.presence, o.presence || "home", { advanced_climate_house: true, entry_id: entry, house_name: house, house_entities: he,
-      temperature_unit: unit, persons: { "person.andrei": "home" }, arriving: false, guest_mode: false, vacation_active: false });
+      temperature_unit: unit, persons: { "person.andrei": "home" }, arriving: false, guest_mode: false, vacation_active: false, ...(o.display ? { display: o.display } : {}) });
     st(he.mode, o.mode || "auto", { options: ["auto", "away", "vacation", "off", "summer"] });
     if (o.scenarios) st(he.scenario, o.scenario || "unknown", { options: o.scenarios });
     if (o.source) st(he.heat_source, o.source.state, { primary_name: "Boiler", secondary_name: "Heat pump", active: "primary", ...o.source });

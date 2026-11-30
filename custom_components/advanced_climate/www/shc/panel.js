@@ -535,7 +535,8 @@ class ShcPanel extends ShcBase {
     const demand = this._state(e.heat_demand);
     const runtime = this._state(e.heating_runtime);
     const pause = this._state(e.pause);
-    const people = this._people(house);
+    const display = this._display(house);
+    const people = display.people ? this._people(house) : { count: 0 };
     const presenceIcon =
       { home: "home-outline", nearby: "map-marker-radius-outline", far: "map-marker-distance" }[presence?.state] || "home-search-outline";
     const onOff = (st) => (st ? (st.state === "on" ? this._t("on") : this._t("off")) : "–");
@@ -555,7 +556,7 @@ class ShcPanel extends ShcBase {
       ? `<button class="pb-stat" data-action="period" title="${esc(this._t("period_hint"))}"><span class="k">${this._icon("timer-outline")}<span>${esc(`${this._t("runtime")} · ${this._t(`period_${period}`)}`)}</span></span><span
           class="v">${esc(this._runtimeText(e.heating_runtime))}</span></button>`
       : "";
-    const modeOptions = mode?.attributes?.options || ["auto", "away", "vacation", "off", "summer"];
+    const modeOptions = this._modeOptions(house, mode);
     const modes = modeOptions
       .map(
         (opt) => `<button class="seg ${mode?.state === opt ? "active" : ""}" data-action="mode" aria-pressed="${mode?.state === opt}"
@@ -571,12 +572,16 @@ class ShcPanel extends ShcBase {
           ${people.count ? `<div class="avatars sm ${people.overlap}" title="${esc(people.who)}">${people.list(true, 8)}</div>` : ""}
           ${presence?.attributes?.arriving ? `<span class="pill arriving">${this._icon("arrow-right")}${esc(this._t("arriving"))}</span>` : ""}
           ${demand?.state === "on" ? this._flame(this._houseHeating(house), e.heat_demand) : ""}
-          <div class="pb-stats">
+          ${
+            display.values
+              ? `<div class="pb-stats">
             ${stat("weather-partly-cloudy", this._outdoorLabel(outdoor), this._temp(outdoor?.state), e.outdoor_average)}
             ${stat("calendar-range", this._t("season"), onOff(season), e.heating_season, season?.state === "on" ? "" : "off")}
             ${demandStat}
             ${runtimeChip}
-          </div>
+          </div>`
+              : ""
+          }
         </div>
         <div class="pb-row2">
           <div class="segmented ${modeOptions.length > 5 ? "many" : ""}" style="--n:${modeOptions.length}" role="group" aria-label="${esc(

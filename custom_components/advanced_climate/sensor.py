@@ -75,7 +75,7 @@ class PresenceSensor(HouseEntity, SensorEntity):
 
     _attr_device_class = SensorDeviceClass.ENUM
     _unrecorded_attributes = frozenset(
-        {"advanced_climate_house", "entry_id", "house_name", "house_entities"}
+        {"advanced_climate_house", "entry_id", "house_name", "house_entities", "display"}
     )
 
     def __init__(self, house: House) -> None:
@@ -105,6 +105,7 @@ class PresenceSensor(HouseEntity, SensorEntity):
             "entry_id": self.house.entry.entry_id,
             "house_name": self.house.entry.title,
             "house_entities": entity_map(self.hass, self.house.entry.entry_id, HOUSE_ENTITY_KEYS),
+            "display": self.house.display(),
         }
 
 

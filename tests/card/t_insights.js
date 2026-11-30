@@ -139,3 +139,18 @@ test("British English: holiday for vacation, the rest in English", async (p) => 
   await mount(p, {}, { lang: "en-US" });
   ok(/Vacation/.test(await p.evaluate(() => card.shadowRoot.innerHTML)), "American English keeps vacation");
 });
+
+test("display: the card house follows the options of the house", async (p) => {
+  await mount(p, {}, { mode: "off", pause: true, display: { modes: [], people: false, values: false, buttons: [] } });
+  const got = await p.evaluate(() => {
+    const sr = card.shadowRoot;
+    return {
+      modes: [...sr.querySelectorAll(".house .seg")].map((b) => b.dataset.option).join(","),
+      hidden: sr.querySelectorAll(".house .stats, .house .who").length,
+      buttons: [...sr.querySelectorAll(".house .abtn span")].map((s) => s.textContent).join(","),
+    };
+  });
+  eq(got.modes, "auto,off", "Auto and the active mode");
+  eq(got.hidden, 0, "no values, no people");
+  eq(got.buttons, "Pause", "only the pause that is on");
+});

@@ -27,6 +27,7 @@ from .const import (
     CONF_SCHEDULE_SOURCE,
     CONF_SECONDARY_SOURCE,
     DEFAULT_SCHEDULE,
+    DISPLAY_KEYS,
     DOMAIN,
     SCHEDULE_INTERNAL,
     SUBENTRY_ROOM,
@@ -170,7 +171,9 @@ def _snapshot(entry: ConfigEntry) -> tuple:
         for sid, sub in entry.subentries.items()
         if sub.subentry_type == SUBENTRY_ROOM
     }
-    return (dict(entry.options), entry.title, rooms)
+    # What the panel and the card show applies in place, without a reload.
+    options = {k: v for k, v in entry.options.items() if k not in DISPLAY_KEYS}
+    return (options, entry.title, rooms)
 
 
 async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> None:
@@ -190,6 +193,9 @@ async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> Non
                     sub.data.get(CONF_SCHEDULE) or DEFAULT_SCHEDULE,
                     sub.data.get(CONF_PROFILE_DAYS),
                 )
+        for key in DISPLAY_KEYS:
+            if key in entry.options:
+                house.options[key] = entry.options[key]
         check_scenarios(house)
         house.async_save()
         house.async_request_evaluate(0)

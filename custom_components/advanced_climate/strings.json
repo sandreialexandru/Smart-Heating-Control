@@ -126,7 +126,8 @@
           "energy": "Energy",
           "boiler": "Heat source and heat demand",
           "behavior": "Manual changes, vacation and limits",
-          "alerts": "Alerts"
+          "alerts": "Alerts",
+          "display": "Display in the panel and the card"
         }
       },
       "presence": {
@@ -451,6 +452,21 @@
           "source_criterion_entity": "On: the secondary source heats; off: the primary one. For example a template binary sensor or an input boolean.",
           "source_cold_below": "Outdoor temperature below which the secondary source heats (e.g. the boiler, when the heat pump is the primary source and no longer copes).",
           "source_switch_minutes": "How long the criterion must stay changed before the source changes (default 15 min), so a cloud or a short price change does not switch the sources back and forth. 0 = at once. A source chosen by hand changes at once."
+        }
+      },
+      "display": {
+        "title": "Display in the panel and the card",
+        "data": {
+          "shown_modes": "Mode buttons shown",
+          "show_people": "People",
+          "show_house_values": "Values of the house",
+          "shown_buttons": "Buttons shown"
+        },
+        "data_description": {
+          "shown_modes": "Auto is always shown, and so is the active mode even when it is unticked. The mode entity keeps every mode, for automations.",
+          "show_people": "The pictures of the people next to the presence.",
+          "show_house_values": "Outdoor, season, heat demand and heating time.",
+          "shown_buttons": "A button that is on (pause, guests, a vacation set) is shown even when it is unticked, so it can be seen and stopped."
         }
       }
     },
@@ -1156,6 +1172,23 @@
       "options": {
         "device": "Only that thermostat",
         "room": "The whole room"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Away",
+        "vacation": "Vacation",
+        "off": "Off",
+        "summer": "Summer"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pause",
+        "guests": "Guests",
+        "vacation": "Vacation",
+        "reevaluate": "Reevaluate",
+        "automatic": "Automatic (clear manual changes)"
       }
     }
   },

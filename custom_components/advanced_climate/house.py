@@ -94,6 +94,10 @@ from .const import (
     CONF_SEASON_START,
     CONF_SEASON_TEMP,
     CONF_SECONDARY_SOURCE,
+    CONF_SHOW_HOUSE_VALUES,
+    CONF_SHOW_PEOPLE,
+    CONF_SHOWN_BUTTONS,
+    CONF_SHOWN_MODES,
     CONF_SOURCE_COLD_BELOW,
     CONF_SOURCE_CRITERION,
     CONF_SOURCE_CRITERION_ENTITY,
@@ -113,6 +117,8 @@ from .const import (
     HEAT_SOURCE_AUTO,
     HEAT_SOURCE_PRIMARY,
     HEAT_SOURCE_SECONDARY,
+    HIDABLE_MODES,
+    HOUSE_BUTTONS,
     HOUSE_DEFAULTS,
     MODE_AUTO,
     MODE_VACATION,
@@ -492,6 +498,16 @@ class House:
     # Evaluation scheduling
     # ------------------------------------------------------------------
     @callback
+    def display(self) -> dict[str, Any]:
+        """What the panel and the card show of the house (options, Display)."""
+        opts = self.options
+        return {
+            "modes": [m for m in HIDABLE_MODES if m in opts[CONF_SHOWN_MODES]],
+            "people": bool(opts[CONF_SHOW_PEOPLE]),
+            "values": bool(opts[CONF_SHOW_HOUSE_VALUES]),
+            "buttons": [b for b in HOUSE_BUTTONS if b in opts[CONF_SHOWN_BUTTONS]],
+        }
+
     def async_request_evaluate(self, delay: float = 1.0) -> None:
         """Debounced evaluation request."""
         if not self.started:

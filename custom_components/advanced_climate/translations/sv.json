@@ -126,7 +126,8 @@
           "energy": "Energi",
           "boiler": "Värmekälla och värmebehov",
           "behavior": "Manuella ändringar, semester och gränser",
-          "alerts": "Varningar"
+          "alerts": "Varningar",
+          "display": "Visning i panelen och kortet"
         }
       },
       "presence": {
@@ -451,6 +452,21 @@
           "source_criterion_entity": "På väljer den sekundära värmekällan och av väljer den primära. Använd exempelvis en binär mallsensor eller en hjälpare av typen Växla.",
           "source_cold_below": "Utetemperatur under vilken den sekundära värmekällan används, till exempel pannan när den primära värmepumpen inte längre räcker till.",
           "source_switch_minutes": "Hur länge det nya tillståndet måste gälla innan värmekällan byts (standard 15 min). Det hindrar täta växlingar vid till exempel moln eller korta prisändringar. Med 0 eller vid manuellt val sker växlingen direkt."
+        }
+      },
+      "display": {
+        "title": "Visning i panelen och kortet",
+        "data": {
+          "shown_modes": "Lägesknappar som visas",
+          "show_people": "Personer",
+          "show_house_values": "Husets värden",
+          "shown_buttons": "Knappar som visas"
+        },
+        "data_description": {
+          "shown_modes": "Auto visas alltid, liksom det aktiva läget även om det inte är markerat. Lägesentiteten behåller alla lägen, för automationer.",
+          "show_people": "Bilderna på personerna bredvid närvaron.",
+          "show_house_values": "Ute, säsong, värmebehov och uppvärmningstid.",
+          "shown_buttons": "En knapp som är på (paus, gästläge, en inställd semester) visas även utan markering, så att den syns och kan stängas av."
         }
       }
     },
@@ -1156,6 +1172,23 @@
       "options": {
         "device": "Endast den termostaten",
         "room": "Hela rummet"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Borta",
+        "vacation": "Semester",
+        "off": "Av",
+        "summer": "Sommar"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Paus",
+        "guests": "Gästläge",
+        "vacation": "Semester",
+        "reevaluate": "Omvärdera",
+        "automatic": "Automatisk (återställ manuella ändringar)"
       }
     }
   },

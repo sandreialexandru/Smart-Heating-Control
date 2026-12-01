@@ -158,7 +158,7 @@ async def test_automatic_also_ends_the_move(
         DOMAIN, "set_override", {"room": "Bedroom", "preset": "comfort"}, blocking=True
     )
     await _tick(hass, freezer, 15)
-    assert hass.states.get(DECISION).state == "override"
+    assert hass.states.get(DECISION).state == "manual_override"
     await hass.services.async_call(DOMAIN, "clear_override", {"room": "Bedroom"}, blocking=True)
     await _tick(hass, freezer, 15)
     a = _attrs(hass)

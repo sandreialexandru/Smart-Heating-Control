@@ -1286,6 +1286,24 @@
           "description": "Jours et activation de chaque profil : nom du profil -> days (all, workday, weekend, ou une liste de mon … sun) et enabled (true / false). Utilisé par la carte. Les profils actifs ne peuvent pas se chevaucher."
         }
       }
+    },
+    "advance_schedule": {
+      "name": "Suivant maintenant",
+      "description": "Passe le planning de la pièce à son niveau suivant maintenant, jusqu'à ce changement (ou retour au planning avec Annuler). Seulement tant que la pièce suit son planning.",
+      "fields": {
+        "room": {
+          "name": "Pièce",
+          "description": "Nom ou id de la pièce."
+        },
+        "entity_id": {
+          "name": "Entités",
+          "description": "Une entité de la pièce (ou son thermostat)."
+        },
+        "cancel": {
+          "name": "Annuler",
+          "description": "Retour au planning tel qu'il est."
+        }
+      }
     }
   },
   "exceptions": {
@@ -1321,6 +1339,9 @@
     },
     "duration_invalid": {
       "message": "La durée doit être comprise entre {min} et {max} heures."
+    },
+    "advance_unavailable": {
+      "message": "{room} ne suit pas son planning maintenant, ou n'a pas de niveau suivant."
     }
   },
   "issues": {

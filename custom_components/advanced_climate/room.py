@@ -271,6 +271,19 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self.last_exercise: str | None = stored.get("last_exercise")
         # The profile chosen last from its select (shown while it is on).
         self.chosen_profile: str | None = stored.get("chosen_profile")
+        # The schedule moved on to its next level early (the card's *Next now*):
+        # the change skipped ("until") and its level, until that change comes.
+        advance = stored.get("advance") or {}
+        until = from_iso(advance.get("until"))
+        self.advance: dict[str, Any] | None = (
+            {
+                "until": until,
+                "preset": advance.get("preset"),
+                "since": from_iso(advance.get("since")),
+            }
+            if until is not None and advance.get("preset")
+            else None
+        )
 
         # Runtime state
         self.decision: Decision | None = None
@@ -525,6 +538,13 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             "preheats": list(self.preheats.results),
             "last_exercise": self.last_exercise,
             "chosen_profile": self.chosen_profile,
+            "advance": {
+                "until": iso(self.advance["until"]),
+                "preset": self.advance["preset"],
+                "since": iso(self.advance.get("since")),
+            }
+            if self.advance
+            else None,
             "relay_changed": iso(self._relay_changed),
             "last_occupied": iso(self._last_occupied),
         }
@@ -1026,6 +1046,79 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
                 forced = message
         return self.house.is_workday(day), forced
 
+    def can_advance(self) -> bool:
+        """True when *Next now* can move the schedule on to its next level.
+
+        Only while the room follows its schedule (no other rule, no calendar
+        level, no optimal start or stop already on the next level), there is a
+        next change to another level, and the schedule is not moved already.
+        """
+        state = self.schedule_state
+        return (
+            self.advance is None
+            and state is not None
+            and state.next_change is not None
+            and state.next_preset is not None
+            and state.next_preset != state.preset
+            and state.profile is not None
+            and state.preset != PRESET_FROST
+            and self._calendar_preset() is None
+            and self.decision is not None
+            and self.decision.rule == RULE_SCHEDULE
+        )
+
+    def start_advance(self, now: datetime) -> bool:
+        """Move the schedule on to its next level now (until that change comes)."""
+        if not self.can_advance():
+            return False
+        state = self.schedule_state
+        assert state is not None
+        self.advance = {"until": state.next_change, "preset": state.next_preset, "since": now}
+        self.house.async_save()
+        return True
+
+    def cancel_advance(self) -> bool:
+        """Back to the schedule as it is."""
+        if self.advance is None:
+            return False
+        self.advance = None
+        self.house.async_save()
+        return True
+
+    def _advanced(self, now: datetime, state: ScheduleState | None) -> ScheduleState | None:
+        """The schedule moved on: the level skipped to and the change after it.
+
+        It ends when the change it skipped comes, or when the schedule no longer
+        has that change next (another profile, an edited schedule, a scenario).
+        """
+        advance = self.advance
+        if advance is None:
+            return state
+        if (
+            state is None
+            or now >= advance["until"]
+            or state.next_change != advance["until"]
+            or state.next_preset != advance["preset"]
+        ):
+            self.advance = None
+            self.house.async_save()
+            return state
+        after = self._schedule_after(advance["until"])
+        return ScheduleState(
+            preset=advance["preset"],
+            profile=state.profile,
+            slot_start=advance.get("since") or now,
+            next_change=after.next_change if after else None,
+            next_preset=after.next_preset if after else None,
+        )
+
+    def _schedule_after(self, moment: datetime) -> ScheduleState | None:
+        """The schedule at a later moment (the internal schedule only)."""
+        cfg = self.config
+        if cfg.get(CONF_SCHEDULE_SOURCE) == SCHEDULE_HELPER and cfg.get(CONF_SCHEDULE_HELPER):
+            return None  # a helper only tells its next change
+        return self.schedule.lookup(dt_util.as_local(moment), self._day_info)
+
     def _schedule_lookup(self, now: datetime) -> ScheduleState | None:
         """Current level and next change, from the internal schedule or a Schedule helper."""
         cfg = self.config
@@ -1060,9 +1153,11 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             if state.next_change and state.next_preset:
                 result.append({"at": state.next_change.isoformat(), "preset": state.next_preset})
             return result
+        # Moved on: from the change it skipped (that one is not a change any more).
+        start = self.advance["until"] if self.advance else now
         try:
             changes = self.schedule.upcoming(
-                dt_util.as_local(now), self._day_info, timedelta(hours=hours)
+                dt_util.as_local(start), self._day_info, now + timedelta(hours=hours) - start
             )
         except Exception:  # noqa: BLE001 - the plan is only informative
             return result
@@ -1125,7 +1220,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self._update_window(now)
         self._account_runtime(now)
 
-        state = self._schedule_lookup(now)
+        state = self._advanced(now, self._schedule_lookup(now))
         self.schedule_state = state
         preset, schedule_rule = self._schedule_preset(now, state)
         inputs = self._inputs(now, state, preset, schedule_rule)

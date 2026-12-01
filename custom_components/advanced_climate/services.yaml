@@ -47,6 +47,21 @@ clear_override:
           integration: advanced_climate
           multiple: true
 
+advance_schedule:
+  fields:
+    room:
+      selector:
+        text:
+    entity_id:
+      selector:
+        entity:
+          integration: advanced_climate
+          multiple: true
+    cancel:
+      default: false
+      selector:
+        boolean:
+
 set_vacation:
   fields:
     config_entry_id:

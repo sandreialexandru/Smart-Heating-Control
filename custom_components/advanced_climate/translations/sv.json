@@ -1286,6 +1286,24 @@
           "description": "Dagar och aktiveringsstatus per profil: profilnamn → dagar (all, workday, weekend eller en lista med mon … sun) och aktiverad (true/false). Används av kortet. Aktiva profiler får inte överlappa."
         }
       }
+    },
+    "advance_schedule": {
+      "name": "Nästa nu",
+      "description": "Flyttar rummets schema till nästa nivå nu, tills den ändringen kommer (eller tillbaka till schemat med Avbryt). Bara medan rummet följer sitt schema.",
+      "fields": {
+        "room": {
+          "name": "Rum",
+          "description": "Rummets namn eller id."
+        },
+        "entity_id": {
+          "name": "Entiteter",
+          "description": "Valfri entitet i rummet (eller dess termostat)."
+        },
+        "cancel": {
+          "name": "Avbryt",
+          "description": "Tillbaka till schemat som det är."
+        }
+      }
     }
   },
   "exceptions": {
@@ -1321,6 +1339,9 @@
     },
     "duration_invalid": {
       "message": "Varaktigheten måste vara mellan {min} och {max} timmar."
+    },
+    "advance_unavailable": {
+      "message": "{room} följer inte sitt schema nu, eller har ingen nästa nivå."
     }
   },
   "issues": {

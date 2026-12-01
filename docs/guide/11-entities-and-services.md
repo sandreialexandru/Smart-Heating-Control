@@ -90,6 +90,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | `optimal_stop_cancelled` | Whether the optimal stop was cancelled |
 | `no_heat_reason` | Why a room below its target does not heat |
 | `override`, `hold_until` | The active manual change and until when the current plan holds |
+| `advance`, `can_advance` | The schedule moved on early (the change it skipped and its level), and whether *Next* is offered now |
 | `alerts` | The room's alerts |
 | `window_open`, `presence`, `heat_demand`, `heating` | The current states |
 
@@ -126,6 +127,25 @@ data:
 ### `advanced_climate.clear_override`
 
 Back to automatic (every room, when no room is given; a room that does not exist gives an error).
+
+### `advanced_climate.advance_schedule`
+
+Moves the schedule of a room on to its next level now, until that change comes
+(see [chapter 4](04-schedule.md#next-now)); `cancel: true` goes back to the
+schedule. A room that does not follow its schedule now (another rule, a
+calendar level, an optimal start or stop, no next level) gives an error, and
+then no room is changed.
+
+| Field | What it is |
+| --- | --- |
+| `room` / `entity_id` | The room |
+| `cancel` | `true`: back to the schedule as it is |
+
+```yaml
+action: advanced_climate.advance_schedule
+data:
+  room: Living room
+```
 
 ### `advanced_climate.set_vacation`
 

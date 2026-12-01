@@ -154,3 +154,22 @@ test("display: the card house follows the options of the house", async (p) => {
   eq(got.hidden, 0, "no values, no people");
   eq(got.buttons, "Pause", "only the pause that is on");
 });
+
+test("next now: the button while the room follows its schedule, back to it after", async (p) => {
+  const at = new Date(Date.now() + 3600e3).toISOString();
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", attrs: { can_advance: true, next_change: at, next_preset: "sleep" } }] });
+  const btn = await p.evaluate(() => { const b = card.shadowRoot.querySelector('[data-action="advance"]'); return b && [b.dataset.cancel || "", b.title]; });
+  ok(btn && btn[0] === "" && /Next now: Sleep/i.test(btn[1]), JSON.stringify(btn));
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-action="advance"]').click());
+  await p.waitForTimeout(100);
+  const call = await p.evaluate(() => (window.calls?.service || []).find((c) => c.service === "advance_schedule"));
+  ok(call && call.data.room === "r1" && call.data.cancel === false, JSON.stringify(call));
+
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", attrs: { can_advance: false, advance: { until: at, preset: "sleep" } } }] });
+  const back = await p.evaluate(() => { const b = card.shadowRoot.querySelector('[data-action="advance"][data-cancel="1"]'); return b && b.textContent.trim(); });
+  eq(back, "Schedule", "back to the schedule");
+  ok(/moved on from/.test(await p.evaluate(() => card.shadowRoot.innerHTML)), "the reason says it");
+
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom" }] });
+  eq(await p.evaluate(() => card.shadowRoot.querySelectorAll('[data-action="advance"]').length), 0, "not without it");
+});

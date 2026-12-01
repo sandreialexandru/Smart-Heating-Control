@@ -106,6 +106,30 @@ data:
 A calendar event titled with a profile name still wins for its day. The select
 then shows that profile, but does not change which one is on.
 
+## Next now
+
+The **Next** button of a room (on the card and the panel, next to the other
+buttons of the room) moves its schedule on to its next level **now**, until the
+time that change was planned for. E.g. the living room goes to `sleep` at
+23:00, everyone is in bed at 22:00: *Next* puts it on `sleep` at once, and at
+23:00 the schedule is `sleep` by itself, so nothing changes then.
+
+- It is the schedule, not a manual change: the presence, the modes, the
+  vacation, the windows, an empty room still apply above it, as always.
+- The optimal start works from the change after it (e.g. `home` at 06:00); the
+  optimal stop towards the change it skipped has nothing left to do.
+- It ends by itself at the time of the change it skipped, or earlier when the
+  schedule no longer has that change next (another profile, a scenario, an
+  edited schedule). **Schedule** (the same place) goes back at once.
+- It is offered only while the room follows its schedule: not during an optimal
+  start or stop (the room is already on the next level), a calendar level, a
+  manual change, a day without an active profile or another rule.
+- The button shows the next level and its time: the next change may be the next
+  morning (`home` at 06:00), and *Next* then heats from now on.
+
+The same from an automation or a dashboard button: the service
+[`advanced_climate.advance_schedule`](11-entities-and-services.md#advanced_climateadvance_schedule).
+
 ## Scenarios
 
 A **scenario** turns on chosen profiles in several rooms at once: e.g. *Home

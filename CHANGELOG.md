@@ -9,6 +9,13 @@ GitHub releases.
 
 ### New
 
+- ⏭️ **Next now**: the *Next* button of a room (card, panel) and the service
+  `advanced_climate.advance_schedule` move its schedule on to its next level
+  now, until the time of that change. It is still the schedule: presence,
+  modes, windows and an empty room apply above it, and the optimal start works
+  from the change after it. It ends by itself at that time or when the schedule
+  changes; *Schedule* goes back (#58).
+
 - 👁️ **What the house shows** (options of the house, *Display in the panel and
   the card*): the mode buttons, the people, the values of the house and the
   buttons, in the panel and in the card. Auto, the active mode and a button that

@@ -235,6 +235,13 @@ eveniment din calendar până la sfârșitul lui. O fereastră, antiînghețul s
 mișcarea robinetelor apar doar pentru acum. Modul Oprit / Vară, pauza, plecarea,
 senzorii căzuți și *Cald afară* apar așa cum sunt acum, pe toată perioada.
 
+### Următorul
+
+Cât camera urmează programul, **Următorul** (în rândul de butoane al camerei) o
+mută la nivelul următor de acum; textul de la trecerea mouse-ului spune care și
+când. Cât e mutat, **Program** revine, iar motivul spune *mutat de la* ora
+schimbării. Vezi [capitolul 4](04-program.ro.md#următorul-acum).
+
 ### Setează temporar
 
 <p align="center"><img src="../images/card-light.png" alt="O modificare manuală cu Setează temporar deschis, temă deschisă" width="380"></p>

@@ -236,6 +236,13 @@ event until its end. A window, frost protection or the valve exercise appear
 only for now. Mode Off / Summer, the pause, being away, failed sensors and *Warm
 outside* appear as they are now, for the whole period.
 
+### Next
+
+While the room follows its schedule, **Next** (in the row of the room's
+buttons) moves it on to its next level now; its tooltip says which and when.
+While it is moved, **Schedule** goes back, and the reason says *moved on from*
+the time of the change. See [chapter 4](04-schedule.md#next-now).
+
 ### Set for a while
 
 <p align="center"><img src="../images/card-light.png" alt="A manual change with Set for a while open, light theme" width="380"></p>

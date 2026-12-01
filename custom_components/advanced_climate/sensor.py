@@ -249,6 +249,8 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "preset_names",
             "levels",
             "used_levels",
+            "advance",
+            "can_advance",
             "climate_entities",
             "current_temperature",
             "humidity",
@@ -327,6 +329,11 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "preset_names": room.preset_names,
             "levels": {p: _t(room.level_temp(p), unit, 1) for p in PRESETS},
             "used_levels": room.used_levels(),
+            # The schedule moved on to its next level early, and whether it can be.
+            "advance": {"until": iso(room.advance["until"]), "preset": room.advance["preset"]}
+            if room.advance
+            else None,
+            "can_advance": room.can_advance(),
             "min_temperature": _t(room.frost_temp(), unit, 1),
             "max_temperature": _t(room.max_temp(), unit, 1),
             "climate_entities": room.climates,

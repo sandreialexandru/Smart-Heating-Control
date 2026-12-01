@@ -1286,6 +1286,24 @@
           "description": "Days and on / off of each profile: profile name -> days (all, workday, weekend, or a list of mon … sun) and enabled (true / false). Used by the card. Profiles that are on cannot overlap."
         }
       }
+    },
+    "advance_schedule": {
+      "name": "Next now",
+      "description": "Moves the schedule of the room on to its next level now, until that change comes (or back to the schedule with Cancel). Only while the room follows its schedule.",
+      "fields": {
+        "room": {
+          "name": "Room",
+          "description": "Room name or id."
+        },
+        "entity_id": {
+          "name": "Entities",
+          "description": "Any entity of the room (or its thermostat)."
+        },
+        "cancel": {
+          "name": "Cancel",
+          "description": "Back to the schedule as it is."
+        }
+      }
     }
   },
   "exceptions": {
@@ -1321,6 +1339,9 @@
     },
     "duration_invalid": {
       "message": "The duration must be between {min} and {max} hours."
+    },
+    "advance_unavailable": {
+      "message": "{room} does not follow its schedule now, or has no next level to move on to."
     }
   },
   "issues": {

@@ -288,6 +288,9 @@ export const EventsMixin = (Base) =>
         case "clear":
           await this._call("advanced_climate", "clear_override", { room });
           return;
+        case "advance":
+          await this._call("advanced_climate", "advance_schedule", { room, cancel: el.dataset.cancel === "1" });
+          return;
         case "series":
           this._toggleSeries(el.dataset.series);
           this._redrawChart(room);

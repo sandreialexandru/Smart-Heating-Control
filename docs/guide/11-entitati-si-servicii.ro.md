@@ -90,6 +90,7 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 | `optimal_stop_cancelled` | Dacă oprirea anticipată a fost anulată |
 | `no_heat_reason` | De ce nu încălzește o cameră sub țintă |
 | `override`, `hold_until` | Modificarea manuală activă și până când ține planul actual |
+| `advance`, `can_advance` | Programul mutat mai devreme (schimbarea sărită și nivelul ei) și dacă *Următorul* se oferă acum |
 | `alerts` | Alertele camerei |
 | `window_open`, `presence`, `heat_demand`, `heating` | Stările de acum |
 
@@ -125,6 +126,25 @@ data:
 ### `advanced_climate.clear_override`
 
 Revine la automat (toate camerele, dacă nu se dă o cameră; o cameră care nu există dă o eroare).
+
+### `advanced_climate.advance_schedule`
+
+Mută programul unei camere la nivelul următor de acum, până vine acea schimbare
+(vezi [capitolul 4](04-program.ro.md#următorul-acum)); `cancel: true` revine la
+program. O cameră care nu urmează acum programul (altă regulă, un nivel din
+calendar, o pornire sau oprire optimă, fără nivel următor) dă o eroare, iar
+atunci nicio cameră nu e schimbată.
+
+| Câmp | Ce este |
+| --- | --- |
+| `room` / `entity_id` | Camera |
+| `cancel` | `true`: înapoi la program, așa cum e |
+
+```yaml
+action: advanced_climate.advance_schedule
+data:
+  room: Living
+```
 
 ### `advanced_climate.set_vacation`
 

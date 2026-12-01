@@ -1286,6 +1286,24 @@
           "description": "Tage und An / Aus jedes Profils: Profilname -> days (all, workday, weekend oder eine Liste aus mon … sun) und enabled (true / false). Von der Karte genutzt. Aktive Profile dürfen sich nicht überschneiden."
         }
       }
+    },
+    "advance_schedule": {
+      "name": "Nächster jetzt",
+      "description": "Schiebt den Zeitplan des Raums jetzt auf seine nächste Stufe, bis dieser Wechsel kommt (oder mit Abbrechen zurück zum Zeitplan). Nur solange der Raum seinem Zeitplan folgt.",
+      "fields": {
+        "room": {
+          "name": "Raum",
+          "description": "Name oder ID des Raums."
+        },
+        "entity_id": {
+          "name": "Entitäten",
+          "description": "Eine beliebige Entität des Raums (oder sein Thermostat)."
+        },
+        "cancel": {
+          "name": "Abbrechen",
+          "description": "Zurück zum Zeitplan, wie er ist."
+        }
+      }
     }
   },
   "exceptions": {
@@ -1321,6 +1339,9 @@
     },
     "duration_invalid": {
       "message": "Die Dauer muss zwischen {min} und {max} Stunden liegen."
+    },
+    "advance_unavailable": {
+      "message": "{room} folgt gerade nicht seinem Zeitplan oder hat keine nächste Stufe."
     }
   },
   "issues": {

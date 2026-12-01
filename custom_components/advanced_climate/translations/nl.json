@@ -1286,6 +1286,24 @@
           "description": "Dagen en aan / uit van elk profiel: profielnaam -> days (all, workday, weekend, of een lijst van mon … sun) en enabled (true / false). Gebruikt door de kaart. Profielen die aan staan, mogen niet overlappen."
         }
       }
+    },
+    "advance_schedule": {
+      "name": "Volgende nu",
+      "description": "Zet het schema van de ruimte nu door naar het volgende niveau, tot die wijziging komt (of terug naar het schema met Annuleren). Alleen zolang de ruimte haar schema volgt.",
+      "fields": {
+        "room": {
+          "name": "Ruimte",
+          "description": "Naam of id van de ruimte."
+        },
+        "entity_id": {
+          "name": "Entiteiten",
+          "description": "Een entiteit van de ruimte (of haar thermostaat)."
+        },
+        "cancel": {
+          "name": "Annuleren",
+          "description": "Terug naar het schema zoals het is."
+        }
+      }
     }
   },
   "exceptions": {
@@ -1321,6 +1339,9 @@
     },
     "duration_invalid": {
       "message": "De duur moet tussen {min} en {max} uur liggen."
+    },
+    "advance_unavailable": {
+      "message": "{room} volgt nu niet zijn schema, of heeft geen volgend niveau."
     }
   },
   "issues": {

@@ -108,6 +108,30 @@ data:
 Un eveniment din calendar cu numele unui profil are în continuare prioritate în
 ziua lui. Selectul arată atunci acel profil, dar nu schimbă care e pornit.
 
+## Următorul acum
+
+Butonul **Următorul** al unei camere (în card și în panou, lângă celelalte
+butoane ale camerei) mută programul ei la nivelul următor **de acum**, până la
+ora la care era programată acea schimbare. De exemplu, livingul trece pe `sleep`
+la 23:00, toți s-au culcat la 22:00: *Următorul* îl pune imediat pe `sleep`, iar
+la 23:00 programul e oricum `sleep`, deci atunci nu se mai schimbă nimic.
+
+- E programul, nu o modificare manuală: prezența, modurile, vacanța, ferestrele,
+  camera goală se aplică în continuare peste el, ca întotdeauna.
+- Pornirea optimă lucrează de la schimbarea de după (de exemplu `home` la
+  06:00); oprirea optimă spre schimbarea sărită nu mai are ce face.
+- Se termină singur la ora schimbării sărite, sau mai devreme când programul nu
+  mai are acea schimbare ca următoare (alt profil, un scenariu, programul
+  editat). **Program** (în același loc) revine imediat.
+- Se oferă doar cât camera urmează programul: nu în timpul unei porniri sau
+  opriri optime (camera e deja pe nivelul următor), al unui nivel din calendar,
+  al unei modificări manuale, într-o zi fără profil activ sau sub altă regulă.
+- Butonul arată nivelul următor și ora lui: schimbarea următoare poate fi a doua
+  zi dimineață (`home` la 06:00), iar *Următorul* încălzește atunci de acum.
+
+La fel dintr-o automatizare sau un buton de dashboard: serviciul
+[`advanced_climate.advance_schedule`](11-entitati-si-servicii.ro.md#advanced_climateadvance_schedule).
+
 ## Scenarii
 
 Un **scenariu** pornește profiluri alese în mai multe camere odată: de exemplu

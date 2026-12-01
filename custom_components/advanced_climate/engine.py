@@ -391,7 +391,13 @@ def base_decision(inputs: RoomInputs) -> Decision:
             key="sensor_fallback_schedule",
             params={"preset": preset},
         )
-    if inputs.room_unoccupied and _warmer(inputs, preset, PRESET_ECO):
+    # The optimal start heats for someone not there yet: an empty room is no
+    # reason to stop it (the count starts again when the level begins).
+    if (
+        inputs.room_unoccupied
+        and inputs.schedule_rule != RULE_OPTIMAL_START
+        and _warmer(inputs, preset, PRESET_ECO)
+    ):
         return Decision(
             RULE_UNOCCUPIED,
             Target(KIND_PRESET, preset=PRESET_ECO),

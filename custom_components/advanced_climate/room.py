@@ -337,6 +337,9 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         # Away, Vacation), returning (on the way home, vacation preheating) or
         # home; None until known after a start (#52).
         self._house_away: str | None = None
+        # The level of the schedule at the last look (a warmer one starting restarts
+        # the occupancy count).
+        self._schedule_preset: str | None = None
         self._started_at = dt_util.utcnow()
         self._exercise_until: datetime | None = None
         self._relay_on: bool | None = None
@@ -1028,6 +1031,25 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             self._occupancy_restored = False
         self._house_away = state
 
+    def _note_schedule_step(self, now: datetime, state: ScheduleState | None) -> None:
+        """A warmer level of the schedule begins: the occupancy count starts from it.
+
+        Nobody was expected in the room before (asleep, out): the motion of the
+        evening before must not put the warmed room on eco at once. It stays on
+        the level for *Eco after no occupancy for*, unless someone comes in.
+        """
+        preset = state.preset if state is not None else None
+        previous, self._schedule_preset = self._schedule_preset, preset
+        if previous is None or preset is None or preset == previous:
+            return
+        if not as_list(self.config.get(CONF_OCCUPANCY_SENSORS)):
+            return
+        new, old = self.level_temp(preset), self.level_temp(previous)
+        if new is not None and old is not None and new > old:
+            self._last_occupied = now
+            self._present_since = None
+            self._occupancy_restored = False
+
     def _room_unoccupied(self, now: datetime) -> bool:
         """True when the room counts as empty (eco for no occupancy).
 
@@ -1282,6 +1304,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
 
         state = self._advanced(now, self._schedule_lookup(now))
         self.schedule_state = state
+        self._note_schedule_step(now, state)
         preset, schedule_rule = self._schedule_preset(now, state)
         inputs = self._inputs(now, state, preset, schedule_rule)
         decision = decide(inputs)

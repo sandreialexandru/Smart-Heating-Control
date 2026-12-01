@@ -124,6 +124,11 @@ GitHub releases.
 
 ### Fixed
 
+- 🛏️ **Occupancy and the optimal start** (#56): an empty room no longer stops
+  the optimal start (nobody is there yet), and when a warmer level begins the
+  occupancy count starts from it, so a warmed room is not put on `eco` at once
+  by the motion of the evening before.
+
 - 🗓️ **No active schedule profile** looks at the coming dates (the next 8
   days), calendar events and holidays included, and names them: a room driven
   only by calendar events no longer gets a false alert (#47).

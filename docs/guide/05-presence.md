@@ -139,6 +139,16 @@ uses them. So:
 Guest mode counts as someone home. After a restart this starts only with the
 next departure and return.
 
+**When a warmer level begins.** Nobody is expected in a room before its level
+begins (asleep, still out), so the optimal start heats it for that level whatever
+the occupancy sensors say, and when the level begins (e.g. `home` at 07:30
+after `sleep`), the count starts from that moment: the room stays on the level
+for *Eco after no occupancy for* minutes and goes to `eco` only if nobody comes
+in by then. The motion of the evening before does not put a warmed room on
+`eco` at once. **Example:** the kitchen is `home` from 07:30 with the optimal
+start; it is warm at 07:30, you come in at 07:40 and it stays on `home`; on a
+morning nobody comes in, it goes to `eco` at 08:00.
+
 **Example.** The office has a motion sensor. You work until 12:00, then leave
 the room. At 12:30 the office goes to `eco`; when you come back in, it returns
 to the schedule at once.

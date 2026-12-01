@@ -140,6 +140,16 @@ le folosește nimeni. Așa că:
 Modul oaspeți se socotește ca cineva acasă. După o repornire, asta începe abia
 de la următoarea plecare și întoarcere.
 
+**Când începe un nivel mai cald.** Înainte să înceapă nivelul ei nu e așteptat
+nimeni într-o cameră (doarme, încă e plecat), deci pornirea optimă o încălzește
+pentru acel nivel orice ar spune senzorii de ocupare, iar când nivelul începe
+(de exemplu `home` la 07:30 după `sleep`), numărătoarea pornește din acel
+moment: camera rămâne pe nivel *Eco după lipsă de ocupare de* minute și trece
+pe `eco` doar dacă nu intră nimeni până atunci. Mișcarea din seara dinainte nu
+pune pe `eco` imediat o cameră încălzită. **Exemplu:** bucătăria e pe `home` de
+la 07:30, cu pornirea optimă; la 07:30 e caldă, intri la 07:40 și rămâne pe
+`home`; într-o dimineață în care nu intră nimeni, trece pe `eco` la 08:00.
+
 **Exemplu.** Biroul are un senzor de mișcare. Cineva lucrează până la 12:00, apoi
 iese din cameră. La 12:30 biroul trece pe `eco`; la următoarea intrare revine
 imediat pe program.

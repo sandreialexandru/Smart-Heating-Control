@@ -1022,3 +1022,15 @@ class RoomUsersTest(unittest.TestCase):
         for extra in ({"room_unoccupied": True}, {"sensor_failed": True}):
             d = engine.decide(inputs(room_users=const.PRESENCE_FAR, **extra))
             self.assertEqual(d.rule, const.RULE_ROOM_USERS, extra)
+
+
+class OccupancyAndOptimalStartTest(unittest.TestCase):
+    """The optimal start heats for someone not there yet (#56)."""
+
+    def test_an_empty_room_does_not_stop_the_optimal_start(self) -> None:
+        d = engine.decide(inputs(room_unoccupied=True, schedule_rule=const.RULE_OPTIMAL_START))
+        self.assertEqual(d.rule, const.RULE_OPTIMAL_START)
+
+    def test_an_empty_room_still_goes_to_eco_on_the_schedule(self) -> None:
+        d = engine.decide(inputs(room_unoccupied=True))
+        self.assertEqual((d.rule, d.target.preset), (const.RULE_UNOCCUPIED, "eco"))

@@ -50,12 +50,14 @@ ATTR_SCHEDULE = "schedule"
 ATTR_PROFILES = "profiles"
 ATTR_PROFILE_DAYS = "profile_days"
 ATTR_ENTRY = "config_entry_id"
+ATTR_CANCEL = "cancel"
 
 SERVICE_SET_OVERRIDE = "set_override"
 SERVICE_CLEAR_OVERRIDE = "clear_override"
 SERVICE_SET_VACATION = "set_vacation"
 SERVICE_REEVALUATE = "reevaluate"
 SERVICE_SET_SCHEDULE = "set_schedule"
+SERVICE_ADVANCE = "advance_schedule"
 
 ROOM_SELECTOR = {
     vol.Optional(ATTR_ROOM): cv.string,
@@ -71,6 +73,7 @@ SET_OVERRIDE_SCHEMA = vol.Schema(
     }
 )
 CLEAR_OVERRIDE_SCHEMA = vol.Schema({**ROOM_SELECTOR})
+ADVANCE_SCHEMA = vol.Schema({**ROOM_SELECTOR, vol.Optional(ATTR_CANCEL, default=False): cv.boolean})
 SET_VACATION_SCHEMA = vol.Schema(
     {
         vol.Optional(ATTR_ENTRY): cv.string,
@@ -211,6 +214,30 @@ def async_setup_services(hass: HomeAssistant) -> None:
         for house in houses:
             await house.async_evaluate_or_notify()
 
+    async def advance_schedule(call: ServiceCall) -> None:
+        """Move the schedule of rooms on to its next level now, or back (``cancel``)."""
+        rooms = _rooms(hass, call, required=True)
+        cancel = call.data[ATTR_CANCEL]
+        now = dt_util.utcnow()
+        if not cancel:
+            # Checked first, so a refused room leaves the others as they were.
+            for room in rooms:
+                if not room.can_advance():
+                    raise ServiceValidationError(
+                        translation_domain=DOMAIN,
+                        translation_key="advance_unavailable",
+                        translation_placeholders={"room": room.name},
+                    )
+        houses: set[House] = set()
+        for room in rooms:
+            if cancel:
+                room.cancel_advance()
+            else:
+                room.start_advance(now)
+            houses.add(room.house)
+        for house in houses:
+            await house.async_evaluate_or_notify()
+
     async def set_vacation(call: ServiceCall) -> None:
         """Set or clear the vacation period."""
         house = _house(hass, call.data.get(ATTR_ENTRY))
@@ -290,3 +317,4 @@ def async_setup_services(hass: HomeAssistant) -> None:
     hass.services.async_register(DOMAIN, SERVICE_SET_VACATION, set_vacation, SET_VACATION_SCHEMA)
     hass.services.async_register(DOMAIN, SERVICE_REEVALUATE, reevaluate, REEVALUATE_SCHEMA)
     hass.services.async_register(DOMAIN, SERVICE_SET_SCHEDULE, set_schedule, SET_SCHEDULE_SCHEMA)
+    hass.services.async_register(DOMAIN, SERVICE_ADVANCE, advance_schedule, ADVANCE_SCHEMA)

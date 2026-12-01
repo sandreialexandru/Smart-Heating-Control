@@ -1286,6 +1286,24 @@
           "description": "Días y activación de cada perfil: nombre del perfil -> días (all, workday, weekend o una lista de mon … sun) y enabled (true / false). Lo usa la tarjeta. Los perfiles activados no pueden solaparse."
         }
       }
+    },
+    "advance_schedule": {
+      "name": "Siguiente ahora",
+      "description": "Pasa la programación de la habitación a su siguiente nivel ahora, hasta que llegue ese cambio (o vuelve a la programación con Cancelar). Solo mientras la habitación sigue su programación.",
+      "fields": {
+        "room": {
+          "name": "Habitación",
+          "description": "Nombre o id de la habitación."
+        },
+        "entity_id": {
+          "name": "Entidades",
+          "description": "Una entidad de la habitación (o su termostato)."
+        },
+        "cancel": {
+          "name": "Cancelar",
+          "description": "Volver a la programación tal como está."
+        }
+      }
     }
   },
   "exceptions": {
@@ -1321,6 +1339,9 @@
     },
     "duration_invalid": {
       "message": "La duración debe estar entre {min} y {max} horas."
+    },
+    "advance_unavailable": {
+      "message": "{room} no sigue ahora su programación, o no tiene un siguiente nivel."
     }
   },
   "issues": {

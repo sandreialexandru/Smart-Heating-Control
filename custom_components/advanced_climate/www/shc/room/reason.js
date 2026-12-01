@@ -27,6 +27,10 @@ export const ReasonMixin = (Base) =>
       // A missing value leaves no dangling colon ("Schedule:" without its level).
       let text = fill(base).replace(/:\s*$/, "");
       if (p.extra) text += ` (${this._t(`rs_${p.extra}`)})`;
+      // The schedule moved on early: the level of the change it skipped, from now.
+      if (a.advance && ["schedule", "optimal_start"].includes(key)) {
+        text += ` (${this._t("rs_advanced").replace("{time}", this._fmtTime(a.advance.until))})`;
+      }
       const offsets = (a.offsets || [])
         .map(([label, delta]) => `${this._offsetName(label)} ${delta > 0 ? "+" : ""}${delta}°`)
         .join(", ");

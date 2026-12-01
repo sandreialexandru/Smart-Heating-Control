@@ -144,7 +144,7 @@ export const RoomMixin = (Base) =>
       }
       if (cfg.show_details) defs.push([`details-${id}`, "details", "information-outline", () => this._detailsHtml(a, e)]);
       const lock = e.child_lock ? this._state(e.child_lock) : null;
-      if (!defs.length && !lock && !a.override) return null;
+      if (!defs.length && !lock && !a.override && !a.can_advance && !a.advance) return null;
       const open = (k) => !!this._open[k] || (k === `sched-${id}` && this._editing === id);
       const locked = lock?.state === "on";
       // While there is a manual change: back to automatic, first in the row.
@@ -153,8 +153,21 @@ export const RoomMixin = (Base) =>
             "autorenew"
           )}<span>${esc(this._t("auto_short"))}</span></button>`
         : "";
+      // The schedule moved on to its next level now, or back to it.
+      const next = a.advance
+        ? `<button class="sbtn back" data-action="advance" data-cancel="1" data-room="${esc(id)}" title="${esc(
+            this._t("advance_back_hint").replace("{time}", this._fmtTime(a.advance.until))
+          )}">${this._icon("calendar-refresh")}<span>${esc(this._t("advance_back"))}</span></button>`
+        : a.can_advance
+          ? `<button class="sbtn" data-action="advance" data-room="${esc(id)}" title="${esc(
+              this._t("advance_hint")
+                .replace("{preset}", this._presetName(a, a.next_preset))
+                .replace("{time}", this._fmtTime(a.next_change))
+            )}">${this._icon("skip-next-outline")}<span>${esc(this._t("advance"))}</span></button>`
+          : "";
       const buttons =
         back +
+        next +
         defs
           .map(
             ([k, label, icon]) => `<button class="sbtn ${open(k) ? "on" : ""}" data-action="fold" data-key="${esc(k)}"

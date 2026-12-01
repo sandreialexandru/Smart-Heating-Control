@@ -1286,6 +1286,24 @@
           "description": "Giorni e acceso / spento di ogni profilo: nome del profilo -> days (all, workday, weekend, o un elenco di mon … sun) ed enabled (true / false). Usato dalla scheda. I profili attivi non possono sovrapporsi."
         }
       }
+    },
+    "advance_schedule": {
+      "name": "Successivo ora",
+      "description": "Porta ora la programmazione della stanza al livello successivo, fino a quel cambio (o torna alla programmazione con Annulla). Solo mentre la stanza segue la sua programmazione.",
+      "fields": {
+        "room": {
+          "name": "Stanza",
+          "description": "Nome o id della stanza."
+        },
+        "entity_id": {
+          "name": "Entità",
+          "description": "Un'entità della stanza (o il suo termostato)."
+        },
+        "cancel": {
+          "name": "Annulla",
+          "description": "Torna alla programmazione così com'è."
+        }
+      }
     }
   },
   "exceptions": {
@@ -1321,6 +1339,9 @@
     },
     "duration_invalid": {
       "message": "La durata deve essere tra {min} e {max} ore."
+    },
+    "advance_unavailable": {
+      "message": "{room} non segue ora la sua programmazione, o non ha un livello successivo."
     }
   },
   "issues": {

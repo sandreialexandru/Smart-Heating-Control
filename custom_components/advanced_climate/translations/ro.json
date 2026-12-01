@@ -1286,6 +1286,24 @@
           "description": "Zilele și pornit / oprit pentru fiecare profil: nume profil -> days (all, workday, weekend sau o listă din mon … sun) și enabled (true / false). Folosit de card. Profilurile pornite nu se pot suprapune."
         }
       }
+    },
+    "advance_schedule": {
+      "name": "Următorul acum",
+      "description": "Mută programul camerei la nivelul următor de acum, până vine acea schimbare (sau înapoi la program cu Anulează). Doar cât camera urmează programul.",
+      "fields": {
+        "room": {
+          "name": "Cameră",
+          "description": "Numele sau id-ul camerei."
+        },
+        "entity_id": {
+          "name": "Entități",
+          "description": "Orice entitate a camerei (sau termostatul ei)."
+        },
+        "cancel": {
+          "name": "Anulează",
+          "description": "Înapoi la program, așa cum e."
+        }
+      }
     }
   },
   "exceptions": {
@@ -1321,6 +1339,9 @@
     },
     "duration_invalid": {
       "message": "Durata trebuie să fie între {min} și {max} ore."
+    },
+    "advance_unavailable": {
+      "message": "{room} nu urmează acum programul sau nu are un nivel următor la care să treacă."
     }
   },
   "issues": {

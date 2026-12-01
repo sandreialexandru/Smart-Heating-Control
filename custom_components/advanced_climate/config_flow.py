@@ -2129,9 +2129,13 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         fields[_req(CONF_OCCUPANCY_SENSORS, d, ROOM_DEFAULTS)] = _entity(
             ["binary_sensor", "input_boolean"], multiple=True
         )
-        fields[_req(CONF_ROOM_USERS, d, ROOM_DEFAULTS)] = _entity(
-            ["person", "device_tracker", "input_boolean", "switch", "binary_sensor"], multiple=True
-        )
+        # Who uses the room: not for the whole-house zone (the presence of the house
+        # is already everyone's).
+        if not self._is_house_zone():
+            fields[_req(CONF_ROOM_USERS, d, ROOM_DEFAULTS)] = _entity(
+                ["person", "device_tracker", "input_boolean", "switch", "binary_sensor"],
+                multiple=True,
+            )
         fields[_opt(CONF_HUMIDITY_SENSOR, d)] = _entity("sensor", device_class="humidity")
         schema = vol.Schema(fields)
         errors: dict[str, str] = {}
@@ -2178,18 +2182,18 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         The form has no temperature sensors, so saving it keeps none.
         """
         d = self._shown()
-        schema = vol.Schema(
-            {
-                _req(CONF_OCCUPANCY_SENSORS, d, ROOM_DEFAULTS): _entity(
-                    ["binary_sensor", "input_boolean"], multiple=True
-                ),
-                _req(CONF_ROOM_USERS, d, ROOM_DEFAULTS): _entity(
-                    ["person", "device_tracker", "input_boolean", "switch", "binary_sensor"],
-                    multiple=True,
-                ),
-                _opt(CONF_HUMIDITY_SENSOR, d): _entity("sensor", device_class="humidity"),
-            }
-        )
+        fields: dict[Any, Any] = {
+            _req(CONF_OCCUPANCY_SENSORS, d, ROOM_DEFAULTS): _entity(
+                ["binary_sensor", "input_boolean"], multiple=True
+            ),
+        }
+        if not self._is_house_zone():  # not for the whole house: everyone's already
+            fields[_req(CONF_ROOM_USERS, d, ROOM_DEFAULTS)] = _entity(
+                ["person", "device_tracker", "input_boolean", "switch", "binary_sensor"],
+                multiple=True,
+            )
+        fields[_opt(CONF_HUMIDITY_SENSOR, d)] = _entity("sensor", device_class="humidity")
+        schema = vol.Schema(fields)
         errors: dict[str, str] = {}
         placeholders: dict[str, str] = {"entity": "", "owner": ""}
         if user_input is not None:

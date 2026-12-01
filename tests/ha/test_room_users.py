@@ -175,3 +175,35 @@ async def test_the_form_refuses_a_device_of_the_room(hass: HomeAssistant) -> Non
         result["flow_id"], {**data, "room_users": ["person.ioana"]}
     )
     assert result.get("errors") in (None, {})
+
+
+async def test_not_offered_for_the_whole_house_zone(hass: HomeAssistant) -> None:
+    """The whole-house zone is used by everyone: no *Used by* there; a room has it."""
+    from homeassistant.config_entries import SOURCE_RECONFIGURE
+
+    from tests.ha.test_ha_config_flow import RELAY_ROOM, _gt_climate, _house_with_zone, _keys
+
+    climate = _gt_climate(hass, "switch.gt_relay")
+    entry = _house_with_zone(
+        hass, {"source": "generic_thermostat", "climates": [climate], "switches": []}
+    )
+    zone_id = next(iter(entry.subentries))
+    rooms = hass.config_entries.subentries
+    result = await rooms.async_init(
+        (entry.entry_id, SUBENTRY_ROOM),
+        context={"source": SOURCE_RECONFIGURE, "subentry_id": zone_id},
+    )
+    result = await _until(hass, result, rooms, stop={"sensors", "sensors_gt"})
+    assert result["step_id"] == "sensors_gt"
+    assert "room_users" not in _keys(result) and "occupancy_sensors" in _keys(result)
+
+    hass.states.async_set("input_boolean.heater", "off")
+    hass.states.async_set("sensor.room_temp", "18.0", {"unit_of_measurement": "°C"})
+    other = _house_with_rooms(hass, rooms=[("Den", RELAY_ROOM)])
+    room_id = next(iter(other.subentries))
+    result = await rooms.async_init(
+        (other.entry_id, SUBENTRY_ROOM),
+        context={"source": SOURCE_RECONFIGURE, "subentry_id": room_id},
+    )
+    result = await _until(hass, result, rooms, stop={"sensors", "sensors_gt"})
+    assert "room_users" in _keys(result)

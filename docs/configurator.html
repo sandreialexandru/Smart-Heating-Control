@@ -238,6 +238,8 @@ const ents = (k, l, d, ph, extra) => Object.assign({ k, t: 'ents', l, d, ph }, e
 const num = (k, l, d, def, min, max, step, u, extra) => Object.assign({ k, t: 'num', l, d, def, min, max, step, u }, extra || {});
 const rad = (k, l, d, opts, def, extra) => Object.assign({ k, t: 'radio', l, d, opts, def }, extra || {});
 const bool = (k, l, d, def, on, off, extra) => Object.assign({ k, t: 'bool', l, d, def, on, off }, extra || {});
+// Check boxes: the value is the list of the ticked options ({ v, l }).
+const checks = (k, l, d, opts, def, extra) => Object.assign({ k, t: 'checks', l, d, opts, def }, extra || {});
 const O = (v, l, m, e, x) => ({ v, l, m, e, x });
 
 const hasOutdoor = c => !!(String(c.o('outdoor_sensor') || '').trim() || String(c.o('weather') || '').trim());
@@ -639,6 +641,24 @@ const OPTS = [
         { m: L('Commands are not checked.', 'Comenzile nu sunt verificate.'), e: L('Turn it off only if a device reports its state very slowly, otherwise failures go unnoticed.', 'Se oprește doar dacă un dispozitiv raportează starea foarte lent, altfel eșecurile trec neobservate.'), x: L('A cloud thermostat that takes 5 minutes to update its state.', 'Un termostat cloud care are nevoie de 5 minute să-și actualizeze starea.') }),
       num('room_diff_alert', L('Alert when a room stays colder than', 'Alertă când o cameră rămâne mai rece cu'), L('Raises an alert when a room stays this many degrees below its target while others are warm (a stuck valve, a window left open). 0 means off. Useful only with several rooms.', 'Trimite o alertă când o cameră rămâne cu atâtea grade sub țintă cât celelalte sunt calde (valvă blocată, fereastră uitată deschisă). 0 înseamnă oprit. Util doar cu mai multe camere.'), 0, 0, 10, 0.5, '°C', { temp: 'delta', ex: L('Set to 2 °C: the bedroom is 18.5 °C against a 21 °C target while the rest are fine → alert.', 'Setat la 2 °C: dormitorul are 18,5 °C față de ținta de 21 °C, iar restul sunt bine → alertă.') , note: L('Shown in Home Assistant only with more than one room: it compares the rooms with each other.', 'Apare în Home Assistant doar cu mai multe camere: compară camerele între ele.') })
     ]
+  },
+  {
+    id: 'o_display', sec: 'opts', where: P_OPT('Display in the panel and the card', 'Afișare în panou și în card'), title: L('Display in the panel and the card', 'Afișare în panou și în card'),
+    intro: L('What the house shows in the panel and in the card, for everyone who uses them. Saved without reloading the integration. Nothing here changes how the house heats.', 'Ce arată casa în panou și în card, pentru toți cei care le folosesc. Se salvează fără reîncărcarea integrării. Nimic de aici nu schimbă cum se încălzește casa.'),
+    fields: [
+      checks('shown_modes', L('Mode buttons shown', 'Butoanele de mod afișate'), L('The modes that get a button. Auto is always shown, and so is the active mode even when it is unticked, so a mode set by an automation is seen. The mode entity keeps every mode: automations and scripts work as before.', 'Modurile care au buton. Auto se afișează mereu, la fel și modul activ, chiar dacă e debifat, ca un mod pus de o automatizare să se vadă. Entitatea modului păstrează toate modurile: automatizările și scripturile merg ca înainte.'), [
+        { v: 'away', l: L('Away', 'Plecat') }, { v: 'vacation', l: L('Vacation', 'Vacanță') }, { v: 'off', l: L('Off', 'Oprit') }, { v: 'summer', l: L('Summer', 'Vară') },
+      ], ['away', 'vacation', 'off', 'summer'], { ex: L('Untick Summer and Vacation when the heating season and the vacation dates do it for you.', 'Debifezi Vară și Vacanță când sezonul de încălzire și datele de vacanță le fac singure.') }),
+      bool('show_people', L('People', 'Persoanele'), L('The pictures of the people next to the presence.', 'Pozele persoanelor de lângă prezență.'), true,
+        { m: L('The people are shown.', 'Persoanele se afișează.'), e: L('Who is home, nearby or away, at a glance.', 'Cine e acasă, aproape sau plecat, dintr-o privire.'), x: L('Two pictures next to “Home”.', 'Două poze lângă „Acasă”.') },
+        { m: L('Only the presence.', 'Doar prezența.'), e: L('The presence of the house stays; the pictures are left out.', 'Prezența casei rămâne; pozele nu apar.'), x: L('Only “Home”.', 'Doar „Acasă”.') }),
+      bool('show_house_values', L('Values of the house', 'Valorile casei'), L('Outdoor, season, heat demand and heating time.', 'Afară, sezon, cerere de căldură și timp de încălzire.'), true,
+        { m: L('The values are shown.', 'Valorile se afișează.'), e: L('The season and the heat demand also explain why the house does not heat.', 'Sezonul și cererea de căldură explică și de ce casa nu încălzește.'), x: L('Outdoor 4 °C, season on, 2 rooms ask for heat.', 'Afară 4 °C, sezon pornit, 2 camere cer căldură.') },
+        { m: L('No values.', 'Fără valori.'), e: L('A quieter house row.', 'Un rând al casei mai liniștit.'), x: L('Only the presence, the mode and the buttons.', 'Doar prezența, modul și butoanele.') }),
+      checks('shown_buttons', L('Buttons shown', 'Butoanele afișate'), L('A button that is on (the pause, guest mode, a vacation set) is shown even when it is unticked, so it can be seen and stopped.', 'Un buton pornit (pauza, modul oaspeți, o vacanță setată) se afișează chiar dacă e debifat, ca să se vadă și să poată fi oprit.'), [
+        { v: 'pause', l: L('Pause', 'Pauză') }, { v: 'guests', l: L('Guests', 'Oaspeți') }, { v: 'vacation', l: L('Vacation', 'Vacanță') }, { v: 'reevaluate', l: L('Reevaluate', 'Reevaluează') }, { v: 'automatic', l: L('Automatic (clear manual changes)', 'Automat (anulează modificările manuale)') },
+      ], ['pause', 'guests', 'vacation', 'reevaluate', 'automatic']),
+    ]
   }
 ];
 
@@ -672,10 +692,10 @@ const ROOM = [
   },
   {
     id: 'r_devices', sec: 'rooms', where: P_ROOM, title: L('Devices', 'Dispozitive'), show: c => !c.whole,
-    intro: L('At least one device must be picked. A device is controlled by one room only: the form refuses one another room already controls, the heat source of a house, and the relay of a Generic Thermostat used elsewhere. Sensors may be shared.', 'Trebuie ales cel puțin un dispozitiv. Un dispozitiv e controlat de o singură cameră: formularul refuză unul pe care îl controlează deja altă cameră, sursa de căldură a unei case și releul unui Generic Thermostat folosit în altă parte. Senzorii pot fi partajați.'),
+    intro: L('At least one device must be picked, except a room without a relay on the heat source of the house (plain radiators). A device is controlled by one room only: the form refuses one another room already controls, the heat source of a house, and the relay of a Generic Thermostat used elsewhere. Sensors may be shared.', 'Trebuie ales cel puțin un dispozitiv, în afară de o cameră fără releu pe sursa de căldură a casei (calorifere simple). Un dispozitiv e controlat de o singură cameră: formularul refuză unul pe care îl controlează deja altă cameră, sursa de căldură a unei case și releul unui Generic Thermostat folosit în altă parte. Senzorii pot fi partajați.'),
     fields: [
       ents('climates', L('Thermostats', 'Termostate'), L('The thermostats of the room. Several thermostats in one room all get the same command.', 'Termostatele camerei. Mai multe termostate din aceeași cameră primesc aceeași comandă.'), 'climate.bedroom_trv', { show: c => c.src() !== 'switch', req: true }),
-      ents('switches', L('Switches (relays)', 'Comutatoare (relee)'), L('The relays that heat the room.', 'Releele care încălzesc camera.'), 'switch.bathroom_plug', { show: c => c.src() === 'switch', req: true }),
+      ents('switches', L('Switches (relays)', 'Comutatoare (relee)'), L('The relays that heat the room. Empty, with Heats from the heat source of the house on: plain radiators without valves, which heat whenever the boiler runs; the room starts the boiler by its temperature sensor.', 'Releele care încălzesc camera. Gol, cu Se încălzește de la sursa de căldură a casei pornit: calorifere simple, fără robinete, care încălzesc ori de câte ori merge centrala; camera pornește centrala după senzorul ei de temperatură.'), 'switch.bathroom_plug', { show: c => c.src() === 'switch', reqIf: c => !(hasTxt(c.o('boiler_entity')) && c.r('use_house_source') !== false), ex: L('The living room has plain radiators and a sensor, next to TRV rooms: no relay, it starts the boiler when it is cold.', 'Livingul are calorifere simple și un senzor, lângă camere cu TRV: fără releu, pornește centrala când e frig.') }),
       rad('command_mode', L('Command', 'Comandă'), L('How the integration commands thermostats that are not a Generic Thermostat.', 'Cum comandă integrarea termostatele care nu sunt Generic Thermostat.'), HSTEP('h_devices').fields.find(f => f.k === 'command_mode').opts, 'preset', { show: c => c.src() === 'climate' }),
       boostF,
       bool('use_house_source', L('Heats from the heat source of the house', 'Se încălzește de la sursa de căldură a casei'),
@@ -767,6 +787,7 @@ const ROOM = [
         O('external', L('External temperature input', 'Temperatură externă'), L('Writes the room temperature into the TRV.', 'Scrie temperatura camerei în TRV.'), L('For TRVs that accept an external temperature (at most every 5 minutes, and again every 30 minutes when unchanged, so a TRV like the Sonoff TRVZB does not go back to its own sensor). The TRV regulates on the real room value.', 'Pentru TRV-uri care acceptă o temperatură externă (cel mult la 5 minute și din nou la 30 de minute când nu se schimbă, ca un TRV precum Sonoff TRVZB să nu revină la senzorul lui). TRV-ul reglează după valoarea reală din cameră.'), L('A Zigbee TRV with an “external temperature” number entity.', 'Un TRV Zigbee cu o entitate number „external temperature”.'))
       ], 'off', { show: c => c.src() === 'climate' }),
       ents('occupancy_sensors', L('Occupancy sensors', 'Senzori de ocupare'), L('Motion or presence sensors of the room. When the room is empty for a while it goes to eco even if someone is home elsewhere. It only applies when the schedule asks for a level warmer than eco. Leave empty for rooms that should just follow the schedule.', 'Senzori de mișcare sau prezență ai camerei. Când camera e goală o vreme trece pe eco chiar dacă cineva e acasă în altă parte. Se aplică doar când programul cere un nivel mai cald decât eco. Rămâne gol pentru camerele care urmează doar programul.'), 'binary_sensor.office_motion', { ex: L('Office with a motion sensor: you leave at 12:00 → at 12:30 it goes to eco; you come back → schedule at once.', 'Birou cu senzor de mișcare: ieșire la 12:00 → la 12:30 trece pe eco; la întoarcere → program imediat.') }),
+      ents('room_users', L('Used by', 'Folosită de'), L('People, or switches and helpers that are on while the room is used (guests, a winter garden), the room is heated for. While others are home but none of them is, the room goes to away (eco when one is nearby), with the arrival and departure delays of the house. Empty = for everyone, as the rest of the house. Not for the whole house: its presence is already everyone’s.', 'Persoanele, sau comutatoarele și helperele pornite cât camera e folosită (oaspeți, o grădină de iarnă), pentru care se încălzește camera. Cât alții sunt acasă, dar niciunul dintre aceștia, camera trece pe away (eco când unul e aproape), cu întârzierile de sosire și plecare ale casei. Gol = pentru toți, ca restul casei. Nu pentru toată casa: prezența ei e deja a tuturor.'), 'person.andrei, input_boolean.guests', { show: c => !c.whole, ex: L('Office used by Andrei: Ioana works from home while Andrei is out → the office goes to away until he is back. Guest room used by the guest mode switch.', 'Birou folosit de Andrei: Ioana lucrează de acasă cât Andrei e plecat → biroul trece pe away până se întoarce el. Camera de oaspeți folosită de comutatorul modului oaspeți.') }),
       ents('humidity_sensor', L('Humidity sensor', 'Senzor de umiditate'), L('Only for the mold risk alert: the humidity of the room, with the outdoor temperature of the house, gives the humidity at the coldest wall (outdoor + 0.70 × (room − outdoor), as in DIN 4108-2). 80 % or more there for an hour sends a warning; below 75 % it ends. Without it, or without an outdoor temperature (sensor or weather entity), no mold alert is sent. A humidity sensor that measures outdoors is refused: one of the weather entity’s device, or of the outdoor sensor’s device when it has no other temperature sensor (a gateway with indoor sensors too is accepted).', 'Doar pentru alerta de risc de mucegai: umiditatea camerei, cu temperatura de afară a casei, dă umiditatea la peretele cel mai rece (afară + 0,70 × (cameră − afară), ca în DIN 4108-2). 80 % sau mai mult acolo timp de o oră trimite o avertizare; sub 75 % se încheie. Fără el sau fără o temperatură de afară (senzor sau entitate meteo) nu se trimite nicio alertă de mucegai. Un senzor de umiditate care măsoară afară e refuzat: unul de pe dispozitivul entității meteo sau de pe cel al senzorului exterior când acesta nu are alt senzor de temperatură (un gateway care are și senzori de interior e acceptat).'), 'sensor.bedroom_humidity', { ex: L('Room 20 °C with 60 %, outdoors 0 °C: wall 14 °C, about 88 % there → alert after an hour. With 50 %: about 73 %, no alert.', 'Camera la 20 °C cu 60 %, afară 0 °C: peretele 14 °C, circa 88 % acolo → alertă după o oră. Cu 50 %: circa 73 %, nicio alertă.') })
     ]
   },
@@ -792,6 +813,7 @@ const ROOM = [
     fields: [
       ents('window_sensors', L('Window sensors', 'Senzori de fereastră'), L('The windows and doors of the room. Any open means window open.', 'Ferestrele și ușile camerei. Oricare deschisă înseamnă fereastră deschisă.'), 'binary_sensor.bedroom_window'),
       ents('linked_window_sensors', L('Windows of other rooms', 'Ferestre din alte camere'), L('Windows that also cool this room.', 'Ferestre care răcesc și această cameră.'), 'binary_sensor.living_balcony_door', { ex: L('The living room balcony door also lowers the hall.', 'Ușa de balcon din living scade și holul.') }),
+      ents('other_heat', L('Other devices that heat the room', 'Alte dispozitive care încălzesc camera'), L('Climate entities you use yourself to heat this room, e.g. a split A/C. While one heats (in heat mode; in auto only while it says it heats), the room does not heat from its own devices, as with a window open on frost protection, and nothing is learned meanwhile. SHC only reads them, it never switches them. Not a device of this room.', 'Entități climate folosite separat pentru încălzirea camerei, de exemplu un aer condiționat. Cât unul încălzește (în modul heat; în auto doar cât raportează că încălzește), camera nu se încălzește din dispozitivele ei, ca la fereastră deschisă cu antiîngheț, și nu se învață nimic între timp. SHC doar le citește, nu le comandă niciodată. Nu un dispozitiv al acestei camere.'), 'climate.office_split', { ex: L('The split in the office heats in the morning: the TRV closes and does not fight it.', 'Splitul din birou încălzește dimineața: TRV-ul se închide și nu se luptă cu el.') }),
       bool('window_drop_detect', L('Detect open windows from the temperature', 'Detectează ferestrele deschise din temperatură'), L('For rooms without window sensors: a quick temperature drop counts as an open window for 15 minutes.', 'Pentru camere fără senzori de fereastră: o scădere rapidă de temperatură contează ca fereastră deschisă timp de 15 minute.'), false,
         { m: L('A fast drop is treated as airing.', 'O scădere rapidă este tratată ca aerisire.'), e: L('The room uses the open-window action for 15 minutes after a quick drop. The next page sets how big and how fast the drop must be.', 'Camera aplică acțiunea de fereastră deschisă 15 minute după o scădere rapidă. Pagina următoare setează cât de mare și cât de rapidă trebuie să fie scăderea.'), x: L('Default values: 1 °C within 3 minutes.', 'Valori implicite: 1 °C în 3 minute.') },
         { m: L('Only real sensors count.', 'Contează doar senzorii reali.'), e: L('A window without a sensor is never noticed.', 'O fereastră fără senzor nu este niciodată observată.'), x: L('Bathroom window left open: the radiator keeps heating.', 'Fereastra de la baie lăsată deschisă: caloriferul continuă să încălzească.') })
@@ -1063,6 +1085,9 @@ function fieldHTML(f, c, it) {
         + (sel && !lk ? `<span class="ox"><span class="xr"><b>${esc(t(T.effect))}</b>${esc(t(o.e))}</span><span class="xr ex"><b>${esc(t(T.example))}</b>${esc(t(o.x))}</span></span>` : '')
         + `</span></label>`;
     }).join('') + `</div>`;
+  } else if (f.t === 'checks') {
+    const on = Array.isArray(v) ? v : [];
+    h += `<div class="opts checks">` + f.opts.map(o => `<label class="opt${on.includes(o.v) ? ' sel' : ''}" for="${id}-${o.v}"><input type="checkbox" id="${id}-${o.v}" name="${id}" value="${esc(o.v)}" data-k="${esc(f.k)}" data-ri="${ri}" data-sc="${sc}"${on.includes(o.v) ? ' checked' : ''}><span class="ob"><span class="ot">${esc(t(o.l))}</span></span></label>`).join('') + `</div>`;
   } else if (f.t === 'num') {
     const shown = v == null ? '' : v;
     const mn = typeof f.min === 'function' ? f.min(c) : f.min; const mx = typeof f.max === 'function' ? f.max(c) : f.max;
@@ -1117,6 +1142,7 @@ function fmtValue(f, v, c) {
   const unit = c.h('temperature_unit');
   if (f.t === 'radio') { const o = f.opts.find(x => String(x.v) === String(v)); return o ? t(o.l) : String(v); }
   if (f.t === 'bool') return t(v ? T.on : T.off);
+  if (f.t === 'checks') { const on = Array.isArray(v) ? v : []; return f.opts.filter(o => on.includes(o.v)).map(o => t(o.l)).join(', ') || '—'; }
   if (f.t === 'num') {
     if (v == null || v === '') return t(T.emptyIs);
     const x = f.temp ? conv(v, f.temp, unit) : v; return x + (unitText(f, c) ? ' ' + unitText(f, c) : '');
@@ -1187,7 +1213,10 @@ function issues(fl) {
     if (!r.whole && c.src() === 'climate' && (c.r('calibration_mode') || 'off') !== 'off' && !hasTxt(c.r('temperature_sensors'))) out.push(['err', L(`${nm}: the TRV calibration needs a room temperature sensor.`, `${nm}: calibrarea TRV cere un senzor de temperatură din cameră.`)]);
     if (!r.whole && c.src() === 'climate' && (c.r('calibration_mode') || 'off') !== 'off' && hasTxt(c.r('temperature_sensors')) && !hasTxt(c.r('calibration_entities'))) out.push(['err', L(`${nm}: pick the calibration entities (the offset or the external temperature input of the TRV).`, `${nm}: trebuie alese entitățile de calibrare (offsetul sau intrarea de temperatură externă a TRV-ului).`)]);
     if (c.r('schedule_source') === 'helper' && !hasTxt(c.r('schedule_helper'))) out.push(['err', L(`${nm}: pick the Schedule helper entity.`, `${nm}: trebuie aleasă entitatea helper Program.`)]);
-    if (!r.whole && !hasTxt(c.r('climates')) && !hasTxt(c.r('switches'))) out.push(['info', L(`${nm}: pick at least one device in the real form.`, `${nm}: în formularul real trebuie ales cel puțin un dispozitiv.`)]);
+    const plain = !r.whole && c.src() === 'switch' && !hasTxt(c.r('switches')) && hasTxt(c0.o('boiler_entity')) && c.r('use_house_source') !== false;
+    if (plain) out.push(['info', L(`${nm}: no relay, plain radiators on the boiler. It heats whenever the boiler runs, also for other rooms, so it may go above its target.`, `${nm}: fără releu, calorifere simple pe centrală. Se încălzește ori de câte ori merge centrala, și pentru alte camere, deci poate trece peste țintă.`)]);
+    else if (!r.whole && c.src() === 'switch' && !hasTxt(c.r('switches'))) out.push(['err', L(`${nm}: without a relay the room needs the heat source of the house (a Heat source, and Heats from the heat source of the house on).`, `${nm}: fără releu camera are nevoie de sursa de căldură a casei (o Sursă de căldură, și Se încălzește de la sursa de căldură a casei pornit).`)]);
+    else if (!r.whole && !hasTxt(c.r('climates')) && !hasTxt(c.r('switches'))) out.push(['info', L(`${nm}: pick at least one device in the real form.`, `${nm}: în formularul real trebuie ales cel puțin un dispozitiv.`)]);
     if (c.r('optimal_start') && Number(c0.o('boiler_min_rooms')) > 1) out.push(['info', L(`${nm}: with Rooms needed above 1, an optimal start waits for enough rooms, so it may reach the target later.`, `${nm}: cu Camere necesare peste 1, o pornire anticipată așteaptă destule camere, deci poate ajunge mai târziu la țintă.`)]);
     if (c.r('schedule_source') !== 'helper' && c.r('window_action') === 'off') out.push(['info', L(`${nm}: window action “Turn off” gives no frost protection from heating while the window is open.`, `${nm}: acțiunea „Oprire” la fereastră nu protejează de îngheț prin încălzire cât fereastra e deschisă.`)]);
   });
@@ -1333,6 +1362,12 @@ document.addEventListener('change', e => {
   if (el.id === 'showdef') { S.showDef = el.checked; save(); render(); return; }
   if (!el.dataset || !el.dataset.k) return;
   const { f, k, sc, ri } = parseVal(el); if (!f) return;
+  if (el.type === 'checkbox' && f.t === 'checks') {
+    const ticked = [...document.querySelectorAll(`input[type=checkbox][name="${el.name}"]`)].filter(x => x.checked).map(x => x.value);
+    setv(sc, ri, k, f.opts.map(o => o.v).filter(x => ticked.includes(x)));
+    lastSig = sig(); render();
+    return;
+  }
   if (el.type === 'radio') {
     setv(sc, ri, k, f.t === 'bool' ? el.value === '1' : el.value);
     if (f.apply) { f.apply(el.value); save(); }
@@ -1345,7 +1380,7 @@ document.addEventListener('change', e => {
   afterChange(false);
 });
 document.addEventListener('input', e => {
-  const el = e.target; if (!el.dataset || !el.dataset.k || el.type === 'radio') return;
+  const el = e.target; if (!el.dataset || !el.dataset.k || el.type === 'radio' || el.type === 'checkbox') return;
   const { f, k, sc, ri } = parseVal(el); if (!f) return;
   if (f.t === 'num') {
     const row = el.closest('.numrow'); const val = el.value === '' ? null : parseFloat(el.value);

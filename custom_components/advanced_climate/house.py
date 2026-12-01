@@ -1405,9 +1405,11 @@ class House:
         return self.options[CONF_OVERRIDE_SCOPE] == OVERRIDE_SCOPE_HOUSE
 
     async def async_clear_overrides(self) -> None:
-        """Clear all manual overrides."""
+        """Back to the schedule as it is: all manual changes, and a schedule moved
+        on early (*Next*), end."""
         for room in self.rooms.values():
             room.clear_override()
+            room.cancel_advance()
         await self.async_evaluate_or_notify()
 
     # ------------------------------------------------------------------

@@ -153,13 +153,13 @@ export const RoomMixin = (Base) =>
             "autorenew"
           )}<span>${esc(this._t("auto_short"))}</span></button>`
         : "";
-      // The schedule moved on to its next level now, or back to it.
+      // Next: moves the schedule on now; on (pressed again) while it is moved, goes back.
       const next = a.advance
-        ? `<button class="sbtn back" data-action="advance" data-cancel="1" data-room="${esc(id)}" title="${esc(
+        ? `<button class="sbtn on" data-action="advance" data-cancel="1" data-room="${esc(id)}" aria-pressed="true" title="${esc(
             this._t("advance_back_hint").replace("{time}", this._fmtTime(a.advance.until))
-          )}">${this._icon("calendar-refresh")}<span>${esc(this._t("advance_back"))}</span></button>`
+          )}">${this._icon("skip-next-outline")}<span>${esc(this._t("advance"))}</span></button>`
         : a.can_advance
-          ? `<button class="sbtn" data-action="advance" data-room="${esc(id)}" title="${esc(
+          ? `<button class="sbtn" data-action="advance" data-room="${esc(id)}" aria-pressed="false" title="${esc(
               this._t("advance_hint")
                 .replace("{preset}", this._presetName(a, a.next_preset))
                 .replace("{time}", this._fmtTime(a.next_change))

@@ -166,8 +166,11 @@ test("next now: the button while the room follows its schedule, back to it after
   ok(call && call.data.room === "r1" && call.data.cancel === false, JSON.stringify(call));
 
   await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", attrs: { can_advance: false, advance: { until: at, preset: "sleep" } } }] });
-  const back = await p.evaluate(() => { const b = card.shadowRoot.querySelector('[data-action="advance"][data-cancel="1"]'); return b && b.textContent.trim(); });
-  eq(back, "Schedule", "back to the schedule");
+  const back = await p.evaluate(() => { const b = card.shadowRoot.querySelector('[data-action="advance"][data-cancel="1"]'); return b && [b.textContent.trim(), b.classList.contains("on"), b.title]; });
+  eq(JSON.stringify(back.slice(0, 2)), JSON.stringify(["Next", true]), "the same button, on");
+  ok(/press to go back to the schedule/.test(back[2]), back[2]);
+  const labels = await p.evaluate(() => [...card.shadowRoot.querySelectorAll(".sbtn span")].map((s) => s.textContent));
+  eq(labels.filter((l) => l === "Schedule").length, 1, "one Schedule button (the editor)");
   ok(/moved on from/.test(await p.evaluate(() => card.shadowRoot.innerHTML)), "the reason says it");
 
   await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom" }] });

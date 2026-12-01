@@ -33,11 +33,13 @@ from .const import (
     COMMAND_PRESET,
     COMMAND_TEMPERATURE,
     CONF_AREA,
+    CONF_ARRIVAL_DELAY,
     CONF_BOILER_ENTITY,
     CONF_CALENDAR,
     CONF_CIRCUIT,
     CONF_CLIMATES,
     CONF_COMMAND_MODE,
+    CONF_DEPARTURE_DELAY,
     CONF_FROST_TEMP,
     CONF_HELPER_OFF_PRESET,
     CONF_HELPER_ON_PRESET,
@@ -59,6 +61,7 @@ from .const import (
     CONF_PRESET_MAP,
     CONF_PRESET_NAMES,
     CONF_PROFILE_DAYS,
+    CONF_ROOM_USERS,
     CONF_SCHEDULE,
     CONF_SCHEDULE_HELPER,
     CONF_SCHEDULE_SOURCE,
@@ -132,6 +135,7 @@ from .engine import (
 )
 from .learning import ThermalLearner
 from .preheat import PreheatTracker
+from .presence import PresenceDebouncer, raw_room_presence
 from .room_alerts import RoomAlerts
 from .room_common import (
     DEVICE_LIMIT_KEEP,
@@ -271,6 +275,10 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self.last_exercise: str | None = stored.get("last_exercise")
         # The profile chosen last from its select (shown while it is on).
         self.chosen_profile: str | None = stored.get("chosen_profile")
+        # The presence of the people the room is used by (room option *Used by*),
+        # with the arrival and departure delays of the house.
+        self.users_presence = PresenceDebouncer.from_dict(stored.get("users_presence"))
+        self._users_due: datetime | None = None
         # The schedule moved on to its next level early (the card's *Next now*):
         # the change skipped ("until") and its level, until that change comes.
         advance = stored.get("advance") or {}
@@ -488,6 +496,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         tracked |= set(as_list(cfg.get(CONF_LINKED_WINDOW_SENSORS)))
         tracked |= set(as_list(cfg.get(CONF_OTHER_HEAT)))
         tracked |= set(as_list(cfg.get(CONF_OCCUPANCY_SENSORS)))
+        tracked |= set(as_list(cfg.get(CONF_ROOM_USERS)))
         if cfg.get(CONF_SCHEDULE_SOURCE) == SCHEDULE_HELPER and cfg.get(CONF_SCHEDULE_HELPER):
             tracked.add(cfg[CONF_SCHEDULE_HELPER])
         if tracked:
@@ -545,6 +554,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             }
             if self.advance
             else None,
+            "users_presence": self.users_presence.as_dict(),
             "relay_changed": iso(self._relay_changed),
             "last_occupied": iso(self._last_occupied),
         }
@@ -947,7 +957,41 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             if not self._stopped:
                 self._window_timer = async_call_later(self.hass, delay, _recheck)
 
-    def _note_return(self, now: datetime, house: House, vacation: bool) -> None:
+    def _room_users(self, now: datetime) -> str | None:
+        """Home / nearby / far of the people the room is used by, while the house is home.
+
+        None when the room has no such list, or the house is not home (then the
+        presence of the house applies, as for every room). Debounced with the
+        arrival and departure delays of the house; unknown keeps what was known.
+        """
+        users = as_list(self.config.get(CONF_ROOM_USERS))
+        self._users_due = None
+        if not users:
+            return None
+        house = self.house
+        raw = raw_room_presence([house.user_classes.get(u) for u in users])
+        if raw is None and self.users_presence.current is None:
+            raw = PRESENCE_HOME  # nothing known yet: as the house, home (safe for comfort)
+        raw_since = None
+        if raw is not None and raw != PRESENCE_HOME:
+            changes = [
+                st.last_changed for u in users if (st := self.hass.states.get(u)) is not None
+            ]
+            raw_since = max(changes) if changes else None
+        self._users_due = self.users_presence.update(
+            raw,
+            now,
+            timedelta(minutes=float(house.options[CONF_ARRIVAL_DELAY])),
+            timedelta(minutes=float(house.options[CONF_DEPARTURE_DELAY])),
+            raw_since,
+        )
+        if (house.presence_state or PRESENCE_HOME) != PRESENCE_HOME:
+            return None
+        return self.users_presence.current
+
+    def _note_return(
+        self, now: datetime, house: House, vacation: bool, room_users: str | None = None
+    ) -> None:
         """People come back: the occupancy of the room starts again (#52).
 
         Room occupancy is for "someone is home, but not in this room". While the
@@ -957,11 +1001,15 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         preheating before the end of a vacation) a room with occupancy sensors
         counts as occupied, and once someone is home its count starts from then:
         it goes to eco only if nobody enters it for *Eco after no occupancy for*
-        after the return. Guest mode counts as someone home. Not after a start:
-        an empty room stays empty over a restart (#46).
+        after the return. Guest mode counts as someone home; for a room with
+        *Used by*, only its people count. Not after a start: an empty room stays
+        empty over a restart (#46).
         """
         presence = house.presence_state or PRESENCE_HOME
-        if house.guest:
+        if room_users in (PRESENCE_FAR, PRESENCE_NEARBY):
+            # Others are home (or guests), nobody the room is used by: gone for this room.
+            state = "gone"
+        elif house.guest:
             state = PRESENCE_HOME
         elif house.mode in (MODE_AWAY, MODE_VACATION) or vacation:
             state = "gone"
@@ -1344,9 +1392,11 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self.other_heat = self._other_heat_now()
         vacation = house.vacation_active(now)
         preheat = not vacation and house.vacation_preheating(now)
+        room_users = self._room_users(now)
         signature = (
             house.mode,
             house.presence_state,
+            room_users,
             house.arriving,
             vacation,
             preheat,
@@ -1360,7 +1410,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self.signature = signature
         self._check_override(now, signature)
         valve = self._valve_exercise_due(now)
-        self._note_return(now, house, vacation)
+        self._note_return(now, house, vacation, room_users)
 
         return RoomInputs(
             now=now,
@@ -1402,6 +1452,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             keep_open_temp=self._keep_open_temp(),
             top_up=self.id in house.top_up_rooms,
             other_heat=self.other_heat,
+            room_users=room_users,
         )
 
     @property
@@ -1546,6 +1597,9 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             wakeups.append(self.override["until"])
         if self._exercise_until:
             wakeups.append(self._exercise_until)
+        # The arrival or departure delay of the people the room is used by ends.
+        if self._users_due is not None and self._users_due > now:
+            wakeups.append(self._users_due)
         # The room becomes empty, or occupied again after the presence time.
         if self._occupancy_wakeup is not None and self._occupancy_wakeup > now:
             wakeups.append(self._occupancy_wakeup)

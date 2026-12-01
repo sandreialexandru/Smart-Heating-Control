@@ -175,3 +175,17 @@ class DelayKindTest(unittest.TestCase):
         self.assertEqual(deb.far_for(now + timedelta(hours=2)), timedelta(0))
         deb.update("far", now, timedelta(0), timedelta(0))
         self.assertEqual(deb.far_for(now + timedelta(hours=2)), timedelta(hours=2))
+
+
+class RoomPresenceTest(unittest.TestCase):
+    """The presence of the people (or switches) a room is used by."""
+
+    def test_home_wins_then_nearby_then_far(self) -> None:
+        f = presence.raw_room_presence
+        self.assertEqual(f(["far", "home"]), "home")
+        self.assertEqual(f(["far", "nearby", None]), "nearby")
+        self.assertEqual(f(["far", None]), "far")
+
+    def test_nothing_known_is_unknown(self) -> None:
+        self.assertIsNone(presence.raw_room_presence([None, None]))
+        self.assertIsNone(presence.raw_room_presence([]))

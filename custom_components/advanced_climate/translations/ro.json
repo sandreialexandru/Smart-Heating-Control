@@ -633,13 +633,15 @@
             "temperature_sensors": "Senzori de temperatură",
             "calibration_mode": "Calibrare TRV",
             "occupancy_sensors": "Senzori de ocupare",
-            "humidity_sensor": "Senzor de umiditate"
+            "humidity_sensor": "Senzor de umiditate",
+            "room_users": "Folosită de"
           },
           "data_description": {
             "temperature_sensors": "Senzori din cameră, folosiți în locul senzorului termostatului (mai exacți când termostatul e lângă o sursă de căldură). Lasă gol ca să folosești senzorul termostatului; la relee sunt necesari, releul nu are senzor.",
             "calibration_mode": "Are nevoie de un senzor de temperatură al camerei, setat mai sus. Offset: corectează senzorul TRV-ului. Temperatură externă: scrie temperatura camerei în TRV (dacă știe). Altfel oprit.",
             "occupancy_sensors": "Senzori de mișcare / prezență din cameră: când camera e goală o vreme trece pe eco chiar dacă e cineva acasă. Rămâne gol pentru camerele care urmează doar programul.",
-            "humidity_sensor": "Doar pentru alerta de risc de mucegai: umiditatea camerei, cu temperatura de afară a casei, dă umiditatea la peretele cel mai rece. Fără el (sau fără o temperatură de afară) nu se trimite nicio alertă de mucegai."
+            "humidity_sensor": "Doar pentru alerta de risc de mucegai: umiditatea camerei, cu temperatura de afară a casei, dă umiditatea la peretele cel mai rece. Fără el (sau fără o temperatură de afară) nu se trimite nicio alertă de mucegai.",
+            "room_users": "Persoanele (sau comutatoarele și helperele pornite cât camera e folosită) pentru care se încălzește camera. Cât alții sunt acasă, dar niciunul dintre acestea, camera trece pe away (eco când unul e aproape), cu întârzierile de sosire și plecare ale casei. Gol = se încălzește pentru toți, ca restul casei."
           }
         },
         "sensors_gt": {
@@ -647,11 +649,13 @@
           "description": "Un Generic Thermostat ține temperatura după senzorul din propria configurare, așa că integrarea îl folosește tot pe acela. Pentru alt senzor, acesta se schimbă în setările Generic Thermostat-ului.",
           "data": {
             "occupancy_sensors": "Senzori de ocupare",
-            "humidity_sensor": "Senzor de umiditate"
+            "humidity_sensor": "Senzor de umiditate",
+            "room_users": "Folosită de"
           },
           "data_description": {
             "occupancy_sensors": "Senzori de mișcare / prezență din cameră: când camera e goală o vreme trece pe eco chiar dacă e cineva acasă. Rămâne gol pentru camerele care urmează doar programul.",
-            "humidity_sensor": "Doar pentru alerta de risc de mucegai: umiditatea camerei, cu temperatura de afară a casei, dă umiditatea la peretele cel mai rece. Fără el (sau fără o temperatură de afară) nu se trimite nicio alertă de mucegai."
+            "humidity_sensor": "Doar pentru alerta de risc de mucegai: umiditatea camerei, cu temperatura de afară a casei, dă umiditatea la peretele cel mai rece. Fără el (sau fără o temperatură de afară) nu se trimite nicio alertă de mucegai.",
+            "room_users": "Persoanele (sau comutatoarele și helperele pornite cât camera e folosită) pentru care se încălzește camera. Cât alții sunt acasă, dar niciunul dintre acestea, camera trece pe away (eco când unul e aproape), cu întârzierile de sosire și plecare ale casei. Gol = se încălzește pentru toți, ca restul casei."
           }
         },
         "windows": {
@@ -821,7 +825,8 @@
         "calibration_sensor_required": "Calibrarea TRV scrie temperatura camerei în TRV, deci are nevoie de un senzor de temperatură al camerei. Adaugă unul sau pune calibrarea pe Oprit.",
         "calibration_entities_required": "Alege entitățile number ale TRV-ului în care scrie calibrarea (offset-ul sau intrarea de temperatură externă), sau pune calibrarea pe Oprit în pagina anterioară.",
         "entity_is_circuit": "{entity} e releul unui circuit al casei {owner}. Nu poate fi și dispozitivul unei camere sau alt circuit.",
-        "other_heat_own_device": "Un dispozitiv al camerei nu poate fi și altă căldură a ei."
+        "other_heat_own_device": "Un dispozitiv al camerei nu poate fi și altă căldură a ei.",
+        "room_users_own_device": "Un termostat sau un releu al camerei nu poate spune cine o folosește."
       }
     },
     "scenario": {
@@ -913,7 +918,8 @@
           "schedule": "Program",
           "optimal_start": "Pornire anticipată",
           "optimal_stop": "Oprire anticipată",
-          "outdoor_cutoff": "Cald afară"
+          "outdoor_cutoff": "Cald afară",
+          "room_users": "Nimeni din cameră acasă"
         }
       },
       "target_temperature": {

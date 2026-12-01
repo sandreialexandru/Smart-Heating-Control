@@ -5,7 +5,7 @@ export const TEMPORARY_RULES = ["window_open", "other_heat", "frost_protection",
 
 // Decisions that hold until something changes: the plan keeps them.
 export const FLAT_RULES = [
-  "mode_off", "summer", "out_of_season", "pause", "presence_far", "presence_nearby",
+  "mode_off", "summer", "out_of_season", "pause", "presence_far", "presence_nearby", "room_users",
   "sensor_fallback", "outdoor_cutoff", "vacation", "house_away",
 ];
 

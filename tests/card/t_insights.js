@@ -173,3 +173,14 @@ test("next now: the button while the room follows its schedule, back to it after
   await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom" }] });
   eq(await p.evaluate(() => card.shadowRoot.querySelectorAll('[data-action="advance"]').length), 0, "not without it");
 });
+
+test("used by: the reason and the people in the details", async (p) => {
+  const rooms = [{ id: "r1", name: "Office", state: "room_users", reasonKey: "room_users_away", target: 12, devices: [["person.ioana", "user"]] }];
+  const extra = [["person.ioana", "not_home", { friendly_name: "Ioana" }]];
+  await mount(p, {}, { rooms, extra });
+  ok(/Nobody who uses the room is home/.test(await p.evaluate(() => card.shadowRoot.innerHTML)), "reason");
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-key="details-r1"]').click());
+  await p.waitForTimeout(150);
+  const row = await p.evaluate(() => { const r = [...card.shadowRoot.querySelectorAll(".dev")].find((x) => /Ioana/.test(x.textContent)); return r && [r.querySelector("ha-icon").getAttribute("icon"), r.querySelector("small").textContent]; });
+  eq(JSON.stringify(row), JSON.stringify(["mdi:account", "Uses the room"]), "details row");
+});

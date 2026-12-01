@@ -13,6 +13,7 @@ const DEVICE_ICONS = {
   window_linked: "window-closed-variant",
   other_heat: "heat-wave",
   occupancy: "motion-sensor",
+  user: "account",
   calibration: "tune-vertical",
 };
 
@@ -245,8 +246,8 @@ export const DetailsMixin = (Base) =>
         value = parts.join(" ") || st.state;
       } else if (role === "window" || role === "window_linked") {
         value = this._t(st.state === "on" ? "dev_open" : "dev_closed");
-      } else if (role === "other_heat") {
-        // Its mode as Home Assistant says it (Heat, Off…).
+      } else if (role === "other_heat" || role === "user") {
+        // As Home Assistant says it (Heat, Off…; Home, Away, a zone; On, Off).
         value = this._label(st);
       } else if (role === "occupancy") {
         value = this._t(st.state === "on" ? "dev_present" : "dev_clear");
@@ -256,7 +257,13 @@ export const DetailsMixin = (Base) =>
         const unit = st.attributes?.unit_of_measurement || "";
         value = `${st.state}${unit ? ` ${unit}` : ""}`;
       }
-      const icon = role === "other_heat" ? this._otherHeatIcon(entityId) : DEVICE_ICONS[role] || "devices";
+      const own = st?.attributes?.icon;
+      const icon =
+        role === "other_heat"
+          ? this._otherHeatIcon(entityId)
+          : role === "user" && typeof own === "string" && own.startsWith("mdi:")
+            ? own.slice(4)
+            : DEVICE_ICONS[role] || "devices";
       return { st, name, value, bad, icon };
     }
 

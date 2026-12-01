@@ -49,6 +49,7 @@ from .const import (
     RULE_OUT_OF_SEASON,
     RULE_OVERRIDE,
     RULE_PAUSE,
+    RULE_ROOM_USERS,
     RULE_SAFETY,
     RULE_SCHEDULE,
     RULE_SENSOR_FALLBACK,
@@ -159,6 +160,9 @@ class RoomInputs:
     top_up: bool = False
     # Another device heats the room (its entity id), or None.
     other_heat: str | None = None
+    # The people the room is used by (room option *Used by*), when the house is
+    # home: home, nearby or far; None when the room has no such list.
+    room_users: str | None = None
 
 
 @dataclass(slots=True)
@@ -330,6 +334,33 @@ def base_decision(inputs: RoomInputs) -> Decision:
                 "Nobody home, someone nearby",
                 key="nearby",
             )
+    if inputs.room_users in (PRESENCE_FAR, PRESENCE_NEARBY) and inputs.schedule_preset:
+        # Others are home, but nobody the room is used by: like the house when
+        # everyone is far (away) or nearby (eco, never above the schedule).
+        if inputs.schedule_preset == PRESET_FROST:
+            return _no_profile(inputs)
+        if inputs.room_users == PRESENCE_FAR:
+            return Decision(
+                RULE_ROOM_USERS,
+                Target(KIND_PRESET, preset=PRESET_AWAY),
+                "Nobody the room is used by is home",
+                key="room_users_away",
+            )
+        if _warmer(inputs, inputs.schedule_preset, PRESET_ECO):
+            return Decision(
+                RULE_ROOM_USERS,
+                Target(KIND_PRESET, preset=PRESET_ECO),
+                "Nobody the room is used by is home, one of them is nearby",
+                key="room_users_nearby",
+            )
+        return Decision(
+            RULE_ROOM_USERS,
+            Target(KIND_PRESET, preset=inputs.schedule_preset),
+            f"Nobody the room is used by is home, one of them is nearby: "
+            f"the schedule ({inputs.schedule_preset}) is lower",
+            key="room_users_nearby_schedule",
+            params={"preset": inputs.schedule_preset},
+        )
     arriving = (
         " (vacation ends soon: preheating)"
         if inputs.vacation_preheat

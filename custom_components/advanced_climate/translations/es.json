@@ -633,13 +633,15 @@
             "temperature_sensors": "Sensores de temperatura",
             "calibration_mode": "Calibración de la válvula termostática",
             "occupancy_sensors": "Sensores de ocupación",
-            "humidity_sensor": "Sensor de humedad"
+            "humidity_sensor": "Sensor de humedad",
+            "room_users": "Usada por"
           },
           "data_description": {
             "temperature_sensors": "Sensores en la habitación, usados en lugar del sensor del termostato (más precisos cuando el termostato está junto a una fuente de calor). Déjalo vacío para usar el sensor del termostato; son necesarios para los relés, que no tienen sensor.",
             "calibration_mode": "Necesita un sensor de temperatura de la habitación arriba. Desfase: corrige el sensor de la válvula termostática. Temperatura externa: escribe la temperatura de la habitación en la válvula termostática (si lo admite). Desactivada en otro caso.",
             "occupancy_sensors": "Sensores de movimiento / presencia de la habitación: cuando la habitación está vacía durante un rato, pasa a eco aunque haya alguien en casa. Déjalo vacío para habitaciones que solo deben seguir la programación.",
-            "humidity_sensor": "Solo para la alerta de riesgo de moho: la humedad de la habitación, junto con la temperatura exterior de la casa, da la humedad en la pared más fría. Sin él (o sin temperatura exterior) no se envía ninguna alerta de moho."
+            "humidity_sensor": "Solo para la alerta de riesgo de moho: la humedad de la habitación, junto con la temperatura exterior de la casa, da la humedad en la pared más fría. Sin él (o sin temperatura exterior) no se envía ninguna alerta de moho.",
+            "room_users": "Las personas (o interruptores y ayudantes encendidos mientras se usa la habitación) para quienes se calienta la habitación. Si hay otros en casa pero ninguno de estos, la habitación pasa a ausente (eco si uno está cerca), con los retrasos de llegada y salida de la casa. Vacío para calentarla para todos, como el resto de la casa."
           }
         },
         "sensors_gt": {
@@ -647,11 +649,13 @@
           "description": "Un Generic Thermostat mantiene la temperatura con el sensor de su propia configuración, así que la integración también usa ese. Para usar otro sensor, cámbialo en los ajustes del Generic Thermostat.",
           "data": {
             "occupancy_sensors": "Sensores de ocupación",
-            "humidity_sensor": "Sensor de humedad"
+            "humidity_sensor": "Sensor de humedad",
+            "room_users": "Usada por"
           },
           "data_description": {
             "occupancy_sensors": "Sensores de movimiento / presencia de la habitación: cuando la habitación está vacía durante un rato, pasa a eco aunque haya alguien en casa. Déjalo vacío para habitaciones que solo deben seguir la programación.",
-            "humidity_sensor": "Solo para la alerta de riesgo de moho: la humedad de la habitación, junto con la temperatura exterior de la casa, da la humedad en la pared más fría. Sin él (o sin temperatura exterior) no se envía ninguna alerta de moho."
+            "humidity_sensor": "Solo para la alerta de riesgo de moho: la humedad de la habitación, junto con la temperatura exterior de la casa, da la humedad en la pared más fría. Sin él (o sin temperatura exterior) no se envía ninguna alerta de moho.",
+            "room_users": "Las personas (o interruptores y ayudantes encendidos mientras se usa la habitación) para quienes se calienta la habitación. Si hay otros en casa pero ninguno de estos, la habitación pasa a ausente (eco si uno está cerca), con los retrasos de llegada y salida de la casa. Vacío para calentarla para todos, como el resto de la casa."
           }
         },
         "windows": {
@@ -821,7 +825,8 @@
         "calibration_sensor_required": "La calibración de la válvula termostática escribe la temperatura de la habitación en la válvula, así que necesita un sensor de temperatura de la habitación. Añade uno o pon la calibración en Desactivada.",
         "calibration_entities_required": "Elige las entidades numéricas de la válvula termostática en las que escribe la calibración (el desfase o la entrada de temperatura externa), o pon la calibración en Desactivada en la página anterior.",
         "entity_is_circuit": "{entity} es un relé de circuito de {owner}. No puede ser también un dispositivo de una habitación ni de otro circuito.",
-        "other_heat_own_device": "Un aparato de esta habitación no puede ser también su otro calor."
+        "other_heat_own_device": "Un aparato de esta habitación no puede ser también su otro calor.",
+        "room_users_own_device": "Un termostato o relé de la habitación no puede decir quién la usa."
       }
     },
     "scenario": {
@@ -913,7 +918,8 @@
           "schedule": "Programación",
           "optimal_start": "Arranque óptimo",
           "optimal_stop": "Parada óptima",
-          "outdoor_cutoff": "Calor exterior"
+          "outdoor_cutoff": "Calor exterior",
+          "room_users": "Nadie de la habitación en casa"
         }
       },
       "target_temperature": {

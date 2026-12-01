@@ -633,13 +633,15 @@
             "temperature_sensors": "Temperatuursensoren",
             "calibration_mode": "Kalibratie van de radiatorkranen",
             "occupancy_sensors": "Bezettingssensoren",
-            "humidity_sensor": "Vochtigheidssensor"
+            "humidity_sensor": "Vochtigheidssensor",
+            "room_users": "Gebruikt door"
           },
           "data_description": {
             "temperature_sensors": "Sensoren in de kamer, gebruikt in plaats van de sensor van de thermostaat (nauwkeuriger als de thermostaat naast een warmtebron zit). Laat leeg om de sensor van de thermostaat te gebruiken; nodig voor relais, want die hebben geen sensor.",
             "calibration_mode": "Heeft hierboven een temperatuursensor van de kamer nodig. Offset: corrigeert de sensor van de radiatorkraan. Externe temperatuur: schrijft de kamertemperatuur in de radiatorkraan (als die dat ondersteunt). Anders uit.",
             "occupancy_sensors": "Bewegings- / aanwezigheidssensoren van de kamer: is de kamer een tijdje leeg, dan gaat hij naar eco, ook als er iemand thuis is. Laat leeg voor kamers die alleen het schema moeten volgen.",
-            "humidity_sensor": "Alleen voor de schimmelmelding: de vochtigheid van de kamer geeft samen met de buitentemperatuur van het huis de vochtigheid bij de koudste muur. Zonder deze sensor (of zonder buitentemperatuur) komt er geen schimmelmelding."
+            "humidity_sensor": "Alleen voor de schimmelmelding: de vochtigheid van de kamer geeft samen met de buitentemperatuur van het huis de vochtigheid bij de koudste muur. Zonder deze sensor (of zonder buitentemperatuur) komt er geen schimmelmelding.",
+            "room_users": "Personen (of schakelaars en helpers die aan staan zolang de ruimte gebruikt wordt) voor wie de ruimte verwarmd wordt. Zijn anderen thuis maar geen van hen, dan gaat de ruimte naar afwezig (eco als één in de buurt is), met de aankomst- en vertrekvertraging van het huis. Leeg laten om voor iedereen te verwarmen, zoals de rest van het huis."
           }
         },
         "sensors_gt": {
@@ -647,11 +649,13 @@
           "description": "Een Generic Thermostat regelt op de sensor uit zijn eigen configuratie, dus de integratie gebruikt die ook. Wil je een andere sensor, verander die dan in de instellingen van de Generic Thermostat.",
           "data": {
             "occupancy_sensors": "Bezettingssensoren",
-            "humidity_sensor": "Vochtigheidssensor"
+            "humidity_sensor": "Vochtigheidssensor",
+            "room_users": "Gebruikt door"
           },
           "data_description": {
             "occupancy_sensors": "Bewegings- / aanwezigheidssensoren van de kamer: is de kamer een tijdje leeg, dan gaat hij naar eco, ook als er iemand thuis is. Laat leeg voor kamers die alleen het schema moeten volgen.",
-            "humidity_sensor": "Alleen voor de schimmelmelding: de vochtigheid van de kamer geeft samen met de buitentemperatuur van het huis de vochtigheid bij de koudste muur. Zonder deze sensor (of zonder buitentemperatuur) komt er geen schimmelmelding."
+            "humidity_sensor": "Alleen voor de schimmelmelding: de vochtigheid van de kamer geeft samen met de buitentemperatuur van het huis de vochtigheid bij de koudste muur. Zonder deze sensor (of zonder buitentemperatuur) komt er geen schimmelmelding.",
+            "room_users": "Personen (of schakelaars en helpers die aan staan zolang de ruimte gebruikt wordt) voor wie de ruimte verwarmd wordt. Zijn anderen thuis maar geen van hen, dan gaat de ruimte naar afwezig (eco als één in de buurt is), met de aankomst- en vertrekvertraging van het huis. Leeg laten om voor iedereen te verwarmen, zoals de rest van het huis."
           }
         },
         "windows": {
@@ -821,7 +825,8 @@
         "calibration_sensor_required": "De kalibratie schrijft de kamertemperatuur in de radiatorkraan en heeft dus een temperatuursensor in de kamer nodig. Voeg er een toe, of zet de kalibratie op Uit.",
         "calibration_entities_required": "Kies de number-entiteiten van de radiatorkraan waarin de kalibratie schrijft (de offset of de externe temperatuur), of zet de kalibratie op de vorige pagina op Uit.",
         "entity_is_circuit": "{entity} is een circuitrelais van {owner}. Het kan niet ook een apparaat van een kamer of een ander circuit zijn.",
-        "other_heat_own_device": "Een apparaat van deze kamer kan niet ook haar andere warmte zijn."
+        "other_heat_own_device": "Een apparaat van deze kamer kan niet ook haar andere warmte zijn.",
+        "room_users_own_device": "Een thermostaat of relais van de ruimte kan niet zeggen wie haar gebruikt."
       }
     },
     "scenario": {
@@ -913,7 +918,8 @@
           "schedule": "Schema",
           "optimal_start": "Optimale start",
           "optimal_stop": "Optimale stop",
-          "outdoor_cutoff": "Warm buiten"
+          "outdoor_cutoff": "Warm buiten",
+          "room_users": "Niemand van de ruimte thuis"
         }
       },
       "target_temperature": {

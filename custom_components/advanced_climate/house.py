@@ -15,6 +15,7 @@ from homeassistant.const import (
     EVENT_HOMEASSISTANT_STARTED,
     SERVICE_TURN_OFF,
     SERVICE_TURN_ON,
+    STATE_OFF,
     STATE_ON,
 )
 from homeassistant.core import (
@@ -88,6 +89,7 @@ from .const import (
     CONF_PV_THRESHOLD,
     CONF_REEVAL_MINUTES,
     CONF_ROOM_DIFF_ALERT,
+    CONF_ROOM_USERS,
     CONF_SEASON_DAYS,
     CONF_SEASON_END,
     CONF_SEASON_MODE,
@@ -236,6 +238,9 @@ class House:
 
         # Runtime state
         self.person_classes: dict[str, str | None] = {}
+        # The people and switches the rooms are used by (room option *Used by*):
+        # home / nearby / far, kept when unknown.
+        self.user_classes: dict[str, str | None] = {}
         self.arriving = False
         # End of the current calendar event (its level holds until then).
         self.calendar_end: datetime | None = None
@@ -637,6 +642,44 @@ class House:
             )
         return zones
 
+    def _update_user_classes(
+        self, classes: dict[str, str | None], nearby: list[ZoneInfo], zones: list[ZoneInfo]
+    ) -> None:
+        """Home / nearby / far of what the rooms are used by.
+
+        A person (or device tracker) by the zones, like the people of the house;
+        a switch, helper or binary sensor: on is home, off is far. Unknown keeps
+        what was known.
+        """
+        geometric = bool(self.options[CONF_NEARBY_GEOMETRIC])
+        result: dict[str, str | None] = {}
+        for room in self.rooms.values():
+            for entity_id in as_list(room.config.get(CONF_ROOM_USERS)):
+                if entity_id in result:
+                    continue
+                state = self.hass.states.get(entity_id)
+                value: str | None
+                if entity_id in classes:
+                    value = classes[entity_id]
+                elif entity_id.split(".", 1)[0] in ("person", "device_tracker"):
+                    info = PersonInfo(
+                        entity_id,
+                        state.state if state else None,
+                        float_attr(state, "latitude"),
+                        float_attr(state, "longitude"),
+                    )
+                    value = classify_person(info, nearby, zones, geometric)
+                elif state is not None and state.state in (STATE_ON, "home"):
+                    value = PRESENCE_HOME
+                elif state is not None and state.state in (STATE_OFF, "not_home"):
+                    value = PRESENCE_FAR
+                else:
+                    value = None
+                if value is None:
+                    value = self.user_classes.get(entity_id)
+                result[entity_id] = value
+        self.user_classes = result
+
     def _update_presence(self, now: datetime) -> None:
         """Classify the people, debounce the house presence and detect who is coming home."""
         opts = self.options
@@ -658,6 +701,7 @@ class House:
                 result = self.person_classes.get(entity_id)
             classes[entity_id] = result
         self.person_classes = classes
+        self._update_user_classes(classes, nearby, zones)
 
         sensors_home = any(
             (st := self.hass.states.get(eid)) is not None and st.state in (STATE_ON, "home")

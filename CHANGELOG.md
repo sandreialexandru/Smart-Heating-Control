@@ -9,6 +9,11 @@ GitHub releases.
 
 ### New
 
+- 🎨 **Colours from the theme**: the colours with a meaning in the card and the
+  panel (heat, the levels, nearby and guests, warnings) can be changed by a Home
+  Assistant theme, with the `shc-*` variables of `docs/shc-theme.yaml`. Without
+  them nothing changes.
+
 - 🔥 **Plain radiators without valves**: a *Switch (relay)* room may have no
   relay when it heats from the heat source of the house. It starts the boiler by
   its sensor and heats whenever the boiler runs, also for other rooms, so its

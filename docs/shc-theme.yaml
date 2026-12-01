@@ -1,0 +1,40 @@
+# Colours of the Smart Heating Control card and panel, for a Home Assistant theme.
+#
+# The card and the panel already follow your theme (text, lines, backgrounds,
+# accent, light / dark). These variables change the colours that have a meaning:
+# heat, the levels, nearby / guests, warnings. Copy the ones you want into a theme
+# of yours (the themes: of configuration.yaml), change the values, reload the
+# themes (Developer tools > Actions > frontend.reload_themes) and pick the theme. A variable left out keeps the value
+# shown here, which is the default.
+#
+# Any CSS colour works: #d9480f, rgb(217, 72, 15), var(--red-color) ...
+# Keep heat and the warnings easy to tell apart from the levels.
+# Guide: docs/guide/10-card.md#colours
+#
+# Example: a theme named "My theme" with an orange accent and a red heat.
+
+My theme:
+  # The accent: the chosen buttons, the links (default: the primary colour of the theme).
+  shc-accent-color: "var(--primary-color)"
+  # Heat: the ring, the flame and the heating bars while a room heats.
+  shc-heat-color: "#d9480f"
+  # Warnings (e.g. a device in trouble, a humidity risk) and errors.
+  shc-warning-color: "#c98a12"
+  shc-error-color: "var(--error-color, #db4437)"
+  # Good news (e.g. a preheat on time, a day that needed less energy).
+  shc-ok-color: "#2f9e44"
+  # Nearby people, guests and the switches that are on.
+  shc-teal-color: "#2f9e8f"
+  # The vacation of the house (its section).
+  shc-blue-color: "#4a78b5"
+  # The outdoor temperature, and the sun and the solar power in the charts.
+  shc-outdoor-color: "#7d8ea8"
+  shc-sun-color: "#ffc61a"
+  # The levels: the arc, the chart, the schedule, the week, the dots of the levels.
+  shc-level-comfort: "#c2255c"
+  shc-level-home: "#f2a900"
+  shc-level-activity: "#74b816"
+  shc-level-eco: "#2f9e8f"
+  shc-level-sleep: "#5f6fd1"
+  shc-level-away: "#8a96a3"
+  shc-level-frost: "#74a9cf"

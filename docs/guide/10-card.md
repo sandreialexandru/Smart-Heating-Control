@@ -316,6 +316,35 @@ device), until when, *applies after: …* or *returns after: …*.
 Almost every value, state or badge opens the entity's more-info dialog when
 tapped.
 
+## Colours
+
+The card and the [panel](13-panel.md) follow the Home Assistant theme: text,
+lines, backgrounds, the accent and light or dark. The colours that have a
+meaning (heat, the levels, nearby and guests, warnings) have their own defaults,
+and a theme can change them with the `shc-*` variables listed, with their
+defaults, in [shc-theme.yaml](../shc-theme.yaml):
+
+- `shc-heat-color`: the ring, the flame and the heating bars while a room heats;
+- `shc-level-comfort`, `shc-level-home`, `shc-level-activity`, `shc-level-eco`,
+  `shc-level-sleep`, `shc-level-away`, `shc-level-frost`: the levels, on the arc,
+  the chart, the schedule and the week;
+- `shc-accent-color`: the chosen buttons (the accent of the theme by default);
+- `shc-teal-color`, `shc-blue-color`, `shc-warning-color`, `shc-error-color`,
+  `shc-ok-color`, `shc-outdoor-color`, `shc-sun-color`: nearby and guests, the
+  vacation, warnings, errors, good news, the outdoor temperature and the sun.
+
+Copy the ones to change into a theme of yours (the `themes:` of
+`configuration.yaml`), set the values (any CSS colour) and reload the themes; the
+others keep their defaults. Nothing changes without a theme that sets them.
+
+**Example.** Heat in red and the home level in orange:
+
+```yaml
+My theme:
+  shc-heat-color: "#e03131"
+  shc-level-home: "#f08c00"
+```
+
 ## Motion
 
 Only what changes moves: a new temperature or target moves the arc, the ring

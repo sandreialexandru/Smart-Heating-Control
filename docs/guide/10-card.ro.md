@@ -313,6 +313,36 @@ dispozitiv), până când, *se aplică după: …* sau *revine după: …*.
 Aproape orice valoare, stare sau insignă deschide la atingere fereastra cu
 detaliile entității.
 
+## Culorile
+
+Cardul și [panoul](13-panou.ro.md) urmează tema Home Assistant: textul,
+liniile, fundalurile, accentul și modul luminos sau întunecat. Culorile care au
+un sens (căldura, nivelurile, aproape și oaspeții, avertizările) au valori
+implicite proprii, iar o temă le poate schimba cu variabilele `shc-*` din
+[shc-theme.yaml](../shc-theme.yaml), unde apar cu valorile implicite:
+
+- `shc-heat-color`: inelul, flacăra și barele de încălzire cât camera se încălzește;
+- `shc-level-comfort`, `shc-level-home`, `shc-level-activity`, `shc-level-eco`,
+  `shc-level-sleep`, `shc-level-away`, `shc-level-frost`: nivelurile, pe arc, în
+  grafic, în program și în săptămână;
+- `shc-accent-color`: butoanele alese (implicit accentul temei);
+- `shc-teal-color`, `shc-blue-color`, `shc-warning-color`, `shc-error-color`,
+  `shc-ok-color`, `shc-outdoor-color`, `shc-sun-color`: aproape și oaspeții,
+  vacanța, avertizările, erorile, veștile bune, temperatura de afară și soarele.
+
+Cele de schimbat se copiază într-o temă proprie (`themes:` din
+`configuration.yaml`), cu valorile dorite (orice culoare CSS), apoi se reîncarcă
+temele; celelalte rămân la valorile implicite. Fără o temă care le setează nu se
+schimbă nimic.
+
+**Exemplu.** Căldura în roșu și nivelul acasă în portocaliu:
+
+```yaml
+Tema mea:
+  shc-heat-color: "#e03131"
+  shc-level-home: "#f08c00"
+```
+
 ## Mișcarea
 
 Se mișcă doar ce se schimbă: o temperatură sau o țintă nouă mută arcul, cercul

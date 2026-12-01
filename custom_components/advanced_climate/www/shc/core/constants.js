@@ -29,13 +29,13 @@ export const ALERT_ERRORS = [
 // From warm to cold, by what each level is for; none of them the colour of the
 // heat (the flame, --ac-hot) nor of the alerts (amber, red).
 export const PRESET_COLORS = {
-  comfort: "#c2255c",
-  home: "#f2a900",
-  activity: "#74b816",
-  eco: "#2f9e8f",
-  sleep: "#5f6fd1",
-  away: "#8a96a3",
-  frost: "#74a9cf",
+  comfort: "var(--shc-level-comfort, #c2255c)",
+  home: "var(--shc-level-home, #f2a900)",
+  activity: "var(--shc-level-activity, #74b816)",
+  eco: "var(--shc-level-eco, #2f9e8f)",
+  sleep: "var(--shc-level-sleep, #5f6fd1)",
+  away: "var(--shc-level-away, #8a96a3)",
+  frost: "var(--shc-level-frost, #74a9cf)",
 };
 
 export const DEFAULTS = {

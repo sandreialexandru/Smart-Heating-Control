@@ -64,7 +64,7 @@ export const GaugeMixin = (Base) =>
         mark = `<g class="gtarget${open ? " next" : ""}"><title>${esc(`${this._t("target_tag")} ${this._temp(tgt)}`)}</title><line ${xy} class="gcut" stroke-width="${(
           w +
           2 * cut
-        ).toFixed(1)}"></line><line ${xy} stroke="${color}" stroke-width="${w.toFixed(1)}"></line>${
+        ).toFixed(1)}"></line><line ${xy} style="stroke:${color}" stroke-width="${w.toFixed(1)}"></line>${
           open ? `<line ${xy} class="gcut" stroke-width="${(w / 3).toFixed(1)}"></line>` : ""
         }</g>`;
       }

@@ -78,7 +78,7 @@ jobs:
           PYTHON: ${{ inputs.python }}
           CARD: ${{ inputs.card }}
         run: |
-          card_shards=12
+          card_shards=25
           python=true
           card=true
           case "$EVENT" in

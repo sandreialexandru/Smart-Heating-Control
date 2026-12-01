@@ -114,6 +114,10 @@ class RuleOrderTest(unittest.TestCase):
         self.check(
             const.RULE_WINDOW, "temperature", temperature=7.0, window_open=True, device_min=7.04
         )
+        # The tolerance of 0.05 itself still counts as at the minimum.
+        self.check(
+            const.RULE_WINDOW, "temperature", temperature=7.0, window_open=True, device_min=7.05
+        )
         self.check(const.RULE_WINDOW, "off", window_open=True, device_min=7.06)
         # A device without off: held at its minimum (frost protection is sent).
         self.check(
@@ -959,6 +963,14 @@ class OtherHeatTest(unittest.TestCase):
         self.assertEqual(
             self.decide(device_min=16.0, supports_off=False).target.kind, "temperature"
         )
+
+    def test_frost_protection_at_the_minimum_of_the_device(self) -> None:
+        """At the minimum (within its tolerance of 0.05) or above it: frost protection."""
+        for minimum in (7.0, 7.04, 7.05):
+            d = self.decide(device_min=minimum)
+            self.assertEqual(d.target.kind, "temperature", minimum)
+            self.assertEqual(d.target.temperature, 7.0, minimum)
+        self.assertEqual(self.decide(device_min=7.06).target.kind, "off")
 
     def test_postpones_the_valve_exercise(self) -> None:
         self.assertEqual(self.decide(valve_exercise=True).rule, const.RULE_OTHER_HEAT)

@@ -525,7 +525,7 @@
           },
           "data_description": {
             "climates": "Los termostatos de esta habitación. Si hay varios termostatos en una habitación, todos reciben el mismo comando.",
-            "switches": "Los relés que calientan esta habitación.",
+            "switches": "Los relés que calientan esta habitación. Vacío, con Se calienta con la fuente de calor de la casa activado: radiadores simples sin válvulas, que calientan siempre que funciona la caldera; la habitación arranca la caldera por su sensor de temperatura.",
             "command_mode": "Temperatura: la integración envía la temperatura de cada nivel (la mayoría de las válvulas termostáticas); una válvula termostática en auto (su propia programación) se pone en modo calor. Preajuste: cada nivel usa un preajuste del termostato, con la temperatura del termostato. Encendido / apagado: el termostato solo se enciende y se apaga, y la integración mantiene la temperatura.",
             "trv_boost": "Mientras la habitación pide calor, las válvulas termostáticas reciben la Temperatura durante la calefacción (por defecto, la temperatura máxima de la casa), así que siguen abiertas hasta que la habitación está caliente; el resto del tiempo reciben el objetivo. La demanda de calor viene entonces del sensor de la habitación, con la histéresis. Necesita un sensor de temperatura en la habitación. Solo con el comando Temperatura.",
             "use_house_source": "Activado: el calor de la habitación viene de la fuente de calor de la casa (radiadores conectados a la caldera): enciende la caldera cuando pide calor (salvo que se convierta en habitación secundaria en el paso siguiente) y solo calienta mientras funciona la caldera. Desactivado: la habitación tiene su propio calor (calefactor eléctrico, bomba de calor, aire acondicionado): no enciende la caldera y calienta mientras funciona su propio dispositivo."
@@ -826,7 +826,8 @@
         "calibration_entities_required": "Elige las entidades numéricas de la válvula termostática en las que escribe la calibración (el desfase o la entrada de temperatura externa), o pon la calibración en Desactivada en la página anterior.",
         "entity_is_circuit": "{entity} es un relé de circuito de {owner}. No puede ser también un dispositivo de una habitación ni de otro circuito.",
         "other_heat_own_device": "Un aparato de esta habitación no puede ser también su otro calor.",
-        "room_users_own_device": "Un termostato o relé de la habitación no puede decir quién la usa."
+        "room_users_own_device": "Un termostato o relé de la habitación no puede decir quién la usa.",
+        "no_relay_needs_source": "Sin relé la habitación necesita la fuente de calor de la casa: sus radiadores calientan con la caldera."
       }
     },
     "scenario": {

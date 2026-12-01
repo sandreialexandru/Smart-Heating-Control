@@ -18,6 +18,7 @@ heating are skipped.
 | A **smart thermostat** with its own presets | Other thermostats / TRVs | *Preset* |
 | A thermostat you only want to turn on / off | Other thermostats / TRVs | *On / off (hvac mode)* |
 | A **relay** (smart plug, Shelly / Sonoff relay, `input_boolean`) that turns a heater or boiler on directly | Switch (relay) | – (the integration switches it itself) |
+| **Plain radiators** without valves on the boiler of the house (no TRV, no relay), and a temperature sensor | Switch (relay), with no relay | – (the room starts the boiler by its sensor) |
 
 ## Step 1: Room
 
@@ -32,7 +33,7 @@ heating are skipped.
 | Field | What to do |
 | --- | --- |
 | **Thermostats** | The thermostats of the room (for Generic Thermostat and other thermostats / TRVs). Several thermostats in one room all get the same command, e.g. two TRVs on two radiators of the living room. |
-| **Switches (relays)** | The relays that heat the room (only for *Switch*). |
+| **Switches (relays)** | The relays that heat the room (only for *Switch*). Empty, with *Heats from the heat source of the house* on: plain radiators without valves, see below. |
 | **Command** | Only for other thermostats / TRVs, see below. |
 | **Heat by the room sensor** | Only for other thermostats / TRVs with the *Temperature* command (otherwise *Heating by the room sensor works only with the Temperature command*), see step 3. Not the same as *Heat by the room sensors* of the whole-house zone, which does the same for a thermostat that heats the whole home. |
 | **Heats from the heat source of the house** | Only when the house has a *Heat source* (on by default). On: the room's radiators are on the boiler; the room starts the boiler when it asks for heat and heats only while the boiler runs. Off: the room has its own heat (electric heater, heat pump, air conditioner); it does not start the boiler, does not count for *Rooms needed* and heats while its own device runs. |
@@ -40,7 +41,27 @@ heating are skipped.
 | **Top up while the boiler runs** | Same step; only for TRVs or relays (not a Generic Thermostat). Off by default. While the boiler runs for other rooms, the room heats up to its target when it is only a little below it (inside its hysteresis), so the boiler starts less often. See [chapter 8](08-heat-source-and-energy.md). |
 | **Circuit** | Only when the house has *Circuit relays*, on the same step (without a heat source, on its own step after the devices). The heating circuit of the room (its pump or zone valve relay). Empty: the room has no circuit. See [chapter 8](08-heat-source-and-energy.md#heating-circuits). |
 
-At least one device must be picked (otherwise *Select at least one device*).
+At least one device must be picked (otherwise *Select at least one device*),
+except for plain radiators.
+
+**Plain radiators without valves.** Radiators with no TRV and no relay, on the
+boiler of the house, with a temperature sensor in the room (often the living
+room next to TRV rooms). Pick *Switch (relay)*, leave *Switches* empty and keep
+*Heats from the heat source of the house* on. The room then:
+
+- asks for heat by its sensor, with the hysteresis and the *On / off control*
+  settings, as a relay room, and starts the boiler (unless it is a secondary
+  room), opening its circuit if it has one;
+- heats whenever the boiler runs (and its circuit is open), also for other
+  rooms: its learning and heating time count all of it;
+- cannot stop the heat while the boiler runs for other rooms, so it may go above
+  its target; with a window open the boiler is not started for it, but its
+  radiators still heat if the boiler runs for another room;
+- is not topped up, kept open or exercised: it has nothing to command.
+
+Without a heat source in the house, or with *Heats from the heat source of the
+house* off, a relay is needed (*Without a relay the room needs the heat source
+of the house*). A temperature sensor is needed on the *Sensors* step.
 
 **A device is controlled by one room only.** The form refuses a thermostat or a
 relay that another room already controls (in any house), the heat source of a

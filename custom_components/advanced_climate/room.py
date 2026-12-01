@@ -1490,6 +1490,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         return (
             bool(self.config.get(CONF_TOP_UP))
             and self.source in (SOURCE_CLIMATE, SOURCE_SWITCH)
+            and not self.follows_source  # it heats anyway while the source runs
             and self.uses_house_source
             and bool(self.house.options.get(CONF_BOILER_ENTITY))
         )
@@ -1534,6 +1535,13 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             self._top_up_reached = True
         elif current <= target - float(self.config[CONF_HYSTERESIS]):
             self._top_up_reached = False
+
+    @property
+    def follows_source(self) -> bool:
+        """A relay room without a relay: plain radiators on the heat source of the
+        house. It asks for heat by its sensor (a relay of its own, but virtual) and
+        heats whenever the heat source runs, for it or for other rooms."""
+        return self.source == SOURCE_SWITCH and not self.switches and self.uses_house_source
 
     @property
     def can_keep_open(self) -> bool:
@@ -1807,6 +1815,10 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         configured = configured and self.uses_house_source
         self.source_unknown = configured and source_on is None
         heating = demand and (not configured or bool(source_on))
+        if self.follows_source:
+            # Plain radiators: they heat whenever the heat source runs, also for
+            # other rooms (the room cannot stop them).
+            heating = configured and bool(source_on)
         # On a circuit: only while its relay is on too (the pump or valve).
         if heating and self.circuit is not None:
             heating = self.house.circuit_on(self.circuit) is True

@@ -9,6 +9,11 @@ GitHub releases.
 
 ### New
 
+- 🔥 **Plain radiators without valves**: a *Switch (relay)* room may have no
+  relay when it heats from the heat source of the house. It starts the boiler by
+  its sensor and heats whenever the boiler runs, also for other rooms, so its
+  learning and heating time follow the real heat (#60).
+
 - 👥 **Who uses a room** (room option *Used by*): persons, or switches and
   helpers (guests, a winter garden) the room is heated for. While others are
   home but none of them is, the room goes to `away` (`eco` when one is nearby),

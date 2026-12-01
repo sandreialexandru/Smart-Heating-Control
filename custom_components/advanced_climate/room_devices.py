@@ -1170,6 +1170,9 @@ class RoomDevices:
         change of its state (also a person's) or the verification delay ends:
         its older state read back is not the room's (#44).
         """
+        if self.follows_source:
+            # No relay: the room's own (virtual) relay, as last decided.
+            return bool(self._relay_on)
         now = dt_util.utcnow()
         found: list[bool] = []
         for entity_id in self.switches if self.source == SOURCE_SWITCH else self.climates:

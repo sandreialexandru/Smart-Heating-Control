@@ -18,6 +18,7 @@ de încălzire sunt săriți.
 | Un **termostat smart** cu preseturi proprii | Alte termostate / TRV-uri | *Preset* |
 | Un termostat care doar trebuie pornit / oprit | Alte termostate / TRV-uri | *Pornit / oprit (hvac mode)* |
 | Un **releu** (priză smart, releu Shelly / Sonoff, `input_boolean`) care pornește direct un radiator sau o centrală | Comutator (releu) | – (integrarea îl pornește și îl oprește singură) |
+| **Calorifere simple** fără robinete pe centrala casei (fără TRV, fără releu), și un senzor de temperatură | Comutator (releu), fără releu | – (camera pornește centrala după senzorul ei) |
 
 ## Pasul 1: Cameră
 
@@ -32,7 +33,7 @@ de încălzire sunt săriți.
 | Câmp | Ce se completează |
 | --- | --- |
 | **Termostate** | Termostatele camerei (pentru Generic Thermostat și pentru alte termostate / TRV-uri). Mai multe termostate în aceeași cameră primesc toate aceeași comandă, de exemplu două TRV-uri pe două calorifere din sufragerie. |
-| **Comutatoare (relee)** | Releele care încălzesc camera (doar pentru *Comutator*). |
+| **Comutatoare (relee)** | Releele care încălzesc camera (doar pentru *Comutator*). Gol, cu *Se încălzește de la sursa de căldură a casei* pornit: calorifere simple fără robinete, vezi mai jos. |
 | **Comandă** | Doar pentru alte termostate / TRV-uri, mai jos. |
 | **Încălzește după senzorul camerei** | Doar pentru alte termostate / TRV-uri cu comanda *Temperatură* (altfel apare *Încălzirea după senzorul camerei merge doar cu comanda Temperatură*), detalii la pasul 3. Nu e același lucru cu *Încălzește după senzorii camerelor* de la zona pentru toată casa, care face același lucru pentru un termostat ce încălzește toată casa. |
 | **Se încălzește de la sursa de căldură a casei** | Doar când casa are o *Sursă de căldură* (implicit pornit). Pornit: caloriferele camerei sunt pe centrală; camera pornește centrala când cere căldură și încălzește doar cât merge centrala. Oprit: camera are încălzirea ei (radiator electric, pompă de căldură, aer condiționat); nu pornește centrala, nu contează la *Camere necesare* și încălzește cât merge propriul dispozitiv. |
@@ -41,7 +42,26 @@ de încălzire sunt săriți.
 | **Circuit** | Doar când casa are *Releele circuitelor*, la același pas (fără sursă de căldură, pe un pas al lui după dispozitive). Circuitul de încălzire al camerei (releul pompei sau al ventilului de zonă). Gol: camera nu are circuit. Vezi [capitolul 8](08-sursa-si-energie.ro.md#circuite-de-încălzire). |
 
 Trebuie ales cel puțin un dispozitiv (altfel apare *Alege cel puțin un
-dispozitiv*).
+dispozitiv*), cu excepția caloriferelor simple.
+
+**Calorifere simple fără robinete.** Calorifere fără TRV și fără releu, pe
+centrala casei, cu un senzor de temperatură în cameră (deseori livingul, lângă
+camere cu TRV). Se alege *Comutator (releu)*, *Comutatoare* rămâne gol și *Se
+încălzește de la sursa de căldură a casei* rămâne pornit. Camera atunci:
+
+- cere căldură după senzorul ei, cu histerezisul și setările *Comandă pornit /
+  oprit*, ca o cameră cu releu, și pornește centrala (dacă nu e cameră
+  secundară), deschizând circuitul ei, dacă are;
+- se încălzește ori de câte ori merge centrala (și circuitul ei e deschis), și
+  pentru alte camere: învățarea și timpul de încălzire le iau pe toate în calcul;
+- nu poate opri căldura cât centrala merge pentru alte camere, deci poate trece
+  peste țintă; cu fereastra deschisă centrala nu pornește pentru ea, dar
+  caloriferele ei tot încălzesc dacă centrala merge pentru altă cameră;
+- nu e completată, ținută deschisă sau exersată: nu are ce comanda.
+
+Fără sursă de căldură în casă, sau cu *Se încălzește de la sursa de căldură a
+casei* oprit, e nevoie de un releu (*Fără releu, camera are nevoie de sursa de
+căldură a casei*). La pasul *Senzori* e nevoie de un senzor de temperatură.
 
 **Un dispozitiv e comandat de o singură cameră.** Formularul refuză un termostat
 sau un releu pe care îl comandă deja altă cameră (din orice casă), sursa de

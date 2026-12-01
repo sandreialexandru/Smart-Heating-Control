@@ -191,3 +191,12 @@ test("schedule gap: the alert names the coming dates", async (p) => {
   const text = await p.evaluate(() => card._alertText({ code: "schedule_gap", params: { days: ["mon"], dates: ["2026-12-14"] } }));
   ok(/Monday, December 14/.test(text), text);
 });
+
+test("plain radiators: a relay room without a relay shows and opens its details", async (p) => {
+  const rooms = [{ id: "r1", name: "Living", heating: true, demand: false, devices: [["sensor.living", "temperature"]], attrs: { source: "switch" } }];
+  await mount(p, {}, { rooms });
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-key="details-r1"]').click());
+  await p.waitForTimeout(150);
+  const html = await p.evaluate(() => card.shadowRoot.innerHTML);
+  ok(/Living/.test(html) && !/undefined|NaN/.test(html), "renders");
+});

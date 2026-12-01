@@ -23,6 +23,7 @@ from .const import (
     CONF_LINKED_WINDOW_SENSORS,
     CONF_OCCUPANCY_SENSORS,
     CONF_OTHER_HEAT,
+    CONF_ROOM_USERS,
     CONF_TEMP_SENSORS,
     CONF_WINDOW_SENSORS,
     PRESETS,
@@ -117,6 +118,7 @@ class RoomStatus:
             ("window_linked", as_list(cfg.get(CONF_LINKED_WINDOW_SENSORS))),
             ("other_heat", as_list(cfg.get(CONF_OTHER_HEAT))),
             ("occupancy", as_list(cfg.get(CONF_OCCUPANCY_SENSORS))),
+            ("user", as_list(cfg.get(CONF_ROOM_USERS))),
             ("calibration", as_list(cfg.get(CONF_CALIBRATION_ENTITIES))),
         )
         seen: set[str] = set()

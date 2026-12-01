@@ -121,6 +121,7 @@ from .const import (
     CONF_QUIET_START,
     CONF_REEVAL_MINUTES,
     CONF_ROOM_DIFF_ALERT,
+    CONF_ROOM_USERS,
     CONF_SCENARIO_ROOMS,
     CONF_SCHEDULE,
     CONF_SCHEDULE_HELPER,
@@ -473,6 +474,12 @@ def _checks(options: tuple[str, ...], key: str) -> selector.SelectSelector:
             mode=selector.SelectSelectorMode.LIST,
         )
     )
+
+
+def _own_users(data: dict[str, Any], user_input: dict[str, Any]) -> bool:
+    """A relay or thermostat of the room cannot say who uses the same room."""
+    own = set(as_list(data.get(CONF_CLIMATES))) | set(as_list(data.get(CONF_SWITCHES)))
+    return bool(own & set(as_list(user_input.get(CONF_ROOM_USERS))))
 
 
 def _display_schema(v: dict[str, Any]) -> vol.Schema:
@@ -2107,12 +2114,17 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         fields[_req(CONF_OCCUPANCY_SENSORS, d, ROOM_DEFAULTS)] = _entity(
             ["binary_sensor", "input_boolean"], multiple=True
         )
+        fields[_req(CONF_ROOM_USERS, d, ROOM_DEFAULTS)] = _entity(
+            ["person", "device_tracker", "input_boolean", "switch", "binary_sensor"], multiple=True
+        )
         fields[_opt(CONF_HUMIDITY_SENSOR, d)] = _entity("sensor", device_class="humidity")
         schema = vol.Schema(fields)
         errors: dict[str, str] = {}
         placeholders: dict[str, str] = {"entity": "", "owner": ""}
         if user_input is not None:
-            if relay and not user_input.get(CONF_TEMP_SENSORS):
+            if _own_users(self._data, user_input):
+                errors[CONF_ROOM_USERS] = "room_users_own_device"
+            elif relay and not user_input.get(CONF_TEMP_SENSORS):
                 errors[CONF_TEMP_SENSORS] = "sensor_required"
             elif _boost_on(self._data) and not user_input.get(CONF_TEMP_SENSORS):
                 errors[CONF_TEMP_SENSORS] = "boost_sensor_required"
@@ -2156,13 +2168,19 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
                 _req(CONF_OCCUPANCY_SENSORS, d, ROOM_DEFAULTS): _entity(
                     ["binary_sensor", "input_boolean"], multiple=True
                 ),
+                _req(CONF_ROOM_USERS, d, ROOM_DEFAULTS): _entity(
+                    ["person", "device_tracker", "input_boolean", "switch", "binary_sensor"],
+                    multiple=True,
+                ),
                 _opt(CONF_HUMIDITY_SENSOR, d): _entity("sensor", device_class="humidity"),
             }
         )
         errors: dict[str, str] = {}
         placeholders: dict[str, str] = {"entity": "", "owner": ""}
         if user_input is not None:
-            if error := _outdoor_humidity_error(
+            if _own_users(self._data, user_input):
+                errors[CONF_ROOM_USERS] = "room_users_own_device"
+            elif error := _outdoor_humidity_error(
                 self.hass, user_input.get(CONF_HUMIDITY_SENSOR), placeholders
             ):
                 errors[CONF_HUMIDITY_SENSOR] = error

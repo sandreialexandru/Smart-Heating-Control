@@ -154,6 +154,44 @@ Prezența se numără **fără întrerupere**: un senzor de mișcare care se sti
 se potrivește mai bine un senzor de prezență (mmWave) sau unul de mișcare cu
 timp lung de stingere.
 
+## Cine folosește o cameră
+
+O cameră se poate încălzi doar pentru unele persoane: un birou pentru cel care
+lucrează acolo, o cameră de oaspeți pentru oaspeți, un dormitor pentru cei doi
+care dorm în el. Opțiunea ei **Folosită de** (setările camerei, *Senzori*) îi
+listează: persoane, sau comutatoare și helpere pornite cât camera e folosită
+(modul oaspeți al casei, un helper propriu pentru oaspeți, comutatorul unei
+grădini de iarnă).
+
+Cât casa e acasă (cineva e acasă sau modul oaspeți e pornit):
+
+- unul dintre ei acasă (sau un comutator din listă pornit): camera urmează
+  programul;
+- niciunul acasă, unul aproape (într-o zonă apropiată): `eco`, niciodată peste
+  program;
+- niciunul acasă sau aproape: `away`.
+
+Întârzierile de sosire și plecare ale casei se aplică și lor, așa că o ieșire
+scurtă nu răcește camera. Nivelul *away* e pe cameră: o cameră de oaspeți poate
+avea un away mai blând decât restul. O persoană cu starea necunoscută păstrează
+ce se știa; nimic cunoscut înseamnă acasă, ca la casă.
+
+Cât casa însăși e plecată, aproape, pe drum spre casă sau în vacanță, camera
+urmează casa, ca orice cameră. Senzorii de prezență ai casei spun că e cineva
+acasă, nu cine: pentru o astfel de cameră nu contează.
+
+**Exemplu.** Andrei și Ioana; biroul e *Folosită de* Andrei. Ioana lucrează de
+acasă cât Andrei e plecat: casa e acasă, biroul trece pe `away` până se întoarce
+el. Cu modul oaspeți pornit cât sunt amândoi plecați, un dormitor *Folosită de*
+ei doi rămâne pe `away`, iar livingul (fără listă) și o cameră de oaspeți
+*Folosită de* comutatorul modului oaspeți urmează programul.
+
+**Ce nu face.** Preîncălzirea pe drum spre casă e a casei: senzorul de proximitate
+dă distanța celei mai apropiate persoane, deci nu poate spune care vine. Camera
+cuiva care e pe drum revine la program când acea persoană e acasă. Cu senzori de
+ocupare, numărătoarea *Eco după lipsă de ocupare de* pornește din nou când unul
+dintre ei se întoarce.
+
 ## Modul plecat
 
 **Plecat** (*Away*) în selectul *Mod* al casei spune casei că nu e nimeni acasă,

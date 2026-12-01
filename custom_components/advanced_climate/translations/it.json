@@ -633,13 +633,15 @@
             "temperature_sensors": "Sensori di temperatura",
             "calibration_mode": "Calibrazione delle valvole termostatiche",
             "occupancy_sensors": "Sensori di occupazione",
-            "humidity_sensor": "Sensore di umidità"
+            "humidity_sensor": "Sensore di umidità",
+            "room_users": "Usata da"
           },
           "data_description": {
             "temperature_sensors": "Sensori nella stanza, usati al posto del sensore del termostato (più precisi se il termostato è vicino a una fonte di calore). Lascia vuoto per usare il sensore del termostato; obbligatori per i relè, che non hanno un sensore.",
             "calibration_mode": "Serve un sensore di temperatura della stanza qui sopra. Offset: corregge il sensore della valvola. Temperatura da sensore remoto: scrive la temperatura della stanza nella valvola (se lo supporta). Altrimenti spento.",
             "occupancy_sensors": "Sensori di movimento / presenza della stanza: quando la stanza resta vuota per un po' passa a eco anche se qualcuno è a casa. Lascia vuoto per le stanze che devono seguire solo il programma.",
-            "humidity_sensor": "Solo per l'avviso di rischio muffa: l'umidità della stanza, insieme alla temperatura esterna della casa, dà l'umidità sulla parete più fredda. Senza (o senza una temperatura esterna) non arriva nessun avviso di muffa."
+            "humidity_sensor": "Solo per l'avviso di rischio muffa: l'umidità della stanza, insieme alla temperatura esterna della casa, dà l'umidità sulla parete più fredda. Senza (o senza una temperatura esterna) non arriva nessun avviso di muffa.",
+            "room_users": "Le persone (o interruttori e helper accesi mentre la stanza è usata) per cui la stanza è riscaldata. Se altri sono a casa ma nessuno di questi, la stanza va in assente (eco se uno è nelle vicinanze), con i ritardi di arrivo e partenza della casa. Vuoto per riscaldarla per tutti, come il resto della casa."
           }
         },
         "sensors_gt": {
@@ -647,11 +649,13 @@
           "description": "Un Generic Thermostat regola in base al sensore della sua configurazione, quindi l'integrazione usa lo stesso. Per usarne un altro, cambialo nelle impostazioni del Generic Thermostat.",
           "data": {
             "occupancy_sensors": "Sensori di occupazione",
-            "humidity_sensor": "Sensore di umidità"
+            "humidity_sensor": "Sensore di umidità",
+            "room_users": "Usata da"
           },
           "data_description": {
             "occupancy_sensors": "Sensori di movimento / presenza della stanza: quando la stanza resta vuota per un po' passa a eco anche se qualcuno è a casa. Lascia vuoto per le stanze che devono seguire solo il programma.",
-            "humidity_sensor": "Solo per l'avviso di rischio muffa: l'umidità della stanza, insieme alla temperatura esterna della casa, dà l'umidità sulla parete più fredda. Senza (o senza una temperatura esterna) non arriva nessun avviso di muffa."
+            "humidity_sensor": "Solo per l'avviso di rischio muffa: l'umidità della stanza, insieme alla temperatura esterna della casa, dà l'umidità sulla parete più fredda. Senza (o senza una temperatura esterna) non arriva nessun avviso di muffa.",
+            "room_users": "Le persone (o interruttori e helper accesi mentre la stanza è usata) per cui la stanza è riscaldata. Se altri sono a casa ma nessuno di questi, la stanza va in assente (eco se uno è nelle vicinanze), con i ritardi di arrivo e partenza della casa. Vuoto per riscaldarla per tutti, come il resto della casa."
           }
         },
         "windows": {
@@ -821,7 +825,8 @@
         "calibration_sensor_required": "La calibrazione scrive la temperatura della stanza nella valvola termostatica, quindi serve un sensore di temperatura nella stanza. Aggiungine uno o imposta la calibrazione su Spento.",
         "calibration_entities_required": "Scegli le entità number della valvola in cui scrive la calibrazione (l'offset o la temperatura da sensore remoto), oppure imposta la calibrazione su Spento nella pagina precedente.",
         "entity_is_circuit": "{entity} è un relè di circuito di {owner}. Non può essere anche un dispositivo di una stanza o un altro circuito.",
-        "other_heat_own_device": "Un dispositivo di questa stanza non può essere anche il suo altro calore."
+        "other_heat_own_device": "Un dispositivo di questa stanza non può essere anche il suo altro calore.",
+        "room_users_own_device": "Un termostato o un relè della stanza non può dire chi la usa."
       }
     },
     "scenario": {
@@ -913,7 +918,8 @@
           "schedule": "Programma",
           "optimal_start": "Avvio ottimale",
           "optimal_stop": "Spegnimento ottimale",
-          "outdoor_cutoff": "Caldo fuori"
+          "outdoor_cutoff": "Caldo fuori",
+          "room_users": "Nessuno della stanza a casa"
         }
       },
       "target_temperature": {

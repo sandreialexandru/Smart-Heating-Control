@@ -633,13 +633,15 @@
             "temperature_sensors": "Capteurs de température",
             "calibration_mode": "Calibrage des têtes thermostatiques",
             "occupancy_sensors": "Capteurs d'occupation",
-            "humidity_sensor": "Capteur d'humidité"
+            "humidity_sensor": "Capteur d'humidité",
+            "room_users": "Utilisée par"
           },
           "data_description": {
             "temperature_sensors": "Capteurs dans la pièce, utilisés à la place du capteur du thermostat (plus précis quand le thermostat est près d'une source de chaleur). Laissez vide pour utiliser le capteur du thermostat ; obligatoire pour les relais, qui n'ont pas de capteur.",
             "calibration_mode": "Nécessite un capteur de température de la pièce ci-dessus. Décalage : corrige le capteur de la tête. Température externe : écrit la température de la pièce dans la tête (si elle le permet). Sinon désactivé.",
             "occupancy_sensors": "Capteurs de mouvement / présence de la pièce : quand la pièce reste vide un moment, elle passe en éco même si quelqu'un est à la maison. Laissez vide pour les pièces qui doivent suivre seulement le planning.",
-            "humidity_sensor": "Seulement pour l'alerte de risque de moisissure : l'humidité de la pièce, avec la température extérieure de la maison, donne l'humidité au mur le plus froid. Sans lui (ou sans température extérieure), pas d'alerte de moisissure."
+            "humidity_sensor": "Seulement pour l'alerte de risque de moisissure : l'humidité de la pièce, avec la température extérieure de la maison, donne l'humidité au mur le plus froid. Sans lui (ou sans température extérieure), pas d'alerte de moisissure.",
+            "room_users": "Les personnes (ou interrupteurs et entrées activés tant que la pièce est utilisée) pour qui la pièce est chauffée. Si d'autres sont à la maison mais aucune de celles-ci, la pièce passe en absent (éco si l'une est à proximité), avec les délais d'arrivée et de départ de la maison. Vide pour la chauffer pour tous, comme le reste de la maison."
           }
         },
         "sensors_gt": {
@@ -647,11 +649,13 @@
           "description": "Un Generic Thermostat régule d'après le capteur de sa propre configuration, l'intégration utilise donc le même. Pour en utiliser un autre, changez-le dans les réglages du Generic Thermostat.",
           "data": {
             "occupancy_sensors": "Capteurs d'occupation",
-            "humidity_sensor": "Capteur d'humidité"
+            "humidity_sensor": "Capteur d'humidité",
+            "room_users": "Utilisée par"
           },
           "data_description": {
             "occupancy_sensors": "Capteurs de mouvement / présence de la pièce : quand la pièce reste vide un moment, elle passe en éco même si quelqu'un est à la maison. Laissez vide pour les pièces qui doivent suivre seulement le planning.",
-            "humidity_sensor": "Seulement pour l'alerte de risque de moisissure : l'humidité de la pièce, avec la température extérieure de la maison, donne l'humidité au mur le plus froid. Sans lui (ou sans température extérieure), pas d'alerte de moisissure."
+            "humidity_sensor": "Seulement pour l'alerte de risque de moisissure : l'humidité de la pièce, avec la température extérieure de la maison, donne l'humidité au mur le plus froid. Sans lui (ou sans température extérieure), pas d'alerte de moisissure.",
+            "room_users": "Les personnes (ou interrupteurs et entrées activés tant que la pièce est utilisée) pour qui la pièce est chauffée. Si d'autres sont à la maison mais aucune de celles-ci, la pièce passe en absent (éco si l'une est à proximité), avec les délais d'arrivée et de départ de la maison. Vide pour la chauffer pour tous, comme le reste de la maison."
           }
         },
         "windows": {
@@ -821,7 +825,8 @@
         "calibration_sensor_required": "Le calibrage écrit la température de la pièce dans la tête thermostatique : il lui faut donc un capteur de température dans la pièce. Ajoutez-en un, ou réglez le calibrage sur Désactivé.",
         "calibration_entities_required": "Choisissez les entités number de la tête dans lesquelles le calibrage écrit (le décalage ou la température externe), ou réglez le calibrage sur Désactivé à la page précédente.",
         "entity_is_circuit": "{entity} est un relais de circuit de {owner}. Il ne peut pas aussi être un appareil d'une pièce ou un autre circuit.",
-        "other_heat_own_device": "Un appareil de cette pièce ne peut pas être aussi son autre chauffage."
+        "other_heat_own_device": "Un appareil de cette pièce ne peut pas être aussi son autre chauffage.",
+        "room_users_own_device": "Un thermostat ou un relais de la pièce ne peut pas dire qui l'utilise."
       }
     },
     "scenario": {
@@ -913,7 +918,8 @@
           "schedule": "Planning",
           "optimal_start": "Démarrage optimal",
           "optimal_stop": "Arrêt optimal",
-          "outdoor_cutoff": "Doux dehors"
+          "outdoor_cutoff": "Doux dehors",
+          "room_users": "Personne de la pièce à la maison"
         }
       },
       "target_temperature": {

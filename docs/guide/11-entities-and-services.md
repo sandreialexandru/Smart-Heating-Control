@@ -65,6 +65,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | `house_away` | Mode away |
 | `presence_far` | Everybody is far |
 | `presence_nearby` | Nobody home, someone nearby |
+| `room_users` | Others are home, nobody the room is used by (room option *Used by*) |
 | `room_unoccupied` | Room unoccupied |
 | `sensor_fallback` | Temperature sensors unavailable |
 | `schedule` | The schedule |

@@ -633,13 +633,15 @@
             "temperature_sensors": "Temperaturgivare",
             "calibration_mode": "Kalibrering av radiatortermostat",
             "occupancy_sensors": "Närvarosensorer",
-            "humidity_sensor": "Fuktsensor"
+            "humidity_sensor": "Fuktsensor",
+            "room_users": "Används av"
           },
           "data_description": {
             "temperature_sensors": "Rumsgivare ersätter termostatens givare, vilket ger bättre mätning om termostaten sitter nära en värmekälla. Lämna tomt för att använda termostatens givare. Reläer kräver en separat givare.",
             "calibration_mode": "Kräver en rumstemperaturgivare ovan. Med Korrigeringsvärde justeras radiatortermostatens givare. Med Extern temperatur skickas rumstemperaturen till radiatortermostaten om den stöder det. Välj annars Av.",
             "occupancy_sensors": "Rörelse- eller närvarosensorer i rummet. Om rummet står tomt en tid används ekonominivån även när någon är hemma. Lämna tomt om rummet bara ska följa schemat.",
-            "humidity_sensor": "Används för att bedöma mögelrisk. Luftfuktigheten i rummet och utetemperaturen används för att beräkna luftfuktigheten vid den kallaste väggen. Båda mätvärdena krävs för att en varning ska kunna skickas."
+            "humidity_sensor": "Används för att bedöma mögelrisk. Luftfuktigheten i rummet och utetemperaturen används för att beräkna luftfuktigheten vid den kallaste väggen. Båda mätvärdena krävs för att en varning ska kunna skickas.",
+            "room_users": "Personer (eller brytare och hjälpare som är på medan rummet används) som rummet värms för. Är andra hemma men ingen av dessa går rummet till borta (eco när någon är i närheten), med husets fördröjningar för ankomst och avresa. Lämna tomt för att värma för alla, som resten av huset."
           }
         },
         "sensors_gt": {
@@ -647,11 +649,13 @@
           "description": "En Generic Thermostat håller temperaturen med sensorn i sin egen konfiguration, så integrationen använder den också. För att använda en annan sensor, ändra den i Generic Thermostat-inställningarna.",
           "data": {
             "occupancy_sensors": "Närvarosensorer",
-            "humidity_sensor": "Fuktsensor"
+            "humidity_sensor": "Fuktsensor",
+            "room_users": "Används av"
           },
           "data_description": {
             "occupancy_sensors": "Rörelse- eller närvarosensorer i rummet. Om rummet står tomt en tid används ekonominivån även när någon är hemma. Lämna tomt om rummet bara ska följa schemat.",
-            "humidity_sensor": "Används för att bedöma mögelrisk. Luftfuktigheten i rummet och utetemperaturen används för att beräkna luftfuktigheten vid den kallaste väggen. Båda mätvärdena krävs för att en varning ska kunna skickas."
+            "humidity_sensor": "Används för att bedöma mögelrisk. Luftfuktigheten i rummet och utetemperaturen används för att beräkna luftfuktigheten vid den kallaste väggen. Båda mätvärdena krävs för att en varning ska kunna skickas.",
+            "room_users": "Personer (eller brytare och hjälpare som är på medan rummet används) som rummet värms för. Är andra hemma men ingen av dessa går rummet till borta (eco när någon är i närheten), med husets fördröjningar för ankomst och avresa. Lämna tomt för att värma för alla, som resten av huset."
           }
         },
         "windows": {
@@ -821,7 +825,8 @@
         "calibration_sensor_required": "Radiatortermostatens kalibrering kräver en givare som mäter rumstemperaturen. Lägg till en rumsgivare eller ställ in kalibreringen på Av.",
         "calibration_entities_required": "Välj radiatortermostatens numeriska entiteter för korrigeringsvärde eller extern temperatur. Du kan också stänga av kalibreringen på föregående sida.",
         "entity_is_circuit": "{entity} är ett värmekretsrelä för {owner}. Det kan inte samtidigt vara en rumsenhet eller tillhöra en annan värmekrets.",
-        "other_heat_own_device": "En enhet som styrs av rummet kan inte samtidigt vara en separat värmekälla för rummet."
+        "other_heat_own_device": "En enhet som styrs av rummet kan inte samtidigt vara en separat värmekälla för rummet.",
+        "room_users_own_device": "En termostat eller ett relä i rummet kan inte säga vem som använder det."
       }
     },
     "scenario": {
@@ -913,7 +918,8 @@
           "schedule": "Schema",
           "optimal_start": "Optimerad start",
           "optimal_stop": "Optimerat stopp",
-          "outdoor_cutoff": "Varmt ute"
+          "outdoor_cutoff": "Varmt ute",
+          "room_users": "Ingen från rummet hemma"
         }
       },
       "target_temperature": {

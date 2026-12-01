@@ -178,6 +178,7 @@ export const ReasonMixin = (Base) =>
         vacation: "airplane",
         house_away: "home-export-outline",
         presence_far: "map-marker-distance",
+        room_users: "account-off-outline",
         presence_nearby: "map-marker-radius-outline",
         pause: "pause",
         mode_off: "power",

@@ -9,6 +9,12 @@ GitHub releases.
 
 ### New
 
+- 👥 **Who uses a room** (room option *Used by*): persons, or switches and
+  helpers (guests, a winter garden) the room is heated for. While others are
+  home but none of them is, the room goes to `away` (`eco` when one is nearby),
+  with the delays of the house; the guest mode counts only in the rooms that list
+  it. Empty: as before, for everyone (#57).
+
 - ⏭️ **Next now**: the *Next* button of a room (card, panel) and the service
   `advanced_climate.advance_schedule` move its schedule on to its next level
   now, until the time of that change. It is still the schedule: presence,

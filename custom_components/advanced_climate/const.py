@@ -110,6 +110,8 @@ RULE_OVERRIDE: Final = "manual_override"
 RULE_VACATION: Final = "vacation"
 RULE_HOUSE_AWAY: Final = "house_away"
 RULE_FAR: Final = "presence_far"
+# Nobody the room is used by is home (room option *Used by*), others are.
+RULE_ROOM_USERS: Final = "room_users"
 RULE_NEARBY: Final = "presence_nearby"
 RULE_UNOCCUPIED: Final = "room_unoccupied"
 RULE_SENSOR_FALLBACK: Final = "sensor_fallback"
@@ -134,6 +136,7 @@ RULES: Final = (
     RULE_HOUSE_AWAY,
     RULE_FAR,
     RULE_NEARBY,
+    RULE_ROOM_USERS,
     RULE_UNOCCUPIED,
     RULE_SENSOR_FALLBACK,
     RULE_SCHEDULE,
@@ -381,6 +384,8 @@ CONF_WINDOW_SENSORS: Final = "window_sensors"
 # Other devices that heat the room, used by the person (climate entities): while one
 # heats, the room does not heat from its own system.
 CONF_OTHER_HEAT: Final = "other_heat"
+# Who uses the room: persons, or switches / helpers on while it is used (empty = everyone).
+CONF_ROOM_USERS: Final = "room_users"
 CONF_LINKED_WINDOW_SENSORS: Final = "linked_window_sensors"
 CONF_WINDOW_OPEN_DELAY: Final = "window_open_delay"
 CONF_WINDOW_CLOSE_DELAY: Final = "window_close_delay"
@@ -472,6 +477,7 @@ ROOM_DEFAULTS: Final = {
     CONF_OCCUPANCY_RETURN_MINUTES: 0,
     CONF_WINDOW_SENSORS: [],
     CONF_OTHER_HEAT: [],
+    CONF_ROOM_USERS: [],
     CONF_LINKED_WINDOW_SENSORS: [],
     CONF_WINDOW_OPEN_DELAY: 60,
     CONF_WINDOW_CLOSE_DELAY: 30,

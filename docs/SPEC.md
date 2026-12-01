@@ -273,7 +273,8 @@ applies sets the level.
 7. **Vacation** (a day without an active profile: frost protection, above `away`)
 8. **Mode Away** – `away` (a day without an active profile: frost protection)
 9. **Presence** – far → `away` (a day without an active profile: frost protection), nearby → `eco` (or the fixed temperature; with *Not above the schedule* the lower of it and the schedule), home → schedule
-10. **Schedule** – with optimal start / stop and room occupancy
+10. **Who uses the room** (room option `room_users`: persons, device trackers, switches, helpers, binary sensors; only while the house is home) – none of them home → `away` (rule `room_users`), one nearby → `eco` never above the schedule; the delays of the house, debounced per room and kept over a restart; unknown keeps the last state, nothing known = home; the presence sensors of the house do not count; a return restarts the occupancy count (as #52); no preheating on the way home per person
+11. **Schedule** – with optimal start / stop and room occupancy
 
 Final adjustments (outdoor cutoff, compensation, tariff, PV, solar gain) only
 correct a heating target by a few tenths of a degree (never a frost protection:

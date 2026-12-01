@@ -152,6 +152,42 @@ The presence counts **without a break**: a motion sensor that turns off between
 movements (someone sitting still) starts the count again. A presence sensor
 (mmWave) or a motion sensor with a long clear time suits this option better.
 
+## Who uses a room
+
+A room can be heated only for some people: an office for the one who works
+there, a guest room for the guests, a bedroom for the two who sleep in it. Its
+option **Used by** (room settings, *Sensors*) lists them: persons, or switches
+and helpers that are on while the room is used (the guest mode of the house,
+your own guest helper, a winter garden switch).
+
+While the house is home (someone is, or the guest mode is on):
+
+- one of them home (or a switch of the list on): the room follows its schedule;
+- none of them home, one nearby (in a nearby zone): `eco`, never above the
+  schedule;
+- none of them home or nearby: `away`.
+
+The arrival and departure delays of the house apply to them too, so a short trip
+out does not cool the room. The *away* level is per room: a guest room can keep
+a milder away than the rest. A person whose state is unknown keeps what was
+known; nothing known at all counts as home, as for the house.
+
+While the house itself is away, nearby, on the way home or on vacation, the room
+follows the house like every other room. The presence sensors of the house say
+that someone is home, not who: they do not count for such a room.
+
+**Example.** Andrei and Ioana; the office is *Used by* Andrei. Ioana works from
+home while Andrei is out: the house is home, the office goes to `away` until he
+comes back. With the guest mode on while both are away, a bedroom *Used by*
+the two of them stays on `away`, while the living room (no list) and a guest room
+*Used by* the guest mode switch follow their schedule.
+
+**What it does not do.** The preheating on the way home is for the house: the
+proximity sensor gives the distance of the nearest person, so it cannot tell
+which one is coming. A room of someone on the way home goes back to its schedule
+when that person is home. With occupancy sensors, the count of *Eco after no
+occupancy for* starts again when one of them comes back.
+
 ## The away mode
 
 **Away** in the house's *Mode* select tells the house that nobody is home, by

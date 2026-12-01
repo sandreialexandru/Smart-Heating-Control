@@ -275,7 +275,8 @@ aplică stabilește nivelul.
 7. **Vacanță** (o zi fără profil activ: antiîngheț, peste `away`)
 8. **Modul Plecat** – `away` (o zi fără profil activ: antiîngheț)
 9. **Prezență** – departe → `away` (o zi fără profil activ: antiîngheț), aproape → `eco` (sau temperatura fixă; cu *Nu peste program* cea mai mică dintre ea și program), acasă → program
-10. **Program** – cu pornire / oprire anticipată și ocuparea camerei
+10. **Cine folosește camera** (opțiunea camerei `room_users`: persoane, device trackers, comutatoare, helpere, binary sensors; doar cât casa e acasă) – niciunul acasă → `away` (regula `room_users`), unul aproape → `eco` niciodată peste program; întârzierile casei, cu stare proprie pe cameră păstrată la repornire; necunoscut păstrează ultima stare, nimic cunoscut = acasă; senzorii de prezență ai casei nu contează; o întoarcere repornește numărătoarea ocupării (ca la #52); fără preîncălzire pe drum spre casă pe persoană
+11. **Program** – cu pornire / oprire anticipată și ocuparea camerei
 
 Ajustările finale (prag de temperatură exterioară, compensare, tarif,
 fotovoltaic, câștig solar) corectează o țintă de încălzire doar cu câteva zecimi

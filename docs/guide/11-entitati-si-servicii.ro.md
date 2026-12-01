@@ -65,6 +65,7 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 | `house_away` | Mod plecat |
 | `presence_far` | Toți sunt departe |
 | `presence_nearby` | Nimeni acasă, cineva aproape |
+| `room_users` | Alții sunt acasă, nimeni dintre cei care folosesc camera (opțiunea camerei *Folosită de*) |
 | `room_unoccupied` | Camera neocupată |
 | `sensor_fallback` | Senzorii de temperatură indisponibili |
 | `schedule` | Programul |

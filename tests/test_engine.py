@@ -977,3 +977,48 @@ class OtherHeatTest(unittest.TestCase):
 
     def test_nothing_without_it(self) -> None:
         self.assertEqual(engine.decide(inputs(other_heat=None)).rule, const.RULE_SCHEDULE)
+
+
+class RoomUsersTest(unittest.TestCase):
+    """Nobody the room is used by is home (room option *Used by*), others are."""
+
+    def test_far_is_away(self) -> None:
+        d = engine.decide(inputs(room_users=const.PRESENCE_FAR))
+        self.assertEqual(
+            (d.rule, d.key, d.target.preset), (const.RULE_ROOM_USERS, "room_users_away", "away")
+        )
+
+    def test_nearby_is_eco_never_above_the_schedule(self) -> None:
+        d = engine.decide(inputs(room_users=const.PRESENCE_NEARBY))
+        self.assertEqual((d.key, d.target.preset), ("room_users_nearby", "eco"))
+        d = engine.decide(inputs(room_users=const.PRESENCE_NEARBY, schedule_preset="sleep"))
+        expected = (
+            "room_users_nearby_schedule" if LEVELS["sleep"] < LEVELS["eco"] else "room_users_nearby"
+        )
+        self.assertEqual(d.key, expected)
+
+    def test_home_or_no_list_follows_the_schedule(self) -> None:
+        for value in (const.PRESENCE_HOME, None):
+            self.assertEqual(engine.decide(inputs(room_users=value)).rule, const.RULE_SCHEDULE)
+
+    def test_a_day_without_a_profile_stays_frost_protection(self) -> None:
+        d = engine.decide(inputs(room_users=const.PRESENCE_FAR, schedule_preset=const.PRESET_FROST))
+        self.assertEqual(d.key, "no_profile")
+
+    def test_the_rules_above_still_win(self) -> None:
+        cases = (
+            ({"window_open": True}, const.RULE_WINDOW),
+            ({"override_active": True}, const.RULE_OVERRIDE),
+            ({"mode": const.MODE_AWAY}, const.RULE_HOUSE_AWAY),
+            ({"vacation_active": True}, const.RULE_VACATION),
+            ({"paused": True}, const.RULE_PAUSE),
+        )
+        for extra, rule in cases:
+            self.assertEqual(
+                engine.decide(inputs(room_users=const.PRESENCE_FAR, **extra)).rule, rule, extra
+            )
+
+    def test_above_the_occupancy_and_the_sensor_fallback(self) -> None:
+        for extra in ({"room_unoccupied": True}, {"sensor_failed": True}):
+            d = engine.decide(inputs(room_users=const.PRESENCE_FAR, **extra))
+            self.assertEqual(d.rule, const.RULE_ROOM_USERS, extra)

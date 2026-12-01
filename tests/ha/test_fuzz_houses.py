@@ -380,6 +380,9 @@ def _make_house(
         if "boiler_entity" in options and rng.random() < 0.15:
             # A room heated by its own (electric) source, or one that never starts the boiler.
             data[rng.choice(["use_house_source", "starts_house_source"])] = False
+        if rng.random() < 0.25:
+            # Used by someone in particular (#57): a person, or a switch for guests.
+            data["room_users"] = [rng.choice(["person.ioana", "input_boolean.guests"])]
         if rng.random() < 0.3:
             occupancy = f"binary_sensor.{rslug}_occupancy"
             hass.states.async_set(occupancy, "on", {"device_class": "occupancy"})
@@ -528,6 +531,12 @@ async def _event(hass: HomeAssistant, world: World, entries: list, step: int) ->
         state = "not_home" if hass.states.get("person.andrei").state == "home" else "home"
         hass.states.async_set("person.andrei", state)
         world.log.append(f"{step} person {state}")
+    elif roll < 0.08:
+        who = rng.choice(["person.ioana", "input_boolean.guests"])
+        on, off = ("home", "not_home") if who.startswith("person") else ("on", "off")
+        state = off if hass.states.get(who).state == on else on
+        hass.states.async_set(who, state)
+        world.log.append(f"{step} {who} {state}")
     elif roll < 0.12:
         window = f"binary_sensor.{name.lower()}_window"
         if hass.states.get(window) is not None:
@@ -639,6 +648,8 @@ async def test_random_houses_lived_in(
     await hass.config.async_set_time_zone("Europe/Bucharest")
     freezer.move_to("2026-11-16 04:00:00+00:00")  # Monday 06:00
     hass.states.async_set("person.andrei", "home")
+    hass.states.async_set("person.ioana", "not_home")
+    hass.states.async_set("input_boolean.guests", "off")
     hass.states.async_set(
         "sensor.outdoor", "3.0", {"unit_of_measurement": "°C", "device_class": "temperature"}
     )
@@ -718,6 +729,17 @@ async def test_random_houses_lived_in(
                 frost, maximum = room.frost_temp(), room.max_temp()
                 decision = room.decision
                 assert decision is not None, fail(step, f"{room.name} has no decision")
+                # (Not while an evaluation of the house is still sending commands: the
+                # presence is new, the rooms after this one are not decided yet.)
+                if decision.rule == "room_users" and not house._eval_lock.locked():
+                    # Only a room used by someone in particular, while the house is home.
+                    assert room.config.get("room_users"), fail(step, f"{room.name}: room_users")
+                    assert house.presence_state == "home", fail(
+                        step,
+                        f"{room.name}: room_users away; presence changed "
+                        f"{house.presence.changed_at} last eval {house._last_eval} "
+                        f"now {dt_util.utcnow()} decisions {list(room.decisions)[-3:]}",
+                    )
                 value = room._resolve_temperature(decision.target) if decision.target else None
                 # On / off rooms without a command show the setpoint of the thermostat
                 # (it does not drive them: the room turns off at the maximum).

@@ -633,13 +633,15 @@
             "temperature_sensors": "Temperatursensoren",
             "calibration_mode": "Kalibrierung der Heizkörperthermostate",
             "occupancy_sensors": "Belegungssensoren",
-            "humidity_sensor": "Feuchtigkeitssensor"
+            "humidity_sensor": "Feuchtigkeitssensor",
+            "room_users": "Genutzt von"
           },
           "data_description": {
             "temperature_sensors": "Sensoren im Raum, die statt des Thermostatsensors genutzt werden (genauer, wenn das Thermostat neben einer Wärmequelle sitzt). Leer lassen, um den Thermostatsensor zu nutzen; für Relais nötig, da sie keinen Sensor haben.",
             "calibration_mode": "Braucht oben einen Raumtemperatursensor. Offset: korrigiert den Sensor des Heizkörperthermostats. Externe Temperatur: schreibt die Raumtemperatur ins Heizkörperthermostat (wenn es das unterstützt). Sonst aus.",
             "occupancy_sensors": "Bewegungs- / Präsenzsensoren des Raums: Ist der Raum eine Weile leer, geht er auf Eco, auch wenn jemand zu Hause ist. Leer lassen für Räume, die nur dem Zeitplan folgen sollen.",
-            "humidity_sensor": "Nur für die Schimmelwarnung: Die Feuchtigkeit im Raum ergibt zusammen mit der Außentemperatur des Hauses die Feuchtigkeit an der kältesten Wand. Ohne ihn (oder ohne Außentemperatur) gibt es keine Schimmelwarnung."
+            "humidity_sensor": "Nur für die Schimmelwarnung: Die Feuchtigkeit im Raum ergibt zusammen mit der Außentemperatur des Hauses die Feuchtigkeit an der kältesten Wand. Ohne ihn (oder ohne Außentemperatur) gibt es keine Schimmelwarnung.",
+            "room_users": "Personen (oder Schalter und Helfer, die eingeschaltet sind, solange der Raum genutzt wird), für die der Raum beheizt wird. Sind andere zu Hause, aber keiner von diesen, geht der Raum auf Abwesend (Eco, wenn einer in der Nähe ist), mit den Ankunfts- und Abfahrtsverzögerungen des Hauses. Leer lassen, um ihn für alle zu heizen, wie das übrige Haus."
           }
         },
         "sensors_gt": {
@@ -647,11 +649,13 @@
           "description": "Ein Generic Thermostat regelt nach dem Sensor in seiner eigenen Konfiguration, also nutzt die Integration diesen auch. Für einen anderen Sensor änderst du ihn in den Einstellungen des Generic Thermostats.",
           "data": {
             "occupancy_sensors": "Belegungssensoren",
-            "humidity_sensor": "Feuchtigkeitssensor"
+            "humidity_sensor": "Feuchtigkeitssensor",
+            "room_users": "Genutzt von"
           },
           "data_description": {
             "occupancy_sensors": "Bewegungs- / Präsenzsensoren des Raums: Ist der Raum eine Weile leer, geht er auf Eco, auch wenn jemand zu Hause ist. Leer lassen für Räume, die nur dem Zeitplan folgen sollen.",
-            "humidity_sensor": "Nur für die Schimmelwarnung: Die Feuchtigkeit im Raum ergibt zusammen mit der Außentemperatur des Hauses die Feuchtigkeit an der kältesten Wand. Ohne ihn (oder ohne Außentemperatur) gibt es keine Schimmelwarnung."
+            "humidity_sensor": "Nur für die Schimmelwarnung: Die Feuchtigkeit im Raum ergibt zusammen mit der Außentemperatur des Hauses die Feuchtigkeit an der kältesten Wand. Ohne ihn (oder ohne Außentemperatur) gibt es keine Schimmelwarnung.",
+            "room_users": "Personen (oder Schalter und Helfer, die eingeschaltet sind, solange der Raum genutzt wird), für die der Raum beheizt wird. Sind andere zu Hause, aber keiner von diesen, geht der Raum auf Abwesend (Eco, wenn einer in der Nähe ist), mit den Ankunfts- und Abfahrtsverzögerungen des Hauses. Leer lassen, um ihn für alle zu heizen, wie das übrige Haus."
           }
         },
         "windows": {
@@ -821,7 +825,8 @@
         "calibration_sensor_required": "Die Kalibrierung schreibt die Raumtemperatur ins Heizkörperthermostat und braucht daher einen Temperatursensor im Raum. Füge einen hinzu oder stelle die Kalibrierung auf Aus.",
         "calibration_entities_required": "Wähle die number-Entitäten des Heizkörperthermostats, in die die Kalibrierung schreibt (Offset oder externe Temperatur), oder stelle die Kalibrierung auf der vorigen Seite auf Aus.",
         "entity_is_circuit": "{entity} ist ein Kreisrelais von {owner}. Es kann nicht zusätzlich Gerät eines Raums oder ein anderer Kreis sein.",
-        "other_heat_own_device": "Ein Gerät dieses Raums kann nicht zugleich seine andere Wärme sein."
+        "other_heat_own_device": "Ein Gerät dieses Raums kann nicht zugleich seine andere Wärme sein.",
+        "room_users_own_device": "Ein Thermostat oder Relais des Raums kann nicht sagen, wer ihn nutzt."
       }
     },
     "scenario": {
@@ -913,7 +918,8 @@
           "schedule": "Zeitplan",
           "optimal_start": "Optimaler Start",
           "optimal_stop": "Optimaler Stopp",
-          "outdoor_cutoff": "Warm draußen"
+          "outdoor_cutoff": "Warm draußen",
+          "room_users": "Niemand vom Raum zu Hause"
         }
       },
       "target_temperature": {

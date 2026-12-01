@@ -121,6 +121,22 @@ def raw_house_presence(
     return PRESENCE_FAR
 
 
+def raw_room_presence(classes: list[str | None]) -> str | None:
+    """The presence of the people a room is used by. None = unknown.
+
+    Home when one of them is home (a switch or helper of the room that is on
+    counts as home), nearby when one is nearby, far otherwise.
+    """
+    known = [c for c in classes if c is not None]
+    if not known:
+        return None
+    if PRESENCE_HOME in known:
+        return PRESENCE_HOME
+    if PRESENCE_NEARBY in known:
+        return PRESENCE_NEARBY
+    return PRESENCE_FAR
+
+
 @dataclass(slots=True)
 class PresenceDebouncer:
     """Apply arrival / departure delays to the raw house presence."""

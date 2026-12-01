@@ -525,7 +525,7 @@
           },
           "data_description": {
             "climates": "Termostatele camerei. Dacă sunt mai multe în aceeași cameră, primesc toate aceeași comandă.",
-            "switches": "Releele care încălzesc camera.",
+            "switches": "Releele care încălzesc camera. Gol, cu Se încălzește de la sursa de căldură a casei pornit: calorifere simple, fără robinete, care încălzesc ori de câte ori merge cazanul; camera pornește cazanul după senzorul ei de temperatură.",
             "command_mode": "Temperatură: integrarea trimite temperatura fiecărui nivel (majoritatea TRV-urilor); un TRV pe auto (programul lui) e trecut pe heat. Preset: fiecare nivel folosește un preset al termostatului, cu temperatura din termostat. Pornit / oprit: termostatul doar e pornit și oprit, integrarea ține temperatura.",
             "trv_boost": "Cât camera cere căldură, TRV-urile primesc Temperatura cât încălzește (implicit temperatura maximă a casei), ca să rămână deschise până se încălzește camera; în rest primesc ținta. Cererea de căldură vine atunci de la senzorul camerei, cu histerezisul. Are nevoie de un senzor de temperatură în cameră. Doar cu comanda Temperatură.",
             "use_house_source": "Pornit: căldura camerei vine de la sursa de căldură a casei (calorifere pe centrală): pornește centrala când cere căldură (doar dacă nu e făcută cameră secundară la pasul următor) și încălzește doar cât merge centrala. Oprit: camera are încălzirea ei (radiator electric, pompă de căldură, aer condiționat): nu pornește centrala și încălzește cât merge propriul dispozitiv."
@@ -826,7 +826,8 @@
         "calibration_entities_required": "Alege entitățile number ale TRV-ului în care scrie calibrarea (offset-ul sau intrarea de temperatură externă), sau pune calibrarea pe Oprit în pagina anterioară.",
         "entity_is_circuit": "{entity} e releul unui circuit al casei {owner}. Nu poate fi și dispozitivul unei camere sau alt circuit.",
         "other_heat_own_device": "Un dispozitiv al camerei nu poate fi și altă căldură a ei.",
-        "room_users_own_device": "Un termostat sau un releu al camerei nu poate spune cine o folosește."
+        "room_users_own_device": "Un termostat sau un releu al camerei nu poate spune cine o folosește.",
+        "no_relay_needs_source": "Fără releu, camera are nevoie de sursa de căldură a casei: caloriferele ei încălzesc odată cu cazanul."
       }
     },
     "scenario": {

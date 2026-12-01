@@ -525,7 +525,7 @@
           },
           "data_description": {
             "climates": "Termostaterna i rummet. Om du väljer flera får alla samma kommando.",
-            "switches": "Reläerna som värmer detta rum.",
+            "switches": "Reläerna som värmer detta rum. Tomt, med Använder husets värmekälla på: vanliga radiatorer utan ventiler, som värmer när pannan går; rummet startar pannan via sin temperaturgivare.",
             "command_mode": "Temperatur: integrationen skickar temperaturnivåns börvärde, vilket passar de flesta radiatortermostater. En radiatortermostat i auto (eget schema) växlas till värmeläge. Förinställning: varje temperaturnivå använder en förinställning och dess temperatur i termostaten. På/av: integrationen reglerar temperaturen genom att slå på och av termostaten.",
             "trv_boost": "När rummet har värmebehov får radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur), så att de förblir öppna tills rummet är varmt. Annars får de börvärdet. Värmebehovet avgörs av rumsgivaren med hänsyn till hysteresen. Funktionen kräver en rumsgivare och kommandot Temperatur.",
             "use_house_source": "På: rummet värms av husets värmekälla, till exempel via radiatorer kopplade till pannan. Vid värmebehov startar rummet pannan, om du inte gör rummet sekundärt i nästa steg. Rummet värms bara medan pannan är igång. Av: rummet använder sin egen värmekälla, till exempel elelement, värmepump eller luftkonditionering, och startar inte pannan."
@@ -826,7 +826,8 @@
         "calibration_entities_required": "Välj radiatortermostatens numeriska entiteter för korrigeringsvärde eller extern temperatur. Du kan också stänga av kalibreringen på föregående sida.",
         "entity_is_circuit": "{entity} är ett värmekretsrelä för {owner}. Det kan inte samtidigt vara en rumsenhet eller tillhöra en annan värmekrets.",
         "other_heat_own_device": "En enhet som styrs av rummet kan inte samtidigt vara en separat värmekälla för rummet.",
-        "room_users_own_device": "En termostat eller ett relä i rummet kan inte säga vem som använder det."
+        "room_users_own_device": "En termostat eller ett relä i rummet kan inte säga vem som använder det.",
+        "no_relay_needs_source": "Utan relä behöver rummet husets värmekälla: dess radiatorer värms med pannan."
       }
     },
     "scenario": {

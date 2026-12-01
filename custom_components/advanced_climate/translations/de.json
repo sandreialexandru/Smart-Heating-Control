@@ -525,7 +525,7 @@
           },
           "data_description": {
             "climates": "Die Thermostate dieses Raums. Mehrere Thermostate in einem Raum bekommen alle denselben Befehl.",
-            "switches": "Die Relais, die diesen Raum heizen.",
+            "switches": "Die Relais, die diesen Raum heizen. Leer, mit Heizt mit der Wärmequelle des Hauses an: einfache Heizkörper ohne Ventile, die heizen, sobald der Kessel läuft; der Raum startet den Kessel über seinen Temperatursensor.",
             "command_mode": "Temperatur: Die Integration schickt die Temperatur jeder Stufe (die meisten Heizkörperthermostate); ein Heizkörperthermostat im Automatikbetrieb (eigener Zeitplan) wird auf Heizen gestellt. Preset: Jede Stufe nutzt ein Preset des Thermostats, mit dessen Temperatur. Ein / Aus: Das Thermostat wird nur ein- und ausgeschaltet, die Integration hält die Temperatur.",
             "trv_boost": "Solange der Raum Wärme anfordert, bekommen die Heizkörperthermostate die Temperatur beim Heizen (standardmäßig die Höchsttemperatur des Hauses) und bleiben offen, bis der Raum warm ist; sonst bekommen sie die Zieltemperatur. Der Wärmebedarf kommt dann vom Raumsensor, mit der Hysterese. Braucht einen Temperatursensor im Raum. Nur mit dem Befehl Temperatur.",
             "use_house_source": "An: Die Wärme des Raums kommt von der Wärmequelle des Hauses (Heizkörper am Kessel). Er startet den Kessel, wenn er Wärme anfordert (außer er wird im nächsten Schritt zum Nebenraum), und heizt nur, solange der Kessel läuft. Aus: Der Raum hat seine eigene Wärme (Elektroheizung, Wärmepumpe, Klimaanlage). Er startet den Kessel nicht und heizt, solange sein eigenes Gerät läuft."
@@ -826,7 +826,8 @@
         "calibration_entities_required": "Wähle die number-Entitäten des Heizkörperthermostats, in die die Kalibrierung schreibt (Offset oder externe Temperatur), oder stelle die Kalibrierung auf der vorigen Seite auf Aus.",
         "entity_is_circuit": "{entity} ist ein Kreisrelais von {owner}. Es kann nicht zusätzlich Gerät eines Raums oder ein anderer Kreis sein.",
         "other_heat_own_device": "Ein Gerät dieses Raums kann nicht zugleich seine andere Wärme sein.",
-        "room_users_own_device": "Ein Thermostat oder Relais des Raums kann nicht sagen, wer ihn nutzt."
+        "room_users_own_device": "Ein Thermostat oder Relais des Raums kann nicht sagen, wer ihn nutzt.",
+        "no_relay_needs_source": "Ohne Relais braucht der Raum die Wärmequelle des Hauses: seine Heizkörper heizen mit dem Kessel."
       }
     },
     "scenario": {

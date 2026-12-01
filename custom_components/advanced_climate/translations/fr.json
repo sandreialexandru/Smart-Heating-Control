@@ -525,7 +525,7 @@
           },
           "data_description": {
             "climates": "Les thermostats de cette pièce. Plusieurs thermostats dans une pièce reçoivent tous la même commande.",
-            "switches": "Les relais qui chauffent cette pièce.",
+            "switches": "Les relais qui chauffent cette pièce. Vide, avec Chauffe avec la source de chaleur de la maison activé : des radiateurs simples sans robinets, qui chauffent dès que la chaudière tourne ; la pièce démarre la chaudière par son capteur de température.",
             "command_mode": "Température : l'intégration envoie la température de chaque niveau (la plupart des têtes thermostatiques) ; une tête en mode auto (son propre programme) est passée en chauffage. Préréglage : chaque niveau utilise un préréglage du thermostat, avec la température du thermostat. Marche / arrêt : le thermostat est seulement allumé et éteint, l'intégration tient la température.",
             "trv_boost": "Tant que la pièce demande de la chaleur, les têtes thermostatiques reçoivent la Température pendant la chauffe (par défaut la température maximale de la maison) et restent ouvertes jusqu'à ce que la pièce soit chaude ; le reste du temps, elles reçoivent la consigne. La demande de chaleur vient alors du capteur de la pièce, avec l'hystérésis. Nécessite un capteur de température dans la pièce. Seulement avec la commande Température.",
             "use_house_source": "Activé : la chaleur de la pièce vient de la source de chaleur de la maison (radiateurs sur la chaudière). Elle démarre la chaudière quand elle demande de la chaleur (sauf si elle devient une pièce secondaire à l'étape suivante) et ne chauffe que pendant que la chaudière tourne. Désactivé : la pièce a son propre chauffage (radiateur électrique, pompe à chaleur, climatiseur). Elle ne démarre pas la chaudière et chauffe pendant que son propre appareil fonctionne."
@@ -826,7 +826,8 @@
         "calibration_entities_required": "Choisissez les entités number de la tête dans lesquelles le calibrage écrit (le décalage ou la température externe), ou réglez le calibrage sur Désactivé à la page précédente.",
         "entity_is_circuit": "{entity} est un relais de circuit de {owner}. Il ne peut pas aussi être un appareil d'une pièce ou un autre circuit.",
         "other_heat_own_device": "Un appareil de cette pièce ne peut pas être aussi son autre chauffage.",
-        "room_users_own_device": "Un thermostat ou un relais de la pièce ne peut pas dire qui l'utilise."
+        "room_users_own_device": "Un thermostat ou un relais de la pièce ne peut pas dire qui l'utilise.",
+        "no_relay_needs_source": "Sans relais, la pièce a besoin de la source de chaleur de la maison : ses radiateurs chauffent avec la chaudière."
       }
     },
     "scenario": {

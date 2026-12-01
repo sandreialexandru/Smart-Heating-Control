@@ -933,11 +933,17 @@ def _room_sensor_owner(hass: Any, sensor: str) -> str | None:
     return None
 
 
-def _devices_done(d: dict[str, Any], user_input: dict[str, Any]) -> dict[str, str]:
-    """Store the devices of the source (the others are cleared); errors if none."""
+def _devices_done(
+    d: dict[str, Any], user_input: dict[str, Any], no_relay: bool = False
+) -> dict[str, str]:
+    """Store the devices of the source (the others are cleared); errors if none.
+
+    ``no_relay``: a relay room may have none, its radiators following the heat
+    source of the house (they heat whenever it runs).
+    """
     source = d[CONF_SOURCE]
     key = CONF_SWITCHES if source == SOURCE_SWITCH else CONF_CLIMATES
-    if not user_input.get(key):
+    if not user_input.get(key) and not (no_relay and source == SOURCE_SWITCH):
         return {key: "no_devices"}
     boost = source == SOURCE_CLIMATE and bool(user_input.get(CONF_TRV_BOOST, False))
     if boost and user_input.get(CONF_COMMAND_MODE) != COMMAND_TEMPERATURE:
@@ -1756,7 +1762,16 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         errors: dict[str, str] = {}
         placeholders: dict[str, str] = {"entity": "", "owner": ""}
         if user_input is not None:
-            errors = _devices_done(d, user_input)
+            # A relay room without a relay: radiators on the heat source of the house,
+            # which they follow (not for the whole-house zone, which is the source).
+            no_relay = (
+                with_source
+                and bool(user_input.get(CONF_USE_HOUSE_SOURCE, True))
+                and not self._is_house_zone()
+            )
+            errors = _devices_done(d, user_input, no_relay)
+            if errors.get(CONF_SWITCHES) == "no_devices" and with_source:
+                errors = {CONF_SWITCHES: "no_relay_needs_source"}
             if with_source:
                 d[CONF_USE_HOUSE_SOURCE] = bool(user_input.get(CONF_USE_HOUSE_SOURCE, True))
             key = CONF_SWITCHES if d[CONF_SOURCE] == SOURCE_SWITCH else CONF_CLIMATES

@@ -324,10 +324,14 @@ def _make_house(
         climates: list[str] = []
         switches: list[str] = []
         sensor = None
+        plain = False
         if kind == "switch":
-            booleans.add(f"{rslug}_heater")
-            switches = [f"input_boolean.{rslug}_heater"]
             sensor = f"sensor.{rslug}_temperature"
+            # Plain radiators without a relay on the boiler (#60): they heat with it.
+            plain = "boiler_entity" in options and rng.random() < 0.4
+            if not plain:
+                booleans.add(f"{rslug}_heater")
+                switches = [f"input_boolean.{rslug}_heater"]
             data = {"source": "switch", "switches": switches, "temperature_sensors": [sensor]}
         elif kind == "gt":
             booleans.add(f"{rslug}_gt_heater")
@@ -378,8 +382,12 @@ def _make_house(
         if rng.random() < 0.2:
             data["hysteresis"] = rng.choice([0.1, 0.5, 1.0])
         if "boiler_entity" in options and rng.random() < 0.15:
-            # A room heated by its own (electric) source, or one that never starts the boiler.
-            data[rng.choice(["use_house_source", "starts_house_source"])] = False
+            # A room heated by its own (electric) source, or one that never starts the boiler
+            # (radiators without a relay are always on the boiler).
+            choices = (
+                ["starts_house_source"] if plain else ["use_house_source", "starts_house_source"]
+            )
+            data[rng.choice(choices)] = False
         if rng.random() < 0.25:
             # Used by someone in particular (#57): a person, or a switch for guests.
             data["room_users"] = [rng.choice(["person.ioana", "input_boolean.guests"])]
@@ -395,6 +403,7 @@ def _make_house(
             "switches": switches,
             "sensor": sensor,
             "house": title,
+            "plain": plain,
         }
         rooms.append((name, data))
     return options, rooms
@@ -449,6 +458,8 @@ def _physics(hass: HomeAssistant, world: World, outdoor: float) -> None:
             target = state.attributes.get("temperature")
             if d.kind == "onoff" or (target is not None and float(target) > temp + 0.2):
                 heating = True
+        if room.get("plain"):
+            heating = True  # plain radiators: whenever the boiler runs
         heating = heating and _source_on(hass, world, room["house"])
         temp += 0.25 if heating else -0.05 * max(temp - outdoor, 0) / 10
         room["temp"] = round(min(max(temp, 8.0), 28.0), 2)

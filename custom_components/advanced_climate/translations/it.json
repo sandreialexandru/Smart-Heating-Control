@@ -525,7 +525,7 @@
           },
           "data_description": {
             "climates": "I termostati di questa stanza. Più termostati nella stessa stanza ricevono tutti lo stesso comando.",
-            "switches": "I relè che scaldano questa stanza.",
+            "switches": "I relè che scaldano questa stanza. Vuoto, con Si scalda con la fonte di calore della casa attivo: radiatori semplici senza valvole, che scaldano ogni volta che la caldaia funziona; la stanza avvia la caldaia dal suo sensore di temperatura.",
             "command_mode": "Temperatura: l'integrazione invia la temperatura di ogni livello (quasi tutte le valvole termostatiche); una valvola in automatico (con il suo programma) viene messa in riscaldamento. Preset: ogni livello usa un preset del termostato, con la temperatura del termostato. Acceso / spento: il termostato viene solo acceso e spento, la temperatura la tiene l'integrazione.",
             "trv_boost": "Finché la stanza chiede calore, le valvole termostatiche ricevono la Temperatura durante il riscaldamento (per impostazione predefinita la temperatura massima della casa) e restano aperte finché la stanza è calda; il resto del tempo ricevono l'obiettivo. La richiesta di calore viene allora dal sensore della stanza, con l'isteresi. Serve un sensore di temperatura nella stanza. Solo con il comando Temperatura.",
             "use_house_source": "Acceso: il calore della stanza viene dalla fonte di calore della casa (termosifoni sulla caldaia). Accende la caldaia quando chiede calore (a meno che non diventi una stanza secondaria nel passo successivo) e scalda solo mentre la caldaia è accesa. Spento: la stanza ha il suo calore (stufetta elettrica, pompa di calore, condizionatore). Non accende la caldaia e scalda mentre il suo dispositivo è acceso."
@@ -826,7 +826,8 @@
         "calibration_entities_required": "Scegli le entità number della valvola in cui scrive la calibrazione (l'offset o la temperatura da sensore remoto), oppure imposta la calibrazione su Spento nella pagina precedente.",
         "entity_is_circuit": "{entity} è un relè di circuito di {owner}. Non può essere anche un dispositivo di una stanza o un altro circuito.",
         "other_heat_own_device": "Un dispositivo di questa stanza non può essere anche il suo altro calore.",
-        "room_users_own_device": "Un termostato o un relè della stanza non può dire chi la usa."
+        "room_users_own_device": "Un termostato o un relè della stanza non può dire chi la usa.",
+        "no_relay_needs_source": "Senza relè la stanza ha bisogno della fonte di calore della casa: i suoi radiatori scaldano con la caldaia."
       }
     },
     "scenario": {

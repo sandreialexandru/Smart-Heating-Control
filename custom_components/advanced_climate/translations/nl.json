@@ -525,7 +525,7 @@
           },
           "data_description": {
             "climates": "De thermostaten van deze kamer. Meerdere thermostaten in één kamer krijgen allemaal dezelfde opdracht.",
-            "switches": "De relais die deze kamer verwarmen.",
+            "switches": "De relais die deze kamer verwarmen. Leeg, met Verwarmt via de warmtebron van het huis aan: gewone radiatoren zonder kranen, die verwarmen zodra de ketel draait; de ruimte start de ketel via haar temperatuursensor.",
             "command_mode": "Temperatuur: de integratie stuurt de temperatuur van elk niveau (de meeste radiatorkranen); een radiatorkraan in automatisch (eigen schema) wordt op verwarmen gezet. Preset: elk niveau gebruikt een preset van de thermostaat, met de temperatuur van de thermostaat. Aan / uit: de thermostaat wordt alleen aan- en uitgezet, de integratie bewaakt de temperatuur.",
             "trv_boost": "Zolang de kamer om warmte vraagt, krijgen de radiatorkranen de Temperatuur tijdens verwarmen (standaard de maximumtemperatuur van het huis) en blijven ze open tot de kamer warm is; de rest van de tijd krijgen ze de doeltemperatuur. De warmtevraag komt dan van de kamersensor, met de hysterese. Heeft een temperatuursensor in de kamer nodig. Alleen met de aansturing Temperatuur.",
             "use_house_source": "Aan: de warmte van de kamer komt van de warmtebron van het huis (radiatoren op de ketel). Hij start de ketel als hij om warmte vraagt (tenzij hij in de volgende stap een bijkamer wordt) en verwarmt alleen zolang de ketel draait. Uit: de kamer heeft zijn eigen warmte (elektrische kachel, warmtepomp, airco). Hij start de ketel niet en verwarmt zolang zijn eigen apparaat draait."
@@ -826,7 +826,8 @@
         "calibration_entities_required": "Kies de number-entiteiten van de radiatorkraan waarin de kalibratie schrijft (de offset of de externe temperatuur), of zet de kalibratie op de vorige pagina op Uit.",
         "entity_is_circuit": "{entity} is een circuitrelais van {owner}. Het kan niet ook een apparaat van een kamer of een ander circuit zijn.",
         "other_heat_own_device": "Een apparaat van deze kamer kan niet ook haar andere warmte zijn.",
-        "room_users_own_device": "Een thermostaat of relais van de ruimte kan niet zeggen wie haar gebruikt."
+        "room_users_own_device": "Een thermostaat of relais van de ruimte kan niet zeggen wie haar gebruikt.",
+        "no_relay_needs_source": "Zonder relais heeft de ruimte de warmtebron van het huis nodig: haar radiatoren verwarmen met de ketel."
       }
     },
     "scenario": {

@@ -525,7 +525,7 @@
           },
           "data_description": {
             "climates": "The thermostats of this room. Several thermostats in one room all get the same command.",
-            "switches": "The relays that heat this room.",
+            "switches": "The relays that heat this room. Empty, with Heats from the heat source of the house on: plain radiators without valves, which heat whenever the boiler runs; the room starts the boiler by its temperature sensor.",
             "command_mode": "Temperature: the integration sends the temperature of each level (most TRVs); a TRV in auto (its own schedule) is put in heat. Preset: each level uses a preset of the thermostat, with the thermostat's temperature. On / off: the thermostat is only switched on and off, the integration keeps the temperature.",
             "trv_boost": "While the room asks for heat, the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they stay open until the room is warm; the rest of the time they get the target. The heat demand then comes from the room sensor, with the hysteresis. Needs a temperature sensor in the room. Only with the Temperature command.",
             "use_house_source": "On: the room's heat comes from the heat source of the house (radiators on the boiler): it starts the boiler when it asks for heat (unless it is made a secondary room on the next step), and it heats only while the boiler runs. Off: the room has its own heat (electric heater, heat pump, air conditioner): it does not start the boiler, and it heats while its own device runs."
@@ -826,7 +826,8 @@
         "calibration_entities_required": "Pick the TRV number entities the calibration writes to (the offset or the external temperature input), or set the calibration to Off on the previous page.",
         "entity_is_circuit": "{entity} is a circuit relay of {owner}. It cannot also be a device of a room or another circuit.",
         "other_heat_own_device": "A device of this room cannot also be its other heat.",
-        "room_users_own_device": "A thermostat or relay of the room cannot say who uses it."
+        "room_users_own_device": "A thermostat or relay of the room cannot say who uses it.",
+        "no_relay_needs_source": "Without a relay the room needs the heat source of the house: its radiators heat with the boiler."
       }
     },
     "scenario": {

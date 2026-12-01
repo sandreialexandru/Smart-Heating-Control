@@ -339,7 +339,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self._house_away: str | None = None
         # The level of the schedule at the last look (a warmer one starting restarts
         # the occupancy count).
-        self._schedule_preset: str | None = None
+        self._schedule_level: str | None = None
         self._started_at = dt_util.utcnow()
         self._exercise_until: datetime | None = None
         self._relay_on: bool | None = None
@@ -1039,7 +1039,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         the level for *Eco after no occupancy for*, unless someone comes in.
         """
         preset = state.preset if state is not None else None
-        previous, self._schedule_preset = self._schedule_preset, preset
+        previous, self._schedule_level = self._schedule_level, preset
         if previous is None or preset is None or preset == previous:
             return
         if not as_list(self.config.get(CONF_OCCUPANCY_SENSORS)):

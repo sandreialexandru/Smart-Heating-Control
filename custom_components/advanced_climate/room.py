@@ -29,6 +29,7 @@ from homeassistant.helpers.event import async_call_later, async_track_state_chan
 from homeassistant.util import dt as dt_util
 
 from .const import (
+    CALENDAR_DAYS,
     COMMAND_HVAC,
     COMMAND_PRESET,
     COMMAND_TEMPERATURE,
@@ -1093,6 +1094,17 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             if message in self.schedule.profiles:
                 forced = message
         return self.house.is_workday(day), forced
+
+    def days_without_profile(self) -> list[date]:
+        """The coming schedule days (today and the 7 after, as far as the calendar
+        is read) without a profile: the room keeps its frost protection on them.
+
+        By date, as the room will really go: a profile chosen by a calendar event
+        covers its day, and a holiday or a workday on the weekend counts as one.
+        """
+        today = self.schedule.schedule_day(dt_util.now())
+        days = (today + timedelta(days=i) for i in range(CALENDAR_DAYS))
+        return [d for d in days if self.schedule.profile_for(d, *self._day_info(d)) is None]
 
     def can_advance(self) -> bool:
         """True when *Next now* can move the schedule on to its next level.

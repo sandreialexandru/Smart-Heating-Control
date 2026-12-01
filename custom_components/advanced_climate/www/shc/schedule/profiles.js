@@ -71,6 +71,15 @@ export const ProfilesMixin = (Base) =>
     /** Days without an active profile, in words ("" when every day has one). */
     _gapText(gap) {
       if (!gap) return "";
+      // The coming dates without a profile (the alert): "Monday, 14 December".
+      if (Array.isArray(gap.dates)) {
+        return gap.dates
+          .map((iso) => {
+            const [y, m, d] = iso.split("-").map(Number);
+            return new Date(y, m - 1, d).toLocaleDateString(this._lang(), { weekday: "long", day: "numeric", month: "long" });
+          })
+          .join(", ");
+      }
       const parts = (gap.days || []).map((d) => this._weekdayName(WEEKDAY_KEYS.indexOf(d)));
       if (gap.free_days) parts.push(this._t("gap_free_days"));
       if (gap.workdays) parts.push(this._t("gap_weekend_workdays"));

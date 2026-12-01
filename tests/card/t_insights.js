@@ -184,3 +184,10 @@ test("used by: the reason and the people in the details", async (p) => {
   const row = await p.evaluate(() => { const r = [...card.shadowRoot.querySelectorAll(".dev")].find((x) => /Ioana/.test(x.textContent)); return r && [r.querySelector("ha-icon").getAttribute("icon"), r.querySelector("small").textContent]; });
   eq(JSON.stringify(row), JSON.stringify(["mdi:account", "Uses the room"]), "details row");
 });
+
+test("schedule gap: the alert names the coming dates", async (p) => {
+  const alerts = [{ code: "schedule_gap", category: "warning", params: { days: ["mon"], dates: ["2026-12-14"] }, message: "x" }];
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", attrs: { alerts } }] });
+  const text = await p.evaluate(() => card._alertText({ code: "schedule_gap", params: { days: ["mon"], dates: ["2026-12-14"] } }));
+  ok(/Monday, December 14/.test(text), text);
+});

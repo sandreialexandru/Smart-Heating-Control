@@ -39,6 +39,7 @@ from homeassistant.util import dt as dt_util
 
 from . import sun as sun_signal
 from .const import (
+    CALENDAR_DAYS,
     CONF_ALERT_UNAVAILABLE_MINUTES,
     CONF_ARRIVAL_DELAY,
     CONF_ARRIVAL_DISTANCE,
@@ -177,8 +178,6 @@ from .util import (
 
 _LOGGER = logging.getLogger(__name__)
 
-# Days of calendar events read ahead: today and the next 7, like the Workday days.
-CALENDAR_DAYS = 8
 # A travel time of at most this many minutes is of a person already at home.
 AT_HOME_MINUTES = 1.0
 

@@ -40,7 +40,7 @@ async def test_a_level_by_target_then_back_to_the_schedule(
     await hass.async_block_till_done()
     state = hass.states.get(DECISION)
     assert state.state == "manual_override"
-    assert state.attributes["preset"] == "comfort"
+    assert state.attributes["override"]["preset"] == "comfort"
     assert hass.states.get("binary_sensor.bedroom_manual_change").state == "on"
 
     await hass.services.async_call(

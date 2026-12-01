@@ -733,7 +733,10 @@ async def test_random_houses_lived_in(
                     # Only a room used by someone in particular, while the house is home.
                     assert room.config.get("room_users"), fail(step, f"{room.name}: room_users")
                     assert house.presence_state == "home", fail(
-                        step, f"{room.name}: room_users away"
+                        step,
+                        f"{room.name}: room_users away; presence changed "
+                        f"{house.presence.changed_at} last eval {house._last_eval} "
+                        f"now {dt_util.utcnow()} decisions {list(room.decisions)[-3:]}",
                     )
                 value = room._resolve_temperature(decision.target) if decision.target else None
                 # On / off rooms without a command show the setpoint of the thermostat

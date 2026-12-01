@@ -5,7 +5,8 @@ const update = async (p, hass) => { await p.evaluate((h) => { card.hass = makeHa
 const target = (p, sel = ".hero .gauge") =>
   p.evaluate((s) => [...card.shadowRoot.querySelector(s).querySelectorAll(".gtarget")].map((g) => ({
     cls: g.getAttribute("class"),
-    color: g.querySelectorAll("line")[1].getAttribute("stroke"),
+    color: g.querySelectorAll("line")[1].style.stroke,
+    shown: getComputedStyle(g.querySelectorAll("line")[1]).stroke,
     title: g.querySelector("title")?.textContent || "",
   })), sel);
 
@@ -14,9 +15,16 @@ test("arc: only the target across it, in the colour of its level, and the ring o
   await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom" }] });
   const t = await target(p);
   eq(t.length, 1, "one line: the target, no other level");
-  eq(t[0].color, "#f2a900", "home colour");
+  eq(t[0].shown, "rgb(242, 169, 0)", "home colour (#f2a900)");
   ok(t[0].title.includes("21"), t[0].title);
   ok(await p.evaluate(() => !!card.shadowRoot.querySelector(".hero .gauge .gring")), "the ring of now");
+});
+
+test("theme: a --shc-level-* variable of the theme colours the level", async (p) => {
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom" }] });
+  await p.evaluate(() => { card.style.setProperty("--shc-level-home", "rgb(1, 2, 3)"); card.style.setProperty("--shc-heat-color", "rgb(4, 5, 6)"); });
+  eq((await target(p))[0].shown, "rgb(1, 2, 3)", "home from the theme");
+  eq(await p.evaluate(() => getComputedStyle(card.shadowRoot.querySelector("ha-card") || card).getPropertyValue("--ac-hot").trim()), "rgb(4, 5, 6)", "heat from the theme");
 });
 
 test("arc: a manual target in the colour of the text", async (p) => {
@@ -63,7 +71,7 @@ test("arc: before a change (the optimal start) the target line of the coming lev
   await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", state: "optimal_start", preset: "comfort", target: 22, current: 19 }] });
   const t = (await target(p))[0];
   ok(t.cls.includes("next"), t.cls);
-  eq(t.color, "#c2255c", "comfort");
+  eq(t.shown, "rgb(194, 37, 92)", "comfort (#c2255c)");
 });
 
 test("motion: a new temperature moves the arc, the ring and the number; nothing the first time", async (p) => {

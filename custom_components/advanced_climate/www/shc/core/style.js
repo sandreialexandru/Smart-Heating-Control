@@ -1,4 +1,5 @@
 // The style of the card and the panel: colours from the Home Assistant theme.
+// A theme may also set the --shc-* variables (docs/shc-theme.yaml); each has its default here.
 
 export const STYLE = `
   :host {
@@ -8,17 +9,18 @@ export const STYLE = `
     /* The secondary text of the theme, a fifth closer to the main text: readable (at least
        4.5:1, WCAG AA) on the grey of the blocks too, where the theme's grey is not. */
     --ac-muted: color-mix(in srgb, var(--secondary-text-color) 80%, var(--primary-text-color));
-    --ac-accent: var(--primary-color);
+    --ac-accent: var(--shc-accent-color, var(--primary-color));
     --ac-fixed: color-mix(in srgb, var(--primary-text-color) 65%, transparent);
-    --ac-out: #7d8ea8;
-    --ac-sun: #ffc61a;
-    --ac-hot: #d9480f;
-    --ac-warn: #c98a12;
-    --ac-err: var(--error-color, #db4437);
-    --ac-teal: #2f9e8f;
-    --ac-ok: #2f9e44;
+    --ac-out: var(--shc-outdoor-color, #7d8ea8);
+    --ac-sun: var(--shc-sun-color, #ffc61a);
+    --ac-hot: var(--shc-heat-color, #d9480f);
+    --ac-warn: var(--shc-warning-color, #c98a12);
+    --ac-err: var(--shc-error-color, var(--error-color, #db4437));
+    --ac-teal: var(--shc-teal-color, #2f9e8f);
+    --ac-blue: var(--shc-blue-color, #4a78b5);
+    --ac-ok: var(--shc-ok-color, #2f9e44);
     /* The home level (PRESET_COLORS), also for the presence at home. */
-    --ac-home: #f2a900;
+    --ac-home: var(--shc-level-home, #f2a900);
     /* The chosen button (mode, scenario): tinted with the accent, never only bold. */
     --ac-active-bg: color-mix(in srgb, var(--ac-accent) 18%, transparent);
     --ac-active-fg: color-mix(in srgb, var(--ac-accent) 72%, var(--primary-text-color));
@@ -44,7 +46,7 @@ export const STYLE = `
   .controls { align-items: flex-end; }
   .controls .toggle { min-height: 36px; }
   .hint { margin: 0; font-size: 0.85em; color: var(--ac-muted); line-height: 1.45; }
-  .hint.ok { color: #2f9e8f; }
+  .hint.ok { color: var(--ac-teal); }
   .hint.warn { color: var(--ac-warn); }
   .error { margin: 0; color: var(--error-color, #db4437); font-size: 0.85em; }
 
@@ -67,8 +69,8 @@ export const STYLE = `
   .pill.hot { background: var(--ac-hot); color: #fff; }
   .pill.warn { background: color-mix(in srgb, var(--warning-color, #f0ad4e) 18%, transparent); color: var(--ac-warn-fg); }
   .presence-state.home { background: color-mix(in srgb, var(--ac-home) 18%, transparent); }
-  .presence-state.nearby { background: color-mix(in srgb, #2f9e8f 22%, transparent); }
-  .presence-state.far { background: color-mix(in srgb, #8a96a3 25%, transparent); }
+  .presence-state.nearby { background: color-mix(in srgb, var(--ac-teal) 22%, transparent); }
+  .presence-state.far { background: color-mix(in srgb, var(--shc-level-away, #8a96a3) 25%, transparent); }
 
   /* buttons */
   .btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.9em; font-weight: 500;
@@ -323,7 +325,7 @@ export const STYLE = `
   .lg-sun { background: color-mix(in srgb, var(--ac-sun) 55%, transparent); height: 8px !important; }
   .lg i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
   .lg-temp { background: var(--ac-accent); }
-  .lg-target { background: linear-gradient(90deg, var(--ac-home), #5f6fd1); }
+  .lg-target { background: linear-gradient(90deg, var(--ac-home), var(--shc-level-sleep, #5f6fd1)); }
   .lg-heat { background: var(--ac-hot); height: 8px !important; opacity: 0.8; }
   .meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.85em; margin-top: 4px; }
   .presets { display: flex; flex-wrap: wrap; gap: 4px 12px; }
@@ -459,8 +461,8 @@ export const STYLE = `
     box-shadow: 0 0 0 2px var(--card-background-color), 0 0 0 4px var(--r); }
   .avatar img { width: 100%; height: 100%; object-fit: cover; }
   .avatar.home { --r: var(--ac-home); }
-  .avatar.nearby { --r: #2f9e8f; }
-  .avatar.far { --r: #8a96a3; }
+  .avatar.nearby { --r: var(--ac-teal); }
+  .avatar.far { --r: var(--shc-level-away, #8a96a3); }
   .avatars.sm { gap: 6px; padding: 3px; }
   .avatars.sm .avatar { width: 24px; height: 24px; font-size: 0.72em; }
   .avatars.sm.overlap { gap: 7px; flex-wrap: nowrap; }
@@ -474,7 +476,7 @@ export const STYLE = `
   .house-row .htitle ha-icon { --mdc-icon-size: 20px; }
   .pill.presence-state ha-icon { --mdc-icon-size: 15px; }
   .pill.presence-state.home ha-icon { color: var(--ac-home); }
-  .pill.presence-state.nearby ha-icon { color: #2f9e8f; }
+  .pill.presence-state.nearby ha-icon { color: var(--ac-teal); }
   .hname { font-weight: 600; }
 
   .block.house { container-type: inline-size; }
@@ -511,17 +513,17 @@ export const STYLE = `
   .abtn ha-icon { --mdc-icon-size: 20px; }
   .abtn:hover { background: var(--ac-surface-2); }
   .abtn.warn { --t: var(--warning-color, #f0ad4e); }
-  .abtn.teal { --t: #2f9e8f; }
-  .abtn.blue { --t: #4a78b5; }
+  .abtn.teal { --t: var(--ac-teal); }
+  .abtn.blue { --t: var(--ac-blue); }
   .abtn.on, .abtn.open { border-color: color-mix(in srgb, var(--t) 60%, transparent); background: color-mix(in srgb, var(--t) 16%, transparent); font-weight: 600; }
   .abtn.on ha-icon { color: var(--t); }
   .panel { --t: var(--ac-accent); display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 12px;
     background: color-mix(in srgb, var(--t) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--t) 40%, transparent); }
-  .panel.teal { --t: #2f9e8f; }
-  .panel.blue { --t: #4a78b5; }
+  .panel.teal { --t: var(--ac-teal); }
+  .panel.blue { --t: var(--ac-blue); }
   .panel-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
   .panel-head > :last-child { margin-left: auto; }
-  .pill.state.on, .pill.teal { background: #2f9e8f; color: #fff; }
+  .pill.state.on, .pill.teal { background: var(--ac-teal); color: #fff; }
 
   /* rooms */
   /* Neutral rooms: the level colour only on the arc and its dot; the outline only for an alert. */
@@ -592,7 +594,7 @@ export const STYLE = `
   .chip.soft.on { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 55%, transparent); }
   .chip.soft.neutral { background: var(--ac-surface-2); }
   .chip.neutral ha-icon { color: var(--ac-muted); }
-  .chip.guest ha-icon { color: #2f9e8f; }
+  .chip.guest ha-icon { color: var(--ac-teal); }
   .today { display: flex; flex-direction: column; gap: 4px; }
   .tlabel { font-size: 0.78em; color: var(--ac-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .tlabel b { color: var(--primary-text-color); font-weight: 600; }

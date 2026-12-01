@@ -222,7 +222,7 @@ export const ChartMixin = (Base) =>
           const x0 = x(sg.s);
           const x1 = x(sg.e);
           const yy = y(sg.v);
-          return `<line x1="${x0}" x2="${x1}" y1="${yy}" y2="${yy}" stroke="${c}" class="tline ${sg.future ? "future" : ""}"></line>`;
+          return `<line x1="${x0}" x2="${x1}" y1="${yy}" y2="${yy}" style="stroke:${c}" class="tline ${sg.future ? "future" : ""}"></line>`;
         })
         .join("");
       const steps = (shows("target") ? d.segs : [])
@@ -315,8 +315,8 @@ export const ChartMixin = (Base) =>
           const before = d.segs.find((sg) => sg.s <= s0 - 1 && s0 - 1 < sg.e);
           const levels = [num(est.temperature), before ? before.v : null].filter((v) => v !== null);
           const yTop = levels.length ? Math.min(BOTTOM, Math.max(TOP, y(Math.max(...levels)))) : TOP;
-          optimal = `<rect x="${xa}" y="${yTop}" width="${Math.max(1, xb - xa)}" height="${BOTTOM - yTop}" fill="${c}" class="optband"></rect>
-            <line x1="${x(s0)}" x2="${x(s0)}" y1="${yTop}" y2="${BOTTOM}" stroke="${c}" class="optline"></line>`;
+          optimal = `<rect x="${xa}" y="${yTop}" width="${Math.max(1, xb - xa)}" height="${BOTTOM - yTop}" style="fill:${c}" class="optband"></rect>
+            <line x1="${x(s0)}" x2="${x(s0)}" y1="${yTop}" y2="${BOTTOM}" style="stroke:${c}" class="optline"></line>`;
           const text = this._t(est.kind === "optimal_start" ? "est_mark_start" : "est_mark_stop").replace(
             "{time}",
             this._fmtTime(est.started_at || est.starts_at)

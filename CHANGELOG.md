@@ -130,6 +130,9 @@ GitHub releases.
 
 ### Fixed
 
+- ⏱️ The duration of `advanced_climate.set_override` in the action form goes up to
+  72 hours, the most the service accepts (it offered up to 168, refused above 72).
+
 - 🛏️ **Occupancy and the optimal start** (#56): an empty room no longer stops
   the optimal start (nobody is there yet), and when a warmer level begins the
   occupancy count starts from it, so a warmed room is not put on `eco` at once

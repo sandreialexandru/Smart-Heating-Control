@@ -61,6 +61,7 @@ async def test_next_now_until_the_change_then_the_schedule(
     # Kept over a restart.
     assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.async_block_till_done()
+    await _tick(hass, freezer, 15)
     assert _attrs(hass)["preset"] == "sleep" and _attrs(hass)["advance"] is not None
 
     # 22:00 comes: the schedule is sleep by itself, the move ends without a jump.

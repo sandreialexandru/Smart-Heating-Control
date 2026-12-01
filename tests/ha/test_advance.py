@@ -145,3 +145,30 @@ async def test_a_new_schedule_ends_the_move(
     assert a["advance"] is None and a["preset"] == "home"
     assert _local(a["next_change"]).hour == 21
     assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_automatic_also_ends_the_move(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Automatic is back to the schedule as it is: the manual change and the move end."""
+    entry = await _setup(hass, freezer)
+    await _tick(hass, freezer, 15)
+    await _advance(hass)
+    await hass.services.async_call(
+        DOMAIN, "set_override", {"room": "Bedroom", "preset": "comfort"}, blocking=True
+    )
+    await _tick(hass, freezer, 15)
+    assert hass.states.get(DECISION).state == "manual_override"
+    await hass.services.async_call(DOMAIN, "clear_override", {"room": "Bedroom"}, blocking=True)
+    await _tick(hass, freezer, 15)
+    a = _attrs(hass)
+    assert hass.states.get(DECISION).state == "schedule"
+    assert a["advance"] is None and a["preset"] == "home"
+
+    # The same from the house button (every room).
+    await _advance(hass)
+    house = entry.runtime_data
+    await house.async_clear_overrides()
+    await _tick(hass, freezer, 15)
+    assert _attrs(hass)["advance"] is None and _attrs(hass)["preset"] == "home"
+    assert await hass.config_entries.async_unload(entry.entry_id)

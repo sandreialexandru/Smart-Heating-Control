@@ -127,7 +127,7 @@ data:
 
 ### `advanced_climate.clear_override`
 
-Back to automatic (every room, when no room is given; a room that does not exist gives an error).
+Back to automatic (every room, when no room is given; a room that does not exist gives an error): the manual changes end, and so does a schedule moved on early (*Next*).
 
 ### `advanced_climate.advance_schedule`
 

@@ -240,7 +240,8 @@ outside* appear as they are now, for the whole period.
 
 While the room follows its schedule, **Next** (in the row of the room's
 buttons) moves it on to its next level now; its tooltip says which and when.
-While it is moved, **Schedule** goes back, and the reason says *moved on from*
+While it is moved, the button shows as on and pressing it again goes back
+(**Automatic** too, with the manual changes); the reason says *moved on from*
 the time of the change. See [chapter 4](04-schedule.md#next-now).
 
 ### Set for a while

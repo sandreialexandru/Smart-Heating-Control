@@ -239,8 +239,8 @@ senzorii căzuți și *Cald afară* apar așa cum sunt acum, pe toată perioada.
 
 Cât camera urmează programul, **Următorul** (în rândul de butoane al camerei) o
 mută la nivelul următor de acum; textul de la trecerea mouse-ului spune care și
-când. Cât e mutat, **Program** revine, iar motivul spune *mutat de la* ora
-schimbării. Vezi [capitolul 4](04-program.ro.md#următorul-acum).
+când. Cât e mutat, butonul apare pornit și încă o apăsare revine (la fel **Automat**,
+împreună cu modificările manuale); motivul spune *mutat de la* ora schimbării. Vezi [capitolul 4](04-program.ro.md#următorul-acum).
 
 ### Setează temporar
 

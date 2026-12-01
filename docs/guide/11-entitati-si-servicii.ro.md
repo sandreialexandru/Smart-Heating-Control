@@ -126,7 +126,7 @@ data:
 
 ### `advanced_climate.clear_override`
 
-Revine la automat (toate camerele, dacă nu se dă o cameră; o cameră care nu există dă o eroare).
+Revine la automat (toate camerele, dacă nu se dă o cameră; o cameră care nu există dă o eroare): modificările manuale se termină, la fel și programul mutat mai devreme (*Următorul*).
 
 ### `advanced_climate.advance_schedule`
 

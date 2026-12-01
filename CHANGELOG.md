@@ -25,7 +25,7 @@ GitHub releases.
   now, until the time of that change. It is still the schedule: presence,
   modes, windows and an empty room apply above it, and the optimal start works
   from the change after it. It ends by itself at that time or when the schedule
-  changes; *Schedule* goes back (#58).
+  changes; *Next* again (shown as on) or *Automatic* goes back (#58).
 
 - 👁️ **What the house shows** (options of the house, *Display in the panel and
   the card*): the mode buttons, the people, the values of the house and the

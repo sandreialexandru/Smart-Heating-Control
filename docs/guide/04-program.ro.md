@@ -130,7 +130,8 @@ la 23:00 programul e oricum `sleep`, deci atunci nu se mai schimbă nimic.
   06:00); oprirea optimă spre schimbarea sărită nu mai are ce face.
 - Se termină singur la ora schimbării sărite, sau mai devreme când programul nu
   mai are acea schimbare ca următoare (alt profil, un scenariu, programul
-  editat). **Program** (în același loc) revine imediat.
+  editat). Încă un **Următorul** (apare pornit cât programul e mutat), sau
+  **Automat**, revine imediat.
 - Se oferă doar cât camera urmează programul: nu în timpul unei porniri sau
   opriri optime (camera e deja pe nivelul următor), al unui nivel din calendar,
   al unei modificări manuale, într-o zi fără profil activ sau sub altă regulă.

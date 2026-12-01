@@ -206,10 +206,12 @@ def async_setup_services(hass: HomeAssistant) -> None:
             await room.house.async_evaluate_or_notify()
 
     async def clear_override(call: ServiceCall) -> None:
-        """Clear the manual changes of the given rooms (all when none is given)."""
+        """Back to the schedule as it is: the manual changes of the given rooms (all
+        when none is given) end, and so does a schedule moved on early (*Next*)."""
         houses: set[House] = set()
         for room in _rooms(hass, call, required=False):
             room.clear_override()
+            room.cancel_advance()
             houses.add(room.house)
         for house in houses:
             await house.async_evaluate_or_notify()

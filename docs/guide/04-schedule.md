@@ -128,7 +128,8 @@ time that change was planned for. E.g. the living room goes to `sleep` at
   optimal stop towards the change it skipped has nothing left to do.
 - It ends by itself at the time of the change it skipped, or earlier when the
   schedule no longer has that change next (another profile, a scenario, an
-  edited schedule). **Schedule** (the same place) goes back at once.
+  edited schedule). **Next** again (it shows as on while the schedule is moved),
+  or **Automatic**, goes back at once.
 - It is offered only while the room follows its schedule: not during an optimal
   start or stop (the room is already on the next level), a calendar level, a
   manual change, a day without an active profile or another rule.

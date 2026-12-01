@@ -81,8 +81,9 @@ class ClearRoomOverrideButton(RoomEntity, ButtonEntity):
         super().__init__(room, "clear_override")
 
     async def async_press(self) -> None:
-        """Press."""
+        """Press: back to the schedule as it is (also a schedule moved on early)."""
         self.room.clear_override()
+        self.room.cancel_advance()
         await self.house.async_evaluate_or_notify()
 
 

@@ -729,7 +729,9 @@ async def test_random_houses_lived_in(
                 frost, maximum = room.frost_temp(), room.max_temp()
                 decision = room.decision
                 assert decision is not None, fail(step, f"{room.name} has no decision")
-                if decision.rule == "room_users":
+                # (Not while an evaluation of the house is still sending commands: the
+                # presence is new, the rooms after this one are not decided yet.)
+                if decision.rule == "room_users" and not house._eval_lock.locked():
                     # Only a room used by someone in particular, while the house is home.
                     assert room.config.get("room_users"), fail(step, f"{room.name}: room_users")
                     assert house.presence_state == "home", fail(

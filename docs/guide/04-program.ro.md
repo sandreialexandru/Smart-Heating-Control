@@ -61,6 +61,14 @@ card:
 5. niciunul: ziua rămâne pe **antiîngheț**, iar camera afișează alerta *Fără
    profil activ în program: …*.
 
+Alerta numește datele care urmează fără profil (azi și următoarele 7 zile, cât
+se citește calendarul), așa cum va merge camera de fapt: o zi acoperită de un
+eveniment din calendar nu e o lipsă, o sărbătoare contează ca zi liberă. Așa, o
+cameră condusă doar din calendar, cu profilele ei oprite, nu primește o alertă
+falsă. Mai sigur: un profil activ pe toate zilele ca bază, iar evenimentele
+schimbă doar zilele care diferă, ca să nu rămână camera pe antiîngheț dacă
+calendarul nu poate fi citit.
+
 **Profilurile active nu se suprapun.** Pornirea unui profil le oprește pe cele
 active cu care s-ar suprapune: „toate zilele” se suprapune cu zilele lucrătoare
 și cu weekendul, iar zilele anume se suprapun când au o zi comună. Astfel o zi

@@ -140,8 +140,6 @@ TEXTS: dict[str, dict[str, str]] = {
         "resolved_frost_protection": "The room is back at the frost protection temperature.",
         "resolved_mold_risk": "The mold risk is over: the walls are dry enough again.",
         # Values.
-        "free_days": "free days (holidays)",
-        "weekend_workdays": "workdays on the weekend",
         "wf_cutoff": "turn heating off when warm",
         "wf_season_auto": "automatic season",
         "wf_compensation": "outdoor compensation",
@@ -204,8 +202,6 @@ TEXTS: dict[str, dict[str, str]] = {
         "resolved_not_turned_off": "{entities} urmează din nou comenzile.",
         "resolved_frost_protection": "Camera a revenit la temperatura de antiîngheț.",
         "resolved_mold_risk": "Riscul de mucegai a trecut: pereții sunt din nou destul de uscați.",
-        "free_days": "zilele libere (sărbători)",
-        "weekend_workdays": "zilele lucrătoare din weekend",
         "wf_cutoff": "oprirea când e cald",
         "wf_season_auto": "sezonul automat",
         "wf_compensation": "compensarea exterioară",
@@ -268,8 +264,6 @@ TEXTS: dict[str, dict[str, str]] = {
         "resolved_not_turned_off": "{entities} folgt wieder den Befehlen.",
         "resolved_frost_protection": "Der Raum ist wieder auf Frostschutztemperatur.",
         "resolved_mold_risk": "Die Schimmelgefahr ist vorbei: Die Wände sind wieder trocken genug.",
-        "free_days": "freie Tage (Feiertage)",
-        "weekend_workdays": "Arbeitstage am Wochenende",
         "wf_cutoff": "Heizung aus, wenn es warm ist",
         "wf_season_auto": "automatische Heizperiode",
         "wf_compensation": "Außenkompensation",
@@ -332,8 +326,6 @@ TEXTS: dict[str, dict[str, str]] = {
         "resolved_not_turned_off": "{entities} volgt de opdrachten weer.",
         "resolved_frost_protection": "De kamer is weer op de vorstbeveiligingstemperatuur.",
         "resolved_mold_risk": "Het schimmelrisico is voorbij: de muren zijn weer droog genoeg.",
-        "free_days": "vrije dagen (feestdagen)",
-        "weekend_workdays": "werkdagen in het weekend",
         "wf_cutoff": "verwarming uit als het warm is",
         "wf_season_auto": "automatisch seizoen",
         "wf_compensation": "buitencompensatie",
@@ -396,8 +388,6 @@ TEXTS: dict[str, dict[str, str]] = {
         "resolved_not_turned_off": "{entities} suit de nouveau les commandes.",
         "resolved_frost_protection": "La pièce est revenue à la température hors-gel.",
         "resolved_mold_risk": "Le risque de moisissure est passé : les murs sont de nouveau assez secs.",
-        "free_days": "jours libres (fériés)",
-        "weekend_workdays": "jours ouvrés le week-end",
         "wf_cutoff": "couper le chauffage quand il fait doux",
         "wf_season_auto": "saison automatique",
         "wf_compensation": "compensation extérieure",
@@ -460,8 +450,6 @@ TEXTS: dict[str, dict[str, str]] = {
         "resolved_not_turned_off": "{entities} segue di nuovo i comandi.",
         "resolved_frost_protection": "La stanza è tornata alla temperatura antigelo.",
         "resolved_mold_risk": "Il rischio muffa è passato: le pareti sono di nuovo abbastanza asciutte.",
-        "free_days": "giorni liberi (festivi)",
-        "weekend_workdays": "giorni lavorativi nel fine settimana",
         "wf_cutoff": "spegnere il riscaldamento quando fa caldo",
         "wf_season_auto": "stagione automatica",
         "wf_compensation": "compensazione esterna",
@@ -524,8 +512,6 @@ TEXTS: dict[str, dict[str, str]] = {
         "resolved_not_turned_off": "{entities} vuelve a seguir las órdenes.",
         "resolved_frost_protection": "La habitación ha vuelto a la temperatura antiheladas.",
         "resolved_mold_risk": "El riesgo de moho ha pasado: las paredes vuelven a estar lo bastante secas.",
-        "free_days": "días libres (festivos)",
-        "weekend_workdays": "días laborables en fin de semana",
         "wf_cutoff": "apagar la calefacción cuando hace calor",
         "wf_season_auto": "temporada automática",
         "wf_compensation": "compensación exterior",
@@ -588,8 +574,6 @@ TEXTS: dict[str, dict[str, str]] = {
         "resolved_not_turned_off": "{entities} svarar på kommandon igen.",
         "resolved_frost_protection": "Rummet har nått frostskyddstemperaturen igen.",
         "resolved_mold_risk": "Mögelrisken är över. Väggarna är tillräckligt torra igen.",
-        "free_days": "lediga dagar (helgdagar)",
-        "weekend_workdays": "arbetsdagar på helgen",
         "wf_cutoff": "stäng av uppvärmningen när det är varmt ute",
         "wf_season_auto": "automatisk uppvärmningssäsong",
         "wf_compensation": "utomhuskompensering",
@@ -681,12 +665,11 @@ def _values(lang: str, code: str, params: dict[str, Any]) -> dict[str, str]:
     if isinstance(params.get("features"), list):
         values["features"] = ", ".join(texts.get(f"wf_{f}", str(f)) for f in params["features"])
     if code == "schedule_gap":
-        days = [WEEKDAYS[lang].get(str(d), str(d)) for d in params.get("days") or []]
-        if params.get("free_days"):
-            days.append(texts["free_days"])
-        if params.get("workdays"):
-            days.append(texts["weekend_workdays"])
-        values["days"] = ", ".join(days)
+        # The coming dates without a profile: "Monday 2026-12-14".
+        values["days"] = ", ".join(
+            f"{WEEKDAYS[lang].get(str(d), str(d))} {day}"
+            for d, day in zip(params.get("days") or [], params.get("dates") or [], strict=False)
+        )
     return values
 
 

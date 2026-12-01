@@ -376,7 +376,7 @@ pentru avertizări.
 | Unele camere rămân reci, altele sunt calde | cu *Alertă când o cameră rămâne mai rece cu* |
 | Nivelul … nu există pe … | un preset ales pentru un nivel lipsește de pe termostat și temperatura lui e necunoscută |
 | Programul e invalid | se folosește programul implicit |
-| Fără profil activ în program: … | zile fără profil activ (antiîngheț) |
+| Fără profil activ în program: … | datele care urmează (următoarele 8 zile) fără profil, cu tot cu evenimentele din calendar (antiîngheț) |
 | Camere necesare pentru pornirea sursei de căldură: … | mai multe camere necesare decât are casa (au fost șterse camere): sursa pornește doar pentru antiîngheț |
 | Camera are …°, sub temperatura de antiîngheț | camera e cu 0,5° sau mai mult sub ea: încălzirea nu o poate menține (se anunță și când revine) |
 | Încălzirea e în pauză de peste … h | pauza e pornită mai mult de *Amintește când pauza durează mai mult de* (implicit 12 h), apoi o dată pe zi |

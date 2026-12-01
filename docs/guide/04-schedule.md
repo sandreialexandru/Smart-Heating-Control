@@ -60,6 +60,14 @@ Every profile has **its days** and is **on or off**. Set in the card:
 5. none: the day stays on **frost protection**, and the room shows the alert
    *No active schedule profile: …*.
 
+The alert names the coming dates without a profile (today and the next 7 days,
+as far as the calendar is read), as the room will really go: a day covered by a
+calendar event is no gap, a holiday counts as a free day. So a room driven only
+by calendar events, its own profiles off, gets no false alert. Safer still:
+keep one profile active for all days as the base and let the events change only
+the days that differ, so the room is not left on frost protection if the
+calendar cannot be read.
+
 **Active profiles never overlap.** Turning a profile on turns off the active
 ones it would overlap: "all days" overlaps workdays and the weekend, and chosen
 days overlap when they share a day. So a day never has two profiles. The card

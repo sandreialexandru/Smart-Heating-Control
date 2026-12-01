@@ -42,9 +42,7 @@ from .mold import MOLD_CLEAR_RH, MOLD_MINUTES, MOLD_SURFACE_RH, surface_humidity
 from .room_common import (
     FROST_ALERT_MARGIN,
 )
-from .schedule import (
-    uncovered_days,
-)
+from .schedule import WEEKDAYS
 from .util import (
     as_list,
     finite,
@@ -355,29 +353,26 @@ class RoomAlerts:
             )
         else:
             house.clear_alert(f"schedule_{self.id}")
-        # Days without an active profile (frost protection on those days).
-        gaps = (
-            uncovered_days(self.schedule.profile_days)
-            if not (
-                self.config.get(CONF_SCHEDULE_SOURCE) == SCHEDULE_HELPER
-                and self.config.get(CONF_SCHEDULE_HELPER)
-            )
-            else {"days": [], "free_days": False, "workdays": False}
+        # The coming days without a profile (frost protection on those days): by
+        # date, as the room will really go, so a profile chosen by a calendar
+        # event, a holiday or a workday on the weekend count as they will.
+        missing = (
+            []
+            if self.config.get(CONF_SCHEDULE_SOURCE) == SCHEDULE_HELPER
+            and self.config.get(CONF_SCHEDULE_HELPER)
+            else self.days_without_profile()
         )
-        if gaps["days"] or gaps["free_days"] or gaps["workdays"]:
+        if missing:
             house.notify(
                 f"schedule_gap_{self.id}",
                 f"{self.name}: no active schedule profile on "
-                + ", ".join(
-                    [
-                        *gaps["days"],
-                        *(["free days"] if gaps["free_days"] else []),
-                        *(["workdays on the weekend"] if gaps["workdays"] else []),
-                    ]
-                )
+                + ", ".join(d.isoformat() for d in missing)
                 + "; the room keeps its frost protection on those days.",
                 code="schedule_gap",
-                params=dict(gaps),
+                params={
+                    "days": [WEEKDAYS[d.weekday()] for d in missing],
+                    "dates": [d.isoformat() for d in missing],
+                },
                 room=self.id,
             )
         else:

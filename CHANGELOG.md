@@ -119,6 +119,10 @@ GitHub releases.
 
 ### Fixed
 
+- 🗓️ **No active schedule profile** looks at the coming dates (the next 8
+  days), calendar events and holidays included, and names them: a room driven
+  only by calendar events no longer gets a false alert (#47).
+
 - 🚶 **Rooms with occupancy sensors when people come back** (#52): on the way
   home and during the preheating before the end of a vacation they now count
   as occupied and preheat with the others; once someone is home their count

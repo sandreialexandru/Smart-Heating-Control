@@ -77,13 +77,16 @@ class NotificationTextsTest(unittest.TestCase):
             alerts.alert_text("en-GB", "auto_vacation_on", {}, "x"),
             "Everyone has been away for a long time: the automatic holiday started.",
         )
-        self.assertEqual(alerts.TEXTS["en-GB"]["free_days"], "free days (bank holidays)")
+        self.assertEqual(alerts.british("free days (holidays)"), "free days (bank holidays)")
         text = alerts.alert_text("fr", "battery_low", {"device": "TRV", "level": 9}, "x")
         self.assertEqual(text, "Batterie faible sur TRV (9 %).")
         text = alerts.alert_text(
-            "de", "schedule_gap", {"days": ["sat", "sun"], "free_days": True}, "x"
+            "de",
+            "schedule_gap",
+            {"days": ["sat", "sun"], "dates": ["2026-12-19", "2026-12-20"]},
+            "x",
         )
-        self.assertIn("Samstag, Sonntag, freie Tage (Feiertage)", text)
+        self.assertIn("Samstag 2026-12-19, Sonntag 2026-12-20", text)
 
 
 class BritishTest(unittest.TestCase):

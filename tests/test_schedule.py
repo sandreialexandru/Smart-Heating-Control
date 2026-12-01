@@ -264,32 +264,6 @@ class ProfileDaysTest(unittest.TestCase):
         )
         self.assertFalse(fixed["weekend"]["enabled"])
 
-    def test_uncovered_days(self) -> None:
-        u = schedule.uncovered_days
-        self.assertEqual(
-            u(
-                {
-                    "a": {"days": "workday", "enabled": True},
-                    "b": {"days": "weekend", "enabled": True},
-                }
-            ),
-            {"days": [], "free_days": False, "workdays": False},
-        )
-        self.assertEqual(
-            u({"a": {"days": "workday", "enabled": True}}),
-            {"days": ["sat", "sun"], "free_days": True, "workdays": False},
-        )
-        self.assertEqual(
-            u(
-                {
-                    "a": {"days": ["mon", "wed"], "enabled": True},
-                    "b": {"days": "weekend", "enabled": True},
-                }
-            ),
-            {"days": ["tue", "thu", "fri"], "free_days": False, "workdays": True},
-        )
-        self.assertEqual(u({"a": {"days": "all", "enabled": True}})["days"], [])
-
 
 class ClockChangeTest(unittest.TestCase):
     """A slot at 03:30 on the days the clock changes (Romania: 03:00 / 04:00)."""

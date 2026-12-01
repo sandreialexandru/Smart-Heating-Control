@@ -365,6 +365,8 @@ CONF_TOP_UP: Final = "top_up"
 # The relays of the heating circuits of the house (a pump or zone valve each),
 # with the heat source; a room on the heat source may take one of them.
 CONF_CIRCUITS: Final = "circuits"
+# Days of calendar events read ahead: today and the next 7, like the Workday days.
+CALENDAR_DAYS: Final = 8
 CONF_CIRCUIT: Final = "circuit"
 CONF_TRV_BOOST_TEMP: Final = "trv_boost_temperature"  # °C; empty = maximum of the house
 CONF_STOP_TOLERANCE: Final = "stop_tolerance"  # comfort kept by optimal stop (other thermostats)

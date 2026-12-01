@@ -288,29 +288,6 @@ def validate_profile_days(data: object, names: Iterable[str]) -> dict[str, dict]
     return normalize_profile_days(data, names)
 
 
-def uncovered_days(profile_days: dict[str, dict]) -> dict[str, object]:
-    """Days without an active profile.
-
-    ``days``: weekdays without a profile in a usual week (Monday to Friday
-    workdays, Saturday and Sunday free); ``free_days``: a free weekday (a
-    holiday) has no profile; ``workdays``: a workday on Saturday or Sunday has
-    no profile.
-    """
-    active = [m["days"] for m in profile_days.values() if m.get("enabled")]
-    specific = {d for days in active if isinstance(days, list) for d in days}
-    has_all = DAYS_ALL in active
-    work = has_all or DAYS_WORKDAY in active
-    free = has_all or DAYS_WEEKEND in active
-    days = [
-        d for i, d in enumerate(WEEKDAYS) if d not in specific and not (work if i < 5 else free)
-    ]
-    return {
-        "days": days,
-        "free_days": not free and any(d not in specific for d in WEEKDAYS[:5]),
-        "workdays": not work and any(d not in specific for d in WEEKDAYS[5:]),
-    }
-
-
 DayInfo = Callable[[date], tuple[bool, str | None]]
 """Return (is_workday, forced_profile) for a date."""
 

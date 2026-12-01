@@ -335,7 +335,9 @@ async def test_set_schedule_service(hass: HomeAssistant, freezer: FrozenDateTime
     assert decision.attributes["profile_days"]["workday"]["days"] == ["tue", "wed", "thu", "fri"]
     assert decision.attributes["next_preset"] == "home"
     gap = [a for a in decision.attributes["alerts"] if a.get("code") == "schedule_gap"]
-    assert gap and gap[0]["params"]["days"] == ["mon"]
+    # The coming Mondays (today and the next one) by date.
+    assert gap and gap[0]["params"]["days"] == ["mon", "mon"]
+    assert gap[0]["params"]["dates"] == ["2026-10-12", "2026-10-19"]
     # Profiles on for the same days are refused.
     with pytest.raises(ServiceValidationError):
         await hass.services.async_call(
@@ -3050,7 +3052,7 @@ async def test_alerts_resolved(hass: HomeAssistant, freezer: FrozenDateTimeFacto
         "gap",
         "x",
         code="schedule_gap",
-        params={"days": ["sat"], "free_days": True, "workdays": False},
+        params={"days": ["sat"], "dates": ["2026-10-17"]},
         room=room.id,
     )
     house.clear_alert("win")
@@ -3059,7 +3061,7 @@ async def test_alerts_resolved(hass: HomeAssistant, freezer: FrozenDateTimeFacto
     await hass.async_block_till_done()
     assert [c.data["message"] for c in phone] == [
         "Bedroom: A window has been open for more than 30 min.",
-        "Bedroom: No active schedule profile: Saturday, free days (holidays); the room keeps its frost protection on those days.",
+        "Bedroom: No active schedule profile: Saturday 2026-10-17; the room keeps its frost protection on those days.",
         "Bedroom: The window is closed again.",
     ]
     assert phone[2].data["data"]["tag"] == "advanced_climate_win"

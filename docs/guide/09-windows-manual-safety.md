@@ -374,7 +374,7 @@ as the recipient of the important alerts and of the warnings.
 | Some rooms stay cold while others are warm | with *Alert when a room stays colder than* |
 | The level … is not available on … | a preset chosen for a level is missing on the thermostat and its temperature is unknown |
 | The schedule is invalid | the default schedule is used |
-| No active schedule profile: … | days without an active profile (frost protection) |
+| No active schedule profile: … | coming dates (the next 8 days) without a profile, calendar events included (frost protection) |
 | Rooms needed to start the heat source is … | more rooms needed than the house has (rooms were removed): the heat source starts only for frost protection |
 | The room is …°, below the frost protection temperature | the room is 0.5° or more below it: the heating cannot keep it (its end is told when it is back) |
 | The heating has been paused for more than … h | the pause is on longer than *Remind when the pause lasts longer than* (12 h by default), then once a day |

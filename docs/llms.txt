@@ -1,0 +1,34 @@
+---
+layout: null
+sitemap: false
+---
+# SHC – Smart Heating Control
+
+> SHC (Smart Heating Control) is a free, open source custom integration for Home Assistant, installed with HACS, that runs the heating of a whole house room by room. Each room has its own schedule, adjusted automatically by presence (home, nearby, far), open windows, the weather and manual changes, with optimal start and stop learned per room and control of the boiler or heat pump from the rooms' heat demand. It works with TRVs, Generic Thermostat and relays with a room temperature sensor.
+
+- Repository and installation: https://github.com/sandreialexandru/Smart-Heating-Control
+- Website: {{ '/' | absolute_url }}
+- Interactive configurator: {{ '/configurator.html' | absolute_url }}
+- License: MIT. Requires Home Assistant and HACS.
+
+## Guide
+
+{% assign all = site.pages | where_exp: "p", "p.path contains 'guide/'" | sort: "path" -%}
+- [Contents](https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/guide/README.md)
+{% for p in all -%}
+{%- unless p.path contains '.ro.' or p.name == 'README.md' %}
+- [{{ p.title }}](https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/{{ p.path }})
+{%- endunless -%}
+{%- endfor %}
+
+## More
+
+- [How the rooms learn: the thermal model](https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/learning.md)
+- [Reference of every setting](https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/reference.md)
+- [Devices it was tested with](https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/tested-with.md)
+- [How feature requests are decided](https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/CONTRIBUTING.md)
+- [Changelog](https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/CHANGELOG.md)
+
+## Optional
+
+- [The guide in Romanian](https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/guide/README.ro.md)

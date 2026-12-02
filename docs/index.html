@@ -9,6 +9,10 @@ description: Room-by-room heating schedules for Home Assistant that follow prese
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
+<meta property="og:image" content="{{ '/images/panel-rooms.png' | absolute_url }}">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SHC – Smart Heating Control", "alternateName": "Smart Heating Control", "description": {{ page.description | jsonify }}, "applicationCategory": "UtilitiesApplication", "applicationSubCategory": "Home Assistant integration", "operatingSystem": "Home Assistant", "url": {{ '/' | absolute_url | jsonify }}, "downloadUrl": "https://github.com/sandreialexandru/Smart-Heating-Control", "codeRepository": "https://github.com/sandreialexandru/Smart-Heating-Control", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "image": {{ '/images/panel-rooms.png' | absolute_url | jsonify }}, "screenshot": {{ '/images/panel-rooms.png' | absolute_url | jsonify }}, "author": {"@type": "Person", "name": "sandreialexandru", "url": "https://github.com/sandreialexandru"}}
+</script>
 <meta name="theme-color" content="#121012">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

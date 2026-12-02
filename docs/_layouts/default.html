@@ -23,7 +23,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{% seo %}
+{%- assign desc = "" -%}
+{%- assign parts = content | split: "<p>" -%}
+{%- for part in parts offset: 1 -%}
+  {%- assign txt = part | split: "</p>" | first | strip_html | normalize_whitespace -%}
+  {%- if txt.size > 60 -%}{%- assign desc = txt | truncate: 158 -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- if desc == "" -%}{%- assign desc = site.description | normalize_whitespace -%}{%- endif -%}
+{%- assign full_title = page.title | default: site.title | append: " | SHC – Smart Heating Control" -%}
+<title>{{ full_title | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SHC – Smart Heating Control">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ '/images/panel-rooms.png' | absolute_url }}">
+<meta property="og:locale" content="{% if ro %}ro_RO{% else %}en_GB{% endif %}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "TechArticle", "headline": {{ page.title | default: site.title | jsonify }}, "description": {{ desc | jsonify }}, "inLanguage": "{% if ro %}ro{% else %}en{% endif %}", "url": {{ page.url | absolute_url | jsonify }}, "image": {{ '/images/panel-rooms.png' | absolute_url | jsonify }}, "author": {"@type": "Person", "name": "sandreialexandru", "url": "https://github.com/sandreialexandru"}, "isPartOf": {"@type": "WebSite", "name": "SHC – Smart Heating Control", "url": {{ '/' | absolute_url | jsonify }}}, "about": {"@type": "SoftwareApplication", "name": "Smart Heating Control"}}
+</script>
 <meta name="theme-color" content="#121012">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

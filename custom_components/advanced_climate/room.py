@@ -203,6 +203,8 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         )
         self._boost_demand = False  # the room asks for heat (boost rooms)
         self._boosted = False  # the TRVs hold the boost temperature we sent
+        # The child lock undid a manual change: the next evaluation sends anyway.
+        self._force_apply = False
         self._boost_base: float | None = None  # the target under the boost (°C)
 
         # Custom level names (when not using Generic Thermostat).
@@ -1308,6 +1310,17 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         preset, schedule_rule = self._schedule_preset(now, state)
         inputs = self._inputs(now, state, preset, schedule_rule)
         decision = decide(inputs)
+        if (
+            self.override is not None
+            and decision.rule == RULE_MAX
+            and decision.key == "max_room"
+            and not self.house.paused
+        ):
+            # A relay / on-off room turned on by hand reached the maximum: the
+            # manual change ends and the room follows its schedule again.
+            self.clear_override()
+            inputs = self._inputs(now, state, preset, schedule_rule)
+            decision = decide(inputs)
         self._note_decision(decision)
         self._record(decision, now)
         topped = self.topped_up
@@ -1331,7 +1344,8 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             self.current_temp,
             state.preset if state and decision.rule == RULE_SCHEDULE else None,
         )
-        await self._async_apply(decision.target)
+        force, self._force_apply = self._force_apply, False
+        await self._async_apply(decision.target, force=force)
         await self._async_calibrate(now)
         self._update_demand()
         self._learn(now)

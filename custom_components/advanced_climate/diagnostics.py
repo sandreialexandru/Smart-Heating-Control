@@ -17,6 +17,7 @@ from .const import (
     CONF_PERSONS,
     CONF_PROXIMITY_DIRECTION,
     CONF_PROXIMITY_DISTANCE,
+    CONF_ROOM_USERS,
     CONF_TRAVEL_TIME,
     SUBENTRY_ROOM,
     SUBENTRY_SCENARIO,
@@ -37,6 +38,10 @@ TO_REDACT = {
     CONF_PROXIMITY_DISTANCE,
     CONF_PROXIMITY_DIRECTION,
     CONF_TRAVEL_TIME,
+    # Who a room is heated for (Used by).
+    CONF_ROOM_USERS,
+    # When the house was home and away: when it stood empty.
+    "presence_history",
     # The text of the calendar event now.
     "calendar_message",
 }

@@ -203,7 +203,8 @@ device) is not a manual change: the target is sent again.
 ## Pause
 
 The house's *Pause* switch stops every command of the integration: nothing
-changes on the devices and no TRV calibration is done. These stay on, for
+changes on the devices and no TRV calibration is done (some TRVs then go back
+to their own sensor after a while, until the pause ends). These stay on, for
 safety:
 
 - **frost protection**: a room that is too cold gets heat (and the heat source
@@ -275,7 +276,8 @@ above it:
 - a temperature set on a thermostat above the maximum (manual change, pause) is
   lowered to it;
 - a relay or on / off room is **turned off** while the room is at the maximum or
-  above; below it, it is not turned on again to heat back up;
+  above; below it, it is not turned on again to heat back up. A relay turned on
+  by hand ends its manual change there: the room follows its schedule again;
 - a thermostat that rounds to its step gets the step just below the maximum.
 
 The decision then shows the rule *Maximum temperature*.
@@ -378,6 +380,8 @@ as the recipient of the important alerts and of the warnings.
 | Rooms needed to start the heat source is … | more rooms needed than the house has (rooms were removed): the heat source starts only for frost protection |
 | The room is …°, below the frost protection temperature | the room is 0.5° or more below it: the heating cannot keep it (its end is told when it is back) |
 | The heating has been paused for more than … h | the pause is on longer than *Remind when the pause lasts longer than* (12 h by default), then once a day |
+| … the temperature offset sits at its limit (…°) … | offset calibration: the offset is at the minimum or maximum of its entity and more would still be needed, so the TRV measures too far from the room sensor (placed by the radiator or on a cold wall, or the room sensor in a draught). It ends when less is needed |
+| The control of the room / of the heat source failed … times in a row | three evaluations in a row ended in an error (the details are in the Home Assistant log); it ends at the first evaluation without one |
 | Mold risk: the coldest wall reached about …% humidity | only for a room with a *Humidity sensor* and a house with an outdoor temperature: see *Mold risk* below |
 
 
@@ -420,8 +424,9 @@ A room is watched while it heats without a stop, at least 0.5° below its target
 (a TRV that holds the target keeps reporting heating, and that is fine), with no
 window open, outside frost protection and the pause. After *Alert when heating
 has no effect for* (2 h by default) its rise is compared with the rise the
-learned model expects from the same start, at the same outdoor temperature. The
-alert is sent below a third of it. A room whose heating is too weak for the
+learned model expects from the same start, with the outdoor temperature
+measured meanwhile (its mean over those hours, so a night that got colder
+expects less). The alert is sent below a third of it. A room whose heating is too weak for the
 cold outside expects little (under 0.3°) and gets no alert: there is nothing
 wrong with it. **Before the room has learned its model there is no alert**: a
 slow heating, such as a floor, can rise very little in the first hours, and
@@ -444,8 +449,10 @@ pause, the guests, the learning of every room (not the 30 minutes being
 measured), the outdoor averages
 (including the daily means for the season), the forecast cutoff, the times of
 the last switches of the boiler and relays, and whether the boiler was started
-for frost protection. After a restart the integration continues where it left
-off.
+for frost protection, the alerts (their list in the history, when each was sent
+and what the quiet hours still hold: an alert that still applies is not sent
+again after a restart, only when its repeat is due). After a restart the
+integration continues where it left off.
 
 Not kept (on a restart or a reload of the integration): the limits learned
 from what the TRVs apply on the device (their own Max / Min temperature). They

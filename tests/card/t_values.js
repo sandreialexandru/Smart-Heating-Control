@@ -325,3 +325,21 @@ test("the card speaks German, Dutch, French, Italian, Spanish and Russian", asyn
     ok(text.includes(title), `${lang}: ${title}`);
   }
 });
+
+test("room buttons: Next is counted, no button alone on the last row", async (p) => {
+  // A manual change (Automatic), Next, the five sections and the lock: 8 buttons.
+  const until = new Date(Date.now() + 2 * H).toISOString();
+  const rows = async (room) => {
+    await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", ...room }] });
+    return p.evaluate(() => {
+      const tops = [...card.shadowRoot.querySelectorAll(".sbtns .sbtn")].map((b) => Math.round(b.getBoundingClientRect().top));
+      const count = {};
+      for (const t of tops) count[t] = (count[t] || 0) + 1;
+      return Object.values(count);
+    });
+  };
+  const override = { temperature: 23, until, origin: "card", preset: null, applied: true };
+  eq(await rows({ override }), [4, 3], "7 buttons: 4 + 3, the lock not alone");
+  eq(await rows({ override, attrs: { can_advance: true } }), [3, 3, 2], "8 buttons with Next: 3 + 3 + 2");
+  eq(await rows({ attrs: { can_advance: true } }), [4, 3], "Next counted: 7 buttons, 4 + 3");
+});

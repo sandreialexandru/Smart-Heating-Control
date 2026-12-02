@@ -370,6 +370,21 @@ Cardul spune de ce, iar senzorul *Decizie* are atributul `no_heat_reason`:
   0 = oprit, apare doar cu mai multe camere): o cameră rămâne cu atâtea grade sub
   țintă în timp ce altele sunt calde (robinet blocat, fereastră uitată deschisă).
 
+## Dacă Home Assistant se oprește
+
+Integrarea pornește și oprește centrala, releele și TRV-urile; dacă Home
+Assistant se oprește (o eroare, o actualizare, o cădere de curent la mașina
+lui), ce era pornit rămâne pornit până merge din nou. Două lucruri limitează
+asta:
+
+- un releu care se oprește singur când nu primește comenzi un timp (multe relee
+  ESPHome și Zigbee au o astfel de opțiune, cu nume ca *auto off* sau
+  *inching*);
+- termostatul sau limita proprie a centralei, păstrată ca ultimă limită: pune-o
+  puțin peste camera cea mai caldă dorită, nu la maxim.
+
+TRV-urile sunt mai sigure: țin temperatura trimisă ultima dată.
+
 ## Tariful dinamic
 
 Cu un *Senzor preț energie* (de exemplu Nord Pool, Tibber):

@@ -250,8 +250,15 @@ class RoomAlerts:
         if minutes < hours * 60 or self._no_effect_told is not None:
             return
         rise = temp - run["temp"]  # type: ignore[operator]
+        # The outdoor temperature measured over the watched hours (its mean): a
+        # night that got colder expects less than the start alone would say.
+        outdoor = run["outdoor"]
+        if outdoor is not None:
+            mean = house.outdoor.average(now, minutes / 60)
+            if mean is not None:
+                outdoor = mean
         expected = (
-            run["model"].simulate(run["temp"], run["outdoor"], run["q"], True, minutes, run["sun"])
+            run["model"].simulate(run["temp"], outdoor, run["q"], True, minutes, run["sun"])
             - run["temp"]
         )
         if expected < NO_EFFECT_MIN_RISE or rise >= expected * NO_EFFECT_SHARE:

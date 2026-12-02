@@ -35,7 +35,7 @@ export const STYLE = `
   .title { margin: 0; font-size: 1.35em; font-weight: 500; letter-spacing: -0.01em; }
   .empty { margin: 0; color: var(--ac-muted); }
   .muted { color: var(--ac-muted); font-size: 0.85em; }
-  .block { border: 1px solid transparent; border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+  .block { border: 1px solid transparent; border-radius: var(--ha-card-border-radius, 16px); padding: 16px; display: flex; flex-direction: column; gap: 12px;
     background: var(--ac-surface); }
   .house { background: var(--ac-surface); }
   .name { font-weight: 600; font-size: 1.1em; }
@@ -77,6 +77,8 @@ export const STYLE = `
     padding: 7px 14px; border-radius: 10px; border: 1px solid var(--ac-line); background: var(--card-background-color);
     color: var(--primary-text-color); cursor: pointer; transition: background .15s, border-color .15s; }
   .btn:hover { background: var(--ac-surface-2); }
+  /* A button waiting for the answer of its service. */
+  [aria-busy="true"] { opacity: .6; cursor: progress; }
   .house-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; }
   .house-actions .btn { justify-content: center; padding: 7px 8px; min-width: 0; }
   .house-actions .btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

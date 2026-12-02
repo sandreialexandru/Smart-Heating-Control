@@ -16,6 +16,7 @@ from homeassistant.helpers import (
 from homeassistant.helpers import (
     entity_registry as er,
 )
+from homeassistant.helpers.storage import Store
 from homeassistant.helpers.typing import ConfigType
 
 from .const import (
@@ -30,6 +31,7 @@ from .const import (
     DISPLAY_KEYS,
     DOMAIN,
     SCHEDULE_INTERNAL,
+    STORAGE_VERSION,
     SUBENTRY_ROOM,
 )
 from .frontend import (
@@ -212,8 +214,11 @@ async def async_unload_entry(hass: HomeAssistant, entry: AdvancedClimateConfigEn
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Remove the Repairs issues of the house; the panel and the dashboard resource with the last house."""
+    """Remove the Repairs issues and the saved state of the house; the panel and the
+    dashboard resource with the last house."""
     remove_scenario_issues(hass, entry.entry_id)
+    # What the house saved (learning, manual changes, history): gone with it.
+    await Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}").async_remove()
     if hass.config_entries.async_entries(DOMAIN):
         return
     async_remove_panel(hass)

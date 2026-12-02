@@ -64,7 +64,8 @@ async def _tick(hass: HomeAssistant, freezer: FrozenDateTimeFactory, seconds: fl
     await hass.async_block_till_done()
     freezer.tick(timedelta(seconds=seconds))
     async_fire_time_changed(hass, dt_util.utcnow())
-    await hass.async_block_till_done()
+    # The periodic evaluation runs as a background task: waited for too.
+    await hass.async_block_till_done(wait_background_tasks=True)
 
 
 async def test_relay_room(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:

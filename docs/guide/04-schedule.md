@@ -248,7 +248,10 @@ uses one level while the helper is on (`home` by default) and another while it
 is off (`sleep` by default).
 
 It suits you if you already have such a helper. The internal schedule is richer
-(more levels, profiles per day, editor in the card).
+(more levels, profiles per day, editor in the card). A helper only tells its
+next on or off: the level of its next change is the one set for that state in
+the room settings (a `preset` in the data of a block is seen only once the
+block starts), and optimal start / stop plan with that level.
 
 ## What happens at a change
 

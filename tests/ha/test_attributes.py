@@ -370,8 +370,10 @@ async def test_diagnostics_leave_out_the_people_and_the_recipients(
         "proximity_direction": "sensor.home_ana_direction",
         "travel_time": "sensor.waze_ana",
     }
-    entry, room, _ = await _room(hass, freezer, house)
+    # Who a room is heated for, and (below) when the house stood empty.
+    entry, room, _ = await _room(hass, freezer, house, room_users=["person.maria"])
     entry.runtime_data.calendar_message = "Holiday at grandma's"
+    entry.runtime_data.presence.history.append(("2026-10-12T08:00:00+00:00", "far"))
     data = await async_get_config_entry_diagnostics(hass, entry)
     text = repr(data)
     for secret in (
@@ -382,6 +384,8 @@ async def test_diagnostics_leave_out_the_people_and_the_recipients(
         "waze",
         "_ana_",
         "grandma",
+        "maria",
+        "2026-10-12T08:00:00",
     ):
         assert secret not in text, secret
     opts = data["options"]
@@ -390,6 +394,8 @@ async def test_diagnostics_leave_out_the_people_and_the_recipients(
     assert opts["persons"] == "**REDACTED**"
     assert data["state"]["person_classes"] == "**REDACTED**"
     assert data["state"]["calendar_message"] == "**REDACTED**"
+    assert data["state"]["presence_history"] == "**REDACTED**"
+    assert next(iter(data["rooms"].values()))["data"]["room_users"] == "**REDACTED**"
     # What helps to find a problem is still there.
     assert data["state"]["presence"] == "home"
     assert data["state"]["rooms"][room.name]["id"] == room.id

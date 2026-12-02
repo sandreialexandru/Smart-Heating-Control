@@ -246,3 +246,32 @@ test("details: since when the room asks for heat and heats; the house: since whe
   const hot = await p.evaluate(() => [...card.shadowRoot.querySelectorAll(".flame")].map((f) => f.className));
   ok(hot.some((c) => /\bon\b/.test(c) && c.includes("glow")), "heating: on with a glow " + JSON.stringify(hot));
 });
+
+test("a button is busy until its service answers: a double click calls once", async (p) => {
+  await mount(p, {}, { rooms: R, serviceDelay: 400 }); await click(p, '[data-key="quick-r1"]'); await p.waitForTimeout(100);
+  await click(p, '[data-action="quick-preset"][data-preset="eco"]');
+  await p.waitForTimeout(50);
+  ok(await p.evaluate(() => card.shadowRoot.querySelector('[data-action="quick-preset"][data-preset="eco"]').getAttribute("aria-busy") === "true"), "busy");
+  await click(p, '[data-action="quick-preset"][data-preset="eco"]');
+  await p.waitForTimeout(600);
+  eq((await services(p)).filter((s) => s.service === "set_override").length, 1, "one call");
+  ok(await p.evaluate(() => !card.shadowRoot.querySelector('[aria-busy="true"]')), "not busy after the answer");
+  await click(p, '[data-action="quick-preset"][data-preset="eco"]'); await p.waitForTimeout(500);
+  eq((await services(p)).filter((s) => s.service === "set_override").length, 2, "a later click calls again");
+});
+
+test("HTML in names (room, person, level, profile from the calendar) is shown as text", async (p) => {
+  const bad = (id) => `<img id="${id}" src="x" onerror="window.pwned=1">`;
+  await mount(p, {}, {
+    rooms: [{ id: "r1", name: `Bed${bad("n1")}`, prefix: "bedroom",
+      attrs: { preset_names: { home: `Home${bad("n2")}` }, profile: `party${bad("n3")}`,
+        alerts: [{ key: "k", code: "battery_low", params: { entity: `sensor.x${bad("n4")}`, level: 10 }, room: "r1" }] } }],
+    extra: [["person.andrei", "home", { friendly_name: `Andrei${bad("n5")}` }]],
+  });
+  for (const key of ["quick-r1", "details-r1", "sched-r1"]) { await click(p, `[data-key="${key}"]`); await p.waitForTimeout(100); }
+  await p.waitForTimeout(200);
+  const found = await p.evaluate(() => ["n1", "n2", "n3", "n4", "n5"].filter((id) => card.shadowRoot.getElementById(id) || document.getElementById(id)));
+  eq(found, [], "no element made from a name");
+  ok(await p.evaluate(() => window.pwned === undefined), "no script ran");
+  ok(await p.evaluate(() => card.shadowRoot.querySelector("ha-card").innerText.includes('<img id="n1"')), "the room name shown as text");
+});

@@ -159,6 +159,7 @@ from .util import (
     FAHRENHEIT,
     as_list,
     calendar_moment,
+    call_service,
     delta_from_celsius,
     distance_km,
     float_attr,
@@ -177,6 +178,8 @@ from .util import (
 )
 
 _LOGGER = logging.getLogger(__name__)
+# Evaluations in a row that failed before it is told (one alone may be a moment).
+ERRORS_TOLD = 3
 
 # A travel time of at most this many minutes is of a person already at home.
 AT_HOME_MINUTES = 1.0
@@ -234,6 +237,8 @@ class House:
         self.rule_time_s: dict[str, float] = dict.fromkeys(RULE_TIME_GROUPS, 0.0)
         self._rule_since: dict[str, datetime] = {}
         self.workday_cache: dict[str, bool] = {}
+        # The local day the Workday integration was last asked about every day.
+        self._workdays_read: date | None = None
 
         # Runtime state
         self.person_classes: dict[str, str | None] = {}
@@ -293,6 +298,8 @@ class House:
         self._started_unsub: Callable[[], None] | None = None
         # Evaluations never run at the same time (timer, events and services).
         self._eval_lock = asyncio.Lock()
+        # Errors in a row of the control of each room and of the heat source.
+        self._errors: dict[str, int] = {}
 
     # ------------------------------------------------------------------
     # Setup / teardown
@@ -338,6 +345,9 @@ class House:
             self.source_changed[str(primary)] = old
         self.source_chooser = SourceChooser(house.get("source_choice"), house.get("source_active"))
         self.workday_cache = dict(house.get("workday_cache", {}))
+        restart = dt_util.utcnow()
+        self.notifier.load_journal(house.get("alert_journal") or [], restart)
+        self.notifier.load(house.get("alerts"), restart)
 
         room_data = data.get("rooms", {})
         for subentry in self.entry.subentries.values():
@@ -376,7 +386,9 @@ class House:
         if self._forecast_needed():
             self._unsubs.append(
                 async_track_time_interval(
-                    self.hass, self._async_refresh_forecast, timedelta(minutes=30)
+                    self.hass,
+                    self._async_refresh_forecast,
+                    timedelta(minutes=30),
                 )
             )
             await self._async_refresh_forecast()
@@ -402,7 +414,10 @@ class House:
             self._eval_unsub = None
         for room in self.rooms.values():
             room.async_stop()
-        await self.store.async_save(self._data_to_save())
+        # An evaluation still running ends first: what it sent is saved with the
+        # rest, so the house loaded next knows those commands as its own.
+        async with self._eval_lock:
+            await self.store.async_save(self._data_to_save())
 
     def _subscribe(self) -> None:
         """Track the house level entities."""
@@ -447,9 +462,14 @@ class House:
         if entity_id in (self.options.get(CONF_OUTDOOR_SENSOR), self.options.get(CONF_WEATHER)):
             self._sample_outdoor()
         if entity_id == self.options.get(CONF_WORKDAY_SENSOR) and valid(new):
-            self.hass.async_create_task(self._async_refresh_workdays())
+            # Its holidays or workdays may have been edited: ask again about every day.
+            self.entry.async_create_task(
+                self.hass, self._async_refresh_workdays(force=True), "advanced_climate workdays"
+            )
         if entity_id == self.options.get(CONF_CALENDAR):
-            self.hass.async_create_task(self._async_refresh_calendar())
+            self.entry.async_create_task(
+                self.hass, self._async_refresh_calendar(), "advanced_climate calendar"
+            )
         self.async_request_evaluate()
 
     @callback
@@ -489,6 +509,7 @@ class House:
                 "source_active": self.source_chooser.active,
                 "workday_cache": dict(list(self.workday_cache.items())[-20:]),
                 "alert_journal": list(self.notifier.journal),
+                "alerts": self.notifier.as_dict(),
             },
             "rooms": {room_id: room.as_dict() for room_id, room in self.rooms.items()},
         }
@@ -562,6 +583,9 @@ class House:
                 await room.async_evaluate(now)
             except Exception:
                 _LOGGER.exception("Error evaluating room %s", room.name)
+                self._count_error(f"room_errors_{room.id}", "room_errors", room.id)
+            else:
+                self._count_error(f"room_errors_{room.id}", None)
 
         # An unexpected error of the heat source or of the checks does not stop
         # the timer, the saving and the update of the entities.
@@ -570,6 +594,9 @@ class House:
             await self._async_control_boiler(now)
         except Exception:
             _LOGGER.exception("Error controlling the heat source of %s", self.entry.title)
+            self._count_error("source_errors", "source_errors")
+        else:
+            self._count_error("source_errors", None)
         if self._update_keep_open() | self._update_top_up():
             # The room kept open or topped up (or no longer) gets its TRVs set now.
             self.async_request_evaluate()
@@ -583,6 +610,24 @@ class House:
         self._schedule_timer(now)
         self.async_save()
         self.async_notify_listeners()
+
+    def _count_error(self, key: str, code: str | None, room: str | None = None) -> None:
+        """Errors in a row of the control of a room or of the heat source: told
+        after a few (one alone may be a moment), ended by an evaluation without."""
+        if code is None:
+            if self._errors.pop(key, 0):
+                self.clear_alert(key)
+            return
+        count = self._errors[key] = self._errors.get(key, 0) + 1
+        if count >= ERRORS_TOLD:
+            what = "the room" if room else "the heat source"
+            self.notify(
+                key,
+                f"The control of {what} failed {count} times in a row; see the log.",
+                code=code,
+                params={"count": count},
+                room=room,
+            )
 
     @callback
     def async_notify_listeners(self) -> None:
@@ -711,13 +756,20 @@ class House:
         )
         if raw is None and self.presence.current is None:
             raw = PRESENCE_HOME  # no information at all: assume home (safe for comfort)
-        # A departure counts from when the last person really moved, so a restart
-        # or a change of the settings does not start the departure delay again.
+        # A departure counts from when the house really stopped being home, so a
+        # restart or a change of the settings does not start the departure delay
+        # again: the last move of a person, or later a presence sensor that held
+        # the house home after they left turned off. (The end of guest mode is
+        # not a departure: the people left long before, and it is turned off on
+        # purpose.)
         raw_since = None
         if raw is not None and raw != PRESENCE_HOME:
             changes = [
                 st.last_changed
-                for entity_id in as_list(opts.get(CONF_PERSONS))
+                for entity_id in (
+                    *as_list(opts.get(CONF_PERSONS)),
+                    *as_list(opts.get(CONF_PRESENCE_SENSORS)),
+                )
                 if (st := self.hass.states.get(entity_id)) is not None
             ]
             raw_since = max(changes) if changes else None
@@ -964,7 +1016,8 @@ class House:
         # The start of the schedule day of now (an event that ended today counts).
         day_start = datetime.combine((now - boundary).date(), time(0), tzinfo=now.tzinfo) + boundary
         try:
-            response = await self.hass.services.async_call(
+            response = await call_service(
+                self.hass,
                 "calendar",
                 "get_events",
                 {
@@ -972,7 +1025,6 @@ class House:
                     "end_date_time": (day_start + timedelta(days=CALENDAR_DAYS)).isoformat(),
                 },
                 target={"entity_id": calendar},
-                blocking=True,
                 return_response=True,
             )
         except (HomeAssistantError, ValueError) as err:
@@ -1011,24 +1063,28 @@ class House:
             return cached
         return day.weekday() < 5
 
-    async def _async_refresh_workdays(self) -> None:
-        """Ask the Workday integration about the next days (holidays)."""
+    async def _async_refresh_workdays(self, *, force: bool = False) -> None:
+        """Ask the Workday integration about the next days (holidays).
+
+        Days already known are asked about again once a day, and at once when the
+        Workday sensor changes, so an edited holiday list is seen."""
         sensor = self.options.get(CONF_WORKDAY_SENSOR)
         if not sensor or not self.hass.services.has_service("workday", "check_date"):
             return
         today = dt_util.now().date()  # local calendar day
+        again = force or self._workdays_read != today
         for offset in range(CALENDAR_DAYS):
             day = today + timedelta(days=offset)
             key = day.isoformat()
-            if key in self.workday_cache:
+            if key in self.workday_cache and not again:
                 continue
             try:
-                response = await self.hass.services.async_call(
+                response = await call_service(
+                    self.hass,
                     "workday",
                     "check_date",
                     {"check_date": day},
                     target={"entity_id": sensor},
-                    blocking=True,
                     return_response=True,
                 )
             except (HomeAssistantError, ValueError) as err:
@@ -1037,6 +1093,7 @@ class House:
             result = (response or {}).get(sensor, {})
             if isinstance(result, dict) and "workday" in result:
                 self.workday_cache[key] = bool(result["workday"])
+        self._workdays_read = today
         # Drop old days.
         for key in [k for k in self.workday_cache if k < today.isoformat()]:
             del self.workday_cache[key]
@@ -1207,12 +1264,12 @@ class House:
             self.hourly_cover = []
             return
         try:
-            response = await self.hass.services.async_call(
+            response = await call_service(
+                self.hass,
                 "weather",
                 "get_forecasts",
                 {"type": "hourly"},
                 target={"entity_id": weather},
-                blocking=True,
                 return_response=True,
             )
         except (HomeAssistantError, ValueError) as err:
@@ -1563,11 +1620,11 @@ class House:
             if state is None or state == on:
                 continue
             try:
-                await self.hass.services.async_call(
+                await call_service(
+                    self.hass,
                     entity_id.split(".", 1)[0],
                     SERVICE_TURN_ON if on else SERVICE_TURN_OFF,
                     {"entity_id": entity_id},
-                    blocking=True,
                     context=self.new_context(),
                 )
             except (HomeAssistantError, ValueError) as err:
@@ -1796,7 +1853,8 @@ class House:
                 # Boosted: always in its heat mode, at the maximum of the house
                 # to start, at the frost protection of the house to stop.
                 on_mode = heat_mode(state.attributes.get("hvac_modes"))
-                await self.hass.services.async_call(
+                await call_service(
+                    self.hass,
                     "climate",
                     "set_temperature",
                     {
@@ -1804,24 +1862,23 @@ class House:
                         "temperature": boost[0] if want else boost[1],
                         "hvac_mode": on_mode,
                     },
-                    blocking=True,
                     context=context,
                 )
             elif domain == "climate":
                 on_mode = heat_mode(state.attributes.get("hvac_modes"))
-                await self.hass.services.async_call(
+                await call_service(
+                    self.hass,
                     "climate",
                     "set_hvac_mode",
                     {"entity_id": boiler, "hvac_mode": on_mode if want else "off"},
-                    blocking=True,
                     context=context,
                 )
             else:
-                await self.hass.services.async_call(
+                await call_service(
+                    self.hass,
                     domain,
                     SERVICE_TURN_ON if want else SERVICE_TURN_OFF,
                     {"entity_id": boiler},
-                    blocking=True,
                     context=context,
                 )
         except (HomeAssistantError, ValueError) as err:

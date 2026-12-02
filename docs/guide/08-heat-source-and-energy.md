@@ -367,6 +367,20 @@ attribute:
   default, shown only with more than one room): a room stays this many degrees
   below its target while others are warm (stuck valve, window left open).
 
+## If Home Assistant stops
+
+The integration turns the boiler, the relays and the TRVs on and off; if Home
+Assistant stops (a crash, an update, a power cut of its machine), what was on
+stays on until it runs again. Two things limit that:
+
+- a relay that turns itself off when no command comes for a while (many
+  ESPHome and Zigbee relays have such an option, under names like *auto off* or
+  *inching*);
+- the boiler's own thermostat or limit, kept as the last ceiling: set it a
+  little above the warmest room you want, not at its maximum.
+
+TRVs are safer: they keep the temperature last sent to them.
+
 ## Dynamic tariff
 
 With an *Energy price sensor* (e.g. Nord Pool, Tibber):

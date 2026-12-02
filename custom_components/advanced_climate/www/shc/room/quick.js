@@ -21,8 +21,7 @@ export const QuickMixin = (Base) =>
       return this._fold(
         `quick-${a.room_id}`,
         this._t("quick"),
-        `<p class="hint">${this._t("quick_hint")}</p>
-          <div class="presets">${presets}</div>
+        `<div class="presets">${presets}</div>
           <div class="quickset" data-ov="${esc(a.override ? `${a.override.since || ""}|${a.override.until || ""}` : "")}">
             ${this._btn(this._t("apply"), `data-action="quick-temp" data-room="${esc(a.room_id)}"`, {
               icon: "thermometer-check",
@@ -33,7 +32,8 @@ export const QuickMixin = (Base) =>
               data-quick="temp" data-room="${esc(a.room_id)}" value="${target}"><em>${esc(unit)}</em></label>
             <label class="numfield"><span>${this._t("for_hours")}</span><input type="number" step="0.5" min="0.5" max="72"
               data-quick="hours" data-room="${esc(a.room_id)}" placeholder="auto"><em>${this._t("hours")}</em></label>
-          </div>`
+          </div>
+          <p class="hint">${this._t("quick_hint")}</p>`
       );
     }
 

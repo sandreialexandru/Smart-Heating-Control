@@ -180,14 +180,15 @@ export const RoomMixin = (Base) =>
               locked ? "lock-outline" : "lock-open-variant-outline"
             )}<span>${esc(this._t("lock_short"))}</span></button>`
           : "");
-      const count = defs.length + (lock ? 1 : 0) + (a.override ? 1 : 0);
+      const count = defs.length + (lock ? 1 : 0) + (a.override ? 1 : 0) + (next ? 1 : 0);
       // The chart is not drawn here: it opens in a window (``_chartPopup``).
       const bodies = defs
         .filter(([k]) => open(k) && !k.startsWith("chart-"))
         .map(([, , , html]) => html())
         .join("");
-      // Up to 3 per row; 4 as two rows of 2 (no button left alone on a row).
-      const cols = count <= 3 ? count : count === 4 ? 2 : 3;
+      // Up to 3 per row, 4 when 3 would leave one button alone on the last row
+      // (7: 4 + 3), and 4 as two rows of 2.
+      const cols = count <= 3 ? count : count === 4 ? 2 : count % 3 === 1 ? 4 : 3;
       return { buttons: `<div class="sbtns" style="--cols:${cols}">${buttons}</div>`, bodies };
     }
 

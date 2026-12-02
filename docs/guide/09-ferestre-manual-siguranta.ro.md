@@ -204,7 +204,8 @@ dispozitiv) nu e modificare manuală: ținta e trimisă din nou.
 ## Pauza
 
 Comutatorul *Pauză* al casei oprește toate comenzile integrării: nu se schimbă
-nimic pe dispozitive și nu se face calibrarea TRV. Rămân active, pentru
+nimic pe dispozitive și nu se face calibrarea TRV (unele TRV-uri revin atunci
+după un timp la senzorul lor, până se termină pauza). Rămân active, pentru
 siguranță:
 
 - **antiînghețul**: o cameră prea rece primește căldură (și sursa de căldură e
@@ -276,7 +277,8 @@ de ea:
   coborâtă la maxim;
 - o cameră cu releu sau comandată pornit / oprit e **oprită** cât temperatura
   camerei e la maxim sau peste; sub maxim nu e pornită din nou ca să încălzească
-  la loc;
+  la loc. Un releu pornit de mână își încheie acolo modificarea manuală: camera
+  urmează din nou programul;
 - un termostat care rotunjește la pasul lui primește pasul imediat sub maxim.
 
 Decizia arată atunci regula *Temperatură maximă*.
@@ -381,6 +383,8 @@ pentru avertizări.
 | Camere necesare pentru pornirea sursei de căldură: … | mai multe camere necesare decât are casa (au fost șterse camere): sursa pornește doar pentru antiîngheț |
 | Camera are …°, sub temperatura de antiîngheț | camera e cu 0,5° sau mai mult sub ea: încălzirea nu o poate menține (se anunță și când revine) |
 | Încălzirea e în pauză de peste … h | pauza e pornită mai mult de *Amintește când pauza durează mai mult de* (implicit 12 h), apoi o dată pe zi |
+| … offsetul de temperatură stă la limita lui (…°) … | calibrarea cu offset: offsetul e la minimul sau maximul entității lui și ar mai trebui, deci TRV-ul măsoară prea departe de senzorul camerei (așezat lângă calorifer sau pe un perete rece, sau senzorul camerei în curent). Se încheie când trebuie mai puțin |
+| Controlul camerei / al sursei de căldură a dat eroare de … ori la rând | trei evaluări la rând s-au terminat cu o eroare (detaliile sunt în jurnalul Home Assistant); se încheie la prima evaluare fără eroare |
 | Risc de mucegai: umiditatea la peretele cel mai rece a ajuns la circa …% | doar pentru o cameră cu *Senzor de umiditate* și o casă cu temperatură de afară: vezi *Riscul de mucegai* mai jos |
 
 ### Riscul de mucegai
@@ -422,8 +426,9 @@ O cameră e urmărită cât încălzește fără oprire, cu cel puțin 0,5° sub
 TRV care ține ținta raportează încălzire în continuu, și e în regulă), fără
 fereastră deschisă, în afara antiînghețului și a pauzei. După *Alertă când
 încălzirea nu are efect* (implicit 2 h), creșterea ei e comparată cu creșterea
-pe care o așteaptă modelul învățat de la același început, la aceeași
-temperatură de afară. Alerta se trimite sub o treime din ea. O cameră cu
+pe care o așteaptă modelul învățat de la același început, cu temperatura de
+afară măsurată între timp (media ei în acele ore, deci o noapte care s-a răcit
+așteaptă mai puțin). Alerta se trimite sub o treime din ea. O cameră cu
 încălzirea prea slabă pentru frigul de afară așteaptă puțin (sub 0,3°) și nu
 primește alertă: nu are nimic stricat. **Înainte ca o cameră să-și învețe
 modelul nu există alertă**: o încălzire lentă, de exemplu în pardoseală, poate
@@ -447,8 +452,11 @@ Se păstrează: modificările manuale, vacanța și vacanța automată, modul, p
 oaspeții, învățarea fiecărei camere (nu și cele 30 de minute în curs de măsurare),
 mediile de afară (inclusiv
 mediile zilnice pentru sezon), oprirea după prognoză, timpii ultimelor comutări
-ale centralei și releelor și dacă centrala a fost pornită pentru antiîngheț.
-După repornire, integrarea continuă de unde a rămas.
+ale centralei și releelor, dacă centrala a fost pornită pentru antiîngheț și
+alertele (lista lor din istoric, când a fost trimisă fiecare și ce țin încă
+orele de liniște: o alertă care încă se aplică nu e trimisă din nou după
+repornire, doar când îi vine rândul să se repete). După repornire, integrarea
+continuă de unde a rămas.
 
 Nu se păstrează (la repornire sau la reîncărcarea integrării): limitele
 învățate din ce aplică TRV-urile pe dispozitiv (propriile Max / Min

@@ -2,17 +2,65 @@
 
 from __future__ import annotations
 
+import asyncio
+import logging
 import math
 import statistics
 from datetime import datetime, time
 from typing import Any
 
 from homeassistant.core import HomeAssistant, State
+from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
 
 from .const import AGG_MEDIAN, AGG_MIN
 
 INVALID = {"unknown", "unavailable", "", None}
+
+_LOGGER = logging.getLogger(__name__)
+
+# How long a service call is waited for (a command to a device, a forecast, a
+# notification). A device that does not answer (a cloud one, a stuck Zigbee
+# coordinator) would otherwise hold the evaluation of the whole house, its heat
+# source and its frost protection.
+CALL_TIMEOUT_SECONDS = 30.0
+
+
+async def call_service(
+    hass: HomeAssistant,
+    domain: str,
+    service: str,
+    data: dict[str, Any] | None = None,
+    *,
+    timeout: float | None = None,
+    **kwargs: Any,
+) -> Any:
+    """``hass.services.async_call(..., blocking=True)`` waited for at most ``timeout``
+    (``CALL_TIMEOUT_SECONDS`` when not given).
+
+    Past it the call is taken as failed (a ``HomeAssistantError``, as any failed
+    call) but not stopped: a device may still apply it, and its late state comes
+    with the context of the call, so it is not taken for a person's change.
+    """
+    limit = CALL_TIMEOUT_SECONDS if timeout is None else timeout
+    # A background task: waited for here, but a call that never ends does not
+    # hold Home Assistant (it is cancelled when Home Assistant stops).
+    task = hass.async_create_background_task(
+        hass.services.async_call(domain, service, data, blocking=True, **kwargs),
+        f"advanced_climate {domain}.{service}",
+    )
+    # asyncio.wait does not cancel the call when the time is up.
+    done, _pending = await asyncio.wait({task}, timeout=limit)
+    if not done:
+        task.add_done_callback(_late_result)
+        raise HomeAssistantError(f"no answer in {limit:g} s")
+    return task.result()
+
+
+def _late_result(task: asyncio.Task[Any]) -> None:
+    """The end of a call that was no longer waited for (its error only logged)."""
+    if not task.cancelled() and (err := task.exception()) is not None:
+        _LOGGER.debug("A call answered late with an error: %s", err)
 
 
 def valid(state: State | None) -> bool:

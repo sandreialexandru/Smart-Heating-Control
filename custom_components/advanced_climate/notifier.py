@@ -30,6 +30,7 @@ from .const import (
     DOMAIN,
     MAX_ALERT_LOG,
 )
+from .util import call_service
 
 if TYPE_CHECKING:
     from .house import House
@@ -70,6 +71,32 @@ class Notifier:
                 entry["end"] = now.isoformat()
                 entry["restart"] = True
             self.journal.append(entry)
+
+    def as_dict(self) -> dict[str, Any]:
+        """What is kept over a restart: when each alert was sent, what was sent
+        and what the quiet hours hold."""
+        return {
+            "sent_at": {k: v.isoformat() for k, v in self.sent_at.items()},
+            "delivered": dict(self.delivered),
+            "deferred": [[k, i] for k, i in self.deferred],
+        }
+
+    def load(self, saved: dict[str, Any] | None, now: datetime) -> None:
+        """Read back what :meth:`as_dict` kept, so an alert still applying after a
+        restart is sent again only when its repeat is due (or never, without one).
+        A time older than a week is left out (the alert surely ended meanwhile)."""
+        if not isinstance(saved, dict):
+            return
+        for key, value in (saved.get("sent_at") or {}).items():
+            when = dt_util.parse_datetime(str(value))
+            if when is not None and timedelta(0) <= now - when <= timedelta(days=7):
+                self.sent_at[str(key)] = when
+        for key, item in (saved.get("delivered") or {}).items():
+            if key in self.sent_at and isinstance(item, dict):
+                self.delivered[str(key)] = item
+        for pair in saved.get("deferred") or []:
+            if isinstance(pair, list | tuple) and len(pair) == 2 and isinstance(pair[1], dict):
+                self.deferred.append((pair[0], pair[1]))
 
     def _open_entry(self, key: str) -> dict[str, Any] | None:
         """The line of the journal of an alert that still applies."""
@@ -270,8 +297,10 @@ class Notifier:
         if key is not None and not resolved:
             self.delivered[key] = item
         for target in targets:
-            self.hass.async_create_task(
-                self._async_call_notify(target, self.house.entry.title, message, key)
+            self.house.entry.async_create_task(
+                self.hass,
+                self._async_call_notify(target, self.house.entry.title, message, key),
+                f"advanced_climate notify {target}",
             )
 
     async def _async_call_notify(
@@ -286,11 +315,11 @@ class Notifier:
         try:
             if self.hass.states.get(target) is not None and domain == "notify":
                 # A notify entity (the newer kind): it knows where it sends.
-                await self.hass.services.async_call(
+                await call_service(
+                    self.hass,
                     "notify",
                     "send_message",
                     {"entity_id": target, "title": title, "message": message},
-                    blocking=True,
                 )
                 return
             data: dict[str, Any] = {"title": title, "message": message}
@@ -299,7 +328,7 @@ class Notifier:
             if name.startswith("mobile_app_") and key is not None:
                 # The phone replaces the alert with its end (same tag).
                 data["data"] = {"tag": f"{DOMAIN}_{key}", "group": DOMAIN}
-            await self.hass.services.async_call(domain, name, data, blocking=True)
+            await call_service(self.hass, domain, name, data)
         except (HomeAssistantError, ValueError) as err:
             _LOGGER.warning("Notification via %s failed: %s", target, err)
             persistent_notification.async_create(self.hass, message, title=title)

@@ -4,6 +4,23 @@ import { RUNTIME_PERIODS } from "./constants.js";
 import { esc, hhmm, num, toMinutes } from "./format.js";
 import { WEEKDAY_KEYS, guessDays, switchProfile, uncoveredDays } from "../schedule/profiles.js";
 
+// The buttons that call a service (busy until it answers).
+const SERVICE_ACTIONS = new Set([
+  "toggle",
+  "mode",
+  "press",
+  "reset-learning",
+  "vacation",
+  "clear",
+  "advance",
+  "quick-preset",
+  "quick-temp",
+  "profile-toggle",
+  "profile-confirm",
+  "copy-run",
+  "save",
+]);
+
 export const EventsMixin = (Base) =>
   class extends Base {
     /** Pointer pressed: chart pan, or dragging a handle of the schedule editor. */
@@ -213,238 +230,256 @@ export const EventsMixin = (Base) =>
         );
         return;
       }
-      switch (action) {
-        case "fold":
-          this._open[key] = el.getAttribute("aria-expanded") !== "true";
-          // Closing the schedule ends a copy and its message.
-          if (key === `sched-${this._copyDone?.room}` || key === `sched-${this._copyFrom}`) {
-            if (!this._open[key]) this._copyDone = this._copyFrom = this._copyTo = null;
-          }
-          // One chart window at a time; a history that could not be read is asked for again.
-          if (key.startsWith("chart-") && this._open[key]) {
-            if (this._hist?.[key.slice(6)]?.failed) delete this._hist[key.slice(6)];
-            for (const k of Object.keys(this._open)) if (k !== key && k.startsWith("chart-")) this._open[k] = false;
-          }
-          break;
-        case "closechart":
-          this._closeChart();
-          return;
-        case "period": {
-          const next = RUNTIME_PERIODS[(RUNTIME_PERIODS.indexOf(this._period()) + 1) % RUNTIME_PERIODS.length];
-          this._runtimePeriod = next;
-          break;
-        }
-        case "zoom": {
-          const d = this._charts?.[room];
-          if (!d) return;
-          const z = el.dataset.zoom;
-          if (z === "in") this._zoom(room, 0.5);
-          else if (z === "out") this._zoom(room, 2);
-          else if (z === "reset") {
-            const def = this._defaultView(d);
-            this._setView(room, def.v0, def.v1);
-          }
-          else {
-            const span = (z === "1h" ? 1 : 6) * 3600000;
-            const end = Math.min(d.t1, Math.max(d.now + span * 0.15, d.t0 + span));
-            this._setView(room, end - span, end);
-          }
-          return;
-        }
-        case "toggle":
-          await this._call(entity.split(".")[0], "toggle", { entity_id: entity });
-          return;
-        case "mode":
-          await this._call("select", "select_option", { entity_id: entity, option });
-          return;
-        case "press":
-          await this._call("button", "press", { entity_id: entity });
-          return;
-        case "reset-learning":
-          // Two clicks: the first asks to confirm (for a few seconds), the second resets.
-          clearTimeout(this._confirmTimer);
-          if (this._confirmReset !== entity) {
-            this._confirmReset = entity;
-            this._confirmTimer = setTimeout(() => {
-              this._confirmReset = null;
-              this._render();
-            }, 4000);
+      // A button that calls a service is busy until the answer: a second click
+      // meanwhile (a double click by mistake) does nothing.
+      const busyKey = SERVICE_ACTIONS.has(action) ? `${action}|${room || entity || house || ""}` : null;
+      if (busyKey) {
+        this._busy = this._busy || new Set();
+        if (this._busy.has(busyKey)) return;
+        this._busy.add(busyKey);
+        el.classList.add("busy");
+        el.setAttribute("aria-busy", "true");
+      }
+      try {
+        switch (action) {
+          case "fold":
+            this._open[key] = el.getAttribute("aria-expanded") !== "true";
+            // Closing the schedule ends a copy and its message.
+            if (key === `sched-${this._copyDone?.room}` || key === `sched-${this._copyFrom}`) {
+              if (!this._open[key]) this._copyDone = this._copyFrom = this._copyTo = null;
+            }
+            // One chart window at a time; a history that could not be read is asked for again.
+            if (key.startsWith("chart-") && this._open[key]) {
+              if (this._hist?.[key.slice(6)]?.failed) delete this._hist[key.slice(6)];
+              for (const k of Object.keys(this._open)) if (k !== key && k.startsWith("chart-")) this._open[k] = false;
+            }
+            break;
+          case "closechart":
+            this._closeChart();
+            return;
+          case "period": {
+            const next = RUNTIME_PERIODS[(RUNTIME_PERIODS.indexOf(this._period()) + 1) % RUNTIME_PERIODS.length];
+            this._runtimePeriod = next;
             break;
           }
-          this._confirmReset = null;
-          await this._call("button", "press", { entity_id: entity });
-          break;
-        case "vacation": {
-          const h = this._houses().find((x) => x.id === house);
-          if (!h) return;
-          const start = this.shadowRoot.querySelector(`input[data-vac="start"][data-house="${CSS.escape(house)}"]`);
-          const end = this.shadowRoot.querySelector(`input[data-vac="end"][data-house="${CSS.escape(house)}"]`);
-          const data = { config_entry_id: house };
-          if (start?.value) data.start = this._fromInput(start.value);
-          if (end?.value) data.end = this._fromInput(end.value);
-          await this._call("advanced_climate", "set_vacation", data, `vac-${house}`);
-          break;
-        }
-        case "clear":
-          await this._call("advanced_climate", "clear_override", { room });
-          return;
-        case "advance":
-          await this._call("advanced_climate", "advance_schedule", { room, cancel: el.dataset.cancel === "1" });
-          return;
-        case "series":
-          this._toggleSeries(el.dataset.series);
-          this._redrawChart(room);
-          return;
-        case "quick-preset": {
-          const { data } = this._quickValues(room);
-          await this._call("advanced_climate", "set_override", { room, preset: el.dataset.preset, ...data });
-          this._quickDone(room);
-          return;
-        }
-        case "quick-temp": {
-          const { temp, data } = this._quickValues(room);
-          if (temp !== null) {
-            await this._call("advanced_climate", "set_override", { room, temperature: temp, ...data });
+          case "zoom": {
+            const d = this._charts?.[room];
+            if (!d) return;
+            const z = el.dataset.zoom;
+            if (z === "in") this._zoom(room, 0.5);
+            else if (z === "out") this._zoom(room, 2);
+            else if (z === "reset") {
+              const def = this._defaultView(d);
+              this._setView(room, def.v0, def.v1);
+            }
+            else {
+              const span = (z === "1h" ? 1 : 6) * 3600000;
+              const end = Math.min(d.t1, Math.max(d.now + span * 0.15, d.t0 + span));
+              this._setView(room, end - span, end);
+            }
+            return;
+          }
+          case "toggle":
+            await this._call(entity.split(".")[0], "toggle", { entity_id: entity });
+            return;
+          case "mode":
+            await this._call("select", "select_option", { entity_id: entity, option });
+            return;
+          case "press":
+            await this._call("button", "press", { entity_id: entity });
+            return;
+          case "reset-learning":
+            // Two clicks: the first asks to confirm (for a few seconds), the second resets.
+            clearTimeout(this._confirmTimer);
+            if (this._confirmReset !== entity) {
+              this._confirmReset = entity;
+              this._confirmTimer = setTimeout(() => {
+                this._confirmReset = null;
+                this._render();
+              }, 4000);
+              break;
+            }
+            this._confirmReset = null;
+            await this._call("button", "press", { entity_id: entity });
+            break;
+          case "vacation": {
+            const h = this._houses().find((x) => x.id === house);
+            if (!h) return;
+            const start = this.shadowRoot.querySelector(`input[data-vac="start"][data-house="${CSS.escape(house)}"]`);
+            const end = this.shadowRoot.querySelector(`input[data-vac="end"][data-house="${CSS.escape(house)}"]`);
+            const data = { config_entry_id: house };
+            if (start?.value) data.start = this._fromInput(start.value);
+            if (end?.value) data.end = this._fromInput(end.value);
+            await this._call("advanced_climate", "set_vacation", data, `vac-${house}`);
+            break;
+          }
+          case "clear":
+            await this._call("advanced_climate", "clear_override", { room });
+            return;
+          case "advance":
+            await this._call("advanced_climate", "advance_schedule", { room, cancel: el.dataset.cancel === "1" });
+            return;
+          case "series":
+            this._toggleSeries(el.dataset.series);
+            this._redrawChart(room);
+            return;
+          case "quick-preset": {
+            const { data } = this._quickValues(room);
+            await this._call("advanced_climate", "set_override", { room, preset: el.dataset.preset, ...data });
             this._quickDone(room);
             return;
           }
-          // Only the hours: the manual change now lasts that long from now
-          // (with what it holds: its level, else its temperature).
-          const held = this._rooms().find((s) => s.attributes.room_id === room)?.attributes?.override;
-          const keep = held?.preset ? { preset: held.preset } : num(held?.temperature) !== null ? { temperature: num(held.temperature) } : null;
-          if (data.duration_hours === undefined || !keep) {
-            this._quickNote(room, data.duration_hours === undefined ? "quick_need_temp" : "quick_nothing_to_extend");
+          case "quick-temp": {
+            const { temp, data } = this._quickValues(room);
+            if (temp !== null) {
+              await this._call("advanced_climate", "set_override", { room, temperature: temp, ...data });
+              this._quickDone(room);
+              return;
+            }
+            // Only the hours: the manual change now lasts that long from now
+            // (with what it holds: its level, else its temperature).
+            const held = this._rooms().find((s) => s.attributes.room_id === room)?.attributes?.override;
+            const keep = held?.preset ? { preset: held.preset } : num(held?.temperature) !== null ? { temperature: num(held.temperature) } : null;
+            if (data.duration_hours === undefined || !keep) {
+              this._quickNote(room, data.duration_hours === undefined ? "quick_need_temp" : "quick_nothing_to_extend");
+              return;
+            }
+            await this._call("advanced_climate", "set_override", { room, ...keep, ...data });
+            this._quickDone(room);
             return;
           }
-          await this._call("advanced_climate", "set_override", { room, ...keep, ...data });
-          this._quickDone(room);
-          return;
-        }
-        case "edit":
-          this._startEdit(room);
-          break;
-        case "cancel":
-          this._editing = null;
-          this._draft = null;
-          this._draftDays = null;
-          break;
-        case "profile-toggle": {
-          // On / off from the schedule: saved at once; days left without a profile ask first.
-          const stateObj = this._rooms().find((s) => s.attributes.room_id === room);
-          if (!stateObj) return;
-          const meta = stateObj.attributes.profile_days || {};
-          const on = !(meta[profile] && meta[profile].enabled);
-          const days = switchProfile(meta, profile, on);
-          const gap = uncoveredDays(days);
-          const before = uncoveredDays(meta);
-          const worse = gap.days.some((d) => !before.days.includes(d)) || (gap.free_days && !before.free_days) || (gap.workdays && !before.workdays);
-          if (worse) {
-            this._pendingProfile = { room, days };
+          case "edit":
+            this._startEdit(room);
             break;
-          }
-          this._pendingProfile = null;
-          await this._call("advanced_climate", "set_schedule", { room, profiles: stateObj.attributes.schedule, profile_days: days }, `sched-${room}`);
-          break;
-        }
-        case "profile-confirm": {
-          const pending = this._pendingProfile;
-          const stateObj = this._rooms().find((s) => s.attributes.room_id === room);
-          this._pendingProfile = null;
-          if (!pending || !stateObj) break;
-          await this._call(
-            "advanced_climate",
-            "set_schedule",
-            { room, profiles: stateObj.attributes.schedule, profile_days: pending.days },
-            `sched-${room}`
-          );
-          break;
-        }
-        case "profile-cancel":
-          this._pendingProfile = null;
-          break;
-        case "draft-toggle": {
-          if (!this._draftDays) return;
-          const on = !(this._draftDays[profile] && this._draftDays[profile].enabled);
-          this._draftDays = switchProfile(this._draftDays, profile, on);
-          break;
-        }
-        case "add-slot": {
-          // An hour after the last slot, else the first free time after it, else
-          // the first free time of the day (5-minute steps); nothing when the day is full.
-          const slots = this._draft[profile];
-          const taken = new Set(slots.map((x) => toMinutes(x.time)));
-          const lastTime = slots.length ? Math.max(...taken) : 0;
-          const candidates = [];
-          for (let m = Math.min(lastTime + 60, 1435); m <= 1435; m += 5) candidates.push(m);
-          for (let m = 0; m <= 1435; m += 5) candidates.push(m);
-          const free = candidates.find((m) => !taken.has(m));
-          if (free === undefined) return;
-          slots.push({ time: hhmm(free), preset: "home" });
-          break;
-        }
-        case "del-slot":
-          this._draft[profile].splice(Number(index), 1);
-          if (!this._draft[profile].length) delete this._draft[profile];
-          break;
-        case "del-profile":
-          delete this._draft[profile];
-          if (this._draftDays) delete this._draftDays[profile];
-          break;
-        case "add-profile": {
-          const input = this.shadowRoot.querySelector(".newprofile");
-          // Only what the integration accepts in a profile name: letters, digits,
-          // spaces (made "_"), "_" and "-"; it starts with a letter or a digit.
-          const name = (input?.value || "")
-            .trim()
-            .toLowerCase()
-            .replace(/[^\p{L}\p{N} _-]/gu, "")
-            .replace(/\s+/g, "_")
-            .replace(/^[_-]+/, "");
-          if (name && !this._draft[name]) {
-            this._draft[name] = [{ time: "00:00", preset: "home" }];
-            if (this._draftDays) this._draftDays[name] = { days: guessDays(name), enabled: false };
-          }
-          break;
-        }
-        case "copy-open":
-          this._copyFrom = room;
-          this._copyTo = new Set();
-          this._copyDone = null;
-          break;
-        case "copy-cancel":
-          this._copyFrom = null;
-          this._copyTo = null;
-          break;
-        case "copy-run":
-          await this._copySchedule(room);
-          break;
-        case "save": {
-          const ok = await this._call(
-            "advanced_climate",
-            "set_schedule",
-            {
-              room,
-              profiles: this._draft,
-              profile_days: Object.fromEntries(
-                Object.keys(this._draft).map((name) => [
-                  name,
-                  (this._draftDays || {})[name] || { days: guessDays(name), enabled: false },
-                ])
-              ),
-            },
-            `sched-${room}`
-          );
-          if (ok) {
+          case "cancel":
             this._editing = null;
             this._draft = null;
             this._draftDays = null;
+            break;
+          case "profile-toggle": {
+            // On / off from the schedule: saved at once; days left without a profile ask first.
+            const stateObj = this._rooms().find((s) => s.attributes.room_id === room);
+            if (!stateObj) return;
+            const meta = stateObj.attributes.profile_days || {};
+            const on = !(meta[profile] && meta[profile].enabled);
+            const days = switchProfile(meta, profile, on);
+            const gap = uncoveredDays(days);
+            const before = uncoveredDays(meta);
+            const worse = gap.days.some((d) => !before.days.includes(d)) || (gap.free_days && !before.free_days) || (gap.workdays && !before.workdays);
+            if (worse) {
+              this._pendingProfile = { room, days };
+              break;
+            }
+            this._pendingProfile = null;
+            await this._call("advanced_climate", "set_schedule", { room, profiles: stateObj.attributes.schedule, profile_days: days }, `sched-${room}`);
+            break;
           }
-          break;
+          case "profile-confirm": {
+            const pending = this._pendingProfile;
+            const stateObj = this._rooms().find((s) => s.attributes.room_id === room);
+            this._pendingProfile = null;
+            if (!pending || !stateObj) break;
+            await this._call(
+              "advanced_climate",
+              "set_schedule",
+              { room, profiles: stateObj.attributes.schedule, profile_days: pending.days },
+              `sched-${room}`
+            );
+            break;
+          }
+          case "profile-cancel":
+            this._pendingProfile = null;
+            break;
+          case "draft-toggle": {
+            if (!this._draftDays) return;
+            const on = !(this._draftDays[profile] && this._draftDays[profile].enabled);
+            this._draftDays = switchProfile(this._draftDays, profile, on);
+            break;
+          }
+          case "add-slot": {
+            // An hour after the last slot, else the first free time after it, else
+            // the first free time of the day (5-minute steps); nothing when the day is full.
+            const slots = this._draft[profile];
+            const taken = new Set(slots.map((x) => toMinutes(x.time)));
+            const lastTime = slots.length ? Math.max(...taken) : 0;
+            const candidates = [];
+            for (let m = Math.min(lastTime + 60, 1435); m <= 1435; m += 5) candidates.push(m);
+            for (let m = 0; m <= 1435; m += 5) candidates.push(m);
+            const free = candidates.find((m) => !taken.has(m));
+            if (free === undefined) return;
+            slots.push({ time: hhmm(free), preset: "home" });
+            break;
+          }
+          case "del-slot":
+            this._draft[profile].splice(Number(index), 1);
+            if (!this._draft[profile].length) delete this._draft[profile];
+            break;
+          case "del-profile":
+            delete this._draft[profile];
+            if (this._draftDays) delete this._draftDays[profile];
+            break;
+          case "add-profile": {
+            const input = this.shadowRoot.querySelector(".newprofile");
+            // Only what the integration accepts in a profile name: letters, digits,
+            // spaces (made "_"), "_" and "-"; it starts with a letter or a digit.
+            const name = (input?.value || "")
+              .trim()
+              .toLowerCase()
+              .replace(/[^\p{L}\p{N} _-]/gu, "")
+              .replace(/\s+/g, "_")
+              .replace(/^[_-]+/, "");
+            if (name && !this._draft[name]) {
+              this._draft[name] = [{ time: "00:00", preset: "home" }];
+              if (this._draftDays) this._draftDays[name] = { days: guessDays(name), enabled: false };
+            }
+            break;
+          }
+          case "copy-open":
+            this._copyFrom = room;
+            this._copyTo = new Set();
+            this._copyDone = null;
+            break;
+          case "copy-cancel":
+            this._copyFrom = null;
+            this._copyTo = null;
+            break;
+          case "copy-run":
+            await this._copySchedule(room);
+            break;
+          case "save": {
+            const ok = await this._call(
+              "advanced_climate",
+              "set_schedule",
+              {
+                room,
+                profiles: this._draft,
+                profile_days: Object.fromEntries(
+                  Object.keys(this._draft).map((name) => [
+                    name,
+                    (this._draftDays || {})[name] || { days: guessDays(name), enabled: false },
+                  ])
+                ),
+              },
+              `sched-${room}`
+            );
+            if (ok) {
+              this._editing = null;
+              this._draft = null;
+              this._draftDays = null;
+            }
+            break;
+          }
+          default:
+            return;
         }
-        default:
-          return;
+        this._lastKey = "";
+        this._render();
+      } finally {
+        if (busyKey) {
+          this._busy.delete(busyKey);
+          el.classList.remove("busy");
+          el.removeAttribute("aria-busy");
+        }
       }
-      this._lastKey = "";
-      this._render();
     }
   };

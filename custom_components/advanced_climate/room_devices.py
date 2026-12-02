@@ -74,6 +74,7 @@ from .room_common import (
 )
 from .util import (
     as_list,
+    call_service,
     climate_temp,
     delta_from_celsius,
     finite,
@@ -119,7 +120,17 @@ async def _at_once(*calls: Any) -> list[Any]:
     others back); one device: in the same step, as before."""
     if len(calls) == 1:
         return [await calls[0]]
-    return list(await asyncio.gather(*calls))
+    results = []
+    # An unexpected error of one device does not stop the others: it counts as a
+    # command that failed (False) and is logged.
+    for result in await asyncio.gather(*calls, return_exceptions=True):
+        if isinstance(result, asyncio.CancelledError):
+            raise result
+        if isinstance(result, BaseException):
+            _LOGGER.error("Unexpected error of a device command", exc_info=result)
+            result = False
+        results.append(result)
+    return results
 
 
 class RoomDevices:
@@ -152,9 +163,7 @@ class RoomDevices:
         if isinstance(entity_id, str) and not self._command_allowed(entity_id):
             return False
         try:
-            await self.hass.services.async_call(
-                domain, service, data, blocking=True, context=self.house.new_context()
-            )
+            await call_service(self.hass, domain, service, data, context=self.house.new_context())
         except (HomeAssistantError, ValueError) as err:
             _LOGGER.warning("Room %s: %s.%s failed: %s", self.name, domain, service, err)
             return False
@@ -1335,15 +1344,19 @@ class RoomDevices:
                 value = float(from_celsius(external, number_unit))
             else:
                 climate_id = self._climate_on_same_device(entity_reg, number_id)
-                device_temp = (
-                    climate_temp(self.hass, self.hass.states.get(climate_id), "current_temperature")
-                    if climate_id
-                    else None
-                )
+                climate = self.hass.states.get(climate_id) if climate_id else None
+                device_temp = climate_temp(self.hass, climate, "current_temperature")
                 if device_temp is None:
+                    continue
+                # The offset written last is in what the TRV reports only once it
+                # reported again after it: until then the same difference would be
+                # added a second time (many TRVs report seldom, or only on a change).
+                if last is not None and climate is not None and climate.last_reported <= last:
                     continue
                 value = current + float(delta_from_celsius(external - device_temp, number_unit))
             value = round(round(value / step) * step, 2)
+            if mode == CALIBRATION_OFFSET:
+                self._check_offset_limit(number_id, value, current, minimum, maximum, step)
             if minimum is not None:
                 value = max(minimum, value)
             if maximum is not None:
@@ -1362,6 +1375,39 @@ class RoomDevices:
                 continue
             if await self._call("number", "set_value", {ATTR_ENTITY_ID: number_id, "value": value}):
                 self._calibration_written[number_id] = now
+
+    def _check_offset_limit(
+        self,
+        number_id: str,
+        wanted: float,
+        current: float,
+        minimum: float | None,
+        maximum: float | None,
+        step: float,
+    ) -> None:
+        """Alert while the offset sits at its limit and more would still be needed:
+        the TRV measures too far from the room sensor (placed by a radiator or a
+        cold wall, or the room sensor in a draught)."""
+        key = f"calibration_limit_{number_id}"
+        half = step / 2
+        limit = None
+        if minimum is not None and wanted < minimum - half:
+            limit = minimum
+        elif maximum is not None and wanted > maximum + half:
+            limit = maximum
+        if limit is None:
+            self.house.clear_alert(key)
+            return
+        if abs(current - limit) > half:
+            return  # not there yet: it is written now
+        self.house.notify(
+            key,
+            f"{self.name}: the temperature offset of {number_id} sits at its limit ({limit:g}°) "
+            "and the TRV still measures differently from the room sensor.",
+            code="calibration_limit",
+            params={"entity": number_id, "value": f"{limit:g}"},
+            room=self.id,
+        )
 
     def _climate_on_same_device(self, registry: er.EntityRegistry, entity_id: str) -> str | None:
         """Thermostat on the same device as a calibration entity."""

@@ -12,6 +12,14 @@ GitHub releases.
 - 🇷🇺 **Russian language support** for the integration, card, panel, visual
   card editor, notifications and Repairs, by thefreejr (#67).
 - 📖 The README in Swedish, Danish and Russian too.
+- 🎯 **Alert when the temperature offset sits at its limit** (offset
+  calibration): the TRV measures too far from the room sensor and the offset
+  cannot follow; check where the TRV and the sensor are placed.
+- 🚨 **Alert after three failed evaluations in a row** of a room or of the heat
+  source (the details are in the Home Assistant log).
+- 📖 Guide: what happens if Home Assistant stops (a relay that turns itself off,
+  the boiler's own limit), the limit of a Schedule helper, and calibration in a
+  pause.
 
 ### Changed
 
@@ -21,10 +29,39 @@ GitHub releases.
   Swedish, Danish and Russian now use them too, in the settings, the card, the
   alerts and the Russian README. The presence states and the Away mode of the
   house stay translated.
+- 🔌 A relay turned on by hand that reaches the maximum temperature ends its
+  manual change: the room follows its schedule again.
+- 🔁 An alert that still applies after a restart is not sent again (only when
+  its repeat is due); the quiet hours keep what they held.
+- 🌡️ *Heating without effect* uses the outdoor temperature measured during the
+  watched hours, not the one at the start.
+- 👆 The card: a button waits for its service to answer (a double click sends
+  once); *For a while* shows the levels and fields first, the explanation under
+  them; the corners follow the theme (`--ha-card-border-radius`).
 
 ### Fixed
 
 - 🖥️ The SHC panel: a little space again between the house and the rooms (they touched).
+- ⏱️ A device that does not answer no longer holds up the whole house: every
+  command waits at most 30 s, then counts as failed (a late answer is still
+  known as ours).
+- 🧮 Offset calibration: a TRV that reports seldom no longer gets the same
+  difference added again and again (a new offset only after a new report).
+- 🚪 The departure delay counts from when a presence sensor stopped holding the
+  house home, not from when the people left.
+- 🗓️ Workday holidays are read again every day and when the Workday sensor
+  changes (an edited holiday list was not seen).
+- 🧾 The alert history is kept over a restart again.
+- 🔐 Diagnostics leave out the room users and the presence history.
+- 🗑️ Removing a house also removes its saved data.
+- 🧩 `set_override` and `set_schedule` for several rooms: if one room is refused,
+  none is changed.
+- 🧱 An unexpected error of one device no longer stops the commands to the
+  other devices of the room.
+- 🔒 The child lock undoes a manual change through the evaluation of the house
+  (never at the same time as one).
+- 🔘 The room buttons: *Next* is counted, and no button stays alone on the last
+  row.
 
 ## 2.7.1 – 2026-12-02
 

@@ -99,7 +99,9 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 
 Camera se alege cu `room` (nume sau id) sau cu `entity_id` (orice entitate a
 camerei sau termostatul ei). Cu mai multe case, serviciile casei cer
-`config_entry_id`.
+`config_entry_id`. Un serviciu pentru mai multe camere (`room` și `entity_id`
+împreună) le verifică întâi pe toate: dacă una e refuzată, nu se schimbă
+niciuna.
 
 ### `advanced_climate.set_override`
 

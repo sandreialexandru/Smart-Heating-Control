@@ -252,7 +252,10 @@ folosește un nivel cât helperul e pornit (implicit `home`) și altul cât e op
 (implicit `sleep`).
 
 E potrivit când există deja un astfel de helper. Programul intern e mai bogat
-(mai multe niveluri, profiluri pe zile, editor în card).
+(mai multe niveluri, profiluri pe zile, editor în card). Un helper spune doar
+următorul pornit sau oprit: nivelul următoarei lui schimbări e cel setat pentru
+acea stare în setările camerei (un `preset` din datele unui bloc se vede doar
+când începe blocul), iar pornirea / oprirea optimă planifică cu acel nivel.
 
 ## Ce se întâmplă la ora unei schimbări
 

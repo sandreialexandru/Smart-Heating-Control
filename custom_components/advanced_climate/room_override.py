@@ -164,7 +164,10 @@ class RoomOverride:
         # lock does not undo it then, since a pause sends nothing.
         if self.child_lock and self.decision is not None and not self.house.paused:
             _LOGGER.debug("Room %s: child lock reverts a manual change", self.name)
-            self.hass.async_create_task(self._async_apply(self.decision.target, force=True))
+            # Through the evaluation of the house, which holds its lock: never at
+            # the same time as an evaluation, nor after the house is unloaded.
+            self._force_apply = True
+            self.house.async_request_evaluate(0)
             return
         description = "manual change"
         if new is not None:

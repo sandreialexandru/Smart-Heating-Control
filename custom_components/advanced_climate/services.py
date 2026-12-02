@@ -188,6 +188,8 @@ def async_setup_services(hass: HomeAssistant) -> None:
                     "max": f"{OVERRIDE_HOURS_MAX:g}",
                 },
             )
+        # Every room is checked first, so a refused room leaves the others as they were.
+        targets: list[tuple[Room, Target]] = []
         for room in _rooms(hass, call, required=True):
             if preset is not None:
                 role = room.aliases.get(str(preset).lower())
@@ -202,8 +204,14 @@ def async_setup_services(hass: HomeAssistant) -> None:
                 # Given in the unit of the house; kept in °C.
                 celsius = to_celsius(float(temperature), room.house.unit)
                 target = Target(KIND_TEMPERATURE, temperature=round(float(celsius), 2))
+            targets.append((room, target))
+        houses: list[House] = []
+        for room, target in targets:
             await room.async_apply_manual(target, hours)
-            await room.house.async_evaluate_or_notify()
+            if room.house not in houses:
+                houses.append(room.house)
+        for house in houses:
+            await house.async_evaluate_or_notify()
 
     async def clear_override(call: ServiceCall) -> None:
         """Back to the schedule as it is: the manual changes of the given rooms (all
@@ -268,6 +276,8 @@ def async_setup_services(hass: HomeAssistant) -> None:
             raise ServiceValidationError(
                 translation_domain=DOMAIN, translation_key="schedule_or_profiles"
             )
+        # Every room is checked first, so a refused room leaves the others as they were.
+        updates: list[tuple[Room, str, Any]] = []
         for room in _rooms(hass, call, required=True):
             if room.config.get(CONF_SCHEDULE_SOURCE, SCHEDULE_INTERNAL) != SCHEDULE_INTERNAL:
                 raise ServiceValidationError(
@@ -299,16 +309,14 @@ def async_setup_services(hass: HomeAssistant) -> None:
                     translation_key="invalid_schedule",
                     translation_placeholders={"error": str(err)},
                 ) from err
+            updates.append((room, format_schedule(parsed), days))
+        for room, schedule, days in updates:
             entry = room.house.entry
             subentry = entry.subentries[room.id]
             hass.config_entries.async_update_subentry(
                 entry,
                 subentry,
-                data={
-                    **subentry.data,
-                    CONF_SCHEDULE: format_schedule(parsed),
-                    CONF_PROFILE_DAYS: days,
-                },
+                data={**subentry.data, CONF_SCHEDULE: schedule, CONF_PROFILE_DAYS: days},
             )
             # The update listener applies the new schedule without a reload.
 

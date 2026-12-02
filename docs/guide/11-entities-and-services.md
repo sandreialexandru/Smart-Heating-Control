@@ -99,7 +99,8 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 
 The room is picked with `room` (name or id) or with `entity_id` (any entity of
 the room or its thermostat). With several houses, the house services need
-`config_entry_id`.
+`config_entry_id`. A service for several rooms (`room` and `entity_id`
+together) checks them all first: if one is refused, none is changed.
 
 ### `advanced_climate.set_override`
 

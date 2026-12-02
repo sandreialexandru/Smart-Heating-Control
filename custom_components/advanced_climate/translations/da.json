@@ -603,7 +603,7 @@
             "temp_comfort": "Temperatur for 'comfort'",
             "temp_activity": "Temperatur for 'activity'"
           },
-          "description": "Niveauerne har faste roller: hjemme, søvn, eco (i nærheden), ude (langt væk / ferie), komfort og aktivitet.",
+          "description": "Niveauerne har faste roller: home, sleep, eco (i nærheden), away (langt væk / ferie), comfort og activity.",
           "data_description": {
             "nearby_mode": "Eco-forudindstilling: bruger eco-niveauet. Fast temperatur: temperaturen vælges på næste side (med Generic Thermostat bliver forudindstillingen ingen).",
             "nearby_not_above_schedule": "Markeret: når tidsplanen er lavere end niveauet eller temperaturen for 'i nærheden', gælder den laveste værdi (at være i byen om natten varmer ikke mere end at være hjemme). Ikke markeret: niveauet eller temperaturen for 'i nærheden' gælder.",
@@ -1009,22 +1009,22 @@
     },
     "number": {
       "level_home": {
-        "name": "Niveau Hjemme"
+        "name": "Niveau Home"
       },
       "level_sleep": {
-        "name": "Niveau Søvn"
+        "name": "Niveau Sleep"
       },
       "level_eco": {
         "name": "Niveau Eco"
       },
       "level_away": {
-        "name": "Niveau Ude"
+        "name": "Niveau Away"
       },
       "level_comfort": {
-        "name": "Niveau Komfort"
+        "name": "Niveau Comfort"
       },
       "level_activity": {
-        "name": "Niveau Aktivitet"
+        "name": "Niveau Activity"
       },
       "level_nearby": {
         "name": "Temperatur i nærheden"
@@ -1141,12 +1141,12 @@
     },
     "preset": {
       "options": {
-        "home": "Hjemme",
-        "sleep": "Søvn",
+        "home": "Home",
+        "sleep": "Sleep",
         "eco": "Eco",
-        "away": "Ude",
-        "comfort": "Komfort",
-        "activity": "Aktivitet"
+        "away": "Away",
+        "comfort": "Comfort",
+        "activity": "Activity"
       }
     },
     "weekday": {

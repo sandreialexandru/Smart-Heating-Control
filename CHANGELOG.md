@@ -16,6 +16,11 @@ GitHub releases.
 ### Changed
 
 - 📈 The SHC panel, on a wide screen: the chart beside the room is as tall as the room (no empty space under it).
+- 🏷️ **The level names stay in English in every language** (`home`, `sleep`,
+  `eco`, `away`, `comfort`, `activity`), as they are written in the schedule:
+  Swedish, Danish and Russian now use them too, in the settings, the card, the
+  alerts and the Russian README. The presence states and the Away mode of the
+  house stay translated.
 
 ### Fixed
 

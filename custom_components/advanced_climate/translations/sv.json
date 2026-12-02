@@ -15,7 +15,7 @@
           "temperature_unit": "Ange husets temperaturer i den här enheten. Du kan byta enhet under Konfigurera om. Värdena räknas om automatiskt.",
           "name": "Visas på enheterna och på kortet.",
           "persons": "Välj personer vars position avgör husets närvaroläge: Hemma, Närområde eller Borta. Lämna tomt om närvaro ska ignoreras. Då räknas huset alltid som Hemma och följer schemat.",
-          "nearby_zones": "Zoner som räknas till närvaroläget Närområde, till exempel din stad. Där används normalt ekonominivån. När alla är utanför hemmet och de valda zonerna gäller närvaroläget Borta och bortanivån. Lämna tomt om du bara vill skilja mellan Hemma och Borta.",
+          "nearby_zones": "Zoner som räknas till närvaroläget Närområde, till exempel din stad. Där används normalt eco. När alla är utanför hemmet och de valda zonerna gäller närvaroläget Borta och away. Lämna tomt om du bara vill skilja mellan Hemma och Borta.",
           "home_rule": "”Minst en” passar de flesta hushåll. Med ”Alla” sänks uppvärmningen så fort någon går hemifrån."
         }
       },
@@ -148,7 +148,7 @@
         "data_description": {
           "persons": "Välj personer vars position avgör husets närvaroläge: Hemma, Närområde eller Borta. Lämna tomt om närvaro ska ignoreras. Då räknas huset alltid som Hemma och följer schemat.",
           "home_rule": "”Minst en” passar de flesta hushåll. Med ”Alla” sänks uppvärmningen så fort någon går hemifrån.",
-          "nearby_zones": "Zoner som räknas till närvaroläget Närområde, till exempel din stad. Där används normalt ekonominivån. När alla är utanför hemmet och de valda zonerna gäller närvaroläget Borta och bortanivån. Lämna tomt om du bara vill skilja mellan Hemma och Borta.",
+          "nearby_zones": "Zoner som räknas till närvaroläget Närområde, till exempel din stad. Där används normalt eco. När alla är utanför hemmet och de valda zonerna gäller närvaroläget Borta och away. Lämna tomt om du bara vill skilja mellan Hemma och Borta.",
           "nearby_geometric": "Använder GPS-koordinater för att räkna en person i en zon inom en närområdeszon som Närområde, till exempel på ett kontor i staden. Stäng av om personerna saknar GPS-position.",
           "departure_delay": "Hur länge alla måste vara borta innan värmen sänks. Undviker att reagera på korta resor (handla, gå ut med hunden).",
           "arrival_delay": "Ange vanligtvis 0 så att uppvärmningen återupptas när någon kommer hem. Höj värdet om GPS ibland rapporterar Hemma av misstag.",
@@ -265,7 +265,7 @@
           "pause_remind_hours": "Skickar en varning när uppvärmningen har varit pausad så här länge och sedan en gång om dagen om den fortfarande är pausad. 0 innebär att inga påminnelser skickas.",
           "alert_window_minutes": "Varnar när ett fönster står öppet så länge medan uppvärmning behövs.",
           "alert_unavailable_minutes": "Varning när en termostat eller givare är otillgänglig så länge.",
-          "alert_silent_hours": "Varnar när en temperaturgivare fortfarande är tillgänglig men inte har rapporterat något värde, inte ens ett oförändrat värde, på så här länge. Ett tomt batteri eller förlorad signal kan göra att det senaste värdet ligger kvar. Givaren används igen när den rapporterar. Under tiden används övriga givare, annars termostaten och i sista hand ekonominivån. 0 stänger av funktionen. Öka tiden för givare som bara rapporterar vid temperaturändringar och för mall- eller gruppsensorer som bara uppdateras när en av de underliggande givarna ändras.",
+          "alert_silent_hours": "Varnar när en temperaturgivare fortfarande är tillgänglig men inte har rapporterat något värde, inte ens ett oförändrat värde, på så här länge. Ett tomt batteri eller förlorad signal kan göra att det senaste värdet ligger kvar. Givaren används igen när den rapporterar. Under tiden används övriga givare, annars termostaten och i sista hand eco. 0 stänger av funktionen. Öka tiden för givare som bara rapporterar vid temperaturändringar och för mall- eller gruppsensorer som bara uppdateras när en av de underliggande givarna ändras.",
           "alert_no_effect_hours": "Varnar när rummet har värmts så här länge, ligger tydligt under börvärdet och temperaturen stiger betydligt långsammare än den inlärda modellen förväntar sig. Det kan bero på en ventil som fastnat, en värmekälla som inte startar eller ett öppet fönster utan sensor. Varningen kräver att rummet har lärt sig sin modell. Annars går det exempelvis inte att skilja långsam golvvärme från ett fel. 0 stänger av funktionen.",
           "battery_threshold": "Varnar när batterinivån i en rumsenhet, till exempel en radiatortermostat eller sensor, sjunker under gränsen.",
           "verify_commands": "Kontrollerar efter 2 minuter att enheten accepterade kommandot, försöker igen en gång och varnar sedan. Stäng endast av om en enhet rapporterar sitt tillstånd långsamt.",
@@ -603,9 +603,9 @@
             "temp_comfort": "Temperatur för comfort",
             "temp_activity": "Temperatur för activity"
           },
-          "description": "Temperaturnivåerna har fasta roller: home (Hemma), sleep (Natt), eco (Ekonomi, för närområdet), away (Borta, utanför närområdet eller vid semester), comfort (Komfort) och activity (Aktivitet).",
+          "description": "Temperaturnivåerna har fasta roller: home, sleep, eco (närområdet), away (utanför närområdet eller vid semester), comfort och activity.",
           "data_description": {
-            "nearby_mode": "Ekonominivån: använder börvärdet för Ekonomi. Fast temperatur: välj temperatur i nästa steg. Med Generic Thermostat används då ingen förinställning.",
+            "nearby_mode": "Eco-förinställning: använder nivån eco. Fast temperatur: välj temperatur i nästa steg. Med Generic Thermostat används då ingen förinställning.",
             "nearby_not_above_schedule": "På: om schemat anger en lägre temperatur än inställningen för närområdet används schemat. Då blir det till exempel inte varmare för att någon är i stan än när någon är hemma på natten. Av: inställningen för närområdet gäller.",
             "name_home": "Namn som används för temperaturnivån i schemat och på kortet. Behåll standardnamnet om du inte behöver ett eget.",
             "name_sleep": "Namn som används för temperaturnivån i schemat och på kortet. Behåll standardnamnet om du inte behöver ett eget.",
@@ -639,7 +639,7 @@
           "data_description": {
             "temperature_sensors": "Rumsgivare ersätter termostatens givare, vilket ger bättre mätning om termostaten sitter nära en värmekälla. Lämna tomt för att använda termostatens givare. Reläer kräver en separat givare.",
             "calibration_mode": "Kräver en rumstemperaturgivare ovan. Med Korrigeringsvärde justeras radiatortermostatens givare. Med Extern temperatur skickas rumstemperaturen till radiatortermostaten om den stöder det. Välj annars Av.",
-            "occupancy_sensors": "Rörelse- eller närvarosensorer i rummet. Om rummet står tomt en tid används ekonominivån även när någon är hemma. Lämna tomt om rummet bara ska följa schemat.",
+            "occupancy_sensors": "Rörelse- eller närvarosensorer i rummet. Om rummet står tomt en tid används eco även när någon är hemma. Lämna tomt om rummet bara ska följa schemat.",
             "humidity_sensor": "Används för att bedöma mögelrisk. Luftfuktigheten i rummet och utetemperaturen används för att beräkna luftfuktigheten vid den kallaste väggen. Båda mätvärdena krävs för att en varning ska kunna skickas.",
             "room_users": "Personer (eller brytare och hjälpare som är på medan rummet används) som rummet värms för. Är andra hemma men ingen av dessa går rummet till borta (eco när någon är i närheten), med husets fördröjningar för ankomst och avresa. Lämna tomt för att värma för alla, som resten av huset."
           }
@@ -653,7 +653,7 @@
             "room_users": "Används av"
           },
           "data_description": {
-            "occupancy_sensors": "Rörelse- eller närvarosensorer i rummet. Om rummet står tomt en tid används ekonominivån även när någon är hemma. Lämna tomt om rummet bara ska följa schemat.",
+            "occupancy_sensors": "Rörelse- eller närvarosensorer i rummet. Om rummet står tomt en tid används eco även när någon är hemma. Lämna tomt om rummet bara ska följa schemat.",
             "humidity_sensor": "Används för att bedöma mögelrisk. Luftfuktigheten i rummet och utetemperaturen används för att beräkna luftfuktigheten vid den kallaste väggen. Båda mätvärdena krävs för att en varning ska kunna skickas.",
             "room_users": "Personer (eller brytare och hjälpare som är på medan rummet används) som rummet värms för. Är andra hemma men ingen av dessa går rummet till borta (eco när någon är i närheten), med husets fördröjningar för ankomst och avresa. Lämna tomt för att värma för alla, som resten av huset."
           }
@@ -713,15 +713,15 @@
           "data": {
             "temperature_aggregation": "Sammanvägning av flera givare",
             "calibration_entities": "Entiteter för kalibrering",
-            "occupancy_minutes": "Använd ekonominivån när rummet har varit tomt i",
-            "occupancy_return_minutes": "Återgå från ekonominivån efter rumsnärvaro i",
+            "occupancy_minutes": "Använd eco när rummet har varit tomt i",
+            "occupancy_return_minutes": "Återgå från eco efter rumsnärvaro i",
             "hysteresis": "Hysteres"
           },
           "data_description": {
             "temperature_aggregation": "Välj medelvärdet, det lägsta värdet eller medianen när det finns flera givare.",
             "calibration_entities": "Radiatortermostatens numeriska entiteter för korrigeringsvärde eller extern temperatur.",
-            "occupancy_minutes": "Hur länge rummet måste stå tomt innan ekonominivån används.",
-            "occupancy_return_minutes": "Hur länge kontinuerlig rumsnärvaro måste registreras för att schemat ska börja gälla igen efter ekonominivån. Med 0 återgår rummet direkt. Vid ett kortare besök behålls ekonominivån och tidtagningen börjar om vid nästa besök. En rörelsesensor som slår av mellan rörelserna börjar om varje gång. En mmWave-närvarosensor eller en rörelsesensor med lång frånslagsfördröjning passar därför bättre.",
+            "occupancy_minutes": "Hur länge rummet måste stå tomt innan eco används.",
+            "occupancy_return_minutes": "Hur länge kontinuerlig rumsnärvaro måste registreras för att schemat ska börja gälla igen efter eco. Med 0 återgår rummet direkt. Vid ett kortare besök behålls eco och tidtagningen börjar om vid nästa besök. En rörelsesensor som slår av mellan rörelserna börjar om varje gång. En mmWave-närvarosensor eller en rörelsesensor med lång frånslagsfördröjning passar därför bättre.",
             "hysteresis": "Med en rumsgivare styr värdet frostskyddets hysteres. Under frostskyddstemperaturen får radiatortermostaterna ett högre börvärde för att öppna, tills temperaturen når frostskydd plus det här värdet. Med ”Stödvärme vid panndrift” får rummet extra värme medan pannan går för andra rum när det ligger mindre än det här värdet under sitt börvärde och ännu inte har eget värmebehov."
           }
         },
@@ -1009,22 +1009,22 @@
     },
     "number": {
       "level_home": {
-        "name": "Temperaturnivå Hemma"
+        "name": "Temperaturnivå Home"
       },
       "level_sleep": {
-        "name": "Temperaturnivå Natt"
+        "name": "Temperaturnivå Sleep"
       },
       "level_eco": {
-        "name": "Temperaturnivå Ekonomi"
+        "name": "Temperaturnivå Eco"
       },
       "level_away": {
-        "name": "Temperaturnivå Borta"
+        "name": "Temperaturnivå Away"
       },
       "level_comfort": {
-        "name": "Temperaturnivå Komfort"
+        "name": "Temperaturnivå Comfort"
       },
       "level_activity": {
-        "name": "Temperaturnivå Aktivitet"
+        "name": "Temperaturnivå Activity"
       },
       "level_nearby": {
         "name": "Temperatur i närområdet"
@@ -1109,7 +1109,7 @@
     },
     "nearby_mode": {
       "options": {
-        "preset": "Ekonominivån",
+        "preset": "Eco-förinställning",
         "temperature": "Fast temperatur"
       }
     },
@@ -1141,12 +1141,12 @@
     },
     "preset": {
       "options": {
-        "home": "Hemma",
-        "sleep": "Natt",
-        "eco": "Ekonomi",
-        "away": "Borta",
-        "comfort": "Komfort",
-        "activity": "Aktivitet"
+        "home": "Home",
+        "sleep": "Sleep",
+        "eco": "Eco",
+        "away": "Away",
+        "comfort": "Comfort",
+        "activity": "Activity"
       }
     },
     "weekday": {

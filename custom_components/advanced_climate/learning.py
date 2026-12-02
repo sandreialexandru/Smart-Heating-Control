@@ -22,14 +22,19 @@ to the outdoors in proportion to the difference between inside and outside:
 
       dq/dt = (u − q) / τ        (u = 1 while the heating runs, else 0)
 
+  The delay may differ: ``τ`` while q rises (water arriving with the pump
+  running), ``τ_off`` while it falls (the radiators or the floor giving their
+  heat away on their own), often longer.
+
 The numbers are learned per room, continuously, from what the room does:
 every stretch of ``WINDOW_MINUTES`` minutes with heating or without it is one
 equation ``rise per hour = h · q̄ − c · (q·T_out)̄ − k · (T − T_out)̄ + s · S̄``
 (the bars are the means over the stretch). ``h``, ``c``, ``k`` and ``s`` are
 the least squares solution of those equations; older stretches weigh less (half of their weight after
 ``HALF_LIFE_DAYS`` days), so the model follows a room that changes. ``τ`` is
-the one of ``TAU_GRID`` whose model predicted the stretches best (each one is
-judged before it is learned from). A stretch far from what the model says (a
+the candidate whose model predicted the stretches best (each one is judged
+before it is learned from): one of ``TAU_GRID`` (the same delay both ways) or
+of ``TAU_PAIRS`` (a shorter one while warming, a longer one while cooling). A stretch far from what the model says (a
 door left open, cooking) weighs less: beyond ``ROBUST_LIMIT`` times
 the usual error its weight shrinks in proportion (a Huber weight).
 
@@ -71,7 +76,7 @@ def _finite(value: float | None) -> float | None:
     return value if value is not None and math.isfinite(value) else None
 
 
-DATA_VERSION = 7  # saved learning of other versions is discarded (6 is converted)
+DATA_VERSION = 8  # saved learning of 6 and 7 is converted, of other versions discarded
 # One equation per stretch of this length (minutes): long enough that a 0.1 °C
 # step of the sensor is small against the change, short enough to see a cycle.
 WINDOW_MINUTES = 30.0
@@ -79,11 +84,21 @@ WINDOW_MINUTES = 30.0
 MAX_GAP_MINUTES = 20.0
 # Inertia candidates (minutes): 0 = none, up to 12 hours (underfloor heating in
 # a screed, a heavy building: a room whose best candidate was the longest one).
+# The long ones close together: an underfloor heating between two of them made
+# the choice change between them several times a day (docs/learning.md, section 9).
 TAU_GRID: tuple[float, ...] = (
-    0.0, 10.0, 20.0, 30.0, 45.0, 60.0, 90.0, 120.0, 180.0, 240.0, 360.0, 480.0, 720.0
+    0.0, 10.0, 20.0, 30.0, 45.0, 60.0, 90.0, 120.0, 150.0, 180.0, 210.0, 240.0,
+    300.0, 360.0, 480.0, 720.0,
 )  # fmt: skip
-# The candidates before 2.6.5: their learning is kept, the longer ones are added.
-OLD_TAU_GRID: tuple[float, ...] = TAU_GRID[:10]
+# Candidates that warm up faster than they cool down (τ, τ_off), minutes. Only
+# clear differences (τ_off at least 3 × τ): pairs closer than that also matched
+# a heating state reported a minute or two late, and predicted worse with it.
+TAU_PAIRS: tuple[tuple[float, float], ...] = (
+    (10.0, 30.0), (10.0, 60.0), (15.0, 45.0), (20.0, 60.0), (30.0, 90.0),
+    (60.0, 180.0), (120.0, 360.0), (180.0, 540.0),
+)  # fmt: skip
+# Every candidate, (τ, τ_off).
+CANDIDATES: tuple[tuple[float, float], ...] = tuple((t, t) for t in TAU_GRID) + TAU_PAIRS
 # A candidate added later (fewer stretches than the others) is chosen only once
 # it learned this many stretches (a week of 30-minute stretches), or as many as
 # the others when they have fewer: its error is not judged on a few stretches.
@@ -126,8 +141,20 @@ TURN_MARGIN = 0.05
 MAX_MINUTES = 24 * 60
 
 
-def _q_after(q: float, u: float, minutes: float, tau: float) -> tuple[float, float]:
-    """q after ``minutes`` with input ``u``, and its mean over that time."""
+def _fits() -> list[_Fit]:
+    """A fresh fit for every candidate."""
+    return [_Fit(tau, None if off == tau else off) for tau, off in CANDIDATES]
+
+
+def _q_after(
+    q: float, u: float, minutes: float, tau: float, tau_off: float | None = None
+) -> tuple[float, float]:
+    """q after ``minutes`` with input ``u``, and its mean over that time.
+
+    ``tau`` while q rises towards ``u``, ``tau_off`` (default: the same) while it falls.
+    """
+    if tau_off is not None and u < q:
+        tau = tau_off
     if tau <= 0:
         return u, u
     decay = math.exp(-minutes / tau)
@@ -147,10 +174,16 @@ class ThermalModel:
     k: float = 0.0  # per hour (or °C per hour when ``constant_loss``)
     c: float = 0.0  # weather curve: °C per hour more per °C colder outdoors
     s: float = 0.0  # sun: °C per hour at a sun signal of 1
-    tau: float = 0.0  # minutes of inertia
+    tau: float = 0.0  # minutes of inertia while the heat arrives
+    tau_off: float | None = None  # minutes while it fades (None: the same as tau)
     constant_loss: bool = False
     learned: bool = False
     outdoor_mean: float | None = None
+
+    @property
+    def tau_fade(self) -> float:
+        """Minutes of inertia while the heat fades (τ_off, or τ when the same)."""
+        return self.tau if self.tau_off is None else self.tau_off
 
     def _outdoor(self, outdoor: float | None) -> float | None:
         return outdoor if outdoor is not None else self.outdoor_mean
@@ -203,7 +236,7 @@ class ThermalModel:
         steps = max(0, math.ceil(minutes))
         step = minutes / steps if steps else 0.0
         for index in range(steps):
-            q, q_mean = _q_after(q, u, step, self.tau)
+            q, q_mean = _q_after(q, u, step, self.tau, self.tau_off)
             signal = self._sun(sun, (index + 0.5) * step)
             t += self.rate(t, outdoor, q_mean, signal) * step / 60
         return t
@@ -257,7 +290,7 @@ class ThermalModel:
         u = 1.0 if heating else 0.0
         t = best = indoor
         for minute in range(1, EXTREME_MINUTES + 1):
-            q, q_mean = _q_after(q, u, 1.0, self.tau)
+            q, q_mean = _q_after(q, u, 1.0, self.tau, self.tau_off)
             t += self.rate(t, outdoor, q_mean, self._sun(sun, minute - 0.5)) / 60
             if heating:
                 best = min(best, t)
@@ -282,7 +315,7 @@ class ThermalModel:
         u = 1.0 if heating else 0.0
         t = indoor
         for minute in range(1, MAX_MINUTES + 1):
-            q, q_mean = _q_after(q, u, 1.0, self.tau)
+            q, q_mean = _q_after(q, u, 1.0, self.tau, self.tau_off)
             previous = t
             t += self.rate(t, outdoor, q_mean, self._sun(sun, minute - 0.5)) / 60
             if (t >= limit) if heating else (t <= limit):
@@ -316,11 +349,16 @@ _PRIOR = (DEFAULT_RATE, 0.0, 0.0, 0.0)
 _N = 4
 
 
+# Fields of a saved candidate, by data version (see _Fit._FIELDS).
+_SAVED_FIELDS = {6: 14, 7: 19, 8: 20}
+
+
 @dataclass(slots=True)
 class _Fit:
     """Weighted least squares of one inertia candidate."""
 
     tau: float
+    tau_off: float | None = None  # None: the same as tau
     q: float = 0.0
     # Normal equations of x = (q̄, −(T − T_out)̄, −(q·T_out)̄, S̄), upper triangle.
     a11: float = 0.0
@@ -464,27 +502,37 @@ class _Fit:
         self.weight = f * self.weight + weight
         self.windows += 1
 
-    # Saved in this order; the first 14 are the ones of data version 6.
+    @property
+    def pair(self) -> tuple[float, float]:
+        """(τ, τ_off) of the candidate."""
+        return (self.tau, self.tau if self.tau_off is None else self.tau_off)
+
+    # Saved in this order: the first 14 are the ones of data version 6, the
+    # first 19 of version 7 (both without tau_off: the same delay both ways).
     _FIELDS = (
         "tau", "q", "a11", "a12", "a13", "a22", "a23", "a33",
         "b1", "b2", "b3", "error", "weight", "usual",
-        "a14", "a24", "a34", "a44", "b4",
+        "a14", "a24", "a34", "a44", "b4", "tau_off",
     )  # fmt: skip
-    _FIELDS_V6 = 14
 
     def as_list(self) -> list[float]:
-        return [float(getattr(self, name)) for name in self._FIELDS] + [float(self.windows)]
+        values = [
+            self.pair[1] if name == "tau_off" else getattr(self, name) for name in self._FIELDS
+        ]
+        return [float(v) for v in values] + [float(self.windows)]
 
     @classmethod
     def from_list(cls, item: list, version: int = DATA_VERSION) -> _Fit:
         values = [float(v) for v in item]
-        count = cls._FIELDS_V6 if version == 6 else len(cls._FIELDS)
+        count = _SAVED_FIELDS[version]
         if len(values) != count + 1 or not all(math.isfinite(v) for v in values):
             raise ValueError("bad fit")
         fit = cls(tau=values[0])
         # Data version 6 had no sun: its sums stay 0.
         for name, value in zip(cls._FIELDS[:count], values[:count], strict=True):
             setattr(fit, name, value)
+        if fit.tau_off == fit.tau:
+            fit.tau_off = None
         fit.windows = int(values[-1])
         return fit
 
@@ -494,7 +542,7 @@ class ThermalLearner:
     """Learn the thermal model of a room (see the module docstring)."""
 
     constant_loss: bool = False
-    fits: list[_Fit] = field(default_factory=lambda: [_Fit(tau) for tau in TAU_GRID])
+    fits: list[_Fit] = field(default_factory=lambda: _fits())
     heat_windows: float = 0.0  # forgotten like the stretches
     idle_windows: float = 0.0
     outdoor_sum: float = 0.0  # weighted, for the mean outdoor temperature
@@ -543,6 +591,7 @@ class ThermalLearner:
                     c=round(c, 5),
                     s=round(sun, 4),
                     tau=fit.tau,
+                    tau_off=fit.tau_off,
                     constant_loss=self.constant_loss,
                     learned=True,
                     outdoor_mean=mean,
@@ -554,7 +603,7 @@ class ThermalLearner:
         """How much of the heating reaches the room now (of the model in use)."""
         model = self.model
         for fit in self.fits:
-            if fit.tau == model.tau:
+            if fit.pair == (model.tau, model.tau_fade):
                 return fit.q
         return 0.0
 
@@ -608,11 +657,11 @@ class ThermalLearner:
         # The heating reaches the room with its inertia, also across a gap.
         out_mid = None if o0 is None or outdoor is None else (o0 + outdoor) / 2
         for fit in self.fits:
-            fit.q, mean = _q_after(fit.q, u0, minutes, fit.tau)
+            fit.q, mean = _q_after(fit.q, u0, minutes, fit.tau, fit.tau_off)
             fit.q_area += mean * minutes
             if out_mid is not None and not self.constant_loss:
                 fit.q_out_area += mean * out_mid * minutes
-            if fit.tau <= 0:
+            if fit.pair == (0.0, 0.0):
                 # Without inertia, the heating reaches the room as it starts.
                 fit.q = u
         self._last = (now, current, outdoor, u, sun_now)
@@ -627,8 +676,11 @@ class ThermalLearner:
             self._disturbed = True
         else:
             self._area_loss += minutes * ((t0 - o0) + (current - outdoor)) / 2
-            self.outdoor_sum = FORGET * self.outdoor_sum + (o0 + outdoor) / 2 * minutes / 60
-            self.outdoor_weight = FORGET * self.outdoor_weight + minutes / 60
+            # Forgotten by the time that passed (FORGET is per stretch), not per
+            # observation: the half-life stays HALF_LIFE_DAYS however often it is fed.
+            forget = FORGET ** (minutes / WINDOW_MINUTES)
+            self.outdoor_sum = forget * self.outdoor_sum + (o0 + outdoor) / 2 * minutes / 60
+            self.outdoor_weight = forget * self.outdoor_weight + minutes / 60
         self._area_sun += minutes * (s0 + sun_now) / 2
         self._minutes += minutes
         if self._minutes < WINDOW_MINUTES:
@@ -644,7 +696,7 @@ class ThermalLearner:
                 x1 = fit.q_area / self._minutes
                 x3 = -fit.q_out_area / self._minutes
                 fit.add(x1, x2, x3, y, x4)
-                if fit.tau == 0.0:
+                if fit.pair == (0.0, 0.0):
                     q_mean = x1
             f = FORGET
             self.heat_windows = f * self.heat_windows + (1.0 if q_mean >= HEAT_WINDOW_Q else 0.0)
@@ -684,7 +736,7 @@ class ThermalLearner:
         """Forget everything learned."""
         if constant_loss is not None:
             self.constant_loss = constant_loss
-        self.fits = [_Fit(tau) for tau in TAU_GRID]
+        self.fits = _fits()
         self.heat_windows = self.idle_windows = 0.0
         self.outdoor_sum = self.outdoor_weight = 0.0
         self._model = None
@@ -706,20 +758,20 @@ class ThermalLearner:
     def from_dict(cls, data: dict | None) -> ThermalLearner:
         """Restore (learning of other versions is discarded: it is learned again).
 
-        Version 6, the one before the sun, is kept: its sun sums start at 0.
+        Versions 6 (before the sun: its sun sums start at 0) and 7 (before
+        τ_off) are kept. Each saved candidate is matched by its (τ, τ_off):
+        candidates added since start now, ones no longer used are dropped.
         """
         obj = cls()
-        if not isinstance(data, dict) or data.get("version") not in (6, DATA_VERSION):
+        if not isinstance(data, dict) or data.get("version") not in _SAVED_FIELDS:
             return obj
         version = int(data["version"])
         try:
-            fits = [_Fit.from_list(item, version) for item in data.get("fits") or []]
-            taus = [fit.tau for fit in fits]
-            if taus == list(OLD_TAU_GRID):
-                # Learned before the longer candidates: kept, those start now.
-                fits += [_Fit(tau) for tau in TAU_GRID[len(OLD_TAU_GRID) :]]
-            elif taus != list(TAU_GRID):
-                return obj
+            saved: dict[tuple[float, float], _Fit] = {}
+            for item in data.get("fits") or []:
+                fit = _Fit.from_list(item, version)
+                saved.setdefault(fit.pair, fit)
+            fits = [saved.get(fit.pair, fit) for fit in _fits()]
             heat = float(data.get("heat_windows", 0.0))
             idle = float(data.get("idle_windows", 0.0))
             outdoor_sum, outdoor_weight = (float(v) for v in data.get("outdoor") or [0, 0])

@@ -167,6 +167,7 @@ def _room(
     h=1.5,
     k=0.04,
     tau=60.0,
+    tau_off=None,
     days=2.0,
     start=19.0,
     step=5,
@@ -197,7 +198,8 @@ def _room(
         elif temp > target + 0.3:
             heat = False
         u = 1.0 if heat else 0.0
-        q = u + (q - u) * math.exp(-1 / tau) if tau > 0 else u
+        delay = tau_off if tau_off is not None and u < q else tau
+        q = u + (q - u) * math.exp(-1 / delay) if delay > 0 else u
         cover = (0.1, 0.5, 0.95)[(i // 1440) % 3]
         signal = sun.signal(now, 45.0, 0.0, cover) or 0.0
         extra = sun_gain * signal + (cooking if 12 <= (i // 60) % 24 < 13 else 0.0)
@@ -240,6 +242,38 @@ class ThermalModelTest(unittest.TestCase):
             self.assertAlmostEqual(model.k, k, delta=0.1 * k)
             self.assertEqual(model.tau, tau)
 
+    def test_learns_a_faster_warming_than_cooling(self) -> None:
+        """Radiators that warm in 15 minutes and give their heat for 45, an
+        underfloor heating 120 / 360: the pair is learned, and predicts better
+        than one inertia both ways would."""
+        for h, k, tau, tau_off, days in ((2.8, 0.07, 15.0, 45.0, 3), (1.6, 0.04, 120.0, 360.0, 12)):
+            learner = learning.ThermalLearner()
+            _room(learner, h=h, k=k, tau=tau, tau_off=tau_off, days=days)
+            model = learner.model
+            # A pair (here the heating state is seen every 5 minutes, a little
+            # late: the radiators come out as 10 / 30).
+            self.assertIsNotNone(model.tau_off)
+            self.assertGreaterEqual(model.tau_off, 3 * model.tau)
+            self.assertLessEqual(abs(model.tau - tau), 5.0 if tau < 60 else 0.0)
+            best_single = min(
+                (f for f in learner.fits if f.tau_off is None), key=lambda f: f.error / f.weight
+            )
+            chosen = next(f for f in learner.fits if f.pair == (model.tau, model.tau_off))
+            self.assertLess(chosen.error / chosen.weight, best_single.error / best_single.weight)
+
+    def test_the_cooling_inertia_in_the_predictions(self) -> None:
+        """After a stop the heat fades with τ_off: the room keeps rising longer
+        than with τ alone; while heating, τ is the one that counts."""
+        fast = learning.ThermalModel(h=2.8, k=0.07, tau=15.0, learned=True)
+        pair = learning.ThermalModel(h=2.8, k=0.07, tau=15.0, tau_off=45.0, learned=True)
+        self.assertGreater(pair.extreme(20.0, 5.0, 1.0, False), fast.extreme(20.0, 5.0, 1.0, False))
+        self.assertEqual(
+            pair.minutes_to_heat(18.0, 21.0, 5.0, 0.0), fast.minutes_to_heat(18.0, 21.0, 5.0, 0.0)
+        )
+        # q rises with τ and falls with τ_off.
+        self.assertAlmostEqual(learning._q_after(0.0, 1.0, 15.0, 15.0, 45.0)[0], 1 - math.exp(-1))
+        self.assertAlmostEqual(learning._q_after(1.0, 0.0, 45.0, 15.0, 45.0)[0], math.exp(-1))
+
     def test_learns_an_inertia_longer_than_four_hours(self) -> None:
         """Underfloor heating in a screed (6 hours): learned, not stopped at 4 hours."""
         for tau in (360.0, 720.0):
@@ -249,15 +283,27 @@ class ThermalModelTest(unittest.TestCase):
             self.assertTrue(model.learned)
             self.assertGreater(model.tau, 240.0, tau)
 
-    def test_learning_saved_before_the_longer_inertias_is_kept(self) -> None:
-        """Saved with the ten candidates up to 4 hours (2.6.4): kept, the longer
-        ones added, and chosen only once they learned a week of stretches."""
+    def test_learning_saved_with_fewer_candidates_is_kept(self) -> None:
+        """Saved with fewer candidates (2.6.4: the ten up to 4 hours, data version 7):
+        each one kept by its inertia, the others added, and chosen only once they
+        learned a week of stretches."""
         learner = learning.ThermalLearner()
         _room(learner, h=1.5, k=0.04, tau=180.0, days=3)
         saved = learner.as_dict()
-        saved["fits"] = saved["fits"][: len(learning.OLD_TAU_GRID)]
+        old_grid = (0.0, 10.0, 20.0, 30.0, 45.0, 60.0, 90.0, 120.0, 180.0, 240.0)
+        saved["version"] = 7
+        saved["fits"] = [
+            item[:19] + item[-1:]
+            for item in saved["fits"]
+            if item[0] in old_grid and item[19] == item[0]
+        ]
+        self.assertEqual(len(saved["fits"]), 10)
         again = learning.ThermalLearner.from_dict(json.loads(json.dumps(saved)))
-        self.assertEqual([f.tau for f in again.fits], list(learning.TAU_GRID))
+        self.assertEqual([f.pair for f in again.fits], list(learning.CANDIDATES))
+        kept = {f.pair: f.windows for f in again.fits}
+        self.assertGreater(kept[(180.0, 180.0)], 0)
+        self.assertEqual(kept[(150.0, 150.0)], 0)
+        self.assertEqual(kept[(120.0, 360.0)], 0)
         self.assertTrue(again.learned)
         self.assertEqual(again.model.tau, learner.model.tau)
         self.assertAlmostEqual(again.model.h, learner.model.h)
@@ -610,12 +656,20 @@ class SunTest(unittest.TestCase):
         learner = learning.ThermalLearner()
         _room(learner, days=2)
         data = learner.as_dict()
-        old = {**data, "version": 6, "fits": [item[:14] + item[-1:] for item in data["fits"]]}
+        # Version 6 had only candidates with one inertia, and no sun sums.
+        old = {
+            "version": 6,
+            **{
+                key: data[key]
+                for key in ("constant_loss", "heat_windows", "idle_windows", "outdoor")
+            },
+            "fits": [item[:14] + item[-1:] for item in data["fits"] if item[19] == item[0]],
+        }
         again = learning.ThermalLearner.from_dict(old)
         self.assertTrue(again.model.learned)
         self.assertAlmostEqual(again.model.h, learner.model.h, places=3)
         self.assertEqual(again.model.s, 0.0)
-        bad = {**data, "version": 6}  # sun sums in a version 6: not kept
+        bad = {**data, "version": 6}  # a version 6 with more fields: not kept
         self.assertFalse(learning.ThermalLearner.from_dict(bad).model.learned)
 
 
@@ -634,7 +688,8 @@ class LearningSumsTest(unittest.TestCase):
         # 10 °C 20 minutes later (10 for 20 minutes).
         for minute, out in ((0, 0.0), (10, 10.0), (30, 10.0)):
             learner.observe(self.T0 + timedelta(minutes=minute), False, 20.0, out)
-        f = learning.FORGET
+        # Forgotten by the time that passed: FORGET is per stretch of 30 minutes.
+        f = learning.FORGET ** (20 / learning.WINDOW_MINUTES)
         total = f * (5.0 * 10 / 60) + 10.0 * 20 / 60
         weight = f * (10 / 60) + 20 / 60
         self.assertAlmostEqual(learner.outdoor_sum, total, places=12)
@@ -643,6 +698,21 @@ class LearningSumsTest(unittest.TestCase):
         # Kept and read back.
         again = learning.ThermalLearner.from_dict(learner.as_dict())
         self.assertAlmostEqual(again.model.outdoor_mean, total / weight, places=12)
+
+    def test_the_mean_outdoor_temperature_forgets_by_time(self) -> None:
+        """Fed every minute or every 5 minutes, the mean forgets at the same pace
+        (a week ago weighs half): 20 °C for 7 days, then 0 °C for 7 days."""
+        means = []
+        for every in (1, 5):
+            learner = learning.ThermalLearner()
+            for minute in range(0, 14 * 1440 + 1, every):
+                out = 20.0 if minute < 7 * 1440 else 0.0
+                learner.observe(self.T0 + timedelta(minutes=minute), False, 20.0, out)
+            means.append(learner.model.outdoor_mean)
+        # The older week weighs half of the newer one, minute by minute: its
+        # share is (1/2 − 1/4) / (1 − 1/4) = 1/3 of the weight, so 20 / 3 °C.
+        self.assertAlmostEqual(means[0], means[1], delta=0.01)
+        self.assertAlmostEqual(means[0], 20 / 3, delta=0.05)
 
     def test_no_mean_without_the_outdoor_temperature(self) -> None:
         learner = learning.ThermalLearner()
@@ -677,7 +747,8 @@ class LearningSumsTest(unittest.TestCase):
 
     def test_a_new_fit_starts_from_nothing(self) -> None:
         fit = learning._Fit(tau=30.0)
-        self.assertEqual(fit.as_list(), [30.0] + [0.0] * (len(fit.as_list()) - 1))
+        # τ, the sums at 0, τ_off (the same as τ), no stretches.
+        self.assertEqual(fit.as_list(), [30.0] + [0.0] * 18 + [30.0, 0.0])
         self.assertEqual((fit.q_area, fit.q_out_area), (0.0, 0.0))
         # With nothing learned, the small pull gives the default: 1 °C per hour, no loss.
         self.assertEqual(fit.solve(), (learning.DEFAULT_RATE, 0.0, 0.0, 0.0))

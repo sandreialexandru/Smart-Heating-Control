@@ -233,8 +233,10 @@ without heating:
 - **Inertia** (`inertia_minutes`): q, the part of the heating that reaches the
   room, follows the heating on / off with this delay: the boiler, the water,
   the radiators or the floor warm up first after a start and keep giving heat
-  after a stop. It is learned, not set: thirteen candidates (0 – 720 minutes) are
-  learned together and the one that predicts the room best is used.
+  after a stop. It is learned, not set: 24 candidates are learned together
+  (0 – 720 minutes the same both ways, and eight that warm up faster than they
+  cool down, such as 15 / 45 minutes) and the one that predicts the room best
+  is used. When the heat fades slower, `inertia_fade_minutes` shows that delay.
 - Every **30 minutes** of measurements is one equation; heating, curve, loss
   and sun gain are its **least squares** fit. Older stretches count less (half after 7 days),
   so the model follows a room that changes; a stretch far from what the model
@@ -280,7 +282,7 @@ at least one room heats). The chart of the card shows these periods.
 The *Heating rate* sensor shows the **minutes per degree** with the heating on,
 at the room and outdoor temperatures of now; its attributes show the model
 (`heating_per_hour`, `weather_curve`, `loss_per_hour`, `constant_loss`, `inertia_minutes`,
-`heat_reaching_now`, `error_per_hour`), the minutes per degree at
+`inertia_fade_minutes`, `heat_reaching_now`, `error_per_hour`), the minutes per degree at
 −10 / 0 / 10 / 20 °C outdoors and the learning progress (`hours_heating`,
 `hours_idle`, `hours_needed`). Optimal start uses the same model. With *Rooms
 needed* higher than 1, a room in optimal start waits until enough rooms ask

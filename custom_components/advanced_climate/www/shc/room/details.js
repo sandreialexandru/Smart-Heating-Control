@@ -152,6 +152,8 @@ export const DetailsMixin = (Base) =>
         const deg = unit.replace(/^min\//, "");
         const value = num(heat.state);
         const tau = num(heat.attributes.inertia_minutes) ?? 0;
+        // The heat fades with its own inertia when it was learned apart.
+        const fade = num(heat.attributes.inertia_fade_minutes) ?? tau;
         const need = num(heat.attributes.hours_needed) ?? 4;
         const err = num(heat.attributes.error_per_hour);
         let body;
@@ -179,7 +181,15 @@ export const DetailsMixin = (Base) =>
         )}</dt><dd>${body}</dd></div>`;
         if (learned) {
           html += tile(e.heating_rate, this._t("learn_heat"), value === null ? "–" : `${Math.round(value)} ${unit}`, this._t("learn_heat_sub"));
-          html += tile(e.heating_rate, this._t("learn_inertia"), `${Math.round(tau)} min`, this._t("learn_inertia_sub"));
+          html +=
+            Math.round(fade) === Math.round(tau)
+              ? tile(e.heating_rate, this._t("learn_inertia"), `${Math.round(tau)} min`, this._t("learn_inertia_sub"))
+              : tile(
+                  e.heating_rate,
+                  this._t("learn_inertia"),
+                  `${Math.round(tau)} / ${Math.round(fade)} min`,
+                  this._t("learn_inertia_sub_fade")
+                );
           // The curve is °C/h per °C, the same number in °F/h per °F.
           const c = num(heat.attributes.weather_curve) ?? 0;
           html +=

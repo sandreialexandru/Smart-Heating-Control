@@ -60,6 +60,7 @@ creștere pe oră = (h − c × afară) × q − k × (cameră − afară) + s �
 | soare | | semnalul solar de acum, de la 0 (noapte, nori groși) la 1 (soarele la zenit pe cer senin) |
 | q | `heat_reaching_now` | cât din încălzire ajunge acum în cameră, de la 0 (nimic) la 1 (tot) |
 | τ | `inertia_minutes` | cât de încet urmează q încălzirea (inerția termică) |
+| τ_off | `inertia_fade_minutes` | cât de încet scade q după oprire, când diferă de τ (secțiunea 5) |
 
 **Inerția.** După pornirea încălzirii se încălzesc întâi centrala, apa și
 caloriferele (sau șapa unei încălziri în pardoseală); după oprire, ele mai dau
@@ -71,6 +72,11 @@ q se apropie de 1 (încălzire pornită) sau de 0 (oprită) cu (țintă − q) �
 
 deci după τ minute q a parcurs circa 63 % din drum (1 − e⁻¹), după 3 × τ circa
 95 %. τ = 0 înseamnă fără inerție: q este 1 imediat ce încălzirea merge.
+
+Întârzierea la scăderea lui q poate fi mai lungă decât la creștere: cu pompa
+pornită, apa caldă ajunge repede în calorifere; după oprire, ele își dau
+căldura singure, mai încet. Atunci q scade cu propria întârziere τ_off
+(secțiunea 5).
 
 **Exemplu** (valori presupuse pentru exemplu): h = 2 °C/h, c = 0 (fără curbă
 de temperatură), k = 0,05 pe oră, τ = 30 de minute. Camera la 19 °C, afară 5 °C, încălzirea ajunsă complet
@@ -229,18 +235,32 @@ de afară variază mult mai mult de atât.
 ## 5. Cum se învață inerția
 
 τ nu se poate calcula ca h și k (q depinde de el într-un mod curb). Integrarea
-învață **treisprezece candidați în același timp**, fiecare cu τ-ul lui:
+învață **24 de candidați în același timp**. Șaisprezece au aceeași întârziere
+în ambele sensuri:
 
 ```
-0, 10, 20, 30, 45, 60, 90, 120, 180, 240, 360, 480, 720 de minute
+0, 10, 20, 30, 45, 60, 90, 120, 150, 180, 210, 240, 300, 360, 480, 720 de minute
+```
+
+iar opt se încălzesc mai repede decât se răcesc (τ / τ_off):
+
+```
+10 / 30, 10 / 60, 15 / 45, 20 / 60, 30 / 90, 60 / 180, 120 / 360, 180 / 540 de minute
 ```
 
 Cei mai lungi (6 până la 12 ore) sunt pentru pardoseala în șapă groasă sau o
-clădire masivă. Învățarea salvată înainte să fie adăugați (2.6.4) se păstrează;
-ei încep să învețe atunci și sunt aleși abia după ce au învățat o săptămână de
-intervale, ca să nu fie judecați pe câteva.
+clădire masivă. 150, 210 și 300 de minute există pentru că o pardoseală aflată
+între doi candidați își schimba alegerea între ei de câteva ori pe zi
+(secțiunea 9). Perechile diferă de cel puțin trei ori: perechile mai apropiate
+se potriveau și cu o stare a încălzirii raportată de dispozitiv cu un minut sau
+două mai târziu și prevedeau mai prost cu ea (secțiunea 9).
 
-Pentru fiecare candidat q se urmărește cu τ-ul lui, iar h, c, k și s se potrivesc
+Învățarea salvată de o versiune anterioară se păstrează, candidat cu candidat;
+candidații adăugați de atunci încep să învețe în acel moment și sunt aleși abia
+după ce au învățat o săptămână de intervale (sau cât au ceilalți), ca să nu fie
+judecați pe câteva.
+
+Pentru fiecare candidat q se urmărește cu τ-ul lui (și τ_off), iar h, c, k și s se potrivesc
 ca în secțiunea 4. Înainte de a învăța dintr-un interval, fiecare candidat îl
 **prezice**; se folosește candidatul cu cea mai mică eroare pătratică medie de
 predicție (uitată la fel ca intervalele). Diagnosticul îi arată pe toți, cu
@@ -416,6 +436,25 @@ c adevărat 0,03 × putere):
 (Erori în minute. La casa obișnuită și la cea veche h, c și k au ieșit mai mici
 împreună, din motivul de mai sus.)
 
+**Candidații pentru inerție** (secțiunea 5). Aceleași camere, termostatul la
+20 – 22 °C ziua și 15 – 19 °C noaptea, aleși la întâmplare în fiecare zi, 4
+rulări de câte 40 de zile; eroarea pornirii de dimineață în minute, medie /
+cea mai mare, cu cei 13 candidați dinainte de 2.7.2 și cu cei 24 de acum:
+
+| Cameră | înainte | acum |
+|---|---|---|
+| Pardoseală, τ real 150 de minute (între doi candidați vechi) | 12,1 / 72 | 4,9 / 16 |
+| Calorifere care se încălzesc în 15 minute și se răcesc în 45 | 18,5 / 64 | 2,6 / 10 |
+| Calorifere 10 / 60 | 22,1 / 87 | 2,2 / 9 |
+| Pardoseală 120 / 360 | 18,7 / 67 | 4,5 / 16 |
+| Cele patru camere de mai sus (aceeași întârziere în ambele sensuri), și cu curbă după vreme, un senzor cu pas de 0,5 °C, cicluri scurte pornit / oprit, gătit, o fereastră fără senzor, o stare a încălzirii raportată târziu | | la fel (sub 0,3) |
+
+La pardoseala cu τ de 150 de minute alegerea s-a schimbat de 280 de ori în trei
+rulări de 40 de zile înainte, de 7 ori acum. Au fost încercate și perechi mai
+apropiate de trei ori (de exemplu 10 / 20): cu starea încălzirii raportată cu 2
+minute mai târziu, apartamentul izolat (τ 20) a luat 10 / 20, iar eroarea lui a
+crescut de la 3,6 la 13,9 minute.
+
 ---
 
 ## 10. Soarele
@@ -575,18 +614,19 @@ complet pornită, la temperatura camerei și cea de afară de acum (`min/°C` sa
 | `loss_per_hour` | k (pe oră sau, cu `constant_loss`, °C pe oră) |
 | `constant_loss` | pierderea este constantă (secțiunea 8) |
 | `inertia_minutes` | τ |
+| `inertia_fade_minutes` | τ_off (același cu τ când întârzierea e aceeași în ambele sensuri) |
 | `heat_reaching_now` | q acum |
 | `error_per_hour` | eroarea obișnuită de predicție a unui interval (°C pe oră) |
 | `minutes_per_degree` | minute pe grad la −10 / 0 / 10 / 20 °C (14 / 32 / 50 / 68 °F) afară |
 | `hours_heating`, `hours_idle`, `hours_needed` | progresul învățării (secțiunea 6) |
-| `model` | modelul în °C (h, c, k, s, τ, q, pierdere constantă, temperatura medie de afară, `band` și `inertia_control`: cum pornește și oprește dispozitivul încălzirea) pentru predicția cardului; gol până se învață |
+| `model` | modelul în °C (h, c, k, s, τ, τ_off, q, pierdere constantă, temperatura medie de afară, `band` și `inertia_control`: cum pornește și oprește dispozitivul încălzirea) pentru predicția cardului; gol până se învață |
 
 **`sensor.<casă>_outdoor_average`** – atributul `sun_forecast`: semnalul solar
 așteptat la fiecare 15 minute pentru următoarele 12 ore (cu entitate meteo).
 
 **`sensor.<cameră>_cooling_rate`** – stare: cât de repede scade acum camera
 fără încălzire (°C/h, gol până se învață); atribute: `learned`,
-`loss_per_hour`, `inertia_minutes`, toleranța opririi anticipate.
+`loss_per_hour`, `inertia_minutes`, `inertia_fade_minutes`, toleranța opririi anticipate.
 
 **`sensor.<cameră>_decision`** – `next_estimate` (când începe următoarea
 pornire / oprire anticipată, cu ce temperatură de afară și dacă este învățată

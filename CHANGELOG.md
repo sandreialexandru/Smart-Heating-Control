@@ -23,6 +23,16 @@ GitHub releases.
 
 ### Changed
 
+- 🧠 **A closer learned inertia**: rooms whose radiators or floor warm up
+  faster than they cool down get a delay for each (8 new candidates, such as
+  15 / 45 minutes), and underfloor heating gets candidates at 150, 210 and
+  300 minutes. In simulations the morning start missed by 2 – 5 minutes
+  instead of 12 – 22 for such rooms, the same as before for the others
+  (docs/learning.md, sections 5 and 9). The learning saved so far is kept;
+  the new candidates are chosen once they learned a week. New attribute
+  `inertia_fade_minutes`; the card's *Details* show both delays when they
+  differ. Going back to an earlier version learns the rooms again (about a
+  day).
 - 📈 The SHC panel, on a wide screen: the chart beside the room is as tall as the room (no empty space under it).
 - 🏷️ **The level names stay in English in every language** (`home`, `sleep`,
   `eco`, `away`, `comfort`, `activity`), as they are written in the schedule:
@@ -41,6 +51,9 @@ GitHub releases.
 
 ### Fixed
 
+- 🌡️ **The learned mean outdoor temperature** (used while the outdoor sensor is
+  unknown) forgot older values per evaluation instead of per time: with
+  frequent evaluations it was the mean of a few hours, not of a week.
 - 🖥️ The SHC panel: a little space again between the house and the rooms (they touched).
 - ⏱️ A device that does not answer no longer holds up the whole house: every
   command waits at most 30 s, then counts as failed (a late answer is still

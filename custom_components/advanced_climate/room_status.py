@@ -172,6 +172,7 @@ class RoomStatus:
             "loss": model.k,
             "constant_loss": model.constant_loss,
             "inertia_minutes": model.tau,
+            "inertia_fade_minutes": model.tau_fade,
             "heat_reaching_now": round(learner.q, 3),
             "error_per_hour": None if learner.error is None else round(learner.error, 3),
             "heating_stretches": round(learner.heat_windows, 1),
@@ -180,6 +181,7 @@ class RoomStatus:
             "candidates": [
                 {
                     "inertia_minutes": fit.tau,
+                    "inertia_fade_minutes": fit.pair[1],
                     "heating_per_hour": None if (sol := fit.solve()) is None else round(sol[0], 4),
                     "loss": None if sol is None else round(sol[1], 5),
                     "weather_curve": None if sol is None else round(sol[2], 5),

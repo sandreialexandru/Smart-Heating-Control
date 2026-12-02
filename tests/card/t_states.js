@@ -147,6 +147,17 @@ test("learned room: one tile each for heating, inertia, curve and heat loss", as
   eq(await count(p, ".lbar"), 0, "no bars once learned");
 });
 
+test("learned room: the inertia shows both delays when the heat fades slower", async (p) => {
+  const value = async (room) => {
+    await mount(p, {}, { rooms: [{ ...ROOMS[0], ...room }] });
+    await p.evaluate(() => card.shadowRoot.querySelector('[data-key="details-r1"]').click()); await p.waitForTimeout(150);
+    return p.evaluate(() => { const t = [...card.shadowRoot.querySelectorAll(".ltile")].find((x) => x.querySelector("dt").innerText === "Inertia");
+      return [t.querySelector("dd").innerText.split("\n")[0], t.innerText.includes("fades")]; });
+  };
+  eq(await value({ tau: 30 }), ["30 min", false], "one delay");
+  eq(await value({ tau: 15, tauOff: 45 }), ["15 / 45 min", true], "two delays");
+});
+
 test("house stats: two by two on a phone, one row on a wide card", async (p) => {
   await mount(p, {}, { rooms: [ROOMS[0]] });
   const rows = await p.evaluate(() => new Set([...card.shadowRoot.querySelectorAll(".stats > *")].map((x) => Math.round(x.getBoundingClientRect().top))).size);

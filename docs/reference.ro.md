@@ -247,9 +247,11 @@ Fiecare cameră își învață un mic model fizic, continuu, cu și fără înc
 - **Inerția** (`inertia_minutes`): q, partea din încălzire care ajunge în
   cameră, urmează pornirea / oprirea încălzirii cu această întârziere:
   centrala, apa, caloriferele sau pardoseala se încălzesc întâi după pornire
-  și mai dau căldură după oprire. Se învață, nu se setează: treisprezece candidați
-  (0 – 720 de minute) se învață împreună și se folosește cel care prezice cel
-  mai bine camera.
+  și mai dau căldură după oprire. Se învață, nu se setează: 24 de candidați se
+  învață împreună (0 – 720 de minute aceeași în ambele sensuri și opt care se
+  încălzesc mai repede decât se răcesc, de exemplu 15 / 45 de minute) și se
+  folosește cel care prezice cel mai bine camera. Când căldura scade mai încet,
+  `inertia_fade_minutes` arată acea întârziere.
 - Fiecare **30 de minute** de măsurători sunt o ecuație; încălzirea, curba,
   pierderea și câștigul solar sunt soluția ei prin **metoda celor mai mici pătrate**. Intervalele
   mai vechi contează mai puțin (pe jumătate după 7 zile), deci modelul urmează
@@ -297,7 +299,7 @@ cameră). Graficul din card arată aceste perioade.
 Senzorul *Viteză de încălzire* arată **minutele pe grad** cu încălzirea
 pornită, la temperatura camerei și cea de afară de acum; atributele arată
 modelul (`heating_per_hour`, `weather_curve`, `loss_per_hour`, `constant_loss`,
-`inertia_minutes`, `heat_reaching_now`, `error_per_hour`), minutele pe grad la
+`inertia_minutes`, `inertia_fade_minutes`, `heat_reaching_now`, `error_per_hour`), minutele pe grad la
 −10 / 0 / 10 / 20 °C afară și progresul învățării (`hours_heating`,
 `hours_idle`, `hours_needed`). Pornirea anticipată folosește același model. Cu *Camere necesare pentru pornirea sursei* mai
 mare decât 1, o cameră aflată în pornire anticipată așteaptă până cer căldură

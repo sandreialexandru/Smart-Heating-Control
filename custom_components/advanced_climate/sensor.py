@@ -500,6 +500,7 @@ class HeatingRateSensor(RoomEntity, SensorEntity):
             "loss_per_hour": model.k if not model.constant_loss else _d(model.k, unit, 3),
             "constant_loss": model.constant_loss,
             "inertia_minutes": round(model.tau),
+            "inertia_fade_minutes": round(model.tau_fade),
             "heat_reaching_now": round(learner.q, 2),
             "error_per_hour": None if learner.error is None else _d(learner.error, unit, 2),
             "minutes_per_degree": (
@@ -523,6 +524,7 @@ class HeatingRateSensor(RoomEntity, SensorEntity):
                 "k": model.k,
                 "s": model.s,
                 "tau": model.tau,
+                "tau_off": model.tau_fade,
                 "q": round(learner.q, 4),
                 "constant_loss": model.constant_loss,
                 "outdoor_mean": model.outdoor_mean,
@@ -650,6 +652,7 @@ class CoolingRateSensor(RoomEntity, SensorEntity):
             "learned": model.learned,
             "loss_per_hour": model.k if not model.constant_loss else _d(model.k, unit, 3),
             "inertia_minutes": round(model.tau),
+            "inertia_fade_minutes": round(model.tau_fade),
             "optimal_stop_tolerance": _d(self.room.stop_tolerance(), unit),
         }
 

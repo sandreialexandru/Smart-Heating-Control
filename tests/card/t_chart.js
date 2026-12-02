@@ -231,6 +231,17 @@ test("prediction follows the band of the device; self-regulating holds the targe
   ok(gt.max > 21.3 && inertia.max < gt.max - 0.1 && inertia.max <= 21.36, "inertia " + JSON.stringify([gt, inertia]));
 });
 
+test("prediction: heat that fades slower keeps the room warm longer after the heating stops", async (p) => {
+  const run = async (room) => {
+    await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", current: 21, target: 21, band: [0.3, 0.3], ...room }] }); await openChart(p);
+    return p.evaluate(() => { const d = card._charts.r1; const v = d.pred.filter(([t]) => t < d.now + 2.5 * 3600e3).map((x) => x[1]);
+      return Math.max(...v); });
+  };
+  const same = await run({ tau: 15 });
+  const fades = await run({ tau: 15, tauOff: 45 });
+  ok(fades > same + 0.05, `max ${fades} vs ${same}`);
+});
+
 test("legend hides and shows a series, remembered", async (p) => {
   await p.evaluate(() => { try { localStorage.removeItem("shc-hidden-series"); } catch (e) {} });
   await p.evaluate(([c, h]) => mount(c, h), [{}, { rooms: [{ id: "r1", name: "Bedroom" }] }]); await p.waitForTimeout(250);

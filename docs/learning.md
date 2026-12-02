@@ -60,6 +60,7 @@ rise per hour = (h − c × outdoor) × q − k × (room − outdoor) + s × sun
 | sun | | the sun signal of now, from 0 (night, thick clouds) to 1 (the sun overhead in a clear sky) |
 | q | `heat_reaching_now` | how much of the heating reaches the room now, from 0 (none) to 1 (all) |
 | τ | `inertia_minutes` | how slowly q follows the heating (the thermal inertia) |
+| τ_off | `inertia_fade_minutes` | how slowly q falls after a stop, when it differs from τ (section 5) |
 
 **The inertia.** After the heating starts, the boiler, the water and the
 radiators (or the screed of a floor heating) warm up first; after it stops,
@@ -71,6 +72,11 @@ q moves towards 1 (heating on) or 0 (heating off) by (target − q) × minutes �
 
 so after τ minutes q has covered about 63 % of the way (1 − e⁻¹), after 3 × τ
 about 95 %. τ = 0 means no inertia: q is 1 as soon as the heating runs.
+
+The delay while q falls may be longer than while it rises: with the pump
+running, the hot water reaches the radiators quickly; after a stop they give
+their heat away on their own, more slowly. Then q falls with its own delay
+τ_off (section 5).
 
 **Example** (values assumed for the example): h = 2 °C/h, c = 0 (no weather
 curve), k = 0.05 per hour, τ = 30 minutes. Room at 19 °C, outdoors 5 °C, heating fully reached (q = 1):
@@ -223,18 +229,32 @@ temperatures vary far more than that.
 ## 5. How the inertia is learned
 
 τ cannot be calculated like h and k (q depends on it in a curved way). The
-integration learns **thirteen candidates at the same time**, each with its own τ:
+integration learns **24 candidates at the same time**. Sixteen have the same
+delay both ways:
 
 ```
-0, 10, 20, 30, 45, 60, 90, 120, 180, 240, 360, 480, 720 minutes
+0, 10, 20, 30, 45, 60, 90, 120, 150, 180, 210, 240, 300, 360, 480, 720 minutes
+```
+
+and eight warm up faster than they cool down (τ / τ_off):
+
+```
+10 / 30, 10 / 60, 15 / 45, 20 / 60, 30 / 90, 60 / 180, 120 / 360, 180 / 540 minutes
 ```
 
 The longest ones (6 to 12 hours) are for underfloor heating in a thick screed
-or a heavy building. Learning saved before they were added (2.6.4) is kept;
-they start learning then and are chosen only once they learned a week of
-stretches, so they are not judged on a few.
+or a heavy building. 150, 210 and 300 minutes are there because an underfloor
+heating between two candidates had its choice change between them a few
+times a day (section 9). The pairs differ at least three times: closer pairs
+also matched a heating state that the device reports a minute or two late, and
+predicted worse with it (section 9).
 
-For each candidate q is followed with its τ, and h, c, k and s are fitted as in
+Learning saved by an earlier version is kept, candidate by candidate; the
+candidates added since start learning then and are chosen only once they
+learned a week of stretches (or as many as the others), so they are not judged
+on a few.
+
+For each candidate q is followed with its τ (and τ_off), and h, c, k and s are fitted as in
 section 4. Before learning from a stretch, each candidate **predicts** it; the
 candidate with the smallest mean squared prediction error (forgotten like the
 stretches) is the one used. The diagnostics show all of them with their errors.
@@ -410,6 +430,24 @@ power × outdoor, so the true h is 1.15 × power and the true c 0.03 × power):
 (Errors in minutes. In the average and the old house h, c and k came out lower
 together, for the reason above.)
 
+**The inertia candidates** (section 5). The same rooms, the thermostat at 20 –
+22 °C by day and 15 – 19 °C at night, chosen at random each day, 4 runs of 40
+days; error of the morning start in minutes, mean / largest, with the 13
+candidates before 2.7.2 and with the 24 of now:
+
+| Room | before | now |
+|---|---|---|
+| Floor heating, true τ 150 minutes (between two old candidates) | 12.1 / 72 | 4.9 / 16 |
+| Radiators warming in 15 minutes, fading in 45 | 18.5 / 64 | 2.6 / 10 |
+| Radiators 10 / 60 | 22.1 / 87 | 2.2 / 9 |
+| Floor heating 120 / 360 | 18.7 / 67 | 4.5 / 16 |
+| The four rooms above (one delay both ways), also with a weather curve, a 0.5 °C sensor, short on / off cycles, cooking, a window without a sensor, a heating state reported late | | the same (within 0.3) |
+
+With the floor heating of τ 150 minutes the choice changed 280 times in three
+runs of 40 days before, 7 times now. Pairs closer than three times (such as
+10 / 20) were tried too: with the heating state reported 2 minutes late, the
+insulated flat (τ 20) took 10 / 20 and its error grew from 3.6 to 13.9 minutes.
+
 ---
 
 ## 10. The sun
@@ -568,18 +606,19 @@ Attributes:
 | `loss_per_hour` | k (per hour, or °C per hour with `constant_loss`) |
 | `constant_loss` | the loss is a constant (section 8) |
 | `inertia_minutes` | τ |
+| `inertia_fade_minutes` | τ_off (the same as τ when one delay both ways) |
 | `heat_reaching_now` | q now |
 | `error_per_hour` | the usual prediction error of a stretch (°C per hour) |
 | `minutes_per_degree` | minutes per degree at −10 / 0 / 10 / 20 °C (14 / 32 / 50 / 68 °F) outdoors |
 | `hours_heating`, `hours_idle`, `hours_needed` | learning progress (section 6) |
-| `model` | the model in °C (h, c, k, s, τ, q, constant loss, mean outdoor temperature, `band` and `inertia_control`: how the device switches the heating) for the prediction of the card; empty until learned |
+| `model` | the model in °C (h, c, k, s, τ, τ_off, q, constant loss, mean outdoor temperature, `band` and `inertia_control`: how the device switches the heating) for the prediction of the card; empty until learned |
 
 **`sensor.<house>_outdoor_average`** – attribute `sun_forecast`: the expected
 sun signal every 15 minutes for the next 12 hours (with a weather entity).
 
 **`sensor.<room>_cooling_rate`** – state: how fast the room falls now without
 heating (°C/h, empty until learned); attributes: `learned`, `loss_per_hour`,
-`inertia_minutes`, the tolerance of the optimal stop.
+`inertia_minutes`, `inertia_fade_minutes`, the tolerance of the optimal stop.
 
 **`sensor.<room>_decision`** – `next_estimate` (when the next optimal start /
 stop begins, with which outdoor temperature, and whether it is learned or

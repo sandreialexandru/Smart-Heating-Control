@@ -81,9 +81,9 @@
       st(e.next_change, plan[1].at, { next_preset: "sleep" });
       st(e.heating_rate, learned ? (F ? 22.2 : 40) : (F ? 33.3 : 60), {
         unit_of_measurement: `min/${unit}`, learned, heating_per_hour: D(2), weather_curve: r.curve ?? 0.05, sun_gain: r.sunGain ?? 0,
-        loss_per_hour: 0.05, constant_loss: false, inertia_minutes: 30, heat_reaching_now: 0.3, error_per_hour: learned ? D(0.12) : null,
+        loss_per_hour: 0.05, constant_loss: false, inertia_minutes: r.tau ?? 30, ...(r.tauOff ? { inertia_fade_minutes: r.tauOff } : {}), heat_reaching_now: 0.3, error_per_hour: learned ? D(0.12) : null,
         minutes_per_degree: {}, hours_heating: learned ? 4 : 1.5, hours_idle: learned ? 4 : 0.5, hours_needed: 4,
-        model: learned ? { band: r.band ?? null, inertia_control: !!r.inertia, tau: r.tau ?? 30, h: 2, c: r.curve ?? 0.05, k: 0.05, s: r.sunGain ?? 0, q: 0.3, constant_loss: false, outdoor_mean: 5 } : null });
+        model: learned ? { band: r.band ?? null, inertia_control: !!r.inertia, tau: r.tau ?? 30, ...(r.tauOff ? { tau_off: r.tauOff } : {}), h: 2, c: r.curve ?? 0.05, k: 0.05, s: r.sunGain ?? 0, q: 0.3, constant_loss: false, outdoor_mean: 5 } : null });
       st(e.cooling_rate, learned ? D(0.75) : "unknown", { unit_of_measurement: `${unit}/h`, learned, loss_per_hour: 0.05, inertia_minutes: 30 });
       st(e.heating_runtime, 1.2, { unit_of_measurement: "h" });
       st(e.heat_demand, (r.demand ?? true) ? "on" : "off", { heating: r.heating ?? true });

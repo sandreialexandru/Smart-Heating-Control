@@ -384,6 +384,8 @@ export const ChartDataMixin = (Base) =>
       const c = num(m.c) ?? 0;
       const k = num(m.k) ?? 0;
       const tau = num(m.tau) ?? 0;
+      // The inertia while the heat fades (the same as tau before it was learned apart).
+      const tauOff = num(m.tau_off) ?? tau;
       const sunGain = num(m.s) ?? 0;
       const constant = !!m.constant_loss;
       const mean = num(m.outdoor_mean);
@@ -418,9 +420,11 @@ export const ChartDataMixin = (Base) =>
       const step = (temp, q, u, t) => {
         let qMean = u;
         let qEnd = u;
-        if (tau > 0) {
-          const decay = Math.exp(-1 / tau);
-          qMean = u + (q - u) * tau * (1 - decay);
+        // q rises with tau and fades with tauOff.
+        const delay = u < q ? tauOff : tau;
+        if (delay > 0) {
+          const decay = Math.exp(-1 / delay);
+          qMean = u + (q - u) * delay * (1 - decay);
           qEnd = u + (q - u) * decay;
         }
         const out = constant ? null : outdoorAt(t);

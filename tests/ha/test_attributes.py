@@ -63,6 +63,7 @@ async def test_heating_rate_attributes_of_a_learned_room_in_celsius(
     assert attrs["constant_loss"] is True
     assert attrs["loss_per_hour"] == round(model.k, 3)
     assert attrs["inertia_minutes"] == round(model.tau)
+    assert attrs["inertia_fade_minutes"] == round(model.tau_fade)
     assert attrs["heat_reaching_now"] == round(learner.q, 2)
     assert attrs["error_per_hour"] == round(learner.error, 2)
     assert attrs["hours_heating"] == round(learner.heat_windows * hours, 1)
@@ -73,6 +74,7 @@ async def test_heating_rate_attributes_of_a_learned_room_in_celsius(
     assert attrs["model"]["q"] == round(learner.q, 4)
     assert attrs["model"]["h"] == model.h
     assert attrs["model"]["tau"] == model.tau
+    assert attrs["model"]["tau_off"] == model.tau_fade
     # The minutes per degree of now, one decimal.
     expected = model.minutes_per_degree(room.current_temp, entry.runtime_data.outdoor_now)
     assert sensor.native_value == round(expected, 1)
@@ -139,6 +141,7 @@ async def test_cooling_rate_values(hass: HomeAssistant, freezer: FrozenDateTimeF
     assert sensor.native_value == round(model.k * 1.8, 3)
     assert sensor.extra_state_attributes["loss_per_hour"] == round(model.k * 1.8, 3)
     assert sensor.extra_state_attributes["inertia_minutes"] == round(model.tau)
+    assert sensor.extra_state_attributes["inertia_fade_minutes"] == round(model.tau_fade)
     assert sensor.suggested_display_precision == 2
     room.current_temp = None
     assert sensor.native_value is None
@@ -423,6 +426,7 @@ async def test_diagnostics_of_the_learned_model(
     for fit, cand in zip(learner.fits, model["candidates"], strict=True):
         sol = fit.solve()
         assert cand["inertia_minutes"] == fit.tau
+        assert cand["inertia_fade_minutes"] == fit.pair[1]
         if sol is None:
             assert cand["heating_per_hour"] is None
             assert cand["loss"] is None

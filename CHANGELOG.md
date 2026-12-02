@@ -10,7 +10,7 @@ GitHub releases.
 ### New
 
 - 🇷🇺 **Russian language support** for the integration, card, panel, visual
-  card editor, notifications and Repairs (thanks to @thefreejr, #67).
+  card editor, notifications and Repairs, by thefreejr (#67).
 
 ### Changed
 

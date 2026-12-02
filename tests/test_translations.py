@@ -136,9 +136,7 @@ class ScenarioTextsTest(unittest.TestCase):
             )
         )
         found = ast.literal_eval(texts)
-        self.assertEqual(
-            set(found), {"en", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru"}
-        )
+        self.assertEqual(set(found), {"en", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru"})
         for lang, keys in found.items():
             with self.subTest(language=lang):
                 self.assertEqual(set(keys), set(found["en"]))

@@ -39,7 +39,7 @@ const PANEL_STYLE = `
   .ptop button[hidden] { display: none; }
   .pbody { box-sizing: border-box; max-width: 1600px; margin: 0 auto; padding: 16px; display: grid; gap: 16px;
     grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); grid-template-areas: "house house" "side main"; align-items: start; }
-  .phouse { grid-area: house; margin-bottom: -20px; }
+  .phouse { grid-area: house; margin-bottom: -8px; }
   .pside { grid-area: side; position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: auto; }
   .pmain { grid-area: main; min-width: 0; }
   .pside .hname { margin: 4px 4px 0; font-size: 0.85em; color: var(--ac-muted); font-weight: 600; }
@@ -303,6 +303,10 @@ const PANEL_STYLE = `
   /* The room keeps room for its buttons with their names (else it goes over the chart). */
   @container (min-width: 1350px) {
     .pmain.wide { grid-template-columns: minmax(440px, 2fr) minmax(0, 3fr); }
+    /* Side by side, the chart grows to the height of the room (no empty space under it). */
+    .pmain.wide > .prw-chart { align-self: stretch; display: flex; flex-direction: column; }
+    .pmain.wide > .prw-chart .chart-card { flex: 1; }
+    .pmain.wide > .prw-chart .hchart { flex: 1 0 auto; }
   }
   .pmain.wide > .prw-below { grid-column: 1 / -1; }
   .pmain.wide > .prw-chart { padding: 0; min-width: 0; border: 0; background: none; }

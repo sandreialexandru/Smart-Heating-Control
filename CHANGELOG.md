@@ -7,6 +7,14 @@ GitHub releases.
 
 ## Unreleased
 
+### Changed
+
+- 📈 The SHC panel, on a wide screen: the chart beside the room is as tall as the room (no empty space under it).
+
+### Fixed
+
+- 🖥️ The SHC panel: a little space again between the house and the rooms (they touched).
+
 ## 2.7.1 – 2026-12-02
 
 ### New

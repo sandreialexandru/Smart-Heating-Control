@@ -112,6 +112,19 @@ test("the sections of the open room work as in the card (details, chart window)"
   await p.evaluate(() => { localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
 });
 
+test("side by side: the chart as tall as the room, a space between the house and the rooms", async (p) => {
+  await openPanel(p, { rooms: ROOMS });
+  const m = await inPanel(p, (sr) => {
+    const r = (q) => sr.querySelector(q).getBoundingClientRect();
+    const room = r(".pmain .prw-left"), chart = r(".pmain .prw-chart"), card = r(".pmain .prw-chart .chart-card");
+    return { beside: Math.round(chart.left) > Math.round(room.right), top: Math.round(chart.top - room.top),
+      bottom: Math.round(chart.bottom - room.bottom), cardBottom: Math.round(card.bottom - chart.bottom),
+      gap: Math.round(r(".pside").top - r(".phouse").bottom) };
+  });
+  eq([m.beside, m.top, m.bottom, m.cardBottom], [true, 0, 0, 0], "the chart beside the room, from its top to its bottom");
+  ok(m.gap > 0, `a space between the house and the rooms (${m.gap}px)`);
+}, { viewport: { width: 1700, height: 1000 } });
+
 test("the title of the open room does not fold it", async (p) => {
   await openPanel(p, { rooms: ROOMS });
   await clickIn(p, '.pmain [data-action="fold"][data-key="room-r1"]'); await p.waitForTimeout(150);

@@ -109,12 +109,12 @@
     <details open>
       <summary>{% if ro %}Capitolele ghidului{% else %}Chapters of the guide{% endif %}</summary>
       <h2>{% if ro %}Ghidul{% else %}The guide{% endif %}</h2>
-      <ol>
+      <ul>
         <li><a href="{% if ro %}{{ '/guide/README.ro.html' | relative_url }}{% else %}{{ '/guide/' | relative_url }}{% endif %}"{% if page.name == 'README.md' or page.name == 'README.ro.md' %}{% if page.path contains 'guide/' %} aria-current="page"{% endif %}{% endif %}>{% if ro %}Cuprins{% else %}Contents{% endif %}</a></li>
         {%- for p in chapters %}
         <li><a href="{{ p.url | relative_url }}"{% if p.path == page.path %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
         {%- endfor %}
-      </ol>
+      </ul>
       <h2>{% if ro %}Mai mult{% else %}More{% endif %}</h2>
       <ul>
         <li><a href="{{ '/configurator.html' | relative_url }}">{% if ro %}Configuratorul interactiv{% else %}The interactive configurator{% endif %}</a></li>

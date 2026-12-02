@@ -11,6 +11,7 @@ GitHub releases.
 
 - 🇷🇺 **Russian language support** for the integration, card, panel, visual
   card editor, notifications and Repairs, by thefreejr (#67).
+- 📖 The README in Swedish, Danish and Russian too.
 
 ### Changed
 

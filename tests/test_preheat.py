@@ -117,6 +117,17 @@ class PreheatShownTest(unittest.TestCase):
         _run(t, [(300, False, 20.0, "eco")])
         self.assertIsNone(t.status(_at(300)), "gone with the next level")
 
+    def test_reached_exactly_at_the_time_is_on_time(self) -> None:
+        t = preheat.PreheatTracker(None, 10)
+        _run(t, [(-40, True, 19.0, None), (0, False, 21.0, "home")])
+        self.assertEqual([r["offset"] for r in t.results], [0])
+        self.assertIsNone(t.status(_at(1)), "on time, not late")
+
+    def test_the_offset_is_in_whole_minutes(self) -> None:
+        t = preheat.PreheatTracker(None, 10)
+        _run(t, [(-120, True, 19.0, None), (-55, True, 21.0, None), (0, False, 21.2, "home")])
+        self.assertEqual([r["offset"] for r in t.results], [-55])
+
     def test_not_reached_shows_nothing_after(self) -> None:
         t = preheat.PreheatTracker(None, 10)
         _run(t, [(-40, True, 19.0, None), (0, False, 20.0, "home"), (60, False, 20.5, "eco")])

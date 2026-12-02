@@ -1,4 +1,10 @@
 body:
+  - type: markdown
+    attributes:
+      value: >-
+        Please check the [guide](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/guide/README.md) first: most setup questions are answered
+        there, with examples. If something is unclear in it, say which chapter, so it
+        can be improved for everyone.
   - type: checkboxes
     id: guide
     attributes:

@@ -2,6 +2,13 @@ name: Bug report
 description: Something does not work as expected
 labels: [bug]
 body:
+  - type: markdown
+    attributes:
+      value: >-
+        Before reporting, please read the [guide](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/guide/README.md) and [CONTRIBUTING](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/CONTRIBUTING.md).
+        Many reports turn out to be a rule that won: the *Decision* sensor of the room
+        says which one and why, so check it first. Reports without the diagnostics, or
+        about something the guide already explains, may be closed.
   - type: checkboxes
     id: guide
     attributes:

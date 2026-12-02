@@ -201,6 +201,7 @@ Apare de fiecare dată când o cameră își schimbă decizia, cu `room`,
 **Exemplu de automatizare**: o notificare când o cameră trece pe fereastră
 deschisă.
 
+<!-- {% raw %} -->
 ```yaml
 triggers:
   - trigger: event
@@ -212,6 +213,7 @@ actions:
     data:
       message: "Fereastră deschisă în {{ trigger.event.data.room }}"
 ```
+<!-- {% endraw %} -->
 
 ## Alte exemple de automatizări
 
@@ -227,6 +229,7 @@ actions:
 **Modul Vară la 1 mai** (dacă nu se folosește
 sezonul între date sau automat):
 
+<!-- {% raw %} -->
 ```yaml
 triggers:
   - trigger: template
@@ -238,6 +241,7 @@ actions:
     data:
       option: summer
 ```
+<!-- {% endraw %} -->
 
 **Comfort la baie pentru duș**, pornit de un buton:
 

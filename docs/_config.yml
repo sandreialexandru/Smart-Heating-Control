@@ -1,0 +1,20 @@
+# GitHub Pages: the guide of Smart Heating Control as a website
+# (Settings > Pages > Deploy from a branch: main, /docs).
+title: SHC – Smart Heating Control for Home Assistant
+description: >-
+  Room-by-room heating schedules for Home Assistant that follow presence,
+  windows and weather. TRVs, Generic Thermostat, relays and boiler control,
+  with a learned model of every room for optimal start and stop.
+lang: en
+theme: jekyll-theme-cayman
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-relative-links
+relative_links:
+  enabled: true
+  collections: false
+exclude:
+  - SPEC.md
+  - SPEC.ro.md
+  - shc-theme.yaml

@@ -201,6 +201,7 @@ Fired every time a room changes its decision, with `room`, `old_rule`, `rule`,
 
 **Automation example**: a notification when a room goes to open window.
 
+<!-- {% raw %} -->
 ```yaml
 triggers:
   - trigger: event
@@ -212,6 +213,7 @@ actions:
     data:
       message: "Window open in {{ trigger.event.data.room }}"
 ```
+<!-- {% endraw %} -->
 
 ## More automation examples
 
@@ -228,6 +230,7 @@ actions:
 **Summer mode on 1 May** (if you do not use the between-dates or automatic
 season):
 
+<!-- {% raw %} -->
 ```yaml
 triggers:
   - trigger: template
@@ -239,6 +242,7 @@ actions:
     data:
       option: summer
 ```
+<!-- {% endraw %} -->
 
 **Comfort in the bathroom while you shower**, started by a button:
 

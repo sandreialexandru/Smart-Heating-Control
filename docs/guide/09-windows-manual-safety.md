@@ -323,9 +323,9 @@ learned.
 ## The alerts
 
 Alerts are shown in the card, in the room *Details*, in the language of the
-card. They are also sent, in the language of Home Assistant (Romanian or
-English), to the recipients chosen in the options (*Alerts*), by how much they
-matter:
+card. They are also sent, in the language of Home Assistant (Romanian, German,
+Dutch, French, Italian, Spanish, Swedish, Danish or Russian), to the recipients
+chosen in the options (*Alerts*), by how much they matter:
 
 - **important**: no heating, the heat source or a thermostat unavailable.
   Sent at once, also in the quiet hours;

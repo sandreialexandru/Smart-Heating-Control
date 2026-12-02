@@ -325,7 +325,8 @@ perioada ei nu se învață.
 ## Alertele
 
 Alertele apar în card, în *Detaliile* camerei, în limba cardului. Se și
-trimit, în limba Home Assistant (română sau engleză), destinatarilor aleși în
+trimit, în limba Home Assistant (română, germană, olandeză, franceză, italiană,
+spaniolă, suedeză, daneză sau rusă), destinatarilor aleși în
 opțiuni (*Alerte*), după cât de importante sunt:
 
 - **importante**: fără încălzire, sursa de căldură sau un termostat

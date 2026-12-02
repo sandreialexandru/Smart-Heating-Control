@@ -7,6 +7,11 @@ GitHub releases.
 
 ## Unreleased
 
+### New
+
+- 🇷🇺 **Russian language support** for the integration, card, panel, visual
+  card editor, notifications and Repairs (thanks to @thefreejr, #67).
+
 ### Changed
 
 - 📈 The SHC panel, on a wide screen: the chart beside the room is as tall as the room (no empty space under it).

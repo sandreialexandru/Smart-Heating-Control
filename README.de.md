@@ -74,7 +74,7 @@ Diagnosedaten mit den letzten 100 Entscheidungen.
 dein Thermostat arbeitet weiter wie bisher), Heizkörperthermostate mit
 Kalibrierung über einen Raumsensor, andere Thermostate, Relais. °C oder °F
 pro Haus. Auf Deutsch, Englisch, Rumänisch, Niederländisch, Französisch,
-Italienisch, Spanisch, Schwedisch und Dänisch.
+Italienisch, Spanisch, Schwedisch, Dänisch und Russisch.
 
 ## Die Karte
 
@@ -192,7 +192,7 @@ Die Dokumentation gibt es auf Englisch und Rumänisch.
 ## Übersetzungen
 
 Integration und Karte: Englisch (auch britisches Englisch), Rumänisch, Deutsch, Niederländisch,
-Französisch, Italienisch, Spanisch, Schwedisch und Dänisch. Dokumentation: Englisch und Rumänisch.
+Französisch, Italienisch, Spanisch, Schwedisch, Dänisch und Russisch. Dokumentation: Englisch und Rumänisch.
 
 Die deutschen Texte sind neu. Klingt etwas seltsam oder nicht so, wie du es
 sagen würdest? Hilf mit in [diesem Issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

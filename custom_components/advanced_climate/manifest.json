@@ -20,7 +20,7 @@
     "@sandreialexandru"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/sandreialexandru/Smart-Heating-Control",
+  "documentation": "https://sandreialexandru.github.io/Smart-Heating-Control/",
   "integration_type": "hub",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/sandreialexandru/Smart-Heating-Control/issues",

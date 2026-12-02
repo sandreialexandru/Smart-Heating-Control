@@ -70,7 +70,7 @@ laatste 100 beslissingen.
 **Past bij je huis.** Generic Thermostat (alleen de preset wordt gekozen; je
 thermostaat werkt zoals altijd), radiatorkranen met kalibratie via een
 kamersensor, andere thermostaten, relais. °C of °F per huis. In het
-Nederlands, Engels, Roemeens, Duits, Frans, Italiaans, Spaans, Zweeds en Deens.
+Nederlands, Engels, Roemeens, Duits, Frans, Italiaans, Spaans, Zweeds, Deens en Russisch.
 
 ## De kaart
 
@@ -188,7 +188,7 @@ De documentatie is in het Engels en Roemeens.
 ## Vertalingen
 
 Integratie en kaart: Engels (ook Brits-Engels), Roemeens, Duits, Nederlands, Frans,
-Italiaans, Spaans, Zweeds en Deens. Documentatie: Engels en Roemeens.
+Italiaans, Spaans, Zweeds, Deens en Russisch. Documentatie: Engels en Roemeens.
 
 De Nederlandse teksten zijn nieuw. Klinkt iets vreemd of zou jij het anders
 zeggen? Help mee in [dit issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

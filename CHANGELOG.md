@@ -7,6 +7,11 @@ GitHub releases.
 
 ## Unreleased
 
+### New
+
+- 🇷🇺 **Russian language support** for the integration, card, panel, visual
+  card editor, notifications and Repairs.
+
 ## 2.7.1 – 2026-12-02
 
 ### New

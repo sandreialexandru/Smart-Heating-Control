@@ -52,6 +52,7 @@ export const EDITOR_PERIODS = {
   es: {"day": "Día", "week": "Semana", "month": "Mes"},
   sv: {"day": "Dag", "week": "Vecka", "month": "Månad"},
   da: {"day": "Dag", "week": "Uge", "month": "Måned"},
+  ru: {"day": "День", "week": "Неделя", "month": "Месяц"},
 };
 
 export const EDITOR_LABELS = {
@@ -189,6 +190,21 @@ export const EDITOR_LABELS = {
     collapsed: "Rummene starter foldet sammen",
     compact: "Kompakt: én flise pr. rum, tryk for at åbne",
     runtime_period: "Varmetid vist for (tryk på værdien på kortet for at ændre den)",
+  },
+  ru: {
+    title: "Заголовок",
+    rooms: "Комнаты (датчики «Решение»; пусто = все)",
+    show_title: "Показывать заголовок",
+    show_house: "Дом: присутствие, режим, пауза, гости, отпуск",
+    show_rooms: "Комнаты",
+    show_timeline: "График: последние 24 часа и следующие 12",
+    show_quick_override: "Задать на время",
+    show_levels: "Температуры уровней",
+    show_details: "Подробности",
+    show_schedule_editor: "Редактор расписания",
+    collapsed: "Комнаты свёрнуты",
+    compact: "Компактно: плитка на комнату, нажатие открывает",
+    runtime_period: "Время нагрева показывать за (нажмите значение в карточке, чтобы сменить)",
   },
 };
 

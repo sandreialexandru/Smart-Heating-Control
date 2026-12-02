@@ -85,6 +85,12 @@ _TEXTS: dict[str, dict[str, str]] = {
         "overlap": "{room}: {profiles} deler dage",
         "helper": "{room}: rummet har ingen egen tidsplan",
     },
+    "ru": {
+        "empty": "в нём нет комнат",
+        "missing": "{room}: нет профиля {profile}",
+        "overlap": "{room}: у {profiles} общие дни",
+        "helper": "{room}: у комнаты нет своего расписания",
+    },
 }
 
 

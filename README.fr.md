@@ -76,7 +76,7 @@ diagnostics avec les 100 dernières décisions.
 choisi ; votre thermostat fonctionne comme avant), têtes thermostatiques
 calibrées par un capteur de pièce, autres thermostats, relais. °C ou °F par
 maison. En français, anglais, roumain, allemand, néerlandais, italien,
-espagnol, suédois et danois.
+espagnol, suédois, danois et russe.
 
 ## La carte
 
@@ -195,7 +195,7 @@ La documentation est en anglais et en roumain.
 ## Traductions
 
 Intégration et carte : anglais (aussi britannique), roumain, allemand, néerlandais, français,
-italien, espagnol, suédois et danois. Documentation : anglais et roumain.
+italien, espagnol, suédois, danois et russe. Documentation : anglais et roumain.
 
 Les textes en français sont nouveaux. Quelque chose sonne bizarre ou vous le
 diriez autrement ? Aidez-nous dans [ce ticket](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

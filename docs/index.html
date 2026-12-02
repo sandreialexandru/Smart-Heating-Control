@@ -1,0 +1,352 @@
+---
+layout: null
+title: SHC – Smart Heating Control for Home Assistant
+description: Room-by-room heating schedules for Home Assistant that follow presence, windows and weather. TRVs, Generic Thermostat, relays and boiler control, with a learned model of every room.
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<meta name="theme-color" content="#121012">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #121012; --bg2: #1a171a; --card: #211d21; --line: #332d33;
+  --ink: #f4efe9; --muted: #b3aaa3; --dim: #8a817b;
+  --heat: #ff6a2b; --heat-deep: #d9480f;
+  --comfort: #e64980; --home: #f2a900; --eco: #2fb3a1; --sleep: #7c8cf0; --away: #9aa5b1;
+  --kofi: #ff5e5b;
+  --radius: 18px; --max: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; z-index: 10; }
+
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 5; background: rgba(18, 16, 18, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; }
+.brand svg { flex: none; }
+.bar nav { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; font-size: 15px; }
+.bar nav a { text-decoration: none; color: var(--muted); } .bar nav a:hover { color: var(--ink); }
+
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: transform .15s ease, border-color .15s ease; }
+.btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+.btn.primary { background: var(--heat); border-color: var(--heat); color: #1b0d06; }
+.btn.primary:hover { background: #ff7d45; }
+.btn.kofi { background: var(--kofi); border-color: var(--kofi); color: #fff; }
+.btn.small { min-height: 40px; padding: 0 16px; font-size: 14px; }
+
+/* hero */
+.hero { padding: 72px 0 40px; overflow: hidden; }
+.hero .wrap.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; margin-bottom: 22px; }
+.eyebrow b { color: var(--heat); font-weight: 600; }
+.hero h1 { font-size: clamp(40px, 5.4vw, 66px); }
+.hero h1 .warm { color: var(--heat); }
+.hero p.lead { font-size: 19px; color: var(--muted); margin: 22px 0 30px; max-width: 34em; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 18px 28px; margin-top: 34px; color: var(--muted); font-size: 14px; }
+.facts strong { display: block; color: var(--ink); font-family: "Space Grotesk", sans-serif; font-size: 22px; }
+.shots { position: relative; }
+.shots::before { content: ""; position: absolute; inset: -12% -8%; background: radial-gradient(closest-side, rgba(255, 106, 43, 0.16), transparent); z-index: -1; }
+.shots .desk { border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55); overflow: hidden; background: #0d0c0d; }
+.shots .desk .dots { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
+.shots .desk .dots i { width: 11px; height: 11px; border-radius: 50%; background: #3a333a; }
+.shots .phone { position: absolute; right: -18px; bottom: -36px; width: 31%; border-radius: 26px; border: 6px solid #2a252a; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); overflow: hidden; }
+
+/* levels ribbon */
+.ribbon { display: flex; height: 6px; margin-top: 56px; }
+.ribbon span { flex: 1; }
+
+/* sections */
+section { padding: 88px 0; }
+section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.head { max-width: 46em; margin-bottom: 44px; }
+.head .tag { font-size: 14px; font-weight: 600; color: var(--heat); text-transform: uppercase; letter-spacing: 0.08em; }
+.head h2 { font-size: clamp(30px, 3.6vw, 44px); margin: 10px 0 14px; }
+.head p { color: var(--muted); font-size: 18px; margin: 0; }
+
+/* features */
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.feat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.feat .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
+.feat h3 { font-size: 20px; margin-bottom: 8px; }
+.feat p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+/* gallery */
+.gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 46%); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }
+.gallery figure { margin: 0; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.gallery img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: top; }
+.gallery figcaption { padding: 14px 18px; color: var(--muted); font-size: 15px; }
+.gallery figcaption b { color: var(--ink); }
+.video { margin-top: 26px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.video video { width: 100%; max-width: 380px; border-radius: 22px; border: 1px solid var(--line); justify-self: center; }
+.video ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.video li { padding-left: 22px; position: relative; color: var(--muted); }
+.video li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--heat)); }
+.video li b { color: var(--ink); }
+
+/* configurator */
+.frame { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #0d0c0d; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
+.frame .top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+.frame .top a { margin-left: auto; }
+.frame iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #edf1f2; }
+.after { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 22px; color: var(--muted); }
+
+/* guide */
+.chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: none; }
+.chapters a { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; transition: border-color .15s ease; }
+.chapters a:hover { border-color: var(--heat); }
+.chapters a span { color: var(--dim); margin-left: auto; }
+.more { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+
+/* install */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.step .n { font-family: "Space Grotesk", sans-serif; font-size: 15px; color: var(--heat); font-weight: 700; }
+.step h3 { font-size: 20px; margin: 8px 0; }
+.step p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+/* support */
+.support { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 44px; }
+.support h2 { font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 14px; }
+.support p { color: var(--muted); margin: 0 0 24px; font-size: 17px; }
+.cup { justify-self: center; color: var(--kofi); }
+
+footer { padding: 44px 0 56px; color: var(--dim); font-size: 14px; }
+footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+
+@media (max-width: 900px) {
+  .hero .wrap.split, .video, .support { grid-template-columns: minmax(0, 1fr); }
+  .grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .chapters { grid-template-columns: minmax(0, 1fr); }
+  .shots .phone { right: 4px; bottom: -24px; }
+  .facts { grid-template-columns: repeat(2, auto); }
+  .gallery { grid-auto-columns: 86%; }
+  .bar nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="SHC – Smart Heating Control">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#3a333a" stroke-width="4" stroke-dasharray="56.5 75.4" transform="rotate(135 16 16)" stroke-linecap="round"/><circle cx="16" cy="16" r="12" fill="none" stroke="#ff6a2b" stroke-width="4" stroke-dasharray="38 75.4" transform="rotate(135 16 16)" stroke-linecap="round"/></svg>
+      SHC
+    </a>
+    <nav aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#configurator">Configurator</a>
+      <a href="#guide">Guide</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/sandreialexandru/Smart-Heating-Control">GitHub</a>
+    </nav>
+    <a class="btn kofi small" href="https://ko-fi.com/sandreialexandru">Support on Ko-fi</a>
+  </div>
+</header>
+
+<main id="main">
+<div class="hero">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Smart Heating Control for Home Assistant <b data-gh="version"></b></span>
+      <h1>Heating that follows your life, <span class="warm">room by room.</span></h1>
+      <p class="lead">Set a schedule for every room. SHC adjusts it on its own when people leave or come home, a window opens, it gets warm outside or someone turns a thermostat by hand, and every room tells you why it does what it does.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=sandreialexandru&amp;repository=Smart-Heating-Control&amp;category=integration">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>
+          Add to Home Assistant
+        </a>
+        <a class="btn" href="#configurator">Try the configurator</a>
+      </div>
+      <div class="facts">
+        <div><strong>Free</strong>open source, MIT</div>
+        <div><strong>Local</strong>no cloud, no account</div>
+        <div><strong data-gh="languages">Many</strong>languages</div>
+        <div><strong data-gh="stars">★</strong>stars on GitHub</div>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="desk"><div class="dots"><i></i><i></i><i></i></div><img src="images/panel-rooms.png" alt="The SHC panel in Home Assistant: the house with presence, mode and heat demand, the rooms grouped by floor, and the living room with its gauge, decision and schedule" width="2880" height="2000"></div>
+      <img class="phone" src="images/phone-room.png" alt="A room of SHC on a phone" width="780" height="1688">
+    </div>
+  </div>
+  <div class="wrap"><div class="ribbon" aria-hidden="true"><span style="background: var(--sleep)"></span><span style="background: var(--home)"></span><span style="background: var(--eco)"></span><span style="background: var(--comfort)"></span><span style="background: var(--home)"></span><span style="background: var(--sleep)"></span></div></div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">What it does</span>
+      <h2>One clear decision per room, instead of a pile of automations.</h2>
+      <p>Presence, windows, weather, manual changes, vacations and the boiler are all handled in one place, tested together, so they never fight each other.</p>
+    </div>
+    <div class="grid">
+      <div class="feat" style="--c: var(--eco)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Follows presence</h3><p>Home, nearby or far away. Nearby lowers to eco, far to away, and the house warms up again on the way back.</p></div>
+      <div class="feat" style="--c: var(--home)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Schedules per room</h3><p>Workday, weekend and custom profiles, public holidays, profiles picked from a calendar, all edited right in the card.</p></div>
+      <div class="feat" style="--c: var(--heat)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg></div><h3>Warm on time</h3><p>Every room learns how fast it heats, how long its radiators or floor take and how the weather changes that, so it is warm when you need it, not an hour later.</p></div>
+      <div class="feat" style="--c: var(--sleep)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v18M4 12h8" stroke="currentColor" stroke-width="2"/></svg></div><h3>Windows and weather</h3><p>Window sensors with delays, or a sudden drop of the temperature. No heating when it is warm outside, a heating season, the forecast.</p></div>
+      <div class="feat" style="--c: var(--comfort)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"/></svg></div><h3>Respects your hand</h3><p>Turn a thermostat by hand and SHC keeps it for a while, then goes back to the schedule. A child lock if you do not want that.</p></div>
+      <div class="feat" style="--c: var(--away)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div><h3>Boiler and safety</h3><p>Starts the boiler or heat pump from the rooms that need heat, with circuits and minimum run times. Frost protection, a maximum temperature, alerts for dead batteries and devices that stop answering.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="see">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">See every decision</span>
+      <h2>A card and a panel that explain themselves.</h2>
+      <p>Each room shows its temperature, what it decided, which rule won and what comes next. No guessing why a radiator is cold.</p>
+    </div>
+    <div class="gallery" tabindex="0" aria-label="Screenshots, scroll sideways">
+      <figure><img src="images/panel-schedule.png" alt="The schedule of every room for the week" loading="lazy" width="2880" height="1800"><figcaption><b>The week ahead.</b> What every room will do, holidays and calendar included.</figcaption></figure>
+      <figure><img src="images/card-chart.png" alt="The chart of a room: temperature, target, heating and outdoor temperature" loading="lazy" width="1752" height="1420"><figcaption><b>The last 24 hours and the next 12.</b> Temperature, target, heating and the forecast.</figcaption></figure>
+      <figure><img src="images/panel-stats.png" alt="Heating time per room and per day" loading="lazy" width="2880" height="2280"><figcaption><b>Statistics.</b> Heating time per room and per day, and how well the early starts landed.</figcaption></figure>
+      <figure><img src="images/panel-heatmap.png" alt="A heatmap of the heating per hour over a week" loading="lazy" width="2720" height="1156"><figcaption><b>When the heating runs.</b> Minutes per hour, room by room, over a week.</figcaption></figure>
+      <figure><img src="images/panel-devices.png" alt="The devices of every room with their battery and state" loading="lazy" width="2880" height="2500"><figcaption><b>Every device at a glance.</b> Batteries, states, the ones that stopped answering first.</figcaption></figure>
+    </div>
+    <div class="video">
+      <video autoplay muted loop playsinline preload="metadata" poster="images/card-hero.png" aria-label="The SHC card in use">
+        <source src="images/card-demo.mp4" type="video/mp4">
+      </video>
+      <ul>
+        <li style="--c: var(--heat)"><b>Works with what you have.</b> TRVs from any brand, Generic Thermostat, plain relays with a room sensor, air conditioners.</li>
+        <li style="--c: var(--eco)"><b>Fits your house.</b> Floors, circuits, rooms that only take heat while the boiler runs for others, a whole-house zone.</li>
+        <li style="--c: var(--sleep)"><b>Tells you what is wrong.</b> A window open too long, a sensor that went quiet, heating that has no effect.</li>
+        <li style="--c: var(--home)"><b>In your language.</b> The integration, the card and the panel are translated, and the guide is in English and Romanian.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="configurator">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Try it before you install</span>
+      <h2>Plan your house with the configurator.</h2>
+      <p>Answer a few questions about your heating and your rooms, and see every setting explained with an example, before you touch Home Assistant.</p>
+    </div>
+    <div class="frame">
+      <div class="top"><span>Interactive configurator</span><a class="btn small" href="configurator.html">Open full screen</a></div>
+      <iframe src="configurator.html" title="The SHC configurator" loading="lazy"></iframe>
+    </div>
+    <div class="after">
+      <span>Saved you an afternoon of reading?</span>
+      <a class="btn kofi small" href="https://ko-fi.com/sandreialexandru">Buy me a coffee on Ko-fi</a>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="guide">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">The guide</span>
+      <h2>Every setting, explained with examples.</h2>
+      <p>Written for people who are not specialists and just want the heating to run by itself. Chapters 1 to 3 are enough to get started.</p>
+    </div>
+    <div class="chapters">
+      {%- assign chapters = site.pages | where_exp: "p", "p.path contains 'guide/'" | sort: "path" -%}
+      {%- for p in chapters -%}
+        {%- unless p.path contains '.ro.' or p.name == 'README.md' -%}
+          <a href="{{ p.url | relative_url }}">{{ p.title }}<span aria-hidden="true">→</span></a>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+    <div class="more">
+      <a class="btn" href="guide/">The complete guide</a>
+      <a class="btn" href="guide/README.ro.html">Ghidul în română</a>
+      <a class="btn" href="learning.html">How the rooms learn</a>
+      <a class="btn" href="tested-with.html">Tested devices</a>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Install</span>
+      <h2>Running in a few minutes.</h2>
+      <p>Needs Home Assistant <span data-gh="ha">2026.6</span> or newer and HACS.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>Add it with HACS</h3><p>Use the button below, or search for Smart Heating Control in HACS, then download it and restart Home Assistant.</p></div>
+      <div class="step"><span class="n">02</span><h3>Set up the house</h3><p>Settings, Devices &amp; services, Add integration, Smart Heating Control: the people, the heat source, the modes.</p></div>
+      <div class="step"><span class="n">03</span><h3>Add the rooms</h3><p>Pick each room's thermostats and sensors and its schedule. The card and the panel appear on their own.</p></div>
+    </div>
+    <div class="more">
+      <a class="btn primary" href="https://my.home-assistant.io/redirect/hacs_repository/?owner=sandreialexandru&amp;repository=Smart-Heating-Control&amp;category=integration">Add to Home Assistant</a>
+      <a class="btn" href="https://github.com/sandreialexandru/Smart-Heating-Control/releases">What's new</a>
+      <a class="btn" href="https://community.home-assistant.io/t/smart-heating-control-heating-schedules-that-follow-presence-windows-and-weather-generic-thermostat-trvs-relays/1031250">Community thread</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="support">
+      <div>
+        <h2>Free, open source, and made with care.</h2>
+        <p>SHC is built and supported in my spare time. If it keeps your home warm and your bills lower, a coffee helps keep it growing.</p>
+        <a class="btn kofi" href="https://ko-fi.com/sandreialexandru">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17"/></svg>
+          Support on Ko-fi
+        </a>
+      </div>
+      <svg class="cup" width="150" height="150" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5c.6.8.6 1.7 0 2.5M11 2.5c.6.8.6 1.7 0 2.5M14 2.5c.6.8.6 1.7 0 2.5"/></svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>SHC – Smart Heating Control · MIT license · <span data-gh="released"></span></span>
+    <nav aria-label="Links">
+      <a href="https://github.com/sandreialexandru/Smart-Heating-Control">GitHub</a>
+      <a href="https://github.com/sandreialexandru/Smart-Heating-Control/issues">Report a bug</a>
+      <a href="https://github.com/sandreialexandru/Smart-Heating-Control/discussions">Discussions</a>
+      <a href="https://ko-fi.com/sandreialexandru">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// Live facts from GitHub, so this page never needs editing for a release.
+(function () {
+  var repo = "https://api.github.com/repos/sandreialexandru/Smart-Heating-Control";
+  var set = function (key, text) {
+    document.querySelectorAll('[data-gh="' + key + '"]').forEach(function (el) { el.textContent = text; });
+  };
+  var get = function (url) { return fetch(url).then(function (r) { if (!r.ok) throw r; return r.json(); }); };
+  get(repo + "/releases/latest").then(function (r) {
+    set("version", r.tag_name);
+    var d = new Date(r.published_at);
+    set("released", "Latest release " + r.tag_name + ", " + d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
+  }).catch(function () {});
+  get(repo).then(function (r) { set("stars", String(r.stargazers_count)); }).catch(function () {});
+  get(repo + "/contents/custom_components/advanced_climate/translations").then(function (files) {
+    set("languages", String(files.filter(function (f) { return /\.json$/.test(f.name); }).length));
+  }).catch(function () {});
+  get("https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/hacs.json").then(function (h) {
+    if (h.homeassistant) set("ha", h.homeassistant);
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

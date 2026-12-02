@@ -6,7 +6,6 @@ description: >-
   windows and weather. TRVs, Generic Thermostat, relays and boiler control,
   with a learned model of every room for optimal start and stop.
 lang: en
-theme: jekyll-theme-cayman
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap

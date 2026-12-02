@@ -1,0 +1,36 @@
+/* SHC website: what the home page and the guide share. */
+:root {
+  --bg: #121012; --bg2: #1a171a; --card: #211d21; --line: #332d33;
+  --ink: #f4efe9; --muted: #b3aaa3; --dim: #8a817b;
+  --heat: #ff6a2b; --heat-deep: #d9480f;
+  --comfort: #e64980; --home: #f2a900; --eco: #2fb3a1; --sleep: #7c8cf0; --away: #9aa5b1;
+  --kofi: #ff5e5b;
+  --radius: 18px; --max: 1180px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; z-index: 10; }
+/* top bar */
+.bar { position: sticky; top: 0; z-index: 5; background: rgba(18, 16, 18, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.bar .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; }
+.brand svg { flex: none; }
+.bar nav { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; font-size: 15px; }
+.bar nav a { text-decoration: none; color: var(--muted); } .bar nav a:hover { color: var(--ink); }
+/* buttons */
+.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: transform .15s ease, border-color .15s ease; }
+.btn:hover { transform: translateY(-1px); border-color: var(--muted); }
+.btn.primary { background: var(--heat); border-color: var(--heat); color: #1b0d06; }
+.btn.primary:hover { background: #ff7d45; }
+.btn.kofi { background: var(--kofi); border-color: var(--kofi); color: #fff; }
+.btn.small { min-height: 40px; padding: 0 16px; font-size: 14px; }
+footer { padding: 44px 0 56px; color: var(--dim); font-size: 14px; }
+footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+footer nav { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+@media (max-width: 900px) { .bar nav { display: none; } }

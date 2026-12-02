@@ -1,0 +1,159 @@
+<!doctype html>
+{%- assign ro = false -%}
+{%- if page.path contains '.ro.' -%}{%- assign ro = true -%}{%- endif -%}
+{%- assign all = site.pages | where_exp: "p", "p.path contains 'guide/'" | sort: "path" -%}
+{%- assign chapters = "" | split: "" -%}
+{%- for p in all -%}
+  {%- if p.name == 'README.md' or p.name == 'README.ro.md' -%}{%- continue -%}{%- endif -%}
+  {%- if ro -%}
+    {%- if p.path contains '.ro.' -%}{%- assign chapters = chapters | push: p -%}{%- endif -%}
+  {%- else -%}
+    {%- unless p.path contains '.ro.' -%}{%- assign chapters = chapters | push: p -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign prev = nil -%}{%- assign next = nil -%}
+{%- for p in chapters -%}
+  {%- if p.path == page.path -%}
+    {%- assign i = forloop.index0 -%}
+    {%- if i > 0 -%}{%- assign j = i | minus: 1 -%}{%- assign prev = chapters[j] -%}{%- endif -%}
+    {%- assign k = i | plus: 1 -%}{%- assign next = chapters[k] -%}
+  {%- endif -%}
+{%- endfor -%}
+<html lang="{% if ro %}ro{% else %}en{% endif %}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<meta name="theme-color" content="#121012">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/shc.css' | relative_url }}">
+<style>
+.doc { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 48px; padding-top: 40px; padding-bottom: 40px; }
+.side { position: sticky; top: 88px; align-self: start; max-height: calc(100vh - 110px); overflow-y: auto; font-size: 14.5px; }
+.side summary { display: none; }
+.side h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); margin: 0 0 10px; font-family: Inter, sans-serif; }
+.side ol, .side ul { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 2px; }
+.side a { display: block; padding: 7px 12px; border-radius: 10px; text-decoration: none; color: var(--muted); }
+.side a:hover { color: var(--ink); background: var(--card); }
+.side a[aria-current="page"] { color: var(--ink); background: var(--card); box-shadow: inset 3px 0 0 var(--heat); }
+.side .kofi { margin-top: 8px; }
+
+.prose { max-width: 780px; min-width: 0; font-size: 16.5px; line-height: 1.7; }
+.prose h1 { font-size: clamp(32px, 4vw, 44px); margin: 0 0 18px; }
+.prose h2 { font-size: 27px; margin: 48px 0 14px; padding-top: 8px; }
+.prose h3 { font-size: 20px; margin: 32px 0 10px; }
+.prose h4 { font-size: 17px; margin: 24px 0 8px; }
+.prose p, .prose ul, .prose ol, .prose table, .prose blockquote, .prose pre { margin: 0 0 18px; }
+.prose li { margin: 4px 0; }
+.prose a { color: var(--heat); text-underline-offset: 3px; }
+.prose a:hover { color: #ff8b5a; }
+.prose strong { color: var(--ink); }
+.prose em { color: var(--muted); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 36px 0; }
+.prose img { border-radius: 14px; border: 1px solid var(--line); margin: 8px 0 18px; }
+.prose blockquote { border: 1px solid var(--line); background: var(--card); border-radius: 14px; padding: 14px 20px; color: var(--muted); }
+.prose blockquote p:last-child { margin-bottom: 0; }
+.prose code { overflow-wrap: anywhere; font: 0.88em/1.5 "JetBrains Mono", ui-monospace, monospace; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; }
+.prose pre { background: #0b0a0b; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; overflow-x: auto; }
+.prose pre code { overflow-wrap: normal; background: none; border: 0; padding: 0; font-size: 14px; color: #e8e2dc; }
+.prose .table-wrap, .prose table { display: block; overflow-x: auto; }
+.prose table { border-collapse: collapse; font-size: 15px; }
+.prose th, .prose td { border: 1px solid var(--line); padding: 9px 12px; text-align: left; vertical-align: top; }
+.prose th { background: var(--card); font-weight: 600; }
+.highlight .k, .highlight .kd, .highlight .nt, .highlight .na { color: #ff9d6e; }
+.highlight .s, .highlight .s1, .highlight .s2, .highlight .sx { color: #9fd8a8; }
+.highlight .c, .highlight .c1, .highlight .cm { color: #8a817b; font-style: italic; }
+.highlight .m, .highlight .mi, .highlight .mf, .highlight .kc { color: #c3b2ff; }
+.highlight .p, .highlight .o { color: #b3aaa3; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 48px 0 8px; }
+.pager a { display: block; padding: 16px 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); text-decoration: none; }
+.pager a:hover { border-color: var(--heat); }
+.pager small { display: block; color: var(--dim); font-size: 13px; }
+.pager .next { text-align: right; grid-column: 2; }
+
+@media (max-width: 900px) {
+  .doc { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-top: 20px; }
+  .side { position: static; max-height: none; }
+  .side summary { display: flex; align-items: center; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); cursor: pointer; font-weight: 600; }
+  .side details:not([open]) > :not(summary) { display: none; }
+  .side details[open] summary { margin-bottom: 14px; }
+  .pager { grid-template-columns: minmax(0, 1fr); }
+  .pager .next { grid-column: 1; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">{% if ro %}Sari la conținut{% else %}Skip to the content{% endif %}</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="SHC – Smart Heating Control">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12" fill="none" stroke="#3a333a" stroke-width="4" stroke-dasharray="56.5 75.4" transform="rotate(135 16 16)" stroke-linecap="round"/><circle cx="16" cy="16" r="12" fill="none" stroke="#ff6a2b" stroke-width="4" stroke-dasharray="38 75.4" transform="rotate(135 16 16)" stroke-linecap="round"/></svg>
+      SHC
+    </a>
+    <nav aria-label="{% if ro %}Site{% else %}Site{% endif %}">
+      <a href="{{ '/' | relative_url }}">{% if ro %}Acasă{% else %}Home{% endif %}</a>
+      <a href="{% if ro %}{{ '/guide/README.ro.html' | relative_url }}{% else %}{{ '/guide/' | relative_url }}{% endif %}">{% if ro %}Ghidul{% else %}Guide{% endif %}</a>
+      <a href="{{ '/configurator.html' | relative_url }}">{% if ro %}Configurator{% else %}Configurator{% endif %}</a>
+      <a href="https://github.com/sandreialexandru/Smart-Heating-Control">GitHub</a>
+    </nav>
+    <a class="btn kofi small" href="https://ko-fi.com/sandreialexandru">{% if ro %}Susține pe Ko-fi{% else %}Support on Ko-fi{% endif %}</a>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <aside class="side">
+    <details open>
+      <summary>{% if ro %}Capitolele ghidului{% else %}Chapters of the guide{% endif %}</summary>
+      <h2>{% if ro %}Ghidul{% else %}The guide{% endif %}</h2>
+      <ol>
+        <li><a href="{% if ro %}{{ '/guide/README.ro.html' | relative_url }}{% else %}{{ '/guide/' | relative_url }}{% endif %}"{% if page.name == 'README.md' or page.name == 'README.ro.md' %}{% if page.path contains 'guide/' %} aria-current="page"{% endif %}{% endif %}>{% if ro %}Cuprins{% else %}Contents{% endif %}</a></li>
+        {%- for p in chapters %}
+        <li><a href="{{ p.url | relative_url }}"{% if p.path == page.path %} aria-current="page"{% endif %}>{{ p.title }}</a></li>
+        {%- endfor %}
+      </ol>
+      <h2>{% if ro %}Mai mult{% else %}More{% endif %}</h2>
+      <ul>
+        <li><a href="{{ '/configurator.html' | relative_url }}">{% if ro %}Configuratorul interactiv{% else %}The interactive configurator{% endif %}</a></li>
+        <li><a href="{% if ro %}{{ '/learning.ro.html' | relative_url }}{% else %}{{ '/learning.html' | relative_url }}{% endif %}"{% if page.name == 'learning.md' or page.name == 'learning.ro.md' %} aria-current="page"{% endif %}>{% if ro %}Cum învață camerele{% else %}How the rooms learn{% endif %}</a></li>
+        <li><a href="{% if ro %}{{ '/reference.ro.html' | relative_url }}{% else %}{{ '/reference.html' | relative_url }}{% endif %}"{% if page.name == 'reference.md' or page.name == 'reference.ro.md' %} aria-current="page"{% endif %}>{% if ro %}Referință{% else %}Reference{% endif %}</a></li>
+        <li><a href="{% if ro %}{{ '/tested-with.ro.html' | relative_url }}{% else %}{{ '/tested-with.html' | relative_url }}{% endif %}"{% if page.name == 'tested-with.md' or page.name == 'tested-with.ro.md' %} aria-current="page"{% endif %}>{% if ro %}Dispozitive testate{% else %}Tested devices{% endif %}</a></li>
+      </ul>
+      <a class="btn kofi small" href="https://ko-fi.com/sandreialexandru">{% if ro %}Susține pe Ko-fi{% else %}Support on Ko-fi{% endif %}</a>
+    </details>
+  </aside>
+
+  <main id="main" class="prose">
+    {{ content }}
+    {%- if prev or next %}
+    <nav class="pager" aria-label="{% if ro %}Capitolul anterior și următorul{% else %}Previous and next chapter{% endif %}">
+      {%- if prev %}<a class="prev" href="{{ prev.url | relative_url }}"><small>← {% if ro %}Anterior{% else %}Previous{% endif %}</small>{{ prev.title }}</a>{% endif -%}
+      {%- if next %}<a class="next" href="{{ next.url | relative_url }}"><small>{% if ro %}Următor{% else %}Next{% endif %} →</small>{{ next.title }}</a>{% endif -%}
+    </nav>
+    {%- endif %}
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>SHC – Smart Heating Control · MIT license</span>
+    <nav aria-label="Links">
+      <a href="https://github.com/sandreialexandru/Smart-Heating-Control">GitHub</a>
+      <a href="https://github.com/sandreialexandru/Smart-Heating-Control/issues">{% if ro %}Raportează o problemă{% else %}Report a bug{% endif %}</a>
+      <a href="https://github.com/sandreialexandru/Smart-Heating-Control/discussions">{% if ro %}Discuții{% else %}Discussions{% endif %}</a>
+      <a href="https://ko-fi.com/sandreialexandru">Ko-fi</a>
+    </nav>
+  </div>
+</footer>
+<script>
+// On a phone the chapters start folded, so the text comes first.
+if (window.matchMedia("(max-width: 900px)").matches) {
+  var d = document.querySelector(".side details");
+  if (d) d.removeAttribute("open");
+}
+</script>
+</body>
+</html>

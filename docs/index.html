@@ -13,40 +13,8 @@ description: Room-by-room heating schedules for Home Assistant that follow prese
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ '/assets/shc.css' | relative_url }}">
 <style>
-:root {
-  --bg: #121012; --bg2: #1a171a; --card: #211d21; --line: #332d33;
-  --ink: #f4efe9; --muted: #b3aaa3; --dim: #8a817b;
-  --heat: #ff6a2b; --heat-deep: #d9480f;
-  --comfort: #e64980; --home: #f2a900; --eco: #2fb3a1; --sleep: #7c8cf0; --away: #9aa5b1;
-  --kofi: #ff5e5b;
-  --radius: 18px; --max: 1180px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-img { max-width: 100%; height: auto; display: block; }
-h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-.skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; background: var(--ink); color: var(--bg); padding: 8px 12px; border-radius: 8px; z-index: 10; }
-
-/* top bar */
-.bar { position: sticky; top: 0; z-index: 5; background: rgba(18, 16, 18, 0.86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.bar .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 20px; }
-.brand svg { flex: none; }
-.bar nav { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; font-size: 15px; }
-.bar nav a { text-decoration: none; color: var(--muted); } .bar nav a:hover { color: var(--ink); }
-
-/* buttons */
-.btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: transform .15s ease, border-color .15s ease; }
-.btn:hover { transform: translateY(-1px); border-color: var(--muted); }
-.btn.primary { background: var(--heat); border-color: var(--heat); color: #1b0d06; }
-.btn.primary:hover { background: #ff7d45; }
-.btn.kofi { background: var(--kofi); border-color: var(--kofi); color: #fff; }
-.btn.small { min-height: 40px; padding: 0 16px; font-size: 14px; }
-
 /* hero */
 .hero { padding: 72px 0 40px; overflow: hidden; }
 .hero .wrap.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 56px; align-items: center; }
@@ -64,11 +32,9 @@ h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.1; 
 .shots .desk .dots { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--line); }
 .shots .desk .dots i { width: 11px; height: 11px; border-radius: 50%; background: #3a333a; }
 .shots .phone { position: absolute; right: -18px; bottom: -36px; width: 31%; border-radius: 26px; border: 6px solid #2a252a; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6); overflow: hidden; }
-
 /* levels ribbon */
 .ribbon { display: flex; height: 6px; margin-top: 56px; }
 .ribbon span { flex: 1; }
-
 /* sections */
 section { padding: 88px 0; }
 section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -76,14 +42,12 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
 .head .tag { font-size: 14px; font-weight: 600; color: var(--heat); text-transform: uppercase; letter-spacing: 0.08em; }
 .head h2 { font-size: clamp(30px, 3.6vw, 44px); margin: 10px 0 14px; }
 .head p { color: var(--muted); font-size: 18px; margin: 0; }
-
 /* features */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .feat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
 .feat .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
 .feat h3 { font-size: 20px; margin-bottom: 8px; }
 .feat p { margin: 0; color: var(--muted); font-size: 15.5px; }
-
 /* gallery */
 .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 46%); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }
 .gallery figure { margin: 0; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -96,38 +60,29 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
 .video li { padding-left: 22px; position: relative; color: var(--muted); }
 .video li::before { content: ""; position: absolute; left: 0; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--c, var(--heat)); }
 .video li b { color: var(--ink); }
-
 /* configurator */
 .frame { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #0d0c0d; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45); }
 .frame .top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); flex-wrap: wrap; }
 .frame .top a { margin-left: auto; }
 .frame iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #edf1f2; }
 .after { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 22px; color: var(--muted); }
-
 /* guide */
 .chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: none; }
 .chapters a { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; text-decoration: none; transition: border-color .15s ease; }
 .chapters a:hover { border-color: var(--heat); }
 .chapters a span { color: var(--dim); margin-left: auto; }
 .more { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
-
 /* install */
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
 .step .n { font-family: "Space Grotesk", sans-serif; font-size: 15px; color: var(--heat); font-weight: 700; }
 .step h3 { font-size: 20px; margin: 8px 0; }
 .step p { margin: 0; color: var(--muted); font-size: 15.5px; }
-
 /* support */
 .support { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 44px; }
 .support h2 { font-size: clamp(28px, 3.2vw, 38px); margin-bottom: 14px; }
 .support p { color: var(--muted); margin: 0 0 24px; font-size: 17px; }
 .cup { justify-self: center; color: var(--kofi); }
-
-footer { padding: 44px 0 56px; color: var(--dim); font-size: 14px; }
-footer .wrap { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
-footer nav { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
-
 @media (max-width: 900px) {
   .hero .wrap.split, .video, .support { grid-template-columns: minmax(0, 1fr); }
   .grid, .steps { grid-template-columns: minmax(0, 1fr); }
@@ -137,7 +92,6 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; margin-left: auto; }
   .gallery { grid-auto-columns: 86%; }
   .bar nav { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 </style>
 </head>
 <body>

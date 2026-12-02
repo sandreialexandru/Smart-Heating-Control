@@ -46,6 +46,9 @@ GitHub releases.
 - 🇸🇪 **Swedish language support** for the integration, card, panel, visual
   card editor, notifications and Repairs.
 
+- 🇩🇰 **Danish language support** for the integration, card, panel, visual
+  card editor, notifications and Repairs, by Rpryning (#12).
+
 - 🌀 **Another device heats the room**: a room field for the devices the
   person uses to heat it (e.g. a split A/C, `climate` entities). While one
   heats (in heat mode; in auto only while it says it heats), the room steps

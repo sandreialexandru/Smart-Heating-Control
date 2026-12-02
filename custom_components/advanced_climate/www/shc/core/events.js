@@ -9,7 +9,7 @@ const SERVICE_ACTIONS = new Set([
   "toggle",
   "mode",
   "press",
-  "reset-learning",
+  "confirm-press",
   "vacation",
   "clear",
   "advance",
@@ -288,18 +288,19 @@ export const EventsMixin = (Base) =>
           case "press":
             await this._call("button", "press", { entity_id: entity });
             return;
-          case "reset-learning":
-            // Two clicks: the first asks to confirm (for a few seconds), the second resets.
+          case "confirm-press":
+            // A button that cannot be undone (forget the learning, clear the manual
+            // changes): the first click asks to confirm (for a few seconds), the second presses.
             clearTimeout(this._confirmTimer);
-            if (this._confirmReset !== entity) {
-              this._confirmReset = entity;
+            if (this._confirmPress !== entity) {
+              this._confirmPress = entity;
               this._confirmTimer = setTimeout(() => {
-                this._confirmReset = null;
+                this._confirmPress = null;
                 this._render();
               }, 4000);
               break;
             }
-            this._confirmReset = null;
+            this._confirmPress = null;
             await this._call("button", "press", { entity_id: entity });
             break;
           case "vacation": {

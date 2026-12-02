@@ -6,18 +6,18 @@ const R = [{ id: "r1", name: "Bedroom", humidity: 62, wall: 84.4 }];
 
 test("reset learning asks to confirm, then presses the button", async (p) => {
   await mount(p, {}, { rooms: R }); await click(p, '[data-key="details-r1"]'); await p.waitForTimeout(100);
-  await click(p, '[data-action="reset-learning"]'); await p.waitForTimeout(100);
+  await click(p, '[data-action="confirm-press"][data-entity$="reset_learning"]'); await p.waitForTimeout(100);
   eq((await services(p)).length, 0, "no call on first click");
-  ok(await p.evaluate(() => card.shadowRoot.querySelector('[data-action="reset-learning"]').classList.contains("soft-warn")), "confirm shown");
-  await click(p, '[data-action="reset-learning"]'); await p.waitForTimeout(100);
+  ok(await p.evaluate(() => card.shadowRoot.querySelector('[data-action="confirm-press"][data-entity$="reset_learning"]').classList.contains("soft-warn")), "confirm shown");
+  await click(p, '[data-action="confirm-press"][data-entity$="reset_learning"]'); await p.waitForTimeout(100);
   eq(await services(p), [{ domain: "button", service: "press", data: { entity_id: "button.bedroom_reset_learning" } }], "press");
 });
 
 test("reset confirmation expires after a few seconds", async (p) => {
   await mount(p, {}, { rooms: R }); await click(p, '[data-key="details-r1"]'); await p.waitForTimeout(100);
-  await click(p, '[data-action="reset-learning"]'); await p.waitForTimeout(4300);
-  ok(!(await p.evaluate(() => card.shadowRoot.querySelector('[data-action="reset-learning"]').classList.contains("soft-warn"))), "still confirming");
-  await click(p, '[data-action="reset-learning"]'); await p.waitForTimeout(100);
+  await click(p, '[data-action="confirm-press"][data-entity$="reset_learning"]'); await p.waitForTimeout(4300);
+  ok(!(await p.evaluate(() => card.shadowRoot.querySelector('[data-action="confirm-press"][data-entity$="reset_learning"]').classList.contains("soft-warn"))), "still confirming");
+  await click(p, '[data-action="confirm-press"][data-entity$="reset_learning"]'); await p.waitForTimeout(100);
   eq((await services(p)).length, 0, "a single click after it expired must not reset");
 });
 

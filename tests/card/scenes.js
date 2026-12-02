@@ -121,7 +121,7 @@ const SCENES = [
   ["room-quick", {}, { rooms: R1 }, click('[data-key="quick-r1"]')],
   ["room-override-whole-room", {}, WHOLE],
   ["room-quick-override", {}, { rooms: [{ id: "r1", name: "Bedroom", override: OVERRIDE }] }, click('[data-key="quick-r1"]')],
-  ["room-reset-confirm", {}, { rooms: R1 }, steps(click('[data-key="details-r1"]'), click('[data-action="reset-learning"]'))],
+  ["room-reset-confirm", {}, { rooms: R1 }, steps(click('[data-key="details-r1"]'), click('[data-action="confirm-press"][data-entity$="reset_learning"]'))],
   // The schedule.
   ["schedule-view", {}, { rooms: R1 }, click('[data-key="sched-r1"]')],
   ["schedule-edit", {}, { rooms: R1 }, editSchedule],
@@ -154,7 +154,7 @@ const ACTIONS = [
   ["act-source", {}, { rooms: R1, source: { state: "auto", options: ["auto", "primary", "secondary"], active: "primary" } }, click('.sources .seg[data-option="secondary"]')],
   ["act-quick-preset", {}, { rooms: R1 }, steps(click('[data-key="quick-r1"]'), input('input[data-quick="hours"][data-room="r1"]', "2"), click('[data-action="quick-preset"][data-preset="eco"]'))],
   ["act-clear-override", {}, { rooms: [{ id: "r1", name: "Bedroom", override: OVERRIDE }] }, click('[data-action="clear"][data-room="r1"]')],
-  ["act-reset-learning", {}, { rooms: R1 }, steps(click('[data-key="details-r1"]'), click('[data-action="reset-learning"]'), click('[data-action="reset-learning"]'))],
+  ["act-reset-learning", {}, { rooms: R1 }, steps(click('[data-key="details-r1"]'), click('[data-action="confirm-press"][data-entity$="reset_learning"]'), click('[data-action="confirm-press"][data-entity$="reset_learning"]'))],
   ["act-schedule-drag-save", {}, { rooms: R1 }, steps(editSchedule, dragHandle(1, 40), click('[data-action="save"][data-room="r1"]'))],
   ["act-schedule-profile-off", {}, { rooms: R1 }, steps(click('[data-key="sched-r1"]'), click('[data-action="profile-toggle"][data-profile="weekend"]'), click('[data-action="profile-confirm"]'))],
   ["act-vacation", {}, { rooms: R1 }, steps(click('[data-key="vac-e1"]'), input('input[data-vac="start"][data-house="e1"]', "2026-12-20T08:00"),

@@ -83,7 +83,8 @@ collapsed: true
   [capitolul 8](08-sursa-si-energie.ro.md#sursă-secundară)).
 - Butoanele, 3 + 2: **Pauză** și **Oaspeți** (pornit / oprit), **Vacanță**
   (deschide datele vacanței), apoi **Reevaluează** și **Automat** (anulează
-  toate modificările manuale); iconița e lângă nume, deasupra lui pe un card
+  toate modificările manuale; nu se poate reveni, așa că prima atingere cere
+  *Confirmi?* câteva secunde, iar a doua anulează); iconița e lângă nume, deasupra lui pe un card
   îngust. Un buton rămâne colorat cât modul lui e pornit.
 - **Cald afară**, cât încălzirea e oprită pentru că e cald, cu motivul (media
   măsurată sau prognoza) sau când prognoza lasă încălzirea să pornească

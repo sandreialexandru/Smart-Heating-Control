@@ -208,7 +208,15 @@ export const HouseMixin = (Base) =>
           : "",
         e.reevaluate && shown("reevaluate") ? abtn("refresh", this._t("reevaluate"), `data-action="press" data-entity="${esc(e.reevaluate)}"`) : "",
         e.clear_overrides && shown("automatic")
-          ? abtn("restore", this._t("auto_short"), `data-action="press" data-entity="${esc(e.clear_overrides)}"`, "", this._t("clear_all"))
+          ? this._confirmPress === e.clear_overrides
+            ? abtn(
+                "restore",
+                this._t("reset_confirm"),
+                `data-action="confirm-press" data-entity="${esc(e.clear_overrides)}"`,
+                "warn on",
+                `${this._t("clear_all")}: ${this._t("reset_confirm")}`
+              )
+            : abtn("restore", this._t("auto_short"), `data-action="confirm-press" data-entity="${esc(e.clear_overrides)}"`, "", this._t("clear_all"))
           : "",
       ].filter(Boolean);
     }

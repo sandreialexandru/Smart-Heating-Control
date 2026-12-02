@@ -23,6 +23,10 @@ GitHub releases.
 
 ### Changed
 
+- ✋ **Automatic asks to confirm**: clearing every manual change of the house
+  cannot be undone, so the first tap shows *Confirm?* for a few seconds and the
+  second one clears (as *Forget the learning* in *Details*). A wrong tap on a
+  phone no longer clears them.
 - 🧠 **A closer learned inertia**: rooms whose radiators or floor warm up
   faster than they cool down get a delay for each (8 new candidates, such as
   15 / 45 minutes), and underfloor heating gets candidates at 150, 210 and

@@ -81,7 +81,13 @@ test("house buttons: mode, pause, guests, reevaluate, clear the manual changes",
   eq(await last(p), { domain: "switch", service: "toggle", data: { entity_id: "switch.home_guest_mode" } }, "guests");
   await click(p, '[data-action="press"][data-entity="button.home_reevaluate"]'); await p.waitForTimeout(50);
   eq(await last(p), { domain: "button", service: "press", data: { entity_id: "button.home_reevaluate" } }, "reevaluate");
-  await click(p, '[data-action="press"][data-entity="button.home_clear_overrides"]'); await p.waitForTimeout(50);
+  // Clearing the manual changes cannot be undone: the first tap asks, the second clears.
+  const auto = '[data-action="confirm-press"][data-entity="button.home_clear_overrides"]';
+  const before = await last(p);
+  await click(p, auto); await p.waitForTimeout(50);
+  eq(await last(p), before, "first tap: nothing cleared yet");
+  ok(await p.evaluate((s) => card.shadowRoot.querySelector(s).classList.contains("on"), auto), "asks to confirm");
+  await click(p, auto); await p.waitForTimeout(50);
   eq(await last(p), { domain: "button", service: "press", data: { entity_id: "button.home_clear_overrides" } }, "clear all");
 });
 

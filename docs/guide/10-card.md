@@ -82,7 +82,8 @@ collapsed: true
   [chapter 8](08-heat-source-and-energy.md#secondary-heat-source)).
 - The buttons, 3 + 2: **Pause** and **Guests** (on / off), **Vacation** (opens
   the vacation dates), then **Reevaluate** and **Automatic** (clears all manual
-  changes); the icon is next to the name, above it on a narrow card. A button
+  changes; it cannot be undone, so the first tap asks *Confirm?* for a few
+  seconds and the second one clears); the icon is next to the name, above it on a narrow card. A button
   stays coloured while its mode is on.
 - **Warm outside**, while the heating is off because it is warm, with the reason
   (measured average or forecast) or when the forecast lets the heating run (see

@@ -226,8 +226,8 @@ export const DetailsMixin = (Base) =>
     _resetButton(e) {
       const resetId = e.reset_learning;
       if (!resetId || !this._state(resetId) || !this._state(e.heating_rate)) return "";
-      const confirming = this._confirmReset === resetId;
-      return this._btn(this._t(confirming ? "reset_confirm" : "reset"), `data-action="reset-learning" data-entity="${esc(resetId)}"`, {
+      const confirming = this._confirmPress === resetId;
+      return this._btn(this._t(confirming ? "reset_confirm" : "reset"), `data-action="confirm-press" data-entity="${esc(resetId)}"`, {
         icon: "refresh",
         kind: `small ${confirming ? "soft-warn" : ""}`,
       });

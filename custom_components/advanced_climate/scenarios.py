@@ -79,6 +79,12 @@ _TEXTS: dict[str, dict[str, str]] = {
         "overlap": "{room}: {profiles} har överlappande dagar",
         "helper": "{room}: rummet saknar ett eget schema",
     },
+    "da": {
+        "empty": "det har ingen rum",
+        "missing": "{room}: ingen profil {profile}",
+        "overlap": "{room}: {profiles} deler dage",
+        "helper": "{room}: rummet har ingen egen tidsplan",
+    },
 }
 
 

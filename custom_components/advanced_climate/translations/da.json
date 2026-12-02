@@ -1,0 +1,1360 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Heating Control",
+        "description": "Opret boligen. Rum tilføjes bagefter med \"Tilføj rum\"; alle andre indstillinger findes under integrationens indstillinger.",
+        "data": {
+          "temperature_unit": "Temperaturenhed",
+          "name": "Navn",
+          "persons": "Personer",
+          "nearby_zones": "Nærliggende zoner",
+          "home_rule": "Boligens tilstand er Hjemme, når"
+        },
+        "data_description": {
+          "temperature_unit": "Alle temperaturer for denne bolig indtastes og vises i denne enhed. Den kan ændres senere med Konfigurer igen; værdierne omregnes.",
+          "name": "Vises på enhederne og i kortet.",
+          "persons": "Personer, hvis placering afgør hjemme / i nærheden / langt væk. Lad feltet stå tomt, hvis tilstedeværelse ikke skal betyde noget: boligens tilstand er så altid 'hjemme', og kun tidsplanen bestemmer.",
+          "nearby_zones": "Zoner, hvor boligens tilstand er 'i nærheden' (eco), f.eks. din by. Uden for hjemmet og alle zoner = 'langt væk' (ude). Lad feltet stå tomt, hvis du kun ønsker hjemme / langt væk.",
+          "home_rule": "'Mindst én' passer til de fleste hjem. 'Alle' sænker varmen, så snart én person tager afsted."
+        }
+      },
+      "reconfigure": {
+        "title": "Temperaturenhed",
+        "description": "Alle temperaturer i denne bolig (indstillinger, niveauer, kort) vises i denne enhed. Værdierne omregnes, intet skal indtastes igen.",
+        "data": {
+          "temperature_unit": "Temperaturenhed"
+        },
+        "data_description": {
+          "temperature_unit": "Alle temperaturer for denne bolig indtastes og vises i denne enhed. Den kan ændres senere med Konfigurer igen; værdierne omregnes."
+        }
+      },
+      "heating": {
+        "title": "Opvarmning af hele boligen",
+        "data": {
+          "source": "Opvarmes af"
+        },
+        "description": "Den ene termostat (eller det relæ), der opvarmer hele boligen. Den bliver zonen {zone} og fungerer med alle boligens indstillinger. Hvis rummene opvarmes separat (radiatortermostater, elradiatorer, klimaanlæg), skal du vælge \"Hvert rum opvarmes separat\" og tilføje hvert rum med \"Tilføj rum\".",
+        "data_description": {
+          "source": "Hvad der opvarmer hele boligen: en Generic Thermostat, en anden termostat (Nest, Tado, Hive…) eller et relæ, der starter fyret. 'Hvert rum opvarmes separat', når ingen enkelt enhed opvarmer hele hjemmet: radiatortermostater eller ventiler på radiatorerne, elradiatorer, klimaanlæg, gulvvarmezoner; hvert rum tilføjes derefter med sin egen enhed, og med radiatortermostater vælges fyrrelæet (eller den termostat, der starter fyret) som varmekilde."
+        }
+      },
+      "heating_devices": {
+        "title": "Enheder",
+        "data": {
+          "climates": "Termostater",
+          "switches": "Kontakter (relæer)",
+          "command_mode": "Kommando",
+          "trv_boost": "Opvarm efter rumsensorerne"
+        },
+        "data_description": {
+          "climates": "Den termostat, der styrer fyret, f.eks. Generic Thermostat-entiteten (climate.climate).",
+          "switches": "Kun når et relæ opvarmer boligen direkte uden termostat.",
+          "command_mode": "Kun til andre termostater end Generic Thermostat. Se rumindstillingerne for forskellen.",
+          "trv_boost": "Mens boligen beder om varme (ud fra sine temperatursensorer med hysterese), får termostaten eller radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de fortsætter med at varme, indtil boligen er varm; resten af tiden får de måltemperaturen. Nyttigt, når enheden måler det forkerte sted (en termostat i gangen, en radiatortermostat lige ved radiatoren). Kræver en temperatursensor. Kun med kommandoen Temperatur. Ikke det samme som 'Start og stop kilden efter dens temperatur': den indstilling er til en termostat, der kun starter fyret for rum med egne radiatortermostater (vælg i så fald 'Hvert rum opvarmes separat' og vælg termostaten som varmekilde)."
+        }
+      },
+      "heating_on_off": {
+        "title": "Tænd/sluk-styring",
+        "data": {
+          "temperature_sensors": "Temperatursensorer",
+          "hysteresis": "Hysterese",
+          "min_on_minutes": "Minimum tændt tid",
+          "min_off_minutes": "Minimum slukket tid",
+          "inertia_control": "Brug den indlærte træghed"
+        },
+        "description": "Integrationen tænder og slukker for varmen omkring måltemperaturen.",
+        "data_description": {
+          "temperature_sensors": "Sensorer i rummet, som bruges i stedet for termostatens sensor (mere nøjagtigt, når termostaten sidder tæt på en varmekilde). Lad feltet stå tomt for at bruge termostatens sensor; påkrævet for relæer, som ikke har nogen sensor.",
+          "hysteresis": "Opvarmningen starter under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi.",
+          "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
+          "min_off_minutes": "Minimum tid slukket mellem to starter.",
+          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termostat",
+        "data": {
+          "hysteresis": "Hysterese"
+        },
+        "description": "Termostaten holder temperaturen; integrationen sender kun niveauet eller temperaturen.",
+        "data_description": {
+          "hysteresis": "Denne termostat rapporterer ikke, hvornår den varmer (ingen hvac_action): den regnes som varmende fra så langt under sin indstillede temperatur til så langt over den, ligesom et relæ. Bruges til varmebehov, fyr, opvarmningstid, indlæring og som komfortgrænse for optimalt stop."
+        }
+      },
+      "heating_boost": {
+        "title": "Opvarmning efter rumsensorerne",
+        "description": "Mens boligen beder om varme, får termostaten (eller radiatortermostaterne) temperaturen nedenfor, og resten af tiden måltemperaturen. Boligen beder om varme fra måltemperaturen minus hysteresen til måltemperaturen plus hysteresen, målt af dens sensorer.",
+        "data": {
+          "temperature_sensors": "Temperatursensorer",
+          "trv_boost_temperature": "Temperatur under opvarmning",
+          "hysteresis": "Hysterese",
+          "inertia_control": "Brug den indlærte træghed"
+        },
+        "data_description": {
+          "temperature_sensors": "Sensorer i boligens rum: varmebehovet afgøres ud fra dem og ikke ud fra sensoren i termostaten eller radiatortermostaterne.",
+          "trv_boost_temperature": "Sendes til termostaten (eller radiatortermostaterne), mens boligen beder om varme, aldrig under måltemperaturen og aldrig over boligens eller enhedens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
+          "hysteresis": "Boligen beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af dens sensorer.",
+          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af hysteresebåndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
+        }
+      }
+    },
+    "error": {
+      "no_devices": "Vælg mindst én enhed.",
+      "sensor_required": "Relæer kræver en temperatursensor i rummet.",
+      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum.",
+      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum.",
+      "entity_is_gt_heater": "{entity} er relæet for en Generic Thermostat, der bruges af {owner}. Den kan ikke også styres her.",
+      "room_sensor_is_outdoor": "{entity} er udendørssensoren for {owner}. Vælg en sensor i rummet.",
+      "boost_sensor_required": "Opvarmning efter rumsensorerne kræver en temperatursensor.",
+      "boost_temperature_only": "Opvarmning efter rumsensorerne fungerer kun med kommandoen Temperatur.",
+      "entity_is_circuit": "{entity} er et kredsløbsrelæ for {owner}. Den kan ikke samtidig være en enhed i et rum eller et andet kredsløb."
+    },
+    "abort": {
+      "reconfigure_successful": "Gemt."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Indstillinger for Smart Heating Control",
+        "menu_options": {
+          "heating": "Opvarmning af hele boligen",
+          "presence": "Tilstedeværelse",
+          "calendar": "Arbejdsdage og kalender",
+          "weather": "Vejr og sæson",
+          "energy": "Energi",
+          "boiler": "Varmekilde og varmebehov",
+          "behavior": "Manuelle ændringer, ferie og grænser",
+          "alerts": "Advarsler",
+          "display": "Visning i panelet og på kortet"
+        }
+      },
+      "presence": {
+        "title": "Tilstedeværelse",
+        "data": {
+          "persons": "Personer",
+          "home_rule": "Boligens tilstand er Hjemme, når",
+          "nearby_zones": "Nærliggende zoner",
+          "nearby_geometric": "Brug koordinater til nærliggende zoner",
+          "departure_delay": "Forsinkelse ved afrejse",
+          "arrival_delay": "Forsinkelse ved ankomst",
+          "presence_sensors": "Tilstedeværelsessensorer",
+          "guest_expire_hours": "Gæstetilstand slukker efter",
+          "proximity_distance": "Proximity-afstandssensor",
+          "proximity_direction": "Proximity-retningssensor",
+          "travel_time": "Rejsetidssensorer"
+        },
+        "data_description": {
+          "persons": "Personer, hvis placering afgør hjemme / i nærheden / langt væk. Lad feltet stå tomt, hvis tilstedeværelse ikke skal betyde noget: boligens tilstand er så altid 'hjemme', og kun tidsplanen bestemmer.",
+          "home_rule": "'Mindst én' passer til de fleste hjem. 'Alle' sænker varmen, så snart én person tager afsted.",
+          "nearby_zones": "Zoner, hvor boligens tilstand er 'i nærheden' (eco), f.eks. din by. Uden for hjemmet og alle zoner = 'langt væk' (ude). Lad feltet stå tomt, hvis du kun ønsker hjemme / langt væk.",
+          "nearby_geometric": "Bruger GPS-koordinaterne: en person i en zone, der ligger inde i en nærliggende zone (f.eks. Kontor i byen), tæller som i nærheden. Slå fra, hvis personer ikke har GPS-placering.",
+          "departure_delay": "Hvor længe alle skal være væk, før varmen sænkes. Undgår reaktion på korte ture (indkøb, gåtur med hunden).",
+          "arrival_delay": "Normalt 0: varmen vender tilbage, så snart nogen er hjemme. Forhøj kun, hvis GPS nogle gange fejlagtigt rapporterer 'hjemme'.",
+          "presence_sensors": "Holder boligens tilstand på 'hjemme', mens de er tændt (mmWave, bevægelse, en kontakt til personer uden telefon). Lad feltet stå tomt, hvis alle har appen.",
+          "guest_expire_hours": "Gæstetilstand holder boligens tilstand på 'hjemme'; den slukker af sig selv efter dette antal timer. 0 = kun manuelt.",
+          "proximity_distance": "Afstandssensor fra Proximity-integrationen til forvarmning på vej hjem (anbefales sammen med retningssensoren). Ved flere personer vælges den nærmeste afstandssensor. Lad feltet stå tomt uden Proximity.",
+          "proximity_direction": "Retningssensor fra Proximity (ved flere personer den nærmeste rejseretning). Kun retningen fortæller, om nogen er på vej hjem: det gælder også for rejsetiden.",
+          "travel_time": "Rejsetid hjem (Waze, Google Travel Time), én sensor pr. person: den korteste tur tæller (ikke for en person, der allerede er hjemme, ca. 0 minutter). Den fortæller kun, hvor tæt nogen er på, ikke om vedkommende er på vej hjem: en person, der opholder sig i nærheden, holder boligen varm. Proximity anbefales i stedet, fordi den kan se retningen."
+        }
+      },
+      "calendar": {
+        "title": "Arbejdsdage og kalender",
+        "data": {
+          "workday_sensor": "Arbejdsdagssensor",
+          "calendar": "Kalender",
+          "day_boundary": "Tidsplanens dag starter kl."
+        },
+        "data_description": {
+          "workday_sensor": "Sensor fra Workday-integrationen, så helligdage bruger weekendprofilen. Uden denne er man–fre arbejdsdage.",
+          "calendar": "Valgfri. En begivenhed med navnet på en profil (f.eks. home_office) eller et niveau (f.eks. away) aktiverer den, så længe begivenheden varer. Lad feltet stå tomt, hvis du ikke planlægger dage i en kalender.",
+          "day_boundary": "Lad stå på 00:00. Ændr kun ved natarbejde, så en nat hører til den foregående dag."
+        }
+      },
+      "weather": {
+        "title": "Vejr og sæson",
+        "data": {
+          "outdoor_sensor": "Udendørs temperatursensor",
+          "weather": "Vejrentitet",
+          "cutoff_enabled": "Sluk varmen, når det er varmt udenfor",
+          "forecast_enabled": "Brug vejrudsigten",
+          "season_mode": "Fyringssæson",
+          "compensation_enabled": "Udetemperaturkompensering",
+          "window_ignore_above": "Ignorer vinduer over"
+        },
+        "data_description": {
+          "outdoor_sensor": "Udendørstemperatur til afbrydelse, sæson og kompensering. Hvis feltet er tomt, bruges vejrentitetens temperatur.",
+          "weather": "Bruges til vejrudsigt, solindfald og som udendørstemperatur, når der ikke er nogen sensor.",
+          "cutoff_enabled": "Stopper opvarmningen, når det udendørs gennemsnit når afbrydelsestemperaturen. Kræver en udendørssensor eller en vejrentitet.",
+          "forecast_enabled": "Bruger gennemsnittet af vejrudsigten for de næste prognosetimer, aldrig en enkelt time. Varme slukket pga. udendørs gennemsnit: den kan køre igen, når gennemsnittet er på eller under afbrydelse minus hysterese. Varme kørende: den slukkes tidligere, når gennemsnittet når afbrydelsestemperaturen, og forbliver slukket, indtil gennemsnittet falder til afbrydelse minus hysterese. Kræver en vejrentitet med timeprognose og aktiveret afbrydelse.",
+          "season_mode": "'Altid', hvis du skifter sæson med Sommertilstand. 'Mellem datoer' eller 'Automatisk' for at stoppe opvarmningen automatisk uden for sæsonen. 'Automatisk' kræver en udendørssensor eller en vejrentitet.",
+          "compensation_enabled": "Hæver måltemperaturen en smule, når det er meget koldt udenfor (væggene er koldere). Kræver en udendørssensor eller en vejrentitet. Lad være slået fra, hvis rummene holder temperaturen fint.",
+          "window_ignore_above": "Åbne vinduer sænker ikke varmen, når det er så varmt udenfor. Kræver en udendørssensor eller en vejrentitet. Lad feltet stå tomt for altid at reagere."
+        }
+      },
+      "energy": {
+        "title": "Energi",
+        "data": {
+          "price_sensor": "Elprissensor",
+          "pv_sensor": "Solcelleoverskudssensor"
+        },
+        "data_description": {
+          "price_sensor": "Elprissensor (dynamisk tarif). Lad feltet stå tomt ved fast pris.",
+          "pv_sensor": "Effekt eksporteret til elnettet (W). Kun nyttig ved elvarme eller varmepumpe."
+        }
+      },
+      "boiler": {
+        "title": "Varmekilde og varmebehov",
+        "data": {
+          "boiler_entity": "Varmekilde",
+          "secondary_source": "Sekundær varmekilde"
+        },
+        "data_description": {
+          "boiler_entity": "Fyret (eller det relæ, der starter varmekilden), når rummene ikke selv kan starte den (radiatortermostater, zoneventiler). Integrationen starter den, når rum beder om varme, og indlæring og opvarmningstid tæller kun, mens den kører. Brug aldrig det relæ, som en Generic Thermostat allerede bruger. Med radiatortermostater og et fyr, der startes af en termostat uden for Home Assistant, er indlæringen ikke pålidelig: optimal start og stop anbefales ikke. Tomt: ingen varmekilde; næste trin kan stadig bruge kredsløbsrelæer (zoneventiler forbundet til fyret).",
+          "secondary_source": "Valgfri, kun sammen med en varmekilde ovenfor: en ekstra varmekilde (f.eks. en varmepumpe ved siden af fyret), der opvarmer de samme rum og kredsløb. Kun én af dem kører: mens den sekundære er i brug, forbliver den primære slukket. Du vælger hvilken i kortet eller med boligens Varmekilde-vælger (manuelt, via automatisering eller Automatisk efter et kriterium i næste trin). Hvis den valgte er utilgængelig, varmer den anden. Tomt (standard): én varmekilde."
+        },
+        "description": "Kun til boliger, hvor rummene ikke selv kan starte varmekilden (radiatortermostater eller zoneventiler): integrationen starter den, når rum beder om varme, og et rum varmer (for indlæring og opvarmningstid) kun, mens den kører.\n\n⚠️ Med radiatortermostater på alle radiatorer skal installationen kunne lede vandet igennem (et automatisk omløb/bypass, et fyr med indbygget bypass eller én radiator uden termostat): radiatortermostaterne lukker ved måltemperaturen, og varmekilden kan køre, indtil dens minimum tændt tid udløber."
+      },
+      "behavior": {
+        "title": "Manuelle ændringer, ferie og grænser",
+        "data": {
+          "override_mode": "Manuelle ændringer beholdes",
+          "override_scope": "Manuel ændring gælder for",
+          "vacation_preheat_hours": "Forvarm før feriens afslutning",
+          "auto_vacation_hours": "Automatisk ferie, når alle har været langt væk i",
+          "frost_temp": "Frostsikring",
+          "max_temp": "Maksimumtemperatur",
+          "reevaluation_minutes": "Periodisk kontrol hver"
+        },
+        "data_description": {
+          "override_mode": "Én regel for alle manuelle ændringer. 'Fast varighed' beholder den i det antal timer, der er angivet nedenfor. 'Indtil næste genvurdering' slutter, når tidsplan, tilstedeværelse, et vindue eller tilstanden ændres; den periodiske kontrol afslutter den ikke.",
+          "override_scope": "'Kun det rum' passer til de fleste hjem. 'Hele boligen' kopierer en manuel ændring til alle rum; brug kun dette, når hvert rum har sine egne ventiler.",
+          "vacation_preheat_hours": "Tidsplanen vender tilbage så mange timer før ferien slutter, så boligen er varm, når du kommer hjem.",
+          "auto_vacation_hours": "Slår automatisk ferie til, når alle har været langt væk så længe. 0 = kun manuelt.",
+          "frost_temp": "Bruges ved åbent vindue eller i tilstanden Fra. Rum med Generic Thermostat bruger i stedet dens minimumstemperatur.",
+          "max_temp": "Intet niveau, ingen justering eller manuel ændring fra integrationen går over denne værdi.",
+          "reevaluation_minutes": "Sikkerhedstjek, der sender beslutningen igen, hvis en enhed har mistet den. Ændringer anvendes dog øjeblikkeligt; 5–15 minutter er passende."
+        }
+      },
+      "alerts": {
+        "title": "Advarsler",
+        "data": {
+          "notify_critical": "Vigtige advarsler til",
+          "notify_warning": "Advarsler til",
+          "notify_info": "Information til",
+          "notify_resolved": "Giv besked, når en advarsel ophører",
+          "quiet_start": "Stilletid fra",
+          "quiet_end": "Stilletid til",
+          "pause_remind_hours": "Påmind, når pausen varer længere end",
+          "alert_window_minutes": "Advar, når et vindue er åbent længere end",
+          "alert_unavailable_minutes": "Advar, når en enhed er utilgængelig længere end",
+          "alert_silent_hours": "Advar, når en temperatursensor intet sender i",
+          "alert_no_effect_hours": "Advar, når opvarmning ingen effekt har i",
+          "battery_threshold": "Lavt batteri under",
+          "verify_commands": "Bekræft kommandoer",
+          "room_diff_alert": "Advar, når et rum forbliver koldere end"
+        },
+        "data_description": {
+          "notify_critical": "Ingen varme: varmekilden eller en termostat er utilgængelig. Sendes med det samme, også i stilletiden. Vælg telefoner (notify.mobile_app_...) eller andre notify-tjenester. Til e-mail skrives adresserne efter tjenesten, f.eks. notify.me_gmail_com: ana@example.com, ion@example.com (Google Mail kræver dem). Lad feltet stå tomt for notifikationer i Home Assistant.",
+          "notify_warning": "Noget at se på: et åbent vindue, lavt batteri, en defekt sensor, frostsikring i et rum, en glemt pause, et rum der er koldere end de andre, en indstilling der ikke virker. E-mail: adresserne efter tjenesten som ovenfor. Lad feltet stå tomt for notifikationer i Home Assistant.",
+          "notify_info": "Hvad boligen gjorde af sig selv: fyringssæsonen startede eller sluttede, en planlagt ferie startede, boligen varmer op til din hjemkomst, automatisk ferie startede eller sluttede, gæstetilstand sluttede af sig selv. Lad feltet stå tomt for ikke at få besked.",
+          "notify_resolved": "En besked, når en enhed virker igen, et vindue er lukket eller et batteri er udskiftet (kun for advarsler sendt til modtagerne ovenfor). På en telefon erstatter den advarslen.",
+          "quiet_start": "Fra dette tidspunkt sendes kun vigtige advarsler; de øvrige venter, til stilletiden slutter, og sendes kun, hvis de stadig gælder. Lad begge felter stå tomme for ingen stilletid.",
+          "quiet_end": "Slut på stilletiden (kan være næste morgen).",
+          "pause_remind_hours": "En advarsel, når varmen forbliver sat på pause så længe, og derefter én gang om dagen (en glemt pause betyder en kold bolig). 0 = aldrig.",
+          "alert_window_minutes": "Advar, når et vindue står åbent så længe, mens der er behov for varme.",
+          "alert_unavailable_minutes": "Advar, når en termostat eller sensor er utilgængelig så længe.",
+          "alert_silent_hours": "Advar, når en rumtemperatursensor forbliver tilgængelig, men ikke har sendt nogen værdi (heller ikke den samme) så længe: et fladt batteri eller tabt signal fastholder ofte den sidste værdi. En tavs sensor i rummet udelades, indtil den rapporterer igen, ligesom en utilgængelig sensor (de andre sensorer bruges, ellers termostaten, ellers eco). 0 = fra. Forhøj værdien for sensorer, der kun rapporterer ved temperaturændring, og for template- eller gruppesensorer (et gennemsnit), som kun skriver en værdi, når en af sensorerne ændrer sig.",
+          "alert_no_effect_hours": "Advar, når et rum varmer så længe, ligger tydeligt under måltemperaturen, og temperaturen stiger langt mindre end den indlærte model forventer: en fastklemt ventil, en varmekilde der ikke starter, et åbent vindue uden sensor. Først når rummet har indlært sin model (langsom gulvvarme kunne ellers ikke skelnes fra en fastklemt ventil). 0 = fra.",
+          "battery_threshold": "Advar, når batteriet i en rumenhed (radiatortermostat, sensor) falder under denne værdi.",
+          "verify_commands": "Kontrollerer efter 2 minutter, at enheden har accepteret kommandoen, prøver én gang til og advarer derefter. Slå kun fra, hvis en enhed rapporterer sin tilstand langsomt.",
+          "room_diff_alert": "Advar, når ét rum forbliver så meget under sin måltemperatur, mens andre er varme (fastklemt ventil, åbent vindue). 0 = fra; kun nyttigt ved flere rum."
+        }
+      },
+      "heating": {
+        "title": "Opvarmning af hele boligen",
+        "data": {
+          "source": "Opvarmes af"
+        },
+        "description": "Den ene termostat (eller det relæ), der opvarmer hele boligen. Den bliver zonen {zone} og fungerer med alle boligens indstillinger. Hvis rummene opvarmes separat (radiatortermostater, elradiatorer, klimaanlæg), skal du vælge 'Hvert rum opvarmes separat' og tilføje hvert rum med 'Tilføj rum'.",
+        "data_description": {
+          "source": "Hvad der opvarmer hele boligen: en Generic Thermostat, en anden termostat (Nest, Tado, Hive…) eller et relæ, der starter fyret. 'Hvert rum opvarmes separat', når ingen enkelt enhed opvarmer hele hjemmet: radiatortermostater eller ventiler på radiatorerne, elradiatorer, klimaanlæg, gulvvarmezoner; hvert rum tilføjes derefter med sin egen enhed, og med radiatortermostater vælges fyrrelæet (eller den termostat, der starter fyret) som varmekilde."
+        }
+      },
+      "heating_devices": {
+        "title": "Enheder",
+        "data": {
+          "climates": "Termostater",
+          "switches": "Kontakter (relæer)",
+          "command_mode": "Kommando",
+          "trv_boost": "Opvarm efter rumsensorerne"
+        },
+        "data_description": {
+          "climates": "Den termostat, der styrer fyret, f.eks. Generic Thermostat-entiteten (climate.climate).",
+          "switches": "Kun når et relæ opvarmer boligen direkte uden termostat.",
+          "command_mode": "Kun til andre termostater end Generic Thermostat. Se rumindstillingerne for forskellen.",
+          "trv_boost": "Mens boligen beder om varme (ud fra sine temperatursensorer med hysterese), får termostaten eller radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de fortsætter med at varme, indtil boligen er varm; resten af tiden får de måltemperaturen. Nyttigt, når enheden måler det forkerte sted (en termostat i gangen, en radiatortermostat lige ved radiatoren). Kræver en temperatursensor. Kun med kommandoen Temperatur. Ikke det samme som 'Start og stop kilden efter dens temperatur': den indstilling er til en termostat, der kun starter fyret for rum med egne radiatortermostater (vælg i så fald 'Hvert rum opvarmes separat' og vælg termostaten som varmekilde)."
+        }
+      },
+      "heating_on_off": {
+        "title": "Tænd/sluk-styring",
+        "data": {
+          "temperature_sensors": "Temperatursensorer",
+          "hysteresis": "Hysterese",
+          "min_on_minutes": "Minimum tændt tid",
+          "min_off_minutes": "Minimum slukket tid",
+          "inertia_control": "Brug den indlærte træghed"
+        },
+        "description": "Integrationen tænder og slukker for varmen omkring måltemperaturen.",
+        "data_description": {
+          "temperature_sensors": "Sensorer i rummet, som bruges i stedet for termostatens sensor (mere nøjagtigt, når termostaten sidder tæt på en varmekilde). Lad feltet stå tomt for at bruge termostatens sensor; påkrævet for relæer, som ikke har nogen sensor.",
+          "hysteresis": "Opvarmningen starter under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi.",
+          "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
+          "min_off_minutes": "Minimum tid slukket mellem to starter.",
+          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termostat",
+        "data": {
+          "hysteresis": "Hysterese"
+        },
+        "description": "Termostaten holder temperaturen; integrationen sender kun niveauet eller temperaturen.",
+        "data_description": {
+          "hysteresis": "Denne termostat rapporterer ikke, hvornår den varmer (ingen hvac_action): den regnes som varmende fra så langt under sin indstillede temperatur til så langt over den, ligesom et relæ. Bruges til varmebehov, fyr, opvarmningstid, indlæring og som komfortgrænse for optimalt stop."
+        }
+      },
+      "presence_details": {
+        "title": "Forvarmning på vej hjem",
+        "data": {
+          "arrival_distance": "Forvarm under afstand",
+          "arrival_minutes": "Forvarm under rejsetid"
+        },
+        "data_description": {
+          "arrival_distance": "Forvarmning starter, når nogen er tættere på end dette (med afstandssensoren).",
+          "arrival_minutes": "Forvarmning starter, når nogen er tættere på end dette antal minutter (med rejsetidssensoren)."
+        }
+      },
+      "weather_details": {
+        "title": "Vejr- og sæsonværdier",
+        "data": {
+          "cutoff_temp": "Udendørs afbrydelsestemperatur",
+          "cutoff_hysteresis": "Afbrydelseshysterese",
+          "cutoff_avg_hours": "Gennemsnit over",
+          "forecast_hours": "Prognosetimer",
+          "season_start": "Sæsonstart (MM-DD)",
+          "season_end": "Sæsonslut (MM-DD)",
+          "season_days": "Automatisk sæson: sammenhængende dage",
+          "season_temp": "Grænseværdi for automatisk sæson",
+          "compensation_below": "Kompenser under",
+          "compensation_offset": "Kompensering"
+        },
+        "data_description": {
+          "cutoff_temp": "Opvarmningen stopper ved eller over denne gennemsnitlige udendørstemperatur.",
+          "cutoff_hysteresis": "Opvarmningen starter først igen ved eller under afbrydelse minus denne værdi, så den ikke slår til og fra omkring grænsen. Prognosegennemsnittet bruger samme grænse.",
+          "cutoff_avg_hours": "Afbrydelsen bruger gennemsnittet af de seneste timer, så en solrig eftermiddag ikke stopper opvarmningen.",
+          "forecast_hours": "Antal prognosetimer i gennemsnittet (hver værdi for sin time, den målte værdi indtil næste prognosetime). Flere timer slukker varmen tidligere før en varm periode.",
+          "season_start": "Sæsonens første dag: måned og dag, f.eks. 10-15.",
+          "season_end": "Sæsonens sidste dag: måned og dag, f.eks. 04-15.",
+          "season_days": "Dage i træk under (eller over) grænseværdien, før sæsonen starter (eller slutter).",
+          "season_temp": "Daglig gennemsnitlig udendørstemperatur, der starter eller slutter sæsonen.",
+          "compensation_below": "Udendørstemperatur, hvorunder kompenseringen lægges til.",
+          "compensation_offset": "Grader, der lægges til måltemperaturen (f.eks. 0.5)."
+        }
+      },
+      "energy_details": {
+        "title": "Energigrænser",
+        "data": {
+          "price_high": "Høj pris fra",
+          "price_high_offset": "Justering ved høj pris",
+          "price_low": "Lav pris op til",
+          "price_low_offset": "Justering ved lav pris",
+          "pv_threshold": "Overskud fra",
+          "pv_offset": "Justering ved overskud"
+        },
+        "data_description": {
+          "price_high": "Ved eller over denne pris anvendes justeringen for høj pris.",
+          "price_high_offset": "Normalt negativ, f.eks. -1°, mens energien er dyr.",
+          "price_low": "Ved eller under denne pris anvendes justeringen for lav pris.",
+          "price_low_offset": "Normalt positiv, f.eks. +1°, mens energien er billig (elvarme, varmepumpe).",
+          "pv_threshold": "Overskud, hvorfra justeringen anvendes.",
+          "pv_offset": "Grader, der lægges til, mens der er overskud (f.eks. +1)."
+        }
+      },
+      "boiler_details": {
+        "title": "Varmekilde",
+        "data": {
+          "boiler_min_rooms": "Rum påkrævet for at starte varmekilden",
+          "boiler_min_on": "Varmekildens minimum tændt tid",
+          "boiler_min_off": "Varmekildens minimum slukket tid",
+          "keep_last_open": "Hold sidste radiatortermostat åben",
+          "circuits": "Kredsløbsrelæer",
+          "boiler_boost": "Start og stop kilden efter dens temperatur",
+          "boiler_idle_temp": "Varmekildens hviletemperatur",
+          "source_criterion": "Automatisk valg af kilde"
+        },
+        "data_description": {
+          "boiler_min_rooms": "Hvor mange rum der skal bede om varme for at starte den. 1 = ethvert rum. Sekundære rum ('Kan starte boligens varmekilde' slået fra) tæller ikke med.",
+          "boiler_min_on": "Minimum driftstid mod korte cykler. 0 (standard) = varmekilden stopper, så snart intet rum beder om varme. En længere tid kræver et omløb/bypass eller en radiator uden termostat.",
+          "boiler_min_off": "Minimum pause mellem starter.",
+          "keep_last_open": "Når intet rum længere beder om varme, forbliver radiatortermostaterne i det sidste rum, der bad om varme, åbne (de får rummets maksimumtemperatur eller forbliver tændt), så overskudsvarmen i varmekilden og rørene kan cirkulere som ved et bypass, og ventilen ikke bevæger sig igen om natten. Indtil et andet rum beder om varme, en stærkere regel overtager rummet (vindue, manuel ændring, pause, tilstand, varmt udenfor) eller rummet selv har brug for varme. Rummet beder ikke om varme imens, men kan blive varmere end måltemperaturen, og indlæringen springer denne tid over. Fra som standard.",
+          "circuits": "Kun ved flere varmekredsløb på fyret (f.eks. gulvvarme og radiatorer), hver med egen pumpe eller zoneventilrelæ. Et rum på varmekilden vælger derefter sit kredsløb (i sine indstillinger): når det beder om varme, tændes kredsløbsrelæet først og derefter fyret; når intet rum har brug for varme, stopper fyret først og derefter kredsløbsrelæet. Fyret startes ikke for et rum, hvis kredsløb er slukket. Tomt (standard): ingen kredsløb, intet ændres.",
+          "boiler_boost": "En termostat som varmekilde (f.eks. Hive, Nest, Tado, en Generic Thermostat) starter kun fyret ud fra sin egen måltemperatur og sensor. Til (standard): den forbliver i varmetilstand; for at starte får den boligens maksimumtemperatur, og for at stoppe får den hviletemperaturen (som standard boligens frostsikringstemperatur) (den frostsikrer så stadig, hvis Home Assistant stopper). Dens egen manuelt indstillede måltemperatur overtages igen. Fra: kun dens tilstand skiftes (heat / off). En termostat uden måltemperatur skiftes altid via sin tilstand. Ikke det samme som 'Opvarm efter rumsensorerne' i zonen for hele boligen: den er til en termostat, der selv opvarmer hele hjemmet.",
+          "boiler_idle_temp": "Kun med 'Start og stop kilden efter dens temperatur': hvad termostaten får, mens intet rum beder om varme. Tomt (standard): boligens frostsikringstemperatur, så fyret forbliver slukket. En højere værdi (f.eks. 17.5 °C) lader termostaten holde sit eget område på den temperatur ud fra sin egen sensor: nyttigt, når den også opvarmer radiatorer uden termostater. Skal være under boligens maksimumtemperatur.",
+          "source_criterion": "Hvad der vælger den sekundære kilde i Automatisk: Solcelleoverskud (solcellesensoren er over sin grænse under Energi), Koldt udenfor (under en temperatur i næste trin), Billig strøm (prisen er på eller under sin lave grænse under Energi), Din egen entitet (en tænd/sluk-entitet, du vælger: tændt = sekundær kilde). Kun det, boligen har opsat, vises. Ingen (standard): ingen Automatisk, kilden vælges manuelt eller via automatisering. Ved solcelleoverskud skal du bruge panelernes produktion eller et overskud, der inkluderer varmepumpen: en eksportsensor falder, så snart varmepumpen starter, og kilderne ville skifte frem og tilbage."
+        }
+      },
+      "boiler_circuits": {
+        "title": "Varmekredsløb",
+        "data": {
+          "circuits": "Kredsløbsrelæer"
+        },
+        "data_description": {
+          "circuits": "Relæerne til zoneventilerne (eller pumperne) i varmekredsløbene, f.eks. ét pr. etage. Et rum vælger derefter sit kredsløb (i sine indstillinger): relæet tændes, mens et rum i kredsløbet beder om varme, og slukkes, så snart ingen gør. Tomt (standard): ingen kredsløb."
+        },
+        "description": "Uden varmekilde: til zoneventiler forbundet til fyret, som selv starter det, når de åbner (f.eks. én ventil pr. etage). Integrationen åbner ventilen for et kredsløb, mens et af dets rum beder om varme, og lukker den, når ingen gør; fyret følger ventilerne."
+      },
+      "behavior_details": {
+        "title": "Manuelle ændringer",
+        "data": {
+          "override_hours": "Fast varighed"
+        },
+        "data_description": {
+          "override_hours": "Hvor længe en manuel ændring beholdes."
+        }
+      },
+      "heating_boost": {
+        "title": "Opvarmning efter rumsensorerne",
+        "description": "Mens boligen beder om varme, får termostaten (eller radiatortermostaterne) temperaturen nedenfor, og resten af tiden måltemperaturen. Boligen beder om varme fra måltemperaturen minus hysteresen til måltemperaturen plus hysteresen, målt af dens sensorer.",
+        "data": {
+          "temperature_sensors": "Temperatursensorer",
+          "trv_boost_temperature": "Temperatur under opvarmning",
+          "hysteresis": "Hysterese",
+          "inertia_control": "Brug den indlærte træghed"
+        },
+        "data_description": {
+          "temperature_sensors": "Sensorer i boligens rum: varmebehovet afgøres ud fra dem og ikke ud fra sensoren i termostaten eller radiatortermostaterne.",
+          "trv_boost_temperature": "Sendes til termostaten (eller radiatortermostaterne), mens boligen beder om varme, aldrig under måltemperaturen og aldrig over boligens eller enhedens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
+          "hysteresis": "Boligen beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af dens sensorer.",
+          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af hysteresebåndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
+        }
+      },
+      "boiler_source": {
+        "title": "Automatisk valg af kilde",
+        "description": "Kilden skifter først, når kriteriet har været ændret i hele skiftetiden.",
+        "data": {
+          "source_criterion_entity": "Kriterieentitet",
+          "source_cold_below": "Sekundær kilde under",
+          "source_switch_minutes": "Skiftetid"
+        },
+        "data_description": {
+          "source_criterion_entity": "Tændt: den sekundære kilde varmer; slukket: den primære. For eksempel en template binary sensor eller en input boolean.",
+          "source_cold_below": "Udendørstemperatur, hvorunder den sekundære kilde varmer (f.eks. fyret, når varmepumpen er den primære kilde og ikke længere kan følge med).",
+          "source_switch_minutes": "Hvor længe kriteriet skal forblive ændret, før kilden skifter (standard 15 min), så en sky eller en kort prisændring ikke får kilderne til at skifte frem og tilbage. 0 = med det samme. En manuelt valgt kilde skifter med det samme."
+        }
+      },
+      "display": {
+        "title": "Visning i panelet og på kortet",
+        "data": {
+          "shown_modes": "Viste tilstandsknapper",
+          "show_people": "Personer",
+          "show_house_values": "Husets værdier",
+          "shown_buttons": "Viste knapper"
+        },
+        "data_description": {
+          "shown_modes": "Auto vises altid, og det gør den aktive tilstand også, selv når den ikke er markeret. Tilstandsentiteten beholder alle tilstande til automatiseringer.",
+          "show_people": "Billederne af personerne ved siden af tilstedeværelsen.",
+          "show_house_values": "Udendørs, sæson, varmebehov og varmetid.",
+          "shown_buttons": "En knap, der er slået til (pause, gæster, en planlagt ferie), vises, selv når den ikke er markeret, så den kan ses og stoppes."
+        }
+      }
+    },
+    "error": {
+      "invalid_month_day": "Brug formatet MM-DD, f.eks. 10-15.",
+      "no_devices": "Vælg mindst én enhed.",
+      "sensor_required": "Relæer kræver en temperatursensor i rummet.",
+      "outdoor_required": "Kræver en udendørs temperatursensor eller en vejrentitet (ovenfor).",
+      "weather_required": "Vejrudsigten kræver en vejrentitet (ovenfor).",
+      "cutoff_required": "Vejrudsigten fungerer sammen med afbrydelsen: slå 'Sluk varmen, når det er varmt udenfor' til.",
+      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum.",
+      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum.",
+      "entity_is_gt_heater": "{entity} er relæet for en Generic Thermostat, der bruges af {owner}. Den kan ikke også styres her.",
+      "outdoor_is_room_sensor": "{entity} er en temperatursensor for {owner}. Udendørssensoren skal være en anden sensor.",
+      "room_sensor_is_outdoor": "{entity} er udendørssensoren for {owner}. Vælg en sensor i rummet.",
+      "boost_sensor_required": "Opvarmning efter rumsensorerne kræver en temperatursensor.",
+      "boost_temperature_only": "Opvarmning efter rumsensorerne fungerer kun med kommandoen Temperatur.",
+      "invalid_recipient": "“{recipient}” kan ikke bruges: skriv en notify-tjeneste (notify.navn), eventuelt efterfulgt af e-mailadresser, f.eks. notify.me_gmail_com: ana@example.com, ion@example.com.",
+      "idle_not_below_max": "Hviletemperaturen skal være under boligens maksimumtemperatur.",
+      "entity_is_circuit": "{entity} er et kredsløbsrelæ for {owner}. Den kan ikke samtidig være en enhed i et rum eller et andet kredsløb.",
+      "circuit_is_source": "Varmekilden kan ikke samtidig være et kredsløbsrelæ.",
+      "secondary_without_primary": "Den sekundære kilde kræver en varmekilde.",
+      "secondary_is_primary": "Den sekundære kilde skal være en anden enhed end varmekilden.",
+      "criterion_is_source": "Kriteriet kan ikke være en af varmekilderne."
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Rum",
+      "initiate_flow": {
+        "user": "Tilføj rum",
+        "reconfigure": "Konfigurer rum igen"
+      },
+      "step": {
+        "basics": {
+          "title": "Rum",
+          "data": {
+            "name": "Navn",
+            "area": "Område",
+            "source": "Opvarmes af"
+          },
+          "data_description": {
+            "name": "Vises på enhederne og i kortet.",
+            "area": "Valgfri; knytter rummet til et område i Home Assistant.",
+            "source": "Generic Thermostat: beholder sine egne forudindstillinger og temperaturer, integrationen vælger dem kun. Andre termostater / radiatortermostater: angiv kommandoen i næste trin. Relæ: integrationen tænder og slukker det selv."
+          }
+        },
+        "devices": {
+          "title": "Enheder",
+          "data": {
+            "climates": "Termostater",
+            "switches": "Kontakter (relæer)",
+            "command_mode": "Kommando",
+            "trv_boost": "Opvarm efter rumsensoren",
+            "use_house_source": "Opvarmes fra boligens varmekilde"
+          },
+          "data_description": {
+            "climates": "Termostaterne i dette rum. Flere termostater i ét rum får alle den samme kommando.",
+            "switches": "De relæer, der opvarmer dette rum. Tom, med Opvarmes fra boligens varmekilde slået til: almindelige radiatorer uden ventiler, som varmer, når fyret kører; rummet starter fyret ud fra sin temperatursensor.",
+            "command_mode": "Temperatur: integrationen sender temperaturen for hvert niveau (de fleste radiatortermostater); en radiatortermostat i auto (egen tidsplan) sættes i varmetilstand. Forudindstilling: hvert niveau bruger en forudindstilling på termostaten med termostatens temperatur. Tænd / sluk: termostaten tændes og slukkes kun, integrationen holder temperaturen.",
+            "trv_boost": "Mens rummet beder om varme, får radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de forbliver åbne, indtil rummet er varmt; resten af tiden får de måltemperaturen. Varmebehovet kommer derefter fra rumsensoren med hysterese. Kræver en temperatursensor i rummet. Kun med kommandoen Temperatur.",
+            "use_house_source": "Til: rummets varme kommer fra boligens varmekilde (radiatorer på fyret): det starter fyret, når det beder om varme (medmindre det gøres til et sekundært rum i næste trin), og det varmer kun, mens fyret kører. Fra: rummet har sin egen varmekilde (elradiator, varmepumpe, klimaanlæg): det starter ikke fyret og varmer, mens dets egen enhed kører."
+          }
+        },
+        "house_source": {
+          "title": "Boligens varmekilde",
+          "data": {
+            "starts_house_source": "Kan starte boligens varmekilde",
+            "circuit": "Kredsløb",
+            "top_up": "Eftervarm, mens fyret kører"
+          },
+          "data_description": {
+            "starts_house_source": "Til (standard): når dette rum beder om varme, starter det boligens varmekilde (fyret) ligesom alle andre rum. Fra: et sekundært rum. Det starter aldrig fyret for sig selv; dets radiatortermostater, ventiler eller relæer åbner stadig, når det er under måltemperaturen, så det kun tager varme, mens fyret kører for et andet rum. Godt til rum, der ikke må blive kolde, men ikke behøver at være varme på et bestemt tidspunkt: udestuer, gæsteværelse, gang, depotrum. På en mild dag kører fyret måske kun lidt, så rummet kan forblive under måltemperaturen i timevis. Frostsikring starter stadig fyret for det af sikkerhedshensyn. Det tæller ikke med i 'Rum påkrævet for at starte varmekilden'.",
+            "circuit": "Dette rums varmekredsløb (dets pumpe- eller zoneventilrelæ) blandt boligens kredsløb. Relæet tændes før fyret, når rummet beder om varme, og slukkes, efter fyret stopper, når intet rum i kredsløbet har brug for varme. Tomt: rummet har intet kredsløb.",
+            "top_up": "Fra (standard). Til: mens fyret kører for andre rum, og dette rum er en smule under sin måltemperatur (inden for sin hysterese, 0.3 °C som standard, så det endnu ikke beder om varme), åbner dets radiatortermostater eller relæ, og det varmer op til måltemperaturen. Det ville snart bede om varme og starte fyret igen: på denne måde starter fyret sjældnere. Det starter aldrig fyret og holder det ikke i gang, tæller ikke med i påkrævede rum og varmer med et kredsløb kun, mens det kredsløb allerede er åbent. Ikke under en manuel ændring, ved åbent vindue, på pause eller under optimalt stop. For et sekundært rum, der ikke starter fyret, opfanger det varmen, mens fyret kører for andre rum, så det ikke forbliver under måltemperaturen indtil næste start."
+          }
+        },
+        "room_circuit": {
+          "title": "Varmekredsløb",
+          "data": {
+            "circuit": "Kredsløb"
+          },
+          "data_description": {
+            "circuit": "Dette rums varmekredsløb (dets zoneventil- eller pumperelæ) blandt boligens kredsløb. Relæet tændes, mens rummet beder om varme, og slukkes, når intet rum i kredsløbet gør. Tomt: rummet har intet kredsløb."
+          }
+        },
+        "control_on_off": {
+          "title": "Tænd/sluk-styring",
+          "description": "Integrationen tænder og slukker for varmen omkring måltemperaturen.",
+          "data": {
+            "hysteresis": "Hysterese",
+            "min_on_minutes": "Minimum tændt tid",
+            "min_off_minutes": "Minimum slukket tid",
+            "inertia_control": "Brug den indlærte træghed"
+          },
+          "data_description": {
+            "hysteresis": "Opvarmningen starter under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi.",
+            "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
+            "min_off_minutes": "Minimum tid slukket mellem to starter.",
+            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør."
+          }
+        },
+        "control_thermostat": {
+          "title": "Termostat",
+          "description": "Termostaten holder temperaturen; integrationen sender kun niveauet eller temperaturen.",
+          "data": {
+            "hysteresis": "Hysterese"
+          },
+          "data_description": {
+            "hysteresis": "Denne termostat rapporterer ikke, hvornår den varmer (ingen hvac_action): den regnes som varmende fra så langt under sin indstillede temperatur til så langt over den, ligesom et relæ. Bruges til varmebehov, fyr, opvarmningstid, indlæring og som komfortgrænse for optimalt stop."
+          }
+        },
+        "levels": {
+          "title": "Niveauer",
+          "data": {
+            "nearby_mode": "Når ingen er hjemme, men nogen er i nærheden",
+            "nearby_not_above_schedule": "Ikke over tidsplanen",
+            "name_home": "Navn på niveauet 'home'",
+            "name_sleep": "Navn på niveauet 'sleep'",
+            "name_eco": "Navn på niveauet 'eco'",
+            "name_away": "Navn på niveauet 'away'",
+            "name_comfort": "Navn på niveauet 'comfort'",
+            "name_activity": "Navn på niveauet 'activity'",
+            "device_home": "Termostatforudindstilling for 'home'",
+            "device_sleep": "Termostatforudindstilling for 'sleep'",
+            "device_eco": "Termostatforudindstilling for 'eco'",
+            "device_away": "Termostatforudindstilling for 'away'",
+            "device_comfort": "Termostatforudindstilling for 'comfort'",
+            "device_activity": "Termostatforudindstilling for 'activity'",
+            "temp_home": "Temperatur for 'home'",
+            "temp_sleep": "Temperatur for 'sleep'",
+            "temp_eco": "Temperatur for 'eco'",
+            "temp_away": "Temperatur for 'away'",
+            "temp_comfort": "Temperatur for 'comfort'",
+            "temp_activity": "Temperatur for 'activity'"
+          },
+          "description": "Niveauerne har faste roller: hjemme, søvn, eco (i nærheden), ude (langt væk / ferie), komfort og aktivitet.",
+          "data_description": {
+            "nearby_mode": "Eco-forudindstilling: bruger eco-niveauet. Fast temperatur: temperaturen vælges på næste side (med Generic Thermostat bliver forudindstillingen ingen).",
+            "nearby_not_above_schedule": "Markeret: når tidsplanen er lavere end niveauet eller temperaturen for 'i nærheden', gælder den laveste værdi (at være i byen om natten varmer ikke mere end at være hjemme). Ikke markeret: niveauet eller temperaturen for 'i nærheden' gælder.",
+            "name_home": "Hvad dette niveau kaldes i tidsplanen og i kortet. Behold standardnavnet, hvis du ikke har brug for et andet.",
+            "name_sleep": "Hvad dette niveau kaldes i tidsplanen og i kortet. Behold standardnavnet, hvis du ikke har brug for et andet.",
+            "name_eco": "Hvad dette niveau kaldes i tidsplanen og i kortet. Behold standardnavnet, hvis du ikke har brug for et andet.",
+            "name_away": "Hvad dette niveau kaldes i tidsplanen og i kortet. Behold standardnavnet, hvis du ikke har brug for et andet.",
+            "name_comfort": "Hvad dette niveau kaldes i tidsplanen og i kortet. Behold standardnavnet, hvis du ikke har brug for et andet.",
+            "name_activity": "Hvad dette niveau kaldes i tidsplanen og i kortet. Behold standardnavnet, hvis du ikke har brug for et andet.",
+            "device_home": "Termostatens forudindstilling, der bruges til dette niveau (fundne forudindstillinger: {presets}); termostaten holder sin temperatur. Lad feltet stå tomt, hvis termostaten ikke har en sådan forudindstilling: temperaturen for niveauet nedenfor sendes i stedet (den vises også, når termostaten ikke rapporterer forudindstillingens temperatur).",
+            "device_sleep": "Termostatens forudindstilling, der bruges til dette niveau (fundne forudindstillinger: {presets}); termostaten holder sin temperatur. Lad feltet stå tomt, hvis termostaten ikke har en sådan forudindstilling: temperaturen for niveauet nedenfor sendes i stedet (den vises også, når termostaten ikke rapporterer forudindstillingens temperatur).",
+            "device_eco": "Termostatens forudindstilling, der bruges til dette niveau (fundne forudindstillinger: {presets}); termostaten holder sin temperatur. Lad feltet stå tomt, hvis termostaten ikke har en sådan forudindstilling: temperaturen for niveauet nedenfor sendes i stedet (den vises også, når termostaten ikke rapporterer forudindstillingens temperatur).",
+            "device_away": "Termostatens forudindstilling, der bruges til dette niveau (fundne forudindstillinger: {presets}); termostaten holder sin temperatur. Lad feltet stå tomt, hvis termostaten ikke har en sådan forudindstilling: temperaturen for niveauet nedenfor sendes i stedet (den vises også, når termostaten ikke rapporterer forudindstillingens temperatur).",
+            "device_comfort": "Termostatens forudindstilling, der bruges til dette niveau (fundne forudindstillinger: {presets}); termostaten holder sin temperatur. Lad feltet stå tomt, hvis termostaten ikke har en sådan forudindstilling: temperaturen for niveauet nedenfor sendes i stedet (den vises også, når termostaten ikke rapporterer forudindstillingens temperatur).",
+            "device_activity": "Termostatens forudindstilling, der bruges til dette niveau (fundne forudindstillinger: {presets}); termostaten holder sin temperatur. Lad feltet stå tomt, hvis termostaten ikke har en sådan forudindstilling: temperaturen for niveauet nedenfor sendes i stedet (den vises også, når termostaten ikke rapporterer forudindstillingens temperatur).",
+            "temp_home": "Temperatur for dette niveau. Kan ændres senere fra kortet.",
+            "temp_sleep": "Temperatur for dette niveau. Kan ændres senere fra kortet.",
+            "temp_eco": "Temperatur for dette niveau. Kan ændres senere fra kortet.",
+            "temp_away": "Temperatur for dette niveau. Kan ændres senere fra kortet.",
+            "temp_comfort": "Temperatur for dette niveau. Kan ændres senere fra kortet.",
+            "temp_activity": "Temperatur for dette niveau. Kan ændres senere fra kortet."
+          }
+        },
+        "sensors": {
+          "title": "Sensorer",
+          "data": {
+            "temperature_sensors": "Temperatursensorer",
+            "calibration_mode": "Kalibrering af radiatortermostat",
+            "occupancy_sensors": "Tilstedeværelsessensorer",
+            "humidity_sensor": "Luftfugtighedssensor",
+            "room_users": "Bruges af"
+          },
+          "data_description": {
+            "temperature_sensors": "Sensorer i rummet, som bruges i stedet for termostatens sensor (mere nøjagtigt, når termostaten sidder tæt på en varmekilde). Lad feltet stå tomt for at bruge termostatens sensor; påkrævet for relæer, som ikke har nogen sensor.",
+            "calibration_mode": "Kræver en rumtemperatursensor ovenfor. Forskydning (offset): korrigerer radiatortermostatens sensor. Ekstern temperatur: skriver rumtemperaturen ind i radiatortermostaten (hvis den understøtter det). Ellers fra.",
+            "occupancy_sensors": "Bevægelses-/tilstedeværelsessensorer i rummet: når rummet har været tomt et stykke tid, skifter det til eco, selvom nogen er hjemme. Lad feltet stå tomt for rum, der kun skal følge tidsplanen.",
+            "humidity_sensor": "Kun til advarsel om skimmelrisiko: rummets luftfugtighed giver sammen med boligens udendørstemperatur luftfugtigheden ved den koldeste væg. Uden denne (eller uden udendørstemperatur) sendes ingen skimmeladvarsel.",
+            "room_users": "Personer (eller kontakter og hjælpere, der er slået til, mens rummet bruges), som rummet opvarmes for. Mens andre er hjemme, men ingen af disse, går rummet til ude (eco, når en af dem er i nærheden), med husets forsinkelser ved ankomst og afgang. Lad feltet være tomt for at opvarme det for alle, som resten af huset."
+          }
+        },
+        "sensors_gt": {
+          "title": "Sensorer",
+          "description": "En Generic Thermostat holder temperaturen ud fra sensoren i sin egen konfiguration, så integrationen bruger også denne. For at bruge en anden sensor skal du ændre den i indstillingerne for Generic Thermostat.",
+          "data": {
+            "occupancy_sensors": "Tilstedeværelsessensorer",
+            "humidity_sensor": "Luftfugtighedssensor",
+            "room_users": "Bruges af"
+          },
+          "data_description": {
+            "occupancy_sensors": "Bevægelses-/tilstedeværelsessensorer i rummet: når rummet har været tomt et stykke tid, skifter det til eco, selvom nogen er hjemme. Lad feltet stå tomt for rum, der kun skal følge tidsplanen.",
+            "humidity_sensor": "Kun til advarsel om skimmelrisiko: rummets luftfugtighed giver sammen med boligens udendørstemperatur luftfugtigheden ved den koldeste væg. Uden denne (eller uden udendørstemperatur) sendes ingen skimmeladvarsel.",
+            "room_users": "Personer (eller kontakter og hjælpere, der er slået til, mens rummet bruges), som rummet opvarmes for. Mens andre er hjemme, men ingen af disse, går rummet til ude (eco, når en af dem er i nærheden), med husets forsinkelser ved ankomst og afgang. Lad feltet være tomt for at opvarme det for alle, som resten af huset."
+          }
+        },
+        "windows": {
+          "title": "Vinduer og døre",
+          "data": {
+            "window_sensors": "Vinduessensorer",
+            "linked_window_sensors": "Vinduer i andre rum",
+            "window_drop_detect": "Registrer åbne vinduer ud fra temperaturen",
+            "other_heat": "Andre enheder, der opvarmer rummet"
+          },
+          "data_description": {
+            "window_sensors": "Vinduer og døre i dette rum. Lad feltet stå tomt, hvis der ingen er (registrering af temperaturfald nedenfor kan hjælpe).",
+            "linked_window_sensors": "Vinduer i andre rum, der også afkøler dette rum, f.eks. stuenes altandør til gangen.",
+            "window_drop_detect": "Behandler et hurtigt temperaturfald som et åbent vindue i 15 minutter. Nyttigt til rum uden vinduessensorer.",
+            "other_heat": "Enheder, du selv bruger til at opvarme dette rum, f.eks. en split-varmepumpe. Mens en af dem varmer (i varmetilstand; i auto kun mens den melder, at den varmer), varmer rummet ikke fra sine egne enheder, som ved et åbent vindue med frostsikring, og intet læres imens. SHC læser dem kun og styrer dem aldrig. Ikke en enhed i dette rum."
+          }
+        },
+        "schedule": {
+          "title": "Tidsplan",
+          "data": {
+            "schedule_source": "Tidsplankilde",
+            "optimal_start": "Optimal start",
+            "optimal_stop": "Optimalt stop"
+          },
+          "data_description": {
+            "schedule_source": "Intern tidsplan: skrives her eller redigeres fra kortet. Tidsplan-hjælper: en Home Assistant Schedule-hjælper vælger mellem to niveauer.",
+            "optimal_start": "Starter opvarmningen tidligt, så næste niveau nås til tiden. Opvarmningshastigheden indlæres på få dage.",
+            "optimal_stop": "Sænker niveauet før det næste koldere niveau, så tidligt som rummet kan køle ned uden at falde under det nuværende niveaus komfortgrænse. Afkølingen indlæres fra perioderne uden varmebehov. Kræver en udendørstemperatur (sensor eller vejr) i boligens indstillinger; vises kun da."
+          }
+        },
+        "extras": {
+          "title": "Ekstra",
+          "data": {
+            "device_change": "En ændring på én termostat",
+            "solar_offset": "Solindfald",
+            "valve_exercise": "Ventilmotionering"
+          },
+          "data_description": {
+            "device_change": "Ved flere termostater i rummet. Kun den termostat: en temperatur eller forudindstilling indstillet på en termostat forbliver på den (de øvrige beholder beslutningen). Hele rummet: opfattes som en ændring fra kortet og sendes til alle termostater i rummet (hver inden for sine egne grænser og forskydning); en forudindstilling for et niveau aktiverer det niveau. Fra og en forudindstilling, der ikke er et niveau (boost), forbliver på den pågældende termostat. Ved 'Hele rummet' bør du slå termostaternes egne funktioner, der ændrer måltemperaturen (vinduesregistrering, boost), fra og i stedet bruge vinduessensorer i rummet.",
+            "solar_offset": "Negativ værdi (f.eks. -1) sænker måltemperaturen, mens solen skinner, til rum der bliver varme af solen. Bruger boligens vejrentitet (vises kun, når en sådan er valgt). 0 = fra. Uafhængigt heraf indlæres det automatisk, hvor meget solen opvarmer rummet, til optimal start og stop.",
+            "valve_exercise": "Åbner radiatortermostaterne helt i 5 minutter én gang om ugen mod kalkaflejringer i alle tilstande (også om sommeren). En pause, en manuel ændring eller et åbent vindue udskyder det til senere samme dag; det beder ikke om varme."
+          }
+        },
+        "levels_nearby": {
+          "title": "I nærheden",
+          "data": {
+            "nearby_temp": "Fast temperatur, når nogen er i nærheden"
+          },
+          "data_description": {
+            "nearby_temp": "Temperatur, der sendes, mens ingen er hjemme, og nogen er i nærheden. Kan ændres senere fra kortet."
+          }
+        },
+        "sensors_details": {
+          "title": "Sensorer: detaljer",
+          "data": {
+            "temperature_aggregation": "Flere sensorer",
+            "calibration_entities": "Kalibreringsentiteter",
+            "occupancy_minutes": "Eco efter ingen tilstedeværelse i",
+            "occupancy_return_minutes": "Tilbage fra eco efter tilstedeværelse i",
+            "hysteresis": "Hysterese"
+          },
+          "data_description": {
+            "temperature_aggregation": "Ved flere sensorer: gennemsnit, den koldeste eller medianen.",
+            "calibration_entities": "Radiatortermostatens nummerentiteter (forskydning eller ekstern temperatur).",
+            "occupancy_minutes": "Hvor længe rummet skal være tomt før eco.",
+            "occupancy_return_minutes": "Hvor længe nogen skal være til stede uden afbrydelse, før et rum i eco pga. manglende tilstedeværelse følger sin tidsplan igen. 0 = med det samme (som før). Et kortere besøg (nogen henter noget og går igen) holder rummet i eco, og optællingen starter forfra ved næste tilstedeværelse. Tilstedeværelse tæller uden afbrydelse: en bevægelsessensor, der slukker mellem bevægelser, starter optællingen forfra, så en tilstedeværelsessensor (mmWave) eller en bevægelsessensor med lang udløbstid passer bedre.",
+            "hysteresis": "Med en rumsensor afgør den frostsikringen: under denne værdi åbnes radiatortermostaterne helt indtil frostsikring plus denne værdi. Med 'Eftervarm, mens fyret kører': mens fyret kører for andre rum, eftervarmes rummet, når det er under måltemperaturen med mindre end denne værdi (det beder endnu ikke om varme)."
+          }
+        },
+        "windows_details": {
+          "title": "Vinduer: forsinkelser og handling",
+          "data": {
+            "window_open_delay": "Forsinkelse ved åbning",
+            "window_close_delay": "Forsinkelse ved lukning",
+            "window_action": "Når et vindue er åbent",
+            "window_drop_degrees": "Temperaturfald",
+            "window_drop_minutes": "Inden for"
+          },
+          "data_description": {
+            "window_open_delay": "Hvor længe et vindue skal være åbent, før varmen reagerer. Kort udluftning under denne tid ignoreres.",
+            "window_close_delay": "Hvor længe der ventes efter lukning, før der varmes igen.",
+            "window_action": "Frostsikring holder en minimumstemperatur. Sluk stopper opvarmningen.",
+            "window_drop_degrees": "Fald, der tæller som et åbent vindue.",
+            "window_drop_minutes": "Tid, som faldet skal ske inden for."
+          }
+        },
+        "schedule_internal": {
+          "title": "Tidsplan",
+          "data": {
+            "schedule": "Tidsplan"
+          },
+          "description": "Én profil pr. linje: profil: TT:MM forudindstilling, TT:MM forudindstilling. Hvilke dage hver profil gælder for, og om den er slået til, indstilles i kortet (Tidsplan). Tidligere profiler kaldet workday, weekend eller mon…sun beholder deres dage. {error}",
+          "data_description": {
+            "schedule": "f.eks. workday: 00:00 sleep, 06:00 home, 22:00 sleep. Nemmere at redigere fra kortet."
+          }
+        },
+        "schedule_helper": {
+          "title": "Tidsplan-hjælper",
+          "data": {
+            "schedule_helper": "Tidsplan-hjælper",
+            "helper_on_preset": "Niveau, mens hjælperen er slået til",
+            "helper_off_preset": "Niveau, mens hjælperen er slået fra"
+          },
+          "data_description": {
+            "schedule_helper": "En Schedule-hjælper i Home Assistant (Indstillinger → Hjælpere).",
+            "helper_on_preset": "Niveau, mens hjælperen er slået til.",
+            "helper_off_preset": "Niveau, mens hjælperen er slået fra."
+          }
+        },
+        "schedule_optimal": {
+          "title": "Optimal start / stop",
+          "data": {
+            "optimal_start_max_minutes": "Maksimal tidlig start",
+            "optimal_stop_minutes": "Maksimalt tidligt stop",
+            "stop_tolerance": "Tolerance for optimalt stop"
+          },
+          "data_description": {
+            "optimal_start_max_minutes": "Starter aldrig tidligere end dette.",
+            "optimal_stop_minutes": "Stopper aldrig tidligere end dette. Indtil afkølingen er indlært, starter det lavere niveau så tidligt.",
+            "stop_tolerance": "Til termostater, der rapporterer hvac_action: hvor langt under det nuværende niveau rummet må falde før den planlagte ændring (dets komfortgrænse). 0 = rummet må ikke falde under niveauet, så det stopper kun tidligt, når det er varmere end niveauet."
+          }
+        },
+        "extras_valves": {
+          "title": "Ventilmotionering",
+          "data": {
+            "valve_exercise_day": "Dag",
+            "valve_exercise_time": "Tidspunkt"
+          },
+          "data_description": {
+            "valve_exercise_day": "Dag for ventilmotionering.",
+            "valve_exercise_time": "Tidspunkt for ventilmotionering (bedst, når ingen har brug for varme)."
+          }
+        },
+        "control_boost": {
+          "title": "Opvarmning efter rumsensoren",
+          "description": "Mens rummet beder om varme, får radiatortermostaterne temperaturen under opvarmning, og resten af tiden måltemperaturen. Rummet beder om varme fra måltemperaturen minus hysteresen til måltemperaturen plus hysteresen, målt af rumsensoren.",
+          "data": {
+            "trv_boost_temperature": "Temperatur under opvarmning",
+            "hysteresis": "Hysterese",
+            "inertia_control": "Brug den indlærte træghed"
+          },
+          "data_description": {
+            "trv_boost_temperature": "Sendes til radiatortermostaterne, mens rummet beder om varme, aldrig under måltemperaturen og aldrig over boligens eller radiatortermostatens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
+            "hysteresis": "Rummet beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af rumsensoren.",
+            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Gemt."
+      },
+      "error": {
+        "no_devices": "Vælg mindst én enhed.",
+        "duplicate_names": "To niveauer har samme navn.",
+        "invalid_schedule": "Ugyldig tidsplan.",
+        "helper_required": "Vælg tidsplan-hjælperen.",
+        "sensor_required": "Relæer kræver en temperatursensor i rummet.",
+        "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum.",
+        "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum.",
+        "entity_is_gt_heater": "{entity} er relæet for en Generic Thermostat, der bruges af {owner}. Den kan ikke også styres her.",
+        "room_sensor_is_outdoor": "{entity} er udendørssensoren for {owner}. Vælg en sensor i rummet.",
+        "humidity_sensor_is_outdoor": "{entity} sidder på enheden til udendørssensoren eller vejrentiteten for {owner}: den måler udendørs. Vælg en luftfugtighedssensor i rummet.",
+        "boost_sensor_required": "Opvarmning efter rumsensoren kræver en temperatursensor i rummet.",
+        "boost_temperature_only": "Opvarmning efter rumsensoren fungerer kun med kommandoen Temperatur.",
+        "invalid_level_name": "Niveaunavnet “{name}” kan ikke bruges i tidsplanen: brug bogstaver, tal, mellemrum, “_” eller “-” (ingen “,” “:” “#”).",
+        "level_name_is_key": "Navnet “{name}” er navnet på et andet niveau i tidsplanen (home, sleep, eco, away, comfort, activity, frost): vælg et andet navn.",
+        "calibration_sensor_required": "Kalibrering af radiatortermostat skriver rumtemperaturen ind i radiatortermostaten og kræver derfor en temperatursensor i rummet. Tilføj en, eller sæt kalibrering til Fra.",
+        "calibration_entities_required": "Vælg de nummerentiteter på radiatortermostaten, som kalibreringen skriver til (forskydning eller ekstern temperaturindgang), eller sæt kalibrering til Fra på forrige side.",
+        "entity_is_circuit": "{entity} er et kredsløbsrelæ for {owner}. Den kan ikke samtidig være en enhed i et rum eller et andet kredsløb.",
+        "other_heat_own_device": "En enhed i dette rum kan ikke også være dets anden varmekilde.",
+        "room_users_own_device": "En termostat eller et relæ i rummet kan ikke angive, hvem der bruger det.",
+        "no_relay_needs_source": "Uden et relæ skal rummet bruge husets varmekilde: dets radiatorer varmer med fyret."
+      }
+    },
+    "scenario": {
+      "entry_type": "Scenarie",
+      "initiate_flow": {
+        "user": "Tilføj scenarie",
+        "reconfigure": "Konfigurer scenarie igen"
+      },
+      "step": {
+        "rooms": {
+          "title": "Scenarie",
+          "description": "Et scenarie slår valgte profiler til i flere rum på én gang via boligens Scenarie-vælger (eller en automatisering). Det tilføjer intet i sig selv: at vælge det gør i hvert rum det samme som dets profilvælger.",
+          "data": {
+            "name": "Navn",
+            "rooms": "Rum"
+          },
+          "data_description": {
+            "name": "Vises i boligens Scenarie-vælger, f.eks. Hjemmearbejde.",
+            "rooms": "Kun rum med egen tidsplan. Udeladte rum beholder deres profiler."
+          }
+        },
+        "profiles": {
+          "title": "Profiler for {scenario}",
+          "description": "For hvert rum vælges de profiler, der skal slås til. De aktive profiler for de samme dage slås fra, ligesom når du slår en til i kortet. Profilerne for et rum må ikke dele dage."
+        }
+      },
+      "error": {
+        "name_required": "Indtast et navn.",
+        "name_taken": "Et andet scenarie i denne bolig har allerede dette navn.",
+        "rooms_required": "Vælg mindst ét rum.",
+        "profiles_required": "Vælg mindst én profil.",
+        "profiles_overlap": "Disse profiler deler dage: {overlap}. Vælg profiler til forskellige dage."
+      },
+      "abort": {
+        "reconfigure_successful": "Scenariet blev gemt.",
+        "house_not_loaded": "Boligen kører ikke; scenarier kan redigeres, når den er startet.",
+        "no_rooms": "Der er ingen rum med egen tidsplan i denne bolig."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "presence": {
+        "name": "Tilstedeværelse",
+        "state": {
+          "home": "Hjemme",
+          "nearby": "I nærheden",
+          "far": "Langt væk"
+        }
+      },
+      "outdoor_average": {
+        "name": "Udendørs gennemsnit"
+      },
+      "heating_runtime": {
+        "name": "Opvarmningstid"
+      },
+      "time_away": {
+        "name": "Tid ude"
+      },
+      "time_unoccupied": {
+        "name": "Tid med tomme rum"
+      },
+      "time_optimal_stop": {
+        "name": "Tid i optimalt stop"
+      },
+      "time_window": {
+        "name": "Tid med åbent vindue"
+      },
+      "decision": {
+        "name": "Beslutning",
+        "state": {
+          "starting": "Starter",
+          "frost_protection": "Frostsikring",
+          "maximum_temperature": "Maksimumtemperatur",
+          "pause": "Pause",
+          "mode_off": "Tilstand fra",
+          "summer": "Sommertilstand",
+          "out_of_season": "Uden for sæson",
+          "valve_exercise": "Ventilmotionering",
+          "window_open": "Vindue åbent",
+          "other_heat": "Opvarmet af en anden enhed",
+          "manual_override": "Manuel ændring",
+          "vacation": "Ferie",
+          "house_away": "Tilstand ude",
+          "presence_far": "Langt væk",
+          "presence_nearby": "I nærheden",
+          "room_unoccupied": "Rum ubeboet",
+          "sensor_fallback": "Sensor utilgængelig",
+          "schedule": "Tidsplan",
+          "optimal_start": "Optimal start",
+          "optimal_stop": "Optimalt stop",
+          "outdoor_cutoff": "Varmt udenfor",
+          "room_users": "Ingen af rummets brugere hjemme"
+        }
+      },
+      "target_temperature": {
+        "name": "Måltemperatur"
+      },
+      "room_temperature": {
+        "name": "Rumtemperatur"
+      },
+      "next_change": {
+        "name": "Næste ændring"
+      },
+      "heating_rate": {
+        "name": "Opvarmningshastighed"
+      },
+      "cooling_rate": {
+        "name": "Afkølingshastighed"
+      }
+    },
+    "binary_sensor": {
+      "heating_season": {
+        "name": "Fyringssæson"
+      },
+      "outdoor_cutoff": {
+        "name": "Varmt udenfor"
+      },
+      "heat_demand": {
+        "name": "Varmebehov"
+      },
+      "window_open": {
+        "name": "Vindue åbent"
+      },
+      "manual_override": {
+        "name": "Manuel ændring"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Tilstand",
+        "state": {
+          "auto": "Auto",
+          "away": "Ude",
+          "vacation": "Ferie",
+          "off": "Fra",
+          "summer": "Sommer"
+        }
+      },
+      "scenario": {
+        "name": "Scenarie"
+      },
+      "schedule_profile": {
+        "name": "Tidsplanprofil",
+        "state_attributes": {
+          "today": {
+            "name": "Bruges i dag"
+          }
+        }
+      },
+      "heat_source": {
+        "name": "Varmekilde",
+        "state": {
+          "auto": "Automatisk",
+          "primary": "Primær",
+          "secondary": "Sekundær"
+        },
+        "state_attributes": {
+          "active": {
+            "name": "I brug",
+            "state": {
+              "primary": "Primær",
+              "secondary": "Sekundær"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "pause": {
+        "name": "Pause"
+      },
+      "guest_mode": {
+        "name": "Gæstetilstand"
+      },
+      "child_lock": {
+        "name": "Børnesikring"
+      }
+    },
+    "number": {
+      "level_home": {
+        "name": "Niveau Hjemme"
+      },
+      "level_sleep": {
+        "name": "Niveau Søvn"
+      },
+      "level_eco": {
+        "name": "Niveau Eco"
+      },
+      "level_away": {
+        "name": "Niveau Ude"
+      },
+      "level_comfort": {
+        "name": "Niveau Komfort"
+      },
+      "level_activity": {
+        "name": "Niveau Aktivitet"
+      },
+      "level_nearby": {
+        "name": "Temperatur i nærheden"
+      },
+      "level_custom": {
+        "name": "Niveau {name}"
+      }
+    },
+    "datetime": {
+      "vacation_start": {
+        "name": "Feriestart"
+      },
+      "vacation_end": {
+        "name": "Ferieslut"
+      }
+    },
+    "button": {
+      "clear_overrides": {
+        "name": "Ryd manuelle ændringer"
+      },
+      "reevaluate": {
+        "name": "Genvurder"
+      },
+      "clear_vacation": {
+        "name": "Ryd ferie"
+      },
+      "clear_override": {
+        "name": "Ryd manuel ændring"
+      },
+      "reset_learning": {
+        "name": "Nulstil indlæring"
+      }
+    }
+  },
+  "selector": {
+    "home_rule": {
+      "options": {
+        "any": "Mindst én person er hjemme",
+        "all": "Alle er hjemme"
+      }
+    },
+    "season_mode": {
+      "options": {
+        "always": "Altid",
+        "dates": "Mellem datoer",
+        "auto": "Automatisk (udendørstemperatur)"
+      }
+    },
+    "override_mode": {
+      "options": {
+        "fixed": "Fast varighed",
+        "until_next_reevaluation": "Indtil næste genvurdering"
+      }
+    },
+    "override_scope": {
+      "options": {
+        "room": "Kun det rum",
+        "house": "Hele boligen"
+      }
+    },
+    "source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Andre termostater / radiatortermostater",
+        "switch": "Kontakt (relæ)"
+      }
+    },
+    "house_source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "En anden termostat til hele hjemmet",
+        "switch": "Kontakt (relæ)",
+        "none": "Hvert rum opvarmes separat (radiatortermostater, elradiatorer, klimaanlæg)"
+      }
+    },
+    "command_mode": {
+      "options": {
+        "temperature": "Temperatur",
+        "preset": "Forudindstilling",
+        "hvac_mode": "Tænd / sluk (hvac-tilstand)"
+      }
+    },
+    "nearby_mode": {
+      "options": {
+        "preset": "Eco-forudindstilling",
+        "temperature": "Fast temperatur"
+      }
+    },
+    "aggregation": {
+      "options": {
+        "mean": "Gennemsnit",
+        "min": "Minimum",
+        "median": "Median"
+      }
+    },
+    "calibration": {
+      "options": {
+        "off": "Fra",
+        "offset": "Forskydning",
+        "external": "Ekstern temperaturindgang"
+      }
+    },
+    "window_action": {
+      "options": {
+        "frost": "Frostsikring",
+        "off": "Sluk"
+      }
+    },
+    "schedule_source": {
+      "options": {
+        "internal": "Intern tidsplan",
+        "helper": "Tidsplan-hjælper"
+      }
+    },
+    "preset": {
+      "options": {
+        "home": "Hjemme",
+        "sleep": "Søvn",
+        "eco": "Eco",
+        "away": "Ude",
+        "comfort": "Komfort",
+        "activity": "Aktivitet"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Mandag",
+        "tue": "Tirsdag",
+        "wed": "Onsdag",
+        "thu": "Torsdag",
+        "fri": "Fredag",
+        "sat": "Lørdag",
+        "sun": "Søndag"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "source_criterion": {
+      "options": {
+        "none": "Ingen (manuelt eller via automatisering)",
+        "pv_surplus": "Solcelleoverskud",
+        "cold": "Koldt udenfor",
+        "cheap_power": "Billig strøm",
+        "entity": "Din egen entitet"
+      }
+    },
+    "device_change": {
+      "options": {
+        "device": "Kun den termostat",
+        "room": "Hele rummet"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Ude",
+        "vacation": "Ferie",
+        "off": "Fra",
+        "summer": "Sommer"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pause",
+        "guests": "Gæster",
+        "vacation": "Ferie",
+        "reevaluate": "Genberegn",
+        "automatic": "Automatisk (ryd manuelle ændringer)"
+      }
+    }
+  },
+  "services": {
+    "set_override": {
+      "name": "Angiv manuel ændring",
+      "description": "Angiv et niveau eller en temperatur og behold det som en manuel ændring.",
+      "fields": {
+        "room": {
+          "name": "Rum",
+          "description": "Rummets navn eller id."
+        },
+        "entity_id": {
+          "name": "Entiteter",
+          "description": "En hvilken som helst entitet i rummet (eller dets termostat)."
+        },
+        "preset": {
+          "name": "Forudindstilling",
+          "description": "Niveau der skal angives."
+        },
+        "temperature": {
+          "name": "Temperatur",
+          "description": "Temperatur der skal angives, i boligens enhed (°C eller °F)."
+        },
+        "duration_hours": {
+          "name": "Varighed",
+          "description": "Timer; tomt = den konfigurerede regel for manuelle ændringer."
+        }
+      }
+    },
+    "clear_override": {
+      "name": "Ryd manuel ændring",
+      "description": "Vend tilbage til automatisk styring (alle rum, hvis intet er angivet).",
+      "fields": {
+        "room": {
+          "name": "Rum",
+          "description": "Rummets navn eller id."
+        },
+        "entity_id": {
+          "name": "Entiteter",
+          "description": "En hvilken som helst entitet i rummet (eller dets termostat)."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Angiv ferie",
+      "description": "Angiv ferieperioden; tomme værdier rydder den.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bolig",
+          "description": "Kun nødvendigt ved flere boliger."
+        },
+        "start": {
+          "name": "Feriestart",
+          "description": "Start på ferien."
+        },
+        "end": {
+          "name": "Ferieslut",
+          "description": "Slut på ferien (forvarmning starter tidligere)."
+        }
+      }
+    },
+    "reevaluate": {
+      "name": "Genvurder",
+      "description": "Vurder alle rum nu.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bolig",
+          "description": "Kun nødvendigt ved flere boliger."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Angiv tidsplan",
+      "description": "Erstat et rums tidsplan.",
+      "fields": {
+        "room": {
+          "name": "Rum",
+          "description": "Rummets navn eller id."
+        },
+        "entity_id": {
+          "name": "Entiteter",
+          "description": "En hvilken som helst entitet i rummet (eller dets termostat)."
+        },
+        "schedule": {
+          "name": "Tidsplan",
+          "description": "f.eks. workday: 00:00 sleep, 06:00 home, 22:00 sleep"
+        },
+        "profiles": {
+          "name": "Profiler",
+          "description": "Profiler som et objekt: profilnavn -> liste over tidspunkt og forudindstilling (bruges af kortet)."
+        },
+        "profile_days": {
+          "name": "Profildage",
+          "description": "Dage og til / fra for hver profil: profilnavn -> dage (all, workday, weekend eller en liste af mon … sun) og aktiveret (true / false). Bruges af kortet. Profiler, der er slået til, må ikke overlappe."
+        }
+      }
+    },
+    "advance_schedule": {
+      "name": "Næste nu",
+      "description": "Flytter rummets tidsplan videre til næste niveau nu, indtil den ændring kommer (eller tilbage til tidsplanen med Annuller). Kun mens rummet følger sin tidsplan.",
+      "fields": {
+        "room": {
+          "name": "Rum",
+          "description": "Rummets navn eller id."
+        },
+        "entity_id": {
+          "name": "Entiteter",
+          "description": "En hvilken som helst entitet i rummet (eller dets termostat)."
+        },
+        "cancel": {
+          "name": "Annuller",
+          "description": "Tilbage til tidsplanen, som den er."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "house_not_found": {
+      "message": "Ingen Smart Heating Control-bolig med id {entry}."
+    },
+    "house_ambiguous": {
+      "message": "Flere boliger er konfigureret; angiv config_entry_id."
+    },
+    "room_not_found": {
+      "message": "Intet matchende rum."
+    },
+    "preset_or_temperature": {
+      "message": "Angiv enten en forudindstilling eller en temperatur."
+    },
+    "unknown_preset": {
+      "message": "Ukendt forudindstilling {preset}."
+    },
+    "vacation_order": {
+      "message": "Sluttidspunktet skal være efter starttidspunktet."
+    },
+    "schedule_or_profiles": {
+      "message": "Angiv enten schedule eller profiles."
+    },
+    "schedule_external": {
+      "message": "Dette rum bruger en tidsplan-hjælper; rediger hjælperen i stedet."
+    },
+    "invalid_schedule": {
+      "message": "Ugyldig tidsplan: {error}"
+    },
+    "temperature_invalid": {
+      "message": "Temperaturen skal være et tal."
+    },
+    "duration_invalid": {
+      "message": "Varigheden skal være mellem {min} og {max} timer."
+    },
+    "advance_unavailable": {
+      "message": "{room} følger ikke sin tidsplan nu eller har intet næste niveau at gå videre til."
+    }
+  },
+  "issues": {
+    "scenario_problem": {
+      "title": "Scenariet {scenario} kan ikke anvendes fuldt ud",
+      "description": "I boligen {house} har scenariet {scenario} rum, der springes over, når det vælges: {details}.\n\nKonfigurer scenariet igen (Indstillinger → Enheder og tjenester → Smart Heating Control), eller slet det. Denne besked forsvinder af sig selv, når problemet er løst."
+    }
+  }
+}

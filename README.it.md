@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | **Italiano** | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md)
+[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | **Italiano** | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -71,7 +71,7 @@ ultime 100 decisioni.
 **Si adatta alla tua casa.** Generic Thermostat (si sceglie solo il preset;
 il tuo termostato funziona come prima), valvole termostatiche calibrate da un
 sensore della stanza, altri termostati, relè. °C o °F per casa. In italiano,
-inglese, rumeno, tedesco, olandese, francese, spagnolo, svedese, danese e russo.
+inglese, rumeno, tedesco, olandese, francese, spagnolo, svedese, danese, russo e ungherese.
 
 ## La scheda
 
@@ -188,7 +188,7 @@ La documentazione è in inglese e in rumeno.
 ## Traduzioni
 
 Integrazione e scheda: inglese (anche britannico), rumeno, tedesco, olandese, francese,
-italiano, spagnolo, svedese, danese e russo. Documentazione: inglese e rumeno.
+italiano, spagnolo, svedese, danese, russo e ungherese. Documentazione: inglese e rumeno.
 
 I testi in italiano sono nuovi. Qualcosa suona strano o lo diresti in un
 altro modo? Aiutaci in [questa issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

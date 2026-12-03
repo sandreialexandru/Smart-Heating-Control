@@ -56,7 +56,7 @@ class NotificationTextsTest(unittest.TestCase):
         alerts = load("alerts")
         self.assertEqual(
             set(alerts.TEXTS),
-            {"en", "en-GB", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru"},
+            {"en", "en-GB", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru", "hu"},
         )
         self.assertEqual(set(alerts.WEEKDAYS), set(alerts.TEXTS))
         for lang, texts in alerts.TEXTS.items():
@@ -74,6 +74,7 @@ class NotificationTextsTest(unittest.TestCase):
         self.assertEqual(alerts.language("da-DK"), "da")
         self.assertEqual(alerts.language("ru"), "ru")
         self.assertEqual(alerts.language("ru-RU"), "ru")
+        self.assertEqual(alerts.language("hu"), "hu")
         self.assertEqual(alerts.language("pt"), "en")
         self.assertEqual(alerts.language("en-GB"), "en-GB")
         self.assertEqual(alerts.language("en-gb"), "en-GB")
@@ -136,7 +137,9 @@ class ScenarioTextsTest(unittest.TestCase):
             )
         )
         found = ast.literal_eval(texts)
-        self.assertEqual(set(found), {"en", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru"})
+        self.assertEqual(
+            set(found), {"en", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru", "hu"}
+        )
         for lang, keys in found.items():
             with self.subTest(language=lang):
                 self.assertEqual(set(keys), set(found["en"]))

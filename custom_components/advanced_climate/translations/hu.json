@@ -1,0 +1,1360 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Heating Control",
+        "description": "A ház létrehozása. A szobákat utána a „Szoba hozzáadása” gombbal lehet felvenni; minden további beállítás az integráció beállításai között van.",
+        "data": {
+          "temperature_unit": "Hőmérséklet-mértékegység",
+          "name": "Név",
+          "persons": "Személyek",
+          "nearby_zones": "Közeli zónák",
+          "home_rule": "A ház állapota „otthon”, ha"
+        },
+        "data_description": {
+          "temperature_unit": "A ház minden hőmérsékletét ebben a mértékegységben kell megadni és ebben jelenik meg. Később az Újrakonfigurálással módosítható; az értékek átszámolódnak.",
+          "name": "Az eszközökön és a kártyán jelenik meg.",
+          "persons": "Azok a személyek, akiknek a tartózkodási helye dönti el az otthon / közel / távol állapotot. Csak akkor hagyd üresen, ha a jelenlétnek nem kell számítania: ilyenkor a ház állapota mindig „otthon”, és csak az ütemezés dönt.",
+          "nearby_zones": "Azok a zónák, ahol a ház állapota „közel” (eco), például a városod. Az otthonon és minden zónán kívül = „távol”. Hagyd üresen, ha csak otthon / távol állapotot szeretnél.",
+          "home_rule": "A legtöbb háztartásnak a „Legalább egy” megfelel. A „Mindenki” akkor is lecsökkenti a fűtést, ha csak egy személy elmegy."
+        }
+      },
+      "reconfigure": {
+        "title": "Hőmérséklet-mértékegység",
+        "description": "A ház minden hőmérséklete (beállítások, szintek, kártya) ebben a mértékegységben jelenik meg. Az értékek átszámolódnak, semmit nem kell újra megadni.",
+        "data": {
+          "temperature_unit": "Hőmérséklet-mértékegység"
+        },
+        "data_description": {
+          "temperature_unit": "A ház minden hőmérsékletét ebben a mértékegységben kell megadni és ebben jelenik meg. Később az Újrakonfigurálással módosítható; az értékek átszámolódnak."
+        }
+      },
+      "heating": {
+        "title": "Az egész ház fűtése",
+        "data": {
+          "source": "Fűti"
+        },
+        "description": "Az az egy termosztát (vagy relé), amely az egész otthont fűti. Ebből lesz a(z) {zone} zóna, és a ház minden beállításával együttműködik. Ha a szobák külön fűtenek (termosztátfejek a radiátorokon, fűtőtestek, légkondicionálók), válaszd a „Minden szoba külön fűt” opciót, és vedd fel a szobákat a „Szoba hozzáadása” gombbal.",
+        "data_description": {
+          "source": "Mi fűti az egész házat: egy Generic Thermostat, egy másik termosztát (Nest, Tado, Hive…) vagy egy relé, amely a kazánt indítja. A „Minden szoba külön fűt” akkor kell, ha nincs egyetlen, az egész otthont fűtő eszköz: termosztátfejek vagy szelepek a radiátorokon, elektromos fűtőtestek, légkondicionálók, padlófűtési zónák; ilyenkor minden szoba a saját eszközével kerül felvételre, termosztátfejek esetén pedig a kazán relét (vagy a kazánt indító termosztátot) kell hőforrásnak megadni."
+        }
+      },
+      "heating_devices": {
+        "title": "Eszközök",
+        "data": {
+          "climates": "Termosztátok",
+          "switches": "Kapcsolók (relék)",
+          "command_mode": "Parancs",
+          "trv_boost": "Fűtés a szobaérzékelők alapján"
+        },
+        "data_description": {
+          "climates": "A kazánt vezérlő termosztát, például a Generic Thermostat entitás (climate.climate).",
+          "switches": "Csak akkor, ha egy relé közvetlenül, termosztát nélkül fűti a házat.",
+          "command_mode": "Csak a Generic Thermostattól eltérő termosztátokhoz. A különbségről lásd a szoba beállításait.",
+          "trv_boost": "Amíg a ház hőt kér (az érzékelői alapján, a hiszterézissel), a termosztát vagy a termosztátfejek a fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így addig fűtenek, amíg a ház fel nem melegszik; a többi időben a célértéket kapják. Akkor hasznos, ha az eszköz rossz helyen mér (előszobai termosztát, a radiátor melletti termosztátfej). Hőmérséklet-érzékelő szükséges. Csak a Hőmérséklet paranccsal működik. Nem azonos a „Hőforrás indítása és leállítása a saját hőmérséklete alapján” opcióval: az olyan termosztátra való, amely csak a saját termosztátfejes szobákhoz indítja a kazánt (ilyenkor válaszd a „Minden szoba külön fűt” opciót, és a termosztátot add meg hőforrásnak)."
+        }
+      },
+      "heating_on_off": {
+        "title": "Be- / kikapcsolás",
+        "data": {
+          "temperature_sensors": "Hőmérséklet-érzékelők",
+          "hysteresis": "Hiszterézis",
+          "min_on_minutes": "Minimális bekapcsolási idő",
+          "min_off_minutes": "Minimális kikapcsolási idő",
+          "inertia_control": "A megtanult tehetetlenség használata"
+        },
+        "description": "Az integráció a célérték körül be- és kikapcsolja a fűtést.",
+        "data_description": {
+          "temperature_sensors": "A szobában lévő érzékelők, a termosztát érzékelője helyett (pontosabb, ha a termosztát hőforrás mellett van). Hagyd üresen, ha a termosztát érzékelőjét szeretnéd használni; relék esetén kötelező, mert azoknak nincs érzékelőjük.",
+          "hysteresis": "A fűtés a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél indul, és a célérték plusz ennél az értéknél magasabb hőmérsékletnél áll le.",
+          "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
+          "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
+          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termosztát",
+        "data": {
+          "hysteresis": "Hiszterézis"
+        },
+        "description": "A termosztát tartja a hőmérsékletet; az integráció csak a szintet vagy a hőmérsékletet küldi el.",
+        "data_description": {
+          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): a beállított hőmérséklete alatt ennyivel kezdve, fölötte ennyivel befejezve fűtőnek számít, mint egy relé. A hőigény, a kazán, a fűtési idő, a tanulás és az optimális leállítás komfortérzete ebből számolódik."
+        }
+      },
+      "heating_boost": {
+        "title": "Fűtés a szobaérzékelők alapján",
+        "description": "Amíg a ház hőt kér, a termosztát (vagy a termosztátfejek) az alábbi hőmérsékletet kapják, a többi időben a célértéket. A ház a célérték mínusz a hiszterézistől a célérték plusz a hiszterézisig kér hőt, az érzékelői alapján.",
+        "data": {
+          "temperature_sensors": "Hőmérséklet-érzékelők",
+          "trv_boost_temperature": "Hőmérséklet fűtés közben",
+          "hysteresis": "Hiszterézis",
+          "inertia_control": "A megtanult tehetetlenség használata"
+        },
+        "data_description": {
+          "temperature_sensors": "A ház szobáiban lévő érzékelők: a hőigény ezekből dől el, nem a termosztát vagy a termosztátfejek érzékelőjéből.",
+          "trv_boost_temperature": "A termosztátnak (vagy a termosztátfejeknek) küldjük, amíg a ház hőt kér; sosem a célérték alatt, és sosem a ház vagy az eszköz maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
+          "hysteresis": "A ház a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél kér hőt, és a célérték plusz ennél az értéknél magasabbnál hagyja abba, az érzékelői alapján.",
+          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a hiszterézis sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a hiszterézis dönt."
+        }
+      }
+    },
+    "error": {
+      "no_devices": "Válassz ki legalább egy eszközt.",
+      "sensor_required": "A reléknek szükségük van a szoba hőmérséklet-érzékelőjére.",
+      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet.",
+      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is.",
+      "entity_is_gt_heater": "A(z) {entity} egy Generic Thermostat relé, amelyet a(z) {owner} használ. Itt nem vezérelhető.",
+      "room_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelője. Válassz egy szobán belüli érzékelőt.",
+      "boost_sensor_required": "A szobaérzékelők alapján történő fűtéshez hőmérséklet-érzékelő kell.",
+      "boost_temperature_only": "A szobaérzékelők alapján történő fűtés csak a Hőmérséklet paranccsal működik.",
+      "entity_is_circuit": "A(z) {entity} a(z) {owner} körrelé. Nem lehet egyben egy szoba eszköze vagy egy másik kör."
+    },
+    "abort": {
+      "reconfigure_successful": "Mentve."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Smart Heating Control beállítások",
+        "menu_options": {
+          "heating": "Az egész ház fűtése",
+          "presence": "Jelenlét",
+          "calendar": "Munkanapok és naptár",
+          "weather": "Időjárás és szezon",
+          "energy": "Energia",
+          "boiler": "Hőforrás és hőigény",
+          "behavior": "Kézi módosítások, szabadság és korlátok",
+          "alerts": "Riasztások",
+          "display": "Megjelenítés a panelen és a kártyán"
+        }
+      },
+      "presence": {
+        "title": "Jelenlét",
+        "data": {
+          "persons": "Személyek",
+          "home_rule": "A ház állapota „otthon”, ha",
+          "nearby_zones": "Közeli zónák",
+          "nearby_geometric": "Koordináták használata a közeli zónákhoz",
+          "departure_delay": "Távozási késleltetés",
+          "arrival_delay": "Érkezési késleltetés",
+          "presence_sensors": "Jelenlét-érzékelők",
+          "guest_expire_hours": "A vendég mód kikapcsol ennyi idő után",
+          "proximity_distance": "Proximity távolság-érzékelő",
+          "proximity_direction": "Proximity irány-érzékelő",
+          "travel_time": "Menetidő-érzékelők"
+        },
+        "data_description": {
+          "persons": "Azok a személyek, akiknek a tartózkodási helye dönti el az otthon / közel / távol állapotot. Csak akkor hagyd üresen, ha a jelenlétnek nem kell számítania: ilyenkor a ház állapota mindig „otthon”, és csak az ütemezés dönt.",
+          "home_rule": "A legtöbb háztartásnak a „Legalább egy” megfelel. A „Mindenki” akkor is lecsökkenti a fűtést, ha csak egy személy elmegy.",
+          "nearby_zones": "Azok a zónák, ahol a ház állapota „közel” (eco), például a városod. Az otthonon és minden zónán kívül = „távol”. Hagyd üresen, ha csak otthon / távol állapotot szeretnél.",
+          "nearby_geometric": "A GPS-koordinátákat használja: aki egy olyan zónában van, amely egy közeli zónán belül fekszik (pl. az Iroda a városban), közelinek számít. Kapcsold ki, ha a személyeknek nincs GPS-helyzetük.",
+          "departure_delay": "Mennyi ideig kell mindenkinek távol lennie, mielőtt a fűtés lecsökken. Elkerüli, hogy a rövid utak (bolt, kutyasétáltatás) miatt reagáljon.",
+          "arrival_delay": "Általában 0: a fűtés visszaáll, amint valaki hazaér. Csak akkor emeld, ha a GPS néha tévesen „otthon” állapotot jelez.",
+          "presence_sensors": "A ház állapota „otthon” marad, amíg be van kapcsolva (mmWave, mozgás, kapcsoló a telefon nélküli személyeknek). Hagyd üresen, ha mindenkinek van Companion alkalmazása.",
+          "guest_expire_hours": "A vendég mód „otthon” állapotban tartja a házat; ennyi óra után magától kikapcsol. 0 = csak kézzel.",
+          "proximity_distance": "A Proximity integráció távolság-érzékelője, a hazafelé úton történő előfűtéshez (ajánlott, az irány-érzékelővel együtt). Több személynél a legközelebbi távolság-érzékelőt használja. Hagyd üresen, ha nincs Proximity.",
+          "proximity_direction": "A Proximity irány-érzékelője (több személynél a legközelebbi haladási irány). Csak az irány mutatja, hogy valaki hazafelé tart: ez a menetidőre is vonatkozik.",
+          "travel_time": "Menetidő hazáig (Waze, Google Travel Time), személyenként egy érzékelő: a legrövidebb út számít (nem a hazai személyé, ami kb. 0 perc). Csak azt mutatja meg, milyen közel van valaki, azt nem, hogy hazafelé tart-e: aki a közelben marad, melegen tartja a házat. Ehelyett a Proximity ajánlott, mert az az irányt is meg tudja mondani."
+        }
+      },
+      "calendar": {
+        "title": "Munkanapok és naptár",
+        "data": {
+          "workday_sensor": "Munkanap-érzékelő",
+          "calendar": "Naptár",
+          "day_boundary": "Az ütemezési nap kezdete"
+        },
+        "data_description": {
+          "workday_sensor": "A Workday integráció érzékelője, hogy az ünnepnapok a hétvégi napok profilját használják. Nélküle a hétfő–péntek munkanap.",
+          "calendar": "Nem kötelező. Az a naptáresemény, amelynek a címe egy profil neve (pl. home_office) vagy egy szint neve (pl. away), az esemény idejére érvényesíti azt. Hagyd üresen, ha nem naptárban tervezed a napokat.",
+          "day_boundary": "Hagyd 00:00-n. Csak éjszakai műszakhoz módosítsd, hogy az éjszaka az előző naphoz tartozzon."
+        }
+      },
+      "weather": {
+        "title": "Időjárás és szezon",
+        "data": {
+          "outdoor_sensor": "Kültéri hőmérséklet-érzékelő",
+          "weather": "Időjárás entitás",
+          "cutoff_enabled": "A fűtés kikapcsolása, ha kint meleg van",
+          "forecast_enabled": "Az előrejelzés használata",
+          "season_mode": "Fűtési szezon",
+          "compensation_enabled": "Kültéri kompenzáció",
+          "window_ignore_above": "Az ablakok figyelmen kívül hagyása ennél a hőmérsékletnél melegebb időben"
+        },
+        "data_description": {
+          "outdoor_sensor": "A kültéri hőmérséklet a lekapcsoláshoz, a szezonhoz és a kompenzációhoz. Ha üres, az időjárás entitás hőmérsékletét használja.",
+          "weather": "Az előrejelzéshez, a napsugárzásból származó hőnyereséghez és kültéri hőmérsékletként használja, ha nincs érzékelő.",
+          "cutoff_enabled": "Leállítja a fűtést, amikor a kültéri átlag eléri a lekapcsolási hőmérsékletet. Kültéri érzékelő vagy időjárás entitás szükséges.",
+          "forecast_enabled": "A következő Előrejelzési órák átlagát használja, sosem egyetlen órát. Ha a kültéri átlag miatt a fűtés ki van kapcsolva: újra mehet, ha az átlag a lekapcsolási hőmérséklet mínusz a hiszterézis értékén vagy az alatt van. Ha a fűtés megy: korábban kikapcsol, amikor az átlag eléri a lekapcsolási hőmérsékletet, és kikapcsolva marad, amíg az átlag le nem esik a lekapcsolási hőmérséklet mínusz a hiszterézis értékére. Óránkénti előrejelzéssel rendelkező időjárás entitás és bekapcsolt lekapcsolás szükséges.",
+          "season_mode": "„Mindig”, ha a szezont a Nyár móddal kapcsolod. „Dátumok között” vagy „Automatikus”, hogy a szezonon kívül magától leálljon a fűtés. Az „Automatikus” kültéri érzékelőt vagy időjárás entitást igényel.",
+          "compensation_enabled": "Kicsit megemeli a célértéket, ha nagyon hideg van kint (a falak hidegebbek). Kültéri érzékelő vagy időjárás entitás szükséges. Hagyd kikapcsolva, ha a szobák jól tartják a hőmérsékletet.",
+          "window_ignore_above": "A nyitott ablakok nem csökkentik a fűtést, ha kint ilyen meleg van. Kültéri érzékelő vagy időjárás entitás szükséges. Hagyd üresen, ha mindig reagáljon."
+        }
+      },
+      "energy": {
+        "title": "Energia",
+        "data": {
+          "price_sensor": "Energiaár-érzékelő",
+          "pv_sensor": "Napelemes többlet-érzékelő"
+        },
+        "data_description": {
+          "price_sensor": "Energiaár-érzékelő (dinamikus tarifa). Fix ár esetén hagyd üresen.",
+          "pv_sensor": "A hálózatba betáplált teljesítmény (W). Csak elektromos fűtéssel vagy hőszivattyúval hasznos."
+        }
+      },
+      "boiler": {
+        "title": "Hőforrás és hőigény",
+        "data": {
+          "boiler_entity": "Hőforrás",
+          "secondary_source": "Másodlagos hőforrás"
+        },
+        "data_description": {
+          "boiler_entity": "A kazán (vagy a hőforrást indító relé), ha a szobák maguk nem tudják elindítani (termosztátfejek, zónaszelepek). Az integráció akkor indítja el, amikor a szobák hőt kérnek, és a tanulás és a fűtési idő csak a működése közben számít. Soha nem lehet az a relé, amelyet egy Generic Thermostat már használ. Ha termosztátfejek vannak, és a kazánt egy olyan termosztát indítja, amely nincs a Home Assistantban, a tanulás nem megbízható: az optimális indítás és leállítás nem ajánlott. Üres: nincs hőforrás; a következő lépésben még megadhatók körrelék (a kazánhoz kötött zónaszelepek).",
+          "secondary_source": "Nem kötelező, csak a fenti hőforrással együtt: egy második (pl. egy hőszivattyú a kazán mellett), amely ugyanazokat a szobákat és köröket fűti. Egyszerre csak az egyik működik: amíg a másodlagos van használatban, az első kikapcsolva marad. Hogy melyik legyen, a kártyán vagy a ház Hőforrás választójával állíthatod (kézzel, automatizmussal, vagy Automatikusan egy feltétel alapján, a következő lépésben). Ha a kiválasztott nem elérhető, a másik fűt. Üres (alapértelmezés): egy hőforrás."
+        },
+        "description": "Csak olyan házakhoz, ahol a szobák maguk nem tudják elindítani a hőforrást (termosztátfejek vagy zónaszelepek): az integráció ilyenkor akkor indítja el, amikor a szobák hőt kérnek, és egy szoba (a tanulás és a fűtési idő számára) csak a működése közben fűt.\n\n⚠️ Ha minden radiátoron termosztátfej van, a rendszernek át kell engednie a vizet (automatikus bypass, belső bypassos kazán vagy egy termosztátfej nélküli radiátor): a termosztátfejek a céljuknál elzárnak, és a hőforrás a minimális bekapcsolási idejének végéig mehet."
+      },
+      "behavior": {
+        "title": "Kézi módosítások, szabadság és korlátok",
+        "data": {
+          "override_mode": "A kézi módosítások megmaradnak",
+          "override_scope": "A kézi módosítás érvényes",
+          "vacation_preheat_hours": "Előfűtés a szabadság vége előtt",
+          "auto_vacation_hours": "Automatikus szabadság, miután mindenki ennyi ideje távol van",
+          "frost_temp": "Fagyvédelem",
+          "max_temp": "Maximális hőmérséklet",
+          "reevaluation_minutes": "Időszakos ellenőrzés ennyi időnként"
+        },
+        "data_description": {
+          "override_mode": "Egy szabály minden kézi módosításra. A „Rögzített időtartam” az alábbi óraszámig tartja meg. A „A következő újraértékelésig” akkor ér véget, amikor az ütemezés, a jelenlét, egy ablak vagy a mód megváltozik; az időszakos ellenőrzés nem fejezi be.",
+          "override_scope": "A „Csak az a szoba” a legtöbb háztartásnak megfelel. Az „Az egész ház” minden szobára átmásolja a kézi módosítást; csak akkor használd, ha minden szobának saját szelepei vannak.",
+          "vacation_preheat_hours": "Az ütemezés ennyi órával a szabadság vége előtt tér vissza, hogy a ház meleg legyen, amikor megérkezel.",
+          "auto_vacation_hours": "Magától bekapcsolja a szabadságot, miután mindenki ennyi ideje távol van. 0 = csak kézzel.",
+          "frost_temp": "Nyitott ablaknál vagy Ki módban használatos. A Generic Thermostattal működő szobák helyette annak minimális hőmérsékletét használják.",
+          "max_temp": "Az integráció semmilyen szintje, korrekciója vagy kézi módosítása nem megy ennél magasabbra.",
+          "reevaluation_minutes": "Biztonsági ellenőrzés, amely újraküldi a döntést, ha egy eszköz elvesztette. A változások egyébként azonnal érvényesülnek; 5–15 perc megfelelő."
+        }
+      },
+      "alerts": {
+        "title": "Riasztások",
+        "data": {
+          "notify_critical": "Fontos riasztások ide",
+          "notify_warning": "Figyelmeztetések ide",
+          "notify_info": "Információk ide",
+          "notify_resolved": "Értesítés a riasztás megszűnésekor",
+          "quiet_start": "Csendes órák kezdete",
+          "quiet_end": "Csendes órák vége",
+          "pause_remind_hours": "Emlékeztető, ha a szüneteltetés ennél tovább tart",
+          "alert_window_minutes": "Riasztás, ha egy ablak ennél tovább nyitva van",
+          "alert_unavailable_minutes": "Riasztás, ha egy eszköz ennél tovább nem elérhető",
+          "alert_silent_hours": "Riasztás, ha egy hőmérséklet-érzékelő ennyi ideig semmit nem küld",
+          "alert_no_effect_hours": "Riasztás, ha a fűtésnek ennyi ideig nincs hatása",
+          "battery_threshold": "Alacsony akkumulátor ez alatt",
+          "verify_commands": "Parancsok ellenőrzése",
+          "room_diff_alert": "Riasztás, ha egy szoba ennyivel hidegebb marad"
+        },
+        "data_description": {
+          "notify_critical": "Nincs fűtés: a hőforrás vagy egy termosztát nem elérhető. Azonnal elküldi, a csendes órákban is. Válassz telefonokat (notify.mobile_app_...) vagy más notify szolgáltatásokat. E-mailhez a szolgáltatás után írd a címeket, pl. notify.me_gmail_com: ana@example.com, ion@example.com (a Google Mailhez szükségesek). Hagyd üresen, ha a Home Assistant értesítéseit szeretnéd.",
+          "notify_warning": "Valami, amire figyelni kell: nyitott ablak, alacsony akkumulátor, meghibásodott érzékelő, fagyvédelem egy szobában, bekapcsolva hagyott szüneteltetés, a többinél hidegebb szoba, egy nem működő beállítás. E-mail: a szolgáltatás után a címek, mint fent. Hagyd üresen, ha a Home Assistant értesítéseit szeretnéd.",
+          "notify_info": "Amit a ház magától tett: a fűtési szezon elkezdődött vagy véget ért, egy tervezett szabadság elkezdődött, a ház felmelegszik a hazaérkezésedre, az automatikus szabadság elkezdődött vagy véget ért, a vendég mód magától véget ért. Hagyd üresen, ha nem szeretsz értesítést.",
+          "notify_resolved": "Üzenet, amikor egy eszköz újra működik, egy ablak be van zárva vagy egy akkumulátort kicseréltek (csak a fenti címzetteknek küldött riasztásoknál). Telefonon felváltja a riasztást.",
+          "quiet_start": "Ettől az időponttól csak a fontos riasztásokat küldi; a többi megvárja a csendes órák végét, és csak akkor küldi el, ha még érvényes. Hagyd mindkettőt üresen, ha nincsenek csendes órák.",
+          "quiet_end": "A csendes órák vége (lehet másnap reggel).",
+          "pause_remind_hours": "Figyelmeztetés, ha a fűtés ennyi ideig szüneteltetve marad, majd naponta egyszer (a bekapcsolva hagyott szüneteltetés hideg házat jelent). 0 = soha.",
+          "alert_window_minutes": "Riasztás, ha egy ablak ennyi ideig nyitva marad, miközben fűtésre van szükség.",
+          "alert_unavailable_minutes": "Riasztás, ha egy termosztát vagy érzékelő ennyi ideig nem elérhető.",
+          "alert_silent_hours": "Riasztás, ha egy szoba hőmérséklet-érzékelője elérhető marad, de ennyi ideig nem küldött értéket (még ugyanazt sem): egy lemerült akkumulátor vagy egy elveszett jel gyakran az utolsó értéket tartja. A szoba néma érzékelője kimarad, amíg újra nem jelentkezik, mint egy nem elérhető (a többi érzékelőt használja, ha nincs, akkor a termosztátot, ha az sincs, akkor az eco-t). 0 = ki. Emeld meg olyan érzékelőknél, amelyek csak a hőmérséklet változásakor jelentenek, valamint sablon- vagy csoport-érzékelőnél (átlag), amely csak akkor ír értéket, ha az egyik érzékelője változik.",
+          "alert_no_effect_hours": "Riasztás, ha egy szoba ennyi ideig fűt, a célértéke alatt egyértelműen, és a hőmérséklete sokkal kevésbé emelkedik, mint a megtanult modellje várja: elakadt szelep, nem induló hőforrás, érzékelő nélküli nyitott ablak. Csak miután a szoba megtanulta a modelljét (egy lassú padlófűtés előtte nem különböztethető meg az elakadt szeleptől). 0 = ki.",
+          "battery_threshold": "Riasztás, ha egy szobai eszköz (termosztátfej, érzékelő) akkumulátora ez alá esik.",
+          "verify_commands": "2 perc után ellenőrzi, hogy az eszköz elfogadta-e a parancsot, egyszer újrapróbálja, majd riaszt. Csak akkor kapcsold ki, ha egy eszköz lassan jelenti az állapotát.",
+          "room_diff_alert": "Riasztás, ha egy szoba ennyivel a célértéke alatt marad, miközben a többi meleg (elakadt szelep, nyitott ablak). 0 = ki; csak több szobával hasznos."
+        }
+      },
+      "heating": {
+        "title": "Az egész ház fűtése",
+        "data": {
+          "source": "Fűti"
+        },
+        "description": "Az az egy termosztát (vagy relé), amely az egész otthont fűti. Ebből lesz a(z) {zone} zóna, és a ház minden beállításával együttműködik. Ha a szobák külön fűtenek (termosztátfejek a radiátorokon, fűtőtestek, légkondicionálók), válaszd a „Minden szoba külön fűt” opciót, és vedd fel a szobákat a „Szoba hozzáadása” gombbal.",
+        "data_description": {
+          "source": "Mi fűti az egész házat: egy Generic Thermostat, egy másik termosztát (Nest, Tado, Hive…) vagy egy relé, amely a kazánt indítja. A „Minden szoba külön fűt” akkor kell, ha nincs egyetlen, az egész otthont fűtő eszköz: termosztátfejek vagy szelepek a radiátorokon, elektromos fűtőtestek, légkondicionálók, padlófűtési zónák; ilyenkor minden szoba a saját eszközével kerül felvételre, termosztátfejek esetén pedig a kazán relét (vagy a kazánt indító termosztátot) kell hőforrásnak megadni."
+        }
+      },
+      "heating_devices": {
+        "title": "Eszközök",
+        "data": {
+          "climates": "Termosztátok",
+          "switches": "Kapcsolók (relék)",
+          "command_mode": "Parancs",
+          "trv_boost": "Fűtés a szobaérzékelők alapján"
+        },
+        "data_description": {
+          "climates": "A kazánt vezérlő termosztát, például a Generic Thermostat entitás (climate.climate).",
+          "switches": "Csak akkor, ha egy relé közvetlenül, termosztát nélkül fűti a házat.",
+          "command_mode": "Csak a Generic Thermostattól eltérő termosztátokhoz. A különbségről lásd a szoba beállításait.",
+          "trv_boost": "Amíg a ház hőt kér (az érzékelői alapján, a hiszterézissel), a termosztát vagy a termosztátfejek a fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így addig fűtenek, amíg a ház fel nem melegszik; a többi időben a célértéket kapják. Akkor hasznos, ha az eszköz rossz helyen mér (előszobai termosztát, a radiátor melletti termosztátfej). Hőmérséklet-érzékelő szükséges. Csak a Hőmérséklet paranccsal működik. Nem azonos a „Hőforrás indítása és leállítása a saját hőmérséklete alapján” opcióval: az olyan termosztátra való, amely csak a saját termosztátfejes szobákhoz indítja a kazánt (ilyenkor válaszd a „Minden szoba külön fűt” opciót, és a termosztátot add meg hőforrásnak)."
+        }
+      },
+      "heating_on_off": {
+        "title": "Be- / kikapcsolás",
+        "data": {
+          "temperature_sensors": "Hőmérséklet-érzékelők",
+          "hysteresis": "Hiszterézis",
+          "min_on_minutes": "Minimális bekapcsolási idő",
+          "min_off_minutes": "Minimális kikapcsolási idő",
+          "inertia_control": "A megtanult tehetetlenség használata"
+        },
+        "description": "Az integráció a célérték körül be- és kikapcsolja a fűtést.",
+        "data_description": {
+          "temperature_sensors": "A szobában lévő érzékelők, a termosztát érzékelője helyett (pontosabb, ha a termosztát hőforrás mellett van). Hagyd üresen, ha a termosztát érzékelőjét szeretnéd használni; relék esetén kötelező, mert azoknak nincs érzékelőjük.",
+          "hysteresis": "A fűtés a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél indul, és a célérték plusz ennél az értéknél magasabb hőmérsékletnél áll le.",
+          "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
+          "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
+          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termosztát",
+        "data": {
+          "hysteresis": "Hiszterézis"
+        },
+        "description": "A termosztát tartja a hőmérsékletet; az integráció csak a szintet vagy a hőmérsékletet küldi el.",
+        "data_description": {
+          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): a beállított hőmérséklete alatt ennyivel kezdve, fölötte ennyivel befejezve fűtőnek számít, mint egy relé. A hőigény, a kazán, a fűtési idő, a tanulás és az optimális leállítás komfortérzete ebből számolódik."
+        }
+      },
+      "presence_details": {
+        "title": "Előfűtés hazafelé úton",
+        "data": {
+          "arrival_distance": "Előfűtés ennél kisebb távolságnál",
+          "arrival_minutes": "Előfűtés ennél rövidebb menetidőnél"
+        },
+        "data_description": {
+          "arrival_distance": "Az előfűtés akkor indul, amikor valaki ennél közelebb van (a távolság-érzékelővel).",
+          "arrival_minutes": "Az előfűtés akkor indul, amikor valaki ennyi percnél közelebb van (a menetidő-érzékelővel)."
+        }
+      },
+      "weather_details": {
+        "title": "Az időjárás és a szezon értékei",
+        "data": {
+          "cutoff_temp": "Kültéri lekapcsolási hőmérséklet",
+          "cutoff_hysteresis": "A lekapcsolás hiszterézise",
+          "cutoff_avg_hours": "Átlagolás erre az időre",
+          "forecast_hours": "Előrejelzési órák",
+          "season_start": "A szezon kezdete (HH-NN)",
+          "season_end": "A szezon vége (HH-NN)",
+          "season_days": "Automatikus szezon: egymást követő napok",
+          "season_temp": "Az automatikus szezon küszöbe",
+          "compensation_below": "Kompenzáció ez alatt",
+          "compensation_offset": "Kompenzáció"
+        },
+        "data_description": {
+          "cutoff_temp": "A fűtés leáll, ha a kültéri átlaghőmérséklet eléri ezt az értéket vagy fölötte van.",
+          "cutoff_hysteresis": "A fűtés csak a lekapcsolási hőmérséklet mínusz ennyinél vagy az alatt indul újra, hogy ne ingadozzon a lekapcsolási érték körül. Az előrejelzési átlag ugyanezt a határt használja.",
+          "cutoff_avg_hours": "A lekapcsolás az utolsó órák átlagát használja, így egy napos délután nem állítja le a fűtést.",
+          "forecast_hours": "Az átlagban szereplő előrejelzési órák (minden érték a saját órájára, a mért érték a következő előrejelzési óráig). Több óra korábban kapcsolja ki a fűtést egy meleg időszak előtt.",
+          "season_start": "A szezon első napja: hónap és nap, pl. 10-15.",
+          "season_end": "A szezon utolsó napja: hónap és nap, pl. 04-15.",
+          "season_days": "Hány egymást követő napon kell a küszöb alatt (vagy fölött) lennie, hogy a szezon elkezdődjön (vagy véget érjen).",
+          "season_temp": "A napi átlagos kültéri hőmérséklet, amely elindítja vagy befejezi a szezont.",
+          "compensation_below": "Az a kültéri hőmérséklet, amely alatt a kompenzáció hozzáadódik.",
+          "compensation_offset": "A célértékhez hozzáadott fokok (pl. 0,5)."
+        }
+      },
+      "energy_details": {
+        "title": "Energia-küszöbök",
+        "data": {
+          "price_high": "Magas ár ettől",
+          "price_high_offset": "Korrekció magas áron",
+          "price_low": "Alacsony ár eddig",
+          "price_low_offset": "Korrekció alacsony áron",
+          "pv_threshold": "Többlet ettől",
+          "pv_offset": "Korrekció többlet esetén"
+        },
+        "data_description": {
+          "price_high": "Ennél az árnál vagy fölötte a magas ár korrekciója érvényesül.",
+          "price_high_offset": "Általában negatív, pl. -1° amíg az energia drága.",
+          "price_low": "Ennél az árnál vagy alatta az alacsony ár korrekciója érvényesül.",
+          "price_low_offset": "Általában pozitív, pl. +1° amíg az energia olcsó (elektromos fűtés, hőszivattyú).",
+          "pv_threshold": "Az a többlet, amelytől a korrekció érvényesül.",
+          "pv_offset": "A többlet ideje alatt hozzáadott fokok (pl. +1)."
+        }
+      },
+      "boiler_details": {
+        "title": "Hőforrás",
+        "data": {
+          "boiler_min_rooms": "A hőforrás indításához szükséges szobák száma",
+          "boiler_min_on": "A hőforrás minimális bekapcsolási ideje",
+          "boiler_min_off": "A hőforrás minimális kikapcsolási ideje",
+          "keep_last_open": "Az utolsó termosztátfej nyitva tartása",
+          "circuits": "Körrelék",
+          "boiler_boost": "A hőforrás indítása és leállítása a saját hőmérséklete alapján",
+          "boiler_idle_temp": "A hőforrás készenléti hőmérséklete",
+          "source_criterion": "A másodlagos hőforrás automatikus kiválasztása"
+        },
+        "data_description": {
+          "boiler_min_rooms": "Hány szobának kell hőt kérnie az indításhoz. 1 = bármelyik szoba. A másodlagos szobák (Can start the house heat source ki) nem számítanak.",
+          "boiler_min_on": "Minimális futási idő, a rövid ciklusok ellen. 0 (alapértelmezés) = a hőforrás leáll, amint egyik szoba sem kér hőt. Hosszabb időhöz bypass vagy termosztátfej nélküli radiátor kell.",
+          "boiler_min_off": "Minimális szünet két indítás között.",
+          "keep_last_open": "Amikor egyik szoba sem kér már hőt, az utolsó hőt kérő szoba termosztátfejei nyitva maradnak (a szoba maximális hőmérsékletét kapják, vagy bekapcsolva maradnak), így a hőforrásban és a csövekben maradt hőnek van útja, mint egy bypassnál, és a szelep éjszaka sem mozdul újra. Amíg egy másik szoba hőt nem kér, egy erősebb szabály veszi át a szobát (ablak, kézi módosítás, szünet, mód, meleg kint), vagy maga a szoba kér hőt. A szoba közben nem kér hőt, de a célértékénél melegebb lehet, és a tanulás kihagyja ezt az időt. Alapértelmezés szerint ki van kapcsolva.",
+          "circuits": "Csak akkor, ha a kazánon több fűtőkör van (pl. padlófűtés és radiátorok), mindegyik saját szivattyú- vagy zónaszelep-relével. A hőforrásra kötött szoba ilyenkor kiválasztja a körét (a saját beállításaiban): amikor hőt kér, először a köre relé kapcsol be, aztán a kazán; amikor egy szobának sincs rá szüksége, először a kazán áll le, aztán a körrelé. A kazán nem indul el olyan szobáért, amelynek a köre ki van kapcsolva. Üres (alapértelmezés): nincsenek körök, semmi sem változik.",
+          "boiler_boost": "Egy termosztát hőforrásként (pl. Hive, Nest, Tado, egy Generic Thermostat) a kazánt csak a saját célértéke és érzékelője alapján indítja. Be (alapértelmezés): fűtő módban marad; az indításhoz a ház maximális hőmérsékletét kapja, a leállításhoz a készenléti hőmérsékletet (alapértelmezés szerint a ház fagyvédelmi hőmérséklete) (így fagy ellen akkor is véd, ha a Home Assistant leáll). A kézzel beállított saját célértékét visszaveszi. Ki: csak a módját kapcsolja (fűtés / ki). A célhőmérséklet nélküli termosztátot mindig a módjával kapcsolja. Nem azonos az egész ház zónájának „Fűtés a szobaérzékelők alapján” opciójával: az olyan termosztátra való, amely maga fűti az egész otthont.",
+          "boiler_idle_temp": "Csak a „A hőforrás indítása és leállítása a saját hőmérséklete alapján” opcióval: ezt kapja a termosztát, amíg egyik szoba sem kér hőt. Üres (alapértelmezés): a ház fagyvédelmi hőmérséklete, így a kazán kikapcsolva marad. Egy magasabb érték (pl. 17,5 °C) lehetővé teszi, hogy a termosztát a saját területét a saját érzékelője szerint ezen a hőmérsékleten tartsa: akkor hasznos, ha termosztátfej nélküli radiátorokat is fűt. A ház maximális hőmérséklete alatt kell lennie.",
+          "source_criterion": "Mi választja ki a másodlagos hőforrást Automatikus módban: Napelemes többlet (a napelem-érzékelő a küszöbe fölött van, az Energia részben), Hideg kint (egy hőmérséklet alatt, a következő lépésben), Olcsó áram (az ár az alacsony határán vagy alatta van, az Energia részben), Saját entitás (egy általad választott be / ki entitás: be = a másodlagos hőforrás). Csak azok szerepelnek, amiket a ház beállított. Egyik sem (alapértelmezés): nincs Automatikus, a hőforrást kézzel vagy automatizmussal választod. Napelemes többletnél a panelek termelését vagy a hőszivattyút is tartalmazó többletet használd: egy exportérzékelő leesik, amint a hőszivattyú elindul, és a hőforrások ide-oda kapcsolgatnának."
+        }
+      },
+      "boiler_circuits": {
+        "title": "Fűtőkörök",
+        "data": {
+          "circuits": "Körrelék"
+        },
+        "data_description": {
+          "circuits": "A fűtőkörök zónaszelepeinek (vagy szivattyúinak) relé, pl. emeletenként egy. A szoba ilyenkor kiválasztja a körét (a saját beállításaiban): a relé addig be van kapcsolva, amíg a kör egyik szobája hőt kér, és kikapcsol, amint egyik sem. Üres (alapértelmezés): nincsenek körök."
+        },
+        "description": "Hőforrás nélkül: a kazánhoz kötött zónaszelepekhez, amelyek nyitáskor maguk indítják a kazánt (pl. emeletenként egy szelep). Az integráció kinyitja egy kör szelepét, amíg valamelyik szobája hőt kér, és bezárja, amikor egyik sem; a kazán a szelepeket követi."
+      },
+      "behavior_details": {
+        "title": "Kézi módosítások",
+        "data": {
+          "override_hours": "Rögzített időtartam"
+        },
+        "data_description": {
+          "override_hours": "Meddig marad meg egy kézi módosítás."
+        }
+      },
+      "heating_boost": {
+        "title": "Fűtés a szobaérzékelők alapján",
+        "description": "Amíg a ház hőt kér, a termosztát (vagy a termosztátfejek) az alábbi hőmérsékletet kapják, a többi időben a célértéket. A ház a célérték mínusz a hiszterézistől a célérték plusz a hiszterézisig kér hőt, az érzékelői alapján.",
+        "data": {
+          "temperature_sensors": "Hőmérséklet-érzékelők",
+          "trv_boost_temperature": "Hőmérséklet fűtés közben",
+          "hysteresis": "Hiszterézis",
+          "inertia_control": "A megtanult tehetetlenség használata"
+        },
+        "data_description": {
+          "temperature_sensors": "A ház szobáiban lévő érzékelők: a hőigény ezekből dől el, nem a termosztát vagy a termosztátfejek érzékelőjéből.",
+          "trv_boost_temperature": "A termosztátnak (vagy a termosztátfejeknek) küldjük, amíg a ház hőt kér; sosem a célérték alatt, és sosem a ház vagy az eszköz maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
+          "hysteresis": "A ház a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél kér hőt, és a célérték plusz ennél az értéknél magasabbnál hagyja abba, az érzékelői alapján.",
+          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a hiszterézis sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a hiszterézis dönt."
+        }
+      },
+      "boiler_source": {
+        "title": "A másodlagos hőforrás automatikus kiválasztása",
+        "description": "A hőforrás csak akkor vált, ha a feltétel a váltási idő óta megváltozott maradt.",
+        "data": {
+          "source_criterion_entity": "Feltétel-entitás",
+          "source_cold_below": "Másodlagos hőforrás ez alatt",
+          "source_switch_minutes": "Váltási idő"
+        },
+        "data_description": {
+          "source_criterion_entity": "Be: a másodlagos hőforrás fűt; ki: az elsődleges. Például egy sablon bináris érzékelő vagy egy input boolean.",
+          "source_cold_below": "Az a kültéri hőmérséklet, amely alatt a másodlagos hőforrás fűt (pl. a kazán, ha az elsődleges hőforrás a hőszivattyú, és az már nem bírja).",
+          "source_switch_minutes": "Mennyi ideig kell a feltételnek megváltozva maradnia, mielőtt a hőforrás vált (alapértelmezés 15 perc), hogy egy felhő vagy egy rövid áringadozás ne kapcsolgassa ide-oda a hőforrásokat. 0 = azonnal. A kézzel választott hőforrás azonnal vált."
+        }
+      },
+      "display": {
+        "title": "Megjelenítés a panelen és a kártyán",
+        "data": {
+          "shown_modes": "Megjelenített módgombok",
+          "show_people": "Személyek",
+          "show_house_values": "A ház értékei",
+          "shown_buttons": "Megjelenített gombok"
+        },
+        "data_description": {
+          "shown_modes": "Az Auto mindig látszik, és az aktív mód is, még ha nincs bejelölve. A mód entitás minden módot megtart, az automatizmusokhoz.",
+          "show_people": "A személyek képei a jelenlét mellett.",
+          "show_house_values": "Kültéri hőmérséklet, szezon, hőigény és fűtési idő.",
+          "shown_buttons": "A bekapcsolt gomb (szünet, vendégek, beállított szabadság) akkor is látszik, ha nincs bejelölve, hogy látható és leállítható legyen."
+        }
+      }
+    },
+    "error": {
+      "invalid_month_day": "Használd a HH-NN formátumot, pl. 10-15.",
+      "no_devices": "Válassz ki legalább egy eszközt.",
+      "sensor_required": "A reléknek szükségük van a szoba hőmérséklet-érzékelőjére.",
+      "outdoor_required": "Kültéri hőmérséklet-érzékelő vagy időjárás entitás szükséges (fent).",
+      "weather_required": "Az előrejelzéshez időjárás entitás szükséges (fent).",
+      "cutoff_required": "Az előrejelzés a lekapcsolással működik: kapcsold be a „A fűtés kikapcsolása, ha kint meleg van” opciót.",
+      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet.",
+      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is.",
+      "entity_is_gt_heater": "A(z) {entity} egy Generic Thermostat relé, amelyet a(z) {owner} használ. Itt nem vezérelhető.",
+      "outdoor_is_room_sensor": "A(z) {entity} a(z) {owner} hőmérséklet-érzékelője. A kültéri érzékelőnek másik érzékelőnek kell lennie.",
+      "room_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelője. Válassz egy szobán belüli érzékelőt.",
+      "boost_sensor_required": "A szobaérzékelők alapján történő fűtéshez hőmérséklet-érzékelő kell.",
+      "boost_temperature_only": "A szobaérzékelők alapján történő fűtés csak a Hőmérséklet paranccsal működik.",
+      "invalid_recipient": "A(z) „{recipient}” nem használható: írj egy notify szolgáltatást (notify.név), amelyet opcionálisan e-mail címek követnek, pl. notify.me_gmail_com: ana@example.com, ion@example.com.",
+      "idle_not_below_max": "A készenléti hőmérsékletnek a ház maximális hőmérséklete alatt kell lennie.",
+      "entity_is_circuit": "A(z) {entity} a(z) {owner} körrelé. Nem lehet egyben egy szoba eszköze vagy egy másik kör.",
+      "circuit_is_source": "A hőforrás nem lehet egyben körrelé is.",
+      "secondary_without_primary": "A másodlagos hőforráshoz hőforrás szükséges.",
+      "secondary_is_primary": "A másodlagos hőforrásnak a hőforrástól eltérő eszköznek kell lennie.",
+      "criterion_is_source": "A kritérium nem lehet az egyik hőforrás."
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Szoba",
+      "initiate_flow": {
+        "user": "Szoba hozzáadása",
+        "reconfigure": "Szoba újrakonfigurálása"
+      },
+      "step": {
+        "basics": {
+          "title": "Szoba",
+          "data": {
+            "name": "Név",
+            "area": "Terület",
+            "source": "Fűti"
+          },
+          "data_description": {
+            "name": "Az eszközökön és a kártyán jelenik meg.",
+            "area": "Opcionális; a szobát egy Home Assistant területhez köti.",
+            "source": "Generic Thermostat: megtartja a saját előbeállításait és hőmérsékleteit, az integráció csak kiválasztja őket. Más termosztátok / termosztátfejek: a parancsot a következő lépésben add meg. Relé: az integráció maga kapcsolja be és ki."
+          }
+        },
+        "devices": {
+          "title": "Eszközök",
+          "data": {
+            "climates": "Termosztátok",
+            "switches": "Kapcsolók (relék)",
+            "command_mode": "Parancs",
+            "trv_boost": "Fűtés a szobaérzékelő alapján",
+            "use_house_source": "A ház hőforrásából fűt"
+          },
+          "data_description": {
+            "climates": "A szoba termosztátjai. Ha egy szobában több termosztát van, mind ugyanazt a parancsot kapja.",
+            "switches": "A szobát fűtő relék. Üresen, bekapcsolt „A ház hőforrásából fűt” mellett: szelep nélküli egyszerű radiátorok, amelyek akkor fűtenek, amikor a kazán megy; a szoba a hőmérséklet-érzékelője alapján indítja a kazánt.",
+            "command_mode": "Hőmérséklet: az integráció elküldi az egyes szintek hőmérsékletét (a legtöbb termosztátfej); az automata (saját ütemezésű) termosztátfejet fűtés módba teszi. Előbeállítás: minden szint a termosztát egy előbeállítását használja, a termosztát hőmérsékletével. Be / ki: a termosztátot csak be- és kikapcsolja, a hőmérsékletet az integráció tartja.",
+            "trv_boost": "Amíg a szoba hőt kér, a termosztátfejek a Fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így nyitva maradnak, amíg a szoba fel nem melegszik; máskor a célértéket kapják. A hőigény ilyenkor a szobaérzékelőből jön, a hiszterézissel. Hőmérséklet-érzékelő kell a szobában. Csak a Hőmérséklet paranccsal.",
+            "use_house_source": "Be: a szoba hője a ház hőforrásából jön (kazánra kötött radiátorok): amikor hőt kér, elindítja a kazánt (hacsak a következő lépésben nem másodlagos szoba), és csak akkor fűt, amikor a kazán megy. Ki: a szobának saját hője van (elektromos fűtő, hőszivattyú, légkondicionáló): nem indítja a kazánt, és akkor fűt, amikor a saját eszköze megy."
+          }
+        },
+        "house_source": {
+          "title": "A ház hőforrása",
+          "data": {
+            "starts_house_source": "Indíthatja a ház hőforrását",
+            "circuit": "Kör",
+            "top_up": "Utántöltés, amíg a kazán megy"
+          },
+          "data_description": {
+            "starts_house_source": "Be (alapértelmezés): amikor ez a szoba hőt kér, elindítja a ház hőforrását (a kazánt), mint minden szoba. Ki: másodlagos szoba. Soha nem indítja a kazánt saját magáért; a termosztátfejei, szelepei vagy relék ettől még kinyitnak, ha a célérték alatt van, így csak akkor kap hőt, amikor a kazán egy másik szobáért megy. Jó olyan szobáknak, amelyek ne legyenek hidegek, de nem kell meghatározott időre melegnek lenniük: beépített erkély, vendégszoba, előszoba, kamra. Enyhe napon a kazán keveset megy, így a szoba órákig a célértéke alatt maradhat. A fagyvédelem biztonsági okból ilyenkor is elindítja neki a kazánt. Nem számít bele a hőforrás indításához szükséges szobák számába.",
+            "circuit": "A szoba fűtőköre (szivattyú- vagy zónaszelep-relé), a ház körei közül. A relé a kazán előtt kapcsol be, amikor a szoba hőt kér, és a kazán leállása után kapcsol ki, ha a kör egyik szobájának sincs rá szüksége. Üres: a szobának nincs köre.",
+            "top_up": "Ki (alapértelmezés). Be: amíg a kazán más szobákért megy, és ez a szoba kicsit a célértéke alatt van (a hiszterézisen belül, alapértelmezés szerint 0,3 °C, tehát még nem kér hőt), a termosztátfejei vagy a relé kinyit, és felfűt a célértékre. Hamarosan úgyis kérne hőt és újra elindítaná a kazánt: így a kazán ritkábban indul. Soha nem indítja és nem tartja futva a kazánt, nem számít bele a szükséges szobák számába, és körrel csak akkor fűt, ha az a kör már nyitva van. Nem működik kézi módosításkor, nyitott ablaknál, szünetben és az optimális leállítás alatt. A másodlagos szobánál, amely nem indítja a kazánt, elkapja a hőt, amíg a kazán más szobákért megy, így nem marad a célértéke alatt a következő indulásig."
+          }
+        },
+        "room_circuit": {
+          "title": "Fűtőkör",
+          "data": {
+            "circuit": "Kör"
+          },
+          "data_description": {
+            "circuit": "A szoba fűtőköre (zónaszelep- vagy szivattyú-relé), a ház körei közül. A relé bekapcsol, amíg a szoba hőt kér, és kikapcsol, ha a kör egyik szobája sem. Üres: a szobának nincs köre."
+          }
+        },
+        "control_on_off": {
+          "title": "Be- / kikapcsolás",
+          "description": "Az integráció a célérték körül be- és kikapcsolja a fűtést.",
+          "data": {
+            "hysteresis": "Hiszterézis",
+            "min_on_minutes": "Minimális bekapcsolási idő",
+            "min_off_minutes": "Minimális kikapcsolási idő",
+            "inertia_control": "A megtanult tehetetlenség használata"
+          },
+          "data_description": {
+            "hysteresis": "A fűtés a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél indul, és a célérték plusz ennél az értéknél magasabb hőmérsékletnél áll le.",
+            "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
+            "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
+            "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt."
+          }
+        },
+        "control_thermostat": {
+          "title": "Termosztát",
+          "description": "A termosztát tartja a hőmérsékletet; az integráció csak a szintet vagy a hőmérsékletet küldi el.",
+          "data": {
+            "hysteresis": "Hiszterézis"
+          },
+          "data_description": {
+            "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): a beállított hőmérséklete alatt ennyivel kezdve, fölötte ennyivel befejezve fűtőnek számít, mint egy relé. A hőigény, a kazán, a fűtési idő, a tanulás és az optimális leállítás komfortérzete ebből számolódik."
+          }
+        },
+        "levels": {
+          "title": "Szintek",
+          "data": {
+            "nearby_mode": "Amikor senki sincs otthon, de valaki a közelben van",
+            "nearby_not_above_schedule": "Nem az ütemezés fölött",
+            "name_home": "A „home” szint neve",
+            "name_sleep": "A „sleep” szint neve",
+            "name_eco": "Az „eco” szint neve",
+            "name_away": "Az „away” szint neve",
+            "name_comfort": "A „comfort” szint neve",
+            "name_activity": "Az „activity” szint neve",
+            "device_home": "Termosztát előbeállítása a „home” szinthez",
+            "device_sleep": "Termosztát előbeállítása a „sleep” szinthez",
+            "device_eco": "Termosztát előbeállítása az „eco” szinthez",
+            "device_away": "Termosztát előbeállítása az „away” szinthez",
+            "device_comfort": "Termosztát előbeállítása a „comfort” szinthez",
+            "device_activity": "Termosztát előbeállítása az „activity” szinthez",
+            "temp_home": "A „home” hőmérséklete",
+            "temp_sleep": "A „sleep” hőmérséklete",
+            "temp_eco": "Az „eco” hőmérséklete",
+            "temp_away": "Az „away” hőmérséklete",
+            "temp_comfort": "A „comfort” hőmérséklete",
+            "temp_activity": "Az „activity” hőmérséklete"
+          },
+          "description": "A szintek szerepe rögzített: home, sleep, eco (a közelben), away (távol / szabadság), comfort és activity.",
+          "data_description": {
+            "nearby_mode": "Eco előbeállítás: az eco szintet használja. Rögzített hőmérséklet: a hőmérsékletet a következő oldalon adod meg (Generic Thermostat esetén az előbeállítás „none” lesz).",
+            "nearby_not_above_schedule": "Bejelölve: ha az ütemezés alacsonyabb, mint a „közelben” szint vagy hőmérséklet, az alacsonyabb érvényes (éjjel a városban lenni nem fűt többet, mint otthon lenni). Nincs bejelölve: a „közelben” szint vagy hőmérséklet érvényes.",
+            "name_home": "Így hívják ezt a szintet az ütemezésben és a kártyán. Ha nincs szükséged másik névre, hagyd az alapértelmezettet.",
+            "name_sleep": "Így hívják ezt a szintet az ütemezésben és a kártyán. Ha nincs szükséged másik névre, hagyd az alapértelmezettet.",
+            "name_eco": "Így hívják ezt a szintet az ütemezésben és a kártyán. Ha nincs szükséged másik névre, hagyd az alapértelmezettet.",
+            "name_away": "Így hívják ezt a szintet az ütemezésben és a kártyán. Ha nincs szükséged másik névre, hagyd az alapértelmezettet.",
+            "name_comfort": "Így hívják ezt a szintet az ütemezésben és a kártyán. Ha nincs szükséged másik névre, hagyd az alapértelmezettet.",
+            "name_activity": "Így hívják ezt a szintet az ütemezésben és a kártyán. Ha nincs szükséged másik névre, hagyd az alapértelmezettet.",
+            "device_home": "A termosztát előbeállítása ehhez a szinthez (talált előbeállítások: {presets}); a termosztát megtartja a saját hőmérsékletét. Hagyd üresen, ha a termosztátnak nincs ilyen előbeállítása: ekkor az alatta lévő szint hőmérsékletét küldi el (ez akkor is látszik, ha a termosztát nem jelzi az előbeállítás hőmérsékletét).",
+            "device_sleep": "A termosztát előbeállítása ehhez a szinthez (talált előbeállítások: {presets}); a termosztát megtartja a saját hőmérsékletét. Hagyd üresen, ha a termosztátnak nincs ilyen előbeállítása: ekkor az alatta lévő szint hőmérsékletét küldi el (ez akkor is látszik, ha a termosztát nem jelzi az előbeállítás hőmérsékletét).",
+            "device_eco": "A termosztát előbeállítása ehhez a szinthez (talált előbeállítások: {presets}); a termosztát megtartja a saját hőmérsékletét. Hagyd üresen, ha a termosztátnak nincs ilyen előbeállítása: ekkor az alatta lévő szint hőmérsékletét küldi el (ez akkor is látszik, ha a termosztát nem jelzi az előbeállítás hőmérsékletét).",
+            "device_away": "A termosztát előbeállítása ehhez a szinthez (talált előbeállítások: {presets}); a termosztát megtartja a saját hőmérsékletét. Hagyd üresen, ha a termosztátnak nincs ilyen előbeállítása: ekkor az alatta lévő szint hőmérsékletét küldi el (ez akkor is látszik, ha a termosztát nem jelzi az előbeállítás hőmérsékletét).",
+            "device_comfort": "A termosztát előbeállítása ehhez a szinthez (talált előbeállítások: {presets}); a termosztát megtartja a saját hőmérsékletét. Hagyd üresen, ha a termosztátnak nincs ilyen előbeállítása: ekkor az alatta lévő szint hőmérsékletét küldi el (ez akkor is látszik, ha a termosztát nem jelzi az előbeállítás hőmérsékletét).",
+            "device_activity": "A termosztát előbeállítása ehhez a szinthez (talált előbeállítások: {presets}); a termosztát megtartja a saját hőmérsékletét. Hagyd üresen, ha a termosztátnak nincs ilyen előbeállítása: ekkor az alatta lévő szint hőmérsékletét küldi el (ez akkor is látszik, ha a termosztát nem jelzi az előbeállítás hőmérsékletét).",
+            "temp_home": "A szint hőmérséklete. Később a kártyáról módosítható.",
+            "temp_sleep": "A szint hőmérséklete. Később a kártyáról módosítható.",
+            "temp_eco": "A szint hőmérséklete. Később a kártyáról módosítható.",
+            "temp_away": "A szint hőmérséklete. Később a kártyáról módosítható.",
+            "temp_comfort": "A szint hőmérséklete. Később a kártyáról módosítható.",
+            "temp_activity": "A szint hőmérséklete. Később a kártyáról módosítható."
+          }
+        },
+        "sensors": {
+          "title": "Érzékelők",
+          "data": {
+            "temperature_sensors": "Hőmérséklet-érzékelők",
+            "calibration_mode": "Termosztátfej kalibrálása",
+            "occupancy_sensors": "Jelenlétérzékelők",
+            "humidity_sensor": "Páratartalom-érzékelő",
+            "room_users": "Használja"
+          },
+          "data_description": {
+            "temperature_sensors": "A szobában lévő érzékelők, a termosztát érzékelője helyett (pontosabb, ha a termosztát hőforrás mellett van). Hagyd üresen, ha a termosztát érzékelőjét szeretnéd használni; relék esetén kötelező, mert azoknak nincs érzékelőjük.",
+            "calibration_mode": "A fenti szobai hőmérséklet-érzékelő kell hozzá. Eltolás: a termosztátfej érzékelőjét korrigálja. Külső hőmérséklet: a szoba hőmérsékletét beírja a termosztátfejbe (ha támogatja). Egyébként ki.",
+            "occupancy_sensors": "A szoba mozgás- / jelenlétérzékelői: ha a szoba egy ideig üres, eco szintre áll akkor is, ha valaki otthon van. Hagyd üresen azoknál a szobáknál, amelyek csak az ütemezést kövessék.",
+            "humidity_sensor": "Csak a penészkockázat riasztáshoz: a szoba páratartalma a ház kültéri hőmérsékletével megadja a páratartalmat a leghidegebb falnál. Enélkül (vagy kültéri hőmérséklet nélkül) nem megy penészriasztás.",
+            "room_users": "Személyek (vagy kapcsolók és segédek, amelyek bekapcsolva vannak, amíg a szobát használják), akikért a szobát fűtik. Amíg mások otthon vannak, de ezek közül senki, a szoba away szintre áll (eco-ra, ha egyikük a közelben van), a ház érkezési és távozási késleltetésével. Hagyd üresen, ha mindenkinek fűtsön, mint a ház többi része."
+          }
+        },
+        "sensors_gt": {
+          "title": "Érzékelők",
+          "description": "A Generic Thermostat a saját konfigurációjában megadott érzékelő szerint tartja a hőmérsékletet, ezért az integráció is azt használja. Másik érzékelő használatához módosítsd a Generic Thermostat beállításaiban.",
+          "data": {
+            "occupancy_sensors": "Jelenlétérzékelők",
+            "humidity_sensor": "Páratartalom-érzékelő",
+            "room_users": "Használja"
+          },
+          "data_description": {
+            "occupancy_sensors": "A szoba mozgás- / jelenlétérzékelői: ha a szoba egy ideig üres, eco szintre áll akkor is, ha valaki otthon van. Hagyd üresen azoknál a szobáknál, amelyek csak az ütemezést kövessék.",
+            "humidity_sensor": "Csak a penészkockázat riasztáshoz: a szoba páratartalma a ház kültéri hőmérsékletével megadja a páratartalmat a leghidegebb falnál. Enélkül (vagy kültéri hőmérséklet nélkül) nem megy penészriasztás.",
+            "room_users": "Személyek (vagy kapcsolók és segédek, amelyek bekapcsolva vannak, amíg a szobát használják), akikért a szobát fűtik. Amíg mások otthon vannak, de ezek közül senki, a szoba away szintre áll (eco-ra, ha egyikük a közelben van), a ház érkezési és távozási késleltetésével. Hagyd üresen, ha mindenkinek fűtsön, mint a ház többi része."
+          }
+        },
+        "windows": {
+          "title": "Ablakok és ajtók",
+          "data": {
+            "window_sensors": "Ablakérzékelők",
+            "linked_window_sensors": "Más szobák ablakai",
+            "window_drop_detect": "Nyitott ablak felismerése a hőmérsékletből",
+            "other_heat": "Más eszközök, amelyek fűtik a szobát"
+          },
+          "data_description": {
+            "window_sensors": "A szoba ablakai és ajtói. Hagyd üresen, ha nincs ilyen (az alábbi hőmérsékletesés-felismerés segíthet).",
+            "linked_window_sensors": "Más szobák ablakai, amelyek ezt is hűtik, pl. a nappali erkélyajtaja az előszobának.",
+            "window_drop_detect": "A gyors hőmérsékletesést 15 percig nyitott ablaknak veszi. Hasznos ablakérzékelő nélküli szobákban.",
+            "other_heat": "Eszközök, amelyekkel te magad fűtöd ezt a szobát, pl. egy split klíma. Amíg valamelyik fűt (fűtés módban; automata módban csak akkor, ha azt jelzi, hogy fűt), a szoba nem fűt a saját eszközeiből, mint nyitott ablaknál fagyvédelmen, és közben nem tanul semmit. Az SHC csak olvassa őket, soha nem kapcsolja. Nem lehet a szoba saját eszköze."
+          }
+        },
+        "schedule": {
+          "title": "Ütemezés",
+          "data": {
+            "schedule_source": "Az ütemezés forrása",
+            "optimal_start": "Optimális indítás",
+            "optimal_stop": "Optimális leállítás"
+          },
+          "data_description": {
+            "schedule_source": "Belső ütemezés: itt írod vagy a kártyáról szerkeszted. Ütemezés segéd: egy Home Assistant Schedule segéd dönt két szint között.",
+            "optimal_start": "Korábban kezd fűteni, hogy a következő szintet időre elérje. A fűtési sebességet néhány nap alatt tanulja meg.",
+            "optimal_stop": "A következő hidegebb szint előtt csökkenti a szintet, olyan korán, ameddig a szoba kihűlhet anélkül, hogy kikerülne az aktuális szint komfortjából. A hűlést a hőigény nélküli időszakokból tanulja. Kültéri hőmérséklet kell hozzá (érzékelő vagy időjárás) a ház beállításaiban; csak akkor látszik."
+          }
+        },
+        "extras": {
+          "title": "Extrák",
+          "data": {
+            "device_change": "Módosítás egy termosztáton",
+            "solar_offset": "Napsugárzás",
+            "valve_exercise": "Szelepmozgatás"
+          },
+          "data_description": {
+            "device_change": "Több termosztát esetén a szobában. Csak az a termosztát: a termosztáton beállított hőmérséklet vagy előbeállítás ott marad (a többi megtartja a döntést). Az egész szoba: úgy veszi, mint a kártyáról jövő módosítást, és elküldi a szoba minden termosztátjának (mindegyik a saját határain és eltolásán belül); egy szint előbeállítása azt a szintet állítja. A ki és a nem szint előbeállítás (boost) azon a termosztáton marad. Az egész szobával kapcsold ki a termosztátok saját, a célértéket módosító funkcióit (ablakérzékelés, boost), és használj ablakérzékelőt a szobában.",
+            "solar_offset": "Negatív érték (pl. -1) csökkenti a célértéket, amíg süt a nap, a naptól felmelegedő szobákhoz. A ház időjárás entitását használja (csak akkor látszik, ha van beállítva). 0 = ki. Ettől függetlenül az optimális indításhoz és leállításhoz magától megtanulja, mennyire melegíti a nap a szobát.",
+            "valve_exercise": "Hetente egyszer 5 percre teljesen kinyitja a termosztátfejeket a vízkő ellen, minden módban (nyáron is). Szünet, kézi módosítás vagy nyitott ablak miatt ugyanaznap későbbre tolódik; nem kér hőt."
+          }
+        },
+        "levels_nearby": {
+          "title": "A közelben",
+          "data": {
+            "nearby_temp": "Rögzített hőmérséklet a közelben"
+          },
+          "data_description": {
+            "nearby_temp": "Az elküldött hőmérséklet, amíg senki sincs otthon, és valaki a közelben van. Később a kártyáról módosítható."
+          }
+        },
+        "sensors_details": {
+          "title": "Érzékelők: részletek",
+          "data": {
+            "temperature_aggregation": "Több érzékelő",
+            "calibration_entities": "Kalibrációs entitások",
+            "occupancy_minutes": "Eco, ha nincs mozgás ennyi ideig",
+            "occupancy_return_minutes": "Visszatérés az eco-ból ennyi jelenlét után",
+            "hysteresis": "Hiszterézis"
+          },
+          "data_description": {
+            "temperature_aggregation": "Több érzékelő esetén: átlag, a leghidegebb vagy a medián.",
+            "calibration_entities": "A termosztátfejek szám entitásai (eltolás vagy külső hőmérséklet).",
+            "occupancy_minutes": "Mennyi ideig legyen üres a szoba, mielőtt eco-ra áll.",
+            "occupancy_return_minutes": "Mennyi ideig kell megszakítás nélkül valakinek jelen lennie, hogy a mozgás hiánya miatt eco-ban lévő szoba újra az ütemezését kövesse. 0 = azonnal (mint korábban). Egy rövidebb látogatás (valaki elvesz valamit és kimegy) a szobát eco-ban hagyja, és a számlálás a következő jelenlétnél indul újra. A jelenlét megszakítás nélkül számít: az a mozgásérzékelő, amely a mozdulatok között kikapcsol, újraindítja a számlálást, ezért jobb a jelenlétérzékelő (mmWave) vagy a hosszú visszaesési idejű mozgásérzékelő.",
+            "hysteresis": "Szobaérzékelővel ez dönt a fagyvédelemről: ez alatt a termosztátfejek nyitásra kényszerülnek, a fagyvédelem plusz ez az érték eléréséig. Az „Utántöltés, amíg a kazán megy” opcióval: amíg a kazán más szobákért megy, a szoba utántöltést kap, ha a célértéke alatt ennél kisebb mértékben van (még nem kér hőt)."
+          }
+        },
+        "windows_details": {
+          "title": "Ablakok: késleltetések és művelet",
+          "data": {
+            "window_open_delay": "Nyitási késleltetés",
+            "window_close_delay": "Zárási késleltetés",
+            "window_action": "Nyitott ablaknál",
+            "window_drop_degrees": "Hőmérsékletesés",
+            "window_drop_minutes": "Ennyi időn belül"
+          },
+          "data_description": {
+            "window_open_delay": "Mennyi ideig kell nyitva lennie az ablaknak, mielőtt a fűtés reagál. Az ennél rövidebb szellőztetést figyelmen kívül hagyja.",
+            "window_close_delay": "Mennyit várjon becsukás után, mielőtt újra fűt.",
+            "window_action": "A fagyvédelem minimális hőmérsékletet tart. A kikapcsolás leállítja a fűtést.",
+            "window_drop_degrees": "Az az esés, amely nyitott ablaknak számít.",
+            "window_drop_minutes": "Az idő, amelyen belül az esésnek be kell következnie."
+          }
+        },
+        "schedule_internal": {
+          "title": "Ütemezés",
+          "data": {
+            "schedule": "Ütemezés"
+          },
+          "description": "Soronként egy profil: `profil: HH:MM előbeállítás, HH:MM előbeállítás`. Hogy melyik profil mely napokra szól és be van-e kapcsolva, a kártyán (Ütemezés) állítható. A korábbi workday, weekend vagy mon…sun nevű profilok megtartják a napjaikat. {error}",
+          "data_description": {
+            "schedule": "pl. `workday: 00:00 sleep, 06:00 home, 22:00 sleep`. A kártyáról könnyebb szerkeszteni."
+          }
+        },
+        "schedule_helper": {
+          "title": "Ütemezés segéd",
+          "data": {
+            "schedule_helper": "Ütemezés segéd",
+            "helper_on_preset": "Szint, amíg a segéd be van kapcsolva",
+            "helper_off_preset": "Szint, amíg a segéd ki van kapcsolva"
+          },
+          "data_description": {
+            "schedule_helper": "Egy Home Assistant Schedule segéd (Beállítások → Segédek).",
+            "helper_on_preset": "Szint, amíg a segéd be van kapcsolva.",
+            "helper_off_preset": "Szint, amíg a segéd ki van kapcsolva."
+          }
+        },
+        "schedule_optimal": {
+          "title": "Optimális indítás / leállítás",
+          "data": {
+            "optimal_start_max_minutes": "Maximális korai indítás",
+            "optimal_stop_minutes": "Maximális korai leállítás",
+            "stop_tolerance": "Az optimális leállítás tűrése"
+          },
+          "data_description": {
+            "optimal_start_max_minutes": "Soha nem indít ennél korábban.",
+            "optimal_stop_minutes": "Soha nem áll le ennél korábban. Amíg a hűlést meg nem tanulta, az alacsonyabb szint ennyivel korábban indul.",
+            "stop_tolerance": "A hvac_action-t jelentő termosztátoknál: mennyivel eshet a szoba az aktuális szint alá az ütemezett váltás előtt (a komfortja). 0 = a szoba nem eshet a szint alá, így csak akkor áll le korán, ha melegebb a szintnél."
+          }
+        },
+        "extras_valves": {
+          "title": "Szelepmozgatás",
+          "data": {
+            "valve_exercise_day": "Nap",
+            "valve_exercise_time": "Idő"
+          },
+          "data_description": {
+            "valve_exercise_day": "A szelepmozgatás napja.",
+            "valve_exercise_time": "A szelepmozgatás ideje (akkor a legjobb, amikor senkinek sem kell hő)."
+          }
+        },
+        "control_boost": {
+          "title": "Fűtés a szobaérzékelő alapján",
+          "description": "Amíg a szoba hőt kér, a termosztátfejek a Fűtés közbeni hőmérsékletet kapják, máskor a célértéket. A szoba a célérték mínusz hiszterézistől a célérték plusz hiszterézisig kér hőt, a szobaérzékelő mérése szerint.",
+          "data": {
+            "trv_boost_temperature": "Hőmérséklet fűtés közben",
+            "hysteresis": "Hiszterézis",
+            "inertia_control": "A megtanult tehetetlenség használata"
+          },
+          "data_description": {
+            "trv_boost_temperature": "A termosztátfejeknek küldi, amíg a szoba hőt kér; soha nem a célérték alatt és soha nem a ház vagy a termosztátfejek maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
+            "hysteresis": "A szoba a célérték mínusz ez az érték alatt kér hőt, és a célérték plusz ez az érték fölött áll le, a szobaérzékelő mérése szerint.",
+            "inertia_control": "Ha a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban véget ér, ha a már leadott hő magától a hiszterézissáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. A sáv marad a határ. Ki: csak a hiszterézis dönt."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Mentve."
+      },
+      "error": {
+        "no_devices": "Válassz ki legalább egy eszközt.",
+        "duplicate_names": "Két szintnek ugyanaz a neve.",
+        "invalid_schedule": "Érvénytelen ütemezés.",
+        "helper_required": "Válaszd ki az ütemezés segédet.",
+        "sensor_required": "A reléknek szükségük van a szoba hőmérséklet-érzékelőjére.",
+        "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet.",
+        "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is.",
+        "entity_is_gt_heater": "A(z) {entity} egy Generic Thermostat relé, amelyet a(z) {owner} használ. Itt nem vezérelhető.",
+        "room_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelője. Válassz egy szobán belüli érzékelőt.",
+        "humidity_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelőjének vagy időjárás entitásának eszközén van: kint mér. Válassz páratartalom-érzékelőt a szobában.",
+        "boost_sensor_required": "A szobaérzékelő alapján történő fűtéshez a szoba hőmérséklet-érzékelője kell.",
+        "boost_temperature_only": "A szobaérzékelő alapján történő fűtés csak a Hőmérséklet paranccsal működik.",
+        "invalid_level_name": "A(z) „{name}” szintnév nem használható az ütemezésben: használj betűket, számjegyeket, szóközt, „_” vagy „-” jelet (nem lehet benne „,” „:” „#”).",
+        "level_name_is_key": "A(z) „{name}” az ütemezésben egy másik szint neve (home, sleep, eco, away, comfort, activity, frost): válassz másikat.",
+        "calibration_sensor_required": "A termosztátfej kalibrálása a szoba hőmérsékletét írja a termosztátfejbe, ezért kell hozzá a szoba hőmérséklet-érzékelője. Adj meg egyet, vagy állítsd a kalibrálást Ki-re.",
+        "calibration_entities_required": "Válaszd ki a termosztátfej szám entitásait, amelyekbe a kalibrálás ír (az eltolás vagy a külső hőmérséklet bemenet), vagy állítsd a kalibrálást Ki-re az előző oldalon.",
+        "entity_is_circuit": "A(z) {entity} a(z) {owner} körrelé. Nem lehet egyben egy szoba eszköze vagy egy másik kör.",
+        "other_heat_own_device": "A szoba egyik eszköze nem lehet egyben a szoba másik hője.",
+        "room_users_own_device": "A szoba termosztátja vagy relé nem tudja megmondani, ki használja.",
+        "no_relay_needs_source": "Relé nélkül a szobának szüksége van a ház hőforrására: a radiátorai a kazánnal fűtenek."
+      }
+    },
+    "scenario": {
+      "entry_type": "Forgatókönyv",
+      "initiate_flow": {
+        "user": "Forgatókönyv hozzáadása",
+        "reconfigure": "Forgatókönyv újrakonfigurálása"
+      },
+      "step": {
+        "rooms": {
+          "title": "Forgatókönyv",
+          "description": "A forgatókönyv egyszerre több szobában kapcsol be kiválasztott profilokat, a ház *Forgatókönyv* választójából (vagy egy automatizmusból). Magától semmit sem tesz hozzá: kiválasztva minden szobában azt teszi, amit a szoba profilválasztója.",
+          "data": {
+            "name": "Név",
+            "rooms": "Szobák"
+          },
+          "data_description": {
+            "name": "A ház Forgatókönyv választójában jelenik meg, pl. Home office.",
+            "rooms": "Csak a saját ütemezéssel rendelkező szobák. A kimaradt szobák megtartják a profiljaikat."
+          }
+        },
+        "profiles": {
+          "title": "{scenario} profiljai",
+          "description": "Minden szobához a bekapcsolandó profilok. Az ugyanazokra a napokra szóló aktív profilok kikapcsolnak, mint amikor a kártyán kapcsolsz be egyet. Egy szoba profiljai nem osztozhatnak napokon."
+        }
+      },
+      "error": {
+        "name_required": "Adj meg egy nevet.",
+        "name_taken": "A ház egy másik forgatókönyvének ez a neve.",
+        "rooms_required": "Válassz legalább egy szobát.",
+        "profiles_required": "Válassz legalább egy profilt.",
+        "profiles_overlap": "Ezek a profilok osztoznak napokon: {overlap}. Válassz különböző napokra szóló profilokat."
+      },
+      "abort": {
+        "reconfigure_successful": "A forgatókönyv mentve.",
+        "house_not_loaded": "A ház nem fut; a forgatókönyvek az indulás után szerkeszthetők.",
+        "no_rooms": "Ebben a házban nincs saját ütemezéssel rendelkező szoba."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "presence": {
+        "name": "Jelenlét",
+        "state": {
+          "home": "Otthon",
+          "nearby": "A közelben",
+          "far": "Messze"
+        }
+      },
+      "outdoor_average": {
+        "name": "Kültéri átlag"
+      },
+      "heating_runtime": {
+        "name": "Fűtési idő"
+      },
+      "time_away": {
+        "name": "Távollét ideje"
+      },
+      "time_unoccupied": {
+        "name": "Üres szobák ideje"
+      },
+      "time_optimal_stop": {
+        "name": "Az optimális leállításban töltött idő"
+      },
+      "time_window": {
+        "name": "Nyitott ablakkal töltött idő"
+      },
+      "decision": {
+        "name": "Döntés",
+        "state": {
+          "starting": "Indul",
+          "frost_protection": "Fagyvédelem",
+          "maximum_temperature": "Maximális hőmérséklet",
+          "pause": "Szünet",
+          "mode_off": "Mód ki",
+          "summer": "Nyár mód",
+          "out_of_season": "Szezonon kívül",
+          "valve_exercise": "Szelepmozgatás",
+          "window_open": "Nyitott ablak",
+          "other_heat": "Más eszköz fűti",
+          "manual_override": "Kézi módosítás",
+          "vacation": "Szabadság",
+          "house_away": "Away mód",
+          "presence_far": "Messze",
+          "presence_nearby": "A közelben",
+          "room_unoccupied": "A szoba üres",
+          "sensor_fallback": "Az érzékelő nem érhető el",
+          "schedule": "Ütemezés",
+          "optimal_start": "Optimális indítás",
+          "optimal_stop": "Optimális leállítás",
+          "outdoor_cutoff": "Kint meleg van",
+          "room_users": "A szoba egyik személye sincs otthon"
+        }
+      },
+      "target_temperature": {
+        "name": "Célhőmérséklet"
+      },
+      "room_temperature": {
+        "name": "Szobahőmérséklet"
+      },
+      "next_change": {
+        "name": "Következő változás"
+      },
+      "heating_rate": {
+        "name": "Fűtési sebesség"
+      },
+      "cooling_rate": {
+        "name": "Hűlési sebesség"
+      }
+    },
+    "binary_sensor": {
+      "heating_season": {
+        "name": "Fűtési szezon"
+      },
+      "outdoor_cutoff": {
+        "name": "Kint meleg van"
+      },
+      "heat_demand": {
+        "name": "Hőigény"
+      },
+      "window_open": {
+        "name": "Nyitott ablak"
+      },
+      "manual_override": {
+        "name": "Kézi módosítás"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mód",
+        "state": {
+          "auto": "Auto",
+          "away": "Távol",
+          "vacation": "Szabadság",
+          "off": "Ki",
+          "summer": "Nyár"
+        }
+      },
+      "scenario": {
+        "name": "Forgatókönyv"
+      },
+      "schedule_profile": {
+        "name": "Ütemezési profil",
+        "state_attributes": {
+          "today": {
+            "name": "Ma használt"
+          }
+        }
+      },
+      "heat_source": {
+        "name": "Hőforrás",
+        "state": {
+          "auto": "Automatikus",
+          "primary": "Elsődleges",
+          "secondary": "Másodlagos"
+        },
+        "state_attributes": {
+          "active": {
+            "name": "Használatban",
+            "state": {
+              "primary": "Elsődleges",
+              "secondary": "Másodlagos"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "pause": {
+        "name": "Szünet"
+      },
+      "guest_mode": {
+        "name": "Vendég mód"
+      },
+      "child_lock": {
+        "name": "Gyerekzár"
+      }
+    },
+    "number": {
+      "level_home": {
+        "name": "Home szint"
+      },
+      "level_sleep": {
+        "name": "Sleep szint"
+      },
+      "level_eco": {
+        "name": "Eco szint"
+      },
+      "level_away": {
+        "name": "Away szint"
+      },
+      "level_comfort": {
+        "name": "Comfort szint"
+      },
+      "level_activity": {
+        "name": "Activity szint"
+      },
+      "level_nearby": {
+        "name": "Hőmérséklet a közelben"
+      },
+      "level_custom": {
+        "name": "{name} szint"
+      }
+    },
+    "datetime": {
+      "vacation_start": {
+        "name": "Szabadság kezdete"
+      },
+      "vacation_end": {
+        "name": "Szabadság vége"
+      }
+    },
+    "button": {
+      "clear_overrides": {
+        "name": "Kézi módosítások törlése"
+      },
+      "reevaluate": {
+        "name": "Újraértékelés"
+      },
+      "clear_vacation": {
+        "name": "Szabadság törlése"
+      },
+      "clear_override": {
+        "name": "Kézi módosítás törlése"
+      },
+      "reset_learning": {
+        "name": "Tanulás visszaállítása"
+      }
+    }
+  },
+  "selector": {
+    "home_rule": {
+      "options": {
+        "any": "Legalább egy személy otthon van",
+        "all": "Mindenki otthon van"
+      }
+    },
+    "season_mode": {
+      "options": {
+        "always": "Mindig",
+        "dates": "Dátumok között",
+        "auto": "Automatikus (kültéri hőmérséklet)"
+      }
+    },
+    "override_mode": {
+      "options": {
+        "fixed": "Rögzített időtartam",
+        "until_next_reevaluation": "A következő újraértékelésig"
+      }
+    },
+    "override_scope": {
+      "options": {
+        "room": "Csak az a szoba",
+        "house": "Az egész ház"
+      }
+    },
+    "source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Más termosztátok / termosztátfejek",
+        "switch": "Kapcsoló (relé)"
+      }
+    },
+    "house_source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Másik termosztát az egész otthonra",
+        "switch": "Kapcsoló (relé)",
+        "none": "Minden szoba külön fűt (termosztátfejek, fűtők, klíma)"
+      }
+    },
+    "command_mode": {
+      "options": {
+        "temperature": "Hőmérséklet",
+        "preset": "Előbeállítás",
+        "hvac_mode": "Be / ki (hvac mód)"
+      }
+    },
+    "nearby_mode": {
+      "options": {
+        "preset": "Eco előbeállítás",
+        "temperature": "Rögzített hőmérséklet"
+      }
+    },
+    "aggregation": {
+      "options": {
+        "mean": "Átlag",
+        "min": "Minimum",
+        "median": "Medián"
+      }
+    },
+    "calibration": {
+      "options": {
+        "off": "Ki",
+        "offset": "Eltolás",
+        "external": "Külső hőmérséklet bemenet"
+      }
+    },
+    "window_action": {
+      "options": {
+        "frost": "Fagyvédelem",
+        "off": "Kikapcsolás"
+      }
+    },
+    "schedule_source": {
+      "options": {
+        "internal": "Belső ütemezés",
+        "helper": "Ütemezés segéd"
+      }
+    },
+    "preset": {
+      "options": {
+        "home": "Home",
+        "sleep": "Sleep",
+        "eco": "Eco",
+        "away": "Away",
+        "comfort": "Comfort",
+        "activity": "Activity"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Hétfő",
+        "tue": "Kedd",
+        "wed": "Szerda",
+        "thu": "Csütörtök",
+        "fri": "Péntek",
+        "sat": "Szombat",
+        "sun": "Vasárnap"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "source_criterion": {
+      "options": {
+        "none": "Nincs (kézzel vagy automatizmussal)",
+        "pv_surplus": "Napelemes többlet",
+        "cold": "Hideg kint",
+        "cheap_power": "Olcsó áram",
+        "entity": "Saját entitás"
+      }
+    },
+    "device_change": {
+      "options": {
+        "device": "Csak az a termosztát",
+        "room": "Az egész szoba"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Távol",
+        "vacation": "Szabadság",
+        "off": "Ki",
+        "summer": "Nyár"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Szünet",
+        "guests": "Vendégek",
+        "vacation": "Szabadság",
+        "reevaluate": "Újraértékelés",
+        "automatic": "Automatikus (kézi módosítások törlése)"
+      }
+    }
+  },
+  "services": {
+    "set_override": {
+      "name": "Kézi módosítás beállítása",
+      "description": "Állíts be egy szintet vagy hőmérsékletet, és tartsd meg kézi módosításként.",
+      "fields": {
+        "room": {
+          "name": "Szoba",
+          "description": "A szoba neve vagy azonosítója."
+        },
+        "entity_id": {
+          "name": "Entitások",
+          "description": "A szoba bármelyik entitása (vagy a termosztátja)."
+        },
+        "preset": {
+          "name": "Előbeállítás",
+          "description": "A beállítandó szint."
+        },
+        "temperature": {
+          "name": "Hőmérséklet",
+          "description": "A beállítandó hőmérséklet, a ház mértékegységében (°C vagy °F)."
+        },
+        "duration_hours": {
+          "name": "Időtartam",
+          "description": "Óra; üres = a kézi módosításokra beállított szabály."
+        }
+      }
+    },
+    "clear_override": {
+      "name": "Kézi módosítás törlése",
+      "description": "Visszatérés az automatikus vezérlésre (ha nincs megadva, minden szobára).",
+      "fields": {
+        "room": {
+          "name": "Szoba",
+          "description": "A szoba neve vagy azonosítója."
+        },
+        "entity_id": {
+          "name": "Entitások",
+          "description": "A szoba bármelyik entitása (vagy a termosztátja)."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Szabadság beállítása",
+      "description": "A szabadság időszakának beállítása; az üres értékek törlik.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Ház",
+          "description": "Csak több ház esetén kell."
+        },
+        "start": {
+          "name": "Szabadság kezdete",
+          "description": "A szabadság kezdete."
+        },
+        "end": {
+          "name": "Szabadság vége",
+          "description": "A szabadság vége (az előfűtés korábban kezdődik)."
+        }
+      }
+    },
+    "reevaluate": {
+      "name": "Újraértékelés",
+      "description": "Az összes szoba kiértékelése most.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Ház",
+          "description": "Csak több ház esetén kell."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Ütemezés beállítása",
+      "description": "Egy szoba ütemezésének cseréje.",
+      "fields": {
+        "room": {
+          "name": "Szoba",
+          "description": "A szoba neve vagy azonosítója."
+        },
+        "entity_id": {
+          "name": "Entitások",
+          "description": "A szoba bármelyik entitása (vagy a termosztátja)."
+        },
+        "schedule": {
+          "name": "Ütemezés",
+          "description": "pl. `workday: 00:00 sleep, 06:00 home, 22:00 sleep`"
+        },
+        "profiles": {
+          "name": "Profilok",
+          "description": "A profilok objektumként: profilnév -> idő és előbeállítás listája (a kártya használja)."
+        },
+        "profile_days": {
+          "name": "Profilnapok",
+          "description": "Az egyes profilok napjai és be / ki állapota: profilnév -> napok (all, workday, weekend, vagy mon … sun lista) és enabled (true / false). A kártya használja. A bekapcsolt profilok nem fedhetik át egymást."
+        }
+      }
+    },
+    "advance_schedule": {
+      "name": "Következő most",
+      "description": "A szoba ütemezését most a következő szintre lépteti, a változás eljöveteléig (vagy a Mégse-vel vissza az ütemezésre). Csak akkor, ha a szoba az ütemezését követi.",
+      "fields": {
+        "room": {
+          "name": "Szoba",
+          "description": "A szoba neve vagy azonosítója."
+        },
+        "entity_id": {
+          "name": "Entitások",
+          "description": "A szoba bármelyik entitása (vagy a termosztátja)."
+        },
+        "cancel": {
+          "name": "Mégse",
+          "description": "Vissza az ütemezéshez, ahogy van."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "house_not_found": {
+      "message": "Nincs {entry} azonosítójú Smart Heating Control ház."
+    },
+    "house_ambiguous": {
+      "message": "Több ház van beállítva; add meg a config_entry_id-t."
+    },
+    "room_not_found": {
+      "message": "Nincs megfelelő szoba."
+    },
+    "preset_or_temperature": {
+      "message": "Adj meg előbeállítást vagy hőmérsékletet, a kettő közül az egyiket."
+    },
+    "unknown_preset": {
+      "message": "Ismeretlen előbeállítás: {preset}."
+    },
+    "vacation_order": {
+      "message": "A végnek a kezdet után kell lennie."
+    },
+    "schedule_or_profiles": {
+      "message": "Adj meg ütemezést vagy profilokat, a kettő közül az egyiket."
+    },
+    "schedule_external": {
+      "message": "Ez a szoba ütemezés segédet használ; szerkeszd inkább a segédet."
+    },
+    "invalid_schedule": {
+      "message": "Érvénytelen ütemezés: {error}"
+    },
+    "temperature_invalid": {
+      "message": "A hőmérsékletnek számnak kell lennie."
+    },
+    "duration_invalid": {
+      "message": "Az időtartamnak {min} és {max} óra között kell lennie."
+    },
+    "advance_unavailable": {
+      "message": "A(z) {room} most nem követi az ütemezését, vagy nincs következő szint, amelyre léphetne."
+    }
+  },
+  "issues": {
+    "scenario_problem": {
+      "title": "A(z) {scenario} forgatókönyv nem alkalmazható teljesen",
+      "description": "A(z) {house} házban a(z) **{scenario}** forgatókönyvnek vannak szobái, amelyeket kiválasztáskor kihagy: {details}.\n\nÁllítsd át a forgatókönyvet (Beállítások → Eszközök és szolgáltatások → Smart Heating Control), vagy töröld. Ez az üzenet magától eltűnik, ha javítva van."
+    }
+  }
+}

@@ -53,6 +53,7 @@ export const EDITOR_PERIODS = {
   sv: {"day": "Dag", "week": "Vecka", "month": "Månad"},
   da: {"day": "Dag", "week": "Uge", "month": "Måned"},
   ru: {"day": "День", "week": "Неделя", "month": "Месяц"},
+  hu: {"day": "Nap", "week": "Hét", "month": "Hónap"},
 };
 
 export const EDITOR_LABELS = {
@@ -205,6 +206,21 @@ export const EDITOR_LABELS = {
     collapsed: "Комнаты свёрнуты",
     compact: "Компактно: плитка на комнату, нажатие открывает",
     runtime_period: "Время нагрева показывать за (нажмите значение в карточке, чтобы сменить)",
+  },
+  hu: {
+    title: "Cím",
+    rooms: "Szobák (Döntés érzékelők; üres = mind)",
+    show_title: "A cím megjelenítése",
+    show_house: "Ház: jelenlét, mód, szünet, vendégek, szabadság",
+    show_rooms: "Szobák",
+    show_timeline: "Grafikon: az elmúlt 24 óra és a következő 12",
+    show_quick_override: "Beállítás egy időre",
+    show_levels: "Szinthőmérsékletek",
+    show_details: "Részletek",
+    show_schedule_editor: "Ütemezésszerkesztő",
+    collapsed: "A szobák összecsukva indulnak",
+    compact: "Kompakt: szobánként egy csempe, koppintásra nyílik",
+    runtime_period: "A fűtési idő megjelenítésének időszaka (koppints a kártyán az értékre a váltáshoz)",
   },
 };
 

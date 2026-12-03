@@ -9,6 +9,9 @@ GitHub releases.
 
 ### New
 
+- 🇭🇺 **Hungarian language support** for the integration, card, panel, visual
+  card editor, notifications and scenarios, by Zsoltey (#12); the README in
+  Hungarian too.
 - 📈 **Warming up, in the room's Details**: the learned model drawn from the
   temperature of now, at the outdoor temperature of now: the heating from cold
   radiators with the times to +1°, +2° and +3°, and what the room does once the

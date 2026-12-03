@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | **Español** | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md)
+[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | **Español** | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -71,7 +71,7 @@ que ha ganado y el motivo, un evento en cada cambio y un diagnóstico con las
 **Se adapta a tu casa.** Generic Thermostat (solo se elige el preajuste; tu
 termostato sigue funcionando como antes), válvulas termostáticas calibradas
 con un sensor de la habitación, otros termostatos, relés. °C o °F por casa. En
-español, inglés, rumano, alemán, neerlandés, francés, italiano, sueco, danés y ruso.
+español, inglés, rumano, alemán, neerlandés, francés, italiano, sueco, danés, ruso y húngaro.
 
 ## La tarjeta
 
@@ -189,7 +189,7 @@ La documentación está en inglés y en rumano.
 ## Traducciones
 
 Integración y tarjeta: inglés (también británico), rumano, alemán, neerlandés, francés, italiano,
-español, sueco, danés y ruso. Documentación: inglés y rumano.
+español, sueco, danés, ruso y húngaro. Documentación: inglés y rumano.
 
 Los textos en español son nuevos. ¿Algo suena raro o lo dirías de otra
 manera? Ayúdanos en [este issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

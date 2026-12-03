@@ -366,8 +366,8 @@ moment pe server.
 
 ## Limba
 
-Cardul e în engleză, română, germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză
-și rusă,
+Cardul e în engleză, română, germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă
+și maghiară,
 după limba Home Assistant (o altă limbă arată engleza). Motivul deciziei și
 numele ajustărilor sunt traduse (senzorul *Decizie* le are ca `reason_key` și
 `reason_params`; `reason` rămâne textul în engleză).

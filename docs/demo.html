@@ -1,0 +1,148 @@
+---
+layout: null
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SHC – live demo</title>
+<style>
+  /* The colours of the dark theme of Home Assistant. */
+  :root { color-scheme: dark; }
+  body {
+    margin: 0; font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #111418; color: #e1e1e1;
+    --primary-color: #03a9f4; --primary-text-color: #e1e1e1; --secondary-text-color: #9b9b9b;
+    --card-background-color: #1c1f24; --primary-background-color: #111418; --divider-color: rgba(225, 225, 225, 0.12);
+    --warning-color: #ffa600; --error-color: #db4437; --success-color: #43a047;
+  }
+  .bar { display: flex; gap: 8px; align-items: center; justify-content: center; padding: 12px; flex-wrap: wrap; }
+  .bar button { font: inherit; color: inherit; background: #23272e; border: 1px solid #343a42; border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+  .bar button[aria-pressed="true"] { background: #0b4a66; border-color: #03a9f4; }
+  .bar small { color: #9b9b9b; flex-basis: 100%; text-align: center; }
+  #host { margin: 0 auto 24px; padding: 0 12px; }
+  #host.card { max-width: 480px; }
+  #host.panel { max-width: none; padding: 0; }
+</style>
+</head>
+<body>
+<div class="bar" role="group" aria-label="View">
+  <button type="button" data-view="card" aria-pressed="true">Card</button>
+  <button type="button" data-view="panel" aria-pressed="false">Panel</button>
+  <small>A made-up house: tap the rooms, open a chart, change a level. Nothing leaves your browser.</small>
+</div>
+<div id="host" class="card"></div>
+<script type="module">
+// The real card and panel of the latest release, on a made-up house (the fake Home
+// Assistant of the card tests). On the website they come from the repository through
+// jsDelivr; served from the repository itself (the tests), from the files next to it.
+const local = !location.hostname.endsWith("github.io");
+const base = local ? "/" : "https://cdn.jsdelivr.net/gh/sandreialexandru/Smart-Heating-Control@main/";
+
+// The two elements of Home Assistant the card uses.
+const icons = new Map();
+customElements.define("ha-icon", class extends HTMLElement {
+  static observedAttributes = ["icon"];
+  attributeChangedCallback() {
+    const name = (this.getAttribute("icon") || "").replace(/^mdi:/, "");
+    if (!name) return;
+    if (!icons.has(name)) {
+      icons.set(name, fetch(`https://cdn.jsdelivr.net/npm/@mdi/svg@7.4.47/svg/${name}.svg`).then((r) => (r.ok ? r.text() : "")).catch(() => ""));
+    }
+    icons.get(name).then((svg) => {
+      const path = /<path[^>]* d="([^"]+)"/.exec(svg)?.[1];
+      this.innerHTML = path ? `<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path fill="currentColor" d="${path}"/></svg>` : "";
+    });
+  }
+  connectedCallback() {
+    this.style.cssText += ";display:inline-flex;width:var(--mdc-icon-size,24px);height:var(--mdc-icon-size,24px);vertical-align:middle";
+    this.attributeChangedCallback();
+  }
+});
+customElements.define("ha-card", class extends HTMLElement {
+  connectedCallback() {
+    this.style.cssText += ";display:block;background:var(--ha-card-background,var(--card-background-color));border-radius:var(--ha-card-border-radius,12px)";
+  }
+});
+
+const script = document.createElement("script");
+script.src = `${base}tests/card/fixtures.js`;
+await new Promise((ok, fail) => { script.onload = ok; script.onerror = fail; document.head.append(script); });
+await import(`${base}custom_components/advanced_climate/www/shc/card.js`);
+await import(`${base}custom_components/advanced_climate/www/shc/panel.js`);
+
+const H = 3600e3;
+const now = Date.now();
+const at = (ms) => new Date(now + ms).toISOString();
+const house = {
+  houseName: "Home",
+  outdoor: 3,
+  rooms: [
+    { id: "living", name: "Living", current: 20.6, target: 21, preset: "home", tau: 30 },
+    { id: "bedroom", name: "Bedroom", current: 18.9, target: 18.5, preset: "sleep", heating: false, demand: false, humidity: 52 },
+    { id: "kids", name: "Kids", current: 19.1, target: 7, window: true, state: "window_open", reasonKey: "window_open", heating: false, demand: false },
+    { id: "office", name: "Office", current: 21.4, target: 22, state: "manual_override", tau: 15, tauOff: 45,
+      override: { origin: "card", until: at(2 * H), preset: "comfort", temperature: 22, applied: true } },
+    { id: "bath", name: "Bathroom", current: 22.3, target: 23, preset: "comfort", tau: 180 },
+  ],
+};
+// The rooms that follow their schedule say which level it gives.
+for (const r of house.rooms) if (!r.reasonKey && !r.override) r.reasonParams = { preset: r.preset || "home" };
+
+// What the card asks for changes the made-up house, as Home Assistant would.
+const find = (id) => house.rooms.find((r) => r.id === id);
+const answer = (domain, service, data = {}) => {
+  const id = String(data.entity_id || "");
+  if (service === "toggle" && id.endsWith("_pause")) house.pause = !house.pause;
+  else if (service === "toggle" && id.endsWith("_guest_mode")) house.guest = !house.guest;
+  else if (service === "select_option" && id.endsWith("_mode")) house.mode = data.option;
+  else if (service === "set_override" && find(data.room)) {
+    const r = find(data.room);
+    const hours = Number(data.duration_hours) || 2;
+    r.override = { origin: "card", until: at(hours * H), preset: data.preset ?? null, temperature: data.temperature ?? (data.preset ? null : r.target), applied: true };
+    r.state = "manual_override";
+    if (data.preset) r.preset = data.preset;
+    if (data.temperature) r.target = data.temperature;
+  } else if ((service === "clear_override" && find(data.room)) || (service === "press" && id.endsWith("_clear_overrides"))) {
+    for (const r of data.room ? [find(data.room)] : house.rooms) {
+      if (r.state === "manual_override") { r.override = null; r.state = "schedule"; }
+    }
+  }
+};
+const hassFor = () => {
+  const hass = makeHass(house);
+  window.demoHass = hass;
+  hass.callService = async (domain, service, data) => {
+    answer(domain, service, data);
+    setTimeout(() => { if (shown) shown.hass = hassFor(); }, 300);
+  };
+  return hass;
+};
+
+let shown = null;
+const show = (view) => {
+  const host = document.getElementById("host");
+  host.className = view;
+  host.innerHTML = "";
+  if (view === "panel") {
+    shown = document.createElement("shc-panel");
+    shown.narrow = innerWidth < 700;
+  } else {
+    shown = document.createElement("smart-heating-control-card");
+    shown.setConfig({});
+  }
+  shown.hass = hassFor();
+  host.append(shown);
+  for (const b of document.querySelectorAll("[data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === view));
+  window.demo = shown;
+};
+for (const b of document.querySelectorAll("[data-view]")) b.addEventListener("click", () => show(b.dataset.view));
+show(new URLSearchParams(location.search).get("view") === "panel" ? "panel" : "card");
+// The clock moves: the card is given the house again every minute.
+setInterval(() => { if (shown) shown.hass = hassFor(); }, 60e3);
+</script>
+</body>
+</html>

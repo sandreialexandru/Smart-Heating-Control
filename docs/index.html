@@ -69,6 +69,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
 .frame .top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); flex-wrap: wrap; }
 .frame .top a { margin-left: auto; }
 .frame iframe { display: block; width: 100%; height: min(78vh, 760px); border: 0; background: #edf1f2; }
+.frame iframe.demo { height: min(85vh, 900px); background: #111418; }
 .after { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 22px; color: var(--muted); }
 /* guide */
 .chapters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; counter-reset: none; }
@@ -108,6 +109,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
       SHC
     </a>
     <nav aria-label="Sections">
+      <a href="#demo">Live demo</a>
       <a href="#features">Features</a>
       <a href="#configurator">Configurator</a>
       <a href="#guide">Guide</a>
@@ -130,7 +132,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
           <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg>
           Add to Home Assistant
         </a>
-        <a class="btn" href="#configurator">Try the configurator</a>
+        <a class="btn" href="#demo">Try it live</a>
       </div>
       <div class="facts">
         <div><strong>Free</strong>open source, MIT</div>
@@ -146,6 +148,20 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
   </div>
   <div class="wrap"><div class="ribbon" aria-hidden="true"><span style="background: var(--sleep)"></span><span style="background: var(--home)"></span><span style="background: var(--eco)"></span><span style="background: var(--comfort)"></span><span style="background: var(--home)"></span><span style="background: var(--sleep)"></span></div></div>
 </div>
+
+<section class="alt" id="demo">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Live demo</span>
+      <h2>Try the real card, right here.</h2>
+      <p>The card and the panel of the latest release, on a made-up house. Open a room, its chart and its details, change a level, pause the house.</p>
+    </div>
+    <div class="frame">
+      <div class="top"><span>The SHC card and panel</span><a class="btn small" href="demo.html">Open full screen</a></div>
+      <iframe class="demo" src="demo.html" title="Live demo of the SHC card and panel" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
 
 <section id="features">
   <div class="wrap">

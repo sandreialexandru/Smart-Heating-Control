@@ -76,6 +76,8 @@ GitHub releases.
 
 ### Fixed
 
+- ✨ **The chosen room in the panel**: its bar on the left bent with the rounded
+  corners and looked broken; now a soft glow in the accent colour (#73).
 - 🔢 **Level temperatures cut in Firefox**: the level fields are wider, so the
   value fits next to the arrows (#70).
 - 💧 **The mold risk shown once**: a room with the mold risk alert showed both

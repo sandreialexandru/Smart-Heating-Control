@@ -27,7 +27,7 @@ outlined.
 
 The house is on top (presence, mode, pause, guests, vacation, the outdoor
 temperature and the heating), the rooms are listed on the side and the chosen
-room (marked in the list by a bar in the accent colour of the theme) is open in
+room (marked in the list by a soft glow in the accent colour of the theme) is open in
 the middle, with everything the card shows and does.
 
 - A tap on a room in the list opens it, with a short fade. The room is kept in the address

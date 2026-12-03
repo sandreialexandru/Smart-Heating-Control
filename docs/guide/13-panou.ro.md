@@ -28,7 +28,7 @@ conturat.
 
 Sus este casa (prezența, modul, pauza, oaspeții, vacanța, temperatura de afară
 și încălzirea), pe margine sunt camerele, iar camera aleasă (marcată în listă
-cu o bară în culoarea de accent a temei) este deschisă la mijloc, cu tot ce
+cu o strălucire ușoară în culoarea de accent a temei) este deschisă la mijloc, cu tot ce
 arată și face cardul.
 
 - O atingere pe o cameră din listă o deschide, cu o estompare scurtă. Camera se păstrează în adresă

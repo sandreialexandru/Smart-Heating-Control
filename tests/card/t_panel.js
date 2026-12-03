@@ -133,6 +133,21 @@ test("a level of the level row opens For a while with it marked; set only by a t
   await p.evaluate(() => { localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
 });
 
+test("the chosen room glows in the accent, not a bar bent by the corners, and the list leaves room for the glow", async (p) => {
+  await openPanel(p, { rooms: ROOMS });
+  const r = await inPanel(p, (sr) => {
+    const row = sr.querySelector(".pside .block.room.folded.chosen");
+    const side = sr.querySelector(".pside");
+    const rr = row.getBoundingClientRect(), sb = side.getBoundingClientRect();
+    const next = row.nextElementSibling.getBoundingClientRect();
+    return { shadow: getComputedStyle(row).boxShadow, left: rr.left - sb.left, top: rr.top - sb.top, gap: next.top - rr.bottom };
+  });
+  ok(r.shadow !== "none" && !r.shadow.includes("inset"), "outer glow: " + r.shadow);
+  ok(r.gap >= 12, "a space between the rows for the glow: " + r.gap);
+  ok(r.left >= 12 && r.top >= 12, `room for the glow inside the list (its padding): ${r.left}, ${r.top}`);
+  await p.evaluate(() => { localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
+});
+
 test("side by side: the chart as tall as the room, a space between the house and the rooms", async (p) => {
   await openPanel(p, { rooms: ROOMS });
   const m = await inPanel(p, (sr) => {

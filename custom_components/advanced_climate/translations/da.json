@@ -7,6 +7,7 @@
         "data": {
           "temperature_unit": "Temperaturenhed",
           "name": "Navn",
+          "house_occupancy": "Boligens tilstedeværelse",
           "persons": "Personer",
           "nearby_zones": "Nærliggende zoner",
           "home_rule": "Boligens tilstand er Hjemme, når"
@@ -14,7 +15,8 @@
         "data_description": {
           "temperature_unit": "Alle temperaturer for denne bolig indtastes og vises i denne enhed. Den kan ændres senere med Konfigurer igen; værdierne omregnes.",
           "name": "Vises på enhederne og i kortet.",
-          "persons": "Personer, hvis placering afgør hjemme / i nærheden / langt væk. Lad feltet stå tomt, hvis tilstedeværelse ikke skal betyde noget: boligens tilstand er så altid 'hjemme', og kun tidsplanen bestemmer.",
+          "house_occupancy": "Vælg én binær sensor for hele boligen. Til betyder hjemme. Kun fra betyder langt væk. Hvis sensoren mangler eller er ukendt eller utilgængelig, regnes boligen som hjemme. Denne indstilling har forrang for personer og tilstedeværelsessensorer. Gæstetilstand holder boligen hjemme.",
+          "persons": "Personer, hvis placering bestemmer hjemme, i nærheden eller langt væk, når boligens tilstedeværelse er tom. Hvis begge felter er tomme, regnes boligen som hjemme.",
           "nearby_zones": "Zoner, hvor boligens tilstand er 'i nærheden' (eco), f.eks. din by. Uden for hjemmet og alle zoner = 'langt væk' (ude). Lad feltet stå tomt, hvis du kun ønsker hjemme / langt væk.",
           "home_rule": "'Mindst én' passer til de fleste hjem. 'Alle' sænker varmen, så snart én person tager afsted."
         }
@@ -133,6 +135,7 @@
       "presence": {
         "title": "Tilstedeværelse",
         "data": {
+          "house_occupancy": "Boligens tilstedeværelse",
           "persons": "Personer",
           "home_rule": "Boligens tilstand er Hjemme, når",
           "nearby_zones": "Nærliggende zoner",
@@ -146,13 +149,14 @@
           "travel_time": "Rejsetidssensorer"
         },
         "data_description": {
-          "persons": "Personer, hvis placering afgør hjemme / i nærheden / langt væk. Lad feltet stå tomt, hvis tilstedeværelse ikke skal betyde noget: boligens tilstand er så altid 'hjemme', og kun tidsplanen bestemmer.",
+          "house_occupancy": "Vælg én binær sensor for hele boligen. Til betyder hjemme. Kun fra betyder langt væk. Hvis sensoren mangler eller er ukendt eller utilgængelig, regnes boligen som hjemme. Denne indstilling har forrang for personer og tilstedeværelsessensorer. Gæstetilstand holder boligen hjemme.",
+          "persons": "Personer, hvis placering bestemmer hjemme, i nærheden eller langt væk, når boligens tilstedeværelse er tom. Hvis begge felter er tomme, regnes boligen som hjemme.",
           "home_rule": "'Mindst én' passer til de fleste hjem. 'Alle' sænker varmen, så snart én person tager afsted.",
           "nearby_zones": "Zoner, hvor boligens tilstand er 'i nærheden' (eco), f.eks. din by. Uden for hjemmet og alle zoner = 'langt væk' (ude). Lad feltet stå tomt, hvis du kun ønsker hjemme / langt væk.",
           "nearby_geometric": "Bruger GPS-koordinaterne: en person i en zone, der ligger inde i en nærliggende zone (f.eks. Kontor i byen), tæller som i nærheden. Slå fra, hvis personer ikke har GPS-placering.",
           "departure_delay": "Hvor længe alle skal være væk, før varmen sænkes. Undgår reaktion på korte ture (indkøb, gåtur med hunden).",
           "arrival_delay": "Normalt 0: varmen vender tilbage, så snart nogen er hjemme. Forhøj kun, hvis GPS nogle gange fejlagtigt rapporterer 'hjemme'.",
-          "presence_sensors": "Holder boligens tilstand på 'hjemme', mens de er tændt (mmWave, bevægelse, en kontakt til personer uden telefon). Lad feltet stå tomt, hvis alle har appen.",
+          "presence_sensors": "Når boligens tilstedeværelse er tom, holder en aktiv tilstedeværelsessensor boligen hjemme. Ophørt bevægelse betyder ikke i sig selv, at alle er gået.",
           "guest_expire_hours": "Gæstetilstand holder boligens tilstand på 'hjemme'; den slukker af sig selv efter dette antal timer. 0 = kun manuelt.",
           "proximity_distance": "Afstandssensor fra Proximity-integrationen til forvarmning på vej hjem (anbefales sammen med retningssensoren). Ved flere personer vælges den nærmeste afstandssensor. Lad feltet stå tomt uden Proximity.",
           "proximity_direction": "Retningssensor fra Proximity (ved flere personer den nærmeste rejseretning). Kun retningen fortæller, om nogen er på vej hjem: det gælder også for rejsetiden.",

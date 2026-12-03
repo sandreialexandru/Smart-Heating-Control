@@ -7,6 +7,7 @@
         "data": {
           "temperature_unit": "Temperature unit",
           "name": "Name",
+          "house_occupancy": "House occupancy",
           "persons": "People",
           "nearby_zones": "Nearby zones",
           "home_rule": "The house state is Home when"
@@ -14,7 +15,8 @@
         "data_description": {
           "temperature_unit": "Every temperature of this house is entered and shown in this unit. It can be changed later with Reconfigure; the values are converted.",
           "name": "Shown on the devices and in the card.",
-          "persons": "People whose location decides home / nearby / far. Leave empty only if presence should not matter: the house state is then always 'home' and only the schedule decides.",
+          "house_occupancy": "Choose one binary sensor for the whole house. On means home. Only off means far. A missing, unknown or unavailable sensor counts as home. This setting takes priority over people and presence sensors. Guest mode keeps the house home.",
+          "persons": "People whose locations determine home, nearby or far when House occupancy is empty. With both fields empty the house defaults to home.",
           "nearby_zones": "Zones where the house state is 'nearby' (eco), e.g. your city. Outside home and every zone = 'far' (away). Leave empty if you only want home / far.",
           "home_rule": "'At least one' suits most homes. 'Everybody' lowers the heating as soon as one person leaves."
         }
@@ -133,6 +135,7 @@
       "presence": {
         "title": "Presence",
         "data": {
+          "house_occupancy": "House occupancy",
           "persons": "People",
           "home_rule": "The house state is Home when",
           "nearby_zones": "Nearby zones",
@@ -146,13 +149,14 @@
           "travel_time": "Travel time sensors"
         },
         "data_description": {
-          "persons": "People whose location decides home / nearby / far. Leave empty only if presence should not matter: the house state is then always 'home' and only the schedule decides.",
+          "house_occupancy": "Choose one binary sensor for the whole house. On means home. Only off means far. A missing, unknown or unavailable sensor counts as home. This setting takes priority over people and presence sensors. Guest mode keeps the house home.",
+          "persons": "People whose locations determine home, nearby or far when House occupancy is empty. With both fields empty the house defaults to home.",
           "home_rule": "'At least one' suits most homes. 'Everybody' lowers the heating as soon as one person leaves.",
           "nearby_zones": "Zones where the house state is 'nearby' (eco), e.g. your city. Outside home and every zone = 'far' (away). Leave empty if you only want home / far.",
           "nearby_geometric": "Uses the GPS coordinates: someone in a zone that lies inside a nearby zone (e.g. Office in the city) counts as nearby. Turn off if people have no GPS location.",
           "departure_delay": "How long everybody must be gone before the heating is lowered. Avoids reacting to short trips (shop, walking the dog).",
           "arrival_delay": "Usually 0: the heating returns as soon as someone is home. Raise it only if GPS sometimes reports 'home' by mistake.",
-          "presence_sensors": "Keep the house state 'home' while on (mmWave, motion, a switch for people without a phone). Leave empty if everybody has the companion app.",
+          "presence_sensors": "When House occupancy is empty, an active presence sensor keeps the house home. Motion stopping does not establish that everyone has left.",
           "guest_expire_hours": "Guest mode keeps the house state 'home'; it turns off by itself after this many hours. 0 = only manually.",
           "proximity_distance": "Distance sensor of the Proximity integration, for preheating on the way home (recommended, with the direction sensor). With several people, its nearest distance sensor. Leave empty without Proximity.",
           "proximity_direction": "Direction sensor of Proximity (with several people, its nearest direction of travel). Only the direction tells that someone is coming home: it also applies to the travel time.",

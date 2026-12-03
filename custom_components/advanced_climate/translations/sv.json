@@ -7,6 +7,7 @@
         "data": {
           "temperature_unit": "Temperaturenhet",
           "name": "Namn",
+          "house_occupancy": "Husets närvaro",
           "persons": "Personer",
           "nearby_zones": "Zoner i närområdet",
           "home_rule": "Huset räknas som Hemma när"
@@ -14,7 +15,8 @@
         "data_description": {
           "temperature_unit": "Ange husets temperaturer i den här enheten. Du kan byta enhet under Konfigurera om. Värdena räknas om automatiskt.",
           "name": "Visas på enheterna och på kortet.",
-          "persons": "Välj personer vars position avgör husets närvaroläge: Hemma, Närområde eller Borta. Lämna tomt om närvaro ska ignoreras. Då räknas huset alltid som Hemma och följer schemat.",
+          "house_occupancy": "Välj en binär sensor för hela huset. På betyder hemma. Endast av betyder långt borta. Om sensorn saknas eller tillståndet är okänt eller otillgängligt räknas huset som hemma. Inställningen har företräde framför personer och närvarosensorer. Gästläget håller huset hemma.",
+          "persons": "Personer vars position avgör hemma, i närheten eller långt borta när Husets närvaro är tomt. Om båda fälten är tomma räknas huset som hemma.",
           "nearby_zones": "Zoner som räknas till närvaroläget Närområde, till exempel din stad. Där används normalt eco. När alla är utanför hemmet och de valda zonerna gäller närvaroläget Borta och away. Lämna tomt om du bara vill skilja mellan Hemma och Borta.",
           "home_rule": "”Minst en” passar de flesta hushåll. Med ”Alla” sänks uppvärmningen så fort någon går hemifrån."
         }
@@ -133,6 +135,7 @@
       "presence": {
         "title": "Närvaro",
         "data": {
+          "house_occupancy": "Husets närvaro",
           "persons": "Personer",
           "home_rule": "Huset räknas som Hemma när",
           "nearby_zones": "Zoner i närområdet",
@@ -146,13 +149,14 @@
           "travel_time": "Restidssensorer"
         },
         "data_description": {
-          "persons": "Välj personer vars position avgör husets närvaroläge: Hemma, Närområde eller Borta. Lämna tomt om närvaro ska ignoreras. Då räknas huset alltid som Hemma och följer schemat.",
+          "house_occupancy": "Välj en binär sensor för hela huset. På betyder hemma. Endast av betyder långt borta. Om sensorn saknas eller tillståndet är okänt eller otillgängligt räknas huset som hemma. Inställningen har företräde framför personer och närvarosensorer. Gästläget håller huset hemma.",
+          "persons": "Personer vars position avgör hemma, i närheten eller långt borta när Husets närvaro är tomt. Om båda fälten är tomma räknas huset som hemma.",
           "home_rule": "”Minst en” passar de flesta hushåll. Med ”Alla” sänks uppvärmningen så fort någon går hemifrån.",
           "nearby_zones": "Zoner som räknas till närvaroläget Närområde, till exempel din stad. Där används normalt eco. När alla är utanför hemmet och de valda zonerna gäller närvaroläget Borta och away. Lämna tomt om du bara vill skilja mellan Hemma och Borta.",
           "nearby_geometric": "Använder GPS-koordinater för att räkna en person i en zon inom en närområdeszon som Närområde, till exempel på ett kontor i staden. Stäng av om personerna saknar GPS-position.",
           "departure_delay": "Hur länge alla måste vara borta innan värmen sänks. Undviker att reagera på korta resor (handla, gå ut med hunden).",
           "arrival_delay": "Ange vanligtvis 0 så att uppvärmningen återupptas när någon kommer hem. Höj värdet om GPS ibland rapporterar Hemma av misstag.",
-          "presence_sensors": "En aktiv sensor eller brytare gör att huset räknas som Hemma. Exempel är mmWave, rörelsesensorer och en brytare för personer utan telefon. Lämna tomt om alla använder Home Assistant-appen.",
+          "presence_sensors": "När Husets närvaro är tomt håller en aktiv närvarosensor huset hemma. Att rörelse upphör betyder inte i sig att alla har gått.",
           "guest_expire_hours": "Gästläget håller huset i läget Hemma och stängs av efter så här många timmar. 0 innebär att du stänger av det manuellt.",
           "proximity_distance": "Avståndssensor från integrationen Proximity för förvärmning på vägen hem. Använd helst också riktningssensorn. För flera personer väljer du sensorn som visar det kortaste avståndet. Lämna tomt om du inte använder Proximity.",
           "proximity_direction": "Riktningssensor från Proximity. För flera personer väljer du färdriktningen för den närmaste personen. När sensorn är vald måste riktningen visa att personen är på väg hem för att förvärmningen ska starta. Det gäller även när restiden används.",

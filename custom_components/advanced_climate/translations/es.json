@@ -7,6 +7,7 @@
         "data": {
           "temperature_unit": "Unidad de temperatura",
           "name": "Nombre",
+          "house_occupancy": "Ocupación de la casa",
           "persons": "Personas",
           "nearby_zones": "Zonas cercanas",
           "home_rule": "El estado de la casa es \"En casa\" cuando"
@@ -14,7 +15,8 @@
         "data_description": {
           "temperature_unit": "Todas las temperaturas de esta casa se introducen y se muestran en esta unidad. Se puede cambiar más tarde con Reconfigurar; los valores se convierten.",
           "name": "Se muestra en los dispositivos y en la tarjeta.",
-          "persons": "Personas cuya ubicación decide en casa / cerca / lejos. Déjalo vacío solo si la presencia no debe importar: el estado de la casa es entonces siempre 'en casa' y solo decide la programación.",
+          "house_occupancy": "Elige un sensor binario para toda la casa. Encendido significa en casa. Solo apagado significa lejos. Si el sensor falta o su estado es desconocido o no disponible, se considera que hay alguien en casa. Este ajuste tiene prioridad sobre las personas y los sensores de presencia. El modo invitados mantiene la casa ocupada.",
+          "persons": "Personas cuya ubicación determina si la casa está en casa, cerca o lejos cuando Ocupación de la casa está vacío. Si ambos campos están vacíos, se presupone que hay alguien en casa.",
           "nearby_zones": "Zonas en las que el estado de la casa es 'cerca' (eco), p. ej., tu ciudad. Fuera de casa y de cualquier zona = 'lejos' (away). Déjalo vacío si solo quieres en casa / lejos.",
           "home_rule": "'Al menos una' va bien para la mayoría de los hogares. 'Todos' baja la calefacción en cuanto una persona se va."
         }
@@ -133,6 +135,7 @@
       "presence": {
         "title": "Presencia",
         "data": {
+          "house_occupancy": "Ocupación de la casa",
           "persons": "Personas",
           "home_rule": "El estado de la casa es \"En casa\" cuando",
           "nearby_zones": "Zonas cercanas",
@@ -146,13 +149,14 @@
           "travel_time": "Sensores de tiempo de trayecto"
         },
         "data_description": {
-          "persons": "Personas cuya ubicación decide en casa / cerca / lejos. Déjalo vacío solo si la presencia no debe importar: el estado de la casa es entonces siempre 'en casa' y solo decide la programación.",
+          "house_occupancy": "Elige un sensor binario para toda la casa. Encendido significa en casa. Solo apagado significa lejos. Si el sensor falta o su estado es desconocido o no disponible, se considera que hay alguien en casa. Este ajuste tiene prioridad sobre las personas y los sensores de presencia. El modo invitados mantiene la casa ocupada.",
+          "persons": "Personas cuya ubicación determina si la casa está en casa, cerca o lejos cuando Ocupación de la casa está vacío. Si ambos campos están vacíos, se presupone que hay alguien en casa.",
           "home_rule": "'Al menos una' va bien para la mayoría de los hogares. 'Todos' baja la calefacción en cuanto una persona se va.",
           "nearby_zones": "Zonas en las que el estado de la casa es 'cerca' (eco), p. ej., tu ciudad. Fuera de casa y de cualquier zona = 'lejos' (away). Déjalo vacío si solo quieres en casa / lejos.",
           "nearby_geometric": "Usa las coordenadas GPS: alguien en una zona que está dentro de una zona cercana (p. ej., Oficina en la ciudad) cuenta como cerca. Desactívalo si las personas no tienen ubicación GPS.",
           "departure_delay": "Cuánto tiempo deben estar todos fuera antes de bajar la calefacción. Evita reaccionar a salidas cortas (ir a la tienda, pasear al perro).",
           "arrival_delay": "Normalmente 0: la calefacción vuelve en cuanto alguien está en casa. Súbelo solo si el GPS a veces indica 'en casa' por error.",
-          "presence_sensors": "Mantienen el estado de la casa en 'en casa' mientras están activados (mmWave, movimiento, un interruptor para personas sin teléfono). Déjalo vacío si todos tienen la aplicación complementaria.",
+          "presence_sensors": "Si Ocupación de la casa está vacío, un sensor de presencia activo mantiene el estado en casa. El fin del movimiento por sí solo no indica que todos se hayan ido.",
           "guest_expire_hours": "El modo invitados mantiene el estado de la casa en 'en casa'; se desactiva solo tras este número de horas. 0 = solo manualmente.",
           "proximity_distance": "Sensor de distancia de la integración Proximidad, para precalentar de camino a casa (recomendado, junto con el sensor de dirección). Con varias personas, su sensor de la distancia más cercana. Déjalo vacío si no usas Proximidad.",
           "proximity_direction": "Sensor de dirección de Proximidad (con varias personas, su dirección de desplazamiento más cercana). Solo la dirección indica que alguien vuelve a casa: también se aplica al tiempo de trayecto.",

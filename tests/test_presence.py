@@ -45,15 +45,14 @@ class ClassifyTest(unittest.TestCase):
 
 class HouseTest(unittest.TestCase):
     def test_rules(self) -> None:
-        raw = presence.raw_house_presence
-        self.assertEqual(raw(["home", "far"], "any", False, False), "home")
-        self.assertEqual(raw(["home", "far"], "all", False, False), "nearby")
-        self.assertEqual(raw(["nearby", "far"], "any", False, False), "nearby")
-        self.assertEqual(raw(["far", "far"], "any", False, False), "far")
-        self.assertEqual(raw(["far", None], "any", False, False), "far")
-        self.assertIsNone(raw([None, None], "any", False, False))
-        self.assertEqual(raw(["far"], "any", True, False), "home")
-        self.assertEqual(raw(["far"], "any", False, True), "home")
+        raw = presence.people_presence
+        self.assertEqual(raw(["home", "far"], "any"), "home")
+        self.assertEqual(raw(["home", "far"], "all"), "nearby")
+        self.assertEqual(raw(["nearby", "far"], "any"), "nearby")
+        self.assertEqual(raw(["far", "far"], "any"), "far")
+        self.assertEqual(raw(["far", None], "any"), "far")
+        self.assertIsNone(raw([None, None], "any"))
+        self.assertEqual(raw([], "any"), "home")
 
 
 class DebounceTest(unittest.TestCase):

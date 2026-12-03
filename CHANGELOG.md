@@ -9,6 +9,10 @@ GitHub releases.
 
 ### New
 
+- **House occupancy**: a single optional binary sensor can determine whether
+  the whole house is home or far. Only an explicit off counts as far. Guest
+  mode and the configured arrival and departure delays still apply.
+
 - 🗓️ **Editing the schedule on the bar**: a tap on the bar of a profile opens it
   (the other profiles stay as bars); a tap on a part of the open bar changes its
   level (each with its temperature), adds a change where it was tapped (5-minute

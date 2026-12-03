@@ -7,6 +7,7 @@
         "data": {
           "temperature_unit": "Unité de température",
           "name": "Nom",
+          "house_occupancy": "Occupation du logement",
           "persons": "Personnes",
           "nearby_zones": "Zones à proximité",
           "home_rule": "La maison est « À la maison » quand"
@@ -14,7 +15,8 @@
         "data_description": {
           "temperature_unit": "Toutes les températures de cette maison sont saisies et affichées dans cette unité. Vous pourrez la changer plus tard avec Reconfigurer ; les valeurs sont converties.",
           "name": "Affiché sur les appareils et dans la carte.",
-          "persons": "Personnes dont la position décide si la maison est à la maison / à proximité / loin. Ne laissez vide que si la présence ne doit pas compter : la maison est alors toujours « à la maison » et seul le planning décide.",
+          "house_occupancy": "Choisissez un capteur binaire pour tout le logement. Actif signifie à la maison. Seul l’état inactif signifie loin. Un capteur absent, inconnu ou indisponible compte comme à la maison. Ce réglage a priorité sur les personnes et les capteurs de présence. Le mode invités maintient le logement occupé.",
+          "persons": "Personnes dont la position détermine si le logement est occupé, à proximité ou loin lorsque le champ Occupation du logement est vide. Si les deux champs sont vides, le logement est considéré comme occupé.",
           "nearby_zones": "Zones où la maison est « à proximité » (éco), par exemple votre ville. Hors de la maison et de toutes les zones = « loin » (absent). Laissez vide si vous voulez seulement à la maison / loin.",
           "home_rule": "« Au moins une personne » convient à la plupart des foyers. « Tout le monde » baisse le chauffage dès qu'une personne s'en va."
         }
@@ -133,6 +135,7 @@
       "presence": {
         "title": "Présence",
         "data": {
+          "house_occupancy": "Occupation du logement",
           "persons": "Personnes",
           "home_rule": "La maison est « À la maison » quand",
           "nearby_zones": "Zones à proximité",
@@ -146,13 +149,14 @@
           "travel_time": "Capteurs de temps de trajet"
         },
         "data_description": {
-          "persons": "Personnes dont la position décide si la maison est à la maison / à proximité / loin. Ne laissez vide que si la présence ne doit pas compter : la maison est alors toujours « à la maison » et seul le planning décide.",
+          "house_occupancy": "Choisissez un capteur binaire pour tout le logement. Actif signifie à la maison. Seul l’état inactif signifie loin. Un capteur absent, inconnu ou indisponible compte comme à la maison. Ce réglage a priorité sur les personnes et les capteurs de présence. Le mode invités maintient le logement occupé.",
+          "persons": "Personnes dont la position détermine si le logement est occupé, à proximité ou loin lorsque le champ Occupation du logement est vide. Si les deux champs sont vides, le logement est considéré comme occupé.",
           "home_rule": "« Au moins une personne » convient à la plupart des foyers. « Tout le monde » baisse le chauffage dès qu'une personne s'en va.",
           "nearby_zones": "Zones où la maison est « à proximité » (éco), par exemple votre ville. Hors de la maison et de toutes les zones = « loin » (absent). Laissez vide si vous voulez seulement à la maison / loin.",
           "nearby_geometric": "Utilise les coordonnées GPS : une personne dans une zone située à l'intérieur d'une zone à proximité (par exemple Bureau dans la ville) compte comme à proximité. Désactivez si les personnes n'ont pas de position GPS.",
           "departure_delay": "Combien de temps tout le monde doit être parti avant que le chauffage ne baisse. Évite de réagir aux courtes sorties (courses, promener le chien).",
           "arrival_delay": "En général 0 : le chauffage revient dès que quelqu'un est à la maison. N'augmentez que si le GPS indique parfois « à la maison » par erreur.",
-          "presence_sensors": "Maintiennent la maison « à la maison » tant qu'ils sont actifs (mmWave, mouvement, un interrupteur pour les personnes sans téléphone). Laissez vide si tout le monde a l'application Companion.",
+          "presence_sensors": "Lorsque le champ Occupation du logement est vide, un capteur de présence actif maintient le logement occupé. La fin d’un mouvement ne suffit pas à conclure que tout le monde est parti.",
           "guest_expire_hours": "Le mode invité maintient la maison « à la maison » et s'arrête tout seul après ce nombre d'heures. 0 = seulement manuellement.",
           "proximity_distance": "Capteur de distance de l'intégration Proximity, pour préchauffer sur le chemin du retour (recommandé, avec le capteur de direction). Avec plusieurs personnes, son capteur de distance la plus proche. Laissez vide sans Proximity.",
           "proximity_direction": "Capteur de direction de Proximity (avec plusieurs personnes, la direction de la plus proche). Seule la direction indique que quelqu'un rentre ; elle s'applique aussi au temps de trajet.",

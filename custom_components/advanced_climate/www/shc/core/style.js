@@ -136,6 +136,8 @@ export const STYLE = `
   .numfield input { width: 5em; text-align: right; }
   .numfield.level { display: grid; grid-template-columns: 10px 1fr auto auto; padding: 6px 10px; border-radius: 12px; background: var(--ac-surface); }
   .numfield.level .lname { color: var(--primary-text-color); }
+  /* Room for the number and the arrows of the field (wider in Firefox). */
+  .numfield.level input { width: 6em; }
 
   /* rooms */
   .room-title { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; padding: 0;
@@ -334,6 +336,8 @@ export const STYLE = `
   .preset { display: inline-flex; align-items: center; gap: 5px; font: inherit; font-size: 0.85em; padding: 4px 8px;
     border-radius: 999px; cursor: pointer; background: none; color: var(--primary-text-color); border: none; }
   .preset:hover, .preset:focus-visible { background: var(--ac-surface-2); }
+  /* The level tapped in the level row of the panel, until it is set. */
+  .preset.picked { background: var(--ac-surface-2); box-shadow: inset 0 0 0 1.5px var(--c); }
   .preset small { color: var(--ac-muted); }
   .preset .dot { background: var(--c); }
   .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); display: inline-block; flex: none; }

@@ -45,7 +45,8 @@ On a wide screen:
   on the left and its chart, wider, on the right, open from the start (when
   the panel is not wide enough for both, the chart goes under the room). Under them: the
   bar of today's schedule and the temperatures of its levels (*Eco 18°*), the
-  level it is on outlined; the sections opened by the buttons (schedule,
+  level it is on outlined (a tap on a level opens *Set for a while* with it
+  marked, set by a tap there); the sections opened by the buttons (schedule,
   levels, details) come after them.
 
 On a phone the house and the room are as in the card; the chart opens in its

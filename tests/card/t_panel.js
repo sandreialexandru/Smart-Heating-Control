@@ -112,6 +112,27 @@ test("the sections of the open room work as in the card (details, chart window)"
   await p.evaluate(() => { localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
 });
 
+test("a level of the level row opens For a while with it marked; set only by a tap there", async (p) => {
+  await openPanel(p, { rooms: ROOMS });
+  const before = await p.evaluate(() => calls.service.length);
+  await clickIn(p, '.pmain button.prw-level[data-preset="eco"] b'); await p.waitForTimeout(150);
+  const st = await inPanel(p, (sr) => ({
+    open: !!sr.querySelector('.pmain [data-section="quick-r1"]'),
+    picked: [...sr.querySelectorAll(".pmain .preset.picked")].map((b) => b.dataset.preset),
+    focus: sr.activeElement?.dataset?.preset || null,
+  }));
+  eq(st, { open: true, picked: ["eco"], focus: "eco" }, "For a while open, Eco marked and focused");
+  eq(await p.evaluate(() => calls.service.length), before, "nothing set by the level row");
+  await clickIn(p, '.pmain [data-action="quick-preset"][data-preset="eco"]'); await p.waitForTimeout(150);
+  eq(await p.evaluate(() => calls.service.at(-1)), { domain: "advanced_climate", service: "set_override", data: { room: "r1", preset: "eco" } }, "set there");
+  eq(await inPanel(p, (sr) => sr.querySelectorAll(".pmain .preset.picked").length), 0, "the mark goes once set");
+  // Without For a while the levels only show.
+  await openPanel(p, { rooms: ROOMS });
+  await p.evaluate(() => { panel._config.show_quick_override = false; panel._lastKey = ""; panel._render(); });
+  eq(await inPanel(p, (sr) => [sr.querySelectorAll(".pmain button.prw-level").length, sr.querySelectorAll(".pmain .prw-level").length > 0]), [0, true], "plain levels");
+  await p.evaluate(() => { localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
+});
+
 test("side by side: the chart as tall as the room, a space between the house and the rooms", async (p) => {
   await openPanel(p, { rooms: ROOMS });
   const m = await inPanel(p, (sr) => {

@@ -316,6 +316,8 @@ const PANEL_STYLE = `
     background: var(--ac-surface-2); }
   .prw-level .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
   .prw-level b { font-variant-numeric: tabular-nums; }
+  button.prw-level { border: 0; font: inherit; font-size: 0.85em; color: inherit; cursor: pointer; }
+  button.prw-level:hover, button.prw-level:focus-visible { background: var(--ac-surface); outline: 1px solid var(--c); }
   .prw-level.on { box-shadow: inset 0 0 0 1.5px var(--c); font-weight: 600; }
   /* The scale of the outdoor temperature of the statistics, on its own right of the columns. */
   .ps-chart { display: flex; align-items: stretch; }
@@ -604,11 +606,17 @@ class ShcPanel extends ShcBase {
   _levelChips(a) {
     const levels = Object.keys(a.levels || {}).filter((p) => num(a.levels[p]) !== null);
     if (!levels.length) return "";
+    // With For a while shown, a tap on a level opens it with that level marked (not set yet).
+    const tap = !!this._config.show_quick_override;
     return `<div class="prw-levels" role="list" aria-label="${esc(this._t("levels"))}">${levels
-      .map(
-        (p) => `<span role="listitem" class="prw-level ${a.preset === p ? "on" : ""}" style="--c:${PRESET_COLORS[p] || "var(--ac-accent)"}"><span
-          class="dot"></span>${esc(this._presetName(a, p))} <b>${esc(this._levelTemp(a, p))}</b></span>`
-      )
+      .map((p) => {
+        const inner = `<span class="dot"></span>${esc(this._presetName(a, p))} <b>${esc(this._levelTemp(a, p))}</b>`;
+        const style = `style="--c:${PRESET_COLORS[p] || "var(--ac-accent)"}"`;
+        return tap
+          ? `<span role="listitem"><button type="button" class="prw-level ${a.preset === p ? "on" : ""}" ${style}
+              data-action="level-quick" data-room="${esc(a.room_id)}" data-preset="${esc(p)}" title="${esc(this._t("btn_quick"))}">${inner}</button></span>`
+          : `<span role="listitem" class="prw-level ${a.preset === p ? "on" : ""}" ${style}>${inner}</span>`;
+      })
       .join("")}</div>`;
   }
 

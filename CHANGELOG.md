@@ -37,6 +37,13 @@ GitHub releases.
 
 ### Changed
 
+- 📋 **Tested with**: pilot wire radiators through an ESPHome thermostat, by
+  Alindil (#63).
+- 👆 **Levels in the panel open Set for a while**: a tap on a level under the
+  day bar of the panel opens *Set for a while* with that level marked; a tap
+  there sets it, after the hours if any (#71).
+- ➡️ **Set for a while reads left to right**: the temperature, the hours, then
+  *Set*; the hint says to type the hours first (#70, #71).
 - ✋ **Automatic asks to confirm**: clearing every manual change of the house
   cannot be undone, so the first tap shows *Confirm?* for a few seconds and the
   second one clears (as *Forget the learning* in *Details*). A wrong tap on a
@@ -69,6 +76,8 @@ GitHub releases.
 
 ### Fixed
 
+- 🔢 **Level temperatures cut in Firefox**: the level fields are wider, so the
+  value fits next to the arrows (#70).
 - 💧 **The mold risk shown once**: a room with the mold risk alert showed both
   the alert triangle and the drop; the triangle now shows only the other alerts
   (#69).

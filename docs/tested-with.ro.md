@@ -21,6 +21,7 @@ dispozitivele confirmate până acum de utilizatori:
 | Releu ESP32 (ESPHome) | Comutatorul unui Generic Thermostat care pornește centrala |
 | Senzori de temperatură Sonoff Zigbee (cu și fără display) | Senzorii camerelor |
 | Senzor de temperatură Xiaomi | Senzorul camerei (și pentru calibrarea TRV-ului) |
+| Calorifere Atlantic cu fir pilot, Shelly 2.5 cu diodă dublă (ESPHome) | Camere comandate prin temperatură: un termostat ESPHome alege *Comfort*, *Eco*, *Away* sau *Off* pe firul pilot după temperatura camerei ([codul ESPHome](https://github.com/sandreialexandru/Smart-Heating-Control/discussions/63#discussioncomment-20104340)); merge așa cu orice calorifer cu fir pilot |
 
 Integrarea merge și cu alt dispozitiv? Se poate spune într-un
 [issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues), ca

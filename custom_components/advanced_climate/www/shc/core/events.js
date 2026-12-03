@@ -245,6 +245,7 @@ export const EventsMixin = (Base) =>
         switch (action) {
           case "fold":
             this._open[key] = el.getAttribute("aria-expanded") !== "true";
+            if (key.startsWith("quick-") && !this._open[key]) this._quickPick = null;
             // Closing the schedule ends a copy and its message.
             if (key === `sched-${this._copyDone?.room}` || key === `sched-${this._copyFrom}`) {
               if (!this._open[key]) this._copyDone = this._copyFrom = this._copyTo = null;
@@ -255,6 +256,21 @@ export const EventsMixin = (Base) =>
               for (const k of Object.keys(this._open)) if (k !== key && k.startsWith("chart-")) this._open[k] = false;
             }
             break;
+          case "level-quick": {
+            // A level of the panel's level row: opens For a while with it marked, set
+            // by a tap on it there (after the hours, if any), so a stray tap changes nothing.
+            const preset = el.dataset.preset;
+            this._open[`quick-${room}`] = true;
+            this._quickPick = { room, preset };
+            this._lastKey = "";
+            this._render();
+            const pick = this.shadowRoot.querySelector(
+              `[data-action="quick-preset"][data-room="${CSS.escape(room)}"][data-preset="${CSS.escape(preset)}"]`
+            );
+            pick?.scrollIntoView?.({ block: "nearest", behavior: "smooth" });
+            pick?.focus?.({ preventScroll: true });
+            return;
+          }
           case "closechart":
             this._closeChart();
             return;

@@ -9,7 +9,7 @@ export const QuickMixin = (Base) =>
     _quickHtml(a, e = {}) {
       const presets = (a.presets || Object.keys(PRESET_COLORS).filter((p) => p !== "frost"))
         .map(
-          (p) => `<button class="preset" style="--c:${PRESET_COLORS[p] || "var(--primary-color)"}"
+          (p) => `<button class="preset${this._quickPick?.room === a.room_id && this._quickPick.preset === p ? " picked" : ""}" style="--c:${PRESET_COLORS[p] || "var(--primary-color)"}"
             data-action="quick-preset" data-room="${esc(a.room_id)}" data-preset="${esc(p)}"><span class="dot"></span>${esc(
             this._presetName(a, p)
           )}${num(a.levels?.[p]) !== null ? ` <small>${num(a.levels[p])}°</small>` : ""}</button>`
@@ -23,15 +23,15 @@ export const QuickMixin = (Base) =>
         this._t("quick"),
         `<div class="presets">${presets}</div>
           <div class="quickset" data-ov="${esc(a.override ? `${a.override.since || ""}|${a.override.until || ""}` : "")}">
-            ${this._btn(this._t("apply"), `data-action="quick-temp" data-room="${esc(a.room_id)}"`, {
-              icon: "thermometer-check",
-            })}
             <label class="numfield"><input type="number" step="0.1" min="${
               num(a.min_temperature) ?? (fahrenheit ? 41 : 5)
             }" max="${num(a.max_temperature) ?? (fahrenheit ? 86 : 30)}" aria-label="${esc(this._t("target_tag"))}"
               data-quick="temp" data-room="${esc(a.room_id)}" value="${target}"><em>${esc(unit)}</em></label>
             <label class="numfield"><span>${this._t("for_hours")}</span><input type="number" step="0.5" min="0.5" max="72"
               data-quick="hours" data-room="${esc(a.room_id)}" placeholder="auto"><em>${this._t("hours")}</em></label>
+            ${this._btn(this._t("apply"), `data-action="quick-temp" data-room="${esc(a.room_id)}"`, {
+              icon: "thermometer-check",
+            })}
           </div>
           <p class="hint">${this._t("quick_hint")}</p>`
       );
@@ -94,6 +94,7 @@ export const QuickMixin = (Base) =>
       const sel = (k) => this.shadowRoot.querySelector(`input[data-quick="${k}"][data-room="${CSS.escape(room)}"]`);
       const hours = sel("hours");
       if (hours) hours.value = "";
+      this._quickPick = null;
       this.shadowRoot.activeElement?.blur?.();
       this._lastKey = null;
       this._render(true);

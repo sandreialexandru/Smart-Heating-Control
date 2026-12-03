@@ -21,6 +21,7 @@ users have confirmed so far:
 | ESP32 relay (ESPHome) | The switch of a Generic Thermostat that starts the boiler |
 | Sonoff Zigbee temperature sensors (with and without display) | Room sensors |
 | Xiaomi temperature sensor | Room sensor (also for the TRV calibration) |
+| Atlantic pilot wire radiators, Shelly 2.5 with a dual diode (ESPHome) | Rooms commanded by temperature: an ESPHome thermostat picks *Comfort*, *Eco*, *Away* or *Off* on the pilot wire from the room temperature ([the ESPHome code](https://github.com/sandreialexandru/Smart-Heating-Control/discussions/63#discussioncomment-20104340)); any pilot wire radiator works this way |
 
 Using it with another device? Tell us in an
 [issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues), so

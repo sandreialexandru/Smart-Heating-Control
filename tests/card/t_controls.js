@@ -138,6 +138,20 @@ test("mold badge on the open room shows the alert text", async (p) => {
   ok(t && t.includes("84"), "badge: " + t);
 });
 
+test("level fields fit their value next to the arrows", async (p) => {
+  await mount(p, {}, { rooms: R }); await click(p, '[data-key="levels-r1"]'); await p.waitForTimeout(100);
+  const free = await p.evaluate(() => {
+    const ctx = document.createElement("canvas").getContext("2d");
+    return [...card.shadowRoot.querySelectorAll(".numfield.level input")].map((inp) => {
+      const cs = getComputedStyle(inp);
+      ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+      // The arrows of a number field take up to about 1.5em in Firefox.
+      return inp.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 1.5 * parseFloat(cs.fontSize) - ctx.measureText("19.5").width;
+    });
+  });
+  ok(free.length > 0 && free.every((f) => f >= 0), "room left: " + free.map((f) => f.toFixed(1)).join(", "));
+});
+
 test("set for a while on a narrow card: the values fit their fields, Set is a plain button", async (p) => {
   await p.evaluate(() => { document.getElementById("host").style.maxWidth = "300px"; });
   await mount(p, {}, { rooms: R }); await click(p, '[data-key="quick-r1"]'); await p.waitForTimeout(100);
@@ -158,6 +172,11 @@ test("set for a while on a narrow card: the values fit their fields, Set is a pl
   ok(r.temp >= 0, "temperature cut: " + r.temp);
   ok(r.hours >= 0, "hours cut: " + r.hours);
   eq(r.btn, "btn", "Set like the other buttons");
+  // Read left to right: the temperature, the hours, then Set.
+  const order = await p.evaluate(() =>
+    [...card.shadowRoot.querySelector(".quickset").children].map((n) => n.dataset.action || n.querySelector("input")?.dataset.quick)
+  );
+  eq(order, ["temp", "hours", "quick-temp"], "Set last");
 });
 
 // Set for a while with only the hours: the current manual change lasts that long from now.

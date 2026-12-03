@@ -249,7 +249,8 @@ the time of the change. See [chapter 4](04-schedule.md#next-now).
 
 <p align="center"><img src="../images/card-light.png" alt="A manual change with Set for a while open, light theme" width="380"></p>
 
-Set a level or a temperature for a number of hours: *[Set] [21] °C for [2] h*.
+Set a level or a temperature for a number of hours: *[21] °C for [2] h [Set]*.
+The hours go first, then a tap on a level or on *Set*.
 The temperature is typed (any value, e.g. 22.5). Empty hours = the configured
 rule for manual changes. Only the hours, with the temperature left empty,
 change how long the current manual change lasts, from now (e.g. 3 h more);

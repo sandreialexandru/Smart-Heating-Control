@@ -46,7 +46,8 @@ Pe un ecran lat:
 - **Camera aleasă** are în stânga arcul, motivul, ce urmează și butoanele, iar
   în dreapta graficul, mai lat, deschis de la început (când panoul nu este destul de
   lat pentru amândouă, graficul trece sub cameră). Dedesubt: bara programului
-  de azi și temperaturile nivelurilor (*Eco 18°*), cu nivelul curent conturat;
+  de azi și temperaturile nivelurilor (*Eco 18°*), cu nivelul curent conturat (o apăsare pe un
+  nivel deschide *Setează temporar* cu el marcat, pus printr-o apăsare acolo);
   secțiunile deschise de butoane (program, niveluri, detalii) vin după ele.
 
 Pe telefon casa și camera sunt ca în card; graficul se deschide în fereastra

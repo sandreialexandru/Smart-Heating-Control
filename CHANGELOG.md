@@ -62,6 +62,10 @@ GitHub releases.
 
 ### Fixed
 
+- A house using only presence sensors can now follow the away level when every
+  sensor explicitly reports off. An active, missing or unavailable sensor keeps
+  a sensor-only house home. Guest mode still takes precedence.
+
 - 🌡️ **The learned mean outdoor temperature** (used while the outdoor sensor is
   unknown) forgot older values per evaluation instead of per time: with
   frequent evaluations it was the mean of a few hours, not of a week.

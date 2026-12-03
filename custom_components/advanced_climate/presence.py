@@ -100,12 +100,15 @@ def classify_person(
 def raw_house_presence(
     classes: list[str | None],
     rule: str,
-    sensors_home: bool,
+    sensor_states: list[str | None],
     guest_mode: bool,
 ) -> str | None:
-    """Combine people classes into a house presence. None = unknown."""
-    if guest_mode or sensors_home:
+    """Combine people, presence sensors and guest mode. None = unknown."""
+    if guest_mode or any(state in ("on", PRESENCE_HOME) for state in sensor_states):
         return PRESENCE_HOME
+    if not classes and sensor_states:
+        # Sensor-only households need an explicit off from every sensor to go away.
+        return PRESENCE_FAR if all(state == "off" for state in sensor_states) else PRESENCE_HOME
     known = [c for c in classes if c is not None]
     if not known:
         return None

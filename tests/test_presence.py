@@ -46,14 +46,30 @@ class ClassifyTest(unittest.TestCase):
 class HouseTest(unittest.TestCase):
     def test_rules(self) -> None:
         raw = presence.raw_house_presence
-        self.assertEqual(raw(["home", "far"], "any", False, False), "home")
-        self.assertEqual(raw(["home", "far"], "all", False, False), "nearby")
-        self.assertEqual(raw(["nearby", "far"], "any", False, False), "nearby")
-        self.assertEqual(raw(["far", "far"], "any", False, False), "far")
-        self.assertEqual(raw(["far", None], "any", False, False), "far")
-        self.assertIsNone(raw([None, None], "any", False, False))
-        self.assertEqual(raw(["far"], "any", True, False), "home")
-        self.assertEqual(raw(["far"], "any", False, True), "home")
+        self.assertEqual(raw(["home", "far"], "any", [], False), "home")
+        self.assertEqual(raw(["home", "far"], "all", [], False), "nearby")
+        self.assertEqual(raw(["nearby", "far"], "any", [], False), "nearby")
+        self.assertEqual(raw(["far", "far"], "any", [], False), "far")
+        self.assertEqual(raw(["far", None], "any", [], False), "far")
+        self.assertIsNone(raw([None, None], "any", [], False))
+        self.assertEqual(raw(["far"], "any", ["on"], False), "home")
+        self.assertEqual(raw(["far"], "any", [], True), "home")
+
+    def test_sensor_only_house(self) -> None:
+        raw = presence.raw_house_presence
+        self.assertIsNone(raw([], "any", [], False))
+        self.assertEqual(raw([], "any", ["off"], False), "far")
+        self.assertEqual(raw([], "all", ["off", "off"], False), "far")
+        for state in ("on", "home", "unknown", "unavailable", None):
+            with self.subTest(state=state):
+                self.assertEqual(raw([], "any", ["off", state], False), "home")
+        self.assertEqual(raw([], "any", ["off"], True), "home")
+
+    def test_off_sensors_defer_to_configured_people(self) -> None:
+        raw = presence.raw_house_presence
+        self.assertIsNone(raw([None], "any", ["off"], False))
+        self.assertEqual(raw(["nearby"], "any", ["off"], False), "nearby")
+        self.assertEqual(raw(["far"], "any", ["unavailable"], False), "far")
 
 
 class DebounceTest(unittest.TestCase):

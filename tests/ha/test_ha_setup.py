@@ -3891,3 +3891,28 @@ async def test_prediction_band_of_a_trv_that_regulates_itself(
     assert model["inertia_control"] is False
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
+
+
+async def test_house_presence_from_a_single_sensor(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    sensor = "binary_sensor.house_occupied"
+    entry = await _setup(
+        hass,
+        freezer,
+        house_options={"persons": [], "presence_sensors": [sensor], "departure_delay": 0},
+    )
+    for state, expected in (
+        (None, "home"),
+        ("off", "far"),
+        ("unavailable", "home"),
+        ("off", "far"),
+        ("on", "home"),
+    ):
+        if state is not None:
+            hass.states.async_set(sensor, state)
+        await _tick(hass, freezer, 15)
+        assert hass.states.get("sensor.home_presence").state == expected
+        decision = hass.states.get("sensor.bedroom_decision")
+        assert decision.attributes["preset"] == ("away" if expected == "far" else "home")
+    assert await hass.config_entries.async_unload(entry.entry_id)

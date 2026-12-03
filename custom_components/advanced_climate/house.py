@@ -747,12 +747,12 @@ class House:
         self.person_classes = classes
         self._update_user_classes(classes, nearby, zones)
 
-        sensors_home = any(
-            (st := self.hass.states.get(eid)) is not None and st.state in (STATE_ON, "home")
-            for eid in as_list(opts.get(CONF_PRESENCE_SENSORS))
-        )
+        sensor_states = [
+            state.state if (state := self.hass.states.get(entity_id)) is not None else None
+            for entity_id in as_list(opts.get(CONF_PRESENCE_SENSORS))
+        ]
         raw = raw_house_presence(
-            list(classes.values()), opts[CONF_HOME_RULE], sensors_home, self.guest
+            list(classes.values()), opts[CONF_HOME_RULE], sensor_states, self.guest
         )
         if raw is None and self.presence.current is None:
             raw = PRESENCE_HOME  # no information at all: assume home (safe for comfort)
@@ -835,7 +835,7 @@ class House:
             # Guests just left: the automatic vacation comes back while every person
             # is far (a person's departure delay may still run); someone of the
             # people home or near ends it.
-            people = raw_house_presence(list(classes.values()), opts[CONF_HOME_RULE], False, False)
+            people = raw_house_presence(list(classes.values()), opts[CONF_HOME_RULE], [], False)
             if people is not None and people != PRESENCE_FAR:
                 self._auto_vacation_resume = False
                 self.auto_vacation = False

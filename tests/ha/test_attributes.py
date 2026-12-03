@@ -199,6 +199,22 @@ async def test_decision_levels_and_limits_in_fahrenheit_with_one_decimal(
     await _unload(hass, entry)
 
 
+async def test_decision_longest_optimal_start(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """The longest optimal start in minutes (the card marks the warm-up on the
+    schedule), None while the optimal start is off."""
+    entry, room, _ = await _room(hass, freezer)
+    attrs = _entity(hass, "sensor.bedroom_decision").extra_state_attributes
+    assert room.config["optimal_start"] is False
+    assert attrs["optimal_start_max"] is None
+    room.config["optimal_start"] = True
+    room.config["optimal_start_max_minutes"] = 90
+    attrs = _entity(hass, "sensor.bedroom_decision").extra_state_attributes
+    assert attrs["optimal_start_max"] == 90.0
+    await _unload(hass, entry)
+
+
 async def test_outdoor_sensor_cutoff_in_fahrenheit(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory
 ) -> None:

@@ -44,6 +44,7 @@ export const EventsMixin = (Base) =>
         /* ignore */
       }
       handle.classList.add("dragging");
+      this._segPop = null;
     }
 
     /** Pointer moved: chart pan / hover, or moving a schedule handle (5 minutes). */
@@ -86,7 +87,7 @@ export const EventsMixin = (Base) =>
 
     /** Arrow keys move the focused schedule handle (Shift: one hour). */
     _keyDown(ev) {
-      if ((ev.key === "Enter" || ev.key === " ") && ev.target?.dataset?.action === "more") {
+      if ((ev.key === "Enter" || ev.key === " ") && ["more", "sched-pick"].includes(ev.target?.dataset?.action)) {
         ev.preventDefault();
         this._onClick(ev);
         return;
@@ -352,10 +353,41 @@ export const EventsMixin = (Base) =>
           case "edit":
             this._startEdit(room);
             break;
+          case "sched-pick":
+            // A tap on the bar of a profile edits that profile.
+            if (this._editing !== room) this._startEdit(room);
+            this._schedSel = profile;
+            this._segPop = null;
+            break;
+          case "seg": {
+            // A part of the bar of the open profile: what it offers, at the time tapped (5 minutes).
+            const rect = el.closest(".sbar").getBoundingClientRect();
+            const f = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
+            this._segPop = { profile, index: Number(index), minute: Math.min(1435, Math.round((f * 1440) / 5) * 5) };
+            break;
+          }
+          case "seg-level":
+            this._draft[profile][Number(index)].preset = el.dataset.preset;
+            this._segPop = null;
+            break;
+          case "seg-split": {
+            const slots = this._draft[profile];
+            const minute = this._segPop?.minute;
+            if (minute !== undefined && !slots.some((x) => toMinutes(x.time) === minute)) {
+              slots.push({ time: hhmm(minute), preset: slots[Number(index)].preset });
+            }
+            this._segPop = null;
+            break;
+          }
+          case "seg-del":
+            if (this._draft[profile].length > 1) this._draft[profile].splice(Number(index), 1);
+            this._segPop = null;
+            break;
           case "cancel":
             this._editing = null;
             this._draft = null;
             this._draftDays = null;
+            this._segPop = null;
             break;
           case "profile-toggle": {
             // On / off from the schedule: saved at once; days left without a profile ask first.
@@ -465,6 +497,7 @@ export const EventsMixin = (Base) =>
             );
             if (ok) {
               this._editing = null;
+              this._segPop = null;
               this._draft = null;
               this._draftDays = null;
             }

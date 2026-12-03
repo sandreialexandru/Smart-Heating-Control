@@ -85,6 +85,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | `time_to_target` | Minutes to the target |
 | `temperature_trend` | 1 while the room warms, −1 while it cools, 0 when steady or not known yet: at least 0.2 °C per hour over the last 30 minutes |
 | `next_estimate` | The next optimal start / stop: `kind`, `at`, `preset`, `minutes`, `starts_at`, `started_at`, `outdoor`, `outdoor_source`, `learned`, `sent_as`, `temperature` |
+| `optimal_start_max` | The longest optimal start of the room in minutes; empty when the optimal start is off |
 | `stop_forecast` | The expected temperature at the change, during an optimal stop |
 | `humidity` | With a humidity sensor: the humidity of the room (%) |
 | `surface_humidity` | With a humidity sensor and an outdoor temperature: the humidity at the coldest wall (%), for the mold risk alert ([chapter 9](09-windows-manual-safety.md)) |

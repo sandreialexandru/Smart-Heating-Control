@@ -56,6 +56,61 @@ test("schedule editor: edit, move nothing, save sends both profiles with their d
   eq(s.data.profile_days.workday, { days: "workday", enabled: true }, "days kept");
 });
 
+// Tap the bar of a profile at a fraction of the day (0 = 00:00, 1 = 24:00).
+const tapBar = async (p, sel, f) => {
+  const r = await p.evaluate((s) => { const el = card.shadowRoot.querySelector(s); el.scrollIntoView({ block: "center" });
+    const b = el.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }, sel);
+  await p.mouse.click(r.x + r.w * f, r.y + r.h / 2); await p.waitForTimeout(120);
+};
+const openRows = (p) => p.evaluate(() => [...card.shadowRoot.querySelectorAll('.profile.edit:not(.closed) input[data-field="time"]')].map((i) => i.dataset.profile + " " + i.value));
+
+test("schedule: a tap on the bar of a profile edits that profile, the others stay bars", async (p) => {
+  await mount(p, {}, { rooms: R }); await click(p, '[data-key="sched-r1"]'); await p.waitForTimeout(100);
+  await click(p, '[data-action="sched-pick"][data-profile="weekend"]'); await p.waitForTimeout(150);
+  eq(await openRows(p), ["weekend 00:00", "weekend 08:00", "weekend 23:00"], "weekend open");
+  eq(await p.evaluate(() => card.shadowRoot.querySelectorAll(".profile.edit.closed").length), 1, "workday a bar");
+  await click(p, '.profile.edit.closed [data-action="sched-pick"][data-profile="workday"]'); await p.waitForTimeout(150);
+  eq((await openRows(p))[1], "workday 06:00", "workday open now");
+  // Saving still sends every profile.
+  await click(p, '[data-action="save"][data-room="r1"]'); await p.waitForTimeout(150);
+  eq(Object.keys((await services(p)).at(-1).data.profiles), ["workday", "weekend"], "both saved");
+});
+
+test("schedule: a tap on a part of the bar changes its level, adds a change there (5 minutes), removes one", async (p) => {
+  await mount(p, {}, { rooms: R }); await click(p, '[data-key="sched-r1"]'); await p.waitForTimeout(100);
+  await click(p, '[data-action="edit"][data-room="r1"]'); await p.waitForTimeout(120);
+  const bar = '.profile.edit:not(.closed) .sbar[data-bar="workday"]';
+  // 12:00 is in the home part (06:00 – 22:00): its level becomes eco.
+  await tapBar(p, bar, 0.5);
+  ok(await p.evaluate(() => !!card.shadowRoot.querySelector(".segpop")), "menu");
+  await click(p, '.segpop [data-action="seg-level"][data-preset="eco"]'); await p.waitForTimeout(100);
+  eq(await p.evaluate(() => card._draft.workday.map((x) => x.time + " " + x.preset)), ["00:00 sleep", "06:00 eco", "22:00 sleep"], "level");
+  // A tap at 17:02 offers a new change at 17:00 (5 minutes), with the level of that part.
+  await tapBar(p, bar, (17 * 60 + 2) / 1440);
+  ok((await p.evaluate(() => card.shadowRoot.querySelector('.segpop [data-action="seg-split"]').innerText)).includes("17:00"), "17:00");
+  await click(p, '.segpop [data-action="seg-split"]'); await p.waitForTimeout(100);
+  eq(await p.evaluate(() => card._draft.workday.map((x) => x.time + " " + x.preset).sort()), ["00:00 sleep", "06:00 eco", "17:00 eco", "22:00 sleep"], "split");
+  // Removing the change at 06:00: the part goes back to the level before it.
+  await tapBar(p, bar, 9 / 24);
+  await click(p, '.segpop [data-action="seg-del"]'); await p.waitForTimeout(100);
+  eq(await p.evaluate(() => card._draft.workday.map((x) => x.time).sort()), ["00:00", "17:00", "22:00"], "removed");
+});
+
+test("schedule: about when the optimal start begins, before a warmer level only, from the learned model", async (p) => {
+  const marks = async (room) => {
+    await mount(p, {}, { rooms: [{ ...R[0], ...room }] }); await click(p, '[data-key="sched-r1"]'); await p.waitForTimeout(100);
+    return p.evaluate(() => [...card.shadowRoot.querySelectorAll('.sbar.ro[data-profile="workday"] .pmark')].map((m) => m.getAttribute("title")));
+  };
+  const on = await marks({});
+  // Workday: sleep 18.5° until 06:00, then home 21° (warmer): one mark, before 06:00; 22:00 is colder.
+  eq(on.length, 1, JSON.stringify(on));
+  const time = /about (\d\d):(\d\d)/.exec(on[0]);
+  const at = Number(time[1]) * 60 + Number(time[2]);
+  ok(at < 360 && at >= 360 - 180, on[0]);
+  eq((await marks({ optimalMax: null })).length, 0, "optimal start off");
+  eq((await marks({ learned: false })).length, 0, "not learned");
+});
+
 test("schedule editor while a chart was open and closed again", async (p) => {
   await mount(p, {}, { rooms: R });
   await click(p, '[data-key="chart-r1"]'); await p.waitForTimeout(250);

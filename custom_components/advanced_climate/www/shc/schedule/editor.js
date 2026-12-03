@@ -1,7 +1,8 @@
 // The schedule of a room and its editor: bars, handles, profiles, copying.
 
+import { modelMinute, roomModel } from "../chart/data.js";
 import { PRESET_COLORS } from "../core/constants.js";
-import { esc, hhmm, toMinutes } from "../core/format.js";
+import { esc, hhmm, num, toMinutes } from "../core/format.js";
 import { WEEKDAY_KEYS, guessDays, uncoveredDays } from "./profiles.js";
 
 export const ScheduleMixin = (Base) =>
@@ -47,7 +48,8 @@ export const ScheduleMixin = (Base) =>
                 <div class="phead"><b>${esc(name)}</b>${
               a.profile === name ? `<span class="pill">${this._t("today")}</span>` : ""
             }<span class="muted">${esc(this._profileDays(meta[name]))}</span>${this._profileSwitch(a.room_id, name, on, "profile-toggle")}</div>
-                <div class="sbar ro">${this._barInner(a, name, slots, false)}</div>
+                <div class="sbar ro pick" data-action="sched-pick" data-room="${esc(a.room_id)}" data-profile="${esc(name)}" role="button"
+                  tabindex="0" aria-label="${esc(`${this._t("edit")}: ${name}`)}">${this._barInner(a, name, slots, false)}</div>
                 <ul class="intervals">${rows}</ul></div>`;
           })
           .join("");
@@ -55,7 +57,7 @@ export const ScheduleMixin = (Base) =>
         return this._fold(
           `sched-${a.room_id}`,
           this._t("schedule"),
-          `${intro}${notice}<div class="profiles">${profiles}</div>
+          `${intro}${notice}<p class="hint">${this._t("sched_tap")}</p><div class="profiles">${profiles}</div>
            <div class="row wrap">${this._btn(this._t("edit"), `data-action="edit" data-room="${esc(a.room_id)}"`, {
              icon: "pencil",
              kind: "primary",
@@ -71,8 +73,19 @@ export const ScheduleMixin = (Base) =>
         `<option value="${esc(preset)}" ${preset === current ? "selected" : ""}>${esc(
           this._presetName(a, preset)
         )}</option>`;
+      const names = Object.keys(this._draft || {});
+      // One profile is open: the one picked, else today's, else the first.
+      if (!names.includes(this._schedSel)) this._schedSel = names.includes(a.profile) ? a.profile : names[0];
       const blocks = Object.entries(this._draft || {})
         .map(([name, slots]) => {
+          if (name !== this._schedSel) {
+            const dm = (this._draftDays || {})[name] || { days: guessDays(name), enabled: false };
+            return `<div class="profile edit closed ${dm.enabled ? "" : "off"}">
+                <div class="phead"><b>${esc(name)}</b><span class="muted">${esc(this._profileDays(dm))}</span></div>
+                <div class="sbar pick" data-action="sched-pick" data-room="${esc(a.room_id)}" data-profile="${esc(name)}" role="button"
+                  tabindex="0" aria-label="${esc(`${this._t("edit")}: ${name}`)}">${this._barInner(a, name, slots, false)}</div>
+              </div>`;
+          }
           const intervals = this._intervals(slots);
           const sorted = [...slots]
             .map((slot, i) => ({ slot, i }))
@@ -120,6 +133,7 @@ export const ScheduleMixin = (Base) =>
               <div class="row wrap">${daysSelect}${dayChecks}</div>
               <div class="sbar" data-bar="${esc(name)}">${this._barInner(a, name, slots, true)}</div>
               <div class="bar-ticks"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+              ${this._segPopHtml(a, name, slots)}
               <div class="slot-head"><span></span><span>${this._t("starts")}</span><span>${this._t("ends")}</span><span>${this._t(
                 "level"
               )}</span><span></span></div>
@@ -131,7 +145,7 @@ export const ScheduleMixin = (Base) =>
       return `<div class="editor">
           <div class="ehead"><b>${this._t("schedule")}</b></div>
           ${intro}
-          <p class="hint">${this._t("drag_hint")}</p>
+          <p class="hint">${this._t("seg_hint")} ${this._t("drag_hint")}</p>
           ${(() => {
             const gap = this._gapText(uncoveredDays(this._draftDays));
             return gap ? `<p class="hint warn">${esc(this._t("gap_warning").replace("{days}", gap))}</p>` : "";
@@ -216,19 +230,37 @@ export const ScheduleMixin = (Base) =>
       }
     }
 
-    /** Day bar of a profile; in the editor every start time has a handle that can be dragged. */
+    /**
+     * Day bar of a profile: each part with its level (and its temperature when there
+     * is room), and about when the optimal start begins before a warmer level. In
+     * the editor a part can be tapped (its level, a change there) and every start
+     * time has a handle that can be dragged.
+     */
     _barInner(a, name, slots, editable) {
       if (!slots || !slots.length) return "";
-      const segs = this._segments(slots)
-        .map((sg) => {
-          const w = ((sg.end - sg.start) / 1440) * 100;
-          const label = w >= 14 ? esc(this._presetName(a, sg.preset)) : "";
-          return `<div class="sseg" style="left:${(sg.start / 1440) * 100}%;width:${w}%;--c:${
-            PRESET_COLORS[sg.preset] || "var(--ac-accent)"
-          }" title="${esc(this._presetName(a, sg.preset))} ${hhmm(sg.start)}–${hhmm(sg.end % 1440)}"><span>${label}</span></div>`;
+      // The parts in order, each with the slot it comes from (before the first
+      // change of the day the last one goes on).
+      const sorted = slots.map((slot, i) => ({ i, m: toMinutes(slot.time), preset: slot.preset })).sort((x, y) => x.m - y.m);
+      const last = sorted[sorted.length - 1];
+      const parts = [];
+      if (sorted[0].m > 0) parts.push({ start: 0, end: sorted[0].m, slot: last });
+      sorted.forEach((slot, k) => parts.push({ start: slot.m, end: k + 1 < sorted.length ? sorted[k + 1].m : 1440, slot }));
+      const segs = parts
+        .filter((p) => p.end > p.start)
+        .map((p) => {
+          const preset = p.slot.preset;
+          const w = ((p.end - p.start) / 1440) * 100;
+          const temp = num(a.levels?.[preset]);
+          const pname = this._presetName(a, preset);
+          const label = w >= 20 && temp !== null ? `${pname} ${temp}°` : w >= 12 ? pname : "";
+          const tap = editable ? ` data-action="seg" data-profile="${esc(name)}" data-index="${p.slot.i}"` : "";
+          return `<div class="sseg" style="left:${(p.start / 1440) * 100}%;width:${w}%;--c:${
+            PRESET_COLORS[preset] || "var(--ac-accent)"
+          }"${tap} title="${esc(pname)} ${hhmm(p.start)}–${hhmm(p.end % 1440)}"><span>${esc(label)}</span></div>`;
         })
         .join("");
-      if (!editable) return segs;
+      const marks = this._preheatMarks(a, sorted, editable);
+      if (!editable) return segs + marks;
       const handles = slots
         .map((slot, i) => {
           const m = toMinutes(slot.time);
@@ -239,7 +271,85 @@ export const ScheduleMixin = (Base) =>
               <span class="htime">${esc(slot.time)}</span></div>`;
         })
         .join("");
-      return segs + handles;
+      return segs + marks + handles;
+    }
+
+    /**
+     * Where the optimal start begins before each change to a warmer level: the
+     * learned model of the room heating from cold radiators, from one level to the
+     * next, at the outdoor temperature of now (an estimate: the day of the change
+     * may be colder or warmer), at most the longest optimal start of the room.
+     * Nothing when the optimal start is off or the room has not learned yet.
+     */
+    _preheatMarks(a, sorted, labelled) {
+      const max = num(a.optimal_start_max);
+      const heat = this._state(a.entities?.heating_rate);
+      const model = roomModel(heat?.attributes?.learned ? heat.attributes.model : null);
+      if (max === null || !model || sorted.length < 2) return "";
+      const F = String(a.temperature_unit || "°C").endsWith("F");
+      const toC = (v) => (v === null ? null : F ? (v - 32) / 1.8 : v);
+      const latest = toC(num(this._state(a.house_entities?.outdoor_average)?.attributes?.latest));
+      const out = model.constant ? null : latest ?? model.mean;
+      return sorted
+        .map((slot, k) => {
+          const before = sorted[(k - 1 + sorted.length) % sorted.length];
+          const from = toC(num(a.levels?.[before.preset]));
+          const to = toC(num(a.levels?.[slot.preset]));
+          if (from === null || to === null || to <= from) return "";
+          let [t, q, minutes] = [from, 0, 0];
+          while (t < to && minutes < max) {
+            [t, q] = modelMinute(model, t, q, 1, out);
+            minutes++;
+          }
+          const at = (((slot.m - minutes) % 1440) + 1440) % 1440;
+          const tip = esc(this._t("preheat_mark").replace("{time}", hhmm(at)));
+          const color = PRESET_COLORS[slot.preset] || "var(--ac-hot)";
+          // The time it warms up, striped in the colour of the level it warms up to
+          // (in two pieces when it starts the day before).
+          const band = (from, to, label) =>
+            `<div class="pmark" style="left:${(from / 1440) * 100}%;width:${((to - from) / 1440) * 100}%;--c:${color}" title="${tip}">${
+              label && labelled ? `<span>~${hhmm(at)}</span>` : ""
+            }</div>`;
+          return at <= slot.m ? band(at, slot.m, true) : band(at, 1440, true) + band(0, slot.m, false);
+        })
+        .join("");
+    }
+
+    /** What a tapped part of the bar offers: its level, a change where it was tapped, removing its change. */
+    _segPopHtml(a, name, slots) {
+      const pop = this._segPop;
+      if (!pop || pop.profile !== name || !slots[pop.index]) return "";
+      const slot = slots[pop.index];
+      const it = this._intervals(slots).find((x) => x.from === slot.time);
+      const presets = a.presets || Object.keys(PRESET_COLORS);
+      const chips = presets
+        .map((p) => {
+          const temp = num(a.levels?.[p]);
+          return `<button class="lvchip ${p === slot.preset ? "on" : ""}" data-action="seg-level" data-profile="${esc(name)}"
+              data-index="${pop.index}" data-preset="${esc(p)}" aria-pressed="${p === slot.preset}">
+              <span class="dot" style="--c:${PRESET_COLORS[p] || "var(--ac-accent)"}"></span>${esc(this._presetName(a, p))}${
+            temp !== null ? ` <small>${temp}°</small>` : ""
+          }</button>`;
+        })
+        .join("");
+      const taken = slots.some((x) => toMinutes(x.time) === pop.minute);
+      const split = taken
+        ? ""
+        : this._btn(this._t("seg_new").replace("{time}", hhmm(pop.minute)), `data-action="seg-split" data-profile="${esc(name)}" data-index="${pop.index}"`, {
+            icon: "plus",
+          });
+      const remove =
+        slots.length > 1
+          ? this._btn(this._t("seg_remove").replace("{time}", slot.time), `data-action="seg-del" data-profile="${esc(name)}" data-index="${pop.index}"`, {
+              icon: "delete-outline",
+              kind: "danger",
+            })
+          : "";
+      return `<div class="segpop">
+          <div class="segpop-head">${esc(this._t("seg_title").replace("{from}", slot.time).replace("{to}", it ? it.to : ""))}</div>
+          <div class="lvchips">${chips}</div>
+          <div class="row wrap">${split}${remove}</div>
+        </div>`;
     }
 
     /** "Copy over…" select of the schedule editor. */

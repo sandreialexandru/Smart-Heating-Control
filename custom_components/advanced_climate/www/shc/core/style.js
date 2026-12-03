@@ -425,7 +425,7 @@ export const STYLE = `
   .sseg { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--c) 70%, transparent);
     display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .sseg:first-child { border-radius: 8px 0 0 8px; }
-  .sseg span { font-size: 0.7em; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.35); white-space: nowrap; }
+  .sseg span { font-size: 0.7em; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.35); white-space: nowrap; position: relative; z-index: 2; }
   .handle { position: absolute; top: -5px; bottom: -5px; width: 22px; transform: translateX(-50%); cursor: ew-resize;
     display: flex; justify-content: center; z-index: 2; outline: none; }
   .handle::before { content: ""; width: 6px; border-radius: 3px; background: var(--card-background-color);
@@ -436,6 +436,27 @@ export const STYLE = `
   .handle:hover .htime, .handle:focus-visible .htime, .handle.dragging .htime { opacity: 1; }
   .handle:focus-visible::before, .handle.dragging::before { box-shadow: 0 0 0 2px var(--ac-accent), 0 1px 6px rgba(0,0,0,.35); }
   .bar-ticks { display: flex; justify-content: space-between; font-size: 0.66em; color: var(--ac-muted); margin-top: -2px; }
+  /* A profile bar to tap (it opens that profile in the editor), and a part of the open one. */
+  .sbar.pick { cursor: pointer; }
+  .sbar.ro.pick { height: 22px; border-radius: 6px; }
+  .sbar.ro.pick .sseg:first-child { border-radius: 6px 0 0 6px; }
+  .sbar.pick:focus-visible { outline: 2px solid var(--ac-accent); outline-offset: 2px; }
+  .sseg[data-action] { cursor: pointer; }
+  .profile.edit.closed .sbar { height: 22px; }
+  /* About when the optimal start begins before a warmer level. */
+  .pmark { position: absolute; top: 0; bottom: 0; z-index: 1; pointer-events: auto;
+    background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 75%, transparent) 0 4px, transparent 4px 8px); }
+  .pmark span { position: absolute; bottom: calc(100% + 2px); left: 0; font-size: 0.66em; color: var(--ac-hot); white-space: nowrap;
+    font-variant-numeric: tabular-nums; }
+  /* What a tapped part offers. */
+  .segpop { margin: 10px 0 4px; padding: 10px; border: 1px solid var(--ac-line); border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+  .segpop-head { font-size: 0.85em; color: var(--ac-muted); }
+  .lvchips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .lvchip { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.85em; color: var(--primary-text-color);
+    background: transparent; border: 1px solid var(--ac-line); border-radius: 999px; padding: 5px 10px; cursor: pointer; min-height: 32px; }
+  .lvchip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .lvchip small { color: var(--ac-muted); }
+  .lvchip.on { border: 2px solid var(--ac-accent); padding: 4px 9px; }
   .copysel { font-size: 0.85em; min-height: 32px; padding: 4px 8px; }
 
   /* compact */

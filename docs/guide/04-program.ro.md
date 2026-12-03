@@ -34,9 +34,24 @@ Un program greșit nu e salvat (*Program invalid*). Dacă un program salvat
 devine invalid, camera folosește programul implicit și afișează alerta
 *Programul e invalid (…); se folosește programul implicit*.
 
-Cel mai ușor se editează din **card** (*Program*): orele de început se trag pe
-bara zilei, în pași de 5 minute, iar un profil se poate copia peste altul
-([capitolul 10](10-card.ro.md)).
+Cel mai ușor se editează din **card** (*Program*): o atingere pe bara unui profil
+îl deschide pentru editare (celelalte profiluri rămân ca bare; o atingere pe una
+o deschide pe aceea). Pe bara deschisă:
+
+- o atingere pe o bucată arată nivelul ei, cu temperatura fiecărui nivel, ca să
+  se aleagă altul, **Schimbare nouă la …** acolo unde s-a atins (în pași de 5
+  minute, cu nivelul acelei bucăți) și **Șterge schimbarea de la …**;
+- orele de început se trag, în pași de 5 minute;
+- fiecare bucată arată nivelul și, când e loc, temperatura;
+- înaintea unei schimbări spre un nivel mai cald, o bandă hașurată arată pe la
+  cât începe pornirea anticipată (*~05:20*): modelul învățat al camerei, de la
+  un nivel la următorul, la temperatura de afară de acum, cel mult cea mai lungă
+  pornire anticipată a camerei. E o estimare (ziua respectivă poate fi mai rece
+  sau mai caldă) și apare după ce camera a învățat și cât timp pornirea
+  anticipată e activă.
+
+Lista de sub bară rămâne, pentru ore exacte și tastatură, iar un profil se poate
+copia peste altul ([capitolul 10](10-card.ro.md)).
 
 ## Zilele fiecărui profil
 

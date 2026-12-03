@@ -34,9 +34,23 @@ A wrong schedule is not saved (*Invalid schedule*). If a saved schedule becomes
 invalid, the room uses the default schedule and shows the alert *The schedule
 is invalid (…); the default schedule is used*.
 
-It is easiest to edit from the **card** (*Schedule*): start times are dragged on
-the day bar, in 5-minute steps, and a profile can be copied over another (see
-[chapter 10](10-card.md)).
+It is easiest to edit from the **card** (*Schedule*): a tap on the bar of a
+profile opens it for editing (the other profiles stay as bars; a tap on one opens
+that one). On the open bar:
+
+- a tap on a part shows its level with the temperature of each level, to choose
+  another, **New change at …** where it was tapped (in 5-minute steps, with the
+  level of that part) and **Remove the change at …**;
+- the start times are dragged, in 5-minute steps;
+- each part shows its level and, when there is room, its temperature;
+- before a change to a warmer level, a striped band shows about when the
+  optimal start begins (*~05:20*): the learned model of the room, from one level
+  to the next, at the outdoor temperature of now, at most the longest optimal
+  start of the room. It is an estimate (the day itself may be colder or warmer),
+  shown once the room has learned and while the optimal start is on.
+
+The list under the bar stays, for exact times and the keyboard, and a profile can
+be copied over another (see [chapter 10](10-card.md)).
 
 ## The days of every profile
 

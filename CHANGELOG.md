@@ -9,6 +9,13 @@ GitHub releases.
 
 ### New
 
+- 🗓️ **Editing the schedule on the bar**: a tap on the bar of a profile opens it
+  (the other profiles stay as bars); a tap on a part of the open bar changes its
+  level (each with its temperature), adds a change where it was tapped (5-minute
+  steps) or removes one. Every part shows its level and temperature, and a
+  striped band shows about when the optimal start begins before a warmer level
+  (the learned model, at the outdoor temperature of now). New attribute
+  `optimal_start_max` on the *Decision* sensor.
 - 🇭🇺 **Hungarian language support** for the integration, card, panel, visual
   card editor, notifications and scenarios, by Zsoltey (#12); the README in
   Hungarian too.

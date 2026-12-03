@@ -122,8 +122,8 @@ async def test_options_follow_up_only_when_needed(hass: HomeAssistant) -> None:
     assert result["type"] is FlowResultType.MENU
     result = await flow.async_configure(result["flow_id"], {"next_step_id": "behavior"})
     assert "override_hours" not in _keys(result)
-    # Nothing follows with the current choice: Submit (#76).
-    assert result["last_step"] is True
+    # The current choice (a fixed duration) has its hours on a second form: Next (#76).
+    assert result["last_step"] is False
     result = await flow.async_configure(
         result["flow_id"], {"override_mode": "until_next_reevaluation"}
     )
@@ -142,6 +142,8 @@ async def test_options_follow_up_only_when_needed(hass: HomeAssistant) -> None:
     result = await flow.async_init(entry.entry_id)
     result = await flow.async_configure(result["flow_id"], {"next_step_id": "energy"})
     assert _keys(result) == {"price_sensor", "pv_sensor"}
+    # Without sensors nothing follows: Submit.
+    assert result["last_step"] is True
     result = await flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
 

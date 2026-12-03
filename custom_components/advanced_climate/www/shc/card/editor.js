@@ -54,6 +54,7 @@ export const EDITOR_PERIODS = {
   da: {"day": "Dag", "week": "Uge", "month": "Måned"},
   ru: {"day": "День", "week": "Неделя", "month": "Месяц"},
   hu: {"day": "Nap", "week": "Hét", "month": "Hónap"},
+  cs: {"day": "Den", "week": "Týden", "month": "Měsíc"},
 };
 
 export const EDITOR_LABELS = {
@@ -221,6 +222,21 @@ export const EDITOR_LABELS = {
     collapsed: "A szobák összecsukva indulnak",
     compact: "Kompakt: szobánként egy csempe, koppintásra nyílik",
     runtime_period: "A fűtési idő megjelenítésének időszaka (koppints a kártyán az értékre a váltáshoz)",
+  },
+  cs: {
+    title: "Nadpis",
+    rooms: "Místnosti (čidla Rozhodnutí; prázdné = všechny)",
+    show_title: "Zobrazit nadpis",
+    show_house: "Dům: přítomnost, režim, pauza, hosté, dovolená",
+    show_rooms: "Místnosti",
+    show_timeline: "Graf: posledních 24 hodin a následujících 12",
+    show_quick_override: "Nastavit dočasně",
+    show_levels: "Teploty úrovní",
+    show_details: "Podrobnosti",
+    show_schedule_editor: "Editor rozvrhu",
+    collapsed: "Místnosti na začátku sbalené",
+    compact: "Kompaktně: jedna dlaždice na místnost, klepnutím otevřít",
+    runtime_period: "Doba topení zobrazená za (změníte klepnutím na hodnotu v kartě)",
   },
 };
 

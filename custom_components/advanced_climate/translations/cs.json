@@ -1,0 +1,1360 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Heating Control",
+        "description": "Vytvořte dům. Místnosti se přidávají následně pomocí „Přidat místnost“, všechny ostatní volby najdete v nastavení integrace.",
+        "data": {
+          "temperature_unit": "Jednotka teploty",
+          "name": "Název",
+          "persons": "Osoby",
+          "nearby_zones": "Zóny poblíž",
+          "home_rule": "Dům je ve stavu Doma, když"
+        },
+        "data_description": {
+          "temperature_unit": "Všechny teploty tohoto domu se zadávají a zobrazují v této jednotce. Později ji lze změnit přes Překonfigurovat; hodnoty se přepočítají.",
+          "name": "Zobrazuje se u zařízení a na kartě.",
+          "persons": "Osoby, jejichž poloha určuje stav doma / poblíž / daleko. Nechte prázdné pouze tehdy, když na přítomnosti nezáleží: dům je pak vždy ve stavu „doma“ a rozhoduje jen rozvrh.",
+          "nearby_zones": "Zóny, ve kterých je dům ve stavu „poblíž“ (eko), např. vaše město. Mimo domov a všechny zóny = „daleko“ (pryč). Nechte prázdné, pokud chcete jen doma / daleko.",
+          "home_rule": "Pro většinu domácností se hodí „Alespoň jedna osoba“. Volba „Všichni“ sníží vytápění, jakmile jedna osoba odejde."
+        }
+      },
+      "reconfigure": {
+        "title": "Jednotka teploty",
+        "description": "Všechny teploty tohoto domu (nastavení, úrovně, karta) se zobrazují v této jednotce. Hodnoty se přepočítají, nic nemusíte zadávat znovu.",
+        "data": {
+          "temperature_unit": "Jednotka teploty"
+        },
+        "data_description": {
+          "temperature_unit": "Všechny teploty tohoto domu se zadávají a zobrazují v této jednotce. Později ji lze změnit přes Překonfigurovat; hodnoty se přepočítají."
+        }
+      },
+      "heating": {
+        "title": "Vytápění celého domu",
+        "data": {
+          "source": "Vytápí"
+        },
+        "description": "Jeden termostat (nebo relé), který vytápí celý dům. Stane se zónou {zone} a funguje se všemi volbami domu. Pokud se místnosti vytápějí samostatně (TRV hlavice na radiátorech, topidla, klimatizace), zvolte „Každá místnost se vytápí samostatně“ a každou místnost přidejte pomocí „Přidat místnost“.",
+        "data_description": {
+          "source": "Co vytápí celý dům: Generic Thermostat, jiný termostat (Nest, Tado, Hive…) nebo relé, které spouští kotel. „Každá místnost se vytápí samostatně“ zvolte, když celý dům nevytápí jediné zařízení: TRV hlavice nebo ventily na radiátorech, elektrická topidla, klimatizace, zóny podlahového topení. Každá místnost se pak přidá se svým vlastním zařízením a u TRV hlavic se jako zdroj tepla vybere relé kotle (nebo termostat, který kotel spouští)."
+        }
+      },
+      "heating_devices": {
+        "title": "Zařízení",
+        "data": {
+          "climates": "Termostaty",
+          "switches": "Spínače (relé)",
+          "command_mode": "Způsob ovládání",
+          "trv_boost": "Topit podle čidel v místnostech"
+        },
+        "data_description": {
+          "climates": "Termostat, který ovládá kotel, např. entita Generic Thermostat (climate.climate).",
+          "switches": "Pouze pokud dům vytápí přímo relé, bez termostatu.",
+          "command_mode": "Pouze pro jiné termostaty než Generic Thermostat. Rozdíl je popsán v nastavení místnosti.",
+          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s hysterezí), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
+        }
+      },
+      "heating_on_off": {
+        "title": "Řízení zapnuto / vypnuto",
+        "data": {
+          "temperature_sensors": "Teplotní čidla",
+          "hysteresis": "Hystereze",
+          "min_on_minutes": "Minimální doba zapnutí",
+          "min_off_minutes": "Minimální doba vypnutí",
+          "inertia_control": "Využít naučenou setrvačnost"
+        },
+        "description": "Integrace zapíná a vypíná topení okolo cílové teploty.",
+        "data_description": {
+          "temperature_sensors": "Čidla v místnosti, která se použijí místo čidla termostatu (přesnější, když je termostat blízko zdroje tepla). Nechte prázdné pro použití čidla termostatu; u relé, která čidlo nemají, je nutné je vyplnit.",
+          "hysteresis": "Topení se zapne pod cílovou teplotou sníženou o tuto hodnotu a vypne nad cílovou teplotou zvýšenou o tuto hodnotu.",
+          "min_on_minutes": "Minimální doba, po kterou zůstane zapnuto. 0 pro topidla, kterým nevadí krátké cykly.",
+          "min_off_minutes": "Minimální doba vypnutí mezi dvěma starty.",
+          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici hysterezního pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhoduje pouze hystereze."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termostat",
+        "data": {
+          "hysteresis": "Hystereze"
+        },
+        "description": "Teplotu udržuje termostat; integrace mu posílá pouze úroveň nebo teplotu.",
+        "data_description": {
+          "hysteresis": "Tento termostat nehlásí, kdy topí (nemá hvac_action): považuje se za topící od této hodnoty pod nastavenou teplotou až po tuto hodnotu nad ní, stejně jako relé. Používá se pro požadavek na teplo, kotel, dobu topení, učení a jako komfort pro optimální vypnutí."
+        }
+      },
+      "heating_boost": {
+        "title": "Topení podle čidel v místnostech",
+        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus hystereze až do cílové teploty plus hystereze, měřeno jeho čidly.",
+        "data": {
+          "temperature_sensors": "Teplotní čidla",
+          "trv_boost_temperature": "Teplota při topení",
+          "hysteresis": "Hystereze",
+          "inertia_control": "Využít naučenou setrvačnost"
+        },
+        "data_description": {
+          "temperature_sensors": "Čidla v místnostech domu: o požadavku na teplo se rozhoduje podle nich, ne podle čidla termostatu nebo TRV hlavic.",
+          "trv_boost_temperature": "Posílá se termostatu (nebo TRV hlavicím), dokud dům požaduje teplo; nikdy není nižší než cílová teplota a nikdy vyšší než maximální teplota domu nebo zařízení. Prázdné = maximální teplota domu.",
+          "hysteresis": "Dům požaduje teplo pod cílovou teplotou minus tato hodnota a přestane nad cílovou teplotou plus tato hodnota, měřeno jeho čidly.",
+          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici hysterezního pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze."
+        }
+      }
+    },
+    "error": {
+      "no_devices": "Vyberte alespoň jedno zařízení.",
+      "sensor_required": "Relé vyžadují teplotní čidlo místnosti.",
+      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost.",
+      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti.",
+      "entity_is_gt_heater": "{entity} je relé termostatu Generic Thermostat, který používá {owner}. Nelze ho ovládat i zde.",
+      "room_sensor_is_outdoor": "{entity} je venkovní čidlo pro {owner}. Vyberte čidlo v místnosti.",
+      "boost_sensor_required": "Topení podle čidel v místnostech vyžaduje teplotní čidlo.",
+      "boost_temperature_only": "Topení podle čidel v místnostech funguje pouze se způsobem ovládání Teplota.",
+      "entity_is_circuit": "{entity} je relé okruhu, které patří: {owner}. Nemůže být zároveň zařízením místnosti nebo jiného okruhu."
+    },
+    "abort": {
+      "reconfigure_successful": "Uloženo."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Možnosti Smart Heating Control",
+        "menu_options": {
+          "heating": "Vytápění celého domu",
+          "presence": "Přítomnost",
+          "calendar": "Pracovní dny a kalendář",
+          "weather": "Počasí a topná sezóna",
+          "energy": "Energie",
+          "boiler": "Zdroj tepla a požadavek na teplo",
+          "behavior": "Ruční změny, dovolená a limity",
+          "alerts": "Upozornění",
+          "display": "Zobrazení v panelu a na kartě"
+        }
+      },
+      "presence": {
+        "title": "Přítomnost",
+        "data": {
+          "persons": "Osoby",
+          "home_rule": "Dům je ve stavu Doma, když",
+          "nearby_zones": "Zóny poblíž",
+          "nearby_geometric": "Použít souřadnice pro zóny poblíž",
+          "departure_delay": "Zpoždění při odchodu",
+          "arrival_delay": "Zpoždění při příchodu",
+          "presence_sensors": "Čidla přítomnosti",
+          "guest_expire_hours": "Režim hostů se vypne po",
+          "proximity_distance": "Čidlo vzdálenosti Proximity",
+          "proximity_direction": "Čidlo směru Proximity",
+          "travel_time": "Čidla doby cesty"
+        },
+        "data_description": {
+          "persons": "Osoby, jejichž poloha určuje stav doma / poblíž / daleko. Nechte prázdné pouze tehdy, když na přítomnosti nezáleží: dům je pak vždy ve stavu „doma“ a rozhoduje jen rozvrh.",
+          "home_rule": "Pro většinu domácností se hodí „Alespoň jedna osoba“. Volba „Všichni“ sníží vytápění, jakmile jedna osoba odejde.",
+          "nearby_zones": "Zóny, ve kterých je dům ve stavu „poblíž“ (eko), např. vaše město. Mimo domov a všechny zóny = „daleko“ (pryč). Nechte prázdné, pokud chcete jen doma / daleko.",
+          "nearby_geometric": "Používá GPS souřadnice: osoba v zóně, která leží uvnitř zóny poblíž (např. Kancelář ve městě), se počítá jako poblíž. Vypněte, pokud osoby nemají GPS polohu.",
+          "departure_delay": "Jak dlouho musí být všichni pryč, než se vytápění sníží. Zabrání reakci na krátké odchody (obchod, venčení psa).",
+          "arrival_delay": "Obvykle 0: vytápění se obnoví, jakmile je někdo doma. Zvyšte pouze tehdy, když GPS občas chybně hlásí „doma“.",
+          "presence_sensors": "Dokud jsou aktivní, udržují dům ve stavu „doma“ (mmWave, pohybové čidlo, přepínač pro osoby bez telefonu). Nechte prázdné, pokud mají všichni mobilní aplikaci.",
+          "guest_expire_hours": "Režim hostů udržuje dům ve stavu „doma“; po tomto počtu hodin se sám vypne. 0 = pouze ručně.",
+          "proximity_distance": "Čidlo vzdálenosti z integrace Proximity pro předehřev na cestě domů (doporučeno, spolu s čidlem směru). Při více osobách použijte čidlo nejbližší vzdálenosti. Bez integrace Proximity nechte prázdné.",
+          "proximity_direction": "Čidlo směru z integrace Proximity (při více osobách směr pohybu nejbližší z nich). Pouze směr prozradí, že se někdo vrací domů: platí i pro dobu cesty.",
+          "travel_time": "Doba cesty domů (Waze, Google Travel Time), jedno čidlo na osobu: počítá se nejkratší cesta (nikoli cesta osoby, která je doma, asi 0 minut). Říká jen, jak je někdo blízko, ne zda se vrací domů: kdo se zdržuje poblíž, udržuje dům vytopený. Doporučena je spíše integrace Proximity, protože pozná směr."
+        }
+      },
+      "calendar": {
+        "title": "Pracovní dny a kalendář",
+        "data": {
+          "workday_sensor": "Čidlo pracovního dne",
+          "calendar": "Kalendář",
+          "day_boundary": "Den v rozvrhu začíná v"
+        },
+        "data_description": {
+          "workday_sensor": "Čidlo z integrace Workday, aby svátky používaly profil víkendových dnů. Bez něj jsou pracovními dny pondělí až pátek.",
+          "calendar": "Volitelné. Událost pojmenovaná podle profilu (např. home_office) nebo úrovně (např. away) jej po dobu trvání události použije. Nechte prázdné, pokud dny v kalendáři neplánujete.",
+          "day_boundary": "Ponechte 00:00. Změňte pouze kvůli nočním směnám, aby noc patřila k předchozímu dni."
+        }
+      },
+      "weather": {
+        "title": "Počasí a topná sezóna",
+        "data": {
+          "outdoor_sensor": "Čidlo venkovní teploty",
+          "weather": "Entita počasí",
+          "cutoff_enabled": "Vypnout topení, když je venku teplo",
+          "forecast_enabled": "Využít předpověď",
+          "season_mode": "Topná sezóna",
+          "compensation_enabled": "Venkovní kompenzace",
+          "window_ignore_above": "Ignorovat okna nad"
+        },
+        "data_description": {
+          "outdoor_sensor": "Venkovní teplota pro vypínací mez, sezónu a kompenzaci. Je-li prázdné, použije se teplota z entity počasí.",
+          "weather": "Používá se pro předpověď, solární zisk a jako venkovní teplota, když není k dispozici čidlo.",
+          "cutoff_enabled": "Zastaví topení, když venkovní průměr dosáhne vypínací teploty. Vyžaduje venkovní čidlo nebo entitu počasí.",
+          "forecast_enabled": "Používá průměr předpovědi pro nastavený počet hodin předpovědi, nikdy jedinou hodinu. Je-li topení vypnuto kvůli venkovnímu průměru: může se znovu spustit, když je tento průměr roven nebo nižší než vypínací mez minus hystereze. Je-li topení v provozu: vypne se dříve, když tento průměr dosáhne vypínací meze, a zůstane vypnuté, dokud průměr neklesne na mez minus hystereze. Vyžaduje entitu počasí s hodinovou předpovědí a zapnutou vypínací mez.",
+          "season_mode": "„Vždy“, pokud sezónu přepínáte Letním režimem. „Mezi daty“ nebo „Automaticky“, pokud se má topení mimo sezónu zastavit samo. „Automaticky“ vyžaduje venkovní čidlo nebo entitu počasí.",
+          "compensation_enabled": "Mírně zvýší cílovou teplotu, když je velká zima (stěny jsou chladnější). Vyžaduje venkovní čidlo nebo entitu počasí. Nechte vypnuté, pokud místnosti drží teplotu dobře.",
+          "window_ignore_above": "Otevřená okna nesníží vytápění, když je venku takto teplo. Vyžaduje venkovní čidlo nebo entitu počasí. Prázdné = reagovat vždy."
+        }
+      },
+      "energy": {
+        "title": "Energie",
+        "data": {
+          "price_sensor": "Čidlo ceny energie",
+          "pv_sensor": "Čidlo přebytků z FVE"
+        },
+        "data_description": {
+          "price_sensor": "Čidlo ceny energie (dynamický tarif). Při pevné ceně nechte prázdné.",
+          "pv_sensor": "Výkon dodávaný do sítě (W). Má smysl pouze u elektrického vytápění nebo tepelného čerpadla."
+        }
+      },
+      "boiler": {
+        "title": "Zdroj tepla a požadavek na teplo",
+        "data": {
+          "boiler_entity": "Zdroj tepla",
+          "secondary_source": "Sekundární zdroj tepla"
+        },
+        "data_description": {
+          "boiler_entity": "Kotel (nebo relé, které spouští zdroj tepla), když ho místnosti nemohou spustit samy (TRV hlavice, zónové ventily). Integrace ho spustí, když místnosti požadují teplo, a učení i doba topení se počítají jen během jeho chodu. Nikdy zde nevybírejte relé, které už používá Generic Thermostat. U TRV hlavic a kotle spouštěného termostatem, který není v Home Assistantu, není učení spolehlivé: optimální start a vypnutí se nedoporučují. Prázdné: bez zdroje tepla; v dalším kroku lze stále zadat relé okruhů (zónové ventily zapojené do kotle).",
+          "secondary_source": "Volitelné, pouze spolu s výše uvedeným zdrojem tepla: druhý zdroj (např. tepelné čerpadlo vedle kotle), který vytápí stejné místnosti a okruhy. Běží vždy jen jeden: dokud se používá sekundární, první zůstává vypnutý. Který to bude, volíte na kartě nebo výběrem Zdroj tepla domu (ručně, automatizací nebo Automaticky podle kritéria v dalším kroku). Pokud je zvolený zdroj nedostupný, topí druhý. Prázdné (výchozí): jeden zdroj tepla."
+        },
+        "description": "Pouze pro domy, kde místnosti nemohou samy spustit zdroj tepla (TRV hlavice nebo zónové ventily): integrace ho pak spustí, když místnosti požadují teplo, a místnost topí (pro učení a dobu topení) jen během jeho chodu.\n\n⚠️ Jsou-li TRV hlavice na všech radiátorech, musí instalace umožnit průtok vody (automatický bypass, kotel s vnitřním bypassem nebo jeden radiátor bez TRV hlavice): hlavice se po dosažení cílové teploty zavřou a zdroj tepla může běžet, dokud neuplyne jeho minimální doba zapnutí."
+      },
+      "behavior": {
+        "title": "Ruční změny, dovolená a limity",
+        "data": {
+          "override_mode": "Ruční změny platí",
+          "override_scope": "Ruční změna se vztahuje na",
+          "vacation_preheat_hours": "Předehřát před koncem dovolené",
+          "auto_vacation_hours": "Automatická dovolená, když jsou všichni daleko déle než",
+          "frost_temp": "Protimrazová ochrana",
+          "max_temp": "Maximální teplota",
+          "reevaluation_minutes": "Pravidelná kontrola každých"
+        },
+        "data_description": {
+          "override_mode": "Jedno pravidlo pro všechny ruční změny. „Po pevnou dobu“ ji zachová po níže uvedený počet hodin. „Do dalšího přehodnocení“ skončí, když se změní rozvrh, přítomnost, okno nebo režim; pravidelná kontrola ji neukončí.",
+          "override_scope": "„Jen danou místnost“ vyhovuje většině domů. „Celý dům“ přenese ruční změnu do všech místností; použijte jen tehdy, když má každá místnost vlastní ventily.",
+          "vacation_preheat_hours": "Rozvrh se obnoví o tolik hodin před koncem dovolené, aby byl dům při vašem příjezdu vytopený.",
+          "auto_vacation_hours": "Sama zapne dovolenou, když jsou všichni takto dlouho daleko. 0 = pouze ručně.",
+          "frost_temp": "Používá se při otevřeném okně nebo v režimu Vypnuto. Místnosti s Generic Thermostat místo ní používají jeho minimální teplotu.",
+          "max_temp": "Žádná úroveň, úprava ani ruční změna z integrace tuto hodnotu nepřekročí.",
+          "reevaluation_minutes": "Bezpečnostní kontrola, která znovu odešle rozhodnutí, pokud ho zařízení ztratilo. Změny se i tak provádějí okamžitě; 5–15 minut je v pořádku."
+        }
+      },
+      "alerts": {
+        "title": "Upozornění",
+        "data": {
+          "notify_critical": "Důležitá upozornění posílat na",
+          "notify_warning": "Varování posílat na",
+          "notify_info": "Informace posílat na",
+          "notify_resolved": "Oznámit ukončení upozornění",
+          "quiet_start": "Tichý režim od",
+          "quiet_end": "Tichý režim do",
+          "pause_remind_hours": "Připomenout, když pauza trvá déle než",
+          "alert_window_minutes": "Upozornit, když je okno otevřené déle než",
+          "alert_unavailable_minutes": "Upozornit, když je zařízení nedostupné déle než",
+          "alert_silent_hours": "Upozornit, když teplotní čidlo nic nepošle po dobu",
+          "alert_no_effect_hours": "Upozornit, když topení nemá účinek po dobu",
+          "battery_threshold": "Slabá baterie pod",
+          "verify_commands": "Ověřovat příkazy",
+          "room_diff_alert": "Upozornit, když místnost zůstává chladnější o"
+        },
+        "data_description": {
+          "notify_critical": "Netopí se: zdroj tepla nebo termostat je nedostupný. Odesílá se ihned, i v tichém režimu. Vyberte telefony (notify.mobile_app_...) nebo jiné notifikační služby. U e-mailu napište adresy za službu, např. notify.me_gmail_com: ana@example.com, ion@example.com (Google Mail je vyžaduje). Prázdné = oznámení v Home Assistantu.",
+          "notify_warning": "Něco ke kontrole: otevřené okno, slabá baterie, vadné čidlo, protimrazová ochrana v místnosti, zapomenutá pauza, místnost chladnější než ostatní, nefunkční nastavení. E-mail: adresy za službou, viz výše. Prázdné = oznámení v Home Assistantu.",
+          "notify_info": "Co dům udělal sám: začala nebo skončila topná sezóna, začala plánovaná dovolená, dům se vyhřívá na váš návrat, začala nebo skončila automatická dovolená, režim hostů se sám ukončil. Prázdné = neoznamovat.",
+          "notify_resolved": "Zpráva, když zařízení opět funguje, okno je zavřené nebo byla vyměněna baterie (jen u upozornění odeslaných výše uvedeným příjemcům). V telefonu nahradí původní upozornění.",
+          "quiet_start": "Od této doby se posílají jen důležitá upozornění; ostatní počkají na konec tichého režimu a odešlou se pouze tehdy, pokud stále platí. Obě pole prázdná = bez tichého režimu.",
+          "quiet_end": "Konec tichého režimu (může být až následující ráno).",
+          "pause_remind_hours": "Varování, když je topení takto dlouho pozastavené, a poté jednou denně (zapomenutá pauza znamená studený dům). 0 = nikdy.",
+          "alert_window_minutes": "Upozornit, když okno zůstane takto dlouho otevřené v době, kdy je potřeba topit.",
+          "alert_unavailable_minutes": "Upozornit, když je termostat nebo čidlo takto dlouho nedostupné.",
+          "alert_silent_hours": "Upozornit, když teplotní čidlo v místnosti zůstává dostupné, ale takto dlouho neposlalo žádnou hodnotu (ani stejnou): vybitá baterie nebo ztracený signál často ponechají poslední hodnotu. Mlčící čidlo se vynechá, dokud se znovu neozve, stejně jako nedostupné (použijí se ostatní čidla, jinak termostat, jinak eko). 0 = vypnuto. Zvyšte u čidel, která hlásí jen při změně teploty, a u šablonového nebo skupinového čidla (průměr), které zapíše hodnotu jen při změně některého ze svých čidel.",
+          "alert_no_effect_hours": "Upozornit, když se v místnosti takto dlouho topí, teplota je výrazně pod cílem a roste mnohem méně, než očekává naučený model: zaseklý ventil, nespuštěný zdroj tepla, otevřené okno bez čidla. Až poté, co se místnost svůj model naučí (dříve nelze pomalé podlahové topení odlišit od zaseklého). 0 = vypnuto.",
+          "battery_threshold": "Upozornit, když baterie zařízení v místnosti (TRV hlavice, čidlo) klesne pod tuto hodnotu.",
+          "verify_commands": "Po 2 minutách zkontroluje, zda zařízení příkaz přijalo, jednou ho zopakuje a pak upozorní. Vypněte jen tehdy, když zařízení hlásí svůj stav pomalu.",
+          "room_diff_alert": "Upozornit, když je jedna místnost o tuto hodnotu pod cílem, zatímco ostatní jsou teplé (zaseklý ventil, otevřené okno). 0 = vypnuto; má smysl jen při více místnostech."
+        }
+      },
+      "heating": {
+        "title": "Vytápění celého domu",
+        "data": {
+          "source": "Vytápí"
+        },
+        "description": "Jeden termostat (nebo relé), který vytápí celý dům. Stane se zónou {zone} a funguje se všemi volbami domu. Pokud se místnosti vytápějí samostatně (TRV hlavice na radiátorech, topidla, klimatizace), zvolte „Každá místnost se vytápí samostatně“ a každou místnost přidejte pomocí „Přidat místnost“.",
+        "data_description": {
+          "source": "Co vytápí celý dům: Generic Thermostat, jiný termostat (Nest, Tado, Hive…) nebo relé, které spouští kotel. „Každá místnost se vytápí samostatně“ zvolte, když celý dům nevytápí jediné zařízení: TRV hlavice nebo ventily na radiátorech, elektrická topidla, klimatizace, zóny podlahového topení. Každá místnost se pak přidá se svým vlastním zařízením a u TRV hlavic se jako zdroj tepla vybere relé kotle (nebo termostat, který kotel spouští)."
+        }
+      },
+      "heating_devices": {
+        "title": "Zařízení",
+        "data": {
+          "climates": "Termostaty",
+          "switches": "Spínače (relé)",
+          "command_mode": "Způsob ovládání",
+          "trv_boost": "Topit podle čidel v místnostech"
+        },
+        "data_description": {
+          "climates": "Termostat, který ovládá kotel, např. entita Generic Thermostat (climate.climate).",
+          "switches": "Pouze pokud dům vytápí přímo relé, bez termostatu.",
+          "command_mode": "Pouze pro jiné termostaty než Generic Thermostat. Rozdíl je popsán v nastavení místnosti.",
+          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s hysterezí), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
+        }
+      },
+      "heating_on_off": {
+        "title": "Řízení zapnuto / vypnuto",
+        "data": {
+          "temperature_sensors": "Teplotní čidla",
+          "hysteresis": "Hystereze",
+          "min_on_minutes": "Minimální doba zapnutí",
+          "min_off_minutes": "Minimální doba vypnutí",
+          "inertia_control": "Využít naučenou setrvačnost"
+        },
+        "description": "Integrace zapíná a vypíná topení okolo cílové teploty.",
+        "data_description": {
+          "temperature_sensors": "Čidla v místnosti, která se použijí místo čidla termostatu (přesnější, když je termostat blízko zdroje tepla). Nechte prázdné pro použití čidla termostatu; u relé, která čidlo nemají, je nutné je vyplnit.",
+          "hysteresis": "Topení se zapne pod cílovou teplotou sníženou o tuto hodnotu a vypne nad cílovou teplotou zvýšenou o tuto hodnotu.",
+          "min_on_minutes": "Minimální doba, po kterou zůstane zapnuto. 0 pro topidla, kterým nevadí krátké cykly.",
+          "min_off_minutes": "Minimální doba vypnutí mezi dvěma starty.",
+          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici hysterezního pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhoduje pouze hystereze."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termostat",
+        "data": {
+          "hysteresis": "Hystereze"
+        },
+        "description": "Teplotu udržuje termostat; integrace mu posílá pouze úroveň nebo teplotu.",
+        "data_description": {
+          "hysteresis": "Tento termostat nehlásí, kdy topí (nemá hvac_action): považuje se za topící od této hodnoty pod nastavenou teplotou až po tuto hodnotu nad ní, stejně jako relé. Používá se pro požadavek na teplo, kotel, dobu topení, učení a jako komfort pro optimální vypnutí."
+        }
+      },
+      "presence_details": {
+        "title": "Předehřev na cestě domů",
+        "data": {
+          "arrival_distance": "Předehřívat pod vzdáleností",
+          "arrival_minutes": "Předehřívat pod dobou cesty"
+        },
+        "data_description": {
+          "arrival_distance": "Předehřev začne, když je někdo blíž než tato vzdálenost (s čidlem vzdálenosti).",
+          "arrival_minutes": "Předehřev začne, když je někdo blíž než tento počet minut (s čidlem doby cesty)."
+        }
+      },
+      "weather_details": {
+        "title": "Hodnoty počasí a sezóny",
+        "data": {
+          "cutoff_temp": "Venkovní vypínací teplota",
+          "cutoff_hysteresis": "Hystereze vypínací meze",
+          "cutoff_avg_hours": "Průměr za",
+          "forecast_hours": "Počet hodin předpovědi",
+          "season_start": "Začátek sezóny (MM-DD)",
+          "season_end": "Konec sezóny (MM-DD)",
+          "season_days": "Automatická sezóna: počet dnů po sobě",
+          "season_temp": "Prahová teplota automatické sezóny",
+          "compensation_below": "Kompenzovat pod",
+          "compensation_offset": "Kompenzace"
+        },
+        "data_description": {
+          "cutoff_temp": "Topení se zastaví při této nebo vyšší průměrné venkovní teplotě.",
+          "cutoff_hysteresis": "Topení se znovu spustí až při vypínací mezi minus tato hodnota nebo níže, aby se kolem meze nepřepínalo. Průměr předpovědi používá stejný limit.",
+          "cutoff_avg_hours": "Vypínací mez používá průměr za poslední hodiny, takže slunečné odpoledne topení nezastaví.",
+          "forecast_hours": "Počet hodin předpovědi v průměru (každá hodnota pro svou hodinu, do další hodiny předpovědi platí naměřená hodnota). Více hodin vypne topení dříve před teplým obdobím.",
+          "season_start": "První den sezóny: měsíc a den, např. 10-15.",
+          "season_end": "Poslední den sezóny: měsíc a den, např. 04-15.",
+          "season_days": "Počet dnů po sobě pod (nebo nad) prahem, než sezóna začne (nebo skončí).",
+          "season_temp": "Denní průměrná venkovní teplota, která sezónu zahajuje nebo ukončuje.",
+          "compensation_below": "Venkovní teplota, pod kterou se přičítá kompenzace.",
+          "compensation_offset": "Stupně přičtené k cílové teplotě (např. 0,5)."
+        }
+      },
+      "energy_details": {
+        "title": "Prahy pro energii",
+        "data": {
+          "price_high": "Vysoká cena od",
+          "price_high_offset": "Úprava při vysoké ceně",
+          "price_low": "Nízká cena do",
+          "price_low_offset": "Úprava při nízké ceně",
+          "pv_threshold": "Přebytek od",
+          "pv_offset": "Úprava při přebytku"
+        },
+        "data_description": {
+          "price_high": "Při této nebo vyšší ceně se použije úprava pro vysokou cenu.",
+          "price_high_offset": "Obvykle záporná, např. -1°, dokud je energie drahá.",
+          "price_low": "Při této nebo nižší ceně se použije úprava pro nízkou cenu.",
+          "price_low_offset": "Obvykle kladná, např. +1°, dokud je energie levná (elektrické vytápění, tepelné čerpadlo).",
+          "pv_threshold": "Přebytek, od kterého se úprava použije.",
+          "pv_offset": "Stupně přičtené po dobu přebytku (např. +1)."
+        }
+      },
+      "boiler_details": {
+        "title": "Zdroj tepla",
+        "data": {
+          "boiler_min_rooms": "Počet místností potřebný ke spuštění zdroje tepla",
+          "boiler_min_on": "Minimální doba zapnutí zdroje tepla",
+          "boiler_min_off": "Minimální doba vypnutí zdroje tepla",
+          "keep_last_open": "Ponechat poslední TRV hlavici otevřenou",
+          "circuits": "Relé okruhů",
+          "boiler_boost": "Spouštět a zastavovat zdroj jeho teplotou",
+          "boiler_idle_temp": "Klidová teplota zdroje tepla",
+          "source_criterion": "Automatická volba zdroje"
+        },
+        "data_description": {
+          "boiler_min_rooms": "Kolik místností musí požadovat teplo, aby se zdroj spustil. 1 = kterákoli místnost. Vedlejší místnosti (s vypnutou volbou Může spustit zdroj tepla domu) se nepočítají.",
+          "boiler_min_on": "Minimální doba chodu proti krátkým cyklům. 0 (výchozí) = zdroj tepla se zastaví, jakmile žádná místnost nepožaduje teplo. Delší doba vyžaduje bypass nebo radiátor bez TRV hlavice.",
+          "boiler_min_off": "Minimální přestávka mezi starty.",
+          "keep_last_open": "Když už žádná místnost nepožaduje teplo, zůstanou TRV hlavice poslední místnosti, která ho požadovala, otevřené (dostanou maximální teplotu místnosti nebo zůstanou zapnuté), aby zbytkové teplo ve zdroji a potrubí mělo kudy odejít, podobně jako s bypassem, a ventil se během noci znovu nepohyboval. Platí, dokud teplo nepožaduje jiná místnost, dokud místnost nepřevezme silnější pravidlo (okno, ruční změna, pauza, režim, teplo venku) nebo dokud teplo nepotřebuje sama. Během této doby místnost teplo nepožaduje, ale může být teplejší než cíl a učení tento čas přeskočí. Ve výchozím stavu vypnuto.",
+          "circuits": "Pouze pro více topných okruhů na kotli (např. podlahové topení a radiátory), z nichž každý má vlastní relé čerpadla nebo zónového ventilu. Místnost napojená na zdroj tepla si pak vybere okruh (ve svém nastavení): když požaduje teplo, nejprve se zapne relé okruhu a poté kotel; když okruh žádná místnost nepotřebuje, zastaví se nejprve kotel a poté relé okruhu. Kotel se nespustí pro místnost, jejíž okruh je vypnutý. Prázdné (výchozí): bez okruhů, nic se nemění.",
+          "boiler_boost": "Termostat jako zdroj tepla (např. Hive, Nest, Tado, Generic Thermostat) spouští kotel jen podle vlastní cílové teploty a čidla. Zapnuto (výchozí): zůstává v režimu topení; pro spuštění dostane maximální teplotu domu, pro zastavení klidovou teplotu (ve výchozím stavu teplotu protimrazové ochrany domu), takže chrání před mrazem i při výpadku Home Assistantu. Ručně nastavená cílová teplota se vrátí zpět. Vypnuto: přepíná se pouze jeho režim (topení / vypnuto). Termostat bez cílové teploty se vždy přepíná režimem. Není to totéž jako „Topit podle čidel v místnostech“ u zóny celého domu: ta volba je pro termostat, který sám vytápí celý dům.",
+          "boiler_idle_temp": "Pouze s volbou „Spouštět a zastavovat zdroj jeho teplotou“: co termostat dostane, když žádná místnost nepožaduje teplo. Prázdné (výchozí): teplota protimrazové ochrany domu, takže kotel zůstane vypnutý. Vyšší hodnota (např. 17,5 °C) nechá termostat udržovat na této teplotě jeho vlastní prostor podle jeho čidla: užitečné, když vytápí i radiátory bez TRV hlavic. Musí být nižší než maximální teplota domu.",
+          "source_criterion": "Podle čeho se v režimu Automaticky volí sekundární zdroj: Přebytek z FVE (čidlo FVE je nad prahem, viz Energie), Venku je zima (pod teplotou zadanou v dalším kroku), Levná elektřina (cena je na dolním limitu nebo pod ním, viz Energie), Vlastní entita (entita typu zapnuto / vypnuto, kterou vyberete: zapnuto = sekundární zdroj). Nabízí se jen to, co má dům nastaveno. Žádné (výchozí): bez režimu Automaticky, zdroj se volí ručně nebo automatizací. U přebytku z FVE použijte výrobu panelů nebo přebytek zahrnující tepelné čerpadlo: čidlo dodávky do sítě klesne, jakmile se čerpadlo spustí, a zdroje by se přepínaly tam a zpět."
+        }
+      },
+      "boiler_circuits": {
+        "title": "Topné okruhy",
+        "data": {
+          "circuits": "Relé okruhů"
+        },
+        "data_description": {
+          "circuits": "Relé zónových ventilů (nebo čerpadel) topných okruhů, např. jedno na patro. Místnost si pak vybere svůj okruh (ve svém nastavení): relé se zapne, dokud některá jeho místnost požaduje teplo, a vypne, jakmile žádná. Prázdné (výchozí): bez okruhů."
+        },
+        "description": "Bez zdroje tepla: pro zónové ventily zapojené do kotle, který se po jejich otevření spustí sám (např. jeden ventil na patro). Integrace otevře ventil okruhu, dokud některá jeho místnost požaduje teplo, a zavře ho, když žádná; kotel se řídí ventily."
+      },
+      "behavior_details": {
+        "title": "Ruční změny",
+        "data": {
+          "override_hours": "Pevná doba"
+        },
+        "data_description": {
+          "override_hours": "Jak dlouho ruční změna platí."
+        }
+      },
+      "heating_boost": {
+        "title": "Topení podle čidel v místnostech",
+        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus hystereze až do cílové teploty plus hystereze, měřeno jeho čidly.",
+        "data": {
+          "temperature_sensors": "Teplotní čidla",
+          "trv_boost_temperature": "Teplota při topení",
+          "hysteresis": "Hystereze",
+          "inertia_control": "Využít naučenou setrvačnost"
+        },
+        "data_description": {
+          "temperature_sensors": "Čidla v místnostech domu: o požadavku na teplo se rozhoduje podle nich, ne podle čidla termostatu nebo TRV hlavic.",
+          "trv_boost_temperature": "Posílá se termostatu (nebo TRV hlavicím), dokud dům požaduje teplo; nikdy není nižší než cílová teplota a nikdy vyšší než maximální teplota domu nebo zařízení. Prázdné = maximální teplota domu.",
+          "hysteresis": "Dům požaduje teplo pod cílovou teplotou minus tato hodnota a přestane nad cílovou teplotou plus tato hodnota, měřeno jeho čidly.",
+          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici hysterezního pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze."
+        }
+      },
+      "boiler_source": {
+        "title": "Automatická volba zdroje",
+        "description": "Zdroj se přepne až poté, co změna kritéria vydrží po celou dobu přepnutí.",
+        "data": {
+          "source_criterion_entity": "Entita kritéria",
+          "source_cold_below": "Sekundární zdroj pod",
+          "source_switch_minutes": "Doba přepnutí"
+        },
+        "data_description": {
+          "source_criterion_entity": "Zapnuto: topí sekundární zdroj; vypnuto: primární. Například šablonový binární senzor nebo pomocný přepínač (input_boolean).",
+          "source_cold_below": "Venkovní teplota, pod kterou topí sekundární zdroj (např. kotel, když je primárním zdrojem tepelné čerpadlo a už nestačí).",
+          "source_switch_minutes": "Jak dlouho musí změna kritéria trvat, než se zdroj přepne (výchozí 15 min), aby mrak nebo krátká změna ceny nepřepínaly zdroje tam a zpět. 0 = ihned. Ručně zvolený zdroj se přepne ihned."
+        }
+      },
+      "display": {
+        "title": "Zobrazení v panelu a na kartě",
+        "data": {
+          "shown_modes": "Zobrazená tlačítka režimů",
+          "show_people": "Osoby",
+          "show_house_values": "Hodnoty domu",
+          "shown_buttons": "Zobrazená tlačítka"
+        },
+        "data_description": {
+          "shown_modes": "Režim Automaticky se zobrazuje vždy, stejně jako aktivní režim, i když není zaškrtnutý. Entita režimu si ponechává všechny režimy pro automatizace.",
+          "show_people": "Obrázky osob vedle údaje o přítomnosti.",
+          "show_house_values": "Venkovní teplota, sezóna, požadavek na teplo a doba topení.",
+          "shown_buttons": "Zapnuté tlačítko (pauza, hosté, nastavená dovolená) se zobrazí, i když není zaškrtnuté, aby bylo vidět a šlo vypnout."
+        }
+      }
+    },
+    "error": {
+      "invalid_month_day": "Použijte formát MM-DD, např. 10-15.",
+      "no_devices": "Vyberte alespoň jedno zařízení.",
+      "sensor_required": "Relé vyžadují teplotní čidlo místnosti.",
+      "outdoor_required": "Vyžaduje čidlo venkovní teploty nebo entitu počasí (výše).",
+      "weather_required": "Předpověď vyžaduje entitu počasí (výše).",
+      "cutoff_required": "Předpověď funguje s vypínací mezí: zapněte Vypnout topení, když je venku teplo.",
+      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost.",
+      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti.",
+      "entity_is_gt_heater": "{entity} je relé termostatu Generic Thermostat, který používá {owner}. Nelze ho ovládat i zde.",
+      "outdoor_is_room_sensor": "{entity} je teplotní čidlo, které používá {owner}. Venkovní čidlo musí být jiné.",
+      "room_sensor_is_outdoor": "{entity} je venkovní čidlo pro {owner}. Vyberte čidlo v místnosti.",
+      "boost_sensor_required": "Topení podle čidel v místnostech vyžaduje teplotní čidlo.",
+      "boost_temperature_only": "Topení podle čidel v místnostech funguje pouze se způsobem ovládání Teplota.",
+      "invalid_recipient": "„{recipient}“ nelze použít: zadejte notifikační službu (notify.name), za kterou mohou následovat e-mailové adresy, např. notify.me_gmail_com: ana@example.com, ion@example.com.",
+      "idle_not_below_max": "Klidová teplota musí být nižší než maximální teplota domu.",
+      "entity_is_circuit": "{entity} je relé okruhu, které patří: {owner}. Nemůže být zároveň zařízením místnosti nebo jiného okruhu.",
+      "circuit_is_source": "Zdroj tepla nemůže být zároveň relé okruhu.",
+      "secondary_without_primary": "Sekundární zdroj vyžaduje zdroj tepla.",
+      "secondary_is_primary": "Sekundární zdroj musí být jiné zařízení než zdroj tepla.",
+      "criterion_is_source": "Kritériem nemůže být jeden ze zdrojů tepla."
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Místnost",
+      "initiate_flow": {
+        "user": "Přidat místnost",
+        "reconfigure": "Překonfigurovat místnost"
+      },
+      "step": {
+        "basics": {
+          "title": "Místnost",
+          "data": {
+            "name": "Název",
+            "area": "Oblast",
+            "source": "Vytápí"
+          },
+          "data_description": {
+            "name": "Zobrazuje se u zařízení a na kartě.",
+            "area": "Volitelné; propojí místnost s oblastí v Home Assistantu.",
+            "source": "Generic Thermostat: ponechává si vlastní předvolby a teploty, integrace je jen přepíná. Jiné termostaty / TRV hlavice: způsob ovládání nastavíte v dalším kroku. Relé: integrace ho sama zapíná a vypíná."
+          }
+        },
+        "devices": {
+          "title": "Zařízení",
+          "data": {
+            "climates": "Termostaty",
+            "switches": "Spínače (relé)",
+            "command_mode": "Způsob ovládání",
+            "trv_boost": "Topit podle čidla v místnosti",
+            "use_house_source": "Topí ze zdroje tepla domu"
+          },
+          "data_description": {
+            "climates": "Termostaty této místnosti. Více termostatů v jedné místnosti dostává stejný příkaz.",
+            "switches": "Relé, která tuto místnost vytápějí. Prázdné při zapnuté volbě Topí ze zdroje tepla domu: obyčejné radiátory bez ventilů, které topí, kdykoli běží kotel; místnost spouští kotel podle svého teplotního čidla.",
+            "command_mode": "Teplota: integrace posílá teplotu každé úrovně (většina TRV hlavic); hlavice v režimu auto (vlastní rozvrh) se přepne na topení. Předvolba: každá úroveň používá předvolbu termostatu s jeho teplotou. Zapnuto / vypnuto: termostat se jen zapíná a vypíná, teplotu udržuje integrace.",
+            "trv_boost": "Dokud místnost požaduje teplo, dostávají TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže zůstanou otevřené, dokud se místnost nevyhřeje; po zbytek času dostávají cílovou teplotu. Požadavek na teplo se pak určuje z čidla v místnosti, s hysterezí. Vyžaduje teplotní čidlo v místnosti. Pouze se způsobem ovládání Teplota.",
+            "use_house_source": "Zapnuto: místnost bere teplo ze zdroje tepla domu (radiátory na kotli): při požadavku na teplo ho spouští (pokud z ní v dalším kroku neuděláte vedlejší místnost) a topí jen během chodu kotle. Vypnuto: místnost má vlastní zdroj tepla (elektrické topidlo, tepelné čerpadlo, klimatizace): kotel nespouští a topí, když běží její vlastní zařízení."
+          }
+        },
+        "house_source": {
+          "title": "Zdroj tepla domu",
+          "data": {
+            "starts_house_source": "Může spustit zdroj tepla domu",
+            "circuit": "Okruh",
+            "top_up": "Dotápět, když běží kotel"
+          },
+          "data_description": {
+            "starts_house_source": "Zapnuto (výchozí): když tato místnost požaduje teplo, spustí zdroj tepla domu (kotel), jako každá místnost. Vypnuto: vedlejší místnost. Kotel kvůli sobě nikdy nespustí; její TRV hlavice, ventily nebo relé se i tak otevřou, když je pod cílovou teplotou, takže odebírá teplo jen tehdy, když kotel běží pro jinou místnost. Vhodné pro místnosti, které nemají být studené, ale nemusí být teplé v určitý čas: zasklené lodžie, pokoj pro hosty, chodba, komora. V mírný den může kotel běžet málo a místnost tak může zůstat hodiny pod cílem. Protimrazová ochrana kvůli bezpečnosti kotel spustí i pro ni. Nezapočítává se do Počtu místností potřebného ke spuštění zdroje tepla.",
+            "circuit": "Topný okruh této místnosti (relé čerpadla nebo zónového ventilu) z okruhů domu. Relé se zapne před kotlem, když místnost požaduje teplo, a vypne po zastavení kotle, když ho žádná jeho místnost nepotřebuje. Prázdné: místnost nemá okruh.",
+            "top_up": "Vypnuto (výchozí). Zapnuto: když kotel běží pro jiné místnosti a tato je mírně pod cílem (v rámci své hystereze, ve výchozím stavu 0,3 °C, takže ještě teplo nepožaduje), otevřou se její TRV hlavice nebo relé a dotopí se na cíl. Teplo by brzy požadovala a spustila kotel znovu: takto se kotel spouští méně často. Kotel nikdy nespouští ani neudržuje v chodu, nezapočítává se do potřebného počtu místností a s okruhem topí jen tehdy, když je okruh už otevřený. Neplatí během ruční změny, při otevřeném okně, v pauze ani během optimálního vypnutí. Vedlejší místnost, která kotel nespouští, tak zachytí teplo, když kotel běží pro jiné, a nezůstane pod cílem až do dalšího startu."
+          }
+        },
+        "room_circuit": {
+          "title": "Topný okruh",
+          "data": {
+            "circuit": "Okruh"
+          },
+          "data_description": {
+            "circuit": "Topný okruh této místnosti (relé zónového ventilu nebo čerpadla) z okruhů domu. Relé je zapnuté, dokud místnost požaduje teplo, a vypne se, když ho žádná jeho místnost nepožaduje. Prázdné: místnost nemá okruh."
+          }
+        },
+        "control_on_off": {
+          "title": "Řízení zapnuto / vypnuto",
+          "description": "Integrace zapíná a vypíná topení okolo cílové teploty.",
+          "data": {
+            "hysteresis": "Hystereze",
+            "min_on_minutes": "Minimální doba zapnutí",
+            "min_off_minutes": "Minimální doba vypnutí",
+            "inertia_control": "Využít naučenou setrvačnost"
+          },
+          "data_description": {
+            "hysteresis": "Topení se zapne pod cílovou teplotou sníženou o tuto hodnotu a vypne nad cílovou teplotou zvýšenou o tuto hodnotu.",
+            "min_on_minutes": "Minimální doba, po kterou zůstane zapnuto. 0 pro topidla, kterým nevadí krátké cykly.",
+            "min_off_minutes": "Minimální doba vypnutí mezi dvěma starty.",
+            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici hysterezního pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhoduje pouze hystereze."
+          }
+        },
+        "control_thermostat": {
+          "title": "Termostat",
+          "description": "Teplotu udržuje termostat; integrace mu posílá pouze úroveň nebo teplotu.",
+          "data": {
+            "hysteresis": "Hystereze"
+          },
+          "data_description": {
+            "hysteresis": "Tento termostat nehlásí, kdy topí (nemá hvac_action): považuje se za topící od této hodnoty pod nastavenou teplotou až po tuto hodnotu nad ní, stejně jako relé. Používá se pro požadavek na teplo, kotel, dobu topení, učení a jako komfort pro optimální vypnutí."
+          }
+        },
+        "levels": {
+          "title": "Úrovně",
+          "data": {
+            "nearby_mode": "Když nikdo není doma, ale někdo je poblíž",
+            "nearby_not_above_schedule": "Ne výše než rozvrh",
+            "name_home": "Název úrovně „Doma“",
+            "name_sleep": "Název úrovně „Spánek“",
+            "name_eco": "Název úrovně „Eko“",
+            "name_away": "Název úrovně „Pryč“",
+            "name_comfort": "Název úrovně „Komfort“",
+            "name_activity": "Název úrovně „Aktivita“",
+            "device_home": "Předvolba termostatu pro „Doma“",
+            "device_sleep": "Předvolba termostatu pro „Spánek“",
+            "device_eco": "Předvolba termostatu pro „Eko“",
+            "device_away": "Předvolba termostatu pro „Pryč“",
+            "device_comfort": "Předvolba termostatu pro „Komfort“",
+            "device_activity": "Předvolba termostatu pro „Aktivita“",
+            "temp_home": "Teplota úrovně „Doma“",
+            "temp_sleep": "Teplota úrovně „Spánek“",
+            "temp_eco": "Teplota úrovně „Eko“",
+            "temp_away": "Teplota úrovně „Pryč“",
+            "temp_comfort": "Teplota úrovně „Komfort“",
+            "temp_activity": "Teplota úrovně „Aktivita“"
+          },
+          "description": "Úrovně mají pevné role: doma, spánek, eko (poblíž), pryč (daleko / dovolená), komfort a aktivita.",
+          "data_description": {
+            "nearby_mode": "Předvolba Eko: použije úroveň eko. Pevná teplota: teplota se zvolí na další stránce (u Generic Thermostat se předvolba změní na none).",
+            "nearby_not_above_schedule": "Zaškrtnuto: když je rozvrh nižší než úroveň nebo teplota pro stav poblíž, platí nižší hodnota (pobyt ve městě v noci netopí víc než pobyt doma). Nezaškrtnuto: platí úroveň nebo teplota pro stav poblíž.",
+            "name_home": "Jak se tato úroveň jmenuje v rozvrhu a na kartě. Pokud jiný název nepotřebujete, ponechte výchozí.",
+            "name_sleep": "Jak se tato úroveň jmenuje v rozvrhu a na kartě. Pokud jiný název nepotřebujete, ponechte výchozí.",
+            "name_eco": "Jak se tato úroveň jmenuje v rozvrhu a na kartě. Pokud jiný název nepotřebujete, ponechte výchozí.",
+            "name_away": "Jak se tato úroveň jmenuje v rozvrhu a na kartě. Pokud jiný název nepotřebujete, ponechte výchozí.",
+            "name_comfort": "Jak se tato úroveň jmenuje v rozvrhu a na kartě. Pokud jiný název nepotřebujete, ponechte výchozí.",
+            "name_activity": "Jak se tato úroveň jmenuje v rozvrhu a na kartě. Pokud jiný název nepotřebujete, ponechte výchozí.",
+            "device_home": "Předvolba termostatu použitá pro tuto úroveň (nalezené předvolby: {presets}); teplotu si drží termostat. Pokud termostat takovou předvolbu nemá, nechte prázdné: pošle se teplota úrovně uvedená níže (zobrazuje se i tehdy, když termostat teplotu předvolby nehlásí).",
+            "device_sleep": "Předvolba termostatu použitá pro tuto úroveň (nalezené předvolby: {presets}); teplotu si drží termostat. Pokud termostat takovou předvolbu nemá, nechte prázdné: pošle se teplota úrovně uvedená níže (zobrazuje se i tehdy, když termostat teplotu předvolby nehlásí).",
+            "device_eco": "Předvolba termostatu použitá pro tuto úroveň (nalezené předvolby: {presets}); teplotu si drží termostat. Pokud termostat takovou předvolbu nemá, nechte prázdné: pošle se teplota úrovně uvedená níže (zobrazuje se i tehdy, když termostat teplotu předvolby nehlásí).",
+            "device_away": "Předvolba termostatu použitá pro tuto úroveň (nalezené předvolby: {presets}); teplotu si drží termostat. Pokud termostat takovou předvolbu nemá, nechte prázdné: pošle se teplota úrovně uvedená níže (zobrazuje se i tehdy, když termostat teplotu předvolby nehlásí).",
+            "device_comfort": "Předvolba termostatu použitá pro tuto úroveň (nalezené předvolby: {presets}); teplotu si drží termostat. Pokud termostat takovou předvolbu nemá, nechte prázdné: pošle se teplota úrovně uvedená níže (zobrazuje se i tehdy, když termostat teplotu předvolby nehlásí).",
+            "device_activity": "Předvolba termostatu použitá pro tuto úroveň (nalezené předvolby: {presets}); teplotu si drží termostat. Pokud termostat takovou předvolbu nemá, nechte prázdné: pošle se teplota úrovně uvedená níže (zobrazuje se i tehdy, když termostat teplotu předvolby nehlásí).",
+            "temp_home": "Teplota této úrovně. Později ji lze změnit na kartě.",
+            "temp_sleep": "Teplota této úrovně. Později ji lze změnit na kartě.",
+            "temp_eco": "Teplota této úrovně. Později ji lze změnit na kartě.",
+            "temp_away": "Teplota této úrovně. Později ji lze změnit na kartě.",
+            "temp_comfort": "Teplota této úrovně. Později ji lze změnit na kartě.",
+            "temp_activity": "Teplota této úrovně. Později ji lze změnit na kartě."
+          }
+        },
+        "sensors": {
+          "title": "Čidla",
+          "data": {
+            "temperature_sensors": "Teplotní čidla",
+            "calibration_mode": "Kalibrace TRV hlavic",
+            "occupancy_sensors": "Čidla obsazenosti",
+            "humidity_sensor": "Čidlo vlhkosti",
+            "room_users": "Kdo místnost používá"
+          },
+          "data_description": {
+            "temperature_sensors": "Čidla v místnosti, která se použijí místo čidla termostatu (přesnější, když je termostat blízko zdroje tepla). Nechte prázdné pro použití čidla termostatu; u relé, která čidlo nemají, je nutné je vyplnit.",
+            "calibration_mode": "Vyžaduje výše uvedené teplotní čidlo v místnosti. Offset: koriguje čidlo TRV hlavice. Externí teplota: zapisuje teplotu místnosti do hlavice (pokud to podporuje). Jinak Vypnuto.",
+            "occupancy_sensors": "Pohybová čidla / čidla přítomnosti v místnosti: když je místnost nějakou dobu prázdná, přejde na eko, i když je někdo doma. U místností, které se mají řídit jen rozvrhem, nechte prázdné.",
+            "humidity_sensor": "Pouze pro upozornění na riziko plísní: vlhkost v místnosti spolu s venkovní teplotou domu udává vlhkost na nejchladnější stěně. Bez ní (nebo bez venkovní teploty) se upozornění na plíseň neposílá.",
+            "room_users": "Osoby (nebo přepínače a pomocníci zapnutí během používání místnosti), pro které se místnost vytápí. Když jsou ostatní doma, ale žádný z těchto ne, přejde místnost na pryč (eko, když je některý poblíž), se zpožděním příchodu a odchodu podle domu. Prázdné = vytápět pro všechny, jako zbytek domu."
+          }
+        },
+        "sensors_gt": {
+          "title": "Čidla",
+          "description": "Generic Thermostat udržuje teplotu podle čidla ze své vlastní konfigurace, integrace proto používá totéž. Chcete-li jiné čidlo, změňte ho v nastavení Generic Thermostat.",
+          "data": {
+            "occupancy_sensors": "Čidla obsazenosti",
+            "humidity_sensor": "Čidlo vlhkosti",
+            "room_users": "Kdo místnost používá"
+          },
+          "data_description": {
+            "occupancy_sensors": "Pohybová čidla / čidla přítomnosti v místnosti: když je místnost nějakou dobu prázdná, přejde na eko, i když je někdo doma. U místností, které se mají řídit jen rozvrhem, nechte prázdné.",
+            "humidity_sensor": "Pouze pro upozornění na riziko plísní: vlhkost v místnosti spolu s venkovní teplotou domu udává vlhkost na nejchladnější stěně. Bez ní (nebo bez venkovní teploty) se upozornění na plíseň neposílá.",
+            "room_users": "Osoby (nebo přepínače a pomocníci zapnutí během používání místnosti), pro které se místnost vytápí. Když jsou ostatní doma, ale žádný z těchto ne, přejde místnost na pryč (eko, když je některý poblíž), se zpožděním příchodu a odchodu podle domu. Prázdné = vytápět pro všechny, jako zbytek domu."
+          }
+        },
+        "windows": {
+          "title": "Okna a dveře",
+          "data": {
+            "window_sensors": "Okenní čidla",
+            "linked_window_sensors": "Okna jiných místností",
+            "window_drop_detect": "Rozpoznat otevřené okno z teploty",
+            "other_heat": "Jiná zařízení, která místnost vytápějí"
+          },
+          "data_description": {
+            "window_sensors": "Okna a dveře této místnosti. Pokud žádná nejsou, nechte prázdné (může pomoci rozpoznání poklesu teploty níže).",
+            "linked_window_sensors": "Okna jiných místností, která ochlazují i tuto, např. balkonové dveře v obýváku pro chodbu.",
+            "window_drop_detect": "Rychlý pokles teploty považuje po dobu 15 minut za otevřené okno. Užitečné v místnostech bez okenních čidel.",
+            "other_heat": "Zařízení, kterými místnost vytápíte sami, např. klimatizace typu split. Dokud některé topí (v režimu topení; v režimu auto jen když hlásí, že topí), místnost netopí vlastními zařízeními, stejně jako při otevřeném okně na protimrazové ochraně, a nic se přitom neučí. SHC je pouze čte, nikdy je nepřepíná. Nesmí to být zařízení této místnosti."
+          }
+        },
+        "schedule": {
+          "title": "Rozvrh",
+          "data": {
+            "schedule_source": "Zdroj rozvrhu",
+            "optimal_start": "Optimální start",
+            "optimal_stop": "Optimální vypnutí"
+          },
+          "data_description": {
+            "schedule_source": "Interní rozvrh: zapsaný zde nebo upravovaný na kartě. Pomocník Rozvrh: mezi dvěma úrovněmi rozhoduje pomocník typu Rozvrh v Home Assistantu.",
+            "optimal_start": "Začne topit s předstihem, aby byla další úroveň dosažena včas. Rychlost ohřevu se naučí během několika dnů.",
+            "optimal_stop": "Sníží úroveň před další chladnější tak brzy, jak může místnost chladnout, aniž by opustila komfort aktuální úrovně. Chladnutí se učí z období bez požadavku na teplo. Vyžaduje venkovní teplotu (čidlo nebo počasí) v nastavení domu; zobrazuje se jen tehdy."
+          }
+        },
+        "extras": {
+          "title": "Doplňky",
+          "data": {
+            "device_change": "Změna na jednom termostatu",
+            "solar_offset": "Solární zisk",
+            "valve_exercise": "Protáčení ventilů"
+          },
+          "data_description": {
+            "device_change": "Pro více termostatů v místnosti. Jen daný termostat: teplota nebo předvolba nastavená na termostatu zůstane jen na něm (ostatní drží rozhodnutí). Celá místnost: bere se jako změna z karty a pošle se všem termostatům místnosti (každému v jeho limitech a s jeho offsetem); předvolba odpovídající úrovni nastaví tuto úroveň. Vypnutí a předvolba, která není úrovní (boost), zůstanou na daném termostatu. Při volbě celé místnosti vypněte vlastní funkce termostatů, které mění jejich cílovou teplotu (detekce okna, boost), a použijte místo nich okenní čidla v místnosti.",
+            "solar_offset": "Záporná hodnota (např. -1) sníží cílovou teplotu, když svítí slunce, pro místnosti, které se od slunce ohřívají. Používá entitu počasí domu (zobrazuje se jen, když je nastavená). 0 = vypnuto. Nezávisle na tom se samo učí, jak moc slunce místnost ohřívá, pro optimální start a vypnutí.",
+            "valve_exercise": "Jednou týdně na 5 minut plně otevře TRV hlavice proti vodnímu kameni, a to ve všech režimech (i v létě). Pauza, ruční změna nebo otevřené okno ho odloží na pozdější dobu téhož dne; nepožaduje teplo."
+          }
+        },
+        "levels_nearby": {
+          "title": "Poblíž",
+          "data": {
+            "nearby_temp": "Pevná teplota při stavu poblíž"
+          },
+          "data_description": {
+            "nearby_temp": "Teplota posílaná, když nikdo není doma a někdo je poblíž. Později ji lze změnit na kartě."
+          }
+        },
+        "sensors_details": {
+          "title": "Čidla: podrobnosti",
+          "data": {
+            "temperature_aggregation": "Více čidel",
+            "calibration_entities": "Kalibrační entity",
+            "occupancy_minutes": "Eko po neobsazenosti trvající",
+            "occupancy_return_minutes": "Návrat z eko po přítomnosti trvající",
+            "hysteresis": "Hystereze"
+          },
+          "data_description": {
+            "temperature_aggregation": "Při více čidlech: průměr, nejnižší hodnota nebo medián.",
+            "calibration_entities": "Číselné (number) entity TRV hlavic (offset nebo externí teplota).",
+            "occupancy_minutes": "Jak dlouho musí být místnost prázdná, než přejde na eko.",
+            "occupancy_return_minutes": "Jak dlouho musí být někdo nepřetržitě přítomen, než se místnost v eko kvůli neobsazenosti vrátí k rozvrhu. 0 = ihned (jako dříve). Kratší návštěva (někdo si něco vezme a odejde) ponechá místnost v eko a počítání začne při další přítomnosti znovu. Přítomnost se počítá bez přerušení: pohybové čidlo, které se mezi pohyby vypíná, spouští počítání znovu, proto se lépe hodí čidlo přítomnosti (mmWave) nebo pohybové čidlo s dlouhou dobou vypnutí.",
+            "hysteresis": "S čidlem v místnosti rozhoduje o protimrazové ochraně: pod ní se TRV hlavice naplno otevřou, až do teploty protimrazové ochrany plus tato hodnota. S volbou Dotápět, když běží kotel: když kotel běží pro jiné místnosti, místnost se dotopí, pokud je pod cílem o méně než tuto hodnotu (zatím teplo nepožaduje)."
+          }
+        },
+        "windows_details": {
+          "title": "Okna: zpoždění a akce",
+          "data": {
+            "window_open_delay": "Zpoždění po otevření",
+            "window_close_delay": "Zpoždění po zavření",
+            "window_action": "Při otevřeném okně",
+            "window_drop_degrees": "Pokles teploty",
+            "window_drop_minutes": "Během"
+          },
+          "data_description": {
+            "window_open_delay": "Jak dlouho musí být okno otevřené, než topení zareaguje. Kratší vyvětrání se ignoruje.",
+            "window_close_delay": "Jak dlouho po zavření počkat, než se znovu začne topit.",
+            "window_action": "Protimrazová ochrana udržuje minimální teplotu. Vypnutí topení zastaví.",
+            "window_drop_degrees": "Pokles, který se považuje za otevřené okno.",
+            "window_drop_minutes": "Doba, během které musí k poklesu dojít."
+          }
+        },
+        "schedule_internal": {
+          "title": "Rozvrh",
+          "data": {
+            "schedule": "Rozvrh"
+          },
+          "description": "Jeden profil na řádek: `profile: HH:MM preset, HH:MM preset`. Pro které dny profil platí a zda je zapnutý, se nastavuje na kartě (Rozvrh). Dřívější profily pojmenované workday, weekend nebo mon…sun si své dny ponechají. {error}",
+          "data_description": {
+            "schedule": "např. `workday: 00:00 sleep, 06:00 home, 22:00 sleep`. Pohodlněji se upravuje na kartě."
+          }
+        },
+        "schedule_helper": {
+          "title": "Pomocník Rozvrh",
+          "data": {
+            "schedule_helper": "Pomocník Rozvrh",
+            "helper_on_preset": "Úroveň, když je pomocník zapnutý",
+            "helper_off_preset": "Úroveň, když je pomocník vypnutý"
+          },
+          "data_description": {
+            "schedule_helper": "Pomocník typu Rozvrh v Home Assistantu (Nastavení → Zařízení a služby → Pomocníci).",
+            "helper_on_preset": "Úroveň, když je pomocník zapnutý.",
+            "helper_off_preset": "Úroveň, když je pomocník vypnutý."
+          }
+        },
+        "schedule_optimal": {
+          "title": "Optimální start / vypnutí",
+          "data": {
+            "optimal_start_max_minutes": "Maximální předstih startu",
+            "optimal_stop_minutes": "Maximální předstih vypnutí",
+            "stop_tolerance": "Tolerance optimálního vypnutí"
+          },
+          "data_description": {
+            "optimal_start_max_minutes": "Nikdy nezačne dříve než o tuto dobu.",
+            "optimal_stop_minutes": "Nikdy nevypne dříve než o tuto dobu. Dokud se chladnutí nenaučí, začne nižší úroveň s tímto předstihem.",
+            "stop_tolerance": "Pro termostaty, které hlásí hvac_action: o kolik pod aktuální úroveň smí místnost klesnout před plánovanou změnou (její komfort). 0 = místnost nesmí pod úroveň klesnout, takže se vypne dříve jen tehdy, když je teplejší než úroveň."
+          }
+        },
+        "extras_valves": {
+          "title": "Protáčení ventilů",
+          "data": {
+            "valve_exercise_day": "Den",
+            "valve_exercise_time": "Čas"
+          },
+          "data_description": {
+            "valve_exercise_day": "Den protáčení ventilů.",
+            "valve_exercise_time": "Čas protáčení ventilů (nejlépe když nikdo nepotřebuje teplo)."
+          }
+        },
+        "control_boost": {
+          "title": "Topení podle čidla v místnosti",
+          "description": "Dokud místnost požaduje teplo, dostávají TRV hlavice teplotu při topení, po zbytek času cílovou teplotu. Místnost požaduje teplo od cílové teploty minus hystereze až do cílové teploty plus hystereze, měřeno čidlem v místnosti.",
+          "data": {
+            "trv_boost_temperature": "Teplota při topení",
+            "hysteresis": "Hystereze",
+            "inertia_control": "Využít naučenou setrvačnost"
+          },
+          "data_description": {
+            "trv_boost_temperature": "Posílá se TRV hlavicím, dokud místnost požaduje teplo; nikdy není nižší než cílová teplota a nikdy vyšší než maximální teplota domu nebo hlavic. Prázdné = maximální teplota domu.",
+            "hysteresis": "Místnost požaduje teplo pod cílovou teplotou minus tato hodnota a přestane nad cílovou teplotou plus tato hodnota, měřeno čidlem v místnosti.",
+            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení skončí o něco dříve, když už dodané teplo samo ohřeje místnost k horní hranici hysterezního pásma, a začne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Uloženo."
+      },
+      "error": {
+        "no_devices": "Vyberte alespoň jedno zařízení.",
+        "duplicate_names": "Dvě úrovně mají stejný název.",
+        "invalid_schedule": "Neplatný rozvrh.",
+        "helper_required": "Vyberte pomocníka Rozvrh.",
+        "sensor_required": "Relé vyžadují teplotní čidlo místnosti.",
+        "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost.",
+        "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti.",
+        "entity_is_gt_heater": "{entity} je relé termostatu Generic Thermostat, který používá {owner}. Nelze ho ovládat i zde.",
+        "room_sensor_is_outdoor": "{entity} je venkovní čidlo pro {owner}. Vyberte čidlo v místnosti.",
+        "humidity_sensor_is_outdoor": "{entity} patří k zařízení venkovního čidla nebo entity počasí, kterou používá {owner}: měří venku. Vyberte čidlo vlhkosti v místnosti.",
+        "boost_sensor_required": "Topení podle čidla v místnosti vyžaduje teplotní čidlo místnosti.",
+        "boost_temperature_only": "Topení podle čidla v místnosti funguje pouze se způsobem ovládání Teplota.",
+        "invalid_level_name": "Název úrovně „{name}“ nelze v rozvrhu použít: použijte písmena, číslice, mezery, „_“ nebo „-“ (ne „,“ „:“ „#“).",
+        "level_name_is_key": "Název „{name}“ je v rozvrhu vyhrazen pro jinou úroveň (home, sleep, eco, away, comfort, activity, frost): zvolte jiný.",
+        "calibration_sensor_required": "Kalibrace zapisuje teplotu místnosti do TRV hlavice, proto vyžaduje teplotní čidlo místnosti. Přidejte ho, nebo nastavte kalibraci na Vypnuto.",
+        "calibration_entities_required": "Vyberte číselné (number) entity TRV hlavic, do kterých kalibrace zapisuje (offset nebo vstup externí teploty), nebo na předchozí stránce nastavte kalibraci na Vypnuto.",
+        "entity_is_circuit": "{entity} je relé okruhu, které patří: {owner}. Nemůže být zároveň zařízením místnosti nebo jiného okruhu.",
+        "other_heat_own_device": "Zařízení této místnosti nemůže být zároveň jejím jiným zdrojem tepla.",
+        "room_users_own_device": "Termostat nebo relé místnosti nemůže určovat, kdo ji používá.",
+        "no_relay_needs_source": "Bez relé potřebuje místnost zdroj tepla domu: její radiátory topí s kotlem."
+      }
+    },
+    "scenario": {
+      "entry_type": "Scénář",
+      "initiate_flow": {
+        "user": "Přidat scénář",
+        "reconfigure": "Překonfigurovat scénář"
+      },
+      "step": {
+        "rooms": {
+          "title": "Scénář",
+          "description": "Scénář zapne vybrané profily ve více místnostech najednou, z výběru *Scénář* u domu (nebo automatizací). Nic vlastního nepřidává: jeho volba udělá v každé místnosti totéž co výběr jejího profilu.",
+          "data": {
+            "name": "Název",
+            "rooms": "Místnosti"
+          },
+          "data_description": {
+            "name": "Zobrazuje se ve výběru Scénář u domu, např. Práce z domova.",
+            "rooms": "Pouze místnosti s vlastním rozvrhem. Vynechané místnosti si své profily ponechají."
+          }
+        },
+        "profiles": {
+          "title": "Profily scénáře {scenario}",
+          "description": "Pro každou místnost vyberte profily, které se mají zapnout. Aktivní profily pro stejné dny se vypnou, stejně jako při zapnutí profilu na kartě. Profily jedné místnosti nesmí sdílet stejné dny."
+        }
+      },
+      "error": {
+        "name_required": "Zadejte název.",
+        "name_taken": "Jiný scénář tohoto domu už má tento název.",
+        "rooms_required": "Vyberte alespoň jednu místnost.",
+        "profiles_required": "Vyberte alespoň jeden profil.",
+        "profiles_overlap": "Tyto profily sdílejí dny: {overlap}. Vyberte profily pro různé dny."
+      },
+      "abort": {
+        "reconfigure_successful": "Scénář byl uložen.",
+        "house_not_loaded": "Dům neběží; scénáře lze upravovat až po jeho spuštění.",
+        "no_rooms": "V tomto domě není žádná místnost s vlastním rozvrhem."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "presence": {
+        "name": "Přítomnost",
+        "state": {
+          "home": "Doma",
+          "nearby": "Poblíž",
+          "far": "Daleko"
+        }
+      },
+      "outdoor_average": {
+        "name": "Průměrná venkovní teplota"
+      },
+      "heating_runtime": {
+        "name": "Doba topení"
+      },
+      "time_away": {
+        "name": "Doba nepřítomnosti"
+      },
+      "time_unoccupied": {
+        "name": "Doba s prázdnými místnostmi"
+      },
+      "time_optimal_stop": {
+        "name": "Doba v optimálním vypnutí"
+      },
+      "time_window": {
+        "name": "Doba s otevřeným oknem"
+      },
+      "decision": {
+        "name": "Rozhodnutí",
+        "state": {
+          "starting": "Spouštění",
+          "frost_protection": "Protimrazová ochrana",
+          "maximum_temperature": "Maximální teplota",
+          "pause": "Pauza",
+          "mode_off": "Režim vypnuto",
+          "summer": "Letní režim",
+          "out_of_season": "Mimo sezónu",
+          "valve_exercise": "Protáčení ventilů",
+          "window_open": "Otevřené okno",
+          "other_heat": "Vytápí jiné zařízení",
+          "manual_override": "Ruční změna",
+          "vacation": "Dovolená",
+          "house_away": "Režim pryč",
+          "presence_far": "Daleko",
+          "presence_nearby": "Poblíž",
+          "room_unoccupied": "Místnost neobsazená",
+          "sensor_fallback": "Čidlo nedostupné",
+          "schedule": "Rozvrh",
+          "optimal_start": "Optimální start",
+          "optimal_stop": "Optimální vypnutí",
+          "outdoor_cutoff": "Venku je teplo",
+          "room_users": "Nikdo z místnosti není doma"
+        }
+      },
+      "target_temperature": {
+        "name": "Cílová teplota"
+      },
+      "room_temperature": {
+        "name": "Teplota místnosti"
+      },
+      "next_change": {
+        "name": "Další změna"
+      },
+      "heating_rate": {
+        "name": "Rychlost ohřevu"
+      },
+      "cooling_rate": {
+        "name": "Rychlost chladnutí"
+      }
+    },
+    "binary_sensor": {
+      "heating_season": {
+        "name": "Topná sezóna"
+      },
+      "outdoor_cutoff": {
+        "name": "Venku je teplo"
+      },
+      "heat_demand": {
+        "name": "Požadavek na teplo"
+      },
+      "window_open": {
+        "name": "Otevřené okno"
+      },
+      "manual_override": {
+        "name": "Ruční změna"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Režim",
+        "state": {
+          "auto": "Automaticky",
+          "away": "Pryč",
+          "vacation": "Dovolená",
+          "off": "Vypnuto",
+          "summer": "Léto"
+        }
+      },
+      "scenario": {
+        "name": "Scénář"
+      },
+      "schedule_profile": {
+        "name": "Profil rozvrhu",
+        "state_attributes": {
+          "today": {
+            "name": "Použitý dnes"
+          }
+        }
+      },
+      "heat_source": {
+        "name": "Zdroj tepla",
+        "state": {
+          "auto": "Automaticky",
+          "primary": "Primární",
+          "secondary": "Sekundární"
+        },
+        "state_attributes": {
+          "active": {
+            "name": "Používaný",
+            "state": {
+              "primary": "Primární",
+              "secondary": "Sekundární"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "pause": {
+        "name": "Pauza"
+      },
+      "guest_mode": {
+        "name": "Režim hostů"
+      },
+      "child_lock": {
+        "name": "Dětský zámek"
+      }
+    },
+    "number": {
+      "level_home": {
+        "name": "Úroveň Doma"
+      },
+      "level_sleep": {
+        "name": "Úroveň Spánek"
+      },
+      "level_eco": {
+        "name": "Úroveň Eko"
+      },
+      "level_away": {
+        "name": "Úroveň Pryč"
+      },
+      "level_comfort": {
+        "name": "Úroveň Komfort"
+      },
+      "level_activity": {
+        "name": "Úroveň Aktivita"
+      },
+      "level_nearby": {
+        "name": "Teplota při stavu poblíž"
+      },
+      "level_custom": {
+        "name": "Úroveň {name}"
+      }
+    },
+    "datetime": {
+      "vacation_start": {
+        "name": "Začátek dovolené"
+      },
+      "vacation_end": {
+        "name": "Konec dovolené"
+      }
+    },
+    "button": {
+      "clear_overrides": {
+        "name": "Zrušit ruční změny"
+      },
+      "reevaluate": {
+        "name": "Přehodnotit"
+      },
+      "clear_vacation": {
+        "name": "Zrušit dovolenou"
+      },
+      "clear_override": {
+        "name": "Zrušit ruční změnu"
+      },
+      "reset_learning": {
+        "name": "Resetovat učení"
+      }
+    }
+  },
+  "selector": {
+    "home_rule": {
+      "options": {
+        "any": "Alespoň jedna osoba je doma",
+        "all": "Všichni jsou doma"
+      }
+    },
+    "season_mode": {
+      "options": {
+        "always": "Vždy",
+        "dates": "Mezi daty",
+        "auto": "Automaticky (venkovní teplota)"
+      }
+    },
+    "override_mode": {
+      "options": {
+        "fixed": "Po pevnou dobu",
+        "until_next_reevaluation": "Do dalšího přehodnocení"
+      }
+    },
+    "override_scope": {
+      "options": {
+        "room": "Jen danou místnost",
+        "house": "Celý dům"
+      }
+    },
+    "source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Jiné termostaty / TRV hlavice",
+        "switch": "Spínač (relé)"
+      }
+    },
+    "house_source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Jiný termostat pro celý dům",
+        "switch": "Spínač (relé)",
+        "none": "Každá místnost se vytápí samostatně (TRV, topidla, klimatizace)"
+      }
+    },
+    "command_mode": {
+      "options": {
+        "temperature": "Teplota",
+        "preset": "Předvolba",
+        "hvac_mode": "Zapnuto / vypnuto (režim HVAC)"
+      }
+    },
+    "nearby_mode": {
+      "options": {
+        "preset": "Předvolba Eko",
+        "temperature": "Pevná teplota"
+      }
+    },
+    "aggregation": {
+      "options": {
+        "mean": "Průměr",
+        "min": "Minimum",
+        "median": "Medián"
+      }
+    },
+    "calibration": {
+      "options": {
+        "off": "Vypnuto",
+        "offset": "Offset",
+        "external": "Vstup externí teploty"
+      }
+    },
+    "window_action": {
+      "options": {
+        "frost": "Protimrazová ochrana",
+        "off": "Vypnout"
+      }
+    },
+    "schedule_source": {
+      "options": {
+        "internal": "Interní rozvrh",
+        "helper": "Pomocník Rozvrh"
+      }
+    },
+    "preset": {
+      "options": {
+        "home": "Doma",
+        "sleep": "Spánek",
+        "eco": "Eko",
+        "away": "Pryč",
+        "comfort": "Komfort",
+        "activity": "Aktivita"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Pondělí",
+        "tue": "Úterý",
+        "wed": "Středa",
+        "thu": "Čtvrtek",
+        "fri": "Pátek",
+        "sat": "Sobota",
+        "sun": "Neděle"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "celsius": "Celsius (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "source_criterion": {
+      "options": {
+        "none": "Žádné (ručně nebo automatizací)",
+        "pv_surplus": "Přebytek z FVE",
+        "cold": "Venku je zima",
+        "cheap_power": "Levná elektřina",
+        "entity": "Vlastní entita"
+      }
+    },
+    "device_change": {
+      "options": {
+        "device": "Jen daný termostat",
+        "room": "Celá místnost"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Pryč",
+        "vacation": "Dovolená",
+        "off": "Vypnuto",
+        "summer": "Léto"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pauza",
+        "guests": "Hosté",
+        "vacation": "Dovolená",
+        "reevaluate": "Přehodnotit",
+        "automatic": "Automaticky (zrušit ruční změny)"
+      }
+    }
+  },
+  "services": {
+    "set_override": {
+      "name": "Nastavit ruční změnu",
+      "description": "Nastaví úroveň nebo teplotu a ponechá ji jako ruční změnu.",
+      "fields": {
+        "room": {
+          "name": "Místnost",
+          "description": "Název nebo ID místnosti."
+        },
+        "entity_id": {
+          "name": "Entity",
+          "description": "Libovolná entita místnosti (nebo její termostat)."
+        },
+        "preset": {
+          "name": "Předvolba",
+          "description": "Úroveň, která se má nastavit."
+        },
+        "temperature": {
+          "name": "Teplota",
+          "description": "Teplota k nastavení v jednotce domu (°C nebo °F)."
+        },
+        "duration_hours": {
+          "name": "Doba trvání",
+          "description": "Hodiny; prázdné = nastavené pravidlo pro ruční změny."
+        }
+      }
+    },
+    "clear_override": {
+      "name": "Zrušit ruční změnu",
+      "description": "Návrat k automatickému řízení (všechny místnosti, pokud není zadána žádná).",
+      "fields": {
+        "room": {
+          "name": "Místnost",
+          "description": "Název nebo ID místnosti."
+        },
+        "entity_id": {
+          "name": "Entity",
+          "description": "Libovolná entita místnosti (nebo její termostat)."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Nastavit dovolenou",
+      "description": "Nastaví období dovolené; prázdné hodnoty ho zruší.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Dům",
+          "description": "Potřeba jen při více domech."
+        },
+        "start": {
+          "name": "Začátek dovolené",
+          "description": "Začátek dovolené."
+        },
+        "end": {
+          "name": "Konec dovolené",
+          "description": "Konec dovolené (předehřev začne dříve)."
+        }
+      }
+    },
+    "reevaluate": {
+      "name": "Přehodnotit",
+      "description": "Ihned vyhodnotí všechny místnosti.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Dům",
+          "description": "Potřeba jen při více domech."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Nastavit rozvrh",
+      "description": "Nahradí rozvrh místnosti.",
+      "fields": {
+        "room": {
+          "name": "Místnost",
+          "description": "Název nebo ID místnosti."
+        },
+        "entity_id": {
+          "name": "Entity",
+          "description": "Libovolná entita místnosti (nebo její termostat)."
+        },
+        "schedule": {
+          "name": "Rozvrh",
+          "description": "např. `workday: 00:00 sleep, 06:00 home, 22:00 sleep`"
+        },
+        "profiles": {
+          "name": "Profily",
+          "description": "Profily jako objekt: název profilu -> seznam časů a předvoleb (používá karta)."
+        },
+        "profile_days": {
+          "name": "Dny profilů",
+          "description": "Dny a zapnutí / vypnutí každého profilu: název profilu -> days (all, workday, weekend nebo seznam mon … sun) a enabled (true / false). Používá karta. Zapnuté profily se nesmí překrývat."
+        }
+      }
+    },
+    "advance_schedule": {
+      "name": "Další úroveň ihned",
+      "description": "Posune rozvrh místnosti ihned na další úroveň, a to do doby, kdy by tato změna nastala (nebo zpět k rozvrhu pomocí Zrušit). Pouze když se místnost řídí rozvrhem.",
+      "fields": {
+        "room": {
+          "name": "Místnost",
+          "description": "Název nebo ID místnosti."
+        },
+        "entity_id": {
+          "name": "Entity",
+          "description": "Libovolná entita místnosti (nebo její termostat)."
+        },
+        "cancel": {
+          "name": "Zrušit",
+          "description": "Zpět k rozvrhu v původní podobě."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "house_not_found": {
+      "message": "Dům Smart Heating Control s ID {entry} neexistuje."
+    },
+    "house_ambiguous": {
+      "message": "Je nakonfigurováno více domů; zadejte config_entry_id."
+    },
+    "room_not_found": {
+      "message": "Žádná odpovídající místnost."
+    },
+    "preset_or_temperature": {
+      "message": "Zadejte buď předvolbu, nebo teplotu."
+    },
+    "unknown_preset": {
+      "message": "Neznámá předvolba {preset}."
+    },
+    "vacation_order": {
+      "message": "Konec musí být po začátku."
+    },
+    "schedule_or_profiles": {
+      "message": "Zadejte buď schedule, nebo profiles."
+    },
+    "schedule_external": {
+      "message": "Tato místnost používá pomocníka Rozvrh; upravte místo toho pomocníka."
+    },
+    "invalid_schedule": {
+      "message": "Neplatný rozvrh: {error}"
+    },
+    "temperature_invalid": {
+      "message": "Teplota musí být číslo."
+    },
+    "duration_invalid": {
+      "message": "Doba trvání musí být mezi {min} a {max} hodinami."
+    },
+    "advance_unavailable": {
+      "message": "{room} se nyní neřídí rozvrhem nebo nemá další úroveň, na kterou přejít."
+    }
+  },
+  "issues": {
+    "scenario_problem": {
+      "title": "Scénář {scenario} nelze plně použít",
+      "description": "V domě {house} má scénář **{scenario}** místnosti, které se při jeho volbě přeskočí: {details}.\n\nPřekonfigurujte scénář (Nastavení → Zařízení a služby → Smart Heating Control) nebo ho smažte. Tato zpráva sama zmizí, jakmile bude vše opraveno."
+    }
+  }
+}

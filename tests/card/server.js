@@ -44,6 +44,12 @@ function start({ card = REPO } = {}) {
         return;
       }
       res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
+      // A page of the website has a Jekyll front matter (--- … ---): GitHub Pages leaves it out, so here too.
+      if (file.endsWith(".html") && data.subarray(0, 4).toString() === "---\n") {
+        const text = data.toString();
+        res.end(text.slice(text.indexOf("\n---\n", 3) + 5));
+        return;
+      }
       res.end(data);
     });
   });

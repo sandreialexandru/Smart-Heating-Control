@@ -1,6 +1,7 @@
 // Details of a room: humidity, devices, what it learned.
 
 import { PRESET_COLORS } from "../core/constants.js";
+import { modelMinute, roomModel } from "../chart/data.js";
 import { esc, num } from "../core/format.js";
 
 // The icon of each role of an entity of a room.
@@ -219,7 +220,74 @@ export const DetailsMixin = (Base) =>
         const unit = cool.attributes.unit_of_measurement || "°C/h";
         html += tile(e.cooling_rate, this._t("learn_cool"), value === null ? "–" : `${value.toFixed(2)} ${unit}`, this._t("learn_cool_sub"));
       }
+      if (learned) html += this._warmCurve(heat, a);
       return html;
+    }
+
+    /**
+     * How the room warms from now with the learned model: the heating on from cold
+     * radiators (q 0) and, for comparison, the heating stopped after full heat (q 1),
+     * at the outdoor temperature of now, until it rose 3 degrees (at most 6 hours).
+     */
+    _warmCurve(heat, a) {
+      const model = roomModel(heat.attributes.model);
+      const unit = String(a.temperature_unit || "°C");
+      const F = unit.endsWith("F");
+      const toC = (v) => (v === null ? null : F ? (v - 32) / 1.8 : v);
+      const fromC = (v) => (F ? v * 1.8 + 32 : v);
+      const start = toC(num(a.current_temperature));
+      if (!model || start === null) return "";
+      const outdoor = this._state(a.house_entities?.outdoor_average);
+      const latest = toC(num(outdoor?.attributes?.latest));
+      const out = model.constant ? null : latest ?? model.mean;
+      const degree = F ? 1 / 1.8 : 1; // one degree of the house, in °C
+      const on = [start];
+      const off = [start];
+      const reached = [];
+      let [tOn, qOn, tOff, qOff] = [start, 0, start, 1];
+      for (let minute = 1; minute <= 360 && reached.length < 3; minute++) {
+        [tOn, qOn] = modelMinute(model, tOn, qOn, 1, out);
+        [tOff, qOff] = modelMinute(model, tOff, qOff, 0, out);
+        on.push(tOn);
+        off.push(tOff);
+        while (reached.length < 3 && tOn >= start + (reached.length + 1) * degree) reached.push(minute);
+      }
+      const span = Math.max(60, on.length - 1);
+      const values = [...on, ...off];
+      const lo = Math.min(...values);
+      const hi = Math.max(...values, start + degree);
+      const W = 300;
+      const H = 84;
+      const x = (minute) => ((minute / span) * W).toFixed(1);
+      const y = (t) => (6 + (1 - (t - lo) / (hi - lo || 1)) * (H - 12)).toFixed(1);
+      const line = (pts) => pts.map((t, i) => `${x(i)},${y(t)}`).join(" ");
+      const dots = reached
+        // A zero-length line with a round cap: a round dot however the curve is stretched.
+        .map(
+          (m, i) =>
+            `<line class="mark" x1="${x(m)}" x2="${x(m)}" y1="${y(on[m])}" y2="${y(on[m])}" style="stroke:var(--ac-hot)" stroke-width="7"
+              stroke-linecap="round" vector-effect="non-scaling-stroke"><title>+${i + 1}° · ${esc(this._duration(m))}</title></line>`
+        )
+        .join("");
+      // A faint line every hour.
+      const hours = Array.from({ length: Math.floor(span / 60) }, (_, i) => (i + 1) * 60)
+        .map((m) => `<line x1="${x(m)}" x2="${x(m)}" y1="0" y2="${H}" style="stroke:var(--ac-line)" vector-effect="non-scaling-stroke"/>`)
+        .join("");
+      const steps = reached.map((m, i) => `+${i + 1}° ${this._duration(m)}`).join(" · ");
+      const outText = out === null ? "" : this._t("learn_warm_out").replace("{out}", this._temp(+fromC(out).toFixed(1)));
+      return `<div class="lcurve link" ${this._more(heat.entity_id)}>
+          <dt>${esc(this._t("learn_warm"))}<small class="sub">${esc(
+            this._t("learn_warm_sub").replace("{temp}", this._temp(+fromC(start).toFixed(1)))
+          )}${outText ? ` ${esc(outText)}` : ""}</small></dt>
+          <dd><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(`${this._t("learn_warm")}: ${steps}`)}">
+            ${hours}
+            <polyline points="${line(off)}" fill="none" style="stroke:var(--ac-blue)" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+            <polyline points="${line(on)}" fill="none" style="stroke:var(--ac-hot)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+            ${dots}
+          </svg>
+          <small class="lcurve-legend"><span class="on">${esc(this._t("learn_warm_on"))}${steps ? `: ${esc(steps)}` : ""}</span>
+            <span class="off">${esc(this._t("learn_warm_off"))}</span></small></dd>
+        </div>`;
     }
 
     /** Forget the learning: in the head of its group (a second tap confirms). */

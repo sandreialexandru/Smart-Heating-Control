@@ -158,6 +158,40 @@ test("learned room: the inertia shows both delays when the heat fades slower", a
   eq(await value({ tau: 15, tauOff: 45 }), ["15 / 45 min", true], "two delays");
 });
 
+test("learned room: Details show how the room warms, from the learned model", async (p) => {
+  const curve = async (room, opts = {}) => {
+    await mount(p, {}, { rooms: [{ ...ROOMS[0], current: 18, ...room }], ...opts });
+    await p.evaluate(() => card.shadowRoot.querySelector('[data-key="details-r1"]').click()); await p.waitForTimeout(150);
+    return p.evaluate(() => {
+      const c = card.shadowRoot.querySelector(".lcurve");
+      if (!c) return null;
+      const pts = (sel) => c.querySelector(sel).getAttribute("points").split(" ").map((x) => x.split(",").map(Number));
+      const lines = c.querySelectorAll("polyline");
+      return { on: pts("polyline:last-of-type"), off: [...lines][0].getAttribute("points").split(" ").map((x) => x.split(",").map(Number)),
+        dots: c.querySelectorAll("line.mark").length, text: c.innerText, label: c.querySelector("svg").getAttribute("aria-label") };
+    });
+  };
+  const c = await curve({});
+  ok(c, "shown once learned");
+  // Heating from cold radiators: a small dip while the heat arrives (the inertia),
+  // then it only rises (y down on the screen); three marks, +1° +2° +3°.
+  const low = c.on.reduce((b, pt, i) => (pt[1] > c.on[b][1] ? i : b), 0);
+  ok(c.on.slice(low).every((pt, i, a) => i === 0 || pt[1] <= a[i - 1][1] + 1e-9), "rises after the dip");
+  ok(c.on.at(-1)[1] < c.on[0][1], "ends warmer");
+  eq(c.dots, 3, "+1° +2° +3°");
+  ok(/\+1° .*\+2° .*\+3° /.test(c.label), c.label);
+  ok(c.text.includes("from 18") && c.text.includes("outside"), c.text);
+  // After the heating stops the room still rises first (the heat of the radiators), then falls.
+  const top = Math.min(...c.off.map((pt) => pt[1]));
+  ok(top < c.off[0][1] && c.off.at(-1)[1] > top, "rises, then falls");
+  // Heat that fades slower: it keeps rising longer after the stop.
+  const slow = await curve({ tau: 15, tauOff: 45 });
+  const peak = (pts) => pts.reduce((b, pt, i) => (pt[1] < pts[b][1] ? i : b), 0);
+  ok(peak(slow.off) > peak((await curve({ tau: 15 })).off), "fades slower, peaks later");
+  // Not learned: no curve.
+  eq(await curve({ learned: false }), null, "not learned");
+});
+
 test("house stats: two by two on a phone, one row on a wide card", async (p) => {
   await mount(p, {}, { rooms: [ROOMS[0]] });
   const rows = await p.evaluate(() => new Set([...card.shadowRoot.querySelectorAll(".stats > *")].map((x) => Math.round(x.getBoundingClientRect().top))).size);

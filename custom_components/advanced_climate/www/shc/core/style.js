@@ -361,6 +361,15 @@ export const STYLE = `
   .details > div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 7px 2px;
     border-bottom: 1px solid color-mix(in srgb, var(--primary-text-color) 6%, transparent); min-width: 0; }
   .details > div:last-child { border-bottom: none; }
+  /* How the room warms (Details): the title above, the curve across the whole width. */
+  .details > div.lcurve { flex-direction: column; align-items: stretch; gap: 6px; }
+  .details > div.lcurve > dd { text-align: left; }
+  .lcurve dt small.sub { display: block; font-size: 0.8em; font-weight: normal; color: var(--ac-muted); }
+  .lcurve svg { display: block; width: 100%; height: 84px; overflow: visible; }
+  .lcurve-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--ac-muted); font-size: 0.8em; }
+  .lcurve-legend span::before { content: ""; display: inline-block; width: 14px; height: 0; margin: 0 6px 3px 0; vertical-align: middle; }
+  .lcurve-legend .on::before { border-top: 2.5px solid var(--ac-hot); }
+  .lcurve-legend .off::before { border-top: 2px dashed var(--ac-blue); }
   .details > div > dt { flex: 0 1 auto; }
   .details > div > dd { text-align: right; min-width: 0; overflow-wrap: anywhere; }
   .details > div.stacked { flex-direction: column; align-items: stretch; gap: 2px; }

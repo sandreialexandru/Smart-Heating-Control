@@ -302,10 +302,14 @@ groups side by side when the card is wide enough:
   the 4 needed, with the default under them), a **Reset** button in the title
   of the group (with a second click to confirm); once learned, one row each
   for the **heating**
-  (minutes per degree now, e.g. *45 min/°C*), the **inertia** (e.g. *30 min*),
+  (minutes per degree now, e.g. *45 min/°C*), the **inertia** (e.g. *30 min*,
+  or *15 / 45 min* when the heat fades slower than it comes),
   the **weather curve** (e.g. *+0.050 °C/h for each °C colder outdoors*, or
   *none*), the **sun** (once learned) and the **heat loss** (how fast the room
-  falls now);
+  falls now); under them **Warming up**: the learned model drawn from the
+  temperature of now, at the outdoor temperature of now, with the heating
+  starting from cold radiators (the times to +1°, +2° and +3°) and, dashed,
+  what the room does once the heating stops after full heat;
 - **Devices**: every entity of the room (thermostats, relays, temperature and
   humidity sensors, windows, occupancy, calibration) with its role and its
   state now (*20.4° → 21.0° heating*, *open*, *55 %*); one that is

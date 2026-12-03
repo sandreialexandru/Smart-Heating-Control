@@ -299,9 +299,14 @@ dreapta), câte două grupuri alăturate când cardul e destul de lat:
   titlul grupului (cu un al doilea clic pentru confirmare); după ce s-a
   învățat, câte un rând pentru
   **încălzire** (minutele pe grad acum, de exemplu *45 min/°C*), **inerție**
-  (de exemplu *30 min*), **curba de temperatură** (de exemplu *+0.050 °C/h
+  (de exemplu *30 min* sau *15 / 45 min* când căldura pleacă mai încet decât
+  vine), **curba de temperatură** (de exemplu *+0.050 °C/h
   pentru fiecare °C mai frig afară* sau *fără*), **soare** (după ce s-a
-  învățat) și **pierderea de căldură** (cât de repede scade camera acum);
+  învățat) și **pierderea de căldură** (cât de repede scade camera acum); sub
+  ele **Încălzirea**: modelul învățat desenat de la temperatura de acum, la
+  temperatura de afară de acum, cu încălzirea pornind cu caloriferele reci
+  (timpii până la +1°, +2° și +3°) și, punctat, ce face camera după ce
+  încălzirea se oprește după încălzire deplină;
 - **Dispozitive**: fiecare entitate a camerei (termostate, relee, senzori de
   temperatură și umiditate, ferestre, ocupare, calibrare) cu rolul ei și
   starea de acum (*20.4° → 21.0° încălzește*, *deschisă*, *55 %*); una

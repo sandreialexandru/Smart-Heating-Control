@@ -9,6 +9,10 @@ GitHub releases.
 
 ### New
 
+- 📈 **Warming up, in the room's Details**: the learned model drawn from the
+  temperature of now, at the outdoor temperature of now: the heating from cold
+  radiators with the times to +1°, +2° and +3°, and what the room does once the
+  heating stops. The numbers of the learning, made visible.
 - 🇷🇺 **Russian language support** for the integration, card, panel, visual
   card editor, notifications and Repairs, by thefreejr (#67).
 - 📖 The README in Swedish, Danish and Russian too.

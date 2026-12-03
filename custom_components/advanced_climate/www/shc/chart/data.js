@@ -49,6 +49,42 @@ export const thinPoints = (points, xOf) => {
   return out;
 };
 
+/**
+ * One minute of a learned room model (°C, as in learning.py): the temperature and q
+ * after it, with the heating on (u = 1) or off (u = 0), at ``out`` outdoors (null:
+ * unknown) and the sun signal ``sun``. q rises with ``tau`` and fades with ``tauOff``.
+ */
+export const modelMinute = (m, temp, q, u, out, sun = 0) => {
+  let qMean = u;
+  let qEnd = u;
+  const delay = u < q ? m.tauOff : m.tau;
+  if (delay > 0) {
+    const decay = Math.exp(-1 / delay);
+    qMean = u + (q - u) * delay * (1 - decay);
+    qEnd = u + (q - u) * decay;
+  }
+  const heating = m.constant || out === null ? m.h : Math.max(0, m.h - m.c * out);
+  const loss = m.constant ? m.k : out === null ? 0 : m.k * (temp - out);
+  return [temp + (heating * qMean - loss + m.s * sun) / 60, qEnd];
+};
+
+/** The model of a room as modelMinute takes it, from the ``model`` attribute (null: none). */
+export const roomModel = (m) => {
+  if (!m) return null;
+  const tau = num(m.tau) ?? 0;
+  return {
+    h: num(m.h) ?? 1,
+    c: num(m.c) ?? 0,
+    k: num(m.k) ?? 0,
+    s: num(m.s) ?? 0,
+    tau,
+    // The inertia while the heat fades (the same as tau before it was learned apart).
+    tauOff: num(m.tau_off) ?? tau,
+    constant: !!m.constant_loss,
+    mean: num(m.outdoor_mean),
+  };
+};
+
 export const ChartDataMixin = (Base) =>
   class extends Base {
     // ------------------------------------------------------------------ history chart
@@ -380,15 +416,10 @@ export const ChartDataMixin = (Base) =>
       const fahrenheit = String(s.attributes.unit_of_measurement || "").endsWith("°F");
       const toC = (v) => (v === null ? null : fahrenheit ? (v - 32) / 1.8 : v);
       const fromC = (v) => (fahrenheit ? v * 1.8 + 32 : v);
-      const h = num(m.h) ?? 1;
-      const c = num(m.c) ?? 0;
-      const k = num(m.k) ?? 0;
-      const tau = num(m.tau) ?? 0;
-      // The inertia while the heat fades (the same as tau before it was learned apart).
-      const tauOff = num(m.tau_off) ?? tau;
-      const sunGain = num(m.s) ?? 0;
-      const constant = !!m.constant_loss;
-      const mean = num(m.outdoor_mean);
+      const model = roomModel(m);
+      const sunGain = model.s;
+      const constant = model.constant;
+      const mean = model.mean;
       const band = Array.isArray(m.band) ? [Math.max(0, num(m.band[0]) ?? 0), Math.max(0, num(m.band[1]) ?? 0)] : null;
       const byInertia = !!(band && m.inertia_control);
       const future = segs.filter((sg) => sg.future && sg.e > now);
@@ -417,21 +448,7 @@ export const ChartDataMixin = (Base) =>
         return va + ((next[1] - va) * (t - ta)) / (next[0] - ta);
       };
       // One minute of the room: [temperature, q] after it, with input u (0 or 1).
-      const step = (temp, q, u, t) => {
-        let qMean = u;
-        let qEnd = u;
-        // q rises with tau and fades with tauOff.
-        const delay = u < q ? tauOff : tau;
-        if (delay > 0) {
-          const decay = Math.exp(-1 / delay);
-          qMean = u + (q - u) * delay * (1 - decay);
-          qEnd = u + (q - u) * decay;
-        }
-        const out = constant ? null : outdoorAt(t);
-        const heating = constant || out === null ? h : Math.max(0, h - c * out);
-        const loss = constant ? k : out === null ? 0 : k * (temp - out);
-        return [temp + (heating * qMean - loss + sunGain * sunAt(t - 30000)) / 60, qEnd];
-      };
+      const step = (temp, q, u, t) => modelMinute(model, temp, q, u, constant ? null : outdoorAt(t), sunGain ? sunAt(t - 30000) : 0);
       // As the integration: the highest temperature ahead without heating, or the
       // lowest one with heating (at most 24 hours, twice the longest inertia,
       // until the room turned by 0.05 °C).

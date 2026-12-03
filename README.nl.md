@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | **Nederlands** | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md)
+[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | **Nederlands** | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md) | [Čeština](README.cs.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -70,7 +70,7 @@ laatste 100 beslissingen.
 **Past bij je huis.** Generic Thermostat (alleen de preset wordt gekozen; je
 thermostaat werkt zoals altijd), radiatorkranen met kalibratie via een
 kamersensor, andere thermostaten, relais. °C of °F per huis. In het
-Nederlands, Engels, Roemeens, Duits, Frans, Italiaans, Spaans, Zweeds, Deens, Russisch en Hongaars.
+Nederlands, Engels, Roemeens, Duits, Frans, Italiaans, Spaans, Zweeds, Deens, Russisch, Hongaars en Tsjechisch.
 
 ## De kaart
 
@@ -188,7 +188,7 @@ De documentatie is in het Engels en Roemeens.
 ## Vertalingen
 
 Integratie en kaart: Engels (ook Brits-Engels), Roemeens, Duits, Nederlands, Frans,
-Italiaans, Spaans, Zweeds, Deens, Russisch en Hongaars. Documentatie: Engels en Roemeens.
+Italiaans, Spaans, Zweeds, Deens, Russisch, Hongaars en Tsjechisch. Documentatie: Engels en Roemeens.
 
 De Nederlandse teksten zijn nieuw. Klinkt iets vreemd of zou jij het anders
 zeggen? Help mee in [dit issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

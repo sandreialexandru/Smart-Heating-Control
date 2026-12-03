@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-[English](README.md) | **Română** | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md)
+[English](README.md) | **Română** | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md) | [Čeština](README.cs.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -70,7 +70,7 @@ cu ultimele 100 de decizii.
 **Se potrivește casei.** Generic Thermostat (se alege doar presetul;
 termostatul funcționează la fel ca înainte), TRV-uri cu calibrare după un
 senzor din cameră, alte termostate, relee. °C sau °F pe casă. În română,
-engleză, germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă și maghiară.
+engleză, germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă, maghiară și cehă.
 
 ## Cardul
 
@@ -186,9 +186,9 @@ Fișierul se descarcă și se deschide într-un browser.
 
 ## Traduceri
 
-Integrarea și cardul: română, engleză (și engleza britanică, cu holiday în loc de vacation), germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă și maghiară. Documentația: română și engleză.
+Integrarea și cardul: română, engleză (și engleza britanică, cu holiday în loc de vacation), germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă, maghiară și cehă. Documentația: română și engleză.
 
-Textele în germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă și maghiară sunt noi: dacă vorbești una dintre ele, ajută la verificarea lor în [acest issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
+Textele în germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă, maghiară și cehă sunt noi: dacă vorbești una dintre ele, ajută la verificarea lor în [acest issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
 
 ## Susținere
 

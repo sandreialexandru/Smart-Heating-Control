@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | **Русский** | [Magyar](README.hu.md)
+[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | **Русский** | [Magyar](README.hu.md) | [Čeština](README.cs.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -74,7 +74,7 @@ Proximity (рекомендуется, с направлением) или да�
 предустановка; ваш термостат работает как прежде), термоголовки с калибровкой
 по датчику в комнате, другие термостаты, реле. °C или °F для каждого дома.
 На русском, английском, румынском, немецком, нидерландском, французском,
-итальянском, испанском, шведском, датском и венгерском.
+итальянском, испанском, шведском, датском, венгерском и чешском.
 
 ## Карточка
 
@@ -196,7 +196,7 @@ type: custom:smart-heating-control-card
 
 Интеграция и карточка: английский (также британский английский), румынский,
 немецкий, нидерландский, французский, итальянский, испанский, шведский,
-датский, русский и венгерский. Документация: английский и румынский.
+датский, русский, венгерский и чешский. Документация: английский и румынский.
 
 Русские тексты новые. Что-то звучит странно или не так, как сказали бы вы?
 Помогите в [этом issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

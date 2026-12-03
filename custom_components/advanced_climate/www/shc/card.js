@@ -56,10 +56,10 @@ class SmartHeatingControlCard extends ShcBase {
   /** Check and keep the card configuration. */
   setConfig(config) {
     if (config === null || typeof config !== "object" || Array.isArray(config)) {
-      throw new Error("Neplatná konfigurace");
+      throw new Error("Invalid configuration");
     }
     if (config.rooms !== undefined && !Array.isArray(config.rooms)) {
-      throw new Error("'rooms' musí být seznam čidel Rozhodnutí");
+      throw new Error("'rooms' must be a list of Decision sensors");
     }
     const merged = { ...DEFAULTS, ...(config || {}) };
     if (config && config.show_editor === false) merged.show_schedule_editor = false;
@@ -198,7 +198,7 @@ if (!window.__smartHeatingControlCardLoaded) {
     window.customCards.push({
       type: CARD_TAG,
       name: "Smart Heating Control",
-      description: "Dům a místnosti Smart Heating Control se všemi ovládacími prvky a upravitelným rozvrhem.",
+      description: "House and rooms of Smart Heating Control with every control and an editable schedule.",
       preview: true,
       documentationURL: "https://github.com/sandreialexandru/Smart-Heating-Control#lovelace-card",
     });

@@ -30,7 +30,7 @@ export const QuickMixin = (Base) =>
             }" max="${num(a.max_temperature) ?? (fahrenheit ? 86 : 30)}" aria-label="${esc(this._t("target_tag"))}"
               data-quick="temp" data-room="${esc(a.room_id)}" value="${target}"><em>${esc(unit)}</em></label>
             <label class="numfield"><span>${this._t("for_hours")}</span><input type="number" step="0.5" min="0.5" max="72"
-              data-quick="hours" data-room="${esc(a.room_id)}" placeholder="autom."><em>${this._t("hours")}</em></label>
+              data-quick="hours" data-room="${esc(a.room_id)}" placeholder="auto"><em>${this._t("hours")}</em></label>
             ${this._btn(this._t("apply"), `data-action="quick-temp" data-room="${esc(a.room_id)}"`, {
               icon: "thermometer-check",
             })}

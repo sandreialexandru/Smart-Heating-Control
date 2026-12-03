@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-**English** | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md)
+**English** | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md) | [Čeština](README.cs.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -68,7 +68,7 @@ decisions.
 
 **Fits your house.** Generic Thermostat (only the preset is chosen; your
 thermostat keeps working as before), TRVs with calibration from a room sensor,
-other thermostats, relays. °C or °F per house. In English, Romanian, German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian and Hungarian.
+other thermostats, relays. °C or °F per house. In English, Romanian, German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian, Hungarian and Czech.
 
 ## The card
 
@@ -183,9 +183,9 @@ Download the file and open it in a browser.
 
 ## Translations
 
-The integration and the card: English (also British English, with holiday for vacation), Romanian, German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian and Hungarian. The documentation: English and Romanian.
+The integration and the card: English (also British English, with holiday for vacation), Romanian, German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian, Hungarian and Czech. The documentation: English and Romanian.
 
-The German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian and Hungarian texts are new: if you speak one of them, help make them sound right in [this issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
+The German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian, Hungarian and Czech texts are new: if you speak one of them, help make them sound right in [this issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
 
 ## Support
 

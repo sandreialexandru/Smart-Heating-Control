@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | **Dansk** | [Русский](README.ru.md) | [Magyar](README.hu.md)
+[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | **Dansk** | [Русский](README.ru.md) | [Magyar](README.hu.md) | [Čeština](README.cs.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -72,7 +72,7 @@ seneste 100 beslutninger.
 termostat arbejder videre som før), radiatortermostater med kalibrering fra
 en rumsensor, andre termostater, relæer. °C eller °F pr. hus. På dansk,
 engelsk, rumænsk, tysk, nederlandsk, fransk, italiensk, spansk, svensk,
-russisk og ungarsk.
+russisk, ungarsk og tjekkisk.
 
 ## Kortet
 
@@ -192,7 +192,7 @@ Dokumentationen findes på engelsk og rumænsk.
 ## Oversættelser
 
 Integrationen og kortet: engelsk (også britisk engelsk), rumænsk, tysk,
-nederlandsk, fransk, italiensk, spansk, svensk, dansk, russisk og ungarsk.
+nederlandsk, fransk, italiensk, spansk, svensk, dansk, russisk, ungarsk og tjekkisk.
 Dokumentationen: engelsk og rumænsk.
 
 De danske tekster er nye. Lyder noget mærkeligt eller ikke, som du ville

@@ -15,7 +15,7 @@
           "temperature_unit": "Všechny teploty tohoto domu se zadávají a zobrazují v této jednotce. Později ji lze změnit přes Překonfigurovat; hodnoty se přepočítají.",
           "name": "Zobrazuje se u zařízení a na kartě.",
           "persons": "Osoby, jejichž poloha určuje stav doma / poblíž / daleko. Nechte prázdné pouze tehdy, když na přítomnosti nezáleží: dům je pak vždy ve stavu „doma“ a rozhoduje jen rozvrh.",
-          "nearby_zones": "Zóny, ve kterých je dům ve stavu „poblíž“ (eko), např. vaše město. Mimo domov a všechny zóny = „daleko“ (pryč). Nechte prázdné, pokud chcete jen doma / daleko.",
+          "nearby_zones": "Zóny, ve kterých je dům ve stavu „poblíž“ (eco), např. vaše město. Mimo domov a všechny zóny = „daleko“ (away). Nechte prázdné, pokud chcete jen doma / daleko.",
           "home_rule": "Pro většinu domácností se hodí „Alespoň jedna osoba“. Volba „Všichni“ sníží vytápění, jakmile jedna osoba odejde."
         }
       },
@@ -148,7 +148,7 @@
         "data_description": {
           "persons": "Osoby, jejichž poloha určuje stav doma / poblíž / daleko. Nechte prázdné pouze tehdy, když na přítomnosti nezáleží: dům je pak vždy ve stavu „doma“ a rozhoduje jen rozvrh.",
           "home_rule": "Pro většinu domácností se hodí „Alespoň jedna osoba“. Volba „Všichni“ sníží vytápění, jakmile jedna osoba odejde.",
-          "nearby_zones": "Zóny, ve kterých je dům ve stavu „poblíž“ (eko), např. vaše město. Mimo domov a všechny zóny = „daleko“ (pryč). Nechte prázdné, pokud chcete jen doma / daleko.",
+          "nearby_zones": "Zóny, ve kterých je dům ve stavu „poblíž“ (eco), např. vaše město. Mimo domov a všechny zóny = „daleko“ (away). Nechte prázdné, pokud chcete jen doma / daleko.",
           "nearby_geometric": "Používá GPS souřadnice: osoba v zóně, která leží uvnitř zóny poblíž (např. Kancelář ve městě), se počítá jako poblíž. Vypněte, pokud osoby nemají GPS polohu.",
           "departure_delay": "Jak dlouho musí být všichni pryč, než se vytápění sníží. Zabrání reakci na krátké odchody (obchod, venčení psa).",
           "arrival_delay": "Obvykle 0: vytápění se obnoví, jakmile je někdo doma. Zvyšte pouze tehdy, když GPS občas chybně hlásí „doma“.",
@@ -265,7 +265,7 @@
           "pause_remind_hours": "Varování, když je topení takto dlouho pozastavené, a poté jednou denně (zapomenutá pauza znamená studený dům). 0 = nikdy.",
           "alert_window_minutes": "Upozornit, když okno zůstane takto dlouho otevřené v době, kdy je potřeba topit.",
           "alert_unavailable_minutes": "Upozornit, když je termostat nebo čidlo takto dlouho nedostupné.",
-          "alert_silent_hours": "Upozornit, když teplotní čidlo v místnosti zůstává dostupné, ale takto dlouho neposlalo žádnou hodnotu (ani stejnou): vybitá baterie nebo ztracený signál často ponechají poslední hodnotu. Mlčící čidlo se vynechá, dokud se znovu neozve, stejně jako nedostupné (použijí se ostatní čidla, jinak termostat, jinak eko). 0 = vypnuto. Zvyšte u čidel, která hlásí jen při změně teploty, a u šablonového nebo skupinového čidla (průměr), které zapíše hodnotu jen při změně některého ze svých čidel.",
+          "alert_silent_hours": "Upozornit, když teplotní čidlo v místnosti zůstává dostupné, ale takto dlouho neposlalo žádnou hodnotu (ani stejnou): vybitá baterie nebo ztracený signál často ponechají poslední hodnotu. Mlčící čidlo se vynechá, dokud se znovu neozve, stejně jako nedostupné (použijí se ostatní čidla, jinak termostat, jinak eco). 0 = vypnuto. Zvyšte u čidel, která hlásí jen při změně teploty, a u šablonového nebo skupinového čidla (průměr), které zapíše hodnotu jen při změně některého ze svých čidel.",
           "alert_no_effect_hours": "Upozornit, když se v místnosti takto dlouho topí, teplota je výrazně pod cílem a roste mnohem méně, než očekává naučený model: zaseklý ventil, nespuštěný zdroj tepla, otevřené okno bez čidla. Až poté, co se místnost svůj model naučí (dříve nelze pomalé podlahové topení odlišit od zaseklého). 0 = vypnuto.",
           "battery_threshold": "Upozornit, když baterie zařízení v místnosti (TRV hlavice, čidlo) klesne pod tuto hodnotu.",
           "verify_commands": "Po 2 minutách zkontroluje, zda zařízení příkaz přijalo, jednou ho zopakuje a pak upozorní. Vypněte jen tehdy, když zařízení hlásí svůj stav pomalu.",
@@ -584,28 +584,28 @@
           "data": {
             "nearby_mode": "Když nikdo není doma, ale někdo je poblíž",
             "nearby_not_above_schedule": "Ne výše než rozvrh",
-            "name_home": "Název úrovně „Doma“",
-            "name_sleep": "Název úrovně „Spánek“",
-            "name_eco": "Název úrovně „Eko“",
-            "name_away": "Název úrovně „Pryč“",
-            "name_comfort": "Název úrovně „Komfort“",
-            "name_activity": "Název úrovně „Aktivita“",
-            "device_home": "Předvolba termostatu pro „Doma“",
-            "device_sleep": "Předvolba termostatu pro „Spánek“",
-            "device_eco": "Předvolba termostatu pro „Eko“",
-            "device_away": "Předvolba termostatu pro „Pryč“",
-            "device_comfort": "Předvolba termostatu pro „Komfort“",
-            "device_activity": "Předvolba termostatu pro „Aktivita“",
-            "temp_home": "Teplota úrovně „Doma“",
-            "temp_sleep": "Teplota úrovně „Spánek“",
-            "temp_eco": "Teplota úrovně „Eko“",
-            "temp_away": "Teplota úrovně „Pryč“",
-            "temp_comfort": "Teplota úrovně „Komfort“",
-            "temp_activity": "Teplota úrovně „Aktivita“"
+            "name_home": "Název úrovně „home“",
+            "name_sleep": "Název úrovně „sleep“",
+            "name_eco": "Název úrovně „eco“",
+            "name_away": "Název úrovně „away“",
+            "name_comfort": "Název úrovně „comfort“",
+            "name_activity": "Název úrovně „activity“",
+            "device_home": "Předvolba termostatu pro „home“",
+            "device_sleep": "Předvolba termostatu pro „sleep“",
+            "device_eco": "Předvolba termostatu pro „eco“",
+            "device_away": "Předvolba termostatu pro „away“",
+            "device_comfort": "Předvolba termostatu pro „comfort“",
+            "device_activity": "Předvolba termostatu pro „activity“",
+            "temp_home": "Teplota úrovně „home“",
+            "temp_sleep": "Teplota úrovně „sleep“",
+            "temp_eco": "Teplota úrovně „eco“",
+            "temp_away": "Teplota úrovně „away“",
+            "temp_comfort": "Teplota úrovně „comfort“",
+            "temp_activity": "Teplota úrovně „activity“"
           },
-          "description": "Úrovně mají pevné role: doma, spánek, eko (poblíž), pryč (daleko / dovolená), komfort a aktivita.",
+          "description": "Úrovně mají pevné role: home, sleep, eco (poblíž), away (daleko / dovolená), comfort a activity.",
           "data_description": {
-            "nearby_mode": "Předvolba Eko: použije úroveň eko. Pevná teplota: teplota se zvolí na další stránce (u Generic Thermostat se předvolba změní na none).",
+            "nearby_mode": "Předvolba Eco: použije úroveň eco. Pevná teplota: teplota se zvolí na další stránce (u Generic Thermostat se předvolba změní na none).",
             "nearby_not_above_schedule": "Zaškrtnuto: když je rozvrh nižší než úroveň nebo teplota pro stav poblíž, platí nižší hodnota (pobyt ve městě v noci netopí víc než pobyt doma). Nezaškrtnuto: platí úroveň nebo teplota pro stav poblíž.",
             "name_home": "Jak se tato úroveň jmenuje v rozvrhu a na kartě. Pokud jiný název nepotřebujete, ponechte výchozí.",
             "name_sleep": "Jak se tato úroveň jmenuje v rozvrhu a na kartě. Pokud jiný název nepotřebujete, ponechte výchozí.",
@@ -639,9 +639,9 @@
           "data_description": {
             "temperature_sensors": "Čidla v místnosti, která se použijí místo čidla termostatu (přesnější, když je termostat blízko zdroje tepla). Nechte prázdné pro použití čidla termostatu; u relé, která čidlo nemají, je nutné je vyplnit.",
             "calibration_mode": "Vyžaduje výše uvedené teplotní čidlo v místnosti. Offset: koriguje čidlo TRV hlavice. Externí teplota: zapisuje teplotu místnosti do hlavice (pokud to podporuje). Jinak Vypnuto.",
-            "occupancy_sensors": "Pohybová čidla / čidla přítomnosti v místnosti: když je místnost nějakou dobu prázdná, přejde na eko, i když je někdo doma. U místností, které se mají řídit jen rozvrhem, nechte prázdné.",
+            "occupancy_sensors": "Pohybová čidla / čidla přítomnosti v místnosti: když je místnost nějakou dobu prázdná, přejde na eco, i když je někdo doma. U místností, které se mají řídit jen rozvrhem, nechte prázdné.",
             "humidity_sensor": "Pouze pro upozornění na riziko plísní: vlhkost v místnosti spolu s venkovní teplotou domu udává vlhkost na nejchladnější stěně. Bez ní (nebo bez venkovní teploty) se upozornění na plíseň neposílá.",
-            "room_users": "Osoby (nebo přepínače a pomocníci zapnutí během používání místnosti), pro které se místnost vytápí. Když jsou ostatní doma, ale žádný z těchto ne, přejde místnost na pryč (eko, když je některý poblíž), se zpožděním příchodu a odchodu podle domu. Prázdné = vytápět pro všechny, jako zbytek domu."
+            "room_users": "Osoby (nebo přepínače a pomocníci zapnutí během používání místnosti), pro které se místnost vytápí. Když jsou ostatní doma, ale žádný z těchto ne, přejde místnost na away (eco, když je některý poblíž), se zpožděním příchodu a odchodu podle domu. Prázdné = vytápět pro všechny, jako zbytek domu."
           }
         },
         "sensors_gt": {
@@ -653,9 +653,9 @@
             "room_users": "Kdo místnost používá"
           },
           "data_description": {
-            "occupancy_sensors": "Pohybová čidla / čidla přítomnosti v místnosti: když je místnost nějakou dobu prázdná, přejde na eko, i když je někdo doma. U místností, které se mají řídit jen rozvrhem, nechte prázdné.",
+            "occupancy_sensors": "Pohybová čidla / čidla přítomnosti v místnosti: když je místnost nějakou dobu prázdná, přejde na eco, i když je někdo doma. U místností, které se mají řídit jen rozvrhem, nechte prázdné.",
             "humidity_sensor": "Pouze pro upozornění na riziko plísní: vlhkost v místnosti spolu s venkovní teplotou domu udává vlhkost na nejchladnější stěně. Bez ní (nebo bez venkovní teploty) se upozornění na plíseň neposílá.",
-            "room_users": "Osoby (nebo přepínače a pomocníci zapnutí během používání místnosti), pro které se místnost vytápí. Když jsou ostatní doma, ale žádný z těchto ne, přejde místnost na pryč (eko, když je některý poblíž), se zpožděním příchodu a odchodu podle domu. Prázdné = vytápět pro všechny, jako zbytek domu."
+            "room_users": "Osoby (nebo přepínače a pomocníci zapnutí během používání místnosti), pro které se místnost vytápí. Když jsou ostatní doma, ale žádný z těchto ne, přejde místnost na away (eco, když je některý poblíž), se zpožděním příchodu a odchodu podle domu. Prázdné = vytápět pro všechny, jako zbytek domu."
           }
         },
         "windows": {
@@ -713,15 +713,15 @@
           "data": {
             "temperature_aggregation": "Více čidel",
             "calibration_entities": "Kalibrační entity",
-            "occupancy_minutes": "Eko po neobsazenosti trvající",
-            "occupancy_return_minutes": "Návrat z eko po přítomnosti trvající",
+            "occupancy_minutes": "Eco po neobsazenosti trvající",
+            "occupancy_return_minutes": "Návrat z eco po přítomnosti trvající",
             "hysteresis": "Hystereze"
           },
           "data_description": {
             "temperature_aggregation": "Při více čidlech: průměr, nejnižší hodnota nebo medián.",
             "calibration_entities": "Číselné (number) entity TRV hlavic (offset nebo externí teplota).",
-            "occupancy_minutes": "Jak dlouho musí být místnost prázdná, než přejde na eko.",
-            "occupancy_return_minutes": "Jak dlouho musí být někdo nepřetržitě přítomen, než se místnost v eko kvůli neobsazenosti vrátí k rozvrhu. 0 = ihned (jako dříve). Kratší návštěva (někdo si něco vezme a odejde) ponechá místnost v eko a počítání začne při další přítomnosti znovu. Přítomnost se počítá bez přerušení: pohybové čidlo, které se mezi pohyby vypíná, spouští počítání znovu, proto se lépe hodí čidlo přítomnosti (mmWave) nebo pohybové čidlo s dlouhou dobou vypnutí.",
+            "occupancy_minutes": "Jak dlouho musí být místnost prázdná, než přejde na eco.",
+            "occupancy_return_minutes": "Jak dlouho musí být někdo nepřetržitě přítomen, než se místnost v eco kvůli neobsazenosti vrátí k rozvrhu. 0 = ihned (jako dříve). Kratší návštěva (někdo si něco vezme a odejde) ponechá místnost v eco a počítání začne při další přítomnosti znovu. Přítomnost se počítá bez přerušení: pohybové čidlo, které se mezi pohyby vypíná, spouští počítání znovu, proto se lépe hodí čidlo přítomnosti (mmWave) nebo pohybové čidlo s dlouhou dobou vypnutí.",
             "hysteresis": "S čidlem v místnosti rozhoduje o protimrazové ochraně: pod ní se TRV hlavice naplno otevřou, až do teploty protimrazové ochrany plus tato hodnota. S volbou Dotápět, když běží kotel: když kotel běží pro jiné místnosti, místnost se dotopí, pokud je pod cílem o méně než tuto hodnotu (zatím teplo nepožaduje)."
           }
         },
@@ -1009,22 +1009,22 @@
     },
     "number": {
       "level_home": {
-        "name": "Úroveň Doma"
+        "name": "Úroveň Home"
       },
       "level_sleep": {
-        "name": "Úroveň Spánek"
+        "name": "Úroveň Sleep"
       },
       "level_eco": {
-        "name": "Úroveň Eko"
+        "name": "Úroveň Eco"
       },
       "level_away": {
-        "name": "Úroveň Pryč"
+        "name": "Úroveň Away"
       },
       "level_comfort": {
-        "name": "Úroveň Komfort"
+        "name": "Úroveň Comfort"
       },
       "level_activity": {
-        "name": "Úroveň Aktivita"
+        "name": "Úroveň Activity"
       },
       "level_nearby": {
         "name": "Teplota při stavu poblíž"
@@ -1109,7 +1109,7 @@
     },
     "nearby_mode": {
       "options": {
-        "preset": "Předvolba Eko",
+        "preset": "Předvolba Eco",
         "temperature": "Pevná teplota"
       }
     },
@@ -1141,12 +1141,12 @@
     },
     "preset": {
       "options": {
-        "home": "Doma",
-        "sleep": "Spánek",
-        "eco": "Eko",
-        "away": "Pryč",
-        "comfort": "Komfort",
-        "activity": "Aktivita"
+        "home": "Home",
+        "sleep": "Sleep",
+        "eco": "Eco",
+        "away": "Away",
+        "comfort": "Comfort",
+        "activity": "Activity"
       }
     },
     "weekday": {

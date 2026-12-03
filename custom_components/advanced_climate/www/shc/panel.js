@@ -476,7 +476,7 @@ class ShcPanel extends ShcBase {
     const root = this.shadowRoot;
     const top = document.createElement("div");
     top.className = "ptop";
-    top.innerHTML = `<button class="pmenu" aria-label="Nabídka">${menuIcon}</button>
+    top.innerHTML = `<button class="pmenu" aria-label="Menu">${menuIcon}</button>
       <button class="pback" hidden>${backIcon}</button><h1>SHC</h1>`;
     top.querySelector(".pmenu").addEventListener("click", () =>
       this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true }))

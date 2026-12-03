@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | **Magyar**
+[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | **Magyar** | [Čeština](README.cs.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -71,7 +71,7 @@ az utolsó 100 döntéssel.
 termosztátod úgy működik, mint eddig), termosztátfejek szobaérzékelős
 kalibrációval, más termosztátok, relék. °C vagy °F házanként. Magyarul,
 angolul, románul, németül, hollandul, franciául, olaszul, spanyolul, svédül,
-dánul és oroszul.
+dánul, oroszul és csehül.
 
 ## A kártya
 
@@ -193,7 +193,7 @@ A dokumentáció angolul és románul érhető el.
 ## Fordítások
 
 Az integráció és a kártya: angol (brit angol is), román, német, holland,
-francia, olasz, spanyol, svéd, dán, orosz és magyar. A dokumentáció: angol és
+francia, olasz, spanyol, svéd, dán, orosz, magyar és cseh. A dokumentáció: angol és
 román.
 
 A magyar szövegek újak. Valami furcsán hangzik, vagy nem így mondanád? Segíts

@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | **Svenska** | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md)
+[English](README.md) | [Română](README.ro.md) | [Deutsch](README.de.md) | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | **Svenska** | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md) | [Čeština](README.cs.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -71,7 +71,7 @@ vann och varför, en händelse vid varje ändring och diagnostik med de senaste
 termostat fungerar som förut), termostatventiler med kalibrering från en
 rumssensor, andra termostater, reläer. °C eller °F per hus. På svenska,
 engelska, rumänska, tyska, nederländska, franska, italienska, spanska,
-danska, ryska och ungerska.
+danska, ryska, ungerska och tjeckiska.
 
 ## Kortet
 
@@ -191,7 +191,7 @@ Dokumentationen finns på engelska och rumänska.
 ## Översättningar
 
 Integrationen och kortet: engelska (även brittisk engelska), rumänska, tyska,
-nederländska, franska, italienska, spanska, svenska, danska, ryska och ungerska.
+nederländska, franska, italienska, spanska, svenska, danska, ryska, ungerska och tjeckiska.
 Dokumentationen: engelska och rumänska.
 
 De svenska texterna är nya. Låter något konstigt eller inte som du skulle

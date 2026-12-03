@@ -2,7 +2,7 @@
 
 # Smart Heating Control
 
-[English](README.md) | [Română](README.ro.md) | **Deutsch** | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md)
+[English](README.md) | [Română](README.ro.md) | **Deutsch** | [Nederlands](README.nl.md) | [Français](README.fr.md) | [Italiano](README.it.md) | [Español](README.es.md) | [Svenska](README.sv.md) | [Dansk](README.da.md) | [Русский](README.ru.md) | [Magyar](README.hu.md) | [Čeština](README.cs.md)
 
 [![Home Assistant Marketplace Default](https://img.shields.io/badge/Home%20Assistant%20Marketplace-Default-41BDF5.svg?logo=homeassistant&logoColor=white)](https://hacs.xyz/)
 [![Validate](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml/badge.svg)](https://github.com/sandreialexandru/Smart-Heating-Control/actions/workflows/validate.yml)
@@ -74,7 +74,7 @@ Diagnosedaten mit den letzten 100 Entscheidungen.
 dein Thermostat arbeitet weiter wie bisher), Heizkörperthermostate mit
 Kalibrierung über einen Raumsensor, andere Thermostate, Relais. °C oder °F
 pro Haus. Auf Deutsch, Englisch, Rumänisch, Niederländisch, Französisch,
-Italienisch, Spanisch, Schwedisch, Dänisch, Russisch und Ungarisch.
+Italienisch, Spanisch, Schwedisch, Dänisch, Russisch, Ungarisch und Tschechisch.
 
 ## Die Karte
 
@@ -192,7 +192,7 @@ Die Dokumentation gibt es auf Englisch und Rumänisch.
 ## Übersetzungen
 
 Integration und Karte: Englisch (auch britisches Englisch), Rumänisch, Deutsch, Niederländisch,
-Französisch, Italienisch, Spanisch, Schwedisch, Dänisch, Russisch und Ungarisch. Dokumentation: Englisch und Rumänisch.
+Französisch, Italienisch, Spanisch, Schwedisch, Dänisch, Russisch, Ungarisch und Tschechisch. Dokumentation: Englisch und Rumänisch.
 
 Die deutschen Texte sind neu. Klingt etwas seltsam oder nicht so, wie du es
 sagen würdest? Hilf mit in [diesem Issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

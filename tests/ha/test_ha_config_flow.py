@@ -308,6 +308,8 @@ async def test_room_subentry_flow(hass: HomeAssistant) -> None:
     assert result["step_id"] == "schedule_optimal"
     # A relay keeps its hysteresis as the comfort of the optimal stop.
     assert _keys(result) == {"optimal_start_max_minutes", "optimal_stop_minutes"}
+    # The extras have nothing to ask (no weather, no TRVs): this form is the last (#76).
+    assert result["last_step"] is True
     result = await flow.async_configure(result["flow_id"], {})
     # No weather entity (no solar gain) and no TRVs: nothing more to ask.
     assert result["type"] is FlowResultType.CREATE_ENTRY
@@ -328,6 +330,31 @@ async def test_room_subentry_flow(hass: HomeAssistant) -> None:
     assert result["reason"] == "reconfigure_successful"
     assert entry.subentries[subentry.subentry_id].title == "Master bedroom"
     assert SOURCE_RECONFIGURE
+
+
+async def test_next_or_submit_follows_the_forms_that_are_shown(hass: HomeAssistant) -> None:
+    """Next on every form while another one is shown after it, Submit on the last
+    one shown: a form with nothing to ask is skipped (#76)."""
+    entry = MockConfigEntry(domain=DOMAIN, title="Home", options={})
+    entry.add_to_hass(hass)
+    flow = hass.config_entries.subentries
+    result = await flow.async_init((entry.entry_id, SUBENTRY_ROOM), context={"source": SOURCE_USER})
+    seen = []
+    data = {
+        "basics": {"name": "Hall", "source": "switch"},
+        "devices": {"switches": ["input_boolean.heater"]},
+        "sensors": {"temperature_sensors": ["sensor.room"]},
+        "schedule": {"optimal_start": False},
+    }
+    for _ in range(20):
+        if result["type"] is not FlowResultType.FORM:
+            break
+        seen.append((result["step_id"], result["last_step"]))
+        result = await flow.async_configure(result["flow_id"], data.get(result["step_id"], {}))
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    # No optimal start / stop and no extras: the schedule text is the last form.
+    assert seen[-1] == ("schedule_internal", True)
+    assert all(last is False for _, last in seen[:-1]), seen
 
 
 async def test_room_with_thermostat_presets(hass: HomeAssistant) -> None:

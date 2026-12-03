@@ -10,6 +10,10 @@ export const FLAT_RULES = [
 ];
 
 // A target that is only a temperature (no level): neutral.
+// The version of the code loaded in this page, from the folder it is served from
+// (/advanced_climate/<version>/shc/); null when served otherwise (tests, a copy).
+export const LOADED_VERSION = (/\/advanced_climate\/([^/]+)\/shc\//.exec(import.meta.url) || [])[1] || null;
+
 export const TEMP_COLOR = "var(--ac-fixed)";
 
 // Alerts that mean something does not work (red); the others are warnings (amber).

@@ -46,6 +46,12 @@ GitHub releases.
 
 ### Changed
 
+- 🧹 **Less repeated in the open room**: the pill at the top shows only the
+  level (the rule is under *Now*, a manual change has its band); the *Device*
+  chip shows only when the thermostat reads otherwise than the room (#71).
+- 🔄 **Reload after an update**: a page still open with the code of before
+  shows a band to reload it (the card and the panel); new attribute
+  `integration_version` on the *Decision* sensor (#71).
 - 🕘 **The time under the mouse while editing a schedule**, in a bubble above
   the bar, in 5-minute steps.
 - 🧩 **Buttons of one height** with or without an icon, and *Add profile* on

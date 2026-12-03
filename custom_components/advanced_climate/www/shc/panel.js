@@ -722,6 +722,8 @@ class ShcPanel extends ShcBase {
     // The house (each house, with its banners).
     const top = [];
     if (!houses.length) top.push({ k: "empty", html: `<p class="empty">${this._t("no_rooms")}</p>` });
+    const reload = this._reloadBanner();
+    if (reload) top.push({ k: "reload", html: reload });
     for (const house of houses) {
       const pause = this._pauseBanner(house);
       if (pause) top.push({ k: `pause-${house.id}`, html: pause });

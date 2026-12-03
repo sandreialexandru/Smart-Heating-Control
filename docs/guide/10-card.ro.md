@@ -105,8 +105,8 @@ collapsed: true
 
 ## O cameră
 
-Antetul arată numele, nivelul și decizia (de exemplu *Acasă · Program*, cu un
-punct în culoarea nivelului), flacăra, insigna pentru fereastră deschisă și
+Antetul arată numele și nivelul (de exemplu *Acasă*, cu un punct în culoarea
+nivelului; decizia e la *Acum*), flacăra, insigna pentru fereastră deschisă și
 *Risc de mucegai* (o picătură) cât e activă alerta de mucegai a camerei.
 Camerele sunt neutre: culoarea nivelului e doar pe arc și pe linia țintei. O
 cameră cu alertă e conturată: roșu când ceva nu funcționează (un dispozitiv, un
@@ -151,8 +151,8 @@ deschisă. Sub antet:
   ei (devreme, cu o bifă, până la ora nivelului: *21.0° la 06:58, cu 2 min mai
   devreme*; cu întârziere, cât încă încălzește: *~8 min · în întârziere*, apoi
   simplu cât ține nivelul: *21.0° la 07:12, cu 12 min întârziere*), modul oaspeți cât e pornit, **După senzorul camerei** când e pornită pentru
-  cameră și ce măsoară dispozitivul însuși (camerele cu TRV / dispozitive
-  climate); la **Următor**, nivelul următor, temperatura lui și ora (de
+  cameră și ce măsoară dispozitivul însuși când diferă de cameră (camerele cu
+  TRV / dispozitive climate; o atingere deschide dispozitivul); la **Următor**, nivelul următor, temperatura lui și ora (de
   exemplu *Somn 18.5° la 22:00*);
 - **Azi**: profilul zilei și, pe același rând, următoarea schimbare (*Următor
   22:00 → Sleep*), peste o bară a zilei programului (de la *Ziua programului începe

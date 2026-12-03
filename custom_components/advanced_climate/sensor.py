@@ -265,6 +265,7 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "schedule_editable",
             "optimal_start_max",
             "optimal_stop_max",
+            "integration_version",
             "entry_id",
             "room_id",
             "entities",
@@ -345,6 +346,8 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "optimal_start_max": float(room.config[CONF_OPTIMAL_START_MAX])
             if room.config[CONF_OPTIMAL_START]
             else None,
+            # The version of the integration (the card asks for a reload when it differs).
+            "integration_version": self.hass.data.get(f"{DOMAIN}_version"),
             # The longest optimal stop in minutes, None when it is off: the card marks
             # about when a cooler level begins early.
             "optimal_stop_max": float(room.config[CONF_OPTIMAL_STOP_MINUTES])

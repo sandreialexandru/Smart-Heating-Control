@@ -104,8 +104,8 @@ collapsed: true
 
 ## A room
 
-The header shows the name, the level and the decision (e.g. *Home ·
-Schedule*, with a dot in the colour of the level), the flame, the open window
+The header shows the name, the level (e.g. *Home*, with a dot in the colour of
+the level; the decision is under *Now*), the flame, the open window
 badge, and *Mold risk* (a drop) while the mold risk alert of the room is
 active. The rooms are neutral: the colour of the level is only on the arc and
 its target line. A room with an alert is outlined: red when something does not work
@@ -152,8 +152,8 @@ header:
   (reached early, with a tick, until the time of the level: *21.0° at 06:58,
   2 min early*; late, while it still heats: *~8 min · late*, then plain while
   that level holds: *21.0° at 07:12, 12 min late*), guest mode while it is on, **By the room sensor** when it is on for the
-  room, and what the device itself measures (rooms with TRVs / climate
-  devices); under **Next**, the next level, its temperature and when (e.g.
+  room, and what the device itself measures when it differs from the room
+  (rooms with TRVs / climate devices; a tap opens the device); under **Next**, the next level, its temperature and when (e.g.
   *Sleep 18.5° at 22:00*);
 - **Today**: the profile of the day and, on the same line, the next change
   (*Next 22:00 → Sleep*), over a bar of the schedule day (from the house

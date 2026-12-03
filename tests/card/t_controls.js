@@ -147,6 +147,31 @@ test("mold badge on the open room shows the alert text", async (p) => {
   ok(t && t.includes("84"), "badge: " + t);
 });
 
+test("open room: the header pill shows only the level; the device chip only when it reads otherwise", async (p) => {
+  const room = { ...R[0], climates: ["climate.trv"], source: "climate" };
+  const chip = async (temp) => {
+    await mount(p, {}, { rooms: [room], extra: [["climate.trv", "heat", { current_temperature: temp }]] });
+    return p.evaluate(() => ({
+      pill: card.shadowRoot.querySelector(".room-head .pill.rule")?.innerText.trim(),
+      device: [...card.shadowRoot.querySelectorAll(".chips .chip")].map((c) => c.innerText.trim()).filter((t) => /Device/.test(t)),
+    }));
+  };
+  const same = await chip(20.2);
+  eq(same.pill, "Home", "only the level");
+  eq(same.device.length, 0, "the same as the room: no chip");
+  const other = await chip(21.7);
+  eq(other.device.length, 1, "otherwise: the chip " + JSON.stringify(other.device));
+});
+
+test("a band asks for a reload when the integration serves another version than the page runs", async (p) => {
+  await mount(p, {}, { rooms: [{ ...R[0], integrationVersion: "9.9.9" }] });
+  const r = await p.evaluate(() => [card._reloadBanner("9.9.8"), card._reloadBanner("9.9.9"), card._reloadBanner(null)]);
+  ok(/reload the page/.test(r[0]) && /data-action="reload-page"/.test(r[0]), r[0]);
+  eq([r[1], r[2]], ["", ""], "same version, or the version of the page unknown: nothing");
+  await mount(p, {}, { rooms: R });
+  eq(await p.evaluate(() => card._reloadBanner("9.9.8")), "", "an older integration (no version): nothing");
+});
+
 test("buttons have one height, with or without an icon", async (p) => {
   await mount(p, {}, { rooms: R }); await click(p, '[data-key="sched-r1"]'); await p.waitForTimeout(100);
   await click(p, '[data-action="edit"][data-room="r1"]'); await p.waitForTimeout(150);

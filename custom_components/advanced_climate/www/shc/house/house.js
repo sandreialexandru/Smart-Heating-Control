@@ -1,6 +1,6 @@
 // The house: presence, mode, heat source, outdoor, pause, guests, vacation, heating time, messages.
 
-import { RUNTIME_PERIODS } from "../core/constants.js";
+import { LOADED_VERSION, RUNTIME_PERIODS } from "../core/constants.js";
 import { esc, num } from "../core/format.js";
 
 export const HouseMixin = (Base) =>
@@ -361,6 +361,27 @@ export const HouseMixin = (Base) =>
     }
 
     /** Banner while guest mode is on (the Guests button turns it off), with its end when it has one. */
+    /**
+     * After an update the page keeps the code it loaded until it is reloaded: when the
+     * integration serves another version than the one running here, a band asks for
+     * a reload (shown once, above the first house). Nothing when either is unknown.
+     */
+    _reloadBanner(loaded = LOADED_VERSION) {
+      if (!loaded) return "";
+      const served = this._rooms()
+        .map((s) => s.attributes?.integration_version)
+        .find((v) => typeof v === "string" && v);
+      if (!served || served === loaded) return "";
+      const [lead, rest] = this._split(this._t("reload_banner"));
+      return this._msg({
+        kind: "info banner",
+        icon: "refresh",
+        lead,
+        text: rest,
+        action: { label: this._t("reload"), attrs: `data-action="reload-page"` },
+      });
+    }
+
     _guestBanner(house) {
       const guest = this._state(house.entities?.guest_mode);
       if (guest?.state !== "on") return "";

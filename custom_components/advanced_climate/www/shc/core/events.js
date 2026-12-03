@@ -292,6 +292,10 @@ export const EventsMixin = (Base) =>
             pick?.focus?.({ preventScroll: true });
             return;
           }
+          case "reload-page":
+            // The page loads the code of the version Home Assistant serves now.
+            location.reload();
+            return;
           case "closechart":
             this._closeChart();
             return;

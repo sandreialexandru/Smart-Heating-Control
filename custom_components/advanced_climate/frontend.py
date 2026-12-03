@@ -88,6 +88,9 @@ async def async_register_card(hass: HomeAssistant) -> None:
     """
     manifest = json.loads(await hass.async_add_executor_job(MANIFEST.read_text, "utf-8"))
     version = manifest.get("version", "0")
+    # The version served: the card and the panel compare it with their own, so a page
+    # still open with the code of before asks to be reloaded.
+    hass.data[f"{DOMAIN}_version"] = version
     if not hass.data.get(f"{DOMAIN}_card_registered"):
         try:
             from homeassistant.components.http import StaticPathConfig

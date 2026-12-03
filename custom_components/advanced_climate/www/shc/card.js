@@ -26,7 +26,7 @@ import { esc } from "./core/format.js";
 import { languageOf, TEXT } from "./core/i18n.js";
 import { STYLE } from "./core/style.js";
 
-const CARD_VERSION = "2.7.2rc11";
+const CARD_VERSION = "2.7.2rc12";
 
 class SmartHeatingControlCard extends ShcBase {
   /** Visual editor of the card (Home Assistant form). */
@@ -116,6 +116,8 @@ class SmartHeatingControlCard extends ShcBase {
     if (!houses.length) {
       blocks.push({ k: "empty", html: `<p class="empty">${this._t("no_rooms")}</p>` });
     }
+    const reload = this._reloadBanner();
+    if (reload) blocks.push({ k: "reload", html: reload });
     for (const house of houses) {
       const he = Object.values(house.entities || {});
       const houseRooms = this._discover().rooms.filter((id) => this._hass.states[id]?.attributes?.entry_id === house.id);

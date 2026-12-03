@@ -218,6 +218,8 @@ async def test_decision_longest_optimal_start(
     room.config["optimal_stop_minutes"] = 45
     attrs = _entity(hass, "sensor.bedroom_decision").extra_state_attributes
     assert attrs["optimal_stop_max"] == 45.0
+    # The version served (the card asks for a reload when it runs another one).
+    assert "integration_version" in attrs
     await _unload(hass, entry)
 
 

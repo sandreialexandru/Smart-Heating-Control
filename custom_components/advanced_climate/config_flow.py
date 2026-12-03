@@ -1058,11 +1058,21 @@ class _HouseHeatingSteps:
     def _heating_last(self, step_id: str) -> bool | None:
         """The steps of what heats the whole house: whether nothing follows them
         (None: not one of them)."""
-        source = (getattr(self, "_zone", None) or self._zone_base()).get(CONF_SOURCE, SOURCE_GT)
+        zone = getattr(self, "_zone", None) or self._zone_base()
+        source = zone.get(CONF_SOURCE, SOURCE_GT)
         if step_id == "heating":
             return source == SOURCE_NONE
         if step_id == "heating_devices":
-            return source == SOURCE_GT
+            if source == SOURCE_GT:
+                return True
+            if source == SOURCE_SWITCH or not as_list(zone.get(CONF_CLIMATES)):
+                # Relays always have their settings; devices not chosen yet: Next is safer.
+                return False
+            if _is_on_off(zone) or _boost_on(zone):
+                return False
+            # The thermostat form is skipped when it has nothing to ask.
+            shown = _shown(zone, self._unit())  # type: ignore[attr-defined]
+            return not _thermostat_schema(shown, self.hass).schema  # type: ignore[attr-defined]
         if step_id in ("heating_on_off", "heating_thermostat", "heating_boost"):
             return True
         return None
@@ -1407,7 +1417,12 @@ class AdvancedClimateOptionsFlow(_UnitForms, _HouseHeatingSteps, OptionsFlow):
         if step_id in details:
             return not details[step_id](self._values).schema
         if step_id == "boiler":
-            return False
+            # Without a heat source its circuits follow; with one, its details when
+            # they have something to ask (the source after them only then).
+            if not self._values.get(CONF_BOILER_ENTITY):
+                return False
+            details = _boiler_details(self._values, self._room_options(), self._trv_rooms())
+            return not details.schema
         if step_id == "boiler_details":
             return not _source_details(self._pending_values).schema
         return True
@@ -1741,10 +1756,18 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         exercised when that is on (the current choice)."""
         if step_id == "extras_valves":
             return True
+        d = self._shown()
+        several, solar, valves = self._extras_shown()
+        exercise = valves and d.get(CONF_VALVE_EXERCISE, ROOM_DEFAULTS[CONF_VALVE_EXERCISE])
         if step_id == "extras":
-            d = self._shown()
-            valves = d[CONF_SOURCE] == SOURCE_CLIMATE and not self._on_off()
-            return not (valves and d.get(CONF_VALVE_EXERCISE, ROOM_DEFAULTS[CONF_VALVE_EXERCISE]))
+            return not exercise
+        # A form that has nothing to ask is skipped (the extras, the limits of the
+        # optimal start / stop): the one before it is then the last.
+        extras = several or solar or valves
+        if step_id == "schedule_optimal":
+            return not extras
+        if step_id in ("schedule_internal", "schedule_helper"):
+            return not extras and not self._optimal_shown()
         return False
 
     def __init__(self) -> None:
@@ -2474,10 +2497,8 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
             return await self.async_step_extras()
         return self.async_show_form(step_id="schedule_optimal", data_schema=schema)
 
-    async def async_step_extras(
-        self, user_input: dict[str, Any] | None = None
-    ) -> SubentryFlowResult:
-        """A change on one of several thermostats, solar gain and valve exercise (TRVs without on / off only)."""
+    def _extras_shown(self) -> tuple[bool, bool, bool]:
+        """What the extras ask: several thermostats, solar gain, valve exercise."""
         d = self._shown()
         valves = d[CONF_SOURCE] == SOURCE_CLIMATE and not self._on_off()
         # Solar gain needs the weather entity of the house (sunny or not).
@@ -2487,6 +2508,19 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         several = (
             d[CONF_SOURCE] in (SOURCE_CLIMATE, SOURCE_GT) and len(as_list(d.get(CONF_CLIMATES))) > 1
         )
+        return several, solar, valves
+
+    def _optimal_shown(self) -> bool:
+        """Whether the limits of optimal start / stop have a form (the current choices)."""
+        d = self._shown()
+        return bool(d.get(CONF_OPTIMAL_START) or d.get(CONF_OPTIMAL_STOP))
+
+    async def async_step_extras(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """A change on one of several thermostats, solar gain and valve exercise (TRVs without on / off only)."""
+        d = self._shown()
+        several, solar, valves = self._extras_shown()
         fields: dict[Any, Any] = {}
         if several:
             fields[_req(CONF_DEVICE_CHANGE, d, ROOM_DEFAULTS)] = _select(

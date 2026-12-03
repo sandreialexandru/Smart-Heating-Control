@@ -64,7 +64,9 @@ export const RoomMixin = (Base) =>
         const dev = (a.climate_entities || [])
           .map((id) => this._state(id))
           .find((s) => s && num(s.attributes.current_temperature) !== null);
-        if (dev) {
+        // Only when it reads otherwise than the room (at the precision shown): a TRV next
+        // to the radiator, or a calibration that does not reach it.
+        if (dev && this._temp(dev.attributes.current_temperature) !== this._temp(a.current_temperature)) {
           chips.push(
             `<span class="chip soft neutral link" ${this._more(dev.entity_id)}>${this._icon("thermostat")}<span>${esc(
               this._t("device_temp").replace("{temp}", this._temp(dev.attributes.current_temperature))
@@ -305,9 +307,14 @@ export const RoomMixin = (Base) =>
               <span class="chev open"></span><span class="name">${esc(a.room_name)}</span>
             </button>
           </div>
-          <span class="pill rule link" ${this._more(e.decision)}><span class="dot"></span>${esc(
-            a.preset ? `${this._presetName(a, a.preset)} · ${this._label(stateObj)}` : this._label(stateObj)
-          )}</span>
+          ${
+            // Only the level: the rule is under Now (and a manual change has its own band).
+            a.preset
+              ? `<span class="pill rule link" ${this._more(e.decision)} title="${esc(this._label(stateObj))}"><span class="dot"></span>${esc(
+                  this._presetName(a, a.preset)
+                )}</span>`
+              : ""
+          }
           ${badges.length ? `<div class="decision">${badges.join("")}</div>` : ""}
         </div>`;
       const hero = `<div class="hero">${this._gauge(a, e, 168, true, stateObj)}<div class="chips">${this._chipsHtml(

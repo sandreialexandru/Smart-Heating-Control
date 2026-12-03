@@ -97,14 +97,9 @@ def classify_person(
     return PRESENCE_FAR
 
 
-def raw_house_presence(
-    classes: list[str | None],
-    rule: str,
-    sensors_home: bool,
-    guest_mode: bool,
-) -> str | None:
-    """Combine people classes into a house presence. None = unknown."""
-    if guest_mode or sensors_home:
+def people_presence(classes: list[str | None], rule: str) -> str | None:
+    """Combine the configured people. No people means home; all unknown means unknown."""
+    if not classes:
         return PRESENCE_HOME
     known = [c for c in classes if c is not None]
     if not known:

@@ -7,6 +7,7 @@
         "data": {
           "temperature_unit": "Temperatuureenheid",
           "name": "Naam",
+          "house_occupancy": "Bezetting van het huis",
           "persons": "Personen",
           "nearby_zones": "Zones in de buurt",
           "home_rule": "Het huis is Thuis als"
@@ -14,7 +15,8 @@
         "data_description": {
           "temperature_unit": "Alle temperaturen van dit huis worden in deze eenheid ingevoerd en getoond. Je kunt dit later wijzigen met Opnieuw configureren; de waarden worden omgerekend.",
           "name": "Wordt getoond bij de apparaten en in de kaart.",
-          "persons": "Personen van wie de locatie bepaalt of het huis thuis / in de buurt / ver weg is. Laat alleen leeg als aanwezigheid niet uitmaakt: het huis is dan altijd 'thuis' en alleen het schema beslist.",
+          "house_occupancy": "Kies één binaire sensor voor het hele huis. Aan betekent thuis. Alleen uit betekent ver weg. Als de sensor ontbreekt of de toestand onbekend of niet beschikbaar is, geldt thuis. Deze instelling heeft voorrang op personen en aanwezigheidssensoren. De gastmodus houdt het huis op thuis.",
+          "persons": "Personen van wie de locatie thuis, dichtbij of ver weg bepaalt als Bezetting van het huis leeg is. Als beide velden leeg zijn, geldt thuis.",
           "nearby_zones": "Zones waarin het huis 'in de buurt' is (eco), bijvoorbeeld je stad. Buiten thuis en alle zones = 'ver weg' (afwezig). Laat leeg als je alleen thuis / ver weg wilt.",
           "home_rule": "'Minstens één persoon' past bij de meeste huishoudens. 'Iedereen' verlaagt de verwarming zodra één persoon vertrekt."
         }
@@ -133,6 +135,7 @@
       "presence": {
         "title": "Aanwezigheid",
         "data": {
+          "house_occupancy": "Bezetting van het huis",
           "persons": "Personen",
           "home_rule": "Het huis is Thuis als",
           "nearby_zones": "Zones in de buurt",
@@ -146,13 +149,14 @@
           "travel_time": "Reistijdsensoren"
         },
         "data_description": {
-          "persons": "Personen van wie de locatie bepaalt of het huis thuis / in de buurt / ver weg is. Laat alleen leeg als aanwezigheid niet uitmaakt: het huis is dan altijd 'thuis' en alleen het schema beslist.",
+          "house_occupancy": "Kies één binaire sensor voor het hele huis. Aan betekent thuis. Alleen uit betekent ver weg. Als de sensor ontbreekt of de toestand onbekend of niet beschikbaar is, geldt thuis. Deze instelling heeft voorrang op personen en aanwezigheidssensoren. De gastmodus houdt het huis op thuis.",
+          "persons": "Personen van wie de locatie thuis, dichtbij of ver weg bepaalt als Bezetting van het huis leeg is. Als beide velden leeg zijn, geldt thuis.",
           "home_rule": "'Minstens één persoon' past bij de meeste huishoudens. 'Iedereen' verlaagt de verwarming zodra één persoon vertrekt.",
           "nearby_zones": "Zones waarin het huis 'in de buurt' is (eco), bijvoorbeeld je stad. Buiten thuis en alle zones = 'ver weg' (afwezig). Laat leeg als je alleen thuis / ver weg wilt.",
           "nearby_geometric": "Gebruikt de GPS-coördinaten: wie in een zone is die binnen een zone in de buurt ligt (bijvoorbeeld Kantoor in de stad), telt als in de buurt. Zet uit als personen geen GPS-locatie hebben.",
           "departure_delay": "Hoe lang iedereen weg moet zijn voordat de verwarming lager gaat. Voorkomt reageren op korte ritjes (boodschappen, de hond uitlaten).",
           "arrival_delay": "Meestal 0: de verwarming komt terug zodra iemand thuis is. Verhoog alleen als GPS soms ten onrechte 'thuis' meldt.",
-          "presence_sensors": "Houden het huis op 'thuis' zolang ze aan zijn (mmWave, beweging, een schakelaar voor mensen zonder telefoon). Laat leeg als iedereen de Companion-app heeft.",
+          "presence_sensors": "Als Bezetting van het huis leeg is, houdt een actieve aanwezigheidssensor het huis op thuis. Het einde van beweging betekent op zichzelf niet dat iedereen weg is.",
           "guest_expire_hours": "Gastmodus houdt het huis op 'thuis' en gaat na zoveel uur vanzelf uit. 0 = alleen handmatig.",
           "proximity_distance": "Afstandssensor van de Proximity-integratie, om voor te verwarmen op weg naar huis (aanbevolen, samen met de richtingssensor). Bij meerdere personen de sensor van de dichtstbijzijnde afstand. Laat leeg zonder Proximity.",
           "proximity_direction": "Richtingssensor van Proximity (bij meerdere personen de reisrichting van de dichtstbijzijnde). Alleen de richting laat zien dat iemand naar huis komt; die geldt ook voor de reistijd.",

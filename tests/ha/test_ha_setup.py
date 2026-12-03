@@ -2696,14 +2696,20 @@ async def test_guests_suspend_every_vacation(
     await hass.async_block_till_done()
 
 
+@pytest.mark.parametrize(
+    ("source", "at_home", "away"),
+    [("person.andrei", "home", "not_home"), ("binary_sensor.occupied", "on", "off")],
+)
 async def test_automatic_vacation_goes_on_after_the_guests(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, source: str, at_home: str, away: str
 ) -> None:
     """Guests suspend the automatic vacation; after them it goes on at once."""
-    entry = await _setup(hass, freezer)
+    options = {"house_occupancy": source} if source.startswith("binary_sensor.") else {}
+    hass.states.async_set(source, at_home)
+    entry = await _setup(hass, freezer, house_options=options)
     entry.runtime_data.options["auto_vacation_hours"] = 1.0
     await _tick(hass, freezer, 15)
-    hass.states.async_set("person.andrei", "not_home")
+    hass.states.async_set(source, away)
     await _tick(hass, freezer, 11 * 60)
     await _tick(hass, freezer, 3600)
     assert hass.states.get("sensor.bedroom_decision").state == "vacation"
@@ -2728,15 +2734,15 @@ async def test_automatic_vacation_goes_on_after_the_guests(
     # Someone of the people comes by while guests are there and leaves again:
     # after the guests the automatic vacation comes back all the same.
     await guests(True)
-    hass.states.async_set("person.andrei", "home")
+    hass.states.async_set(source, at_home)
     await _tick(hass, freezer, 30)
-    hass.states.async_set("person.andrei", "not_home")
+    hass.states.async_set(source, away)
     await _tick(hass, freezer, 30)
     await guests(False)
     assert hass.states.get("sensor.bedroom_decision").state == "vacation"
     # Someone of the people is home when the guests leave: no vacation.
     await guests(True)
-    hass.states.async_set("person.andrei", "home")
+    hass.states.async_set(source, at_home)
     await _tick(hass, freezer, 30)
     await guests(False)
     assert hass.states.get("sensor.bedroom_decision").state == "schedule"
@@ -3891,3 +3897,122 @@ async def test_prediction_band_of_a_trv_that_regulates_itself(
     assert model["inertia_control"] is False
     assert await hass.config_entries.async_unload(entry.entry_id)
     await hass.async_block_till_done()
+
+
+async def test_explicit_house_occupancy_controls_room_presets(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    sensor = "binary_sensor.house_occupied"
+    hass.states.async_set("binary_sensor.motion", "on")
+    entry = await _setup(
+        hass,
+        freezer,
+        house_options={
+            "house_occupancy": sensor,
+            "presence_sensors": ["binary_sensor.motion"],
+            "departure_delay": 0,
+        },
+    )
+    for state, expected in (
+        (None, "home"),
+        ("off", "far"),
+        ("unknown", "home"),
+        ("off", "far"),
+        ("unavailable", "home"),
+        ("off", "far"),
+        ("on", "home"),
+    ):
+        if state is not None:
+            hass.states.async_set(sensor, state)
+        await _tick(hass, freezer, 15)
+        assert hass.states.get("sensor.home_presence").state == expected
+        decision = hass.states.get("sensor.bedroom_decision")
+        assert decision.attributes["preset"] == ("away" if expected == "far" else "home")
+    hass.states.async_set(sensor, "off")
+    await hass.services.async_call(
+        "switch", "turn_on", {"entity_id": "switch.home_guest_mode"}, blocking=True
+    )
+    await _tick(hass, freezer, 15)
+    assert hass.states.get("sensor.home_presence").state == "home"
+    await hass.services.async_call(
+        "switch", "turn_off", {"entity_id": "switch.home_guest_mode"}, blocking=True
+    )
+    await _tick(hass, freezer, 15)
+    assert hass.states.get("sensor.home_presence").state == "far"
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_motion_alone_does_not_send_an_empty_people_list_away(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    sensor = "binary_sensor.motion"
+    hass.states.async_set(sensor, "on")
+    entry = await _setup(hass, freezer, house_options={"persons": [], "presence_sensors": [sensor]})
+    await _tick(hass, freezer, 15)
+    hass.states.async_set(sensor, "off")
+    await _tick(hass, freezer, 12 * 60)
+    assert hass.states.get("sensor.home_presence").state == "home"
+    assert hass.states.get("sensor.bedroom_decision").attributes["preset"] == "home"
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_house_occupancy_uses_its_own_departure_time(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    sensor = "binary_sensor.house_occupied"
+    hass.states.async_set(sensor, "on")
+    entry = await _setup(
+        hass, freezer, house_options={"house_occupancy": sensor, "arrival_delay": 2}
+    )
+    await _tick(hass, freezer, 15)
+    # The person has been home longer than the departure delay. Only the sensor decides.
+    await _tick(hass, freezer, 12 * 60)
+    hass.states.async_set(sensor, "off")
+    await _tick(hass, freezer, 60)
+    assert hass.states.get("sensor.home_presence").state == "home"
+    await _tick(hass, freezer, 10 * 60)
+    assert hass.states.get("sensor.home_presence").state == "far"
+    hass.states.async_set(sensor, "on")
+    await _tick(hass, freezer, 60)
+    assert hass.states.get("sensor.home_presence").state == "far"
+    await _tick(hass, freezer, 2 * 60 + 1)  # SHC wakes one second after the deadline.
+    assert hass.states.get("sensor.home_presence").state == "home"
+    assert await hass.config_entries.async_unload(entry.entry_id)
+
+
+async def test_clearing_house_occupancy_restores_people_and_presence_sensors(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    sensor = "binary_sensor.house_occupied"
+    motion = "binary_sensor.motion"
+    hass.states.async_set(sensor, "off")
+    hass.states.async_set(motion, "off")
+    entry = await _setup(
+        hass,
+        freezer,
+        house_options={
+            "house_occupancy": sensor,
+            "presence_sensors": [motion],
+            "departure_delay": 0,
+        },
+    )
+    await _tick(hass, freezer, 15)
+    assert hass.states.get("sensor.home_presence").state == "far"
+
+    flow = hass.config_entries.options
+    result = await flow.async_init(entry.entry_id)
+    result = await flow.async_configure(result["flow_id"], {"next_step_id": "presence"})
+    await flow.async_configure(
+        result["flow_id"],
+        {"persons": ["person.andrei"], "presence_sensors": [motion], "departure_delay": 0},
+    )
+    await _tick(hass, freezer, 15)
+    assert "house_occupancy" not in entry.options
+    assert hass.states.get("sensor.home_presence").state == "home"
+    hass.states.async_set("person.andrei", "not_home")
+    await _tick(hass, freezer, 15)
+    assert hass.states.get("sensor.home_presence").state == "far"
+    hass.states.async_set(motion, "on")
+    await _tick(hass, freezer, 15)
+    assert hass.states.get("sensor.home_presence").state == "home"
+    assert await hass.config_entries.async_unload(entry.entry_id)

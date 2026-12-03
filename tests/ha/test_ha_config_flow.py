@@ -31,7 +31,13 @@ async def test_user_flow(hass: HomeAssistant) -> None:
     assert result["type"] is FlowResultType.FORM
     result = await flow.async_configure(
         result["flow_id"],
-        {"name": "Home", "persons": [], "nearby_zones": [], "home_rule": "any"},
+        {
+            "name": "Home",
+            "house_occupancy": "binary_sensor.occupied",
+            "persons": [],
+            "nearby_zones": [],
+            "home_rule": "any",
+        },
     )
     assert result["step_id"] == "heating"
     assert _keys(result) == {"source"}
@@ -50,6 +56,7 @@ async def test_user_flow(hass: HomeAssistant) -> None:
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Home"
+    assert result["options"]["house_occupancy"] == "binary_sensor.occupied"
     assert result["options"]["home_rule"] == "any"
     # A new house is of the current version: nothing to bring up to date.
     assert result["result"].minor_version == 2
@@ -1543,3 +1550,27 @@ async def test_a_change_on_one_thermostat_only_with_several(hass: HomeAssistant)
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reconfigure_successful"
     assert entry.subentries[subentry.subentry_id].data["device_change"] == "device"
+
+
+async def test_house_occupancy_is_opt_in_and_can_be_cleared(hass: HomeAssistant) -> None:
+    motion = "binary_sensor.motion"
+    source = "binary_sensor.occupied"
+    entry = MockConfigEntry(
+        domain=DOMAIN, title="House", options={"persons": [], "presence_sensors": [motion]}
+    )
+    entry.add_to_hass(hass)
+    flow = hass.config_entries.options
+    for settings in ({"house_occupancy": source}, {}):
+        result = await flow.async_init(entry.entry_id)
+        result = await flow.async_configure(result["flow_id"], {"next_step_id": "presence"})
+        schema = result["data_schema"].schema
+        key = next(k for k in schema if str(k) == "house_occupancy")
+        assert key.description.get("suggested_value") == entry.options.get("house_occupancy")
+        assert schema[key].config["multiple"] is False
+        assert schema[key].config["domain"] == ["binary_sensor"]
+        result = await flow.async_configure(
+            result["flow_id"], {"presence_sensors": [motion], **settings}
+        )
+        assert result["type"] is FlowResultType.CREATE_ENTRY
+        assert entry.options.get("house_occupancy") == settings.get("house_occupancy")
+        assert entry.options["presence_sensors"] == [motion]

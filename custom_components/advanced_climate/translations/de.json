@@ -7,6 +7,7 @@
         "data": {
           "temperature_unit": "Temperatureinheit",
           "name": "Name",
+          "house_occupancy": "Hausbelegung",
           "persons": "Personen",
           "nearby_zones": "Zonen in der Nähe",
           "home_rule": "Der Status des Hauses ist „Zuhause“, wenn"
@@ -14,7 +15,8 @@
         "data_description": {
           "temperature_unit": "Alle Temperaturen dieses Hauses werden in dieser Einheit eingegeben und angezeigt. Du kannst sie später über „Neu konfigurieren“ ändern. Bestehende Werte werden umgerechnet.",
           "name": "Wird an den Geräten und in der Karte angezeigt.",
-          "persons": "Personen, deren Standort über den Status des Hauses entscheidet. Wenn der Aufenthaltsort der Personen keine Rolle spielen soll, leer lassen. Das Haus bleibt dann dauerhaft auf „Zuhause“ und nur der Zeitplan entscheidet.",
+          "house_occupancy": "Ein Binärsensor für das ganze Haus. Ein bedeutet Zuhause. Nur Aus bedeutet Weit weg. Fehlt der Sensor oder ist sein Zustand unbekannt oder nicht verfügbar, gilt Zuhause. Diese Einstellung hat Vorrang vor Personen und Anwesenheitssensoren. Der Gastmodus hält das Haus auf Zuhause.",
+          "persons": "Personen, deren Standort über Zuhause, In der Nähe oder Weit weg entscheidet, wenn Hausbelegung leer ist. Sind beide Felder leer, gilt Zuhause.",
           "nearby_zones": "Zonen, in denen das Haus den Status „in der Nähe“ erhält (Eco), z. B. deine Stadt. Außerhalb dieser Zonen gilt der Status „weit weg“ (Abwesend). Leer lassen, wenn nur zwischen „Zuhause“ und „weit weg“ unterschieden werden soll.",
           "home_rule": "„Mindestens eine Person“ passt für die meisten Haushalte. „Alle“ senkt die Heizung ab, sobald eine Person geht."
         }
@@ -133,6 +135,7 @@
       "presence": {
         "title": "Anwesenheit",
         "data": {
+          "house_occupancy": "Hausbelegung",
           "persons": "Personen",
           "home_rule": "Der Status des Hauses ist „Zuhause“, wenn",
           "nearby_zones": "Zonen in der Nähe",
@@ -146,13 +149,14 @@
           "travel_time": "Fahrzeitsensoren"
         },
         "data_description": {
-          "persons": "Personen, deren Standort über den Status des Hauses entscheidet. Wenn der Aufenthaltsort der Personen keine Rolle spielen soll, leer lassen. Das Haus bleibt dann dauerhaft auf „Zuhause“ und nur der Zeitplan entscheidet.",
+          "house_occupancy": "Ein Binärsensor für das ganze Haus. Ein bedeutet Zuhause. Nur Aus bedeutet Weit weg. Fehlt der Sensor oder ist sein Zustand unbekannt oder nicht verfügbar, gilt Zuhause. Diese Einstellung hat Vorrang vor Personen und Anwesenheitssensoren. Der Gastmodus hält das Haus auf Zuhause.",
+          "persons": "Personen, deren Standort über Zuhause, In der Nähe oder Weit weg entscheidet, wenn Hausbelegung leer ist. Sind beide Felder leer, gilt Zuhause.",
           "home_rule": "„Mindestens eine Person“ passt für die meisten Haushalte. „Alle“ senkt die Heizung ab, sobald eine Person geht.",
           "nearby_zones": "Zonen, in denen das Haus den Status „in der Nähe“ erhält (Eco), z. B. deine Stadt. Außerhalb dieser Zonen gilt der Status „weit weg“ (Abwesend). Leer lassen, wenn nur zwischen „Zuhause“ und „weit weg“ unterschieden werden soll.",
           "nearby_geometric": "Nutzt die GPS-Koordinaten: Wer in einer Zone ist, die innerhalb einer Zone in der Nähe liegt (z. B. Büro in der Stadt), gilt als in der Nähe. Ausschalten, wenn Personen keinen GPS-Standort haben.",
           "departure_delay": "Wie lange alle weg sein müssen, bevor die Heizung abgesenkt wird. Verhindert Reaktionen auf kurze Wege (Einkaufen, Gassi gehen).",
           "arrival_delay": "Meist 0: Die Heizung kommt zurück, sobald jemand zu Hause ist. Nur erhöhen, wenn GPS manchmal fälschlich „Zuhause“ meldet.",
-          "presence_sensors": "Halten das Haus auf „Zuhause“, solange sie an sind (mmWave, Bewegung, ein Schalter für Personen ohne Handy). Leer lassen, wenn alle die Companion-App haben.",
+          "presence_sensors": "Bei leerer Hausbelegung hält ein aktiver Anwesenheitssensor das Haus auf Zuhause. Ausbleibende Bewegung allein löst keine Absenkung aus.",
           "guest_expire_hours": "Der Gastmodus hält das Haus auf „Zuhause“ und schaltet sich nach so vielen Stunden selbst ab. 0 = nur manuell.",
           "proximity_distance": "Entfernungssensor der Proximity-Integration, zum Vorheizen auf dem Heimweg (empfohlen, zusammen mit dem Richtungssensor). Bei mehreren Personen den Sensor der nächsten Entfernung. Ohne Proximity leer lassen.",
           "proximity_direction": "Richtungssensor von Proximity (bei mehreren Personen die Fahrtrichtung der nächsten Person). Nur die Richtung zeigt, dass jemand nach Hause kommt; sie gilt auch für die Fahrzeit.",

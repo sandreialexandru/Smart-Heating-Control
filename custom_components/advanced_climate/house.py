@@ -67,6 +67,7 @@ from .const import (
     CONF_FROST_TEMP,
     CONF_GUEST_EXPIRE_HOURS,
     CONF_HOME_RULE,
+    CONF_HOUSE_OCCUPANCY,
     CONF_KEEP_LAST_OPEN,
     CONF_MAX_TEMP,
     CONF_NEARBY_GEOMETRIC,
@@ -150,7 +151,7 @@ from .presence import (
     ZoneInfo,
     classify_person,
     is_arriving,
-    raw_house_presence,
+    people_presence,
 )
 from .room import Room
 from .source_choice import SourceChooser
@@ -424,7 +425,10 @@ class House:
         opts = self.options
         entities: list[str] = []
         entities += as_list(opts.get(CONF_PERSONS))
-        entities += as_list(opts.get(CONF_PRESENCE_SENSORS))
+        if occupancy_id := opts.get(CONF_HOUSE_OCCUPANCY):
+            entities.append(occupancy_id)
+        else:
+            entities += as_list(opts.get(CONF_PRESENCE_SENSORS))
         entities += as_list(opts.get(CONF_TRAVEL_TIME))
         for key in (
             CONF_PROXIMITY_DISTANCE,
@@ -747,29 +751,35 @@ class House:
         self.person_classes = classes
         self._update_user_classes(classes, nearby, zones)
 
-        sensors_home = any(
-            (st := self.hass.states.get(eid)) is not None and st.state in (STATE_ON, "home")
-            for eid in as_list(opts.get(CONF_PRESENCE_SENSORS))
-        )
-        raw = raw_house_presence(
-            list(classes.values()), opts[CONF_HOME_RULE], sensors_home, self.guest
-        )
+        occupancy_id = opts.get(CONF_HOUSE_OCCUPANCY)
+        if occupancy_id:
+            # Only an explicit off may cool the house, including during startup.
+            resident_presence = (
+                PRESENCE_FAR
+                if self.hass.states.is_state(occupancy_id, STATE_OFF)
+                else PRESENCE_HOME
+            )
+            sensors_home = False
+            departure_sources = [occupancy_id]
+        else:
+            presence_sensors = as_list(opts.get(CONF_PRESENCE_SENSORS))
+            departure_sources = [*classes, *presence_sensors]
+            resident_presence = people_presence(list(classes.values()), opts[CONF_HOME_RULE])
+            sensors_home = any(
+                (st := self.hass.states.get(eid)) is not None
+                and st.state in (STATE_ON, PRESENCE_HOME)
+                for eid in presence_sensors
+            )
+        raw = PRESENCE_HOME if self.guest or sensors_home else resident_presence
         if raw is None and self.presence.current is None:
             raw = PRESENCE_HOME  # no information at all: assume home (safe for comfort)
-        # A departure counts from when the house really stopped being home, so a
-        # restart or a change of the settings does not start the departure delay
-        # again: the last move of a person, or later a presence sensor that held
-        # the house home after they left turned off. (The end of guest mode is
-        # not a departure: the people left long before, and it is turned off on
-        # purpose.)
+        # Count a departure from the last change that could hold the house home:
+        # the occupancy sensor, or the people and supplemental presence sensors.
         raw_since = None
         if raw is not None and raw != PRESENCE_HOME:
             changes = [
                 st.last_changed
-                for entity_id in (
-                    *as_list(opts.get(CONF_PERSONS)),
-                    *as_list(opts.get(CONF_PRESENCE_SENSORS)),
-                )
+                for entity_id in departure_sources
                 if (st := self.hass.states.get(entity_id)) is not None
             ]
             raw_since = max(changes) if changes else None
@@ -818,25 +828,21 @@ class House:
         # Automatic vacation after a long time far away.
         hours = float(opts[CONF_AUTO_VACATION_HOURS] or 0)
         was_auto_vacation = self.auto_vacation
-        self._update_auto_vacation(now, classes, hours)
+        self._update_auto_vacation(now, resident_presence, hours)
         if self.auto_vacation != was_auto_vacation:
             self.inform("auto_vacation_on" if self.auto_vacation else "auto_vacation_off")
 
-    def _update_auto_vacation(self, now: datetime, classes: dict, hours: float) -> None:
-        """Start or end the automatic vacation from the presence of the people."""
-        opts = self.options
+    def _update_auto_vacation(
+        self, now: datetime, resident_presence: str | None, hours: float
+    ) -> None:
+        """Start or end automatic vacation from the selected resident presence source."""
         if self.guest:
-            # Guests make the house home, not the people: the automatic vacation
-            # is kept as it is (it does not apply while they are there) and comes
-            # back when guest mode is turned off; then the presence of the people
-            # decides as always (someone home or near ends it).
+            # Guest mode suspends automatic vacation until residents return.
             pass
         elif self._auto_vacation_resume and self.presence.current != PRESENCE_FAR:
-            # Guests just left: the automatic vacation comes back while every person
-            # is far (a person's departure delay may still run); someone of the
-            # people home or near ends it.
-            people = raw_house_presence(list(classes.values()), opts[CONF_HOME_RULE], False, False)
-            if people is not None and people != PRESENCE_FAR:
+            # After guests leave, keep vacation during the departure delay if
+            # the selected source still reports that residents are away.
+            if resident_presence is not None and resident_presence != PRESENCE_FAR:
                 self._auto_vacation_resume = False
                 self.auto_vacation = False
                 self.auto_vacation_reset = None

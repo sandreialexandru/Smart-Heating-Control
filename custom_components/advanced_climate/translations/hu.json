@@ -7,6 +7,7 @@
         "data": {
           "temperature_unit": "Hőmérséklet-mértékegység",
           "name": "Név",
+          "house_occupancy": "A ház foglaltsága",
           "persons": "Személyek",
           "nearby_zones": "Közeli zónák",
           "home_rule": "A ház állapota „otthon”, ha"
@@ -14,7 +15,8 @@
         "data_description": {
           "temperature_unit": "A ház minden hőmérsékletét ebben a mértékegységben kell megadni és ebben jelenik meg. Később az Újrakonfigurálással módosítható; az értékek átszámolódnak.",
           "name": "Az eszközökön és a kártyán jelenik meg.",
-          "persons": "Azok a személyek, akiknek a tartózkodási helye dönti el az otthon / közel / távol állapotot. Csak akkor hagyd üresen, ha a jelenlétnek nem kell számítania: ilyenkor a ház állapota mindig „otthon”, és csak az ütemezés dönt.",
+          "house_occupancy": "Válassz egy bináris érzékelőt az egész házhoz. Csak a kikapcsolt állapot jelent távollétet. Ha az érzékelő be van kapcsolva, hiányzik, ismeretlen vagy nem elérhető, a ház állapota otthon. Ez a beállítás elsőbbséget élvez a személyekkel és a jelenlét-érzékelőkkel szemben. Vendég módban a ház állapota otthon marad.",
+          "persons": "Ha A ház foglaltsága mező üres, ezeknek a személyeknek a helyzete határozza meg az otthon, közel vagy távol állapotot. Ha mindkét mező üres, az alapértelmezett állapot otthon.",
           "nearby_zones": "Azok a zónák, ahol a ház állapota „közel” (eco), például a városod. Az otthonon és minden zónán kívül = „távol”. Hagyd üresen, ha csak otthon / távol állapotot szeretnél.",
           "home_rule": "A legtöbb háztartásnak a „Legalább egy” megfelel. A „Mindenki” akkor is lecsökkenti a fűtést, ha csak egy személy elmegy."
         }
@@ -133,6 +135,7 @@
       "presence": {
         "title": "Jelenlét",
         "data": {
+          "house_occupancy": "A ház foglaltsága",
           "persons": "Személyek",
           "home_rule": "A ház állapota „otthon”, ha",
           "nearby_zones": "Közeli zónák",
@@ -146,13 +149,14 @@
           "travel_time": "Menetidő-érzékelők"
         },
         "data_description": {
-          "persons": "Azok a személyek, akiknek a tartózkodási helye dönti el az otthon / közel / távol állapotot. Csak akkor hagyd üresen, ha a jelenlétnek nem kell számítania: ilyenkor a ház állapota mindig „otthon”, és csak az ütemezés dönt.",
+          "house_occupancy": "Válassz egy bináris érzékelőt az egész házhoz. Csak a kikapcsolt állapot jelent távollétet. Ha az érzékelő be van kapcsolva, hiányzik, ismeretlen vagy nem elérhető, a ház állapota otthon. Ez a beállítás elsőbbséget élvez a személyekkel és a jelenlét-érzékelőkkel szemben. Vendég módban a ház állapota otthon marad.",
+          "persons": "Ha A ház foglaltsága mező üres, ezeknek a személyeknek a helyzete határozza meg az otthon, közel vagy távol állapotot. Ha mindkét mező üres, az alapértelmezett állapot otthon.",
           "home_rule": "A legtöbb háztartásnak a „Legalább egy” megfelel. A „Mindenki” akkor is lecsökkenti a fűtést, ha csak egy személy elmegy.",
           "nearby_zones": "Azok a zónák, ahol a ház állapota „közel” (eco), például a városod. Az otthonon és minden zónán kívül = „távol”. Hagyd üresen, ha csak otthon / távol állapotot szeretnél.",
           "nearby_geometric": "A GPS-koordinátákat használja: aki egy olyan zónában van, amely egy közeli zónán belül fekszik (pl. az Iroda a városban), közelinek számít. Kapcsold ki, ha a személyeknek nincs GPS-helyzetük.",
           "departure_delay": "Mennyi ideig kell mindenkinek távol lennie, mielőtt a fűtés lecsökken. Elkerüli, hogy a rövid utak (bolt, kutyasétáltatás) miatt reagáljon.",
           "arrival_delay": "Általában 0: a fűtés visszaáll, amint valaki hazaér. Csak akkor emeld, ha a GPS néha tévesen „otthon” állapotot jelez.",
-          "presence_sensors": "A ház állapota „otthon” marad, amíg be van kapcsolva (mmWave, mozgás, kapcsoló a telefon nélküli személyeknek). Hagyd üresen, ha mindenkinek van Companion alkalmazása.",
+          "presence_sensors": "Ha A ház foglaltsága mező üres, az aktív jelenlét-érzékelő otthon állapotban tartja a házat. A mozgás megszűnése önmagában nem jelent távollétet.",
           "guest_expire_hours": "A vendég mód „otthon” állapotban tartja a házat; ennyi óra után magától kikapcsol. 0 = csak kézzel.",
           "proximity_distance": "A Proximity integráció távolság-érzékelője, a hazafelé úton történő előfűtéshez (ajánlott, az irány-érzékelővel együtt). Több személynél a legközelebbi távolság-érzékelőt használja. Hagyd üresen, ha nincs Proximity.",
           "proximity_direction": "A Proximity irány-érzékelője (több személynél a legközelebbi haladási irány). Csak az irány mutatja, hogy valaki hazafelé tart: ez a menetidőre is vonatkozik.",

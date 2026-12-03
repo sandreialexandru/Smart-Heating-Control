@@ -7,6 +7,7 @@
         "data": {
           "temperature_unit": "Unità di temperatura",
           "name": "Nome",
+          "house_occupancy": "Occupazione della casa",
           "persons": "Persone",
           "nearby_zones": "Zone vicine",
           "home_rule": "La casa è \"A casa\" quando"
@@ -14,7 +15,8 @@
         "data_description": {
           "temperature_unit": "Tutte le temperature di questa casa si inseriscono e si vedono in questa unità. Puoi cambiarla dopo con Riconfigura; i valori vengono convertiti.",
           "name": "Mostrato sui dispositivi e nella scheda.",
-          "persons": "Persone la cui posizione decide se la casa è a casa / vicino / lontano. Lascia vuoto solo se la presenza non deve contare: la casa è allora sempre 'a casa' e decide solo il programma.",
+          "house_occupancy": "Scegli un sensore binario per tutta la casa. Acceso significa a casa. Solo spento significa lontano. Un sensore assente, sconosciuto o non disponibile conta come a casa. Questa impostazione ha la precedenza sulle persone e sui sensori di presenza. La modalità ospiti mantiene la casa occupata.",
+          "persons": "Persone la cui posizione determina gli stati a casa, nelle vicinanze o lontano quando Occupazione della casa è vuoto. Se entrambi i campi sono vuoti, la casa si considera occupata.",
           "nearby_zones": "Zone in cui la casa è 'vicino' (eco), per esempio la tua città. Fuori da casa e da ogni zona = 'lontano' (fuori casa). Lascia vuoto se ti servono solo a casa / lontano.",
           "home_rule": "'Almeno una persona' va bene per quasi tutte le case. 'Tutti' abbassa il riscaldamento appena una persona esce."
         }
@@ -133,6 +135,7 @@
       "presence": {
         "title": "Presenza",
         "data": {
+          "house_occupancy": "Occupazione della casa",
           "persons": "Persone",
           "home_rule": "La casa è \"A casa\" quando",
           "nearby_zones": "Zone vicine",
@@ -146,13 +149,14 @@
           "travel_time": "Sensori del tempo di viaggio"
         },
         "data_description": {
-          "persons": "Persone la cui posizione decide se la casa è a casa / vicino / lontano. Lascia vuoto solo se la presenza non deve contare: la casa è allora sempre 'a casa' e decide solo il programma.",
+          "house_occupancy": "Scegli un sensore binario per tutta la casa. Acceso significa a casa. Solo spento significa lontano. Un sensore assente, sconosciuto o non disponibile conta come a casa. Questa impostazione ha la precedenza sulle persone e sui sensori di presenza. La modalità ospiti mantiene la casa occupata.",
+          "persons": "Persone la cui posizione determina gli stati a casa, nelle vicinanze o lontano quando Occupazione della casa è vuoto. Se entrambi i campi sono vuoti, la casa si considera occupata.",
           "home_rule": "'Almeno una persona' va bene per quasi tutte le case. 'Tutti' abbassa il riscaldamento appena una persona esce.",
           "nearby_zones": "Zone in cui la casa è 'vicino' (eco), per esempio la tua città. Fuori da casa e da ogni zona = 'lontano' (fuori casa). Lascia vuoto se ti servono solo a casa / lontano.",
           "nearby_geometric": "Usa le coordinate GPS: chi si trova in una zona che sta dentro una zona vicina (per esempio Ufficio in città) conta come vicino. Disattiva se le persone non hanno una posizione GPS.",
           "departure_delay": "Quanto tempo devono essere usciti tutti prima che il riscaldamento si abbassi. Evita di reagire alle uscite brevi (spesa, giro col cane).",
           "arrival_delay": "Di solito 0: il riscaldamento torna appena qualcuno è a casa. Alzalo solo se il GPS a volte segnala 'a casa' per sbaglio.",
-          "presence_sensors": "Tengono la casa su 'a casa' finché sono attivi (mmWave, movimento, un interruttore per chi non ha il telefono). Lascia vuoto se tutti hanno l'app Companion.",
+          "presence_sensors": "Quando Occupazione della casa è vuoto, un sensore di presenza attivo mantiene la casa occupata. La fine del movimento da sola non indica che tutti siano usciti.",
           "guest_expire_hours": "La modalità ospiti tiene la casa su 'a casa' e si disattiva da sola dopo questo numero di ore. 0 = solo a mano.",
           "proximity_distance": "Sensore di distanza dell'integrazione Proximity, per preriscaldare mentre si torna a casa (consigliato, insieme al sensore di direzione). Con più persone, il suo sensore della distanza più vicina. Lascia vuoto senza Proximity.",
           "proximity_direction": "Sensore di direzione di Proximity (con più persone, la direzione di viaggio del più vicino). Solo la direzione dice che qualcuno sta tornando a casa; vale anche per il tempo di viaggio.",

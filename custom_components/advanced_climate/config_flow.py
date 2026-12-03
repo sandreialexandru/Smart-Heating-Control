@@ -71,6 +71,7 @@ from .const import (
     CONF_HELPER_OFF_PRESET,
     CONF_HELPER_ON_PRESET,
     CONF_HOME_RULE,
+    CONF_HOUSE_OCCUPANCY,
     CONF_HUMIDITY_SENSOR,
     CONF_HYSTERESIS,
     CONF_INERTIA_CONTROL,
@@ -420,6 +421,7 @@ def _presence_schema(v: dict[str, Any]) -> vol.Schema:
     d = HOUSE_DEFAULTS
     return vol.Schema(
         {
+            _opt(CONF_HOUSE_OCCUPANCY, v): _entity("binary_sensor"),
             _req(CONF_PERSONS, v, d): _entity("person", multiple=True),
             _req(CONF_HOME_RULE, v, d): _select([HOME_RULE_ANY, HOME_RULE_ALL], "home_rule"),
             _req(CONF_NEARBY_ZONES, v, d): _entity("zone", multiple=True),
@@ -694,8 +696,7 @@ def _behavior_schema(v: dict[str, Any], rooms: int) -> vol.Schema:
             [OVERRIDE_SCOPE_ROOM, OVERRIDE_SCOPE_HOUSE], "override_scope"
         )
     fields[_req(CONF_VACATION_PREHEAT, v, d)] = _number(0, 48, 0.5, "h")
-    if v.get(CONF_PERSONS):
-        # Without people the house is never all away.
+    if v.get(CONF_PERSONS) or v.get(CONF_HOUSE_OCCUPANCY):
         fields[_req(CONF_AUTO_VACATION_HOURS, v, d)] = _number(0, 720, 1, "h")
     fields[_req(CONF_FROST_TEMP, v, d)] = _number(3, 15, 0.5, "°C")
     fields[_req(CONF_MAX_TEMP, v, d)] = _number(15, 35, 0.5, "°C")
@@ -1214,6 +1215,7 @@ class AdvancedClimateConfigFlow(_UnitForms, _HouseHeatingSteps, ConfigFlow, doma
             {
                 vol.Required(CONF_TEMP_UNIT, default=default_unit): _unit_select(),
                 vol.Required(CONF_NAME, default="Home"): _text(),
+                vol.Optional(CONF_HOUSE_OCCUPANCY): _entity("binary_sensor"),
                 vol.Required(CONF_PERSONS, default=[]): _entity("person", multiple=True),
                 vol.Required(CONF_NEARBY_ZONES, default=[]): _entity("zone", multiple=True),
                 vol.Required(CONF_HOME_RULE, default=HOME_RULE_ANY): _select(

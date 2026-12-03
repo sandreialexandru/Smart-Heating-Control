@@ -97,6 +97,12 @@ _TEXTS: dict[str, dict[str, str]] = {
         "overlap": "{room}: {profiles} napjai átfedik egymást",
         "helper": "{room}: a szobának nincs saját ütemezése",
     },
+    "cs": {
+        "empty": "nemá žádné místnosti",
+        "missing": "{room}: profil {profile} neexistuje",
+        "overlap": "{room}: {profiles} sdílejí dny",
+        "helper": "{room}: místnost nemá vlastní rozvrh",
+    },
 }
 
 

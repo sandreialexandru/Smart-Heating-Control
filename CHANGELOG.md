@@ -9,6 +9,9 @@ GitHub releases.
 
 ### New
 
+- 🇨🇿 **Czech language support**: the card, the panel, the card editor, the setup
+  and options forms, the entities, the notifications and the Repairs texts are
+  available in Czech. It is used when Home Assistant is set to Czech.
 - ⏬ **The optimal stop on the schedule, and both on the today bar**: before a
   cooler level, a band striped the other way shows about when the optimal stop
   lowers early (from the learned model and the tolerance); the today bar of a

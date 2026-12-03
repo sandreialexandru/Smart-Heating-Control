@@ -25,6 +25,8 @@ from .const import (
     CONF_FORECAST_HOURS,
     CONF_OPTIMAL_START,
     CONF_OPTIMAL_START_MAX,
+    CONF_OPTIMAL_STOP,
+    CONF_OPTIMAL_STOP_MINUTES,
     DOMAIN,
     PRESENCE_STATES,
     PRESETS,
@@ -262,6 +264,7 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "day_boundary",
             "schedule_editable",
             "optimal_start_max",
+            "optimal_stop_max",
             "entry_id",
             "room_id",
             "entities",
@@ -341,6 +344,11 @@ class DecisionSensor(RoomEntity, SensorEntity):
             # on the schedule about when the heating starts before a warmer level.
             "optimal_start_max": float(room.config[CONF_OPTIMAL_START_MAX])
             if room.config[CONF_OPTIMAL_START]
+            else None,
+            # The longest optimal stop in minutes, None when it is off: the card marks
+            # about when a cooler level begins early.
+            "optimal_stop_max": float(room.config[CONF_OPTIMAL_STOP_MINUTES])
+            if room.config[CONF_OPTIMAL_STOP]
             else None,
             "min_temperature": _t(room.frost_temp(), unit, 1),
             "max_temperature": _t(room.max_temp(), unit, 1),

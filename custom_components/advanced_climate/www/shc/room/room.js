@@ -108,6 +108,13 @@ export const RoomMixin = (Base) =>
             }" title="${esc(`${this._presetName(a, sg.preset)} ${clock(sg.s)}–${clock(sg.e)}`)}"></i>`
         )
         .join("");
+      // About when the optimal start and stop begin, as on the bars of the schedule.
+      const marks = this._preheatMarks(
+        a,
+        slots.map((sl) => ({ m: toMinutes(sl.time), preset: sl.preset })).sort((x, y) => x.m - y.m),
+        false,
+        key
+      );
       const p = this._parts(Date.now());
       const now = (key(p.h * 60 + p.mi) / 1440) * 100;
       const tick = (k) => {
@@ -116,7 +123,7 @@ export const RoomMixin = (Base) =>
       };
       return `<div class="today">
           ${label(a.profile)}
-          <div class="tbar">${segs}<b style="left:${now}%"></b></div>
+          <div class="tbar">${segs}${marks}<b style="left:${now}%"></b></div>
           <div class="tticks">${[0, 360, 720, 1080, 1440].map((k) => `<span>${tick(k)}</span>`).join("")}</div>
         </div>`;
     }

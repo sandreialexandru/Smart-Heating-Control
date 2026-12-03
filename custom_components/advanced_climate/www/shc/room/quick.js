@@ -17,7 +17,9 @@ export const QuickMixin = (Base) =>
         .join("");
       const unit = a.temperature_unit || "°C";
       const fahrenheit = unit === "°F";
-      const target = num(a.target_temperature) ?? (fahrenheit ? 70 : 21);
+      // A level marked from the level row: its temperature in the field (Set then sets that level).
+      const pick = this._quickPick?.room === a.room_id ? this._quickPick.preset : null;
+      const target = (pick && num(a.levels?.[pick])) ?? num(a.target_temperature) ?? (fahrenheit ? 70 : 21);
       return this._fold(
         `quick-${a.room_id}`,
         this._t("quick"),
@@ -82,6 +84,14 @@ export const QuickMixin = (Base) =>
       note.textContent = this._t(key);
       clearTimeout(this._quickNoteTimer);
       this._quickNoteTimer = setTimeout(() => note.remove(), 5000);
+    }
+
+    /** A temperature typed while a level is marked: the mark goes, Set then sets the number typed. */
+    _quickTyped(ev) {
+      const el = ev.target;
+      if (el?.dataset?.quick !== "temp" || this._quickPick?.room !== el.dataset.room) return;
+      this._quickPick = null;
+      el.closest(".fold-body")?.querySelectorAll(".preset.picked").forEach((b) => b.classList.remove("picked"));
     }
 
     /** Temperature and duration entered in the quick manual change. */

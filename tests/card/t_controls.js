@@ -109,6 +109,15 @@ test("schedule: about when the optimal start begins, before a warmer level only,
   ok(at < 360 && at >= 360 - 180, on[0]);
   eq((await marks({ optimalMax: null })).length, 0, "optimal start off");
   eq((await marks({ learned: false })).length, 0, "not learned");
+  // With the optimal stop: also before the cooler level, striped the other way.
+  const both = await marks({ optimalStop: 30 });
+  eq(both.length, 2, JSON.stringify(both));
+  const stop = both.find((t) => /goes down about/.test(t));
+  const st = /about (\d\d):(\d\d)/.exec(stop || "");
+  const sat = st ? Number(st[1]) * 60 + Number(st[2]) : -1;
+  ok(sat < 22 * 60 && sat >= 22 * 60 - 30, stop);
+  // The today bar shows them too.
+  ok((await p.evaluate(() => card.shadowRoot.querySelectorAll(".tbar .pmark").length)) >= 1, "on the today bar");
 });
 
 test("schedule editor while a chart was open and closed again", async (p) => {
@@ -136,6 +145,33 @@ test("mold badge on the open room shows the alert text", async (p) => {
   await mount(p, {}, { rooms: [{ ...R[0], alerts: [{ code: "mold_risk", params: { surface: 84, humidity: 62 }, room: "r1", message: "m" }] }] });
   const t = await p.evaluate(() => { const i = card.shadowRoot.querySelector('.pill ha-icon[icon="mdi:water-alert-outline"]'); return i ? i.parentElement.title : null; });
   ok(t && t.includes("84"), "badge: " + t);
+});
+
+test("buttons have one height, with or without an icon", async (p) => {
+  await mount(p, {}, { rooms: R }); await click(p, '[data-key="sched-r1"]'); await p.waitForTimeout(100);
+  await click(p, '[data-action="edit"][data-room="r1"]'); await p.waitForTimeout(150);
+  const h = await p.evaluate(() => ({
+    cancel: card.shadowRoot.querySelector('[data-action="cancel"]').getBoundingClientRect().height,
+    save: card.shadowRoot.querySelector('[data-action="save"]').getBoundingClientRect().height,
+  }));
+  eq(Math.round(h.cancel), Math.round(h.save), "Cancel as tall as Save");
+  // The name of a new profile and Add profile on one line.
+  const al = await p.evaluate(() => {
+    const i = card.shadowRoot.querySelector("input.newprofile").getBoundingClientRect();
+    const b = card.shadowRoot.querySelector('[data-action="add-profile"]').getBoundingClientRect();
+    return [Math.round(i.bottom), Math.round(b.bottom)];
+  });
+  eq(al[0], al[1], "Add profile on the line of the name field");
+  // The mouse over a bar in edit mode: the time there, in 5-minute steps, in a bubble.
+  const bar = await p.evaluateHandle(() => card.shadowRoot.querySelector(".profile.edit:not(.closed) .sbar"));
+  await bar.scrollIntoViewIfNeeded();
+  const r = await bar.boundingBox();
+  await p.mouse.move(r.x + r.width * (8.93 / 24), r.y + r.height / 2); await p.waitForTimeout(100);
+  const t = await p.evaluate(() => {
+    const m = card.shadowRoot.querySelector(".shover");
+    return m ? [m.dataset.t, getComputedStyle(m, "::after").content] : null;
+  });
+  eq(t, ["08:55", '"08:55"'], "the time under the mouse");
 });
 
 test("level fields fit their value next to the arrows", async (p) => {

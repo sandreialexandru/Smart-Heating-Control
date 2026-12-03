@@ -43,6 +43,8 @@ export const STYLE = `
   .row { display: flex; gap: 10px; align-items: center; }
   .row.wrap { flex-wrap: wrap; }
   .row.end { justify-content: flex-end; }
+  /* A field with its label above and a button beside it: on the line of the field. */
+  .row.bottom { align-items: flex-end; }
   .controls { align-items: flex-end; }
   .controls .toggle { min-height: 36px; }
   .hint { margin: 0; font-size: 0.85em; color: var(--ac-muted); line-height: 1.45; }
@@ -75,6 +77,8 @@ export const STYLE = `
   /* buttons */
   .btn { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.9em; font-weight: 500;
     padding: 7px 14px; border-radius: 10px; border: 1px solid var(--ac-line); background: var(--card-background-color);
+    /* One height with or without an icon. */
+    min-height: 36px; box-sizing: border-box;
     color: var(--primary-text-color); cursor: pointer; transition: background .15s, border-color .15s; }
   .btn:hover { background: var(--ac-surface-2); }
   /* A button waiting for the answer of its service. */
@@ -425,6 +429,12 @@ export const STYLE = `
   }
   /* schedule bars */
   .sbar { position: relative; height: 26px; border-radius: 8px; background: var(--ac-surface-2); overflow: visible; touch-action: none; }
+  /* The time under the mouse (5-minute steps): a thin line across the bar and the time above it. */
+  .shover { position: absolute; top: -2px; bottom: -2px; width: 0; border-left: 1.5px solid var(--primary-text-color); pointer-events: none; z-index: 3; }
+  /* The time under the mouse (5-minute steps), in a bubble above the bar, readable over any level. */
+  .shover::after { content: attr(data-t); position: absolute; bottom: calc(100% + 4px); left: 0; transform: translateX(-50%);
+    padding: 2px 6px; border-radius: 6px; background: var(--ac-opaque, var(--card-background-color)); border: 1px solid var(--ac-line);
+    font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--primary-text-color); white-space: nowrap; }
   .sbar.ro { height: 10px; border-radius: 5px; overflow: hidden; }
   .sseg { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--c) 70%, transparent);
     display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -450,6 +460,8 @@ export const STYLE = `
   /* About when the optimal start begins before a warmer level. */
   .pmark { position: absolute; top: 0; bottom: 0; z-index: 1; pointer-events: auto;
     background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 75%, transparent) 0 4px, transparent 4px 8px); }
+  /* The optimal stop: stripes the other way, in the colour of the cooler level. */
+  .pmark.stop { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--c) 75%, transparent) 0 4px, transparent 4px 8px); }
   .pmark span { position: absolute; bottom: calc(100% + 2px); left: 0; font-size: 0.66em; color: var(--ac-hot); white-space: nowrap;
     font-variant-numeric: tabular-nums; }
   /* What a tapped part offers. */
@@ -638,7 +650,8 @@ export const STYLE = `
   .tbar i { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--c) 85%, transparent); }
   .tbar i:first-child { border-radius: 7px 0 0 7px; }
   .tbar i:last-of-type { border-radius: 0 7px 7px 0; }
-  .tbar b { position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--primary-text-color);
+  .tbar .pmark { z-index: 1; }
+  .tbar b { z-index: 2; position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--primary-text-color);
     box-shadow: 0 0 0 2px var(--ac-opaque, var(--card-background-color)); }
   .tticks { display: flex; justify-content: space-between; font-size: 0.68em; color: var(--ac-muted); }
   .sbtns { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 8px; }

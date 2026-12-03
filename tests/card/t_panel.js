@@ -133,6 +133,21 @@ test("a level of the level row opens For a while with it marked; set only by a t
   await p.evaluate(() => { localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
 });
 
+test("a level marked from the level row: its temperature in the field, Set sets the level; a typed number takes over", async (p) => {
+  await openPanel(p, { rooms: ROOMS });
+  await clickIn(p, '.pmain button.prw-level[data-preset="eco"]'); await p.waitForTimeout(150);
+  eq(await inPanel(p, (sr) => sr.querySelector('.pmain input[data-quick="temp"]').value), "18", "Eco's temperature in the field");
+  await inPanel(p, (sr) => { const h = sr.querySelector('.pmain input[data-quick="hours"]'); h.value = "2"; h.dispatchEvent(new Event("input", { bubbles: true })); });
+  await clickIn(p, '.pmain [data-action="quick-temp"]'); await p.waitForTimeout(150);
+  eq(await p.evaluate(() => calls.service.at(-1)), { domain: "advanced_climate", service: "set_override", data: { room: "r1", preset: "eco", duration_hours: 2 } }, "Set sets the level, with the hours");
+  await clickIn(p, '.pmain button.prw-level[data-preset="eco"]'); await p.waitForTimeout(150);
+  await inPanel(p, (sr) => { const t = sr.querySelector('.pmain input[data-quick="temp"]'); t.value = "19.5"; t.dispatchEvent(new Event("input", { bubbles: true })); });
+  eq(await inPanel(p, (sr) => sr.querySelectorAll(".pmain .preset.picked").length), 0, "the mark goes when a number is typed");
+  await clickIn(p, '.pmain [data-action="quick-temp"]'); await p.waitForTimeout(150);
+  eq(await p.evaluate(() => calls.service.at(-1)), { domain: "advanced_climate", service: "set_override", data: { room: "r1", temperature: 19.5 } }, "Set sets the number typed");
+  await p.evaluate(() => { localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
+});
+
 test("the chosen room glows in the accent, not a bar bent by the corners, and the list leaves room for the glow", async (p) => {
   await openPanel(p, { rooms: ROOMS });
   const r = await inPanel(p, (sr) => {

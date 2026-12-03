@@ -62,7 +62,7 @@
         target_kind: "preset", preset: r.preset || "home", temperature_unit: unit, target_temperature: T(r.target ?? 21),
         current_temperature: cur === null ? null : T(cur), offsets: r.offsets || [], presence: "home", window_open: !!r.window,
         override: r.override || null, profile: "workday", next_change: plan[1].at, next_preset: "sleep", plan,
-        optimal_start_max: r.optimalMax === undefined ? 180 : r.optimalMax, schedule: sched, profile_days: r.profileDays || { workday: { days: "workday", enabled: true }, weekend: { days: "weekend", enabled: true } }, schedule_error: null, schedule_editable: r.scheduleEditable ?? true,
+        optimal_start_max: r.optimalMax === undefined ? 180 : r.optimalMax, optimal_stop_max: r.optimalStop ?? null, schedule: sched, profile_days: r.profileDays || { workday: { days: "workday", enabled: true }, weekend: { days: "weekend", enabled: true } }, schedule_error: null, schedule_editable: r.scheduleEditable ?? true,
         presets: ["home", "eco", "away", "sleep", "comfort", "activity"], preset_names: {},
         levels: { home: T(21), eco: T(18), away: T(16), sleep: T(18.5), comfort: T(22), activity: T(19) },
         min_temperature: T(7), max_temperature: T(25), climate_entities: r.climates || [], device_preset: null, trv_boost: null,
@@ -84,7 +84,7 @@
         loss_per_hour: 0.05, constant_loss: false, inertia_minutes: r.tau ?? 30, ...(r.tauOff ? { inertia_fade_minutes: r.tauOff } : {}), heat_reaching_now: 0.3, error_per_hour: learned ? D(0.12) : null,
         minutes_per_degree: {}, hours_heating: learned ? 4 : 1.5, hours_idle: learned ? 4 : 0.5, hours_needed: 4,
         model: learned ? { band: r.band ?? null, inertia_control: !!r.inertia, tau: r.tau ?? 30, ...(r.tauOff ? { tau_off: r.tauOff } : {}), h: 2, c: r.curve ?? 0.05, k: 0.05, s: r.sunGain ?? 0, q: 0.3, constant_loss: false, outdoor_mean: 5 } : null });
-      st(e.cooling_rate, learned ? D(0.75) : "unknown", { unit_of_measurement: `${unit}/h`, learned, loss_per_hour: 0.05, inertia_minutes: 30 });
+      st(e.cooling_rate, learned ? D(0.75) : "unknown", { unit_of_measurement: `${unit}/h`, learned, loss_per_hour: 0.05, inertia_minutes: 30, optimal_stop_tolerance: 0.5 });
       st(e.heating_runtime, 1.2, { unit_of_measurement: "h" });
       st(e.heat_demand, (r.demand ?? true) ? "on" : "off", { heating: r.heating ?? true });
       st(e.window_open, r.window ? "on" : "off"); st(e.manual_override, r.override ? "on" : "off");

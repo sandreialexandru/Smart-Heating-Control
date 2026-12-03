@@ -48,7 +48,14 @@ o deschide pe aceea). Pe bara deschisă:
   un nivel la următorul, la temperatura de afară de acum, cel mult cea mai lungă
   pornire anticipată a camerei. E o estimare (ziua respectivă poate fi mai rece
   sau mai caldă) și apare după ce camera a învățat și cât timp pornirea
-  anticipată e activă.
+  anticipată e activă;
+- înaintea unei schimbări spre un nivel mai rece, o bandă hașurată invers arată
+  pe la cât coboară oprirea anticipată: cât stă camera, fără căldură, în
+  toleranța nivelului pe care îl lasă, cel mult cea mai lungă oprire anticipată.
+  Apare după ce camera a învățat și cât timp oprirea anticipată e activă;
+- mouse-ul peste o bară în editare arată ora de sub el, în pași de 5 minute.
+
+Ambele benzi apar și pe bara zilei de azi a camerei.
 
 Lista de sub bară rămâne, pentru ore exacte și tastatură, iar un profil se poate
 copia peste altul ([capitolul 10](10-card.ro.md)).

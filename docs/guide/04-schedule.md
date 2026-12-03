@@ -47,7 +47,14 @@ that one). On the open bar:
   optimal start begins (*~05:20*): the learned model of the room, from one level
   to the next, at the outdoor temperature of now, at most the longest optimal
   start of the room. It is an estimate (the day itself may be colder or warmer),
-  shown once the room has learned and while the optimal start is on.
+  shown once the room has learned and while the optimal start is on;
+- before a change to a cooler level, a band striped the other way shows about
+  when the optimal stop lowers early: how long the room, without heat, stays
+  within the tolerance of the level it leaves, at most the longest optimal stop.
+  Shown once the room has learned and while the optimal stop is on;
+- the mouse over a bar being edited shows the time under it, in 5-minute steps.
+
+Both bands are on the today bar of the room too.
 
 The list under the bar stays, for exact times and the keyboard, and a profile can
 be copied over another (see [chapter 10](10-card.md)).

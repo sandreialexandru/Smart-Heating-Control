@@ -86,6 +86,7 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 | `temperature_trend` | 1 cât camera se încălzește, −1 cât se răcește, 0 cât e stabilă sau nu se știe încă: cel puțin 0,2 °C pe oră în ultimele 30 de minute |
 | `next_estimate` | Următoarea pornire / oprire anticipată: `kind`, `at`, `preset`, `minutes`, `starts_at`, `started_at`, `outdoor`, `outdoor_source`, `learned`, `sent_as`, `temperature` |
 | `optimal_start_max` | Cea mai lungă pornire anticipată a camerei, în minute; gol când pornirea anticipată e oprită |
+| `optimal_stop_max` | Cea mai lungă oprire anticipată a camerei, în minute; gol când oprirea anticipată e oprită |
 | `stop_forecast` | Temperatura estimată la schimbare, în timpul unei opriri anticipate |
 | `humidity` | Cu senzor de umiditate: umiditatea camerei (%) |
 | `surface_humidity` | Cu senzor de umiditate și temperatură de afară: umiditatea la peretele cel mai rece (%), pentru alerta de risc de mucegai ([capitolul 9](09-ferestre-manual-siguranta.ro.md)) |

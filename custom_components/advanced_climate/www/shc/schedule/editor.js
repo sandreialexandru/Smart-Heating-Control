@@ -151,7 +151,7 @@ export const ScheduleMixin = (Base) =>
             return gap ? `<p class="hint warn">${esc(this._t("gap_warning").replace("{days}", gap))}</p>` : "";
           })()}
           ${blocks}
-          <div class="row wrap">
+          <div class="row wrap bottom">
             <label class="textfield"><span>${this._t("profile_name")}</span>
               <input type="text" class="newprofile" placeholder="home_office"></label>
             ${this._btn(this._t("add_profile"), `data-action="add-profile"`, { icon: "plus" })}
@@ -275,42 +275,63 @@ export const ScheduleMixin = (Base) =>
     }
 
     /**
-     * Where the optimal start begins before each change to a warmer level: the
-     * learned model of the room heating from cold radiators, from one level to the
-     * next, at the outdoor temperature of now (an estimate: the day of the change
-     * may be colder or warmer), at most the longest optimal start of the room.
-     * Nothing when the optimal start is off or the room has not learned yet.
+     * About when the optimal start begins before each change to a warmer level,
+     * and the optimal stop before each change to a cooler one: the learned model
+     * of the room, from one level to the next, at the outdoor temperature of now
+     * (an estimate: the day of the change may be colder or warmer), at most the
+     * longest optimal start / stop of the room. The start heats from cold
+     * radiators up to the warmer level; the stop lets the room cool without heat
+     * while it stays in the comfort of the level it leaves (its tolerance).
+     * Nothing when they are off or the room has not learned yet. ``key`` places a
+     * time of day on the bar (the today bar starts at the day start of the house).
      */
-    _preheatMarks(a, sorted, labelled) {
-      const max = num(a.optimal_start_max);
+    _preheatMarks(a, sorted, labelled, key = (m) => m) {
+      const startMax = num(a.optimal_start_max);
+      const stopMax = num(a.optimal_stop_max);
       const heat = this._state(a.entities?.heating_rate);
       const model = roomModel(heat?.attributes?.learned ? heat.attributes.model : null);
-      if (max === null || !model || sorted.length < 2) return "";
+      if ((startMax === null && stopMax === null) || !model || sorted.length < 2) return "";
       const F = String(a.temperature_unit || "°C").endsWith("F");
       const toC = (v) => (v === null ? null : F ? (v - 32) / 1.8 : v);
       const latest = toC(num(this._state(a.house_entities?.outdoor_average)?.attributes?.latest));
       const out = model.constant ? null : latest ?? model.mean;
+      const tolerance = num(this._state(a.entities?.cooling_rate)?.attributes?.optimal_stop_tolerance);
+      const tol = tolerance === null ? null : F ? tolerance / 1.8 : tolerance;
       return sorted
         .map((slot, k) => {
           const before = sorted[(k - 1 + sorted.length) % sorted.length];
           const from = toC(num(a.levels?.[before.preset]));
           const to = toC(num(a.levels?.[slot.preset]));
-          if (from === null || to === null || to <= from) return "";
+          if (from === null || to === null || to === from) return "";
           let [t, q, minutes] = [from, 0, 0];
-          while (t < to && minutes < max) {
-            [t, q] = modelMinute(model, t, q, 1, out);
-            minutes++;
+          const stop = to < from;
+          if (stop) {
+            // Without heat, as long as the room stays in the comfort of the level it leaves.
+            if (stopMax === null || tol === null || tol <= 0) return "";
+            while (minutes < stopMax) {
+              [t, q] = modelMinute(model, t, q, 0, out);
+              if (t < from - tol) break;
+              minutes++;
+            }
+          } else {
+            if (startMax === null) return "";
+            while (t < to && minutes < startMax) {
+              [t, q] = modelMinute(model, t, q, 1, out);
+              minutes++;
+            }
           }
+          if (minutes < 1) return "";
           const at = (((slot.m - minutes) % 1440) + 1440) % 1440;
-          const tip = esc(this._t("preheat_mark").replace("{time}", hhmm(at)));
+          const tip = esc(this._t(stop ? "prestop_mark" : "preheat_mark").replace("{time}", hhmm(at)));
           const color = PRESET_COLORS[slot.preset] || "var(--ac-hot)";
-          // The time it warms up, striped in the colour of the level it warms up to
-          // (in two pieces when it starts the day before).
-          const band = (from, to, label) =>
-            `<div class="pmark" style="left:${(from / 1440) * 100}%;width:${((to - from) / 1440) * 100}%;--c:${color}" title="${tip}">${
+          // Striped in the colour of the level it goes to (in two pieces across the start of the bar).
+          const band = (s, e, label) =>
+            `<div class="pmark ${stop ? "stop" : ""}" style="left:${(s / 1440) * 100}%;width:${((e - s) / 1440) * 100}%;--c:${color}" title="${tip}">${
               label && labelled ? `<span>~${hhmm(at)}</span>` : ""
             }</div>`;
-          return at <= slot.m ? band(at, slot.m, true) : band(at, 1440, true) + band(0, slot.m, false);
+          const s = key(at);
+          const e = key(slot.m) || 1440;
+          return s <= e ? band(s, e, true) : band(s, 1440, true) + band(0, e, false);
         })
         .join("");
     }

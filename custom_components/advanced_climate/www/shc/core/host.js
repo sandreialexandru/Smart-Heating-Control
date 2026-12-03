@@ -13,6 +13,8 @@ export const HostMixin = (Base) =>
       this._error = {};
       this.shadowRoot.addEventListener("click", (ev) => this._onClick(ev));
       this.shadowRoot.addEventListener("change", (ev) => this._onChange(ev));
+      // Typing a temperature in For a while ends a level marked there.
+      this.shadowRoot.addEventListener("input", (ev) => this._quickTyped?.(ev));
       // Whether a mouse button or a finger is down (see _redrawAfterTyping).
       this._pressing = false;
       this.shadowRoot.addEventListener("pointerdown", () => (this._pressing = true), true);

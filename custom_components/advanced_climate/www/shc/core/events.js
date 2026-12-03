@@ -48,6 +48,26 @@ export const EventsMixin = (Base) =>
     }
 
     /** Pointer moved: chart pan / hover, or moving a schedule handle (5 minutes). */
+    /** A mouse over the bar of a profile: the time under it, in 5-minute steps (as a tap there counts it). */
+    _barHover(ev) {
+      const bar = ev.pointerType === "mouse" ? ev.target.closest?.(".sbar:not(.ro)") : null;
+      if (this._hoverBar && this._hoverBar !== bar) this._hoverBar.querySelector(".shover")?.remove();
+      this._hoverBar = bar;
+      if (!bar) return;
+      const rect = bar.getBoundingClientRect();
+      const f = Math.min(1, Math.max(0, (ev.clientX - rect.left) / rect.width));
+      const minute = Math.min(1435, Math.round((f * 1440) / 5) * 5);
+      let mark = bar.querySelector(".shover");
+      if (!mark) {
+        mark = document.createElement("span");
+        mark.className = "shover";
+        mark.setAttribute("aria-hidden", "true");
+        bar.appendChild(mark);
+      }
+      mark.style.left = `${(minute / 1440) * 100}%`;
+      mark.dataset.t = hhmm(minute);
+    }
+
     _pointerMove(ev) {
       if (this._navPointerMove(ev)) return;
       if (!this._drag) {
@@ -58,6 +78,7 @@ export const EventsMixin = (Base) =>
         }
         const chart = ev.target.closest?.(".hchart") || this._pan?.card?.querySelector(".hchart");
         if (chart) this._chartHover({ type: ev.type, clientX: ev.clientX, target: chart });
+        else this._barHover(ev);
         return;
       }
       const { profile, index, bar } = this._drag;
@@ -349,6 +370,12 @@ export const EventsMixin = (Base) =>
           }
           case "quick-temp": {
             const { temp, data } = this._quickValues(room);
+            // A level marked from the level row (its temperature in the field, not changed): that level.
+            if (this._quickPick?.room === room) {
+              await this._call("advanced_climate", "set_override", { room, preset: this._quickPick.preset, ...data });
+              this._quickDone(room);
+              return;
+            }
             if (temp !== null) {
               await this._call("advanced_climate", "set_override", { room, temperature: temp, ...data });
               this._quickDone(room);

@@ -212,6 +212,12 @@ async def test_decision_longest_optimal_start(
     room.config["optimal_start_max_minutes"] = 90
     attrs = _entity(hass, "sensor.bedroom_decision").extra_state_attributes
     assert attrs["optimal_start_max"] == 90.0
+    # The longest optimal stop the same way (the card marks the early stop).
+    assert attrs["optimal_stop_max"] is None
+    room.config["optimal_stop"] = True
+    room.config["optimal_stop_minutes"] = 45
+    attrs = _entity(hass, "sensor.bedroom_decision").extra_state_attributes
+    assert attrs["optimal_stop_max"] == 45.0
     await _unload(hass, entry)
 
 

@@ -9,6 +9,11 @@ GitHub releases.
 
 ### New
 
+- ⏬ **The optimal stop on the schedule, and both on the today bar**: before a
+  cooler level, a band striped the other way shows about when the optimal stop
+  lowers early (from the learned model and the tolerance); the today bar of a
+  room shows the optimal start and stop too. New attribute `optimal_stop_max`
+  on the *Decision* sensor.
 - 🗓️ **Editing the schedule on the bar**: a tap on the bar of a profile opens it
   (the other profiles stay as bars); a tap on a part of the open bar changes its
   level (each with its temperature), adds a change where it was tapped (5-minute
@@ -37,6 +42,10 @@ GitHub releases.
 
 ### Changed
 
+- 🕘 **The time under the mouse while editing a schedule**, in a bubble above
+  the bar, in 5-minute steps.
+- 🧩 **Buttons of one height** with or without an icon, and *Add profile* on
+  the line of the name field (#71).
 - 📋 **Tested with**: pilot wire radiators through an ESPHome thermostat, by
   Alindil (#63).
 - 👆 **Levels in the panel open Set for a while**: a tap on a level under the
@@ -76,6 +85,8 @@ GitHub releases.
 
 ### Fixed
 
+- 🎯 **A level marked from the panel's level row**: the field shows its
+  temperature and *Set* sets that level; a number typed takes over (#71).
 - ✨ **The chosen room in the panel**: its bar on the left bent with the rounded
   corners and looked broken; now a soft glow in the accent colour (#73).
 - 🔢 **Level temperatures cut in Firefox**: the level fields are wider, so the

@@ -43,19 +43,21 @@ o deschide pe aceea). Pe bara deschisă:
   minute, cu nivelul acelei bucăți) și **Șterge schimbarea de la …**;
 - orele de început se trag, în pași de 5 minute;
 - fiecare bucată arată nivelul și, când e loc, temperatura;
-- înaintea unei schimbări spre un nivel mai cald, o bandă hașurată arată pe la
+- înaintea unei schimbări spre un nivel mai cald, o bandă arată pe la
   cât începe pornirea anticipată (*~05:20*): modelul învățat al camerei, de la
   un nivel la următorul, la temperatura de afară de acum, cel mult cea mai lungă
   pornire anticipată a camerei. E o estimare (ziua respectivă poate fi mai rece
   sau mai caldă) și apare după ce camera a învățat și cât timp pornirea
   anticipată e activă;
-- înaintea unei schimbări spre un nivel mai rece, o bandă hașurată invers arată
+- înaintea unei schimbări spre un nivel mai rece, o altă bandă arată
   pe la cât coboară oprirea anticipată: cât stă camera, fără căldură, în
   toleranța nivelului pe care îl lasă, cel mult cea mai lungă oprire anticipată.
   Apare după ce camera a învățat și cât timp oprirea anticipată e activă;
 - mouse-ul peste o bară în editare arată ora de sub el, în pași de 5 minute.
 
-Ambele benzi apar și pe bara zilei de azi a camerei.
+Fiecare bandă trece în culoare de la un nivel la următorul, cum se încălzește
+sau se răcește camera, cu dungi albe deasupra (înclinate într-o parte la
+pornire, în cealaltă la oprire). Ambele apar și pe bara zilei de azi a camerei.
 
 Lista de sub bară rămâne, pentru ore exacte și tastatură, iar un profil se poate
 copia peste altul ([capitolul 10](10-card.ro.md)).

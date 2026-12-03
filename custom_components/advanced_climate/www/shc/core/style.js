@@ -457,11 +457,12 @@ export const STYLE = `
   .sbar.pick:focus-visible { outline: 2px solid var(--ac-accent); outline-offset: 2px; }
   .sseg[data-action] { cursor: pointer; }
   .profile.edit.closed .sbar { height: 22px; }
-  /* About when the optimal start begins before a warmer level. */
-  .pmark { position: absolute; top: 0; bottom: 0; z-index: 1; pointer-events: auto;
-    background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 75%, transparent) 0 4px, transparent 4px 8px); }
-  /* The optimal stop: stripes the other way, in the colour of the cooler level. */
-  .pmark.stop { background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--c) 75%, transparent) 0 4px, transparent 4px 8px); }
+  /* About when the optimal start / stop begins: the colour going over from one level to the next
+     (opaque, as the parts of the bar: --a), white stripes over it; the other way for the stop. */
+  .pmark { --a: 70%; --ang: 135deg; --sp: 7px; position: absolute; top: 0; bottom: 0; z-index: 1; pointer-events: auto;
+    background: repeating-linear-gradient(var(--ang), rgba(255, 255, 255, 0.42) 0 2px, transparent 2px var(--sp)),
+      linear-gradient(to right, var(--g1), var(--g2)), var(--ac-surface-2); }
+  .pmark.stop { --ang: 45deg; }
   .pmark span { position: absolute; bottom: calc(100% + 2px); left: 0; font-size: 0.66em; color: var(--ac-hot); white-space: nowrap;
     font-variant-numeric: tabular-nums; }
   /* What a tapped part offers. */
@@ -650,7 +651,7 @@ export const STYLE = `
   .tbar i { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--c) 85%, transparent); }
   .tbar i:first-child { border-radius: 7px 0 0 7px; }
   .tbar i:last-of-type { border-radius: 0 7px 7px 0; }
-  .tbar .pmark { z-index: 1; }
+  .tbar .pmark { z-index: 1; --a: 85%; --sp: 9px; }
   .tbar b { z-index: 2; position: absolute; top: -3px; bottom: -3px; width: 3px; margin-left: -1.5px; border-radius: 2px; background: var(--primary-text-color);
     box-shadow: 0 0 0 2px var(--ac-opaque, var(--card-background-color)); }
   .tticks { display: flex; justify-content: space-between; font-size: 0.68em; color: var(--ac-muted); }

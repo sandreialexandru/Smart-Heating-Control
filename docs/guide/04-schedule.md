@@ -43,18 +43,20 @@ that one). On the open bar:
   level of that part) and **Remove the change at …**;
 - the start times are dragged, in 5-minute steps;
 - each part shows its level and, when there is room, its temperature;
-- before a change to a warmer level, a striped band shows about when the
+- before a change to a warmer level, a band shows about when the
   optimal start begins (*~05:20*): the learned model of the room, from one level
   to the next, at the outdoor temperature of now, at most the longest optimal
   start of the room. It is an estimate (the day itself may be colder or warmer),
   shown once the room has learned and while the optimal start is on;
-- before a change to a cooler level, a band striped the other way shows about
+- before a change to a cooler level, another band shows about
   when the optimal stop lowers early: how long the room, without heat, stays
   within the tolerance of the level it leaves, at most the longest optimal stop.
   Shown once the room has learned and while the optimal stop is on;
 - the mouse over a bar being edited shows the time under it, in 5-minute steps.
 
-Both bands are on the today bar of the room too.
+Each band goes over in colour from one level to the next, as the room warms or
+cools, with white stripes over it (slanted one way for the start, the other way
+for the stop). Both are on the today bar of the room too.
 
 The list under the bar stays, for exact times and the keyboard, and a profile can
 be copied over another (see [chapter 10](10-card.md)).

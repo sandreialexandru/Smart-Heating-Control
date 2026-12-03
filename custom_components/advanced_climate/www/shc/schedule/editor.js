@@ -323,15 +323,21 @@ export const ScheduleMixin = (Base) =>
           if (minutes < 1) return "";
           const at = (((slot.m - minutes) % 1440) + 1440) % 1440;
           const tip = esc(this._t(stop ? "prestop_mark" : "preheat_mark").replace("{time}", hhmm(at)));
-          const color = PRESET_COLORS[slot.preset] || "var(--ac-hot)";
-          // Striped in the colour of the level it goes to (in two pieces across the start of the bar).
-          const band = (s, e, label) =>
-            `<div class="pmark ${stop ? "stop" : ""}" style="left:${(s / 1440) * 100}%;width:${((e - s) / 1440) * 100}%;--c:${color}" title="${tip}">${
-              label && labelled ? `<span>~${hhmm(at)}</span>` : ""
-            }</div>`;
+          // The colour goes over from the level it leaves to the one it goes to (the
+          // room warms or cools on the way), white stripes over it mark the estimate;
+          // in two pieces across the start of the bar, the colour going on from one to the other.
+          const c1 = PRESET_COLORS[before.preset] || "var(--ac-hot)";
+          const c2 = PRESET_COLORS[slot.preset] || "var(--ac-hot)";
+          const mix = (f) => `color-mix(in srgb, color-mix(in srgb, ${c2} ${Math.round(f * 100)}%, ${c1}) var(--a), transparent)`;
+          const band = (s, e, f0, f1, label) =>
+            `<div class="pmark ${stop ? "stop" : ""}" style="left:${(s / 1440) * 100}%;width:${((e - s) / 1440) * 100}%;--g1:${mix(
+              f0
+            )};--g2:${mix(f1)}" title="${tip}">${label && labelled ? `<span>~${hhmm(at)}</span>` : ""}</div>`;
           const s = key(at);
           const e = key(slot.m) || 1440;
-          return s <= e ? band(s, e, true) : band(s, 1440, true) + band(0, e, false);
+          if (s <= e) return band(s, e, 0, 1, true);
+          const f = (1440 - s) / minutes;
+          return band(s, 1440, 0, f, true) + band(0, e, f, 1, false);
         })
         .join("");
     }

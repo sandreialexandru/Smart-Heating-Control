@@ -12,7 +12,9 @@ GitHub releases.
 - ⏬ **The optimal stop on the schedule, and both on the today bar**: before a
   cooler level, a band striped the other way shows about when the optimal stop
   lowers early (from the learned model and the tolerance); the today bar of a
-  room shows the optimal start and stop too. New attribute `optimal_stop_max`
+  room shows the optimal start and stop too. The bands go over in colour from
+  one level to the next (the room warms or cools on the way), with white
+  stripes over them. New attribute `optimal_stop_max`
   on the *Decision* sensor.
 - 🗓️ **Editing the schedule on the bar**: a tap on the bar of a profile opens it
   (the other profiles stay as bars); a tap on a part of the open bar changes its

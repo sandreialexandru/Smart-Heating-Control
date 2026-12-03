@@ -19,9 +19,9 @@ Teplo, když přijdete domů, chladněji, když nikdo doma není, žádné topen
 otevřeného okna a žádná pravidla k psaní. Funguje s tím, co už máte:
 Generic Thermostat, termostatické hlavice, chytré termostaty nebo obyčejné relé.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Karta při používání · smyšlené osoby a data" width="440"></a></p>
+<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Ukázka karty v provozu · smyšlené osoby a data" width="440"></a></p>
 
-<p align="center"><sub>Karta při používání · smyšlené osoby a data · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">video ve vyšší kvalitě</a></sub></p>
+<p align="center"><sub>Ukázka karty v provozu · smyšlené osoby a data · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">video ve vyšší kvalitě</a></sub></p>
 
 ## Co dělá
 
@@ -31,11 +31,11 @@ jste jen poblíž, přejde na *away*, když jsou všichni daleko, a s integrací
 Proximity (doporučeno, se směrem) nebo čidlem doby cesty začne znovu topit,
 když je někdo na cestě domů.
 
-**Každou místnost se naučí sám.** Každá místnost se naučí, jak rychle se
+**Sám se naučí každou místnost.** Každá místnost se naučí, jak rychle se
 ohřívá, jak chladne, jak pomalu reagují její radiátory nebo podlahové topení,
 jak kotel s ekvitermní křivkou dává v mrazu víc a s entitou počasí i to, jak
 moc ji ohřívá slunce. Pak začne topit přesně tak brzy, aby bylo teplo včas, a
-skončí dřív, když místnost teplo stejně udrží. Nic se nenastavuje: místnost
+skončí dřív, když si místnost teplotu i tak udrží. Nic se nenastavuje: místnost
 potřebuje zhruba den, 4 hodiny s topením a 4 bez něj.
 
 **Rozvrhy podle vašeho týdne.** Profily pro pracovní dny, víkendy, jednotlivé
@@ -43,12 +43,12 @@ dny nebo svátky (z integrace Workday), kalendář, který vybere profil dne, ne
 existující pomocník rozvrhu. Upravují se v kartě tažením časů.
 
 **Otevřená okna a ruční změny pod kontrolou.** Okenní čidlo nebo náhlý pokles
-teploty sníží topení; sousední místnosti se mohou přidat. Když otočíte
+teploty sníží topení; reagovat mohou i sousední místnosti. Když otočíte
 termostatem ručně, změna platí tak dlouho, jak jste zvolili, pak se vrátí
 rozvrh.
 
 **Sleduje počasí.** Vypne topení, když je venku teplo (i podle předpovědi),
-drží topnou sezónu, přidá teplo ve velkém mrazu a ubere slunné místnosti.
+drží topnou sezónu, přidá teplo ve velkém mrazu a ubere ve slunné místnosti.
 
 **Energie.** Kotel spustí jen tehdy, když ho některá místnost potřebuje, řídí
 se dynamickou cenou elektřiny nebo přebytkem z fotovoltaiky, přepne na druhý
@@ -60,8 +60,8 @@ kontroluje a znovu odešle, pokud nedorazil; upozorní na otevřená okna,
 nedostupná zařízení, slabé baterie a **riziko plísně** u nejchladnější stěny a
 jednou týdně protočí ventily.
 
-**Vysvětluje se.** Každá místnost má čidlo *Rozhodnutí* s pravidlem, které
-vyhrálo, a jeho důvodem, událost při každé změně a diagnostiku s posledními
+**Vysvětluje se.** Každá místnost má čidlo *Rozhodnutí* s pravidlem,
+které rozhodlo, a jeho důvodem, událost při každé změně a diagnostiku s posledními
 100 rozhodnutími.
 
 **Hodí se k vašemu domu.** Generic Thermostat (jen vybírá předvolbu; váš
@@ -81,7 +81,7 @@ ovládacího panelu.
     <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png" alt="Co se místnost naučila" width="360"><br><sub>Co se místnost naučila</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png" alt="7 dní historie a příštích 12 hodin s teplotou, kterou místnost očekává" width="720"><br><sub>7 dní historie a příštích 12 hodin s teplotou, kterou místnost očekává</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png" alt="7 dní historie a příštích 12 hodin s očekávanou teplotou místnosti" width="720"><br><sub>7 dní historie a příštích 12 hodin s očekávanou teplotou místnosti</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png" alt="Úroveň nebo teplota na nějakou dobu" width="360"><br><sub>Úroveň nebo teplota na nějakou dobu</sub></td>
@@ -139,8 +139,8 @@ nenastavuje; podrobnosti jsou v [průvodci](docs/guide/13-panel.md)
 1. **Instalace** z **Marketplace** (**Nastavení → Marketplace**, Home
    Assistant 2026.11 nebo novější): vyhledejte **Smart Heating Control** a
    nainstalujte ho, nebo ho otevřete tlačítkem výše; pokud o to Home Assistant
-   požádá, restartujte ho. Před verzí 2026.11 totéž v HACS a pak restart. Bez
-   obojího: zkopírujte složku `custom_components/advanced_climate` do
+   požádá, restartujte ho. Před verzí 2026.11 totéž v HACS a pak restart. Bez Marketplace
+   i HACS: zkopírujte složku `custom_components/advanced_climate` do
    `config/custom_components` a restartujte.
 2. **Přidejte dům**: **Nastavení → Zařízení a služby → Přidat integraci →
    Smart Heating Control**, nebo tímto tlačítkem:
@@ -154,13 +154,13 @@ nenastavuje; podrobnosti jsou v [průvodci](docs/guide/13-panel.md)
 
 Vyžaduje Home Assistant **2026.6.0** nebo novější.
 
-<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png" alt="Konfigurátor: každá volba vysvětlena, co mění, s příkladem" width="420" align="right"></a>
+<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png" alt="Konfigurátor: u každé volby vysvětlení, co mění, a příklad" width="420" align="right"></a>
 
 **Nevíte, co zvolit?**
 [Interaktivní konfigurátor](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html) (anglicky
 nebo rumunsky) začne tím, čím topíte, vyplní odpovědi, které k tomu patří,
-provede vás každým formulářem, vysvětlí každou volbu, co mění, s příkladem, a
-nakonec shrne, co nastavit a jaké problémy našel (například zařízení ve dvou
+provede vás každým formulářem, u každé volby vysvětlí, co mění, a ukáže příklad.
+Nakonec shrne, co nastavit a jaké problémy našel (například zařízení ve dvou
 rolích). Stáhněte si soubor a otevřete ho v prohlížeči.
 
 <br clear="right">
@@ -172,7 +172,7 @@ Dokumentace je v angličtině a rumunštině.
 | Dokument | O čem je |
 |---|---|
 | [Průvodce](docs/guide/README.md) | Krok za krokem, jednoduše: každé nastavení, každý typ vytápění, příklady |
-| [Vyzkoušeno s](docs/tested-with.md) | Zařízení potvrzená uživateli |
+| [Ověřená zařízení](docs/tested-with.md) | Zařízení potvrzená uživateli |
 | [Jak se integrace učí](docs/learning.md) | Model místnosti s propočítanými příklady a simulacemi |
 | [Reference](docs/reference.md) | Každé pravidlo, čidlo, atribut, služba a nastavení karty, s technickými podrobnostmi |
 | [Specifikace](docs/SPEC.md) | Úplná specifikace |
@@ -192,7 +192,7 @@ nizozemština, francouzština, italština, španělština, švédština, dánšt
 ruština, maďarština a čeština. Dokumentace: angličtina a rumunština.
 
 České texty jsou nové, od Zdobra. Zní něco divně, nebo byste to řekli jinak?
-Pomozte [v tomto issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
+Napište to [do tohoto issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
 
 ## Podpora
 

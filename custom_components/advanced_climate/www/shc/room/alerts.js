@@ -26,7 +26,6 @@ export const AlertsMixin = (Base) =>
       return text.replace(/\{(\w+)\}/g, (m, k) => (values[k] !== undefined ? String(values[k]) : m));
     }
 
-    /** The alert icon of a room (folded and open); its title lists the alerts, the Details say more. */
     /** A drop while the mold risk alert of the room is active (it shows and ends with the alert). */
     _moldIcon(a, cls) {
       const al = (a.alerts || []).find((x) => x.code === "mold_risk");
@@ -37,12 +36,14 @@ export const AlertsMixin = (Base) =>
       )}</span>`;
     }
 
+    /** The alert icon of a room (folded and open); its title lists the alerts, the Details say more. */
     _alertIcon(a, small = false) {
-      const alerts = a.alerts || [];
+      // The mold risk has its own drop next to it: not shown a second time here.
+      const alerts = (a.alerts || []).filter((al) => al.code !== "mold_risk");
       if (!alerts.length) return "";
       const text = alerts.map((al) => this._alertText(al)).join("\n");
       // Red when something does not work, amber for warnings (as the outline of the room).
-      const warn = this._alertLevel(a) === "al-warn" ? "warn" : "";
+      const warn = this._alertLevel({ alerts }) === "al-warn" ? "warn" : "";
       return `<span class="alerticon ${warn} ${small ? "sm" : ""}" title="${esc(text)}" role="img" aria-label="${esc(
         `${this._t("alerts")}: ${text}`
       )}">${this._icon("alert-outline")}</span>`;

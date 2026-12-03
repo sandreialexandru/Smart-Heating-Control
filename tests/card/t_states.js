@@ -28,6 +28,19 @@ test("compact mode renders all rooms with icons", async (p) => {
   ok((await text(p)).includes("Kid"), "Kid tile");
 });
 
+test("the mold alert alone shows only its drop, not the general alert icon too", async (p) => {
+  const mold = { code: "mold_risk", params: { surface: 84, humidity: 62 }, room: "r1", message: "m" };
+  const both = [{ ...ROOMS[0], alerts: [mold, { code: "sensor_unavailable", params: {}, room: "r1", message: "s" }] }];
+  for (const config of [{ collapsed: true }, { compact: true }, {}]) {
+    await mount(p, config, { rooms: [ROOMS[0]] });
+    eq(await count(p, ".alerticon"), 0, `mold only ${JSON.stringify(config)}`);
+    await mount(p, config, { rooms: both });
+    eq(await count(p, ".alerticon"), 1, `mold and another ${JSON.stringify(config)}`);
+    const title = await p.evaluate(() => card.shadowRoot.querySelector(".alerticon").title);
+    ok(!/mold/i.test(title), `the general icon leaves the mold alert to the drop: ${title}`);
+  }
+});
+
 test("show_timeline false hides the chart button", async (p) => {
   await mount(p, { show_timeline: false }, { rooms: ROOMS });
   eq(await count(p, '[data-key^="chart-"]'), 0, "chart buttons");

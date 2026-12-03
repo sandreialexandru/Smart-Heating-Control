@@ -69,6 +69,9 @@ GitHub releases.
 
 ### Fixed
 
+- 💧 **The mold risk shown once**: a room with the mold risk alert showed both
+  the alert triangle and the drop; the triangle now shows only the other alerts
+  (#69).
 - 🌡️ **The learned mean outdoor temperature** (used while the outdoor sensor is
   unknown) forgot older values per evaluation instead of per time: with
   frequent evaluations it was the mean of a few hours, not of a week.

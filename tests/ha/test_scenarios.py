@@ -157,6 +157,8 @@ async def test_scenario_flow(hass: HomeAssistant, freezer: FrozenDateTimeFactory
         (entry.entry_id, SUBENTRY_SCENARIO), context={"source": SOURCE_USER}
     )
     assert result["step_id"] == "rooms"
+    # The rooms say Next, the profiles Submit (#76).
+    assert result["last_step"] is False
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {"name": " ", "rooms": []}
     )
@@ -166,6 +168,7 @@ async def test_scenario_flow(hass: HomeAssistant, freezer: FrozenDateTimeFactory
     )
     assert result["step_id"] == "profiles"
     assert {str(k) for k in result["data_schema"].schema} == {"Bedroom", "Office"}
+    assert result["last_step"] is True
     # Profiles of the same days in one room.
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {"Bedroom": ["workday", "home_office"], "Office": ["home_office"]}

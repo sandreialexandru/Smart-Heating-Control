@@ -35,13 +35,17 @@ async def test_user_flow(hass: HomeAssistant) -> None:
     )
     assert result["step_id"] == "heating"
     assert _keys(result) == {"source"}
+    # Next while more follows, Submit on the last form (#76).
+    assert result["last_step"] is False
     result = await flow.async_configure(result["flow_id"], {"source": "switch"})
     assert result["step_id"] == "heating_devices"
     assert _keys(result) == {"switches"}
+    assert result["last_step"] is False
     result = await flow.async_configure(result["flow_id"], {"switches": []})
     assert result["errors"] == {"switches": "no_devices"}
     result = await flow.async_configure(result["flow_id"], {"switches": ["input_boolean.heater"]})
     assert result["step_id"] == "heating_on_off"
+    assert result["last_step"] is True
     # A relay needs a temperature sensor.
     result = await flow.async_configure(result["flow_id"], {})
     assert result["errors"] == {"temperature_sensors": "sensor_required"}
@@ -118,6 +122,8 @@ async def test_options_follow_up_only_when_needed(hass: HomeAssistant) -> None:
     assert result["type"] is FlowResultType.MENU
     result = await flow.async_configure(result["flow_id"], {"next_step_id": "behavior"})
     assert "override_hours" not in _keys(result)
+    # Nothing follows with the current choice: Submit (#76).
+    assert result["last_step"] is True
     result = await flow.async_configure(
         result["flow_id"], {"override_mode": "until_next_reevaluation"}
     )
@@ -128,6 +134,7 @@ async def test_options_follow_up_only_when_needed(hass: HomeAssistant) -> None:
     result = await flow.async_configure(result["flow_id"], {"next_step_id": "behavior"})
     result = await flow.async_configure(result["flow_id"], {"override_mode": "fixed"})
     assert result["step_id"] == "behavior_details"
+    assert result["last_step"] is True
     assert _keys(result) == {"override_hours"}
     result = await flow.async_configure(result["flow_id"], {"override_hours": 3})
     assert entry.options["override_hours"] == 3
@@ -368,15 +375,23 @@ async def test_room_with_thermostat_presets(hass: HomeAssistant) -> None:
     assert result["step_id"] == "sensors"
     assert "calibration_mode" in _keys(result)
     flow = hass.config_entries.subentries
-    result = await _until(hass, result, flow, stop={"schedule_internal"})
-    assert result["step_id"] == "schedule_internal"
+    # Every form before the extras says Next (#76).
+    for _ in range(20):
+        if result["step_id"] == "schedule_internal":
+            break
+        assert result["last_step"] is False, result["step_id"]
+        result = await flow.async_configure(result["flow_id"], {})
+    assert result["last_step"] is False
     result = await flow.async_configure(
         result["flow_id"], {"schedule": "workday: 00:00 sleep, 07:00 comfort, 22:00 sleep"}
     )
     assert result["step_id"] == "extras"
     assert _keys(result) == {"solar_offset", "valve_exercise"}
+    # Valve exercise is off: the extras are the last form.
+    assert result["last_step"] is True
     result = await flow.async_configure(result["flow_id"], {"valve_exercise": True})
     assert result["step_id"] == "extras_valves"
+    assert result["last_step"] is True
     result = await flow.async_configure(result["flow_id"], {})
     assert result["type"] is FlowResultType.CREATE_ENTRY
 

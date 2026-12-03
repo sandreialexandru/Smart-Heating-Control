@@ -392,12 +392,19 @@ class _UnitForms:
         """Unit the forms of this flow use."""
         return UNIT_CELSIUS
 
+    def _last_step(self, step_id: str) -> bool:
+        """Whether nothing follows this form: Home Assistant writes Submit on its
+        button, Next otherwise (#76). When the answer on the form decides, the
+        answer it shows (the current one) is taken."""
+        return True
+
     def async_show_form(
         self, *, step_id: str, data_schema: vol.Schema | None = None, **kwargs: Any
     ) -> Any:
         """Show a form with its temperature fields in the unit of the house."""
         if data_schema is not None:
             data_schema = _unitize(data_schema, self._unit())
+        kwargs.setdefault("last_step", self._last_step(step_id))
         return super().async_show_form(  # type: ignore[misc]
             step_id=step_id, data_schema=data_schema, **kwargs
         )
@@ -1048,6 +1055,18 @@ class _HouseHeatingSteps:
         """Current data of the whole-house zone (empty for a new one)."""
         return {}
 
+    def _heating_last(self, step_id: str) -> bool | None:
+        """The steps of what heats the whole house: whether nothing follows them
+        (None: not one of them)."""
+        source = (getattr(self, "_zone", None) or self._zone_base()).get(CONF_SOURCE, SOURCE_GT)
+        if step_id == "heating":
+            return source == SOURCE_NONE
+        if step_id == "heating_devices":
+            return source == SOURCE_GT
+        if step_id in ("heating_on_off", "heating_thermostat", "heating_boost"):
+            return True
+        return None
+
     def _zone_title(self) -> str:
         """Title of the whole-house zone."""
         return HOUSE_ZONE_TITLE
@@ -1227,6 +1246,11 @@ class AdvancedClimateConfigFlow(_UnitForms, _HouseHeatingSteps, ConfigFlow, doma
         """Unit the forms of this flow use."""
         return str(self._house.get(CONF_TEMP_UNIT, UNIT_CELSIUS))
 
+    def _last_step(self, step_id: str) -> bool:
+        """The house setup goes on from its first form to what heats the house."""
+        last = self._heating_last(step_id)
+        return step_id != "user" if last is None else last
+
     async def async_step_reconfigure(
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
@@ -1367,6 +1391,26 @@ class AdvancedClimateOptionsFlow(_UnitForms, _HouseHeatingSteps, OptionsFlow):
     def _values(self) -> dict[str, Any]:
         """Current options, as the forms show them."""
         return _shown({**HOUSE_DEFAULTS, **self.config_entry.options}, self._unit())
+
+    def _last_step(self, step_id: str) -> bool:
+        """A section of two forms goes on when its second one has something to ask
+        with the current choices; the boiler always does (its details or circuits)."""
+        last = self._heating_last(step_id)
+        if last is not None:
+            return last
+        details = {
+            "presence": _presence_details,
+            "weather": _weather_details,
+            "energy": _energy_details,
+            "behavior": _behavior_details,
+        }
+        if step_id in details:
+            return not details[step_id](self._values).schema
+        if step_id == "boiler":
+            return False
+        if step_id == "boiler_details":
+            return not _source_details(self._pending_values).schema
+        return True
 
     def _save(self, schema: vol.Schema, user_input: dict[str, Any]) -> ConfigFlowResult:
         """Store one form of options and close the flow."""
@@ -1691,6 +1735,17 @@ class AdvancedClimateOptionsFlow(_UnitForms, _HouseHeatingSteps, OptionsFlow):
 
 class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
     """Add or reconfigure a room."""
+
+    def _last_step(self, step_id: str) -> bool:
+        """The room settings end with the extras, or with when the valves are
+        exercised when that is on (the current choice)."""
+        if step_id == "extras_valves":
+            return True
+        if step_id == "extras":
+            d = self._shown()
+            valves = d[CONF_SOURCE] == SOURCE_CLIMATE and not self._on_off()
+            return not (valves and d.get(CONF_VALVE_EXERCISE, ROOM_DEFAULTS[CONF_VALVE_EXERCISE]))
+        return False
 
     def __init__(self) -> None:
         """Initialize."""
@@ -2496,6 +2551,13 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
 
 class ScenarioSubentryFlow(ConfigSubentryFlow):
     """Add or reconfigure a scenario: a name, its rooms, then their profiles."""
+
+    def async_show_form(
+        self, *, step_id: str, data_schema: vol.Schema | None = None, **kwargs: Any
+    ) -> Any:
+        """The rooms come first, then their profiles: Next, then Submit (#76)."""
+        kwargs.setdefault("last_step", step_id != "rooms")
+        return super().async_show_form(step_id=step_id, data_schema=data_schema, **kwargs)
 
     def __init__(self) -> None:
         """Initialize."""

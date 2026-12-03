@@ -89,6 +89,10 @@ GitHub releases.
 
 ### Fixed
 
+- ⏭️ **Next on the forms that have more after them**: the room settings, the
+  house setup, the option sections of two forms and the scenarios said Submit
+  on every form, as if each one were the last; now Next until the last one
+  (#76).
 - 🎯 **A level marked from the panel's level row**: the field shows its
   temperature and *Set* sets that level; a number typed takes over (#71).
 - ✨ **The chosen room in the panel**: its bar on the left bent with the rounded

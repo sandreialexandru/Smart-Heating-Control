@@ -104,6 +104,7 @@ const SCENES = [
   ["rooms-only-some", { rooms: ["sensor.office_decision", "sensor.bedroom_decision"] }, { rooms: ROOMS }],
   ["rooms-no-sections", { show_timeline: false, show_details: false, show_quick_override: false, show_schedule_editor: false, show_levels: false }, { rooms: R1 }],
   ["rooms-no-house", { show_house: false }, { rooms: R1 }],
+  ["rooms-no-target-buttons", { show_target_buttons: false }, { rooms: ROOMS }],
   // A room.
   ["room-trend-up", {}, { rooms: [{ id: "r1", name: "Bedroom", trend: 1 }] }],
   ["room-trend-down", {}, { rooms: [{ id: "r1", name: "Bedroom", trend: -1, demand: false, heating: false }] }],

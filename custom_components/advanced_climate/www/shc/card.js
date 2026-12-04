@@ -10,6 +10,7 @@
  *   show_rooms: true
  *   show_timeline: true          # today's schedule as a temperature profile
  *   show_quick_override: true    # set a level / temperature for a while
+ *   show_target_buttons: true    # + / − beside the dial of an open room
  *   show_levels: true            # level temperatures (rooms without Generic Thermostat)
  *   show_details: true           # temperatures, heating rate, runtime, adjustments
  *   show_schedule_editor: true
@@ -147,7 +148,10 @@ class SmartHeatingControlCard extends ShcBase {
           house.entities.guest_mode,
           house.entities.outdoor_average,
         ]);
-        return { k: `room-${a.room_id}`, html: cached(`room-${a.room_id}`, deps, () => this._roomHtml(r)) };
+        // A value of + / − waiting to be sent or to come back draws the room again too.
+        const nudge = this._nudge?.[a.room_id];
+        const key = deps + (nudge ? `|${nudge.value}|${nudge.sent}` : "");
+        return { k: `room-${a.room_id}`, html: cached(`room-${a.room_id}`, key, () => this._roomHtml(r)) };
       });
       if (cfg.compact) blocks.push({ k: `list-${house.id}`, html: `<div class="rooms-list"></div>`, children: rooms });
       else blocks.push(...rooms);

@@ -599,6 +599,19 @@ export const STYLE = `
     .hero .gauge svg { width: 100%; height: 100%; }
   }
   .gauge { position: relative; display: inline-block; flex: none; }
+  /* + / − under the ends of the arc of the big dial: icons, each with a 44 px place to press. */
+  .gwrap { position: relative; flex: none; display: flex; margin-bottom: 14px; }
+  .nudge { position: absolute; bottom: -16px; width: 44px; height: 44px; padding: 0; border: none; border-radius: 50%;
+    background: transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent; --mdc-icon-size: 30px; }
+  .nudge.down { left: 4px; color: var(--secondary-text-color); }
+  .nudge.up { right: 4px; color: var(--ac-hot); }
+  .nudge:hover:not([disabled]) { background: color-mix(in srgb, currentColor 10%, transparent); }
+  .nudge[disabled] { opacity: 0.3; cursor: default; }
+  /* A value of + / − not applied yet: the target pulses. */
+  .gauge.nudging .gsub, .gauge.nudging .gtarget { animation: shc-nudge 1s ease-in-out infinite; }
+  @keyframes shc-nudge { 50% { opacity: 0.35; } }
   .gauge svg { display: block; }
   .gauge .gtrack { fill: none; stroke: var(--ac-line); stroke-linecap: round; }
   .gauge .gvalue { fill: none; stroke: var(--c); stroke-linecap: round; }
@@ -734,5 +747,5 @@ export const STYLE = `
   .tile-info .muted { font-size: 0.8em; line-height: 1.35; overflow-wrap: anywhere; max-width: 100%; }
 
   :host([offscreen]) .flame.on ha-icon, :host([offscreen]) .flame.glow, :host([offscreen]) .ghalo { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) { .flame.on ha-icon, .flame.glow { animation: none; } .gauge .ghalo { animation: none; opacity: 0; } * { transition: none !important; } }
+  @media (prefers-reduced-motion: reduce) { .flame.on ha-icon, .flame.glow { animation: none; } .gauge .ghalo { animation: none; opacity: 0; } .gauge.nudging .gsub, .gauge.nudging .gtarget { animation: none; opacity: 0.55; } * { transition: none !important; } }
 `;

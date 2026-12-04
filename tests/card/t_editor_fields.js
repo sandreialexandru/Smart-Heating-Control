@@ -94,7 +94,7 @@ test("editor: a switch not set shows what the card does (issue #19)", async (p) 
   });
   eq(fields, {
     title: undefined, rooms: undefined,
-    show_title: true, show_house: true, show_rooms: true, show_timeline: true, show_quick_override: true, show_levels: true,
+    show_title: true, show_house: true, show_rooms: true, show_timeline: true, show_quick_override: true, show_target_buttons: true, show_levels: true,
     show_details: true, show_schedule_editor: true, collapsed: false, compact: false, runtime_period: "day",
   }, "the default of every field");
   // A new card (empty configuration) shows exactly the parts the switches show on.

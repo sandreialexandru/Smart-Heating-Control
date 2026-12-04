@@ -34,6 +34,7 @@ type: custom:smart-heating-control-card
 | `show_rooms` | `true` | The rooms. |
 | `show_timeline` | `true` | The **Chart** button of every room (the chart opens with it). |
 | `show_quick_override` | `true` | *Set for a while*. |
+| `show_target_buttons` | `true` | The **+ / −** beside the arc of an open room (and in the panel); *+ / − beside the dial* in the visual editor. |
 | `show_levels` | `true` | The level temperatures. |
 | `show_details` | `true` | The room *Details*. |
 | `show_schedule_editor` | `true` | The schedule editor. |
@@ -146,6 +147,18 @@ header:
   over the last 30 minutes, one step of a usual sensor (0.1 °C) in 30 minutes;
   no arrow while it is steady or not known yet (the `temperature_trend`
   attribute of the *Decision* sensor);
+- **+ / −** under the ends of the big arc change the target by 0.1° from the
+  one shown, for any room, whatever its devices take (they round it to their
+  own step). The new value shows at once and pulses; 2 seconds after the last
+  press it is sent as a manual change (lasting as the house sets *Manual
+  changes*, like *Set for a while* without hours), and it pulses until the room
+  shows it. Held down, a button repeats the step (after half a second, 10
+  steps a second). + then − back to the target sends nothing. At the frost
+  protection or the maximum temperature of the room the button of that end is
+  dimmed. They are not there on the small arcs (folded rooms, compact tiles),
+  while the room may not heat (the grey arc) or is held at the frost
+  protection, or with `show_target_buttons: false`. The *Child lock* does not
+  stop them: it locks the devices, not the card;
 - next to it, under **Now**, the **reason** (in the card language), the **time to target**
   (e.g. *~35 min*) or, during an optimal stop, the **expected temperature at
   the change** (*~21.5° at 22:00*), how an **optimal start** got to its level

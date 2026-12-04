@@ -22,6 +22,7 @@ export const HostMixin = (Base) =>
       // the card is on the page (connectedCallback), so a removed card is freed.
       this._onWindowUp = (ev) => {
         this._pressing = false;
+        this._nudgeStop?.();
         // A pan let go outside the card (e.g. outside the window) still ends,
         // else the card would stop following Home Assistant.
         if ((this._pan || this._nav) && !ev.composedPath().includes(this)) this._pointerUp(ev);
@@ -35,6 +36,10 @@ export const HostMixin = (Base) =>
       this.shadowRoot.addEventListener("dblclick", (ev) => this._chartDblClick(ev));
       this.shadowRoot.addEventListener("pointerleave", (ev) => this._chartHover(ev), true);
       this.shadowRoot.addEventListener("keydown", (ev) => this._keyDown(ev));
+      // A finger held on + / − repeats the step; no menu of the browser over it.
+      this.shadowRoot.addEventListener("contextmenu", (ev) => {
+        if (ev.target.closest?.(".nudge")) ev.preventDefault();
+      });
     }
 
     /** The animations (the flame, the halo of the arc) stop while the card is not on the screen. */

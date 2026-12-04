@@ -48,6 +48,7 @@ export const DEFAULTS = {
   show_rooms: true,
   show_timeline: true,
   show_quick_override: true,
+  show_target_buttons: true,
   show_levels: true,
   show_details: true,
   show_schedule_editor: true,

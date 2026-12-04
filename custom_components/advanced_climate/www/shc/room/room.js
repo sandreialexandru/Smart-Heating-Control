@@ -317,12 +317,16 @@ export const RoomMixin = (Base) =>
           }
           ${badges.length ? `<div class="decision">${badges.join("")}</div>` : ""}
         </div>`;
-      const hero = `<div class="hero">${this._gauge(a, e, 168, true, stateObj)}<div class="chips">${this._chipsHtml(
+      // + / − beside the dial, when they apply (under it, in its own box).
+      const dial = this._gauge(a, e, 168, true, stateObj);
+      const nudge = this._nudgeHtml(a, stateObj);
+      const nudgeError = this._error[`nudge-${a.room_id}`];
+      const hero = `<div class="hero">${nudge ? `<div class="gwrap">${dial}${nudge}</div>` : dial}<div class="chips">${this._chipsHtml(
         a,
         e,
         stateObj,
         this._eta(a)
-      )}</div></div>`;
+      )}</div></div>${nudgeError ? `<p class="error" role="alert">${esc(nudgeError)}</p>` : ""}`;
 
       return { head, hero, overrideMsg };
     }

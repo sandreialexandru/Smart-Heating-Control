@@ -209,7 +209,9 @@ integrării. Util pentru un TRV la îndemâna copiilor. Cu comanda *Temperatură
 TRV trecut pe *auto* (programul lui) e adus înapoi pe *heat*; fără blocare, *auto*
 ales în Home Assistant e o modificare manuală ca oricare alta, păstrată cât ține
 modificarea manuală. *Auto* la care dispozitivul revine singur (sau apăsat pe
-dispozitiv) nu e modificare manuală: ținta e trimisă din nou.
+dispozitiv) nu e modificare manuală: ținta e trimisă din nou. Blocarea e doar
+pentru dispozitive: cardul (*Setează temporar*, + / −, nivelurile) schimbă în
+continuare camera.
 
 ## Pauza
 

@@ -208,7 +208,9 @@ integration's decision. Useful for a TRV within reach of children. With the
 schedule) back to *heat*; without the child lock, *auto* chosen in Home
 Assistant is a manual change like any other, kept as long as the manual change
 lasts. *Auto* that the device goes back to by itself (or that is pressed on the
-device) is not a manual change: the target is sent again.
+device) is not a manual change: the target is sent again. The lock is for the
+devices only: the card (*Set for a while*, + / −, the levels) still changes the
+room.
 
 ## Pause
 

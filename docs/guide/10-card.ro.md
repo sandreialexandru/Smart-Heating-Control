@@ -34,6 +34,7 @@ type: custom:smart-heating-control-card
 | `show_rooms` | `true` | Camerele. |
 | `show_timeline` | `true` | Butonul **Grafic** al fiecărei camere (graficul se deschide cu el). |
 | `show_quick_override` | `true` | *Setează temporar*. |
+| `show_target_buttons` | `true` | Butoanele **+ / −** de lângă arcul unei camere deschise (și în panou); *+ / − lângă cerc* în editorul vizual. |
 | `show_levels` | `true` | Temperaturile nivelurilor. |
 | `show_details` | `true` | *Detaliile* camerei. |
 | `show_schedule_editor` | `true` | Editorul programului. |
@@ -145,6 +146,18 @@ deschisă. Sub antet:
   cel puțin 0,2 °C pe oră în ultimele 30 de minute, adică un pas al unui
   senzor obișnuit (0,1 °C) în 30 de minute; fără săgeată cât e stabilă sau nu
   se știe încă (atributul `temperature_trend` al senzorului *Decizie*);
+- **+ / −** sub capetele arcului mare schimbă ținta cu 0,1° față de cea afișată,
+  pentru orice cameră, indiferent ce pas acceptă dispozitivele ei (o rotunjesc
+  la pasul lor). Valoarea nouă apare imediat și pulsează; la 2 secunde după
+  ultima apăsare e trimisă ca modificare manuală (cu durata din *Modificări
+  manuale* ale casei, ca *Setează temporar* fără ore) și pulsează până când
+  camera o arată. Ținut apăsat, un buton repetă pasul (după o jumătate de
+  secundă, 10 pași pe secundă). + apoi − înapoi la țintă nu trimite nimic. La
+  antiîngheț sau la temperatura maximă a camerei, butonul capătului respectiv e
+  estompat. Nu apar pe arcurile mici (camere pliate, plăci compacte), cât camera
+  nu are voie să încălzească (arcul gri) sau e ținută la antiîngheț, nici cu
+  `show_target_buttons: false`. *Blocare modificări* nu le oprește: blochează
+  dispozitivele, nu cardul;
 - lângă el, la **Acum**, **motivul** (în limba cardului), **timpul până la țintă** (de exemplu
   *~35 min*) sau, în timpul unei opriri anticipate, **temperatura estimată la
   schimbare** (*~21.5° la 22:00*), cum a ajuns o **pornire anticipată** la nivelul

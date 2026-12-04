@@ -9,6 +9,12 @@ GitHub releases.
 
 ### New
 
+- ➕ **+ / − beside the arc of an open room**, in the card and the panel: 0.1° a
+  press from the target shown, sent 2 s after the last press as a manual change
+  (lasting as the house sets it); held down, the step repeats. The value pulses
+  until the room shows it. Not there on the small arcs, while the room may not
+  heat or is at the frost protection; dimmed at the limits of the room. Card
+  option `show_target_buttons` (on by default) to turn them off (#82).
 - 🇨🇿 **Czech language support** for the integration, card, panel, visual card
   editor, notifications and scenarios, by Zdobr (#75); the README in Czech too.
 - ⏬ **The optimal stop on the schedule, and both on the today bar**: before a

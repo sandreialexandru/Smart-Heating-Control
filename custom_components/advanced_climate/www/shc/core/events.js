@@ -25,6 +25,8 @@ export const EventsMixin = (Base) =>
   class extends Base {
     /** Pointer pressed: chart pan, or dragging a handle of the schedule editor. */
     _pointerDown(ev) {
+      this._nudgeHeld = false;
+      if (this._nudgeDown?.(ev)) return;
       // A finger on a chart shows its navigation bar (a mouse shows it on hover).
       const chartCard = ev.target.closest?.(".chart-card");
       if (chartCard && ev.pointerType !== "mouse") this._touch(chartCard, true);
@@ -93,6 +95,7 @@ export const EventsMixin = (Base) =>
 
     /** Pointer released: end the pan or the drag. */
     _pointerUp(ev) {
+      this._nudgeStop?.();
       const card = this._nav?.card || this._pan?.card;
       if (card && ev && ev.pointerType !== "mouse") this._touch(card, false);
       if (this._nav && (!ev || ev.pointerId === this._nav.pointer)) {
@@ -277,6 +280,14 @@ export const EventsMixin = (Base) =>
               for (const k of Object.keys(this._open)) if (k !== key && k.startsWith("chart-")) this._open[k] = false;
             }
             break;
+          case "nudge":
+            // A press held long enough already stepped (and repeated): its click adds nothing.
+            if (this._nudgeHeld) {
+              this._nudgeHeld = false;
+              return;
+            }
+            this._nudgeStep(room, el.dataset.dir);
+            return;
           case "level-quick": {
             // A level of the panel's level row: opens For a while with it marked, set
             // by a tap on it there (after the hours, if any), so a stray tap changes nothing.

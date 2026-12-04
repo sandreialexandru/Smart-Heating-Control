@@ -48,6 +48,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
 .head p { color: var(--muted); font-size: 18px; margin: 0; }
 /* features */
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .feat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
 .feat .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
 .feat h3 { font-size: 20px; margin-bottom: 8px; }
@@ -90,7 +91,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
 .cup { justify-self: center; color: var(--kofi); }
 @media (max-width: 900px) {
   .hero .wrap.split, .video, .support { grid-template-columns: minmax(0, 1fr); }
-  .grid, .steps { grid-template-columns: minmax(0, 1fr); }
+  .grid, .grid.two, .steps { grid-template-columns: minmax(0, 1fr); }
   .chapters { grid-template-columns: minmax(0, 1fr); }
   .shots .phone { right: 4px; bottom: -24px; }
   .facts { grid-template-columns: repeat(2, auto); }
@@ -163,7 +164,23 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
   </div>
 </section>
 
-<section id="features">
+<section id="philosophy">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">How SHC thinks</span>
+      <h2>Your house, kept warm safely, with nothing left to chance.</h2>
+      <p>The rules every part of SHC is built by.</p>
+    </div>
+    <div class="grid two">
+      <div class="feat" style="--c: var(--eco)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 15l6-6M10 6l1.5-1.5a4.2 4.2 0 0 1 6 6L16 12M14 18l-1.5 1.5a4.2 4.2 0 0 1-6-6L8 12"/></svg></div><h3>Works with what you have</h3><p>Generic Thermostat, TRVs, smart thermostats or plain relays, and the sensors you already own. Users keep telling us it just fit into their setup.</p></div>
+      <div class="feat" style="--c: var(--away)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div><h3>Safe first</h3><p>Frost protection and a maximum temperature are always on, every command is checked and sent again if it did not arrive, and anything that goes wrong shows up as an alert, never silently.</p></div>
+      <div class="feat" style="--c: var(--home)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></div><h3>Every change is tested</h3><p>Each new piece of the engine is tested before it ships, learning changes are checked in simulations first, and every release has to pass more than a thousand tests on the oldest and the newest supported Home Assistant.</p></div>
+      <div class="feat" style="--c: var(--sleep)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Explains itself</h3><p>Every decision comes with its reason, so you always know why a room is heating or not.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="features">
   <div class="wrap">
     <div class="head">
       <span class="tag">What it does</span>
@@ -181,7 +198,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
   </div>
 </section>
 
-<section class="alt" id="see">
+<section id="see">
   <div class="wrap">
     <div class="head">
       <span class="tag">See every decision</span>
@@ -209,7 +226,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
   </div>
 </section>
 
-<section id="configurator">
+<section class="alt" id="configurator">
   <div class="wrap">
     <div class="head">
       <span class="tag">Try it before you install</span>
@@ -227,7 +244,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
   </div>
 </section>
 
-<section class="alt" id="guide">
+<section id="guide">
   <div class="wrap">
     <div class="head">
       <span class="tag">The guide</span>
@@ -251,7 +268,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
   </div>
 </section>
 
-<section id="install">
+<section class="alt" id="install">
   <div class="wrap">
     <div class="head">
       <span class="tag">Install</span>
@@ -271,7 +288,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
   </div>
 </section>
 
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="support">
       <div>

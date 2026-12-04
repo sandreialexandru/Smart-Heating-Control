@@ -20,9 +20,9 @@ chaleur perdue par une fenêtre ouverte et aucune règle à écrire. Il fonction
 avec ce que vous avez déjà : Generic Thermostat, têtes thermostatiques,
 thermostats connectés ou un simple relais.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="La carte en action · personnes et données inventées" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="La carte en action · personnes et données inventées" width="440"></a></p>
 
-<p align="center"><sub>La carte en action · personnes et données inventées · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">la vidéo en meilleure qualité</a></sub></p>
+<p align="center"><sub>La carte en action · personnes et données inventées · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">la vidéo en meilleure qualité</a></sub></p>
 
 ## Ce qu'il fait
 

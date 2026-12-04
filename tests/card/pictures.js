@@ -161,7 +161,9 @@ const ELEMENTS = (icons) => {
   });
 };
 
-(async () => {
+module.exports = { NOW, HOUSE, STATE_NAMES, DARK, ELEMENTS, ICONS, dress };
+
+if (require.main === module) (async () => {
   const srv = await start();
   const browser = await chromium.launch();
   const names = new Set();

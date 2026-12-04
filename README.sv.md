@@ -20,7 +20,7 @@ Varmt när du kommer hem, svalare när ingen är där, ingen värme till ett
 Generic Thermostat, termostatventiler, smarta termostater eller ett enkelt
 relä.
 
-<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Kortet i användning · påhittade personer och data" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif?v=20261205" alt="Kortet i användning · påhittade personer och data" width="440"></a></p>
 
 <p align="center"><sub>Kortet i användning · påhittade personer och data · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">videon i bättre kvalitet</a></sub></p>
 
@@ -80,15 +80,15 @@ instrumentpanelens resurser av sig självt.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png" alt="Huset och dess rum" width="360"><br><sub>Huset och dess rum</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png" alt="Vad ett rum har lärt sig" width="360"><br><sub>Vad ett rum har lärt sig</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png?v=20261205" alt="Huset och dess rum" width="360"><br><sub>Huset och dess rum</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png?v=20261205" alt="Vad ett rum har lärt sig" width="360"><br><sub>Vad ett rum har lärt sig</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png" alt="7 dagars historik och de kommande 12 timmarna, med temperaturen rummet väntar sig" width="720"><br><sub>7 dagars historik och de kommande 12 timmarna, med temperaturen rummet väntar sig</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png?v=20261205" alt="7 dagars historik och de kommande 12 timmarna, med temperaturen rummet väntar sig" width="720"><br><sub>7 dagars historik och de kommande 12 timmarna, med temperaturen rummet väntar sig</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png" alt="Ställ in en nivå eller en temperatur en stund" width="360"><br><sub>Ställ in en nivå eller en temperatur en stund</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png" alt="Kompakt: en ruta per rum" width="360"><br><sub>Kompakt: en ruta per rum</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png?v=20261205" alt="Ställ in en nivå eller en temperatur en stund" width="360"><br><sub>Ställ in en nivå eller en temperatur en stund</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png?v=20261205" alt="Kompakt: en ruta per rum" width="360"><br><sub>Kompakt: en ruta per rum</sub></td>
   </tr>
 </table>
 
@@ -111,24 +111,24 @@ detaljerna finns i [guiden](docs/guide/13-panel.md) (på engelska).
 
 <table>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png" alt="Hela huset på en skärm, rummen grupperade per våning · påhittade personer och data" width="720"><br><sub>Hela huset på en skärm, rummen grupperade per våning</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png?v=20261205" alt="Hela huset på en skärm, rummen grupperade per våning · påhittade personer och data" width="720"><br><sub>Hela huset på en skärm, rummen grupperade per våning</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png" alt="Varje rums vecka framåt, med kalendern · påhittade personer och data" width="360"><br><sub>Varje rums vecka framåt, med kalendern</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png" alt="Uppvärmningstid mot utetemperaturen · påhittade personer och data" width="360"><br><sub>Uppvärmningstid mot utetemperaturen</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png?v=20261205" alt="Varje rums vecka framåt, med kalendern · påhittade personer och data" width="360"><br><sub>Varje rums vecka framåt, med kalendern</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png?v=20261205" alt="Uppvärmningstid mot utetemperaturen · påhittade personer och data" width="360"><br><sub>Uppvärmningstid mot utetemperaturen</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png" alt="När varje rum värms, timme för timme · påhittade personer och data" width="360"><br><sub>När varje rum värms, timme för timme</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png" alt="Luftfuktighet och mögelrisk, varje enhet med sitt batteri · påhittade personer och data" width="360"><br><sub>Luftfuktighet och mögelrisk, varje enhet med sitt batteri</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png?v=20261205" alt="När varje rum värms, timme för timme · påhittade personer och data" width="360"><br><sub>När varje rum värms, timme för timme</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png?v=20261205" alt="Luftfuktighet och mögelrisk, varje enhet med sitt batteri · påhittade personer och data" width="360"><br><sub>Luftfuktighet och mögelrisk, varje enhet med sitt batteri</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png" alt="På en telefon · påhittade personer och data" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png" alt="På en telefon · påhittade personer och data" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png" alt="På en telefon · påhittade personer och data" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png" alt="På en telefon · påhittade personer och data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png?v=20261205" alt="På en telefon · påhittade personer och data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png?v=20261205" alt="På en telefon · påhittade personer och data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png?v=20261205" alt="På en telefon · påhittade personer och data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png?v=20261205" alt="På en telefon · påhittade personer och data" width="180"></td>
   </tr>
 </table>
 
@@ -156,7 +156,7 @@ detaljerna finns i [guiden](docs/guide/13-panel.md) (på engelska).
 
 Kräver Home Assistant **2026.6.0** eller senare.
 
-<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png" alt="Konfiguratorn: varje val förklarat, med vad det ändrar och ett exempel" width="420" align="right"></a>
+<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png?v=20261205" alt="Konfiguratorn: varje val förklarat, med vad det ändrar och ett exempel" width="420" align="right"></a>
 
 **Osäker på vad du ska välja?** Den
 [interaktiva konfiguratorn](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html)

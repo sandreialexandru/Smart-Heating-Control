@@ -19,7 +19,7 @@ Meleg, amikor hazaérsz, hűvösebb, amikor senki sincs otthon, nincs fűtés
 nyitott ablakra, és nem kell szabályokat írni. Azzal működik, ami már megvan:
 Generic Thermostat, termosztátfejek, okos termosztátok vagy egy egyszerű relé.
 
-<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="A kártya használat közben · kitalált személyek és adatok" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif?v=20261205" alt="A kártya használat közben · kitalált személyek és adatok" width="440"></a></p>
 
 <p align="center"><sub>A kártya használat közben · kitalált személyek és adatok · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">a videó jobb minőségben</a></sub></p>
 
@@ -80,15 +80,15 @@ vezérlőpult erőforrásai közé.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png" alt="A ház és a szobái" width="360"><br><sub>A ház és a szobái</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png" alt="Amit egy szoba megtanult" width="360"><br><sub>Amit egy szoba megtanult</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png?v=20261205" alt="A ház és a szobái" width="360"><br><sub>A ház és a szobái</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png?v=20261205" alt="Amit egy szoba megtanult" width="360"><br><sub>Amit egy szoba megtanult</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png" alt="7 nap előzmény és a következő 12 óra, a szoba által várt hőmérséklettel" width="720"><br><sub>7 nap előzmény és a következő 12 óra, a szoba által várt hőmérséklettel</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png?v=20261205" alt="7 nap előzmény és a következő 12 óra, a szoba által várt hőmérséklettel" width="720"><br><sub>7 nap előzmény és a következő 12 óra, a szoba által várt hőmérséklettel</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png" alt="Szint vagy hőmérséklet beállítása egy időre" width="360"><br><sub>Szint vagy hőmérséklet beállítása egy időre</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png" alt="Kompakt: szobánként egy csempe" width="360"><br><sub>Kompakt: szobánként egy csempe</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png?v=20261205" alt="Szint vagy hőmérséklet beállítása egy időre" width="360"><br><sub>Szint vagy hőmérséklet beállítása egy időre</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png?v=20261205" alt="Kompakt: szobánként egy csempe" width="360"><br><sub>Kompakt: szobánként egy csempe</sub></td>
   </tr>
 </table>
 
@@ -112,24 +112,24 @@ Nincs mit beállítani; a részletek az [útmutatóban](docs/guide/13-panel.md)
 
 <table>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png" alt="Az egész ház egy képernyőn, a szobák szintenként csoportosítva · kitalált személyek és adatok" width="720"><br><sub>Az egész ház egy képernyőn, a szobák szintenként csoportosítva</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png?v=20261205" alt="Az egész ház egy képernyőn, a szobák szintenként csoportosítva · kitalált személyek és adatok" width="720"><br><sub>Az egész ház egy képernyőn, a szobák szintenként csoportosítva</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png" alt="Minden szoba következő hete, a naptárral · kitalált személyek és adatok" width="360"><br><sub>Minden szoba következő hete, a naptárral</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png" alt="Fűtési idő a külső hőmérséklethez képest · kitalált személyek és adatok" width="360"><br><sub>Fűtési idő a külső hőmérséklethez képest</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png?v=20261205" alt="Minden szoba következő hete, a naptárral · kitalált személyek és adatok" width="360"><br><sub>Minden szoba következő hete, a naptárral</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png?v=20261205" alt="Fűtési idő a külső hőmérséklethez képest · kitalált személyek és adatok" width="360"><br><sub>Fűtési idő a külső hőmérséklethez képest</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png" alt="Mikor fűtenek az egyes szobák, óráról órára · kitalált személyek és adatok" width="360"><br><sub>Mikor fűtenek az egyes szobák, óráról órára</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png" alt="Páratartalom és penészedési kockázat, minden eszköz az elemével · kitalált személyek és adatok" width="360"><br><sub>Páratartalom és penészedési kockázat, minden eszköz az elemével</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png?v=20261205" alt="Mikor fűtenek az egyes szobák, óráról órára · kitalált személyek és adatok" width="360"><br><sub>Mikor fűtenek az egyes szobák, óráról órára</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png?v=20261205" alt="Páratartalom és penészedési kockázat, minden eszköz az elemével · kitalált személyek és adatok" width="360"><br><sub>Páratartalom és penészedési kockázat, minden eszköz az elemével</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png" alt="Telefonon · kitalált személyek és adatok" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png" alt="Telefonon · kitalált személyek és adatok" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png" alt="Telefonon · kitalált személyek és adatok" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png" alt="Telefonon · kitalált személyek és adatok" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png?v=20261205" alt="Telefonon · kitalált személyek és adatok" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png?v=20261205" alt="Telefonon · kitalált személyek és adatok" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png?v=20261205" alt="Telefonon · kitalált személyek és adatok" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png?v=20261205" alt="Telefonon · kitalált személyek és adatok" width="180"></td>
   </tr>
 </table>
 
@@ -158,7 +158,7 @@ Nincs mit beállítani; a részletek az [útmutatóban](docs/guide/13-panel.md)
 
 Home Assistant **2026.6.0** vagy újabb szükséges.
 
-<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png" alt="A konfigurátor: minden választás elmagyarázva, hogy mit változtat, példával" width="420" align="right"></a>
+<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png?v=20261205" alt="A konfigurátor: minden választás elmagyarázva, hogy mit változtat, példával" width="420" align="right"></a>
 
 **Nem tudod, mit válassz?** Az
 [interaktív konfigurátor](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html) (angolul vagy

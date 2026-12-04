@@ -19,7 +19,7 @@ Teplo, když přijdete domů, chladněji, když nikdo doma není, žádné topen
 otevřeného okna a žádná pravidla k psaní. Funguje s tím, co už máte:
 Generic Thermostat, termostatické hlavice, chytré termostaty nebo obyčejné relé.
 
-<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Ukázka karty v provozu · smyšlené osoby a data" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif?v=20261205" alt="Ukázka karty v provozu · smyšlené osoby a data" width="440"></a></p>
 
 <p align="center"><sub>Ukázka karty v provozu · smyšlené osoby a data · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">video ve vyšší kvalitě</a></sub></p>
 
@@ -77,15 +77,15 @@ ovládacího panelu.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png" alt="Dům a jeho místnosti" width="360"><br><sub>Dům a jeho místnosti</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png" alt="Co se místnost naučila" width="360"><br><sub>Co se místnost naučila</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png?v=20261205" alt="Dům a jeho místnosti" width="360"><br><sub>Dům a jeho místnosti</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png?v=20261205" alt="Co se místnost naučila" width="360"><br><sub>Co se místnost naučila</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png" alt="7 dní historie a příštích 12 hodin s očekávanou teplotou místnosti" width="720"><br><sub>7 dní historie a příštích 12 hodin s očekávanou teplotou místnosti</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png?v=20261205" alt="7 dní historie a příštích 12 hodin s očekávanou teplotou místnosti" width="720"><br><sub>7 dní historie a příštích 12 hodin s očekávanou teplotou místnosti</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png" alt="Úroveň nebo teplota na nějakou dobu" width="360"><br><sub>Úroveň nebo teplota na nějakou dobu</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png" alt="Kompaktní: jedna dlaždice na místnost" width="360"><br><sub>Kompaktní: jedna dlaždice na místnost</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png?v=20261205" alt="Úroveň nebo teplota na nějakou dobu" width="360"><br><sub>Úroveň nebo teplota na nějakou dobu</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png?v=20261205" alt="Kompaktní: jedna dlaždice na místnost" width="360"><br><sub>Kompaktní: jedna dlaždice na místnost</sub></td>
   </tr>
 </table>
 
@@ -109,24 +109,24 @@ nenastavuje; podrobnosti jsou v [průvodci](docs/guide/13-panel.md)
 
 <table>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png" alt="Celý dům na jedné obrazovce, místnosti seskupené podle podlaží · smyšlené osoby a data" width="720"><br><sub>Celý dům na jedné obrazovce, místnosti seskupené podle podlaží</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png?v=20261205" alt="Celý dům na jedné obrazovce, místnosti seskupené podle podlaží · smyšlené osoby a data" width="720"><br><sub>Celý dům na jedné obrazovce, místnosti seskupené podle podlaží</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png" alt="Příští týden každé místnosti s kalendářem · smyšlené osoby a data" width="360"><br><sub>Příští týden každé místnosti s kalendářem</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png" alt="Doba topení podle venkovní teploty · smyšlené osoby a data" width="360"><br><sub>Doba topení podle venkovní teploty</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png?v=20261205" alt="Příští týden každé místnosti s kalendářem · smyšlené osoby a data" width="360"><br><sub>Příští týden každé místnosti s kalendářem</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png?v=20261205" alt="Doba topení podle venkovní teploty · smyšlené osoby a data" width="360"><br><sub>Doba topení podle venkovní teploty</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png" alt="Kdy která místnost topí, hodinu po hodině · smyšlené osoby a data" width="360"><br><sub>Kdy která místnost topí, hodinu po hodině</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png" alt="Vlhkost a riziko plísně, každé zařízení s baterií · smyšlené osoby a data" width="360"><br><sub>Vlhkost a riziko plísně, každé zařízení s baterií</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png?v=20261205" alt="Kdy která místnost topí, hodinu po hodině · smyšlené osoby a data" width="360"><br><sub>Kdy která místnost topí, hodinu po hodině</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png?v=20261205" alt="Vlhkost a riziko plísně, každé zařízení s baterií · smyšlené osoby a data" width="360"><br><sub>Vlhkost a riziko plísně, každé zařízení s baterií</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png" alt="Na telefonu · smyšlené osoby a data" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png" alt="Na telefonu · smyšlené osoby a data" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png" alt="Na telefonu · smyšlené osoby a data" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png" alt="Na telefonu · smyšlené osoby a data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png?v=20261205" alt="Na telefonu · smyšlené osoby a data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png?v=20261205" alt="Na telefonu · smyšlené osoby a data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png?v=20261205" alt="Na telefonu · smyšlené osoby a data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png?v=20261205" alt="Na telefonu · smyšlené osoby a data" width="180"></td>
   </tr>
 </table>
 
@@ -154,7 +154,7 @@ nenastavuje; podrobnosti jsou v [průvodci](docs/guide/13-panel.md)
 
 Vyžaduje Home Assistant **2026.6.0** nebo novější.
 
-<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png" alt="Konfigurátor: u každé volby vysvětlení, co mění, a příklad" width="420" align="right"></a>
+<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png?v=20261205" alt="Konfigurátor: u každé volby vysvětlení, co mění, a příklad" width="420" align="right"></a>
 
 **Nevíte, co zvolit?**
 [Interaktivní konfigurátor](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html) (anglicky

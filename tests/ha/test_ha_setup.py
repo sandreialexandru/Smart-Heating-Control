@@ -159,10 +159,9 @@ async def test_room_device_under_the_house_without_a_deprecation(
 
     entry = await _setup(hass, freezer)
     reg = dr.async_get(hass)
-    room = next(d for d in reg.devices.values() if d.name == "Bedroom")
-    house = next(
-        d for d in reg.devices.values() if entry.entry_id in d.config_entries and d.id != room.id
-    )
+    devices = dr.async_entries_for_config_entry(reg, entry.entry_id)
+    room = next(d for d in devices if d.name == "Bedroom")
+    house = next(d for d in devices if d.id != room.id and d.via_device_id is None)
     assert room.via_device_id == house.id
     assert "DeviceInfo[" not in caplog.text
 

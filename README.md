@@ -19,7 +19,7 @@ Warm when you get home, cool when nobody is there, never wasting heat on an
 open window, and no rules to write. It works with what you already have:
 Generic Thermostat, TRVs, smart thermostats or a plain relay.
 
-<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="The card in use · invented people and data" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif?v=20261205" alt="The card in use · invented people and data" width="440"></a></p>
 
 <p align="center"><sub>The card in use · invented people and data · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">the video in better quality</a></sub></p>
 
@@ -77,15 +77,15 @@ resources by itself.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png" alt="The house with its people, mode and buttons, an open room and the other rooms folded" width="360"><br><sub>The house and its rooms</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png" alt="Room details: temperatures, humidity, the next optimal stop and what the room learned" width="360"><br><sub>What a room learned</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png?v=20261205" alt="The house with its people, mode and buttons, an open room and the other rooms folded" width="360"><br><sub>The house and its rooms</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png?v=20261205" alt="Room details: temperatures, humidity, the next optimal stop and what the room learned" width="360"><br><sub>What a room learned</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png" alt="The chart: temperature, target, heating, outdoor temperature and the predicted temperature" width="720"><br><sub>7 days of history and the next 12 hours, with the temperature the room expects</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png?v=20261205" alt="The chart: temperature, target, heating, outdoor temperature and the predicted temperature" width="720"><br><sub>7 days of history and the next 12 hours, with the temperature the room expects</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png" alt="A manual change with the Set for a while section open, light theme" width="360"><br><sub>Set a level or a temperature for a while</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png" alt="Compact card: one tile per room" width="360"><br><sub>Compact: one tile per room</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png?v=20261205" alt="A manual change with the Set for a while section open, light theme" width="360"><br><sub>Set a level or a temperature for a while</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png?v=20261205" alt="Compact card: one tile per room" width="360"><br><sub>Compact: one tile per room</sub></td>
   </tr>
 </table>
 
@@ -107,24 +107,24 @@ up; the [guide](docs/guide/13-panel.md) has the details.
 
 <table>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png" alt="The whole house on one screen, the rooms grouped by floor · invented people and data" width="720"><br><sub>The whole house on one screen, the rooms grouped by floor</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png?v=20261205" alt="The whole house on one screen, the rooms grouped by floor · invented people and data" width="720"><br><sub>The whole house on one screen, the rooms grouped by floor</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png" alt="The week ahead of every room, with the calendar · invented people and data" width="360"><br><sub>The week ahead of every room, with the calendar</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png" alt="Heating time against the outdoor temperature · invented people and data" width="360"><br><sub>Heating time against the outdoor temperature</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png?v=20261205" alt="The week ahead of every room, with the calendar · invented people and data" width="360"><br><sub>The week ahead of every room, with the calendar</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png?v=20261205" alt="Heating time against the outdoor temperature · invented people and data" width="360"><br><sub>Heating time against the outdoor temperature</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png" alt="When each room heats, hour by hour · invented people and data" width="360"><br><sub>When each room heats, hour by hour</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png" alt="Humidity and mold risk, every device with its battery · invented people and data" width="360"><br><sub>Humidity and mold risk, every device with its battery</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png?v=20261205" alt="When each room heats, hour by hour · invented people and data" width="360"><br><sub>When each room heats, hour by hour</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png?v=20261205" alt="Humidity and mold risk, every device with its battery · invented people and data" width="360"><br><sub>Humidity and mold risk, every device with its battery</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png" alt="On a phone · invented people and data" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png" alt="On a phone · invented people and data" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png" alt="On a phone · invented people and data" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png" alt="On a phone · invented people and data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png?v=20261205" alt="On a phone · invented people and data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png?v=20261205" alt="On a phone · invented people and data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png?v=20261205" alt="On a phone · invented people and data" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png?v=20261205" alt="On a phone · invented people and data" width="180"></td>
   </tr>
 </table>
 
@@ -152,7 +152,7 @@ up; the [guide](docs/guide/13-panel.md) has the details.
 
 Requires Home Assistant **2026.6.0** or newer.
 
-<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png" alt="The configurator: every choice explained, with what it changes and an example" width="420" align="right"></a>
+<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png?v=20261205" alt="The configurator: every choice explained, with what it changes and an example" width="420" align="right"></a>
 
 **Not sure what to pick?** The [interactive configurator](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html)
 starts with what heats your home and fills in the matching answers, then

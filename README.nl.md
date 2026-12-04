@@ -19,7 +19,7 @@ Warm als je thuiskomt, koeler als er niemand is, geen warmte voor een open
 raam en geen regels om te schrijven. Het werkt met wat je al hebt: Generic
 Thermostat, slimme radiatorkranen, slimme thermostaten of gewoon een relais.
 
-<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="De kaart in gebruik · verzonnen personen en gegevens" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif?v=20261205" alt="De kaart in gebruik · verzonnen personen en gegevens" width="440"></a></p>
 
 <p align="center"><sub>De kaart in gebruik · verzonnen personen en gegevens · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">de video in betere kwaliteit</a></sub></p>
 
@@ -79,15 +79,15 @@ het dashboard wordt toegevoegd.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png" alt="Het huis met de personen, de modus en de knoppen, een open kamer en de andere ingeklapt" width="360"><br><sub>Het huis en zijn kamers</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png" alt="Details van een kamer: temperaturen, vochtigheid, de volgende optimale stop en wat de kamer heeft geleerd" width="360"><br><sub>Wat een kamer heeft geleerd</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png?v=20261205" alt="Het huis met de personen, de modus en de knoppen, een open kamer en de andere ingeklapt" width="360"><br><sub>Het huis en zijn kamers</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png?v=20261205" alt="Details van een kamer: temperaturen, vochtigheid, de volgende optimale stop en wat de kamer heeft geleerd" width="360"><br><sub>Wat een kamer heeft geleerd</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png" alt="De grafiek: temperatuur, doel, verwarmen, buitentemperatuur en de voorspelde temperatuur" width="720"><br><sub>7 dagen geschiedenis en de komende 12 uur, met de temperatuur die de kamer verwacht</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png?v=20261205" alt="De grafiek: temperatuur, doel, verwarmen, buitentemperatuur en de voorspelde temperatuur" width="720"><br><sub>7 dagen geschiedenis en de komende 12 uur, met de temperatuur die de kamer verwacht</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png" alt="Een handmatige wijziging met het deel Tijdelijk instellen open, licht thema" width="360"><br><sub>Tijdelijk een niveau of temperatuur instellen</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png" alt="Compacte kaart: één tegel per kamer" width="360"><br><sub>Compact: één tegel per kamer</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png?v=20261205" alt="Een handmatige wijziging met het deel Tijdelijk instellen open, licht thema" width="360"><br><sub>Tijdelijk een niveau of temperatuur instellen</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png?v=20261205" alt="Compacte kaart: één tegel per kamer" width="360"><br><sub>Compact: één tegel per kamer</sub></td>
   </tr>
 </table>
 
@@ -111,24 +111,24 @@ de kamers met hun batterij. Niets in te stellen; details in de
 
 <table>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png" alt="Het hele huis op één scherm, de kamers per verdieping · verzonnen personen en gegevens" width="720"><br><sub>Het hele huis op één scherm, de kamers per verdieping</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png?v=20261205" alt="Het hele huis op één scherm, de kamers per verdieping · verzonnen personen en gegevens" width="720"><br><sub>Het hele huis op één scherm, de kamers per verdieping</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png" alt="De komende week van elke kamer, met de agenda · verzonnen personen en gegevens" width="360"><br><sub>De komende week van elke kamer, met de agenda</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png" alt="Verwarmingstijd tegenover de buitentemperatuur · verzonnen personen en gegevens" width="360"><br><sub>Verwarmingstijd tegenover de buitentemperatuur</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png?v=20261205" alt="De komende week van elke kamer, met de agenda · verzonnen personen en gegevens" width="360"><br><sub>De komende week van elke kamer, met de agenda</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png?v=20261205" alt="Verwarmingstijd tegenover de buitentemperatuur · verzonnen personen en gegevens" width="360"><br><sub>Verwarmingstijd tegenover de buitentemperatuur</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png" alt="Wanneer elke kamer verwarmt, uur per uur · verzonnen personen en gegevens" width="360"><br><sub>Wanneer elke kamer verwarmt, uur per uur</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png" alt="Luchtvochtigheid en schimmelrisico, elk apparaat met zijn batterij · verzonnen personen en gegevens" width="360"><br><sub>Luchtvochtigheid en schimmelrisico, elk apparaat met zijn batterij</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png?v=20261205" alt="Wanneer elke kamer verwarmt, uur per uur · verzonnen personen en gegevens" width="360"><br><sub>Wanneer elke kamer verwarmt, uur per uur</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png?v=20261205" alt="Luchtvochtigheid en schimmelrisico, elk apparaat met zijn batterij · verzonnen personen en gegevens" width="360"><br><sub>Luchtvochtigheid en schimmelrisico, elk apparaat met zijn batterij</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png" alt="Op een telefoon · verzonnen personen en gegevens" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png" alt="Op een telefoon · verzonnen personen en gegevens" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png" alt="Op een telefoon · verzonnen personen en gegevens" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png" alt="Op een telefoon · verzonnen personen en gegevens" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png?v=20261205" alt="Op een telefoon · verzonnen personen en gegevens" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png?v=20261205" alt="Op een telefoon · verzonnen personen en gegevens" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png?v=20261205" alt="Op een telefoon · verzonnen personen en gegevens" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png?v=20261205" alt="Op een telefoon · verzonnen personen en gegevens" width="180"></td>
   </tr>
 </table>
 

@@ -20,7 +20,7 @@ offene Fenster und keine Regeln zum Schreiben. Sie arbeitet mit dem, was du
 schon hast: Generic Thermostat, Heizkörperthermostate, smarte Thermostate
 oder ein einfaches Relais.
 
-<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Die Karte im Einsatz · erfundene Personen und Daten" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif?v=20261205" alt="Die Karte im Einsatz · erfundene Personen und Daten" width="440"></a></p>
 
 <p align="center"><sub>Die Karte im Einsatz · erfundene Personen und Daten · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">das Video in besserer Qualität</a></sub></p>
 
@@ -83,15 +83,15 @@ Ressourcen des Dashboards hinzugefügt.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png" alt="Das Haus mit Personen, Modus und Schaltflächen, ein offener Raum und die anderen eingeklappt" width="360"><br><sub>Das Haus und seine Räume</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png" alt="Details eines Raums: Temperaturen, Feuchtigkeit, der nächste optimale Stopp und was der Raum gelernt hat" width="360"><br><sub>Was ein Raum gelernt hat</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png?v=20261205" alt="Das Haus mit Personen, Modus und Schaltflächen, ein offener Raum und die anderen eingeklappt" width="360"><br><sub>Das Haus und seine Räume</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png?v=20261205" alt="Details eines Raums: Temperaturen, Feuchtigkeit, der nächste optimale Stopp und was der Raum gelernt hat" width="360"><br><sub>Was ein Raum gelernt hat</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png" alt="Das Diagramm: Temperatur, Ziel, Heizen, Außentemperatur und die vorhergesagte Temperatur" width="720"><br><sub>7 Tage Verlauf und die nächsten 12 Stunden, mit der Temperatur, die der Raum erwartet</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png?v=20261205" alt="Das Diagramm: Temperatur, Ziel, Heizen, Außentemperatur und die vorhergesagte Temperatur" width="720"><br><sub>7 Tage Verlauf und die nächsten 12 Stunden, mit der Temperatur, die der Raum erwartet</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png" alt="Eine manuelle Änderung mit geöffnetem Bereich Für eine Weile setzen, helles Design" width="360"><br><sub>Eine Stufe oder Temperatur für eine Weile setzen</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png" alt="Kompakte Karte: eine Kachel pro Raum" width="360"><br><sub>Kompakt: eine Kachel pro Raum</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png?v=20261205" alt="Eine manuelle Änderung mit geöffnetem Bereich Für eine Weile setzen, helles Design" width="360"><br><sub>Eine Stufe oder Temperatur für eine Weile setzen</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png?v=20261205" alt="Kompakte Karte: eine Kachel pro Raum" width="360"><br><sub>Kompakt: eine Kachel pro Raum</sub></td>
   </tr>
 </table>
 
@@ -115,24 +115,24 @@ Geräte der Räume mit ihrer Batterie. Keine Einrichtung nötig; Details in der
 
 <table>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png" alt="Das ganze Haus auf einem Bildschirm, die Räume nach Etage · erfundene Personen und Daten" width="720"><br><sub>Das ganze Haus auf einem Bildschirm, die Räume nach Etage</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png?v=20261205" alt="Das ganze Haus auf einem Bildschirm, die Räume nach Etage · erfundene Personen und Daten" width="720"><br><sub>Das ganze Haus auf einem Bildschirm, die Räume nach Etage</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png" alt="Die kommende Woche jedes Raums, mit dem Kalender · erfundene Personen und Daten" width="360"><br><sub>Die kommende Woche jedes Raums, mit dem Kalender</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png" alt="Heizzeit und Außentemperatur · erfundene Personen und Daten" width="360"><br><sub>Heizzeit und Außentemperatur</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png?v=20261205" alt="Die kommende Woche jedes Raums, mit dem Kalender · erfundene Personen und Daten" width="360"><br><sub>Die kommende Woche jedes Raums, mit dem Kalender</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png?v=20261205" alt="Heizzeit und Außentemperatur · erfundene Personen und Daten" width="360"><br><sub>Heizzeit und Außentemperatur</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png" alt="Wann jeder Raum heizt, Stunde für Stunde · erfundene Personen und Daten" width="360"><br><sub>Wann jeder Raum heizt, Stunde für Stunde</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png" alt="Feuchtigkeit und Schimmelrisiko, jedes Gerät mit seiner Batterie · erfundene Personen und Daten" width="360"><br><sub>Feuchtigkeit und Schimmelrisiko, jedes Gerät mit seiner Batterie</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png?v=20261205" alt="Wann jeder Raum heizt, Stunde für Stunde · erfundene Personen und Daten" width="360"><br><sub>Wann jeder Raum heizt, Stunde für Stunde</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png?v=20261205" alt="Feuchtigkeit und Schimmelrisiko, jedes Gerät mit seiner Batterie · erfundene Personen und Daten" width="360"><br><sub>Feuchtigkeit und Schimmelrisiko, jedes Gerät mit seiner Batterie</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png" alt="Auf dem Handy · erfundene Personen und Daten" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png" alt="Auf dem Handy · erfundene Personen und Daten" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png" alt="Auf dem Handy · erfundene Personen und Daten" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png" alt="Auf dem Handy · erfundene Personen und Daten" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png?v=20261205" alt="Auf dem Handy · erfundene Personen und Daten" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png?v=20261205" alt="Auf dem Handy · erfundene Personen und Daten" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png?v=20261205" alt="Auf dem Handy · erfundene Personen und Daten" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png?v=20261205" alt="Auf dem Handy · erfundene Personen und Daten" width="180"></td>
   </tr>
 </table>
 

@@ -19,7 +19,7 @@ Cald la venirea acasă, mai rece când nu e nimeni, fără căldură irosită pe
 fereastră deschisă și fără reguli de scris. Funcționează cu ce există deja:
 Generic Thermostat, TRV-uri, termostate inteligente sau un simplu releu.
 
-<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Cardul în folosire · persoane și date inventate" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif?v=20261205" alt="Cardul în folosire · persoane și date inventate" width="440"></a></p>
 
 <p align="center"><sub>Cardul în folosire · persoane și date inventate · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">video-ul la calitate mai bună</a></sub></p>
 
@@ -79,15 +79,15 @@ dashboard-ului.
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png" alt="Casa cu persoanele, modul și butoanele, o cameră deschisă și celelalte camere pliate" width="360"><br><sub>Casa și camerele</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png" alt="Detaliile camerei: temperaturi, umiditate, următoarea oprire anticipată și ce a învățat camera" width="360"><br><sub>Ce a învățat o cameră</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png?v=20261205" alt="Casa cu persoanele, modul și butoanele, o cameră deschisă și celelalte camere pliate" width="360"><br><sub>Casa și camerele</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png?v=20261205" alt="Detaliile camerei: temperaturi, umiditate, următoarea oprire anticipată și ce a învățat camera" width="360"><br><sub>Ce a învățat o cameră</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png" alt="Graficul: temperatura, ținta, încălzirea, temperatura de afară și temperatura prezisă" width="720"><br><sub>7 zile de istoric și următoarele 12 ore, cu temperatura pe care o așteaptă camera</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png?v=20261205" alt="Graficul: temperatura, ținta, încălzirea, temperatura de afară și temperatura prezisă" width="720"><br><sub>7 zile de istoric și următoarele 12 ore, cu temperatura pe care o așteaptă camera</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png" alt="O modificare manuală cu secțiunea Setează temporar deschisă, temă deschisă" width="360"><br><sub>Un nivel sau o temperatură pentru o vreme</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png" alt="Cardul compact: o placă pe cameră" width="360"><br><sub>Compact: o placă pe cameră</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png?v=20261205" alt="O modificare manuală cu secțiunea Setează temporar deschisă, temă deschisă" width="360"><br><sub>Un nivel sau o temperatură pentru o vreme</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png?v=20261205" alt="Cardul compact: o placă pe cameră" width="360"><br><sub>Compact: o placă pe cameră</sub></td>
   </tr>
 </table>
 
@@ -110,24 +110,24 @@ bateria lor. Nu cere nicio setare; detaliile sunt în
 
 <table>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png" alt="Toată casa pe un ecran, camerele grupate pe etaje · persoane și date inventate" width="720"><br><sub>Toată casa pe un ecran, camerele grupate pe etaje</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png?v=20261205" alt="Toată casa pe un ecran, camerele grupate pe etaje · persoane și date inventate" width="720"><br><sub>Toată casa pe un ecran, camerele grupate pe etaje</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png" alt="Săptămâna care urmează a fiecărei camere, cu calendarul · persoane și date inventate" width="360"><br><sub>Săptămâna care urmează a fiecărei camere, cu calendarul</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png" alt="Timpul de încălzire față de temperatura de afară · persoane și date inventate" width="360"><br><sub>Timpul de încălzire față de temperatura de afară</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png?v=20261205" alt="Săptămâna care urmează a fiecărei camere, cu calendarul · persoane și date inventate" width="360"><br><sub>Săptămâna care urmează a fiecărei camere, cu calendarul</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png?v=20261205" alt="Timpul de încălzire față de temperatura de afară · persoane și date inventate" width="360"><br><sub>Timpul de încălzire față de temperatura de afară</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png" alt="Când încălzește fiecare cameră, oră cu oră · persoane și date inventate" width="360"><br><sub>Când încălzește fiecare cameră, oră cu oră</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png" alt="Umiditatea și riscul de mucegai, fiecare dispozitiv cu bateria lui · persoane și date inventate" width="360"><br><sub>Umiditatea și riscul de mucegai, fiecare dispozitiv cu bateria lui</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png?v=20261205" alt="Când încălzește fiecare cameră, oră cu oră · persoane și date inventate" width="360"><br><sub>Când încălzește fiecare cameră, oră cu oră</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png?v=20261205" alt="Umiditatea și riscul de mucegai, fiecare dispozitiv cu bateria lui · persoane și date inventate" width="360"><br><sub>Umiditatea și riscul de mucegai, fiecare dispozitiv cu bateria lui</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png" alt="Pe telefon · persoane și date inventate" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png" alt="Pe telefon · persoane și date inventate" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png" alt="Pe telefon · persoane și date inventate" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png" alt="Pe telefon · persoane și date inventate" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png?v=20261205" alt="Pe telefon · persoane și date inventate" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png?v=20261205" alt="Pe telefon · persoane și date inventate" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png?v=20261205" alt="Pe telefon · persoane și date inventate" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png?v=20261205" alt="Pe telefon · persoane și date inventate" width="180"></td>
   </tr>
 </table>
 
@@ -155,7 +155,7 @@ bateria lor. Nu cere nicio setare; detaliile sunt în
 
 Necesită Home Assistant **2026.6.0** sau mai nou.
 
-<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png" alt="Configuratorul: fiecare alegere explicată, cu ce schimbă și un exemplu" width="420" align="right"></a>
+<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png?v=20261205" alt="Configuratorul: fiecare alegere explicată, cu ce schimbă și un exemplu" width="420" align="right"></a>
 
 **Nu e clar ce trebuie ales?** [Configuratorul interactiv](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html)
 începe cu ce încălzește locuința și completează răspunsurile potrivite, apoi

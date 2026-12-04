@@ -174,6 +174,16 @@ schimbare ar fi luată pentru toată camera. Pentru o cameră cu dispozitive de
 feluri diferite (aer condiționat și calorifer, încălzire în pardoseală și TRV)
 e mai potrivit *Doar acel termostat*.
 
+**Un termostat de perete ca telecomandă a camerei.** Un senzor sau un termostat
+de perete cu ținta lui (în Home Assistant, o entitate climate) poate comanda
+toată camera: se adaugă la termostatele camerei, lângă TRV-uri, și se alege
+*Toată camera*. O țintă schimbată pe el contează atunci ca modificare manuală
+pentru cameră și se trimite tuturor TRV-urilor; temperatura camerei vine tot de
+la senzorii de temperatură ai camerei. În primele minute după ce SHC i-a trimis
+o valoare, punerea pe el a exact valorii pe care o arăta înainte e luată drept
+raportul întârziat al acelei valori (cum fac unele TRV-uri) și ținta se trimite
+din nou; orice altă valoare rămâne.
+
 **Dacă o regulă mai importantă intervine.** Dacă în timpul unei modificări
 manuale se deschide o fereastră (sau alt dispozitiv încălzește camera, intervine
 antiînghețul, sau se schimbă modul), dispozitivele se schimbă după acea regulă. Când regula se termină,

@@ -172,6 +172,16 @@ for the whole room. For a room with different kinds of devices (an air
 conditioner and a radiator, floor heating and a TRV) *Only that thermostat* is
 the better choice.
 
+**A wall thermostat as the remote of the room.** A wall sensor or thermostat
+with its own setpoint (shown in Home Assistant as a climate entity) can control
+the whole room: add it to the room's thermostats, next to the TRVs, and choose
+*The whole room*. A setpoint changed on it then counts as a manual change for
+the room and is sent to every TRV; the room temperature still comes from the
+room's temperature sensors. In the first minutes after SHC sent a value to it,
+setting on it exactly the value it showed before is taken as a late report of
+that value (as some TRVs do) and the target is sent again; any other value is
+kept.
+
 **If a more important rule steps in.** If a window opens during a manual change
 (or another device heats the room, frost protection steps in, or the mode changes), the devices follow that
 rule. When it ends, the manual value is set again: the value from the card /

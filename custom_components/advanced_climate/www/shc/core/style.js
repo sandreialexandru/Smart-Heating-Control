@@ -677,6 +677,12 @@ export const STYLE = `
   @container (max-width: 400px) {
     .sbtn { flex-direction: column; gap: 2px; min-height: 56px; padding: 4px; font-size: 0.85em; }
   }
+  /* Four in a row: the icon above the name until each has about 130 px, as three do
+     under 400 px (a name beside its icon would break inside a word). */
+  .sbtns.c4 { container-type: inline-size; }
+  @container (max-width: 544px) {
+    .sbtns.c4 .sbtn { flex-direction: column; gap: 2px; min-height: 56px; padding: 4px; font-size: 0.85em; }
+  }
   .sbtn.back { border-color: var(--ac-active-line); background: var(--ac-active-bg); color: var(--ac-active-fg); font-weight: 600; }
   .sbtn.lock.on { border-color: var(--ac-active-line); background: var(--ac-active-bg); color: var(--ac-active-fg); }
   .sbtn.lock.on ha-icon { color: var(--ac-accent); }

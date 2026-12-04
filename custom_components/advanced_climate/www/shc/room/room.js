@@ -198,7 +198,7 @@ export const RoomMixin = (Base) =>
       // Up to 3 per row, 4 when 3 would leave one button alone on the last row
       // (7: 4 + 3), and 4 as two rows of 2.
       const cols = count <= 3 ? count : count === 4 ? 2 : count % 3 === 1 ? 4 : 3;
-      return { buttons: `<div class="sbtns" style="--cols:${cols}">${buttons}</div>`, bodies };
+      return { buttons: `<div class="sbtns c${cols}" style="--cols:${cols}">${buttons}</div>`, bodies };
     }
 
     /**

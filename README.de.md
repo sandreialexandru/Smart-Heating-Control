@@ -20,9 +20,9 @@ offene Fenster und keine Regeln zum Schreiben. Sie arbeitet mit dem, was du
 schon hast: Generic Thermostat, Heizkörperthermostate, smarte Thermostate
 oder ein einfaches Relais.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Die Karte im Einsatz · erfundene Personen und Daten" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Die Karte im Einsatz · erfundene Personen und Daten" width="440"></a></p>
 
-<p align="center"><sub>Die Karte im Einsatz · erfundene Personen und Daten · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">das Video in besserer Qualität</a></sub></p>
+<p align="center"><sub>Die Karte im Einsatz · erfundene Personen und Daten · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">das Video in besserer Qualität</a></sub></p>
 
 ## Was sie macht
 

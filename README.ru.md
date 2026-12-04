@@ -21,9 +21,9 @@
 что у вас уже есть: Generic Thermostat, термоголовки, умные термостаты или
 простое реле.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Карточка в работе · вымышленные люди и данные" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Карточка в работе · вымышленные люди и данные" width="440"></a></p>
 
-<p align="center"><sub>Карточка в работе · вымышленные люди и данные · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">видео в лучшем качестве</a></sub></p>
+<p align="center"><sub>Карточка в работе · вымышленные люди и данные · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">видео в лучшем качестве</a></sub></p>
 
 ## Что оно делает
 

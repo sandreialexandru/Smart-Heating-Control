@@ -20,9 +20,9 @@ da una finestra aperta e nessuna regola da scrivere. Funziona con quello che
 hai già: Generic Thermostat, valvole termostatiche, termostati smart o un
 semplice relè.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="La scheda in uso · persone e dati inventati" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="La scheda in uso · persone e dati inventati" width="440"></a></p>
 
-<p align="center"><sub>La scheda in uso · persone e dati inventati · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">il video in qualità migliore</a></sub></p>
+<p align="center"><sub>La scheda in uso · persone e dati inventati · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">il video in qualità migliore</a></sub></p>
 
 ## Cosa fa
 

@@ -19,9 +19,9 @@ Warm als je thuiskomt, koeler als er niemand is, geen warmte voor een open
 raam en geen regels om te schrijven. Het werkt met wat je al hebt: Generic
 Thermostat, slimme radiatorkranen, slimme thermostaten of gewoon een relais.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="De kaart in gebruik · verzonnen personen en gegevens" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="De kaart in gebruik · verzonnen personen en gegevens" width="440"></a></p>
 
-<p align="center"><sub>De kaart in gebruik · verzonnen personen en gegevens · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">de video in betere kwaliteit</a></sub></p>
+<p align="center"><sub>De kaart in gebruik · verzonnen personen en gegevens · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">de video in betere kwaliteit</a></sub></p>
 
 ## Wat het doet
 

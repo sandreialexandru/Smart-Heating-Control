@@ -20,9 +20,9 @@ Varmt, når du kommer hjem, køligere, når ingen er der, ingen varme til et
 har: Generic Thermostat, radiatortermostater, smarte termostater eller et
 simpelt relæ.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Kortet i brug · opdigtede personer og data" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Kortet i brug · opdigtede personer og data" width="440"></a></p>
 
-<p align="center"><sub>Kortet i brug · opdigtede personer og data · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">videoen i bedre kvalitet</a></sub></p>
+<p align="center"><sub>Kortet i brug · opdigtede personer og data · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">videoen i bedre kvalitet</a></sub></p>
 
 ## Hvad den gør
 

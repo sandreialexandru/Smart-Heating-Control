@@ -19,9 +19,9 @@ Meleg, amikor hazaérsz, hűvösebb, amikor senki sincs otthon, nincs fűtés
 nyitott ablakra, és nem kell szabályokat írni. Azzal működik, ami már megvan:
 Generic Thermostat, termosztátfejek, okos termosztátok vagy egy egyszerű relé.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="A kártya használat közben · kitalált személyek és adatok" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="A kártya használat közben · kitalált személyek és adatok" width="440"></a></p>
 
-<p align="center"><sub>A kártya használat közben · kitalált személyek és adatok · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">a videó jobb minőségben</a></sub></p>
+<p align="center"><sub>A kártya használat közben · kitalált személyek és adatok · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">a videó jobb minőségben</a></sub></p>
 
 ## Mit csinál
 

@@ -20,9 +20,9 @@ Varmt när du kommer hem, svalare när ingen är där, ingen värme till ett
 Generic Thermostat, termostatventiler, smarta termostater eller ett enkelt
 relä.
 
-<p align="center"><a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Kortet i användning · påhittade personer och data" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif" alt="Kortet i användning · påhittade personer och data" width="440"></a></p>
 
-<p align="center"><sub>Kortet i användning · påhittade personer och data · <a href="https://github.com/user-attachments/assets/31181198-e0fa-4510-bbfa-af9f790a19c7">videon i bättre kvalitet</a></sub></p>
+<p align="center"><sub>Kortet i användning · påhittade personer och data · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">videon i bättre kvalitet</a></sub></p>
 
 ## Vad den gör
 

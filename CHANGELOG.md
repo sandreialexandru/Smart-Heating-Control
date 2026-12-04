@@ -95,6 +95,9 @@ GitHub releases.
 
 ### Fixed
 
+- 🔗 **No deprecation warning about the room devices** on Home Assistant
+  2026.12: the link of a room to its house is set when the device info is made
+  (#78).
 - ⏭️ **Next on the forms that have more after them**: the room settings, the
   house setup, the option sections of two forms and the scenarios said Submit
   on every form, as if each one were the last; now Next until the last one

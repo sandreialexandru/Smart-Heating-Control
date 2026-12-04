@@ -150,6 +150,23 @@ async def test_relay_room(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -
     await hass.async_block_till_done()
 
 
+async def test_room_device_under_the_house_without_a_deprecation(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, caplog: pytest.LogCaptureFixture
+) -> None:
+    """The room device is linked to the house device, set when its info is made: no
+    warning about device infos set as dict keys (#78)."""
+    from homeassistant.helpers import device_registry as dr
+
+    entry = await _setup(hass, freezer)
+    reg = dr.async_get(hass)
+    room = next(d for d in reg.devices.values() if d.name == "Bedroom")
+    house = next(
+        d for d in reg.devices.values() if entry.entry_id in d.config_entries and d.id != room.id
+    )
+    assert room.via_device_id == house.id
+    assert "DeviceInfo[" not in caplog.text
+
+
 async def test_relay_off_at_the_maximum_in_a_pause(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory
 ) -> None:

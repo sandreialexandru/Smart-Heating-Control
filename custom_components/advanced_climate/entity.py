@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
@@ -59,19 +61,23 @@ class RoomEntity(Entity):
         self.house = room.house
         self._attr_translation_key = key
         self._attr_unique_id = f"{room.id}_{key}"
-        info = DeviceInfo(
+        # The link to the house device goes in when the info is made: set afterwards
+        # (as a dict key) it is deprecated since device infos are dataclasses (#78),
+        # and an attribute would not work on the versions where they are still dicts.
+        via: dict[str, Any] = {}
+        if _VIA_DEVICE_ID and room.house.device_id:
+            via["via_device_id"] = room.house.device_id
+        elif not _VIA_DEVICE_ID:
+            via["via_device"] = (DOMAIN, room.house.entry.entry_id)
+        self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, room.id)},
             name=room.name,
             manufacturer="Smart Heating Control",
             model="Whole house" if room.is_whole_house else "Room",
             entry_type=DeviceEntryType.SERVICE,
             suggested_area=room.area_name,
+            **via,
         )
-        if _VIA_DEVICE_ID and room.house.device_id:
-            info["via_device_id"] = room.house.device_id  # type: ignore[typeddict-unknown-key]
-        elif not _VIA_DEVICE_ID:
-            info["via_device"] = (DOMAIN, room.house.entry.entry_id)  # type: ignore[typeddict-unknown-key]
-        self._attr_device_info = info
 
     async def async_added_to_hass(self) -> None:
         """Subscribe to updates."""

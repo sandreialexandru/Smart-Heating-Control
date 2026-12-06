@@ -107,6 +107,14 @@ camera ajunge la circa 21,3 °C. Detalii și simulări în
 Apare doar dacă termostatul nu raportează când încălzește (`hvac_action`) sau e
 indisponibil la configurare; altfel pagina se sare.
 
+**Când cere camera căldură.** Cu comanda *Temperatură*, o cameră al cărei TRV
+(sau termostat) raportează `hvac_action` cere căldură, și pornește centrala, cât
+timp TRV-ul spune că încălzește. Senzorul camerei e afișat, scris în TRV cu
+*Calibrare TRV* și folosit la învățare, dar nu decide, iar histerezisul nu se
+folosește. Un TRV care continuă să încălzească peste ținta lui ține centrala
+pornită. Ca să decidă senzorul camerei, cu histerezisul, se pornește
+*Încălzește după senzorul camerei* (mai jos).
+
 | Câmp | Implicit | Ce face |
 | --- | --- | --- |
 | Histerezis | 0,3 °C | Apare doar dacă termostatul nu raportează când încălzește (`hvac_action`) sau e indisponibil la configurare. Atunci se consideră că încălzește de la histerezis sub temperatura setată până la histerezis peste ea, ca un releu. Se folosește pentru cererea de căldură, centrală, timpul de încălzire, învățare și ca toleranță a opririi anticipate. |

@@ -107,6 +107,14 @@ the room peaks at about 21.3 °C. Details and simulations in
 Shown only when the thermostat does not report when it heats (`hvac_action`)
 or is unavailable during the setup; otherwise this page is skipped.
 
+**When the room asks for heat.** With the *Temperature* command, a room whose
+TRV (or thermostat) reports `hvac_action` asks for heat, and starts the boiler,
+while the TRV says it heats. The room sensor is shown, written into the TRV with
+the *TRV calibration* and learned from, but it does not decide, and the
+hysteresis is not used. A TRV that keeps heating above its target keeps the
+boiler running. To have the room sensor decide, with the hysteresis, turn on
+*Heat by the room sensor* (below).
+
 | Field | Default | What it does |
 | --- | --- | --- |
 | Hysteresis | 0.3 °C | Only when the thermostat does not report when it heats (`hvac_action`) or is unavailable during the setup. It then counts as heating from hysteresis below its set temperature to hysteresis above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the tolerance of the optimal stop. |

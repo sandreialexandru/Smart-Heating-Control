@@ -310,6 +310,9 @@ runs**:
 - relay: when it is on;
 - on / off thermostat: when it reports heating (`hvac_action`), else when it
   is on;
+- thermostat or TRV commanded by *Temperature*: when it reports heating
+  (`hvac_action`), else from the hysteresis below its set temperature to the
+  hysteresis above it, like a relay;
 - with a *Heat source* set: in addition, only while the source runs (not for a
   room with *Heats from the heat source of the house* off).
 

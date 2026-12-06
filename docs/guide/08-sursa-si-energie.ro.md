@@ -312,6 +312,9 @@ merge sursa ei**:
 - releu: când e pornit;
 - termostat pornit / oprit: când raportează că încălzește (`hvac_action`),
   altfel când e pornit;
+- termostat sau TRV comandat prin *Temperatură*: când raportează că încălzește
+  (`hvac_action`), altfel de la histerezis sub temperatura setată până la
+  histerezis peste ea, ca un releu;
 - cu *Sursa de căldură* setată: în plus, doar cât merge și sursa (nu și pentru o
   cameră cu *Se încălzește de la sursa de căldură a casei* oprit).
 

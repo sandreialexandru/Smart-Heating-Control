@@ -335,8 +335,36 @@ export const ChartMixin = (Base) =>
 
       // Labels of the levels (HTML, so the text is not stretched).
       const visible = (sg) => [Math.max(0, x(sg.s)), Math.min(W, x(sg.e))];
-      // A label for each level wide enough, not over another label.
+      // A label for each level wide enough, not over another label. It sits above
+      // its line, or below it when the temperature line (or the expected one) runs
+      // where the label would be, so the label does not hide it.
+      const lines = [
+        shows("temp") ? shown.map(([t, v]) => [x(Math.max(t, d.t0)), y(v)]) : [],
+        shows("pred") ? d.pred.map(([t, v]) => [x(t), y(v)]) : [],
+      ].filter((pts) => pts.length > 1);
+      const lineAt = (pts, px) => {
+        for (let i = 1; i < pts.length; i++) {
+          const [x0, y0] = pts[i - 1];
+          const [x1, y1] = pts[i];
+          if (px >= x0 && px <= x1) return x1 === x0 ? y1 : y0 + ((y1 - y0) * (px - x0)) / (x1 - x0);
+        }
+        return null;
+      };
+      // Whether a line passes through the box from x0 to x1, from top to bottom.
+      const hits = (x0, x1, top, bottom) =>
+        lines.some((pts) => {
+          const ys = [lineAt(pts, x0), lineAt(pts, x1), ...pts.filter(([px]) => px > x0 && px < x1).map(([, py]) => py)].filter(
+            (v) => v !== null
+          );
+          return ys.length > 0 && Math.max(...ys) >= top && Math.min(...ys) <= bottom;
+        });
+      // The height of a label and its gap (about 19 px) in the units of the chart: by the
+      // chart as drawn now (in the open window first), else by its usual height.
+      const drawn = [...(this.shadowRoot?.querySelectorAll(`.hchart[data-chart="${CSS.escape(String(a.room_id))}"]`) || [])];
+      const shownChart = drawn.find((el) => el.closest("dialog[open]")) || drawn.find((el) => el.clientHeight > 0);
+      const LABEL_H = (19 * H) / (shownChart?.clientHeight || (hasOut ? 210 : 170));
       const placed = optimalPlace ? [optimalPlace] : [];
+      const below = new Set();
       const labels = (shows("target") ? d.segs : [])
         .filter((sg, i) => {
           // The rest of the same level after an optimal start / stop has no second label.
@@ -351,6 +379,9 @@ export const ChartMixin = (Base) =>
             return false;
           }
           placed.push([lx, yy, wide]);
+          if (hits(lx, lx + wide, yy - LABEL_H, yy) && !hits(lx, lx + wide, yy, yy + LABEL_H) && yy + LABEL_H <= BOTTOM) {
+            below.add(sg);
+          }
           return true;
         })
         .map((sg) => {
@@ -359,7 +390,7 @@ export const ChartMixin = (Base) =>
           const place =
             xs > W * 0.7 ? `right:${100 - (xe / W) * 100}%` : `left:${(xs / W) * 100}%`;
           const name = sg.preset ? `${esc(this._presetName(a, sg.preset))} ` : "";
-          return `<span class="lvl ${sg.future ? "future" : ""} ${xs > W * 0.7 ? "end" : ""}" style="${place};top:${
+          return `<span class="lvl ${sg.future ? "future" : ""} ${xs > W * 0.7 ? "end" : ""} ${below.has(sg) ? "below" : ""}" style="${place};top:${
             (y(sg.v) / H) * 100
           }%;--c:${PRESET_COLORS[sg.preset] || TEMP_COLOR}">${name}${sg.v}°</span>`;
         })

@@ -101,6 +101,11 @@ GitHub releases.
 
 ### Fixed
 
+- 🏷️ **Level labels on the chart no longer hide the temperature line**: a label
+  moves under its line when the temperature (or the expected one) runs where
+  it would sit, above it otherwise (#88).
+- 🔘 **Four buttons in a row no longer break a name inside a word** on narrower
+  cards: the icon goes above the name until each button has about 130 px.
 - 🔗 **No deprecation warning about the room devices** on Home Assistant
   2026.12: the link of a room to its house is set when the device info is made
   (#78).

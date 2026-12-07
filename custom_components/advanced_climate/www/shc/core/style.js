@@ -290,6 +290,9 @@ export const STYLE = `
     padding: 1px 6px; border-radius: 6px; background: color-mix(in srgb, var(--card-background-color) 88%, transparent);
     color: var(--primary-text-color); display: inline-flex; align-items: center; gap: 5px; }
   .overlay .lvl.end { transform: translate(-4px, calc(-100% - 4px)); }
+  /* Under its line when the temperature line runs where the label would be. */
+  .overlay .lvl.below { transform: translate(4px, 4px); }
+  .overlay .lvl.end.below { transform: translate(-4px, 4px); }
   .overlay .lvl::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
   .overlay .lvl.future { color: var(--ac-muted); }
   .ylabels span { position: absolute; right: calc(100% + 6px); transform: translateY(-50%); font-size: 0.68em;

@@ -413,3 +413,40 @@ test("no profile today: the day says frost protection, with the next change, wit
   });
   ok(!r.bar && /Today · Frost protection/i.test(r.text), JSON.stringify(r));
 });
+
+// Each level label against the temperature line drawn under it: the points of the line inside the label.
+const labelsOverLine = (p, inPopup) => p.evaluate((pop) => {
+  const root = pop ? card.shadowRoot.querySelector("dialog.chartpop") : card.shadowRoot;
+  const chart = root.querySelector(".hchart");
+  const line = chart.querySelector(".templine");
+  const m = line.getScreenCTM();
+  const pts = [];
+  for (let l = 0, n = line.getTotalLength(); l <= n; l += 2) {
+    const q = line.getPointAtLength(l);
+    pts.push([m.a * q.x + m.c * q.y + m.e, m.b * q.x + m.d * q.y + m.f]);
+  }
+  return [...chart.querySelectorAll(".overlay .lvl")].map((el) => {
+    const r = el.getBoundingClientRect();
+    return { text: el.textContent.trim(), below: el.classList.contains("below"), over: pts.filter(([x, y]) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom).length };
+  });
+}, inPopup);
+
+test("level labels: under their line when the temperature runs just above it, so they do not hide it (#88)", async (p) => {
+  for (const temp of [21.3, 21.5, 21.8]) {
+    await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", current: temp, target: 21 }], historyTemp: temp });
+    await openChart(p);
+    const labels = await labelsOverLine(p, true);
+    ok(labels.length > 0, "labels shown");
+    for (const l of labels) eq(l.over, 0, `${temp}: ${l.text} over the line`);
+    // Just above the target the line runs where the label would be: it moves under.
+    if (temp === 21.3) ok(labels.some((l) => l.below), `${temp}: a label moved under its line`);
+  }
+});
+
+test("level labels: above their line as before when the temperature runs under it", async (p) => {
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", current: 20.5, target: 21 }], historyTemp: 20.5 });
+  await openChart(p);
+  const labels = await labelsOverLine(p, true);
+  ok(labels.length > 0, "labels shown");
+  for (const l of labels) { eq(l.over, 0, `${l.text} over the line`); eq(l.below, false, `${l.text} stays above`); }
+});

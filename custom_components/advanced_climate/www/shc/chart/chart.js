@@ -569,8 +569,9 @@ export const ChartMixin = (Base) =>
         else break;
       }
       const seg = d.segs.find((sg) => sg.s <= t && t < sg.e);
-      const heating = d.heat.some(([s, e]) => s <= t && t <= e);
-      const predHeating = t > d.now && (d.predHeat || []).some(([s, e]) => s <= t && t <= e);
+      // The period of heating under the cursor (and how long it lasted, or lasts so far).
+      const heating = d.heat.find(([s, e]) => s <= t && t <= e);
+      const predHeating = t > d.now ? (d.predHeat || []).find(([s, e]) => s <= t && t <= e) : null;
       let out = null;
       let outForecast = false;
       if (t <= d.now) {
@@ -612,9 +613,19 @@ export const ChartMixin = (Base) =>
           } ${seg.v}° · ${esc(this._presetName(a, seg.preset) || "")}</span>`
         );
       }
-      if (heating && !hidden.has("heat")) rows.push(`<span class="hotword"><i class="lg-heat"></i>${this._t("heating")}</span>`);
+      if (heating && !hidden.has("heat")) {
+        const [, end, start, still] = heating;
+        const lasted = this._duration((end - (start ?? heating[0])) / 60000);
+        rows.push(
+          `<span class="hotword"><i class="lg-heat"></i>${this._t("heating")} · ${esc(still ? `${lasted} ${this._t("so_far")}` : lasted)}</span>`
+        );
+      }
       if (predHeating && !hidden.has("heat")) {
-        rows.push(`<span class="hotword"><i class="lg-heat future"></i>${this._t("heating")} · ${esc(this._t("tip_pred"))}</span>`);
+        rows.push(
+          `<span class="hotword"><i class="lg-heat future"></i>${this._t("heating")} · ${esc(this._t("tip_pred"))} · ${esc(
+            this._duration((predHeating[1] - predHeating[0]) / 60000)
+          )}</span>`
+        );
       }
       if (out !== null) {
         rows.push(

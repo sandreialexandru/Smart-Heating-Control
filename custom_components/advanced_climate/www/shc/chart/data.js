@@ -292,17 +292,18 @@ export const ChartDataMixin = (Base) =>
       const current = num(a.current_temperature);
       if (current !== null) temp.push([now, current]);
 
+      // The periods it heated: [start drawn, end, start, still heating].
       const heat = [];
       if (hist) {
         let on = null;
         for (const [t, state] of hist.heat) {
-          if (state && on === null) on = Math.max(t, t0);
+          if (state && on === null) on = t;
           if (!state && on !== null) {
-            heat.push([on, t]);
+            heat.push([Math.max(on, t0), t, on, false]);
             on = null;
           }
         }
-        if (on !== null) heat.push([on, now]);
+        if (on !== null) heat.push([Math.max(on, t0), now, on, true]);
       } else if (a.heating ?? a.heat_demand) {
         heat.push([now - 5 * 60 * 1000, now]);
       }

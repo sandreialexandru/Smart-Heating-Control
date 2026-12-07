@@ -195,7 +195,8 @@
           const wave = o.historyWave;
           if (id.endsWith("_room_temperature")) out[id] = pts((t) => ({ s: String(T(wave ? wave.mid + wave.amp * Math.sin((t / 60e3 / wave.minutes) * 2 * Math.PI) : o.historyTemp ?? 19.5 + 1.5 * Math.sin(t / HOUR / 24 * 2 * Math.PI))), lu: t / 1000 }));
           else if (id.endsWith("_target_temperature")) out[id] = [{ s: String(T(21)), a: { preset: "home" }, lu: s / 1000 }];
-          else if (id.endsWith("_heat_demand")) out[id] = pts((t) => ({ s: Math.floor(t / HOUR) % 3 === 0 ? "on" : "off", a: { heating: true }, lu: t / 1000 }));
+          // o.heatingFor: heating only for the last minutes given (else an hour on in every three).
+          else if (id.endsWith("_heat_demand")) out[id] = pts((t) => ({ s: (o.heatingFor != null ? t >= now - o.heatingFor * 60e3 : Math.floor(t / HOUR) % 3 === 0) ? "on" : "off", a: { heating: true }, lu: t / 1000 }));
           else if (id.endsWith("_outdoor_average")) out[id] = pts((t) => ({ s: "5", a: { latest: T(5 + 3 * Math.sin(t / HOUR)) }, lu: t / 1000 }));
           // A price that is high 2 hours of 6 and low 2 of 6; a PV surplus that is above 1000 W 3 hours of 8.
           else if (id === "sensor.price") out[id] = pts((t) => ({ s: String([0.9, 0.9, 0.5, 0.5, 0.2, 0.2][Math.floor(t / HOUR) % 6]), lu: t / 1000 }));

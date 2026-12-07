@@ -466,3 +466,43 @@ test("level labels: with the room going up and down around its target, a label h
     for (const l of labels) if (l.over > 0) ok(l.see, `${JSON.stringify(wave)}: ${l.text} hides the line (${l.over} points)`);
   }
 });
+
+// #90: the tooltip tells how long the heating under the cursor lasted.
+const tipAtBar = (p, which) => p.evaluate(async (w) => {
+  const bars = [...card.shadowRoot.querySelectorAll("dialog.chartpop .heatbar:not(.future)")];
+  const bar = w === "last" ? bars.at(-1) : bars.find((b) => b.getBoundingClientRect().width > 20);
+  const r = bar.getBoundingClientRect();
+  const chart = card.shadowRoot.querySelector("dialog.chartpop .hchart").getBoundingClientRect();
+  const x = w === "last" ? r.right - 3 : r.left + r.width / 2;
+  bar.ownerSVGElement.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, composed: true, clientX: x, clientY: chart.top + 40, pointerType: "mouse" }));
+  await sleep(150);
+  const tip = card.shadowRoot.querySelector("dialog.chartpop .tip") || card.shadowRoot.querySelector(".tip");
+  return tip.innerText;
+}, which);
+
+test("chart tooltip: how long the heating under the cursor lasted (#90)", async (p) => {
+  await mount(p, {}, { rooms: R1 }); await openChart(p);
+  const text = await tipAtBar(p, "first");
+  ok(/Heating · (1 h|5\d min|6\d min)\b/.test(text) && !/so far/.test(text), "an hour on in every three: " + text);
+});
+
+test("chart tooltip: heating still going says how long so far (#90)", async (p) => {
+  await mount(p, {}, { rooms: R1, heatingFor: 40 }); await openChart(p);
+  const text = await tipAtBar(p, "last");
+  ok(/Heating · (3\d|4\d) min so far/.test(text), "on for the last 40 min: " + text);
+});
+
+test("chart tooltip: the heating expected ahead says how long it is expected to last (#90)", async (p) => {
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", current: 17, target: 21 }] }); await openChart(p);
+  const text = await p.evaluate(async () => {
+    const bar = card.shadowRoot.querySelector("dialog.chartpop .heatbar.future");
+    if (!bar) return "no expected heating";
+    const r = bar.getBoundingClientRect();
+    const chart = card.shadowRoot.querySelector("dialog.chartpop .hchart").getBoundingClientRect();
+    bar.ownerSVGElement.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, composed: true, clientX: r.left + r.width / 2, clientY: chart.top + 40, pointerType: "mouse" }));
+    await sleep(150);
+    const tip = card.shadowRoot.querySelector("dialog.chartpop .tip");
+    return tip.innerText.replace(/\n/g, " / ");
+  });
+  ok(/Heating · predicted · (\d+ h( \d+ min)?|\d+ min)/.test(text), text);
+});

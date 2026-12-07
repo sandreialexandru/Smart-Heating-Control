@@ -9,6 +9,10 @@ GitHub releases.
 
 ### New
 
+- ⏱️ **The chart tooltip tells how long the heating under the cursor lasted**
+  ("Heating · 42 min", "Heating · 18 min so far" while it still heats, and how
+  long the expected heating ahead lasts), no more reading the start and the
+  end by hand (#90).
 - ➕ **+ / − beside the arc of an open room**, in the card and the panel: 0.1° a
   press from the target shown, sent 2 s after the last press as a manual change
   (lasting as the house sets it); held down, the step repeats. The value pulses

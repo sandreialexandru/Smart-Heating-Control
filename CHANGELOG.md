@@ -106,8 +106,9 @@ GitHub releases.
   Assistant reconnects): what failed is asked again after 30 s instead of 5
   minutes, and at once when the tab is shown again (#89).
 - 🏷️ **Level labels on the chart no longer hide the temperature line**: a label
-  moves under its line when the temperature (or the expected one) runs where
-  it would sit, above it otherwise (#88).
+  moves under its line, or further along it, when the temperature (or the
+  expected one) runs where it would sit; where the line runs all along it (a
+  room going up and down around its target), the line shows through it (#88).
 - 🔘 **Four buttons in a row no longer break a name inside a word** on narrower
   cards: the icon goes above the name until each button has about 130 px.
 - 🔗 **No deprecation warning about the room devices** on Home Assistant

@@ -293,6 +293,8 @@ export const STYLE = `
   /* Under its line when the temperature line runs where the label would be. */
   .overlay .lvl.below { transform: translate(4px, 4px); }
   .overlay .lvl.end.below { transform: translate(-4px, 4px); }
+  /* No place along its line is free of the temperature line: it shows through. */
+  .overlay .lvl.see { background: color-mix(in srgb, var(--card-background-color) 45%, transparent); }
   .overlay .lvl::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); }
   .overlay .lvl.future { color: var(--ac-muted); }
   .ylabels span { position: absolute; right: calc(100% + 6px); transform: translateY(-50%); font-size: 0.68em;

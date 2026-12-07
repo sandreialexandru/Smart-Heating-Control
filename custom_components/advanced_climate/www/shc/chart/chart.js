@@ -336,8 +336,9 @@ export const ChartMixin = (Base) =>
       // Labels of the levels (HTML, so the text is not stretched).
       const visible = (sg) => [Math.max(0, x(sg.s)), Math.min(W, x(sg.e))];
       // A label for each level wide enough, not over another label. It sits above
-      // its line, or below it when the temperature line (or the expected one) runs
-      // where the label would be, so the label does not hide it.
+      // its line where it starts (or ends, near the right edge); when the
+      // temperature line (or the expected one) runs there, it goes under its line,
+      // or further along it, wherever it hides the least of the line.
       const lines = [
         shows("temp") ? shown.map(([t, v]) => [x(Math.max(t, d.t0)), y(v)]) : [],
         shows("pred") ? d.pred.map(([t, v]) => [x(t), y(v)]) : [],
@@ -350,21 +351,28 @@ export const ChartMixin = (Base) =>
         }
         return null;
       };
-      // Whether a line passes through the box from x0 to x1, from top to bottom.
-      const hits = (x0, x1, top, bottom) =>
-        lines.some((pts) => {
-          const ys = [lineAt(pts, x0), lineAt(pts, x1), ...pts.filter(([px]) => px > x0 && px < x1).map(([, py]) => py)].filter(
-            (v) => v !== null
-          );
-          return ys.length > 0 && Math.max(...ys) >= top && Math.min(...ys) <= bottom;
-        });
-      // The height of a label and its gap (about 19 px) in the units of the chart: by the
-      // chart as drawn now (in the open window first), else by its usual height.
+      // How much of the lines runs through the box from x0 to x1, from top to bottom
+      // (points every 2 units across it, and the corners of the lines inside).
+      const hidden_ = (x0, x1, top, bottom) => {
+        let n = 0;
+        for (const pts of lines) {
+          for (let px = x0; px <= x1; px += 2) {
+            const py = lineAt(pts, px);
+            if (py !== null && py >= top && py <= bottom) n += 1;
+          }
+          n += pts.filter(([px, py]) => px > x0 && px < x1 && py >= top && py <= bottom).length;
+        }
+        return n;
+      };
+      // The size of a label (its gap included) in the units of the chart, by the chart as
+      // drawn now (in the open window first), else by its usual size: 19 px high, and
+      // as wide as its text (about 5.6 px a letter at its size) with the dot.
       const drawn = [...(this.shadowRoot?.querySelectorAll(`.hchart[data-chart="${CSS.escape(String(a.room_id))}"]`) || [])];
       const shownChart = drawn.find((el) => el.closest("dialog[open]")) || drawn.find((el) => el.clientHeight > 0);
       const LABEL_H = (19 * H) / (shownChart?.clientHeight || (hasOut ? 210 : 170));
+      const perPx = W / (shownChart?.clientWidth || 600);
       const placed = optimalPlace ? [optimalPlace] : [];
-      const below = new Set();
+      const where = new Map(); // a label moved: {lx, below}
       const labels = (shows("target") ? d.segs : [])
         .filter((sg, i) => {
           // The rest of the same level after an optimal start / stop has no second label.
@@ -379,18 +387,41 @@ export const ChartMixin = (Base) =>
             return false;
           }
           placed.push([lx, yy, wide]);
-          if (hits(lx, lx + wide, yy - LABEL_H, yy) && !hits(lx, lx + wide, yy, yy + LABEL_H) && yy + LABEL_H <= BOTTOM) {
-            below.add(sg);
+          // The box of the label: from its start, as wide as its text.
+          const text = (sg.preset ? `${this._presetName(a, sg.preset)} ` : "") + `${sg.v}°`;
+          const boxW = (text.length * 5.6 + 24) * perPx;
+          const at0 = xs > W * 0.7 ? xe - boxW : xs;
+          // (a label starting at ``from`` is drawn 4 px further, see .lvl)
+          const cost = (from, under) => {
+            const x0 = from + 4 * perPx;
+            if (under) return yy + LABEL_H > BOTTOM ? Infinity : hidden_(x0, x0 + boxW, yy, yy + LABEL_H);
+            return hidden_(x0, x0 + boxW, yy - LABEL_H, yy);
+          };
+          if (cost(at0, false) === 0) return true; // where it always was
+          // Under its line, then along it (above, then under): the place hiding the least.
+          let best = { lx: at0, below: true, n: cost(at0, true) };
+          const last = Math.min(xe, W) - boxW;
+          for (let from = Math.max(xs, 0); from <= last && best.n > 0; from += boxW / 4) {
+            for (const under of [false, true]) {
+              const n = cost(from, under);
+              if (n < best.n) best = { lx: from, below: under, n };
+            }
           }
+          // Where the line runs everywhere along it (a room going up and down around its
+          // target), the label lets the line show through.
+          if (best.n < cost(at0, false)) where.set(sg, { ...best, see: best.n > 0 });
+          else where.set(sg, { stay: true, see: true });
           return true;
         })
         .map((sg) => {
           const [xs, xe] = visible(sg);
+          const how = where.get(sg);
+          const moved = how && !how.stay ? how : null;
+          const end = !moved && xs > W * 0.7;
           // Near the right edge the label ends with the segment, so it stays inside.
-          const place =
-            xs > W * 0.7 ? `right:${100 - (xe / W) * 100}%` : `left:${(xs / W) * 100}%`;
+          const place = moved ? `left:${(moved.lx / W) * 100}%` : end ? `right:${100 - (xe / W) * 100}%` : `left:${(xs / W) * 100}%`;
           const name = sg.preset ? `${esc(this._presetName(a, sg.preset))} ` : "";
-          return `<span class="lvl ${sg.future ? "future" : ""} ${xs > W * 0.7 ? "end" : ""} ${below.has(sg) ? "below" : ""}" style="${place};top:${
+          return `<span class="lvl ${sg.future ? "future" : ""} ${end ? "end" : ""} ${moved?.below ? "below" : ""} ${how?.see ? "see" : ""}" style="${place};top:${
             (y(sg.v) / H) * 100
           }%;--c:${PRESET_COLORS[sg.preset] || TEMP_COLOR}">${name}${sg.v}°</span>`;
         })

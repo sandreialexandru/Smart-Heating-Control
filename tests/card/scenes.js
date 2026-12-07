@@ -136,6 +136,9 @@ const SCENES = [
   ["chart-hover-future", {}, { rooms: R1 }, steps(openChart(), hoverChart(0.85, 0.4))],
   ["chart-legend-off", {}, { rooms: R1 }, steps(openChart(), click('[data-action="series"][data-series="temp"]'))],
   ["chart-sun", {}, { rooms: [{ id: "r1", name: "Bedroom", sunGain: 1.5 }], sun: 0.4 }, openChart()],
+  // #88: a room going up and down around its target, and one just above it.
+  ["chart-labels-wave", {}, { rooms: [{ id: "r1", name: "Bedroom", current: 21, target: 21 }], historyWave: { mid: 21, amp: 0.3, minutes: 50 }, historyStepMin: 5 }, openChart()],
+  ["chart-labels-above", {}, { rooms: [{ id: "r1", name: "Bedroom", current: 21.3, target: 21 }], historyTemp: 21.3 }, openChart()],
   ["chart-optimal-start", {}, { rooms: [{ id: "r1", name: "Bedroom", estimate: OPTIMAL, current: 18.5 }] }, openChart()],
   ["chart-band", {}, { rooms: [{ id: "r1", name: "Bedroom", current: 21, target: 21, band: [0.3, 0.3], tau: 60 }] }, openChart()],
   ["chart-zoom-1h-pan", {}, { rooms: R1 }, steps(openChart(), click('[data-action="zoom"][data-zoom="1h"]'), async (p) => {

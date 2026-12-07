@@ -427,7 +427,8 @@ const labelsOverLine = (p, inPopup) => p.evaluate((pop) => {
   }
   return [...chart.querySelectorAll(".overlay .lvl")].map((el) => {
     const r = el.getBoundingClientRect();
-    return { text: el.textContent.trim(), below: el.classList.contains("below"), over: pts.filter(([x, y]) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom).length };
+    return { text: el.textContent.trim(), below: el.classList.contains("below"), see: el.classList.contains("see"),
+      over: pts.filter(([x, y]) => x >= r.left && x <= r.right && y >= r.top && y <= r.bottom).length };
   });
 }, inPopup);
 
@@ -448,5 +449,20 @@ test("level labels: above their line as before when the temperature runs under i
   await openChart(p);
   const labels = await labelsOverLine(p, true);
   ok(labels.length > 0, "labels shown");
-  for (const l of labels) { eq(l.over, 0, `${l.text} over the line`); eq(l.below, false, `${l.text} stays above`); }
+  for (const l of labels) {
+    eq(l.over, 0, `${l.text} over the line`);
+    // The level of the past (the expected line ahead may move the later ones).
+    if (l.text.startsWith("Home")) { eq(l.below, false, `${l.text} stays above`); eq(l.see, false, `${l.text} not see-through`); }
+  }
+});
+
+test("level labels: with the room going up and down around its target, a label hides at most a little of the line (#88)", async (p) => {
+  for (const wave of [{ mid: 21, amp: 0.3, minutes: 50 }, { mid: 21.2, amp: 0.3, minutes: 90 }, { mid: 20.9, amp: 0.4, minutes: 70 }]) {
+    await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", current: wave.mid, target: 21 }], historyWave: wave, historyStepMin: 5 });
+    await openChart(p);
+    const labels = await labelsOverLine(p, true);
+    ok(labels.length > 0, "labels shown");
+    // Over the line only where no place is free of it, and then the line shows through.
+    for (const l of labels) if (l.over > 0) ok(l.see, `${JSON.stringify(wave)}: ${l.text} hides the line (${l.over} points)`);
+  }
 });

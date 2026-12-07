@@ -191,7 +191,9 @@
         for (const id of msg.entity_ids) {
           if (o.emptyHistory) { out[id] = []; continue; }
           // o.historyTemp: the room at one temperature all along (else a slow wave).
-          if (id.endsWith("_room_temperature")) out[id] = pts((t) => ({ s: String(T(o.historyTemp ?? 19.5 + 1.5 * Math.sin(t / HOUR / 24 * 2 * Math.PI))), lu: t / 1000 }));
+          // o.historyWave {mid, amp, minutes}: the room going up and down around mid (a hysteresis).
+          const wave = o.historyWave;
+          if (id.endsWith("_room_temperature")) out[id] = pts((t) => ({ s: String(T(wave ? wave.mid + wave.amp * Math.sin((t / 60e3 / wave.minutes) * 2 * Math.PI) : o.historyTemp ?? 19.5 + 1.5 * Math.sin(t / HOUR / 24 * 2 * Math.PI))), lu: t / 1000 }));
           else if (id.endsWith("_target_temperature")) out[id] = [{ s: String(T(21)), a: { preset: "home" }, lu: s / 1000 }];
           else if (id.endsWith("_heat_demand")) out[id] = pts((t) => ({ s: Math.floor(t / HOUR) % 3 === 0 ? "on" : "off", a: { heating: true }, lu: t / 1000 }));
           else if (id.endsWith("_outdoor_average")) out[id] = pts((t) => ({ s: "5", a: { latest: T(5 + 3 * Math.sin(t / HOUR)) }, lu: t / 1000 }));

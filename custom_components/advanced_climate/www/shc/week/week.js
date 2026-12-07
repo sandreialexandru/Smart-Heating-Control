@@ -43,7 +43,8 @@ export const WeekMixin = (Base) =>
     }
 
     async _fetchWeek(key) {
-      this._weekLog = { ...(this._weekLog || {}), at: Date.now(), loading: true, key };
+      const prev = this._weekLog;
+      this._weekLog = { ...(prev || {}), at: Date.now(), loading: true, key };
       let data = null;
       let failed = false;
       try {
@@ -51,7 +52,10 @@ export const WeekMixin = (Base) =>
       } catch (_err) {
         failed = true;
       }
-      this._weekLog = { at: Date.now(), loading: false, data, failed, key };
+      // A failed refresh keeps what was read before for the same houses (asked again soon).
+      this._weekLog =
+        failed && prev?.data && prev.key === key ? { ...prev, at: Date.now(), loading: false, retry: true } : { at: Date.now(), loading: false, data, failed, key };
+      if (failed) this._retrySoon?.();
       if (this._tab === "week") this._render();
     }
 

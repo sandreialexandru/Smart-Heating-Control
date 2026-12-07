@@ -159,7 +159,12 @@ export const ChartDataMixin = (Base) =>
         }
         this._hist[key] = { at: Date.now(), end: end.getTime(), ids: ids.join("|"), loading: false, ...merged };
       } catch (err) {
-        this._hist[key] = { at: Date.now(), loading: false, temp: [], target: [], heat: [], outdoor: [], price: [], pv: [], failed: true };
+        // What was read before stays drawn (asked again soon); with nothing yet, the warning.
+        this._hist[key] =
+          previous && previous.temp && !previous.failed
+            ? { ...previous, at: Date.now(), loading: false, retry: true }
+            : { at: Date.now(), loading: false, temp: [], target: [], heat: [], outdoor: [], price: [], pv: [], failed: true };
+        this._retrySoon?.();
       }
       const active = this.shadowRoot.activeElement;
       if (this._editing || this._drag || (active && ["INPUT", "SELECT"].includes(active.tagName))) return;

@@ -88,7 +88,10 @@ export const StatsMixin = (Base) =>
       }
       if (data) await this._fetchNow(data, period, houses);
       if (period === "day") requests = await this._fetchRequests(houses, start, end);
-      this._stats[key] = { at: Date.now(), loading: false, data, requests, failed };
+      // A failed refresh keeps what was read before (asked again soon); with nothing yet, the warning.
+      this._stats[key] =
+        failed && prev?.data ? { ...prev, at: Date.now(), loading: false, retry: true } : { at: Date.now(), loading: false, data, requests, failed };
+      if (failed) this._retrySoon?.();
       if (this._tab === "stats") this._render();
     }
 

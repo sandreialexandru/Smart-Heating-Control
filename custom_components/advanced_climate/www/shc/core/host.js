@@ -1,4 +1,5 @@
 // The element that shows houses and rooms (the card, the panel): its state, listeners, updates and drawing by blocks.
+import { FAILED_RETRY_MS } from "./constants.js";
 
 export const HostMixin = (Base) =>
   class extends Base {
@@ -46,6 +47,16 @@ export const HostMixin = (Base) =>
     connectedCallback() {
       window.addEventListener("pointerup", this._onWindowUp, true);
       window.addEventListener("pointercancel", this._onWindowUp, true);
+      // Back on the tab (Home Assistant may have closed its connection meanwhile):
+      // what could not be read is asked for again at once.
+      this._onVisible =
+        this._onVisible ||
+        (() => {
+          if (document.visibilityState !== "visible" || !this._hass) return;
+          this._retryFailed();
+          this._render();
+        });
+      document.addEventListener("visibilitychange", this._onVisible);
       if (!this._io && "IntersectionObserver" in window) {
         this._io = new IntersectionObserver((entries) => {
           for (const entry of entries) this.toggleAttribute("offscreen", !entry.isIntersecting);
@@ -59,6 +70,8 @@ export const HostMixin = (Base) =>
 
     disconnectedCallback() {
       this._io?.disconnect();
+      document.removeEventListener("visibilitychange", this._onVisible);
+      clearTimeout(this._retryTimer);
       window.removeEventListener("pointerup", this._onWindowUp, true);
       window.removeEventListener("pointercancel", this._onWindowUp, true);
       // Leaving the dashboard closes the chart window, so it does not pop up
@@ -126,14 +139,33 @@ export const HostMixin = (Base) =>
       }
     }
 
-    /** Forget every answer that failed (the chart history, the statistics, the history, the next days). */
+    /**
+     * Ask again every answer that failed (the chart history, the statistics, the
+     * history, the next days): forgotten, or, where the earlier answer is kept, due now.
+     */
     _retryFailed() {
+      const due = (v) => {
+        if (v && v.retry && !v.loading) v.at = 0;
+      };
       for (const [k, v] of Object.entries(this._hist || {})) if (v.failed) delete this._hist[k];
       for (const [k, v] of Object.entries(this._stats || {})) if (v.failed) delete this._stats[k];
+      Object.values(this._hist || {}).forEach(due);
+      Object.values(this._stats || {}).forEach(due);
       if (this._historyLog?.failed) this._historyLog = null;
       if (this._weekLog?.failed) this._weekLog = null;
       if (this._heatmap?.failed) this._heatmap = null;
+      [this._historyLog, this._weekLog, this._heatmap].forEach(due);
       this._lastKey = ""; // drawn again (and asked again) even if no entity changed
+    }
+
+    /** After a failed request: drawn again once it may be asked again (nothing else may draw it). */
+    _retrySoon() {
+      clearTimeout(this._retryTimer);
+      this._retryTimer = setTimeout(() => {
+        if (!this.isConnected || !this._hass) return;
+        this._lastKey = "";
+        this._render();
+      }, FAILED_RETRY_MS + 500);
     }
 
     /** The chart window, once drawn, shown as a modal (Esc closes it). */

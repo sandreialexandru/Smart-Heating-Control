@@ -37,7 +37,8 @@ export const HeatmapMixin = (Base) =>
     }
 
     async _fetchHeatmap(series, first, key) {
-      this._heatmap = { ...(this._heatmap || {}), at: Date.now(), loading: true, key };
+      const prev = this._heatmap;
+      this._heatmap = { ...(prev || {}), at: Date.now(), loading: true, key };
       let data = null;
       let failed = false;
       try {
@@ -66,7 +67,10 @@ export const HeatmapMixin = (Base) =>
       } catch (_err) {
         failed = true;
       }
-      this._heatmap = { at: Date.now(), loading: false, data, failed, key };
+      // A failed refresh keeps what was read before for the same rooms and days (asked again soon).
+      this._heatmap =
+        failed && prev?.data && prev.key === key ? { ...prev, at: Date.now(), loading: false, retry: true } : { at: Date.now(), loading: false, data, failed, key };
+      if (failed) this._retrySoon?.();
       if (this._tab === "stats") this._render();
     }
 

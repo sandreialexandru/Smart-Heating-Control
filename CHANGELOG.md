@@ -101,6 +101,10 @@ GitHub releases.
 
 ### Fixed
 
+- 📈 **The chart, the statistics, the history and the next days keep what they
+  showed when a refresh fails** (a tab left in the background while Home
+  Assistant reconnects): what failed is asked again after 30 s instead of 5
+  minutes, and at once when the tab is shown again (#89).
 - 🏷️ **Level labels on the chart no longer hide the temperature line**: a label
   moves under its line when the temperature (or the expected one) runs where
   it would sit, above it otherwise (#88).

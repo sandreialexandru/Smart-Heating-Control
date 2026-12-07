@@ -18,7 +18,8 @@ export const HistoryMixin = (Base) =>
     }
 
     async _fetchHistoryLog() {
-      this._historyLog = { ...(this._historyLog || {}), at: Date.now(), loading: true };
+      const prev = this._historyLog;
+      this._historyLog = { ...(prev || {}), at: Date.now(), loading: true };
       let data = null;
       let failed = false;
       try {
@@ -26,7 +27,9 @@ export const HistoryMixin = (Base) =>
       } catch (_err) {
         failed = true;
       }
-      this._historyLog = { at: Date.now(), loading: false, data, failed };
+      // A failed refresh keeps what was read before (asked again soon); with nothing yet, the warning.
+      this._historyLog = failed && prev?.data ? { ...prev, at: Date.now(), loading: false, retry: true } : { at: Date.now(), loading: false, data, failed };
+      if (failed) this._retrySoon?.();
       // The history also holds how the optimal starts ended (the statistics).
       if (this._tab === "history" || this._tab === "stats") this._render();
     }

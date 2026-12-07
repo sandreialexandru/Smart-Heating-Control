@@ -64,8 +64,17 @@ export const RUNTIME_PERIODS = ["day", "week", "month"];
 // would otherwise keep it waiting for good.
 export const ANSWER_WAIT_MS = 5 * 60e3;
 
-/** A cached answer to ask for again: none yet, older than ``ms``, or still waiting after ANSWER_WAIT_MS. */
+// A request that failed (the connection was down, the tab was in the background) is
+// asked again after this long, not after its usual refresh.
+export const FAILED_RETRY_MS = 30e3;
+
+/**
+ * A cached answer to ask for again: none yet, older than ``ms``, still waiting
+ * after ANSWER_WAIT_MS, or failed (``failed``, or ``retry`` when the earlier
+ * answer is kept) FAILED_RETRY_MS ago.
+ */
 export function stale(entry, ms) {
   if (!entry) return true;
-  return Date.now() - entry.at > (entry.loading ? ANSWER_WAIT_MS : ms);
+  const wait = entry.loading ? ANSWER_WAIT_MS : entry.failed || entry.retry ? Math.min(ms, FAILED_RETRY_MS) : ms;
+  return Date.now() - entry.at > wait;
 }

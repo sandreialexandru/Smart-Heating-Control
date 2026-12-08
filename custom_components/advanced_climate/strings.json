@@ -367,16 +367,20 @@
         "title": "Energy thresholds",
         "data": {
           "price_high": "High price from",
+          "price_high_entity": "High price from (entity)",
           "price_high_offset": "Adjustment at high price",
           "price_low": "Low price up to",
+          "price_low_entity": "Low price up to (entity)",
           "price_low_offset": "Adjustment at low price",
           "pv_threshold": "Surplus from",
           "pv_offset": "Adjustment with surplus"
         },
         "data_description": {
           "price_high": "At or above this price the high-price adjustment is applied.",
+          "price_high_entity": "Optional: an entity (a template sensor, an input_number) whose value is the high price, used instead of the fixed one and followed when it changes. While it has no value, no price adjustment.",
           "price_high_offset": "Usually negative, e.g. -1° while energy is expensive.",
           "price_low": "At or below this price the low-price adjustment is applied.",
+          "price_low_entity": "Optional: an entity (a template sensor, an input_number) whose value is the low price, used instead of the fixed one and followed when it changes. While it has no value, no price adjustment.",
           "price_low_offset": "Usually positive, e.g. +1° while energy is cheap (electric heating, heat pump).",
           "pv_threshold": "Surplus from which the adjustment is applied.",
           "pv_offset": "Degrees added while there is surplus (e.g. +1)."

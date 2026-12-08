@@ -367,16 +367,20 @@
         "title": "Energiedrempels",
         "data": {
           "price_high": "Hoge prijs vanaf",
+          "price_high_entity": "Hoge prijs vanaf (entiteit)",
           "price_high_offset": "Aanpassing bij hoge prijs",
           "price_low": "Lage prijs tot",
+          "price_low_entity": "Lage prijs tot (entiteit)",
           "price_low_offset": "Aanpassing bij lage prijs",
           "pv_threshold": "Overschot vanaf",
           "pv_offset": "Aanpassing bij overschot"
         },
         "data_description": {
           "price_high": "Vanaf deze prijs geldt de aanpassing voor een hoge prijs.",
+          "price_high_entity": "Optioneel: een entiteit (een template-sensor, een input_number) waarvan de waarde de hoge prijs is; gebruikt in plaats van de vaste waarde en gevolgd als die verandert. Zolang ze geen waarde heeft, geen prijsaanpassing.",
           "price_high_offset": "Meestal negatief, bijv. -1° zolang energie duur is.",
           "price_low": "Tot en met deze prijs geldt de aanpassing voor een lage prijs.",
+          "price_low_entity": "Optioneel: een entiteit (een template-sensor, een input_number) waarvan de waarde de lage prijs is; gebruikt in plaats van de vaste waarde en gevolgd als die verandert. Zolang ze geen waarde heeft, geen prijsaanpassing.",
           "price_low_offset": "Meestal positief, bijv. +1° zolang energie goedkoop is (elektrische verwarming, warmtepomp).",
           "pv_threshold": "Overschot vanaf wanneer de aanpassing geldt.",
           "pv_offset": "Graden die worden opgeteld zolang er overschot is (bijv. +1)."

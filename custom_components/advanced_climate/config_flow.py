@@ -108,8 +108,10 @@ from .const import (
     CONF_PRESET_MAP,
     CONF_PRESET_NAMES,
     CONF_PRICE_HIGH,
+    CONF_PRICE_HIGH_ENTITY,
     CONF_PRICE_HIGH_OFFSET,
     CONF_PRICE_LOW,
+    CONF_PRICE_LOW_ENTITY,
     CONF_PRICE_LOW_OFFSET,
     CONF_PRICE_SENSOR,
     CONF_PROXIMITY_DIRECTION,
@@ -194,6 +196,7 @@ from .const import (
     OVERRIDE_SCOPE_ROOM,
     PRESET_FROST,
     PRESETS,
+    PRICE_LIMIT_DOMAINS,
     ROOM_DEFAULTS,
     SCHEDULE_HELPER,
     SCHEDULE_INTERNAL,
@@ -592,9 +595,12 @@ def _energy_details(v: dict[str, Any]) -> vol.Schema:
     d = HOUSE_DEFAULTS
     fields: dict[Any, Any] = {}
     if v.get(CONF_PRICE_SENSOR):
+        # Each threshold: a fixed price, or an entity that gives it (used instead when set).
         fields[_opt(CONF_PRICE_HIGH, v)] = _number(-1000, 1000, 0.001)
+        fields[_opt(CONF_PRICE_HIGH_ENTITY, v)] = _entity(PRICE_LIMIT_DOMAINS)
         fields[_req(CONF_PRICE_HIGH_OFFSET, v, d)] = _number(-3, 3, 0.1, "°C")
         fields[_opt(CONF_PRICE_LOW, v)] = _number(-1000, 1000, 0.001)
+        fields[_opt(CONF_PRICE_LOW_ENTITY, v)] = _entity(PRICE_LIMIT_DOMAINS)
         fields[_req(CONF_PRICE_LOW_OFFSET, v, d)] = _number(-3, 3, 0.1, "°C")
     if v.get(CONF_PV_SENSOR):
         fields[_req(CONF_PV_THRESHOLD, v, d)] = _number(0, 100000, 10, "W")
@@ -622,7 +628,9 @@ def source_criteria(v: dict[str, Any]) -> list[str]:
         criteria.append(CRITERION_PV)
     if v.get(CONF_OUTDOOR_SENSOR) or v.get(CONF_WEATHER):
         criteria.append(CRITERION_COLD)
-    if v.get(CONF_PRICE_SENSOR) and v.get(CONF_PRICE_LOW) not in (None, ""):
+    if v.get(CONF_PRICE_SENSOR) and (
+        v.get(CONF_PRICE_LOW) not in (None, "") or v.get(CONF_PRICE_LOW_ENTITY)
+    ):
         criteria.append(CRITERION_CHEAP)
     criteria.append(CRITERION_ENTITY)
     return criteria

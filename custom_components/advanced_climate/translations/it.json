@@ -367,16 +367,20 @@
         "title": "Soglie dell'energia",
         "data": {
           "price_high": "Prezzo alto da",
+          "price_high_entity": "Prezzo alto da (entità)",
           "price_high_offset": "Correzione con prezzo alto",
           "price_low": "Prezzo basso fino a",
+          "price_low_entity": "Prezzo basso fino a (entità)",
           "price_low_offset": "Correzione con prezzo basso",
           "pv_threshold": "Surplus da",
           "pv_offset": "Correzione con surplus"
         },
         "data_description": {
           "price_high": "Da questo prezzo in su si applica la correzione per prezzo alto.",
+          "price_high_entity": "Facoltativo: un’entità (un sensore template, un input_number) il cui valore è il prezzo alto, usata al posto di quello fisso e seguita quando cambia. Finché non ha un valore, nessuna correzione di prezzo.",
           "price_high_offset": "Di solito negativa, per esempio -1° quando l'energia costa cara.",
           "price_low": "Fino a questo prezzo si applica la correzione per prezzo basso.",
+          "price_low_entity": "Facoltativo: un’entità (un sensore template, un input_number) il cui valore è il prezzo basso, usata al posto di quello fisso e seguita quando cambia. Finché non ha un valore, nessuna correzione di prezzo.",
           "price_low_offset": "Di solito positiva, per esempio +1° quando l'energia costa poco (riscaldamento elettrico, pompa di calore).",
           "pv_threshold": "Surplus da cui si applica la correzione.",
           "pv_offset": "Gradi aggiunti finché c'è surplus (per esempio +1)."

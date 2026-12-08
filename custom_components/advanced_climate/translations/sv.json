@@ -367,16 +367,20 @@
         "title": "Gränsvärden för energi",
         "data": {
           "price_high": "Högt pris från",
+          "price_high_entity": "Högt pris från (entitet)",
           "price_high_offset": "Justering vid högt pris",
           "price_low": "Lågt pris upp till",
+          "price_low_entity": "Lågt pris upp till (entitet)",
           "price_low_offset": "Justering vid lågt pris",
           "pv_threshold": "Justera vid överskott från",
           "pv_offset": "Justering med överskott"
         },
         "data_description": {
           "price_high": "Vid eller över detta pris tillämpas högprisjusteringen.",
+          "price_high_entity": "Valfritt: en entitet (en mallsensor, en input_number) vars värde är det höga priset; används i stället för det fasta och följs när det ändras. Så länge den saknar värde görs ingen prisjustering.",
           "price_high_offset": "Vanligtvis negativ, t.ex. -1° medan energi är dyrt.",
           "price_low": "Vid eller under detta pris tillämpas lågprisjusteringen.",
+          "price_low_entity": "Valfritt: en entitet (en mallsensor, en input_number) vars värde är det låga priset; används i stället för det fasta och följs när det ändras. Så länge den saknar värde görs ingen prisjustering.",
           "price_low_offset": "Vanligtvis positiv, t.ex. +1° medan energin är billig (elvärme, värmepump).",
           "pv_threshold": "Överskott från vilket justeringen tillämpas.",
           "pv_offset": "Grader läggs till när det finns överskott (t.ex. +1)."

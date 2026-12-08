@@ -397,6 +397,29 @@ With an *Energy price sensor* (e.g. Nord Pool, Tibber):
 The thresholds are in your sensor's unit (e.g. €/kWh). An empty threshold turns
 its adjustment off.
 
+**Thresholds that move with the prices.** With a dynamic tariff a price is high
+or low compared to the other hours, not to one fixed number. Each threshold can
+come from an entity instead (*High price from (entity)*, *Low price up to
+(entity)*): a template sensor or an `input_number`. Its value now is used
+instead of the fixed one and followed when it changes; while it has no value
+(unavailable, unknown), there is no adjustment from it. E.g. 15% above and 10%
+below the average price of the day:
+
+```yaml
+template:
+  - sensor:
+      - name: "Price high threshold"
+        unit_of_measurement: "€/kWh"
+        state: "{{ (state_attr('sensor.energy_price', 'average') | float(0) * 1.15) | round(3) }}"
+      - name: "Price low threshold"
+        unit_of_measurement: "€/kWh"
+        state: "{{ (state_attr('sensor.energy_price', 'average') | float(0) * 0.90) | round(3) }}"
+```
+
+The name of the attribute (`average` above) depends on your price integration;
+some give the coming hours only through an action, then a trigger-based template
+sensor is needed.
+
 **Example** (chosen values): high price from 0.30, the default adjustment
 −1 °C, `home` 21 °C. When the price is 0.34, the target is 21 − 1 = 20 °C.
 

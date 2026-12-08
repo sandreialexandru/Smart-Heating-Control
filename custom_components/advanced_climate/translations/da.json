@@ -367,16 +367,20 @@
         "title": "Energigrænser",
         "data": {
           "price_high": "Høj pris fra",
+          "price_high_entity": "Høj pris fra (entitet)",
           "price_high_offset": "Justering ved høj pris",
           "price_low": "Lav pris op til",
+          "price_low_entity": "Lav pris op til (entitet)",
           "price_low_offset": "Justering ved lav pris",
           "pv_threshold": "Overskud fra",
           "pv_offset": "Justering ved overskud"
         },
         "data_description": {
           "price_high": "Ved eller over denne pris anvendes justeringen for høj pris.",
+          "price_high_entity": "Valgfri: en entitet (en skabelonsensor, en input_number), hvis værdi er den høje pris; bruges i stedet for den faste og følges, når den ændres. Så længe den ikke har en værdi, ingen prisjustering.",
           "price_high_offset": "Normalt negativ, f.eks. -1°, mens energien er dyr.",
           "price_low": "Ved eller under denne pris anvendes justeringen for lav pris.",
+          "price_low_entity": "Valgfri: en entitet (en skabelonsensor, en input_number), hvis værdi er den lave pris; bruges i stedet for den faste og følges, når den ændres. Så længe den ikke har en værdi, ingen prisjustering.",
           "price_low_offset": "Normalt positiv, f.eks. +1°, mens energien er billig (elvarme, varmepumpe).",
           "pv_threshold": "Overskud, hvorfra justeringen anvendes.",
           "pv_offset": "Grader, der lægges til, mens der er overskud (f.eks. +1)."

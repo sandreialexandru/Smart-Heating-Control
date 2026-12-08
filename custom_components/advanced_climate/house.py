@@ -79,8 +79,10 @@ from .const import (
     CONF_PERSONS,
     CONF_PRESENCE_SENSORS,
     CONF_PRICE_HIGH,
+    CONF_PRICE_HIGH_ENTITY,
     CONF_PRICE_HIGH_OFFSET,
     CONF_PRICE_LOW,
+    CONF_PRICE_LOW_ENTITY,
     CONF_PRICE_LOW_OFFSET,
     CONF_PRICE_SENSOR,
     CONF_PROXIMITY_DIRECTION,
@@ -434,6 +436,8 @@ class House:
             CONF_OUTDOOR_SENSOR,
             CONF_WEATHER,
             CONF_PRICE_SENSOR,
+            CONF_PRICE_HIGH_ENTITY,
+            CONF_PRICE_LOW_ENTITY,
             CONF_PV_SENSOR,
             CONF_SOURCE_CRITERION_ENTITY,
         ):
@@ -1407,16 +1411,30 @@ class House:
             offsets.append(("compensation", float(opts[CONF_COMP_OFFSET])))
         price = float_state(self.hass, opts.get(CONF_PRICE_SENSOR))
         if price is not None:
-            high = opts.get(CONF_PRICE_HIGH)
-            low = opts.get(CONF_PRICE_LOW)
-            if high not in (None, "") and price >= float(high):
+            high = self.price_limit("high")
+            low = self.price_limit("low")
+            if high is not None and price >= high:
                 offsets.append(("tariff_high", float(opts[CONF_PRICE_HIGH_OFFSET])))
-            elif low not in (None, "") and price <= float(low):
+            elif low is not None and price <= low:
                 offsets.append(("tariff_low", float(opts[CONF_PRICE_LOW_OFFSET])))
         surplus = float_state(self.hass, opts.get(CONF_PV_SENSOR))
         if surplus is not None and surplus >= float(opts[CONF_PV_THRESHOLD]):
             offsets.append(("pv_surplus", float(opts[CONF_PV_OFFSET])))
         return offsets
+
+    def price_limit(self, kind: str) -> float | None:
+        """The high or low price threshold now (``kind``: "high" | "low").
+
+        From its entity when one is set (a template sensor, an input_number):
+        its value now, None while it has none (no adjustment rather than a
+        guessed one). Else the fixed price; None when empty.
+        """
+        opts = self.options
+        entity = opts.get(CONF_PRICE_HIGH_ENTITY if kind == "high" else CONF_PRICE_LOW_ENTITY)
+        if entity:
+            return float_state(self.hass, entity)
+        value = opts.get(CONF_PRICE_HIGH if kind == "high" else CONF_PRICE_LOW)
+        return None if value in (None, "") else float(value)
 
     def energy_limits(self) -> dict[str, Any] | None:
         """The price and PV surplus sensors with their limits, for the chart of the card.
@@ -1435,7 +1453,11 @@ class House:
         if not price and not pv:
             return None
         return {
-            "price": {"entity": price, "high": limit(CONF_PRICE_HIGH), "low": limit(CONF_PRICE_LOW)}
+            "price": {
+                "entity": price,
+                "high": self.price_limit("high"),
+                "low": self.price_limit("low"),
+            }
             if price
             else None,
             "pv": {"entity": pv, "threshold": limit(CONF_PV_THRESHOLD)} if pv else None,
@@ -1666,7 +1688,9 @@ class House:
             CRITERION_PV: bool(opts.get(CONF_PV_SENSOR)),
             CRITERION_COLD: self.outdoor_configured,
             CRITERION_CHEAP: bool(opts.get(CONF_PRICE_SENSOR))
-            and opts.get(CONF_PRICE_LOW) not in (None, ""),
+            and (
+                opts.get(CONF_PRICE_LOW) not in (None, "") or bool(opts.get(CONF_PRICE_LOW_ENTITY))
+            ),
             CRITERION_ENTITY: bool(opts.get(CONF_SOURCE_CRITERION_ENTITY)),
         }
         return criterion if works.get(criterion) else CRITERION_NONE
@@ -1683,7 +1707,8 @@ class House:
             return None if outdoor is None else outdoor < float(opts[CONF_SOURCE_COLD_BELOW])
         if criterion == CRITERION_CHEAP:
             price = float_state(self.hass, opts.get(CONF_PRICE_SENSOR))
-            return None if price is None else price <= float(opts[CONF_PRICE_LOW])
+            low = self.price_limit("low")
+            return None if price is None or low is None else price <= low
         if criterion == CRITERION_ENTITY:
             state = self.hass.states.get(opts[CONF_SOURCE_CRITERION_ENTITY])
             return state.state == STATE_ON if valid(state) else None  # type: ignore[union-attr]

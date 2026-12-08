@@ -1778,3 +1778,95 @@ async def test_boosted_heat_source_idles_at_its_own_temperature(
     await _reevaluate(hass)
     assert len(_hive_calls(calls)) == count
     await _unload(hass, entry)
+
+
+async def test_price_thresholds_from_entities_follow_them(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """#91: a threshold from an entity (a template sensor, an input_number) is used
+    instead of the fixed one, followed when it changes; without a value, no price
+    adjustment (not the fixed one, not a guess)."""
+    assert await async_setup_component(hass, "input_boolean", {"input_boolean": {"heater": {}}})
+    hass.states.async_set("sensor.room_temp", "20.0", {"unit_of_measurement": "°C"})
+    hass.states.async_set("sensor.price", "0.30")
+    hass.states.async_set("sensor.price_high", "0.25")
+    hass.states.async_set("sensor.price_low", "0.10")
+    entry = await _house(
+        hass,
+        freezer,
+        [
+            (
+                "Bedroom",
+                {
+                    "source": "switch",
+                    "switches": ["input_boolean.heater"],
+                    "temperature_sensors": ["sensor.room_temp"],
+                },
+            )
+        ],
+        price_sensor="sensor.price",
+        price_high=0.5,  # the fixed one, not used while the entity is set
+        price_high_entity="sensor.price_high",
+        price_low_entity="sensor.price_low",
+    )
+    target = lambda: hass.states.get("sensor.bedroom_target_temperature").state
+    decision = lambda: hass.states.get("sensor.bedroom_decision").attributes
+    # 0.30 is high by the entity (0.25), not by the fixed 0.5: 21 − 1.
+    assert target() == "20.0"
+    assert [o[0] for o in decision()["offsets"]] == ["tariff_high"]
+    assert decision()["energy"]["price"] == {"entity": "sensor.price", "high": 0.25, "low": 0.1}
+    # The threshold moves (tomorrow's prices): followed at once, no other change needed.
+    hass.states.async_set("sensor.price_high", "0.40")
+    await hass.async_block_till_done()
+    await _tick(hass, freezer, 15)
+    assert target() == "21.0"
+    assert decision()["energy"]["price"]["high"] == 0.4
+    # The low one from its entity too: 0.30 is low under a threshold of 0.35.
+    hass.states.async_set("sensor.price_low", "0.35")
+    await hass.async_block_till_done()
+    await _tick(hass, freezer, 15)
+    assert target() == "21.5"
+    # Without a value: no adjustment from it (the fixed 0.5 is not used instead).
+    hass.states.async_set("sensor.price_low", "unavailable")
+    hass.states.async_set("sensor.price_high", "unknown")
+    hass.states.async_set("sensor.price", "0.70")
+    await hass.async_block_till_done()
+    await _tick(hass, freezer, 15)
+    assert target() == "21.0"
+    assert decision()["offsets"] == []
+    await _unload(hass, entry)
+
+
+async def test_fixed_price_thresholds_work_as_before_without_entities(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """#91: with no threshold entity, the fixed thresholds decide exactly as before."""
+    assert await async_setup_component(hass, "input_boolean", {"input_boolean": {"heater": {}}})
+    hass.states.async_set("sensor.room_temp", "20.0", {"unit_of_measurement": "°C"})
+    hass.states.async_set("sensor.price", "0.60")
+    entry = await _house(
+        hass,
+        freezer,
+        [
+            (
+                "Bedroom",
+                {
+                    "source": "switch",
+                    "switches": ["input_boolean.heater"],
+                    "temperature_sensors": ["sensor.room_temp"],
+                },
+            )
+        ],
+        price_sensor="sensor.price",
+        price_high=0.5,
+        price_low=0.1,
+    )
+    target = lambda: hass.states.get("sensor.bedroom_target_temperature").state
+    assert target() == "20.0"
+    hass.states.async_set("sensor.price", "0.05")
+    await _reevaluate(hass)
+    assert target() == "21.5"
+    hass.states.async_set("sensor.price", "0.30")
+    await _reevaluate(hass)
+    assert target() == "21.0"
+    await _unload(hass, entry)

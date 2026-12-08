@@ -367,16 +367,20 @@
         "title": "Prahy pro energii",
         "data": {
           "price_high": "Vysoká cena od",
+          "price_high_entity": "Vysoká cena od (entita)",
           "price_high_offset": "Úprava při vysoké ceně",
           "price_low": "Nízká cena do",
+          "price_low_entity": "Nízká cena do (entita)",
           "price_low_offset": "Úprava při nízké ceně",
           "pv_threshold": "Přebytek od",
           "pv_offset": "Úprava při přebytku"
         },
         "data_description": {
           "price_high": "Při této nebo vyšší ceně se použije úprava pro vysokou cenu.",
+          "price_high_entity": "Volitelné: entita (šablonový senzor, input_number), jejíž hodnota je vysoká cena; použije se místo pevné a sleduje se při změně. Dokud nemá hodnotu, cenová úprava se nepoužije.",
           "price_high_offset": "Obvykle záporná, např. -1°, dokud je energie drahá.",
           "price_low": "Při této nebo nižší ceně se použije úprava pro nízkou cenu.",
+          "price_low_entity": "Volitelné: entita (šablonový senzor, input_number), jejíž hodnota je nízká cena; použije se místo pevné a sleduje se při změně. Dokud nemá hodnotu, cenová úprava se nepoužije.",
           "price_low_offset": "Obvykle kladná, např. +1°, dokud je energie levná (elektrické vytápění, tepelné čerpadlo).",
           "pv_threshold": "Přebytek, od kterého se úprava použije.",
           "pv_offset": "Stupně přičtené po dobu přebytku (např. +1)."

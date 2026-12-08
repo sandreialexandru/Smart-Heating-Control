@@ -275,8 +275,10 @@ Al doilea formular, **Praguri pentru energie**:
 | Setare | Implicit | Ce face |
 | --- | --- | --- |
 | Preț mare de la | – | La acest preț sau peste se aplică ajustarea la preț mare. |
+| Preț mare de la (entitate) | – | Opțional: o entitate a cărei valoare e prețul mare, folosită în locul celui fix (vezi [capitolul 8](08-sursa-si-energie.ro.md#tariful-dinamic)). |
 | Ajustare la preț mare | −1 °C | De obicei negativă. |
 | Preț mic până la | – | La acest preț sau sub se aplică ajustarea la preț mic. |
+| Preț mic până la (entitate) | – | Opțional: o entitate a cărei valoare e prețul mic, folosită în locul celui fix. |
 | Ajustare la preț mic | +0,5 °C | De obicei pozitivă. |
 | Surplus de la | 1000 W | De la acest surplus se aplică ajustarea. |
 | Ajustare cu surplus | +0,5 °C | Grade adăugate cât există surplus. |

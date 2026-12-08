@@ -9,6 +9,10 @@ GitHub releases.
 
 ### New
 
+- 💶 **Price thresholds from an entity**: *High price from* and *Low price up
+  to* can each come from an entity (a template sensor, an `input_number`)
+  instead of a fixed price, followed when it changes, so the thresholds can
+  move with a dynamic tariff (#91).
 - ⏱️ **The chart tooltip tells how long the heating under the cursor lasted**
   ("Heating · 42 min", "Heating · 18 min so far" while it still heats, and how
   long the expected heating ahead lasts), no more reading the start and the

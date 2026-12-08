@@ -367,16 +367,20 @@
         "title": "Umbrales de energía",
         "data": {
           "price_high": "Precio alto desde",
+          "price_high_entity": "Precio alto desde (entidad)",
           "price_high_offset": "Ajuste con precio alto",
           "price_low": "Precio bajo hasta",
+          "price_low_entity": "Precio bajo hasta (entidad)",
           "price_low_offset": "Ajuste con precio bajo",
           "pv_threshold": "Excedente desde",
           "pv_offset": "Ajuste con excedente"
         },
         "data_description": {
           "price_high": "Con este precio o uno superior se aplica el ajuste de precio alto.",
+          "price_high_entity": "Opcional: una entidad (un sensor template, un input_number) cuyo valor es el precio alto; se usa en lugar del fijo y se sigue cuando cambia. Mientras no tenga valor, no hay ajuste de precio.",
           "price_high_offset": "Normalmente negativo, p. ej., -1° mientras la energía está cara.",
           "price_low": "Con este precio o uno inferior se aplica el ajuste de precio bajo.",
+          "price_low_entity": "Opcional: una entidad (un sensor template, un input_number) cuyo valor es el precio bajo; se usa en lugar del fijo y se sigue cuando cambia. Mientras no tenga valor, no hay ajuste de precio.",
           "price_low_offset": "Normalmente positivo, p. ej., +1° mientras la energía está barata (calefacción eléctrica, bomba de calor).",
           "pv_threshold": "Excedente a partir del cual se aplica el ajuste.",
           "pv_offset": "Grados añadidos mientras hay excedente (p. ej., +1)."

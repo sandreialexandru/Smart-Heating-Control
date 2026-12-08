@@ -367,16 +367,20 @@
         "title": "Energie-Schwellen",
         "data": {
           "price_high": "Hoher Preis ab",
+          "price_high_entity": "Hoher Preis ab (Entität)",
           "price_high_offset": "Anpassung bei hohem Preis",
           "price_low": "Niedriger Preis bis",
+          "price_low_entity": "Niedriger Preis bis (Entität)",
           "price_low_offset": "Anpassung bei niedrigem Preis",
           "pv_threshold": "Überschuss ab",
           "pv_offset": "Anpassung bei Überschuss"
         },
         "data_description": {
           "price_high": "Ab diesem Preis gilt die Anpassung für hohen Preis.",
+          "price_high_entity": "Optional: eine Entität (ein Template-Sensor, ein input_number), deren Wert der hohe Preis ist; ersetzt den festen Wert und wird bei Änderungen übernommen. Solange sie keinen Wert hat, keine Preisanpassung.",
           "price_high_offset": "Meist negativ, z. B. -1°, solange Energie teuer ist.",
           "price_low": "Bis zu diesem Preis gilt die Anpassung für niedrigen Preis.",
+          "price_low_entity": "Optional: eine Entität (ein Template-Sensor, ein input_number), deren Wert der niedrige Preis ist; ersetzt den festen Wert und wird bei Änderungen übernommen. Solange sie keinen Wert hat, keine Preisanpassung.",
           "price_low_offset": "Meist positiv, z. B. +1°, solange Energie günstig ist (Elektroheizung, Wärmepumpe).",
           "pv_threshold": "Überschuss, ab dem die Anpassung gilt.",
           "pv_offset": "Grad, die bei Überschuss addiert werden (z. B. +1)."

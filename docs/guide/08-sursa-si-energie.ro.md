@@ -400,6 +400,29 @@ Cu un *Senzor preț energie* (de exemplu Nord Pool, Tibber):
 Pragurile sunt în unitatea senzorului (de exemplu lei/kWh). Dacă un prag e
 gol, ajustarea lui nu se folosește.
 
+**Praguri care se mută cu prețurile.** La un tarif dinamic, un preț e mare sau
+mic față de celelalte ore, nu față de un număr fix. Fiecare prag poate veni în
+schimb dintr-o entitate (*Preț mare de la (entitate)*, *Preț mic până la
+(entitate)*): un senzor template sau un `input_number`. Se folosește valoarea
+ei de acum în locul celei fixe, urmărită când se schimbă; cât nu are valoare
+(indisponibilă, necunoscută), ajustarea ei nu se aplică. De exemplu cu 15% peste
+și cu 10% sub prețul mediu al zilei:
+
+```yaml
+template:
+  - sensor:
+      - name: "Prag preț mare"
+        unit_of_measurement: "€/kWh"
+        state: "{{ (state_attr('sensor.energy_price', 'average') | float(0) * 1.15) | round(3) }}"
+      - name: "Prag preț mic"
+        unit_of_measurement: "€/kWh"
+        state: "{{ (state_attr('sensor.energy_price', 'average') | float(0) * 0.90) | round(3) }}"
+```
+
+Numele atributului (`average` mai sus) depinde de integrarea de preț; unele dau
+orele următoare doar printr-o acțiune, caz în care e nevoie de un senzor
+template cu declanșator.
+
 **Exemplu** (valori alese): preț mare de la 1,20, ajustarea implicită −1 °C,
 `home` 21 °C. Când prețul e 1,35, ținta e 21 − 1 = 20 °C.
 

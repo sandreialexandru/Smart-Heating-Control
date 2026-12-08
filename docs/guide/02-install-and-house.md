@@ -274,8 +274,10 @@ The second form, **Energy thresholds**:
 | Setting | Default | What it does |
 | --- | --- | --- |
 | High price from | – | At or above this price the high-price adjustment applies. |
+| High price from (entity) | – | Optional: an entity whose value is the high price, used instead of the fixed one (see [chapter 8](08-heat-source-and-energy.md#dynamic-tariff)). |
 | Adjustment at high price | −1 °C | Usually negative. |
 | Low price up to | – | At or below this price the low-price adjustment applies. |
+| Low price up to (entity) | – | Optional: an entity whose value is the low price, used instead of the fixed one. |
 | Adjustment at low price | +0.5 °C | Usually positive. |
 | Surplus from | 1000 W | From this surplus the adjustment applies. |
 | Adjustment with surplus | +0.5 °C | Degrees added while there is surplus. |

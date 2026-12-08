@@ -367,16 +367,20 @@
         "title": "Praguri pentru energie",
         "data": {
           "price_high": "Preț mare de la",
+          "price_high_entity": "Preț mare de la (entitate)",
           "price_high_offset": "Ajustare la preț mare",
           "price_low": "Preț mic până la",
+          "price_low_entity": "Preț mic până la (entitate)",
           "price_low_offset": "Ajustare la preț mic",
           "pv_threshold": "Surplus de la",
           "pv_offset": "Ajustare cu surplus"
         },
         "data_description": {
           "price_high": "De la acest preț în sus se aplică ajustarea la preț mare.",
+          "price_high_entity": "Opțional: o entitate (un senzor template, un input_number) a cărei valoare e prețul mare, folosită în locul celui fix și urmărită când se schimbă. Cât nu are valoare, nu se aplică ajustarea de preț.",
           "price_high_offset": "De obicei negativă, de ex. -1° cât energia e scumpă.",
           "price_low": "Până la acest preț se aplică ajustarea la preț mic.",
+          "price_low_entity": "Opțional: o entitate (un senzor template, un input_number) a cărei valoare e prețul mic, folosită în locul celui fix și urmărită când se schimbă. Cât nu are valoare, nu se aplică ajustarea de preț.",
           "price_low_offset": "De obicei pozitivă, de ex. +1° cât energia e ieftină (încălzire electrică, pompă de căldură).",
           "pv_threshold": "Surplusul de la care se aplică ajustarea.",
           "pv_offset": "Grade adăugate cât există surplus (de ex. +1)."

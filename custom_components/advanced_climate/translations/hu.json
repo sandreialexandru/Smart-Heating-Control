@@ -367,16 +367,20 @@
         "title": "Energia-küszöbök",
         "data": {
           "price_high": "Magas ár ettől",
+          "price_high_entity": "Magas ár ettől (entitás)",
           "price_high_offset": "Korrekció magas áron",
           "price_low": "Alacsony ár eddig",
+          "price_low_entity": "Alacsony ár eddig (entitás)",
           "price_low_offset": "Korrekció alacsony áron",
           "pv_threshold": "Többlet ettől",
           "pv_offset": "Korrekció többlet esetén"
         },
         "data_description": {
           "price_high": "Ennél az árnál vagy fölötte a magas ár korrekciója érvényesül.",
+          "price_high_entity": "Nem kötelező: egy entitás (sablon szenzor, input_number), amelynek értéke a magas ár; a fix érték helyett használja, és követi, ha változik. Amíg nincs értéke, nincs árkorrekció.",
           "price_high_offset": "Általában negatív, pl. -1° amíg az energia drága.",
           "price_low": "Ennél az árnál vagy alatta az alacsony ár korrekciója érvényesül.",
+          "price_low_entity": "Nem kötelező: egy entitás (sablon szenzor, input_number), amelynek értéke az alacsony ár; a fix érték helyett használja, és követi, ha változik. Amíg nincs értéke, nincs árkorrekció.",
           "price_low_offset": "Általában pozitív, pl. +1° amíg az energia olcsó (elektromos fűtés, hőszivattyú).",
           "pv_threshold": "Az a többlet, amelytől a korrekció érvényesül.",
           "pv_offset": "A többlet ideje alatt hozzáadott fokok (pl. +1)."

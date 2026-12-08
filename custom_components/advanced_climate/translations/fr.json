@@ -367,16 +367,20 @@
         "title": "Seuils d'énergie",
         "data": {
           "price_high": "Prix élevé à partir de",
+          "price_high_entity": "Prix élevé à partir de (entité)",
           "price_high_offset": "Ajustement en prix élevé",
           "price_low": "Prix bas jusqu'à",
+          "price_low_entity": "Prix bas jusqu’à (entité)",
           "price_low_offset": "Ajustement en prix bas",
           "pv_threshold": "Surplus à partir de",
           "pv_offset": "Ajustement avec surplus"
         },
         "data_description": {
           "price_high": "À partir de ce prix, l'ajustement de prix élevé s'applique.",
+          "price_high_entity": "Facultatif : une entité (un capteur template, un input_number) dont la valeur est le prix élevé, utilisée à la place du prix fixe et suivie quand elle change. Tant qu’elle n’a pas de valeur, pas d’ajustement de prix.",
           "price_high_offset": "En général négatif, par exemple -1° quand l'énergie est chère.",
           "price_low": "Jusqu'à ce prix, l'ajustement de prix bas s'applique.",
+          "price_low_entity": "Facultatif : une entité (un capteur template, un input_number) dont la valeur est le prix bas, utilisée à la place du prix fixe et suivie quand elle change. Tant qu’elle n’a pas de valeur, pas d’ajustement de prix.",
           "price_low_offset": "En général positif, par exemple +1° quand l'énergie est bon marché (chauffage électrique, pompe à chaleur).",
           "pv_threshold": "Surplus à partir duquel l'ajustement s'applique.",
           "pv_offset": "Degrés ajoutés tant qu'il y a du surplus (par exemple +1)."

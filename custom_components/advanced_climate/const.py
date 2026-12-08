@@ -189,6 +189,11 @@ CONF_PRICE_HIGH: Final = "price_high"
 CONF_PRICE_HIGH_OFFSET: Final = "price_high_offset"
 CONF_PRICE_LOW: Final = "price_low"
 CONF_PRICE_LOW_OFFSET: Final = "price_low_offset"
+# Thresholds taken from an entity (a template sensor, an input_number), instead of the fixed ones.
+CONF_PRICE_HIGH_ENTITY: Final = "price_high_entity"
+CONF_PRICE_LOW_ENTITY: Final = "price_low_entity"
+# The domains such a threshold may come from.
+PRICE_LIMIT_DOMAINS: Final = ["sensor", "input_number", "number"]
 CONF_PV_SENSOR: Final = "pv_sensor"
 CONF_PV_THRESHOLD: Final = "pv_threshold"
 CONF_PV_OFFSET: Final = "pv_offset"

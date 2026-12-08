@@ -667,3 +667,36 @@ async def test_a_secondary_thermostat_switched_by_its_mode_keeps_its_target(
     assert state.attributes["temperature"] == 23.0
     assert not [c for c in temps if c.data.get("entity_id") == "climate.heat_pump"]
     await _unload(hass, entry)
+
+
+async def test_cheap_power_with_the_low_price_from_an_entity(hass: HomeAssistant) -> None:
+    """#91: the low price from an entity is enough for *Cheap power*."""
+    entry = _house_with_rooms(
+        hass, options={"price_sensor": "sensor.price", "price_low_entity": "sensor.price_low"}
+    )
+    _, result = await _boiler_flow(
+        hass, entry, {"boiler_entity": "switch.boiler", "secondary_source": "switch.pump"}
+    )
+    field = next(k for k in result["data_schema"].schema if str(k) == "source_criterion")
+    assert "cheap_power" in result["data_schema"].schema[field].config["options"]
+
+
+async def test_price_threshold_entities_asked_only_with_a_price_sensor(hass: HomeAssistant) -> None:
+    """#91: the threshold entities are on the energy form only with a price sensor."""
+    entry = _house_with_rooms(hass)
+    flow = hass.config_entries.options
+    result = await flow.async_init(entry.entry_id)
+    result = await flow.async_configure(result["flow_id"], {"next_step_id": "energy"})
+    result = await flow.async_configure(result["flow_id"], {"pv_sensor": "sensor.pv"})
+    assert "price_high_entity" not in _keys(result) and "price_low_entity" not in _keys(result)
+    result = await flow.async_init(entry.entry_id)
+    result = await flow.async_configure(result["flow_id"], {"next_step_id": "energy"})
+    result = await flow.async_configure(result["flow_id"], {"price_sensor": "sensor.price"})
+    assert {"price_high", "price_high_entity", "price_low", "price_low_entity"} <= _keys(result)
+    result = await flow.async_configure(
+        result["flow_id"],
+        {"price_high_entity": "sensor.price_high", "price_low_entity": "input_number.price_low"},
+    )
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert entry.options["price_high_entity"] == "sensor.price_high"
+    assert entry.options["price_low_entity"] == "input_number.price_low"

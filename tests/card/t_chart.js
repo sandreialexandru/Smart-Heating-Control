@@ -58,6 +58,23 @@ test("zoom buttons: 1h, 6h, +, −, ⤢", async (p) => {
   eq(await p.evaluate(() => !!card.shadowRoot.querySelector('[data-zoom="reset"]')), false, "reset hidden on default view");
 });
 
+test("#95: + stays in place after the first zoom, a second click at the same spot zooms in again", async (p) => {
+  await mount(p, {}, { rooms: R1 }); await openChart(p);
+  const box = () => p.evaluate(() => { const b = card.shadowRoot.querySelector('[data-zoom="in"]').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });
+  const [x, y, w, h] = await box();
+  const span0 = (await view(p)).span;
+  await p.mouse.click(x + w / 2, y + h / 2); await p.waitForTimeout(100);
+  const span1 = (await view(p)).span;
+  ok(span1 < span0, `first click zooms in: ${span0} -> ${span1}`);
+  ok(await p.evaluate(() => !!card.shadowRoot.querySelector('[data-zoom="reset"]')), "reset shown once zoomed");
+  const [x2, y2] = await box();
+  ok(Math.abs(x2 - x) < 0.5 && Math.abs(y2 - y) < 0.5, `+ did not move: ${x},${y} -> ${x2},${y2}`);
+  await p.mouse.click(x + w / 2, y + h / 2); await p.waitForTimeout(100);
+  const span2 = (await view(p)).span;
+  ok(span2 < span1, `second click zooms in again: ${span1} -> ${span2}`);
+  eq(await p.evaluate(() => card.shadowRoot.querySelector(".zbtns button").dataset.zoom), "reset", "reset is first in the row");
+});
+
 test("double click zooms in around the pointer", async (p) => {
   await mount(p, {}, { rooms: R1 }); await openChart(p);
   const r = await p.evaluate(() => { const b = card.shadowRoot.querySelector(".hchart").getBoundingClientRect(); return [b.left + b.width / 2, b.top + 30]; });

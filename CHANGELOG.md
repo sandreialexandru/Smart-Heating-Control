@@ -109,6 +109,9 @@ GitHub releases.
 
 ### Fixed
 
+- 🔍 **A second click on + in the chart zooms in again**: the reset button ⤢
+  now appears at the start of the zoom buttons, so it no longer pushes + aside
+  and takes its place under the pointer (#95).
 - 📈 **The chart, the statistics, the history and the next days keep what they
   showed when a refresh fails** (a tab left in the background while Home
   Assistant reconnects): what failed is asked again after 30 s instead of 5

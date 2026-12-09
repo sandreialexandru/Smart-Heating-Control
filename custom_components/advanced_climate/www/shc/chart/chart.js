@@ -462,11 +462,12 @@ export const ChartMixin = (Base) =>
               : esc(this._t("chart_label"))
           }</span>
           <span class="zbtns">
+            ${/* First, so its arrival does not move the others under the pointer (#95). */ ""}
+            ${view.zoomed ? zoomBtn("reset", "⤢", this._t("zoom_reset")) : ""}
             ${zoomBtn("1h", "1h", this._t("zoom_1h"), view.zoomed && spanH === 1)}
             ${zoomBtn("6h", "6h", this._t("zoom_6h"), view.zoomed && spanH === 6)}
             ${zoomBtn("out", "−", this._t("zoom_out"))}
             ${zoomBtn("in", "+", this._t("zoom_in"))}
-            ${view.zoomed ? zoomBtn("reset", "⤢", this._t("zoom_reset")) : ""}
           </span>
         </div>`;
 

@@ -684,8 +684,42 @@ export const ChartMixin = (Base) =>
       cross.style.left = `${f * 100}%`;
       tip.hidden = false;
       tip.innerHTML = rows.join("");
-      tip.style.left = `${f * 100}%`;
-      tip.style.transform = f > 0.6 ? "translateX(calc(-100% - 10px))" : "translateX(10px)";
+      this._placeTip(chart, tip, rect, f);
+    }
+
+    /**
+     * The tooltip beside the pointer, on the side where it fits: right of it in the
+     * first 60 % of the chart, left of it after, the other side when there is no room,
+     * against the edge with more room when neither fits, and with its lines broken when
+     * it is wider than the whole box (a narrow phone, a long heating line).
+     */
+    _placeTip(chart, tip, rect, f) {
+      const GAP = 10;
+      const EDGE = 4;
+      tip.style.transform = "none";
+      tip.style.maxWidth = "";
+      tip.style.whiteSpace = "";
+      const box = (chart.parentElement || chart).getBoundingClientRect();
+      const screen = document.documentElement.clientWidth || window.innerWidth || box.right;
+      const minX = Math.max(box.left, 0) - rect.left + EDGE;
+      const maxX = Math.min(box.right, screen) - rect.left - EDGE;
+      const room = Math.max(0, maxX - minX);
+      let w = tip.offsetWidth;
+      if (w > room) {
+        tip.style.maxWidth = `${room}px`;
+        tip.style.whiteSpace = "normal";
+        w = tip.offsetWidth;
+      }
+      const x = f * rect.width;
+      const right = x + GAP;
+      const left = x - GAP - w;
+      const fitsRight = right + w <= maxX;
+      const fitsLeft = left >= minX;
+      let at;
+      if (f > 0.6) at = fitsLeft ? left : fitsRight ? right : null;
+      else at = fitsRight ? right : fitsLeft ? left : null;
+      if (at === null) at = x - minX > maxX - x ? minX : maxX - w;
+      tip.style.left = `${Math.max(minX, Math.min(at, maxX - w))}px`;
     }
 
     /**

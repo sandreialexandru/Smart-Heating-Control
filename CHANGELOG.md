@@ -109,6 +109,10 @@ GitHub releases.
 
 ### Fixed
 
+- 💬 **The chart tooltip stays on the screen**: on a phone, near the middle of
+  the chart, a long tooltip (such as *Heating · 3 h 5 min so far*) went past the
+  edge; it now goes to the side where it fits, against the edge when neither
+  side has room, and breaks its lines when it is wider than the whole chart.
 - 📉 **The chart of a room whose thermostat reports every few seconds is drawn
   again**: with several days of such readings (some 100 000 points and more)
   it stopped with *Maximum call stack size exceeded* until the room was added

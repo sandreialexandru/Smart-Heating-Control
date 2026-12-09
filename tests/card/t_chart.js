@@ -539,3 +539,56 @@ test("chart tooltip: the heating expected ahead says how long it is expected to 
   });
   ok(/Heating · predicted · (\d+ h( \d+ min)?|\d+ min)/.test(text), text);
 });
+
+// The tooltip stays on the screen and in the chart box wherever the pointer is.
+const tipSweep = (p) => p.evaluate(async () => {
+  const sr = card.shadowRoot;
+  const hc = sr.querySelector("dialog.chartpop .hchart");
+  const svg = hc.querySelector("svg");
+  const r = hc.getBoundingClientRect();
+  const box = hc.parentElement.getBoundingClientRect();
+  const screen = document.documentElement.clientWidth;
+  const out = [];
+  let shown = 0;
+  for (let i = 0; i <= 50; i++) {
+    const x = r.left + (r.width * i) / 50;
+    svg.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, composed: true, clientX: x, clientY: r.top + 40, pointerType: "touch" }));
+    await new Promise((res) => setTimeout(res, 15));
+    const tip = sr.querySelector("dialog.chartpop .tip");
+    if (tip.hidden) continue;
+    shown++;
+    const t = tip.getBoundingClientRect();
+    if (t.left < Math.max(0, box.left) - 0.5 || t.right > Math.min(screen, box.right) + 0.5)
+      out.push(`${i * 2}%: ${Math.round(t.left)}–${Math.round(t.right)} outside ${Math.round(Math.max(0, box.left))}–${Math.round(Math.min(screen, box.right))}`);
+  }
+  return { shown, out };
+});
+
+for (const width of [360, 400]) {
+  test(`chart tooltip stays on the screen of a ${width} px phone, with a long heating line`, async (p) => {
+    await mount(p, {}, { rooms: R1, heatingFor: 185 }); await openChart(p);
+    const { shown, out } = await tipSweep(p);
+    ok(shown > 40, `tooltip shown at ${shown} of 51 places`);
+    eq(out, [], "never outside");
+  }, { touch: true, viewport: { width, height: 800 } });
+}
+
+test("chart tooltip on a wide screen: right of the pointer in the first 60 %, left after", async (p) => {
+  await mount(p, {}, { rooms: R1 }); await openChart(p);
+  const { out } = await tipSweep(p);
+  eq(out, [], "never outside");
+  const sides = await p.evaluate(async () => {
+    const sr = card.shadowRoot;
+    const hc = sr.querySelector("dialog.chartpop .hchart");
+    const r = hc.getBoundingClientRect();
+    const at = async (f) => {
+      const x = r.left + r.width * f;
+      hc.querySelector("svg").dispatchEvent(new PointerEvent("pointermove", { bubbles: true, composed: true, clientX: x, clientY: r.top + 40, pointerType: "mouse" }));
+      await new Promise((res) => setTimeout(res, 30));
+      const t = sr.querySelector("dialog.chartpop .tip").getBoundingClientRect();
+      return t.left >= x ? "right" : t.right <= x ? "left" : "over";
+    };
+    return [await at(0.3), await at(0.55), await at(0.7)];
+  });
+  eq(sides, ["right", "right", "left"], "as before on a wide screen");
+});

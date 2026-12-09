@@ -109,6 +109,10 @@ GitHub releases.
 
 ### Fixed
 
+- 📉 **The chart of a room whose thermostat reports every few seconds is drawn
+  again**: with several days of such readings (some 100 000 points and more)
+  it stopped with *Maximum call stack size exceeded* until the room was added
+  again; its scale is now worked out point by point (#98).
 - 🔍 **A second click on + in the chart zooms in again**: the reset button ⤢
   now appears at the start of the zoom buttons, so it no longer pushes + aside
   and takes its place under the pointer (#95).

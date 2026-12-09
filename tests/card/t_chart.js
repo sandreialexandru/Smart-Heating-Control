@@ -58,6 +58,22 @@ test("zoom buttons: 1h, 6h, +, −, ⤢", async (p) => {
   eq(await p.evaluate(() => !!card.shadowRoot.querySelector('[data-zoom="reset"]')), false, "reset hidden on default view");
 });
 
+test("#98: 7 days of a temperature every 3 s (200 000 points) are drawn and zoomed without an error", async (p) => {
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", current: 21, target: 21 }], historyStepMin: 0.05 });
+  await openChart(p); await p.waitForTimeout(1000);
+  const points = await p.evaluate(() => Math.max(...Object.values(card._hist || {}).map((h) => h.temp?.length || 0)));
+  ok(points > 200000, `points loaded: ${points}`);
+  const span0 = (await view(p)).span;
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-zoom="in"]').click()); await p.waitForTimeout(200);
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-zoom="out"]').click()); await p.waitForTimeout(200);
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-zoom="6h"]').click()); await p.waitForTimeout(200);
+  ok((await view(p)).span < span0, "zoomed to 6 h");
+  eq(errors, [], "no error");
+  ok(await p.evaluate(() => card.shadowRoot.querySelectorAll(".hchart svg path, .hchart svg polyline").length > 0), "the chart is drawn");
+});
+
 test("#95: + stays in place after the first zoom, a second click at the same spot zooms in again", async (p) => {
   await mount(p, {}, { rooms: R1 }); await openChart(p);
   const box = () => p.evaluate(() => { const b = card.shadowRoot.querySelector('[data-zoom="in"]').getBoundingClientRect(); return [b.left, b.top, b.width, b.height]; });

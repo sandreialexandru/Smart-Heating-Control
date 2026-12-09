@@ -20,6 +20,21 @@ export const num = (value) => {
   return Number.isFinite(n) ? n : null;
 };
 
+/**
+ * The lowest and the highest of a list, one value after another: Math.min(...list)
+ * passes every value as an argument and fails past some 100 000 of them (7 days of
+ * a thermostat that reports every few seconds, #98).
+ */
+export const extent = (values) => {
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const v of values) {
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  return [lo, hi];
+};
+
 export const FormatMixin = (Base) =>
   class extends Base {
     // ------------------------------------------------------------------ data

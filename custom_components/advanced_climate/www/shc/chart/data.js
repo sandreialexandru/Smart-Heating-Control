@@ -1,7 +1,7 @@
 // The chart data: history, plan segments and the prediction (the same model as the integration).
 
 import { ANSWER_WAIT_MS, FLAT_RULES, TEMPORARY_RULES, stale } from "../core/constants.js";
-import { num } from "../core/format.js";
+import { extent, num } from "../core/format.js";
 
 export const MIN_ZOOM_SPAN = 20 * 60 * 1000; // closest zoom: 20 minutes
 
@@ -265,7 +265,7 @@ export const ChartDataMixin = (Base) =>
           split.push({ s: b0, e: Math.min(b1, t1), v: bv, preset: est.preset, future: true, opt: est.kind });
           split.sort((p, q) => p.s - q.s);
           segs.length = 0;
-          segs.push(...split);
+          for (const sg of split) segs.push(sg);
         }
       }
       // Neighbours with the same level form one segment.
@@ -286,7 +286,7 @@ export const ChartDataMixin = (Base) =>
         }
       }
       segs.length = 0;
-      segs.push(...merged);
+      for (const sg of merged) segs.push(sg);
 
       const temp = hist ? hist.temp.filter((p) => p[0] >= t0 - HOUR) : [];
       const current = num(a.current_temperature);
@@ -309,8 +309,9 @@ export const ChartDataMixin = (Base) =>
       }
 
       const values = [...segs.map((x) => x.v), ...temp.map((p) => p[1])].filter((v) => v !== null);
-      let lo = values.length ? Math.floor(Math.min(...values) - 0.5) : 15;
-      let hi = values.length ? Math.ceil(Math.max(...values) + 0.5) : 23;
+      const [vlo, vhi] = extent(values);
+      let lo = values.length ? Math.floor(vlo - 0.5) : 15;
+      let hi = values.length ? Math.ceil(vhi + 0.5) : 23;
       if (hi - lo < 4) {
         const mid = (hi + lo) / 2;
         lo = Math.floor(mid - 2);
@@ -326,8 +327,9 @@ export const ChartDataMixin = (Base) =>
         .filter(([t, v]) => Number.isFinite(t) && v !== null && t < t1)
         .sort((p, q) => p[0] - q[0]);
       const outValues = [...outdoor.map((p) => p[1]), ...forecast.map((p) => p[1])];
-      let olo = outValues.length ? Math.floor(Math.min(...outValues)) : null;
-      let ohi = outValues.length ? Math.ceil(Math.max(...outValues)) : null;
+      const [omin, omax] = extent(outValues);
+      let olo = outValues.length ? Math.floor(omin) : null;
+      let ohi = outValues.length ? Math.ceil(omax) : null;
       if (olo !== null && ohi - olo < 4) {
         const mid = (olo + ohi) / 2;
         olo = Math.floor(mid - 2);

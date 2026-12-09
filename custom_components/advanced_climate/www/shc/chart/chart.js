@@ -2,7 +2,7 @@
 
 import { MIN_ZOOM_SPAN, VIEW_PAST, thinPoints } from "./data.js";
 import { PRESET_COLORS, TEMP_COLOR } from "../core/constants.js";
-import { esc, num } from "../core/format.js";
+import { esc, extent, num } from "../core/format.js";
 
 export const ChartMixin = (Base) =>
   class extends Base {
@@ -131,8 +131,9 @@ export const ChartMixin = (Base) =>
       ].filter((v) => v !== null);
       if (vis.length) {
         const fine = view.v1 - view.v0 < 6 * 3600000;
-        let lo = fine ? Math.floor((Math.min(...vis) - 0.3) * 2) / 2 : Math.floor(Math.min(...vis) - 0.5);
-        let hi = fine ? Math.ceil((Math.max(...vis) + 0.3) * 2) / 2 : Math.ceil(Math.max(...vis) + 0.5);
+        const [vlo, vhi] = extent(vis);
+        let lo = fine ? Math.floor((vlo - 0.3) * 2) / 2 : Math.floor(vlo - 0.5);
+        let hi = fine ? Math.ceil((vhi + 0.3) * 2) / 2 : Math.ceil(vhi + 0.5);
         const least = fine ? 1 : 4;
         if (hi - lo < least) {
           const mid = (hi + lo) / 2;
@@ -144,8 +145,9 @@ export const ChartMixin = (Base) =>
       }
       const outVis = [...d.outdoor.filter(([t]) => inView(t)), ...d.forecast.filter(([t]) => inView(t))].map((p) => p[1]);
       if (outVis.length) {
-        d.olo = Math.floor(Math.min(...outVis));
-        d.ohi = Math.ceil(Math.max(...outVis));
+        const [omin, omax] = extent(outVis);
+        d.olo = Math.floor(omin);
+        d.ohi = Math.ceil(omax);
         if (d.ohi - d.olo < 4) {
           const mid = (d.olo + d.ohi) / 2;
           d.olo = Math.floor(mid - 2);

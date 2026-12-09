@@ -1,0 +1,1364 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Heating Control",
+        "description": "Utwórz dom. Pokoje dodaje się później przyciskiem „Dodaj pokój”; wszystkie pozostałe ustawienia znajdują się w opcjach integracji.",
+        "data": {
+          "temperature_unit": "Jednostka temperatury",
+          "name": "Nazwa",
+          "persons": "Osoby",
+          "nearby_zones": "Strefy pobliskie",
+          "home_rule": "Stan domu to W domu, gdy"
+        },
+        "data_description": {
+          "temperature_unit": "Wszystkie temperatury w tym domu są wpisywane i wyświetlane w tej jednostce. Można ją później zmienić przez ponowną konfigurację; wartości zostaną przeliczone.",
+          "name": "Wyświetlana na urządzeniach i na karcie.",
+          "persons": "Osoby, których lokalizacja decyduje o stanie w domu / w pobliżu / daleko. Pozostaw puste tylko wtedy, gdy obecność nie ma znaczenia: stan domu to wtedy zawsze „w domu” i decyduje wyłącznie harmonogram.",
+          "nearby_zones": "Strefy, w których stan domu to „w pobliżu” (eco), np. Twoje miasto. Poza domem i wszystkimi strefami = „daleko” (away). Pozostaw puste, jeśli potrzebujesz tylko stanów w domu / daleko.",
+          "home_rule": "„Co najmniej jedna osoba jest w domu” pasuje do większości domów. „Wszyscy są w domu” obniża ogrzewanie, gdy tylko jedna osoba wyjdzie."
+        }
+      },
+      "reconfigure": {
+        "title": "Jednostka temperatury",
+        "description": "Wszystkie temperatury w tym domu (ustawienia, poziomy, karta) są wyświetlane w tej jednostce. Wartości są przeliczane automatycznie, nie trzeba ich wpisywać ponownie.",
+        "data": {
+          "temperature_unit": "Jednostka temperatury"
+        },
+        "data_description": {
+          "temperature_unit": "Wszystkie temperatury w tym domu są wpisywane i wyświetlane w tej jednostce. Można ją później zmienić przez ponowną konfigurację; wartości zostaną przeliczone."
+        }
+      },
+      "heating": {
+        "title": "Ogrzewanie całego domu",
+        "data": {
+          "source": "Źródło ogrzewania"
+        },
+        "description": "Jeden termostat (lub przekaźnik) ogrzewający cały dom. Staje się strefą {zone} i współpracuje ze wszystkimi opcjami domu. Jeśli pokoje są ogrzewane osobno (głowice TRV na grzejnikach, grzejniki elektryczne, klimatyzatory), wybierz „Każdy pokój ogrzewany osobno” i dodaj pokoje przyciskiem „Dodaj pokój”.",
+        "data_description": {
+          "source": "Urządzenie ogrzewające cały dom: Generic Thermostat, inny termostat (Nest, Tado, Hive…) lub przekaźnik uruchamiający kocioł. Wybierz „Każdy pokój ogrzewany osobno”, gdy żadne pojedyncze urządzenie nie ogrzewa całego domu: głowice TRV lub zawory grzejnikowe, grzejniki elektryczne, klimatyzatory, strefy podłogówki; każdy pokój dodaje się wtedy z własnym urządzeniem, a przy głowicach TRV jako źródło ciepła wybiera się przekaźnik kotła (lub termostat uruchamiający kocioł)."
+        }
+      },
+      "heating_devices": {
+        "title": "Urządzenia",
+        "data": {
+          "climates": "Termostaty",
+          "switches": "Przełączniki (przekaźniki)",
+          "command_mode": "Sterowanie",
+          "trv_boost": "Grzanie według czujników pokojowych"
+        },
+        "data_description": {
+          "climates": "Termostat sterujący kotłem, np. encja Generic Thermostat (climate.climate).",
+          "switches": "Tylko gdy przekaźnik ogrzewa dom bezpośrednio, bez termostatu.",
+          "command_mode": "Tylko dla termostatów innych niż Generic Thermostat. Różnice są opisane w ustawieniach pokoju.",
+          "trv_boost": "Gdy dom zgłasza zapotrzebowanie na ciepło (według czujników temperatury i histerezy), termostat lub głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu grzeją aż do dogrzania domu; poza tym otrzymują cel. Przydatne, gdy urządzenie mierzy w złym miejscu (termostat w korytarzu, głowica TRV przy grzejniku). Wymaga czujnika temperatury. Działa tylko ze sterowaniem Temperaturą. Nie mylić z „Uruchamiaj i zatrzymuj źródło temperaturą”: tamta opcja dotyczy termostatu, który tylko uruchamia kocioł dla pokojów z własnymi głowicami TRV (wtedy wybierz „Każdy pokój ogrzewany osobno” i wskaż ten termostat jako źródło ciepła)."
+        }
+      },
+      "heating_on_off": {
+        "title": "Sterowanie włącz / wyłącz",
+        "data": {
+          "temperature_sensors": "Czujniki temperatury",
+          "hysteresis": "Histereza",
+          "min_on_minutes": "Minimalny czas pracy",
+          "min_off_minutes": "Minimalny czas przerwy",
+          "inertia_control": "Korzystaj z nauczonej bezwładności"
+        },
+        "description": "Integracja włącza i wyłącza ogrzewanie wokół temperatury docelowej.",
+        "data_description": {
+          "temperature_sensors": "Czujniki w pomieszczeniu używane zamiast czujnika termostatu (dokładniejsze, gdy termostat jest blisko źródła ciepła). Pozostaw puste, aby użyć czujnika termostatu; wymagane dla przekaźników, które nie mają własnego czujnika.",
+          "hysteresis": "Grzanie włącza się poniżej celu minus ta wartość i wyłącza powyżej celu plus ta wartość.",
+          "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
+          "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
+          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termostat",
+        "data": {
+          "hysteresis": "Histereza"
+        },
+        "description": "Termostat sam utrzymuje temperaturę; integracja wysyła tylko poziom lub temperaturę.",
+        "data_description": {
+          "hysteresis": "Ten termostat nie raportuje stanu grzania (brak hvac_action): przyjmuje się, że grzeje od tej wartości poniżej nastawy do tej wartości powyżej niej, jak przekaźnik. Używane dla zapotrzebowania na ciepło, kotła, czasu grzania, uczenia oraz jako komfort dla optymalnego stopu."
+        }
+      },
+      "heating_boost": {
+        "title": "Grzanie według czujników pokojowych",
+        "description": "Gdy dom zgłasza zapotrzebowanie na ciepło, termostat (lub głowice TRV) otrzymuje temperaturę poniżej, a poza tym temperaturę docelową. Dom zgłasza zapotrzebowanie od celu minus histereza do celu plus histereza, według swoich czujników.",
+        "data": {
+          "temperature_sensors": "Czujniki temperatury",
+          "trv_boost_temperature": "Temperatura podczas grzania",
+          "hysteresis": "Histereza",
+          "inertia_control": "Korzystaj z nauczonej bezwładności"
+        },
+        "data_description": {
+          "temperature_sensors": "Czujniki w pokojach domu: zapotrzebowanie na ciepło jest wyznaczane na ich podstawie, a nie z czujnika termostatu lub głowic TRV.",
+          "trv_boost_temperature": "Wysyłana do termostatu (lub głowic TRV), gdy dom zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub urządzenia. Puste = maksymalna temperatura domu.",
+          "hysteresis": "Dom zgłasza zapotrzebowanie na ciepło poniżej celu minus ta wartość i kończy powyżej celu plus ta wartość, według swoich czujników.",
+          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza."
+        }
+      }
+    },
+    "error": {
+      "no_devices": "Wybierz co najmniej jedno urządzenie.",
+      "sensor_required": "Przekaźniki wymagają czujnika temperatury pokoju.",
+      "entity_in_room": "Encja {entity} jest już sterowana przez {owner}. Jedno urządzenie może należeć tylko do jednego pokoju.",
+      "entity_is_source": "Encja {entity} jest źródłem ciepła dla {owner}. Nie może być jednocześnie urządzeniem pokoju.",
+      "entity_is_gt_heater": "Encja {entity} jest przekaźnikiem Generic Thermostat używanego przez {owner}. Nie może być sterowana również tutaj.",
+      "room_sensor_is_outdoor": "Encja {entity} jest czujnikiem zewnętrznym dla {owner}. Wybierz czujnik w pokoju.",
+      "boost_sensor_required": "Grzanie według czujników pokojowych wymaga czujnika temperatury.",
+      "boost_temperature_only": "Grzanie według czujników pokojowych działa tylko ze sterowaniem Temperaturą.",
+      "entity_is_circuit": "Encja {entity} jest przekaźnikiem obiegu dla {owner}. Nie może być jednocześnie urządzeniem pokoju ani innego obiegu."
+    },
+    "abort": {
+      "reconfigure_successful": "Zapisano."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje Smart Heating Control",
+        "menu_options": {
+          "heating": "Ogrzewanie całego domu",
+          "presence": "Obecność",
+          "calendar": "Dni robocze i kalendarz",
+          "weather": "Pogoda i sezon",
+          "energy": "Energia",
+          "boiler": "Źródło ciepła i zapotrzebowanie",
+          "behavior": "Ręczne zmiany, wyjazd i limity",
+          "alerts": "Alerty",
+          "display": "Wyświetlanie w panelu i na karcie"
+        }
+      },
+      "presence": {
+        "title": "Obecność",
+        "data": {
+          "persons": "Osoby",
+          "home_rule": "Stan domu to W domu, gdy",
+          "nearby_zones": "Strefy pobliskie",
+          "nearby_geometric": "Używaj współrzędnych dla stref pobliskich",
+          "departure_delay": "Opóźnienie wyjścia",
+          "arrival_delay": "Opóźnienie powrotu",
+          "presence_sensors": "Czujniki obecności",
+          "guest_expire_hours": "Tryb gości wyłącza się po",
+          "proximity_distance": "Czujnik odległości Proximity",
+          "proximity_direction": "Czujnik kierunku Proximity",
+          "travel_time": "Czujniki czasu dojazdu"
+        },
+        "data_description": {
+          "persons": "Osoby, których lokalizacja decyduje o stanie w domu / w pobliżu / daleko. Pozostaw puste tylko wtedy, gdy obecność nie ma znaczenia: stan domu to wtedy zawsze „w domu” i decyduje wyłącznie harmonogram.",
+          "home_rule": "„Co najmniej jedna osoba jest w domu” pasuje do większości domów. „Wszyscy są w domu” obniża ogrzewanie, gdy tylko jedna osoba wyjdzie.",
+          "nearby_zones": "Strefy, w których stan domu to „w pobliżu” (eco), np. Twoje miasto. Poza domem i wszystkimi strefami = „daleko” (away). Pozostaw puste, jeśli potrzebujesz tylko stanów w domu / daleko.",
+          "nearby_geometric": "Korzysta ze współrzędnych GPS: osoba w strefie leżącej wewnątrz strefy pobliskiej (np. Biuro w mieście) jest traktowana jako w pobliżu. Wyłącz, jeśli osoby nie mają lokalizacji GPS.",
+          "departure_delay": "Jak długo wszyscy muszą być poza domem przed obniżeniem ogrzewania. Zapobiega reakcji na krótkie wyjścia (sklep, spacer z psem).",
+          "arrival_delay": "Zwykle 0: ogrzewanie wraca natychmiast po powrocie kogoś do domu. Zwiększ tylko wtedy, gdy GPS czasem błędnie raportuje stan „w domu”.",
+          "presence_sensors": "Utrzymują stan domu „w domu”, gdy są aktywne (mmWave, ruch, przełącznik dla osób bez telefonu). Pozostaw puste, jeśli wszyscy korzystają z aplikacji towarzyszącej.",
+          "guest_expire_hours": "Tryb gości utrzymuje stan domu „w domu”; wyłącza się automatycznie po podanej liczbie godzin. 0 = tylko ręcznie.",
+          "proximity_distance": "Czujnik odległości z integracji Proximity do wstępnego dogrzewania w drodze do domu (zalecany razem z czujnikiem kierunku). Przy kilku osobach wskaż czujnik najbliższej odległości. Pozostaw puste bez Proximity.",
+          "proximity_direction": "Czujnik kierunku z Proximity (przy kilku osobach — kierunek najbliższej osoby). Tylko kierunek informuje, że ktoś faktycznie wraca do domu; działa również z czasem dojazdu.",
+          "travel_time": "Czas dojazdu do domu (Waze, Google Travel Time), po jednym czujniku na osobę: liczy się najkrótszy czas (z pominięciem osób w domu, ok. 0 minut). Informuje tylko o bliskości, a nie o kierunku — osoba przebywająca w pobliżu utrzymuje dom ciepły. Zalecana jest integracja Proximity, ponieważ rozpoznaje kierunek."
+        }
+      },
+      "calendar": {
+        "title": "Dni robocze i kalendarz",
+        "data": {
+          "workday_sensor": "Czujnik dni roboczych (Workday)",
+          "calendar": "Kalendarz",
+          "day_boundary": "Dzień harmonogramu zaczyna się o"
+        },
+        "data_description": {
+          "workday_sensor": "Czujnik z integracji Workday, aby święta korzystały z profilu weekendowego. Bez niego dni robocze to pon.–pt.",
+          "calendar": "Opcjonalnie. Wydarzenie zatytułowane nazwą profilu (np. home_office) lub nazwą poziomu (np. away) stosuje go przez czas trwania wydarzenia. Pozostaw puste, jeśli nie planujesz dni w kalendarzu.",
+          "day_boundary": "Pozostaw 00:00. Zmień tylko przy pracy zmianowej, aby noc należała do poprzedniego dnia."
+        }
+      },
+      "weather": {
+        "title": "Pogoda i sezon",
+        "data": {
+          "outdoor_sensor": "Czujnik temperatury zewnętrznej",
+          "weather": "Encja pogody",
+          "cutoff_enabled": "Wyłącz grzanie, gdy jest ciepło na zewnątrz",
+          "forecast_enabled": "Korzystaj z prognozy",
+          "season_mode": "Sezon grzewczy",
+          "compensation_enabled": "Kompensacja pogodowa",
+          "window_ignore_above": "Pomijaj okna powyżej"
+        },
+        "data_description": {
+          "outdoor_sensor": "Temperatura zewnętrzna dla odcięcia pogodowego, sezonu i kompensacji. Jeśli puste, używana jest temperatura z encji pogody.",
+          "weather": "Używana do prognozy, zysków słonecznych oraz jako temperatura zewnętrzna przy braku czujnika.",
+          "cutoff_enabled": "Zatrzymuje ogrzewanie, gdy średnia zewnętrzna osiągnie próg odcięcia. Wymaga czujnika zewnętrznego lub encji pogody.",
+          "forecast_enabled": "Używa średniej z prognozy na najbliższe godziny (nigdy pojedynczej godziny). Gdy grzanie jest wyłączone przez średnią zewnętrzną, może wrócić, gdy ta średnia spadnie do progu minus histereza. Gdy grzanie działa, wyłącza się wcześniej, jeśli ta średnia osiągnie próg, i pozostaje wyłączone aż do spadku do progu minus histereza. Wymaga encji pogody z prognozą godzinową i włączonego odcięcia pogodowego.",
+          "season_mode": "„Zawsze”, jeśli przełączasz sezon trybem Lato. „Między datami” lub „Automatycznie”, aby ogrzewanie zatrzymywało się samo poza sezonem. „Automatycznie” wymaga czujnika zewnętrznego lub encji pogody.",
+          "compensation_enabled": "Lekko podnosi temperaturę docelową przy dużym mrozie (chłodniejsze ściany). Wymaga czujnika zewnętrznego lub encji pogody. Pozostaw wyłączone, jeśli pokoje dobrze utrzymują temperaturę.",
+          "window_ignore_above": "Otwarte okna nie obniżają ogrzewania, gdy na zewnątrz jest co najmniej tak ciepło. Wymaga czujnika zewnętrznego lub encji pogody. Pozostaw puste, aby reagować zawsze."
+        }
+      },
+      "energy": {
+        "title": "Energia",
+        "data": {
+          "price_sensor": "Czujnik ceny energii",
+          "pv_sensor": "Czujnik nadwyżki PV"
+        },
+        "data_description": {
+          "price_sensor": "Czujnik ceny energii (taryfa dynamiczna). Pozostaw puste przy stałej cenie.",
+          "pv_sensor": "Moc oddawana do sieci (W). Przydatne tylko przy ogrzewaniu elektrycznym lub pompie ciepła."
+        }
+      },
+      "boiler": {
+        "title": "Źródło ciepła i zapotrzebowanie",
+        "data": {
+          "boiler_entity": "Źródło ciepła",
+          "secondary_source": "Drugie źródło ciepła"
+        },
+        "data_description": {
+          "boiler_entity": "Kocioł (lub przekaźnik uruchamiający źródło ciepła), gdy pokoje nie potrafią uruchomić go same (głowice TRV, zawory strefowe). Integracja uruchamia go, gdy pokoje zgłaszają zapotrzebowanie, a uczenie i czas grzania są liczone tylko podczas jego pracy. Nigdy nie wskazuj przekaźnika używanego już przez Generic Thermostat. Przy głowicach TRV i kotle sterowanym termostatem spoza Home Assistant uczenie nie jest wiarygodne: optymalny start i stop nie są zalecane. Puste: brak źródła ciepła; w kolejnym kroku nadal można wskazać przekaźniki obiegów (zawory strefowe podłączone do kotła).",
+          "secondary_source": "Opcjonalnie, tylko z głównym źródłem ciepła powyżej: drugie źródło (np. pompa ciepła obok kotła) obsługujące te same pokoje i obiegi. Pracuje tylko jedno naraz: gdy działa drugie, pierwsze pozostaje wyłączone. Wyboru dokonuje się na karcie lub przez encję Źródła ciepła domu (ręcznie, automatyzacją albo Automatycznie według kryterium w kolejnym kroku). Jeśli wybrane źródło jest niedostępne, grzeje drugie. Puste (domyślnie): jedno źródło ciepła."
+        },
+        "description": "Tylko dla domów, w których pokoje nie mogą same uruchomić źródła ciepła (głowice TRV lub zawory strefowe): integracja uruchamia je przy zapotrzebowaniu, a pokój jest liczony jako grzejący (do uczenia i czasu grzania) tylko podczas pracy źródła.\n\n⚠️ Przy głowicach TRV na wszystkich grzejnikach instalacja musi zapewniać przepływ wody (zawór nadmiarowo-upustowy/bypass, kocioł z wbudowanym bypassem albo jeden grzejnik bez TRV): głowice zamykają się po osiągnięciu celu, a źródło ciepła może pracować do końca swojego minimalnego czasu pracy."
+      },
+      "behavior": {
+        "title": "Ręczne zmiany, wyjazd i limity",
+        "data": {
+          "override_mode": "Ręczne zmiany obowiązują",
+          "override_scope": "Ręczna zmiana dotyczy",
+          "vacation_preheat_hours": "Wstępne grzanie przed końcem wyjazdu",
+          "auto_vacation_hours": "Automatyczny wyjazd po nieobecności wszystkich przez",
+          "frost_temp": "Ochrona przed zamarzaniem",
+          "max_temp": "Temperatura maksymalna",
+          "reevaluation_minutes": "Okresowe sprawdzanie co"
+        },
+        "data_description": {
+          "override_mode": "Jedna reguła dla każdej ręcznej zmiany. „Stały czas trwania” utrzymuje ją przez podaną niżej liczbę godzin. „Do następnej zmiany reguły” kończy ją przy zmianie harmonogramu, obecności, otwarciu okna lub zmianie trybu; okresowe sprawdzanie jej nie kończy.",
+          "override_scope": "„Tylko dany pokój” pasuje do większości domów. „Cały dom” kopiuje ręczną zmianę do wszystkich pokojów; używaj tylko, gdy każdy pokój ma własne zawory.",
+          "vacation_preheat_hours": "Harmonogram wraca na tyle godzin przed końcem wyjazdu, aby dom był ciepły po powrocie.",
+          "auto_vacation_hours": "Automatycznie włącza tryb wyjazdu, gdy wszyscy są daleko przez podany czas. 0 = tylko ręcznie.",
+          "frost_temp": "Używana przy otwartym oknie lub w trybie Wyłączone. Pokoje z Generic Thermostat używają zamiast tego jego temperatury minimalnej.",
+          "max_temp": "Żaden poziom, korekta ani ręczna zmiana z integracji nie przekroczy tej wartości.",
+          "reevaluation_minutes": "Sprawdzenie bezpieczeństwa ponawiające decyzję, jeśli urządzenie ją utraciło. Zwykłe zmiany są wysyłane od razu; 5–15 minut w zupełności wystarczy."
+        }
+      },
+      "alerts": {
+        "title": "Alerty",
+        "data": {
+          "notify_critical": "Ważne alerty do",
+          "notify_warning": "Ostrzeżenia do",
+          "notify_info": "Informacje do",
+          "notify_resolved": "Powiadamiaj o zakończeniu alertu",
+          "quiet_start": "Cisza nocna od",
+          "quiet_end": "Cisza nocna do",
+          "pause_remind_hours": "Przypomnij, gdy pauza trwa dłużej niż",
+          "alert_window_minutes": "Alert, gdy okno jest otwarte dłużej niż",
+          "alert_unavailable_minutes": "Alert, gdy urządzenie jest niedostępne dłużej niż",
+          "alert_silent_hours": "Alert, gdy czujnik temperatury nic nie wysyła przez",
+          "alert_no_effect_hours": "Alert, gdy grzanie nie daje efektu przez",
+          "battery_threshold": "Niski poziom baterii poniżej",
+          "verify_commands": "Weryfikuj polecenia",
+          "room_diff_alert": "Alert, gdy pokój pozostaje chłodniejszy o więcej niż"
+        },
+        "data_description": {
+          "notify_critical": "Brak ogrzewania: źródło ciepła lub termostat niedostępny. Wysyłane natychmiast, także w ciszy nocnej. Wybierz telefony (notify.mobile_app_...) lub inne usługi powiadomień. Dla e-maila dopisz adresy po usłudze, np. notify.me_gmail_com: ana@example.com, ion@example.com (wymagane przez Google Mail). Pozostaw puste, aby otrzymywać powiadomienia tylko w Home Assistant.",
+          "notify_warning": "Sprawy wymagające uwagi: otwarte okno, słaba bateria, awaria czujnika, ochrona przed zamarzaniem w pokoju, zapomniana pauza, pokój chłodniejszy od pozostałych, niedziałające ustawienie. E-mail: adresy po usłudze jak wyżej. Pozostaw puste dla powiadomień w Home Assistant.",
+          "notify_info": "Działania wykonane automatycznie przez dom: początek lub koniec sezonu grzewczego, rozpoczęcie zaplanowanego wyjazdu, wstępne grzanie przed powrotem, początek lub koniec automatycznego wyjazdu, samoczynne zakończenie trybu gości. Pozostaw puste, aby wyłączyć.",
+          "notify_resolved": "Komunikat, gdy urządzenie znów działa, okno zostanie zamknięte lub bateria zostanie wymieniona (tylko dla alertów wysłanych do powyższych odbiorców). Na telefonie zastępuje poprzedni alert.",
+          "quiet_start": "Od tej godziny wysyłane są tylko ważne alerty; pozostałe czekają do końca ciszy nocnej i są wysyłane tylko wtedy, gdy nadal obowiązują. Pozostaw oba pola puste, aby wyłączyć ciszę nocną.",
+          "quiet_end": "Koniec ciszy nocnej (może wypadać następnego ranka).",
+          "pause_remind_hours": "Ostrzeżenie, gdy ogrzewanie pozostaje wstrzymane przez ten czas, a potem raz dziennie (zapomniana pauza to wychłodzony dom). 0 = nigdy.",
+          "alert_window_minutes": "Alert, gdy okno pozostaje otwarte przez ten czas podczas zapotrzebowania na ciepło.",
+          "alert_unavailable_minutes": "Alert, gdy termostat lub czujnik jest niedostępny przez ten czas.",
+          "alert_silent_hours": "Alert, gdy czujnik temperatury pokoju pozostaje dostępny, ale nie przesłał żadnego odczytu (nawet tej samej wartości) przez podany czas: rozładowana bateria lub utrata zasięgu często zamrażają ostatnią wartość. Milczący czujnik jest pomijany aż do kolejnego odczytu, tak jak niedostępny (używane są inne czujniki, potem termostat, potem eco). 0 = wyłączone. Zwiększ dla czujników raportujących tylko zmianę temperatury oraz czujników szablonowych/grupowych (średnia), które zapisują stan dopiero po zmianie jednego ze źródeł.",
+          "alert_no_effect_hours": "Alert, gdy pokój grzeje przez ten czas wyraźnie poniżej celu, a temperatura rośnie znacznie wolniej, niż przewiduje wyuczony model: zacięty zawór, nieuruchamiające się źródło ciepła, otwarte okno bez czujnika. Działa dopiero po wyuczeniu modelu pokoju (wcześniej wolnej podłogówki nie da się odróżnić od zaciętego zaworu). 0 = wyłączone.",
+          "battery_threshold": "Alert, gdy bateria urządzenia pokoju (TRV, czujnik) spadnie poniżej tego progu.",
+          "verify_commands": "Po 2 minutach sprawdza, czy urządzenie przyjęło polecenie, ponawia raz, a potem zgłasza alert. Wyłącz tylko, gdy urządzenie raportuje stan z dużym opóźnieniem.",
+          "room_diff_alert": "Alert, gdy jeden pokój pozostaje o tyle poniżej celu, podczas gdy inne są ciepłe (zacięty zawór, otwarte okno). 0 = wyłączone; przydatne tylko przy kilku pokojach."
+        }
+      },
+      "heating": {
+        "title": "Ogrzewanie całego domu",
+        "data": {
+          "source": "Źródło ogrzewania"
+        },
+        "description": "Jeden termostat (lub przekaźnik) ogrzewający cały dom. Staje się strefą {zone} i współpracuje ze wszystkimi opcjami domu. Jeśli pokoje są ogrzewane osobno (głowice TRV na grzejnikach, grzejniki elektryczne, klimatyzatory), wybierz „Każdy pokój ogrzewany osobno” i dodaj pokoje przyciskiem „Dodaj pokój”.",
+        "data_description": {
+          "source": "Urządzenie ogrzewające cały dom: Generic Thermostat, inny termostat (Nest, Tado, Hive…) lub przekaźnik uruchamiający kocioł. Wybierz „Każdy pokój ogrzewany osobno”, gdy żadne pojedyncze urządzenie nie ogrzewa całego domu: głowice TRV lub zawory grzejnikowe, grzejniki elektryczne, klimatyzatory, strefy podłogówki; każdy pokój dodaje się wtedy z własnym urządzeniem, a przy głowicach TRV jako źródło ciepła wybiera się przekaźnik kotła (lub termostat uruchamiający kocioł)."
+        }
+      },
+      "heating_devices": {
+        "title": "Urządzenia",
+        "data": {
+          "climates": "Termostaty",
+          "switches": "Przełączniki (przekaźniki)",
+          "command_mode": "Sterowanie",
+          "trv_boost": "Grzanie według czujników pokojowych"
+        },
+        "data_description": {
+          "climates": "Termostat sterujący kotłem, np. encja Generic Thermostat (climate.climate).",
+          "switches": "Tylko gdy przekaźnik ogrzewa dom bezpośrednio, bez termostatu.",
+          "command_mode": "Tylko dla termostatów innych niż Generic Thermostat. Różnice są opisane w ustawieniach pokoju.",
+          "trv_boost": "Gdy dom zgłasza zapotrzebowanie na ciepło (według czujników temperatury i histerezy), termostat lub głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu grzeją aż do dogrzania domu; poza tym otrzymują cel. Przydatne, gdy urządzenie mierzy w złym miejscu (termostat w korytarzu, głowica TRV przy grzejniku). Wymaga czujnika temperatury. Działa tylko ze sterowaniem Temperaturą. Nie mylić z „Uruchamiaj i zatrzymuj źródło temperaturą”: tamta opcja dotyczy termostatu, który tylko uruchamia kocioł dla pokojów z własnymi głowicami TRV (wtedy wybierz „Każdy pokój ogrzewany osobno” i wskaż ten termostat jako źródło ciepła)."
+        }
+      },
+      "heating_on_off": {
+        "title": "Sterowanie włącz / wyłącz",
+        "data": {
+          "temperature_sensors": "Czujniki temperatury",
+          "hysteresis": "Histereza",
+          "min_on_minutes": "Minimalny czas pracy",
+          "min_off_minutes": "Minimalny czas przerwy",
+          "inertia_control": "Korzystaj z nauczonej bezwładności"
+        },
+        "description": "Integracja włącza i wyłącza ogrzewanie wokół temperatury docelowej.",
+        "data_description": {
+          "temperature_sensors": "Czujniki w pomieszczeniu używane zamiast czujnika termostatu (dokładniejsze, gdy termostat jest blisko źródła ciepła). Pozostaw puste, aby użyć czujnika termostatu; wymagane dla przekaźników, które nie mają własnego czujnika.",
+          "hysteresis": "Grzanie włącza się poniżej celu minus ta wartość i wyłącza powyżej celu plus ta wartość.",
+          "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
+          "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
+          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Termostat",
+        "data": {
+          "hysteresis": "Histereza"
+        },
+        "description": "Termostat sam utrzymuje temperaturę; integracja wysyła tylko poziom lub temperaturę.",
+        "data_description": {
+          "hysteresis": "Ten termostat nie raportuje stanu grzania (brak hvac_action): przyjmuje się, że grzeje od tej wartości poniżej nastawy do tej wartości powyżej niej, jak przekaźnik. Używane dla zapotrzebowania na ciepło, kotła, czasu grzania, uczenia oraz jako komfort dla optymalnego stopu."
+        }
+      },
+      "presence_details": {
+        "title": "Wstępne grzanie w drodze do domu",
+        "data": {
+          "arrival_distance": "Grzej wstępnie poniżej odległości",
+          "arrival_minutes": "Grzej wstępnie poniżej czasu dojazdu"
+        },
+        "data_description": {
+          "arrival_distance": "Wstępne grzanie rozpoczyna się, gdy ktoś zbliży się poniżej tej odległości (z czujnikiem odległości).",
+          "arrival_minutes": "Wstępne grzanie rozpoczyna się, gdy ktoś jest bliżej niż ta liczba minut (z czujnikiem czasu dojazdu)."
+        }
+      },
+      "weather_details": {
+        "title": "Parametry pogody i sezonu",
+        "data": {
+          "cutoff_temp": "Temperatura odcięcia pogodowego",
+          "cutoff_hysteresis": "Histereza odcięcia",
+          "cutoff_avg_hours": "Średnia z ostatnich",
+          "forecast_hours": "Godziny prognozy",
+          "season_start": "Początek sezonu (MM-DD)",
+          "season_end": "Koniec sezonu (MM-DD)",
+          "season_days": "Automatyczny sezon: kolejne dni",
+          "season_temp": "Próg automatycznego sezonu",
+          "compensation_below": "Kompensuj poniżej",
+          "compensation_offset": "Kompensacja"
+        },
+        "data_description": {
+          "cutoff_temp": "Ogrzewanie zatrzymuje się przy tej lub wyższej średniej temperaturze zewnętrznej.",
+          "cutoff_hysteresis": "Ogrzewanie wznawia się dopiero przy temperaturze równej lub niższej niż próg odcięcia minus ta wartość, aby uniknąć częstego przełączania. Średnia z prognozy używa tego samego progu.",
+          "cutoff_avg_hours": "Odcięcie korzysta ze średniej z ostatnich godzin, dzięki czemu słoneczne popołudnie nie wyłącza ogrzewania.",
+          "forecast_hours": "Liczba godzin prognozy w średniej (każda wartość dla swojej godziny, bieżący pomiar do następnej pełnej godziny). Więcej godzin wyłącza ogrzewanie wcześniej przed ociepleniem.",
+          "season_start": "Pierwszy dzień sezonu: miesiąc i dzień, np. 10-15.",
+          "season_end": "Ostatni dzień sezonu: miesiąc i dzień, np. 04-15.",
+          "season_days": "Liczba kolejnych dni poniżej (lub powyżej) progu potrzebna do rozpoczęcia (lub zakończenia) sezonu.",
+          "season_temp": "Dobowa średnia temperatura zewnętrzna rozpoczynająca lub kończąca sezon.",
+          "compensation_below": "Temperatura zewnętrzna, poniżej której dodawana jest kompensacja.",
+          "compensation_offset": "Stopnie dodawane do temperatury docelowej (np. 0.5)."
+        }
+      },
+      "energy_details": {
+        "title": "Progi energii",
+        "data": {
+          "price_high": "Wysoka cena od",
+          "price_high_entity": "Wysoka cena od (encja)",
+          "price_high_offset": "Korekta przy wysokiej cenie",
+          "price_low": "Niska cena do",
+          "price_low_entity": "Niska cena do (encja)",
+          "price_low_offset": "Korekta przy niskiej cenie",
+          "pv_threshold": "Nadwyżka od",
+          "pv_offset": "Korekta przy nadwyżce"
+        },
+        "data_description": {
+          "price_high": "Od tej ceny lub wyższej stosowana jest korekta wysokiej ceny.",
+          "price_high_entity": "Opcjonalnie: encja (czujnik szablonowy, input_number), której wartość stanowi próg wysokiej ceny, używana zamiast stałej wartości i śledzona przy zmianach. Gdy nie ma wartości, korekta cenowa nie działa.",
+          "price_high_offset": "Zwykle wartość ujemna, np. -1°, gdy energia jest droga.",
+          "price_low": "Do tej ceny lub niższej stosowana jest korekta niskiej ceny.",
+          "price_low_entity": "Opcjonalnie: encja (czujnik szablonowy, input_number), której wartość stanowi próg niskiej ceny, używana zamiast stałej wartości i śledzona przy zmianach. Gdy nie ma wartości, korekta cenowa nie działa.",
+          "price_low_offset": "Zwykle wartość dodatnia, np. +1°, gdy energia jest tania (ogrzewanie elektryczne, pompa ciepła).",
+          "pv_threshold": "Nadwyżka, od której stosowana jest korekta.",
+          "pv_offset": "Stopnie dodawane podczas nadwyżki PV (np. +1)."
+        }
+      },
+      "boiler_details": {
+        "title": "Źródło ciepła",
+        "data": {
+          "boiler_min_rooms": "Liczba pokojów do uruchomienia źródła ciepła",
+          "boiler_min_on": "Minimalny czas pracy źródła ciepła",
+          "boiler_min_off": "Minimalna przerwa źródła ciepła",
+          "keep_last_open": "Pozostaw ostatnią głowicę TRV otwartą",
+          "circuits": "Przekaźniki obiegów",
+          "boiler_boost": "Uruchamiaj i zatrzymuj źródło temperaturą",
+          "boiler_idle_temp": "Temperatura spoczynkowa źródła ciepła",
+          "source_criterion": "Automatyczny wybór źródła"
+        },
+        "data_description": {
+          "boiler_min_rooms": "Ile pokojów musi zgłaszać zapotrzebowanie, aby uruchomić źródło. 1 = dowolny pokój. Pokoje dodatkowe (z wyłączoną opcją uruchamiania źródła ciepła) nie wliczają się.",
+          "boiler_min_on": "Minimalny czas pracy przeciw krótkim cyklom. 0 (domyślnie) = źródło zatrzymuje się, gdy żaden pokój nie zgłasza zapotrzebowania. Dłuższy czas wymaga bypassu lub grzejnika bez TRV.",
+          "boiler_min_off": "Minimalna przerwa między kolejnymi uruchomieniami.",
+          "keep_last_open": "Gdy żaden pokój nie zgłasza już zapotrzebowania na ciepło, głowice TRV ostatniego grzejącego pokoju pozostają otwarte (dostają temperaturę maksymalną pokoju lub pozostają włączone), aby ciepło z kotła i rur miało ujście jak przez bypass, a zawór nie pracował ponownie w nocy. Trwa to do czasu żądania z innego pokoju, przejęcia przez ważniejszą regułę (okno, ręczna zmiana, pauza, tryb, ciepło na zewnątrz) lub własnego zapotrzebowania pokoju. Pokój nie zgłasza wtedy zapotrzebowania, ale może się nagrzać ponad cel, a uczenie pomija ten okres. Domyślnie wyłączone.",
+          "circuits": "Tylko przy kilku obiegach grzewczych na kotle (np. podłogówka i grzejniki), każdy z własną pompą lub przekaźnikiem zaworu strefowego. Pokój na źródle ciepła wybiera wtedy swój obieg (w swoich ustawieniach): przy zapotrzebowaniu najpierw włączany jest przekaźnik obiegu, potem kocioł; po ustaniu zapotrzebowania najpierw wyłączany jest kocioł, potem przekaźnik obiegu. Kocioł nie uruchamia się dla pokoju z wyłączonym obiegiem. Puste (domyślnie): brak obiegów, nic się nie zmienia.",
+          "boiler_boost": "Termostat jako źródło ciepła (np. Hive, Nest, Tado, Generic Thermostat) uruchamia kocioł wyłącznie własną nastawą i czujnikiem. Włączone (domyślnie): pozostaje w trybie grzania; aby uruchomić, otrzymuje temperaturę maksymalną domu, a aby zatrzymać — temperaturę spoczynkową (domyślnie temperaturę ochrony przed zamarzaniem domu, dzięki czemu chroni przed mrozem nawet przy awarii Home Assistant). Ręczna zmiana na samym termostacie jest cofana. Wyłączone: przełączany jest tylko tryb (heat / off). Termostat bez nastawy temperatury jest zawsze sterowany trybem. Nie mylić z „Grzaniem według czujników pokojowych” w strefie całego domu: tamta opcja dotyczy termostatu ogrzewającego cały dom.",
+          "boiler_idle_temp": "Tylko z opcją „Uruchamiaj i zatrzymuj źródło temperaturą”: nastawa wysyłana do termostatu, gdy żaden pokój nie zgłasza zapotrzebowania. Puste (domyślnie): temperatura ochrony przed zamarzaniem domu, więc kocioł pozostaje wyłączony. Wyższa wartość (np. 17.5 °C) pozwala termostatowi utrzymywać własną strefę według własnego czujnika: przydatne, gdy obsługuje też grzejniki bez TRV. Musi być niższa niż maksymalna temperatura domu.",
+          "source_criterion": "Co wybiera drugie źródło w trybie Automatycznie: Nadwyżka PV (czujnik PV powyżej progu z sekcji Energia), Zimno na zewnątrz (poniżej temperatury z kolejnego kroku), Tania energia (cena na lub poniżej dolnego progu z sekcji Energia), Własna encja (wybrana encja włącz/wyłącz: włączona = drugie źródło). Wyświetlane są tylko skonfigurowane opcje. Brak (domyślnie): bez trybu Automatycznie, wybór ręczny lub automatyzacją. Przy nadwyżce PV użyj produkcji paneli lub nadwyżki uwzględniającej pompę ciepła: czujnik samego eksportu spada zaraz po starcie pompy i powodowałby ciągłe przełączanie źródeł."
+        }
+      },
+      "boiler_circuits": {
+        "title": "Obiegi grzewcze",
+        "data": {
+          "circuits": "Przekaźniki obiegów"
+        },
+        "data_description": {
+          "circuits": "Przekaźniki zaworów strefowych (lub pomp) obiegów grzewczych, np. po jednym na kondygnację. Pokój wybiera następnie swój obieg w ustawieniach: przekaźnik jest włączony, gdy któryś z jego pokojów zgłasza zapotrzebowanie, i wyłączany, gdy żaden go nie zgłasza. Puste (domyślnie): brak obiegów."
+        },
+        "description": "Bez źródła ciepła: dla zaworów strefowych podłączonych do kotła, które same go uruchamiają po otwarciu (np. jeden zawór na piętro). Integracja otwiera zawór obiegu, gdy któryś z jego pokojów potrzebuje ciepła, i zamyka go po ustaniu zapotrzebowania; kocioł podąża za zaworami."
+      },
+      "behavior_details": {
+        "title": "Ręczne zmiany",
+        "data": {
+          "override_hours": "Stały czas trwania"
+        },
+        "data_description": {
+          "override_hours": "Jak długo utrzymywana jest ręczna zmiana."
+        }
+      },
+      "heating_boost": {
+        "title": "Grzanie według czujników pokojowych",
+        "description": "Gdy dom zgłasza zapotrzebowanie na ciepło, termostat (lub głowice TRV) otrzymuje temperaturę poniżej, a poza tym temperaturę docelową. Dom zgłasza zapotrzebowanie od celu minus histereza do celu plus histereza, według swoich czujników.",
+        "data": {
+          "temperature_sensors": "Czujniki temperatury",
+          "trv_boost_temperature": "Temperatura podczas grzania",
+          "hysteresis": "Histereza",
+          "inertia_control": "Korzystaj z nauczonej bezwładności"
+        },
+        "data_description": {
+          "temperature_sensors": "Czujniki w pokojach domu: zapotrzebowanie na ciepło jest wyznaczane na ich podstawie, a nie z czujnika termostatu lub głowic TRV.",
+          "trv_boost_temperature": "Wysyłana do termostatu (lub głowic TRV), gdy dom zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub urządzenia. Puste = maksymalna temperatura domu.",
+          "hysteresis": "Dom zgłasza zapotrzebowanie na ciepło poniżej celu minus ta wartość i kończy powyżej celu plus ta wartość, według swoich czujników.",
+          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza."
+        }
+      },
+      "boiler_source": {
+        "title": "Automatyczny wybór źródła",
+        "description": "Źródło zmienia się dopiero wtedy, gdy kryterium utrzymuje nowy stan przez czas przełączania.",
+        "data": {
+          "source_criterion_entity": "Encja kryterium",
+          "source_cold_below": "Drugie źródło poniżej",
+          "source_switch_minutes": "Czas przełączania"
+        },
+        "data_description": {
+          "source_criterion_entity": "Włączona: grzeje drugie źródło; wyłączona: główne. Na przykład szablonowy czujnik binarny lub przełącznik (input_boolean).",
+          "source_cold_below": "Temperatura zewnętrzna, poniżej której grzeje drugie źródło (np. kocioł, gdy pompa ciepła jako główne źródło przestaje wystarczać).",
+          "source_switch_minutes": "Jak długo kryterium musi się utrzymać przed zmianą źródła (domyślnie 15 min), aby chmura lub krótki skok ceny nie przełączały źródeł tam i z powrotem. 0 = natychmiast. Ręczny wybór źródła działa od razu."
+        }
+      },
+      "display": {
+        "title": "Wyświetlanie w panelu i na karcie",
+        "data": {
+          "shown_modes": "Widoczne przyciski trybów",
+          "show_people": "Osoby",
+          "show_house_values": "Wartości domu",
+          "shown_buttons": "Widoczne przyciski"
+        },
+        "data_description": {
+          "shown_modes": "Tryb Auto jest zawsze widoczny, podobnie jak aktywny tryb nawet po odznaczeniu. Encja trybu zachowuje wszystkie opcje dla automatyzacji.",
+          "show_people": "Zdjęcia osób obok wskaźnika obecności.",
+          "show_house_values": "Temperatura zewnętrzna, sezon, zapotrzebowanie na ciepło i czas grzania.",
+          "shown_buttons": "Aktywny przycisk (pauza, goście, zaplanowany wyjazd) jest widoczny nawet po odznaczeniu, aby można było zobaczyć jego stan i go wyłączyć."
+        }
+      }
+    },
+    "error": {
+      "invalid_month_day": "Użyj formatu MM-DD, np. 10-15.",
+      "no_devices": "Wybierz co najmniej jedno urządzenie.",
+      "sensor_required": "Przekaźniki wymagają czujnika temperatury pokoju.",
+      "outdoor_required": "Wymaga czujnika temperatury zewnętrznej lub encji pogody (powyżej).",
+      "weather_required": "Prognoza wymaga encji pogody (powyżej).",
+      "cutoff_required": "Prognoza działa z odcięciem pogodowym: włącz „Wyłącz grzanie, gdy jest ciepło na zewnątrz”.",
+      "entity_in_room": "Encja {entity} jest już sterowana przez {owner}. Jedno urządzenie może należeć tylko do jednego pokoju.",
+      "entity_is_source": "Encja {entity} jest źródłem ciepła dla {owner}. Nie może być jednocześnie urządzeniem pokoju.",
+      "entity_is_gt_heater": "Encja {entity} jest przekaźnikiem Generic Thermostat używanego przez {owner}. Nie może być sterowana również tutaj.",
+      "outdoor_is_room_sensor": "Encja {entity} jest czujnikiem temperatury dla {owner}. Czujnik zewnętrzny musi być innym czujnikiem.",
+      "room_sensor_is_outdoor": "Encja {entity} jest czujnikiem zewnętrznym dla {owner}. Wybierz czujnik w pokoju.",
+      "boost_sensor_required": "Grzanie według czujników pokojowych wymaga czujnika temperatury.",
+      "boost_temperature_only": "Grzanie według czujników pokojowych działa tylko ze sterowaniem Temperaturą.",
+      "invalid_recipient": "Nie można użyć „{recipient}”: wpisz usługę powiadomień (notify.nazwa), opcjonalnie z adresami e-mail, np. notify.me_gmail_com: ana@example.com, ion@example.com.",
+      "idle_not_below_max": "Temperatura spoczynkowa musi być niższa niż maksymalna temperatura domu.",
+      "entity_is_circuit": "Encja {entity} jest przekaźnikiem obiegu dla {owner}. Nie może być jednocześnie urządzeniem pokoju ani innego obiegu.",
+      "circuit_is_source": "Źródło ciepła nie może być jednocześnie przekaźnikiem obiegu.",
+      "secondary_without_primary": "Drugie źródło wymaga głównego źródła ciepła.",
+      "secondary_is_primary": "Drugie źródło musi być innym urządzeniem niż główne źródło ciepła.",
+      "criterion_is_source": "Kryterium nie może być jednym ze źródeł ciepła."
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Pokój",
+      "initiate_flow": {
+        "user": "Dodaj pokój",
+        "reconfigure": "Zmień konfigurację pokoju"
+      },
+      "step": {
+        "basics": {
+          "title": "Pokój",
+          "data": {
+            "name": "Nazwa",
+            "area": "Obszar",
+            "source": "Źródło ogrzewania"
+          },
+          "data_description": {
+            "name": "Wyświetlana na urządzeniach i na karcie.",
+            "area": "Opcjonalnie; łączy pokój z obszarem Home Assistant.",
+            "source": "Generic Thermostat: zachowuje własne presety i temperatury, integracja tylko je wybiera. Inne termostaty / TRV: sposób sterowania wybierzesz w kolejnym kroku. Przekaźnik: integracja sama go włącza i wyłącza."
+          }
+        },
+        "devices": {
+          "title": "Urządzenia",
+          "data": {
+            "climates": "Termostaty",
+            "switches": "Przełączniki (przekaźniki)",
+            "command_mode": "Sterowanie",
+            "trv_boost": "Grzanie według czujnika pokoju",
+            "use_house_source": "Grzeje ze źródła ciepła domu"
+          },
+          "data_description": {
+            "climates": "Termostaty tego pokoju. Kilka termostatów w jednym pokoju otrzymuje to samo polecenie.",
+            "switches": "Przekaźniki ogrzewające ten pokój. Puste przy włączonej opcji „Grzeje ze źródła ciepła domu”: zwykłe grzejniki bez zaworów grzejące zawsze podczas pracy kotła; pokój uruchamia kocioł na podstawie swojego czujnika temperatury.",
+            "command_mode": "Temperatura: integracja wysyła temperaturę każdego poziomu (większość głowic TRV); głowica w trybie auto (własny harmonogram) jest przełączana na heat. Preset: każdy poziom używa presetu termostatu z jego temperaturą. Włącz / wyłącz: termostat jest tylko włączany i wyłączany, temperaturę reguluje integracja.",
+            "trv_boost": "Gdy pokój zgłasza zapotrzebowanie na ciepło, głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu pozostają otwarte aż do nagrzania pokoju; poza tym otrzymują cel. Zapotrzebowanie na ciepło wynika wtedy z czujnika pokoju i histerezy. Wymaga czujnika temperatury w pokoju. Działa tylko ze sterowaniem Temperaturą.",
+            "use_house_source": "Włączone: ciepło pochodzi ze źródła ciepła domu (grzejniki na kotle) — pokój uruchamia kocioł przy zapotrzebowaniu (chyba że w kolejnym kroku ustawisz go jako pokój dodatkowy) i grzeje tylko podczas pracy kotła. Wyłączone: pokój ma własne źródło ciepła (grzejnik elektryczny, pompa ciepła, klimatyzator) — nie uruchamia kotła i grzeje, gdy działa jego własne urządzenie."
+          }
+        },
+        "house_source": {
+          "title": "Źródło ciepła domu",
+          "data": {
+            "starts_house_source": "Może uruchamiać źródło ciepła domu",
+            "circuit": "Obieg",
+            "top_up": "Dogrzewaj podczas pracy kotła"
+          },
+          "data_description": {
+            "starts_house_source": "Włączone (domyślnie): gdy ten pokój zgłasza zapotrzebowanie, uruchamia źródło ciepła domu (kocioł), jak każdy pokój. Wyłączone: pokój dodatkowy. Nigdy sam nie uruchamia kotła; jego głowice TRV, zawory lub przekaźniki otwierają się poniżej celu, więc pobiera ciepło tylko wtedy, gdy kocioł pracuje dla innego pokoju. Dobre dla pomieszczeń, które nie powinny być zimne, ale nie muszą być ciepłe o konkretnej godzinie: zabudowany balkon, pokój gościnny, przedpokój, schowek. W łagodny dzień kocioł może pracować rzadko, więc pokój może długo pozostać poniżej celu. Ochrona przed zamarzaniem nadal uruchamia dla niego kocioł ze względów bezpieczeństwa. Nie wlicza się do liczby pokojów potrzebnych do uruchomienia źródła ciepła.",
+            "circuit": "Obieg grzewczy tego pokoju (jego przekaźnik pompy lub zaworu strefowego) spośród obiegów domu. Jego przekaźnik włącza się przed kotłem przy zapotrzebowaniu i wyłącza po zatrzymaniu kotła, gdy żaden pokój tego obiegu nie potrzebuje ciepła. Puste: pokój nie należy do żadnego obiegu.",
+            "top_up": "Wyłączone (domyślnie). Włączone: gdy kocioł pracuje dla innych pokojów, a ten pokój jest nieco poniżej celu (w granicach histerezy, domyślnie 0,3 °C, więc jeszcze nie zgłasza zapotrzebowania), jego głowice TRV lub przekaźnik otwierają się i dogrzewają go do celu. Wkrótce i tak zgłosiłby zapotrzebowanie i ponownie uruchomił kocioł — dzięki temu kocioł startuje rzadziej. Nigdy nie uruchamia kotła ani nie podtrzymuje jego pracy, nie wlicza się do wymaganej liczby pokojów, a z obiegiem grzeje tylko, gdy ten obieg jest już otwarty. Nie działa podczas ręcznej zmiany, przy otwartym oknie, w pauzie ani podczas optymalnego stopu. W pokoju dodatkowym, który nie uruchamia kotła, przechwytuje ciepło przy okazji pracy dla innych pokojów, dzięki czemu nie zostaje poniżej celu do kolejnego startu."
+          }
+        },
+        "room_circuit": {
+          "title": "Obieg grzewczy",
+          "data": {
+            "circuit": "Obieg"
+          },
+          "data_description": {
+            "circuit": "Obieg grzewczy tego pokoju (jego przekaźnik zaworu strefowego lub pompy) spośród obiegów domu. Przekaźnik włącza się, gdy pokój zgłasza zapotrzebowanie, i wyłącza, gdy żaden pokój obiegu go nie zgłasza. Puste: pokój nie należy do żadnego obiegu."
+          }
+        },
+        "control_on_off": {
+          "title": "Sterowanie włącz / wyłącz",
+          "description": "Integracja włącza i wyłącza ogrzewanie wokół temperatury docelowej.",
+          "data": {
+            "hysteresis": "Histereza",
+            "min_on_minutes": "Minimalny czas pracy",
+            "min_off_minutes": "Minimalny czas przerwy",
+            "inertia_control": "Korzystaj z nauczonej bezwładności"
+          },
+          "data_description": {
+            "hysteresis": "Grzanie włącza się poniżej celu minus ta wartość i wyłącza powyżej celu plus ta wartość.",
+            "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
+            "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
+            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza."
+          }
+        },
+        "control_thermostat": {
+          "title": "Termostat",
+          "description": "Termostat sam utrzymuje temperaturę; integracja wysyła tylko poziom lub temperaturę.",
+          "data": {
+            "hysteresis": "Histereza"
+          },
+          "data_description": {
+            "hysteresis": "Ten termostat nie raportuje stanu grzania (brak hvac_action): przyjmuje się, że grzeje od tej wartości poniżej nastawy do tej wartości powyżej niej, jak przekaźnik. Używane dla zapotrzebowania na ciepło, kotła, czasu grzania, uczenia oraz jako komfort dla optymalnego stopu."
+          }
+        },
+        "levels": {
+          "title": "Poziomy",
+          "data": {
+            "nearby_mode": "Gdy nikogo nie ma w domu, ale ktoś jest w pobliżu",
+            "nearby_not_above_schedule": "Nie powyżej harmonogramu",
+            "name_home": "Nazwa poziomu „home”",
+            "name_sleep": "Nazwa poziomu „sleep”",
+            "name_eco": "Nazwa poziomu „eco”",
+            "name_away": "Nazwa poziomu „away”",
+            "name_comfort": "Nazwa poziomu „comfort”",
+            "name_activity": "Nazwa poziomu „activity”",
+            "device_home": "Preset termostatu dla „home”",
+            "device_sleep": "Preset termostatu dla „sleep”",
+            "device_eco": "Preset termostatu dla „eco”",
+            "device_away": "Preset termostatu dla „away”",
+            "device_comfort": "Preset termostatu dla „comfort”",
+            "device_activity": "Preset termostatu dla „activity”",
+            "temp_home": "Temperatura poziomu „home”",
+            "temp_sleep": "Temperatura poziomu „sleep”",
+            "temp_eco": "Temperatura poziomu „eco”",
+            "temp_away": "Temperatura poziomu „away”",
+            "temp_comfort": "Temperatura poziomu „comfort”",
+            "temp_activity": "Temperatura poziomu „activity”"
+          },
+          "description": "Poziomy mają stałe role: home, sleep, eco (w pobliżu), away (daleko / wyjazd), comfort i activity.",
+          "data_description": {
+            "nearby_mode": "Poziom eco: używa poziomu eco. Stała temperatura: temperatura wybierana jest na kolejnej stronie (dla Generic Thermostat preset ustawia się na none).",
+            "nearby_not_above_schedule": "Zaznaczone: gdy harmonogram ma niższą temperaturę niż poziom lub temperatura dla stanu w pobliżu, obowiązuje niższa (pobyt w mieście w nocy nie grzeje mocniej niż pobyt w domu). Odznaczone: obowiązuje poziom lub temperatura dla stanu w pobliżu.",
+            "name_home": "Nazwa tego poziomu w harmonogramie i na karcie. Pozostaw domyślną, jeśli nie potrzebujesz innej.",
+            "name_sleep": "Nazwa tego poziomu w harmonogramie i na karcie. Pozostaw domyślną, jeśli nie potrzebujesz innej.",
+            "name_eco": "Nazwa tego poziomu w harmonogramie i na karcie. Pozostaw domyślną, jeśli nie potrzebujesz innej.",
+            "name_away": "Nazwa tego poziomu w harmonogramie i na karcie. Pozostaw domyślną, jeśli nie potrzebujesz innej.",
+            "name_comfort": "Nazwa tego poziomu w harmonogramie i na karcie. Pozostaw domyślną, jeśli nie potrzebujesz innej.",
+            "name_activity": "Nazwa tego poziomu w harmonogramie i na karcie. Pozostaw domyślną, jeśli nie potrzebujesz innej.",
+            "device_home": "Preset termostatu używany dla tego poziomu (wykryte presety: {presets}); termostat zachowuje swoją temperaturę. Pozostaw puste, jeśli termostat nie ma takiego presetu: zamiast niego wysyłana jest temperatura poziomu poniżej (jest też wyświetlana, gdy termostat nie raportuje temperatury presetu).",
+            "device_sleep": "Preset termostatu używany dla tego poziomu (wykryte presety: {presets}); termostat zachowuje swoją temperaturę. Pozostaw puste, jeśli termostat nie ma takiego presetu: zamiast niego wysyłana jest temperatura poziomu poniżej (jest też wyświetlana, gdy termostat nie raportuje temperatury presetu).",
+            "device_eco": "Preset termostatu używany dla tego poziomu (wykryte presety: {presets}); termostat zachowuje swoją temperaturę. Pozostaw puste, jeśli termostat nie ma takiego presetu: zamiast niego wysyłana jest temperatura poziomu poniżej (jest też wyświetlana, gdy termostat nie raportuje temperatury presetu).",
+            "device_away": "Preset termostatu używany dla tego poziomu (wykryte presety: {presets}); termostat zachowuje swoją temperaturę. Pozostaw puste, jeśli termostat nie ma takiego presetu: zamiast niego wysyłana jest temperatura poziomu poniżej (jest też wyświetlana, gdy termostat nie raportuje temperatury presetu).",
+            "device_comfort": "Preset termostatu używany dla tego poziomu (wykryte presety: {presets}); termostat zachowuje swoją temperaturę. Pozostaw puste, jeśli termostat nie ma takiego presetu: zamiast niego wysyłana jest temperatura poziomu poniżej (jest też wyświetlana, gdy termostat nie raportuje temperatury presetu).",
+            "device_activity": "Preset termostatu używany dla tego poziomu (wykryte presety: {presets}); termostat zachowuje swoją temperaturę. Pozostaw puste, jeśli termostat nie ma takiego presetu: zamiast niego wysyłana jest temperatura poziomu poniżej (jest też wyświetlana, gdy termostat nie raportuje temperatury presetu).",
+            "temp_home": "Temperatura tego poziomu. Można ją później zmienić na karcie.",
+            "temp_sleep": "Temperatura tego poziomu. Można ją później zmienić na karcie.",
+            "temp_eco": "Temperatura tego poziomu. Można ją później zmienić na karcie.",
+            "temp_away": "Temperatura tego poziomu. Można ją później zmienić na karcie.",
+            "temp_comfort": "Temperatura tego poziomu. Można ją później zmienić na karcie.",
+            "temp_activity": "Temperatura tego poziomu. Można ją później zmienić na karcie."
+          }
+        },
+        "sensors": {
+          "title": "Czujniki",
+          "data": {
+            "temperature_sensors": "Czujniki temperatury",
+            "calibration_mode": "Kalibracja TRV",
+            "occupancy_sensors": "Czujniki obecności w pokoju",
+            "humidity_sensor": "Czujnik wilgotności",
+            "room_users": "Użytkownicy pokoju"
+          },
+          "data_description": {
+            "temperature_sensors": "Czujniki w pokoju używane zamiast czujnika termostatu (dokładniejsze, gdy termostat jest blisko źródła ciepła). Pozostaw puste, aby użyć czujnika termostatu; wymagane dla przekaźników, które nie mają własnego czujnika.",
+            "calibration_mode": "Wymaga czujnika temperatury pokoju powyżej. Offset: koryguje czujnik głowicy TRV. Zewnętrzna temperatura: zapisuje temperaturę pokoju w głowicy TRV (jeśli to obsługuje). W przeciwnym razie Wyłączona.",
+            "occupancy_sensors": "Czujniki ruchu / obecności w pokoju: gdy pokój pozostaje pusty przez pewien czas, przechodzi na eco nawet przy obecności domowników. Pozostaw puste dla pokojów działających wyłącznie według harmonogramu.",
+            "humidity_sensor": "Wyłącznie do alertu ryzyka pleśni: wilgotność pokoju razem z temperaturą zewnętrzną domu pozwala oszacować wilgotność przy najchłodniejszej ścianie. Bez niego (lub bez temperatury zewnętrznej) alert pleśni nie działa.",
+            "room_users": "Osoby (lub przełączniki i pomocniki włączone, gdy pokój jest używany), dla których ten pokój jest ogrzewany. Gdy inni są w domu, ale żadna z tych osób nie jest, pokój przechodzi na away (eco, gdy jedna z nich jest w pobliżu), z opóźnieniami przyjścia i wyjścia domu. Pozostaw puste, aby ogrzewać dla wszystkich jak resztę domu."
+          }
+        },
+        "sensors_gt": {
+          "title": "Czujniki",
+          "description": "Generic Thermostat utrzymuje temperaturę według czujnika ze swojej własnej konfiguracji, więc integracja używa tego samego czujnika. Aby użyć innego czujnika, zmień go w ustawieniach Generic Thermostat.",
+          "data": {
+            "occupancy_sensors": "Czujniki obecności w pokoju",
+            "humidity_sensor": "Czujnik wilgotności",
+            "room_users": "Użytkownicy pokoju"
+          },
+          "data_description": {
+            "occupancy_sensors": "Czujniki ruchu / obecności w pokoju: gdy pokój pozostaje pusty przez pewien czas, przechodzi na eco nawet przy obecności domowników. Pozostaw puste dla pokojów działających wyłącznie według harmonogramu.",
+            "humidity_sensor": "Wyłącznie do alertu ryzyka pleśni: wilgotność pokoju razem z temperaturą zewnętrzną domu pozwala oszacować wilgotność przy najchłodniejszej ścianie. Bez niego (lub bez temperatury zewnętrznej) alert pleśni nie działa.",
+            "room_users": "Osoby (lub przełączniki i pomocniki włączone, gdy pokój jest używany), dla których ten pokój jest ogrzewany. Gdy inni są w domu, ale żadna z tych osób nie jest, pokój przechodzi na away (eco, gdy jedna z nich jest w pobliżu), z opóźnieniami przyjścia i wyjścia domu. Pozostaw puste, aby ogrzewać dla wszystkich jak resztę domu."
+          }
+        },
+        "windows": {
+          "title": "Okna i drzwi",
+          "data": {
+            "window_sensors": "Czujniki okien",
+            "linked_window_sensors": "Okna innych pokojów",
+            "window_drop_detect": "Wykrywaj otwarte okna na podstawie spadku temperatury",
+            "other_heat": "Inne urządzenia ogrzewające pokój"
+          },
+          "data_description": {
+            "window_sensors": "Okna i drzwi tego pokoju. Pozostaw puste, jeśli ich nie ma (pomóc może wykrywanie spadku temperatury poniżej).",
+            "linked_window_sensors": "Okna innych pokojów, które również wychładzają ten pokój, np. drzwi balkonowe w salonie dla przedpokoju.",
+            "window_drop_detect": "Traktuje gwałtowny spadek temperatury jako otwarte okno przez 15 minut. Przydatne w pokojach bez czujników okien.",
+            "other_heat": "Urządzenia używane przez Ciebie do dogrzewania tego pokoju, np. klimatyzator split. Gdy takie urządzenie grzeje (w trybie heat; w trybie auto tylko gdy raportuje grzanie), pokój nie grzeje z własnych urządzeń — jak przy otwartym oknie z ochroną przed zamarzaniem — a uczenie jest w tym czasie wstrzymane. SHC tylko je odczytuje i nigdy nimi nie steruje. Nie może to być urządzenie tego pokoju."
+          }
+        },
+        "schedule": {
+          "title": "Harmonogram",
+          "data": {
+            "schedule_source": "Źródło harmonogramu",
+            "optimal_start": "Optymalny start",
+            "optimal_stop": "Optymalny stop"
+          },
+          "data_description": {
+            "schedule_source": "Wewnętrzny harmonogram: wpisywany tutaj lub edytowany z karty. Pomocnik Harmonogram: pomocnik Schedule z Home Assistant przełącza między dwoma poziomami.",
+            "optimal_start": "Uruchamia grzanie wcześniej, aby następny poziom został osiągnięty na czas. Tempo nagrzewania jest wyuczane w ciągu kilku dni.",
+            "optimal_stop": "Obniża poziom przed kolejnym chłodniejszym tak wcześnie, jak pokój może stygnąć bez utraty komfortu bieżącego poziomu. Wychładzanie jest wyuczane z okresów bez zapotrzebowania na ciepło. Wymaga temperatury zewnętrznej (czujnika lub pogody) w ustawieniach domu; widoczne tylko wtedy."
+          }
+        },
+        "extras": {
+          "title": "Dodatkowe",
+          "data": {
+            "device_change": "Zmiana na jednym termostacie",
+            "solar_offset": "Zyski słoneczne",
+            "valve_exercise": "Rozruszanie zaworów"
+          },
+          "data_description": {
+            "device_change": "Przy kilku termostatach w pokoju. Tylko ten termostat: temperatura lub preset ustawione na termostacie zostają na nim (pozostałe trzymają decyzję). Cały pokój: zmiana jest traktowana jak ustawienie z karty i wysyłana do wszystkich termostatów pokoju (każdy w swoich granicach i z własnym offsetem); preset odpowiadający poziomowi ustawia ten poziom. Wyłączenie i preset niebędący poziomem (np. boost) pozostają na tym termostacie. Dla całego pokoju wyłącz w termostatach ich własne funkcje zmieniające nastawę (wykrywanie okna, boost) i użyj czujników okien w pokoju.",
+            "solar_offset": "Wartość ujemna (np. -1) obniża cel, gdy świeci słońce, w pokojach nagrzewających się od słońca. Korzysta z encji pogody domu (widoczne tylko, gdy jest ustawiona). 0 = wyłączone. Niezależnie od tego wpływ słońca jest wyuczany osobno na potrzeby optymalnego startu i stopu.",
+            "valve_exercise": "Otwiera głowice TRV na pełne 5 minut raz w tygodniu przeciw zakamienieniu, w każdym trybie (także latem). Pauza, ręczna zmiana lub otwarte okno przekładają je na późniejszą porę tego samego dnia; nie zgłasza zapotrzebowania na ciepło."
+          }
+        },
+        "levels_nearby": {
+          "title": "W pobliżu",
+          "data": {
+            "nearby_temp": "Stała temperatura w pobliżu"
+          },
+          "data_description": {
+            "nearby_temp": "Temperatura wysyłana, gdy nikogo nie ma w domu, ale ktoś jest w pobliżu. Można ją później zmienić na karcie."
+          }
+        },
+        "sensors_details": {
+          "title": "Czujniki: szczegóły",
+          "data": {
+            "temperature_aggregation": "Kilka czujników",
+            "calibration_entities": "Encje kalibracji",
+            "occupancy_minutes": "Eco po braku obecności przez",
+            "occupancy_return_minutes": "Powrót z eco po obecności przez",
+            "hysteresis": "Histereza"
+          },
+          "data_description": {
+            "temperature_aggregation": "Przy kilku czujnikach: średnia, najniższy odczyt lub mediana.",
+            "calibration_entities": "Encje liczbowe głowic TRV (offset lub temperatura zewnętrzna).",
+            "occupancy_minutes": "Jak długo pokój musi być pusty przed przejściem na eco.",
+            "occupancy_return_minutes": "Jak długo ktoś musi przebywać bez przerwy, zanim pokój w eco z powodu braku obecności wróci do harmonogramu. 0 = natychmiast (jak dawniej). Krótsza wizyta (ktoś po coś wchodzi i wychodzi) utrzymuje eco, a odliczanie zaczyna się od nowa przy kolejnej obecności. Obecność musi być ciągła: czujnik ruchu wyłączający się między ruchami resetuje odliczanie, więc lepiej sprawdza się czujnik obecności (mmWave) lub czujnik ruchu z długim czasem podtrzymania.",
+            "hysteresis": "Z czujnikiem pokoju decyduje o ochronie przed zamarzaniem: poniżej progu głowice TRV są otwierane aż do progu plus ta wartość. Z opcją „Dogrzewaj podczas pracy kotła”: gdy kocioł pracuje dla innych pokojów, pokój jest dogrzewany, gdy znajduje się poniżej celu o mniej niż ta wartość (jeszcze nie zgłasza zapotrzebowania)."
+          }
+        },
+        "windows_details": {
+          "title": "Okna: opóźnienia i reakcja",
+          "data": {
+            "window_open_delay": "Opóźnienie po otwarciu",
+            "window_close_delay": "Opóźnienie po zamknięciu",
+            "window_action": "Gdy okno jest otwarte",
+            "window_drop_degrees": "Spadek temperatury",
+            "window_drop_minutes": "W ciągu"
+          },
+          "data_description": {
+            "window_open_delay": "Jak długo okno musi być otwarte, zanim ogrzewanie zareaguje. Krótkie wietrzenie poniżej tego czasu jest pomijane.",
+            "window_close_delay": "Jak długo poczekać po zamknięciu okna przed wznowieniem grzania.",
+            "window_action": "Ochrona przed zamarzaniem utrzymuje temperaturę minimalną. Wyłącz zatrzymuje ogrzewanie.",
+            "window_drop_degrees": "Spadek uznawany za otwarte okno.",
+            "window_drop_minutes": "Czas, w którym musi nastąpić spadek."
+          }
+        },
+        "schedule_internal": {
+          "title": "Harmonogram",
+          "data": {
+            "schedule": "Harmonogram"
+          },
+          "description": "Jeden profil w wierszu: `profil: GG:MM poziom, GG:MM poziom`. Dni każdego profilu i to, czy jest włączony, ustawia się na karcie (Harmonogram). Wcześniejsze profile o nazwach workday, weekend lub mon…sun zachowują swoje dni. {error}",
+          "data_description": {
+            "schedule": "np. `workday: 00:00 sleep, 06:00 home, 22:00 sleep`. Łatwiej edytować na karcie."
+          }
+        },
+        "schedule_helper": {
+          "title": "Pomocnik Harmonogram",
+          "data": {
+            "schedule_helper": "Pomocnik Harmonogram",
+            "helper_on_preset": "Poziom, gdy pomocnik jest włączony",
+            "helper_off_preset": "Poziom, gdy pomocnik jest wyłączony"
+          },
+          "data_description": {
+            "schedule_helper": "Pomocnik Harmonogram (Schedule) z Home Assistant (Ustawienia → Pomocniki).",
+            "helper_on_preset": "Poziom, gdy pomocnik jest włączony.",
+            "helper_off_preset": "Poziom, gdy pomocnik jest wyłączony."
+          }
+        },
+        "schedule_optimal": {
+          "title": "Optymalny start / stop",
+          "data": {
+            "optimal_start_max_minutes": "Maksymalne przyspieszenie startu",
+            "optimal_stop_minutes": "Maksymalne przyspieszenie stopu",
+            "stop_tolerance": "Tolerancja optymalnego stopu"
+          },
+          "data_description": {
+            "optimal_start_max_minutes": "Nigdy nie uruchamia grzania wcześniej niż tyle.",
+            "optimal_stop_minutes": "Nigdy nie obniża wcześniej niż tyle. Zanim wychładzanie zostanie wyuczone, niższy poziom zaczyna się o tyle wcześniej.",
+            "stop_tolerance": "Dla termostatów raportujących hvac_action: o ile poniżej bieżącego poziomu temperatura pokoju może spaść przed planowaną zmianą (jego komfort). 0 = temperatura nie może spaść poniżej poziomu, więc zatrzymuje się wcześniej tylko, gdy w pokoju jest cieplej niż poziom."
+          }
+        },
+        "extras_valves": {
+          "title": "Rozruszanie zaworów",
+          "data": {
+            "valve_exercise_day": "Dzień",
+            "valve_exercise_time": "Godzina"
+          },
+          "data_description": {
+            "valve_exercise_day": "Dzień rozruszania zaworów.",
+            "valve_exercise_time": "Godzina rozruszania zaworów (najlepiej, gdy nikt nie potrzebuje ciepła)."
+          }
+        },
+        "control_boost": {
+          "title": "Grzanie według czujnika pokoju",
+          "description": "Gdy pokój zgłasza zapotrzebowanie na ciepło, głowice TRV otrzymują temperaturę podczas grzania, a poza tym temperaturę docelową. Pokój zgłasza zapotrzebowanie od celu minus histereza do celu plus histereza, według czujnika pokoju.",
+          "data": {
+            "trv_boost_temperature": "Temperatura podczas grzania",
+            "hysteresis": "Histereza",
+            "inertia_control": "Korzystaj z nauczonej bezwładności"
+          },
+          "data_description": {
+            "trv_boost_temperature": "Wysyłana do głowic TRV, gdy pokój zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub głowic TRV. Puste = maksymalna temperatura domu.",
+            "hysteresis": "Pokój zgłasza zapotrzebowanie na ciepło poniżej celu minus ta wartość i kończy powyżej celu plus ta wartość, według czujnika pokoju.",
+            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi pokój do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Zapisano."
+      },
+      "error": {
+        "no_devices": "Wybierz co najmniej jedno urządzenie.",
+        "duplicate_names": "Dwa poziomy mają tę samą nazwę.",
+        "invalid_schedule": "Nieprawidłowy harmonogram.",
+        "helper_required": "Wybierz pomocnik Harmonogram.",
+        "sensor_required": "Przekaźniki wymagają czujnika temperatury pokoju.",
+        "entity_in_room": "Encja {entity} jest już sterowana przez {owner}. Jedno urządzenie może należeć tylko do jednego pokoju.",
+        "entity_is_source": "Encja {entity} jest źródłem ciepła dla {owner}. Nie może być jednocześnie urządzeniem pokoju.",
+        "entity_is_gt_heater": "Encja {entity} jest przekaźnikiem Generic Thermostat używanego przez {owner}. Nie może być sterowana również tutaj.",
+        "room_sensor_is_outdoor": "Encja {entity} jest czujnikiem zewnętrznym dla {owner}. Wybierz czujnik w pokoju.",
+        "humidity_sensor_is_outdoor": "Encja {entity} należy do urządzenia czujnika zewnętrznego lub encji pogody dla {owner}: mierzy warunki na zewnątrz. Wybierz czujnik wilgotności w pokoju.",
+        "boost_sensor_required": "Grzanie według czujnika pokoju wymaga czujnika temperatury w pokoju.",
+        "boost_temperature_only": "Grzanie według czujnika pokoju działa tylko ze sterowaniem Temperaturą.",
+        "invalid_level_name": "Nazwy poziomu „{name}” nie można użyć w harmonogramie: używaj liter, cyfr, spacji, „_” lub „-” (bez „,” „:” „#”).",
+        "level_name_is_key": "Nazwa „{name}” jest nazwą innego poziomu w harmonogramie (home, sleep, eco, away, comfort, activity, frost): wybierz inną.",
+        "calibration_sensor_required": "Kalibracja TRV zapisuje temperaturę pokoju w głowicy TRV, więc wymaga czujnika temperatury w pokoju. Dodaj czujnik lub wyłącz kalibrację.",
+        "calibration_entities_required": "Wybierz encje liczbowe TRV, do których zapisuje kalibracja (offset lub wejście temperatury zewnętrznej), albo wyłącz kalibrację na poprzedniej stronie.",
+        "entity_is_circuit": "Encja {entity} jest przekaźnikiem obiegu dla {owner}. Nie może być jednocześnie urządzeniem pokoju ani innego obiegu.",
+        "other_heat_own_device": "Urządzenie tego pokoju nie może być jednocześnie jego innym źródłem ciepła.",
+        "room_users_own_device": "Termostat lub przekaźnik pokoju nie może określać, kto z niego korzysta.",
+        "no_relay_needs_source": "Bez przekaźnika pokój wymaga źródła ciepła domu: jego grzejniki grzeją razem z kotłem."
+      }
+    },
+    "scenario": {
+      "entry_type": "Scenariusz",
+      "initiate_flow": {
+        "user": "Dodaj scenariusz",
+        "reconfigure": "Zmień konfigurację scenariusza"
+      },
+      "step": {
+        "rooms": {
+          "title": "Scenariusz",
+          "description": "Scenariusz włącza wybrane profile w kilku pokojach naraz z poziomu encji *Scenariusz* domu (lub automatyzacji). Nie dodaje własnego stanu: jego wybór robi w każdym pokoju to samo, co wybór profilu.",
+          "data": {
+            "name": "Nazwa",
+            "rooms": "Pokoje"
+          },
+          "data_description": {
+            "name": "Wyświetlana w wyborze Scenariusza domu, np. Praca zdalna.",
+            "rooms": "Tylko pokoje z własnym harmonogramem. Pominięte pokoje zachowują swoje profile."
+          }
+        },
+        "profiles": {
+          "title": "Profile scenariusza {scenario}",
+          "description": "Dla każdego pokoju profile do włączenia. Aktywne profile obejmujące te same dni zostaną wyłączone, tak jak przy włączaniu na karcie. Profile jednego pokoju nie mogą mieć wspólnych dni."
+        }
+      },
+      "error": {
+        "name_required": "Wpisz nazwę.",
+        "name_taken": "Inny scenariusz w tym domu ma już tę nazwę.",
+        "rooms_required": "Wybierz co najmniej jeden pokój.",
+        "profiles_required": "Wybierz co najmniej jeden profil.",
+        "profiles_overlap": "Te profile mają wspólne dni: {overlap}. Wybierz profile dla różnych dni."
+      },
+      "abort": {
+        "reconfigure_successful": "Scenariusz został zapisany.",
+        "house_not_loaded": "Dom nie jest uruchomiony; scenariusze można edytować po jego uruchomieniu.",
+        "no_rooms": "W tym domu nie ma pokoju z własnym harmonogramem."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "presence": {
+        "name": "Obecność",
+        "state": {
+          "home": "W domu",
+          "nearby": "W pobliżu",
+          "far": "Daleko"
+        }
+      },
+      "outdoor_average": {
+        "name": "Średnia na zewnątrz"
+      },
+      "heating_runtime": {
+        "name": "Czas grzania"
+      },
+      "time_away": {
+        "name": "Czas nieobecności"
+      },
+      "time_unoccupied": {
+        "name": "Czas z pustymi pokojami"
+      },
+      "time_optimal_stop": {
+        "name": "Czas optymalnego stopu"
+      },
+      "time_window": {
+        "name": "Czas z otwartym oknem"
+      },
+      "decision": {
+        "name": "Decyzja",
+        "state": {
+          "starting": "Uruchamianie",
+          "frost_protection": "Ochrona przed zamarzaniem",
+          "maximum_temperature": "Temperatura maksymalna",
+          "pause": "Pauza",
+          "mode_off": "Tryb wyłączony",
+          "summer": "Tryb letni",
+          "out_of_season": "Poza sezonem",
+          "valve_exercise": "Rozruszanie zaworów",
+          "window_open": "Otwarte okno",
+          "other_heat": "Grzanie innym urządzeniem",
+          "manual_override": "Ręczna zmiana",
+          "vacation": "Wyjazd",
+          "house_away": "Tryb nieobecności",
+          "presence_far": "Daleko",
+          "presence_nearby": "W pobliżu",
+          "room_unoccupied": "Pusty pokój",
+          "sensor_fallback": "Czujnik niedostępny",
+          "schedule": "Harmonogram",
+          "optimal_start": "Optymalny start",
+          "optimal_stop": "Optymalny stop",
+          "outdoor_cutoff": "Ciepło na zewnątrz",
+          "room_users": "Brak użytkowników pokoju w domu"
+        }
+      },
+      "target_temperature": {
+        "name": "Temperatura docelowa"
+      },
+      "room_temperature": {
+        "name": "Temperatura pokoju"
+      },
+      "next_change": {
+        "name": "Następna zmiana"
+      },
+      "heating_rate": {
+        "name": "Tempo nagrzewania"
+      },
+      "cooling_rate": {
+        "name": "Tempo wychładzania"
+      }
+    },
+    "binary_sensor": {
+      "heating_season": {
+        "name": "Sezon grzewczy"
+      },
+      "outdoor_cutoff": {
+        "name": "Ciepło na zewnątrz"
+      },
+      "heat_demand": {
+        "name": "Zapotrzebowanie na ciepło"
+      },
+      "window_open": {
+        "name": "Otwarte okno"
+      },
+      "manual_override": {
+        "name": "Ręczna zmiana"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Tryb",
+        "state": {
+          "auto": "Auto",
+          "away": "Nieobecność",
+          "vacation": "Wyjazd",
+          "off": "Wyłączone",
+          "summer": "Lato"
+        }
+      },
+      "scenario": {
+        "name": "Scenariusz"
+      },
+      "schedule_profile": {
+        "name": "Profil harmonogramu",
+        "state_attributes": {
+          "today": {
+            "name": "Używany dzisiaj"
+          }
+        }
+      },
+      "heat_source": {
+        "name": "Źródło ciepła",
+        "state": {
+          "auto": "Automatycznie",
+          "primary": "Główne",
+          "secondary": "Drugie"
+        },
+        "state_attributes": {
+          "active": {
+            "name": "W użyciu",
+            "state": {
+              "primary": "Główne",
+              "secondary": "Drugie"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "pause": {
+        "name": "Pauza"
+      },
+      "guest_mode": {
+        "name": "Tryb gości"
+      },
+      "child_lock": {
+        "name": "Blokada rodzicielska"
+      }
+    },
+    "number": {
+      "level_home": {
+        "name": "Poziom Home"
+      },
+      "level_sleep": {
+        "name": "Poziom Sleep"
+      },
+      "level_eco": {
+        "name": "Poziom Eco"
+      },
+      "level_away": {
+        "name": "Poziom Away"
+      },
+      "level_comfort": {
+        "name": "Poziom Comfort"
+      },
+      "level_activity": {
+        "name": "Poziom Activity"
+      },
+      "level_nearby": {
+        "name": "Temperatura w pobliżu"
+      },
+      "level_custom": {
+        "name": "Poziom {name}"
+      }
+    },
+    "datetime": {
+      "vacation_start": {
+        "name": "Początek wyjazdu"
+      },
+      "vacation_end": {
+        "name": "Koniec wyjazdu"
+      }
+    },
+    "button": {
+      "clear_overrides": {
+        "name": "Usuń ręczne zmiany"
+      },
+      "reevaluate": {
+        "name": "Przelicz ponownie"
+      },
+      "clear_vacation": {
+        "name": "Usuń wyjazd"
+      },
+      "clear_override": {
+        "name": "Usuń ręczną zmianę"
+      },
+      "reset_learning": {
+        "name": "Resetuj uczenie"
+      }
+    }
+  },
+  "selector": {
+    "home_rule": {
+      "options": {
+        "any": "Co najmniej jedna osoba jest w domu",
+        "all": "Wszyscy są w domu"
+      }
+    },
+    "season_mode": {
+      "options": {
+        "always": "Zawsze",
+        "dates": "Między datami",
+        "auto": "Automatycznie (temperatura zewnętrzna)"
+      }
+    },
+    "override_mode": {
+      "options": {
+        "fixed": "Stały czas trwania",
+        "until_next_reevaluation": "Do następnej zmiany reguły"
+      }
+    },
+    "override_scope": {
+      "options": {
+        "room": "Tylko dany pokój",
+        "house": "Cały dom"
+      }
+    },
+    "source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Inne termostaty / TRV",
+        "switch": "Przełącznik (przekaźnik)"
+      }
+    },
+    "house_source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Inny termostat dla całego domu",
+        "switch": "Przełącznik (przekaźnik)",
+        "none": "Każdy pokój ogrzewany osobno (TRV, grzejniki, klimatyzacja)"
+      }
+    },
+    "command_mode": {
+      "options": {
+        "temperature": "Temperatura",
+        "preset": "Preset",
+        "hvac_mode": "Włącz / wyłącz (tryb HVAC)"
+      }
+    },
+    "nearby_mode": {
+      "options": {
+        "preset": "Poziom Eco",
+        "temperature": "Stała temperatura"
+      }
+    },
+    "aggregation": {
+      "options": {
+        "mean": "Średnia",
+        "min": "Minimum",
+        "median": "Mediana"
+      }
+    },
+    "calibration": {
+      "options": {
+        "off": "Wyłączona",
+        "offset": "Offset",
+        "external": "Wejście temperatury zewnętrznej"
+      }
+    },
+    "window_action": {
+      "options": {
+        "frost": "Ochrona przed zamarzaniem",
+        "off": "Wyłącz"
+      }
+    },
+    "schedule_source": {
+      "options": {
+        "internal": "Wewnętrzny harmonogram",
+        "helper": "Pomocnik Harmonogram"
+      }
+    },
+    "preset": {
+      "options": {
+        "home": "Home",
+        "sleep": "Sleep",
+        "eco": "Eco",
+        "away": "Away",
+        "comfort": "Comfort",
+        "activity": "Activity"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Poniedziałek",
+        "tue": "Wtorek",
+        "wed": "Środa",
+        "thu": "Czwartek",
+        "fri": "Piątek",
+        "sat": "Sobota",
+        "sun": "Niedziela"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "celsius": "Celsjusz (°C)",
+        "fahrenheit": "Fahrenheit (°F)"
+      }
+    },
+    "source_criterion": {
+      "options": {
+        "none": "Brak (ręcznie lub automatyzacją)",
+        "pv_surplus": "Nadwyżka PV",
+        "cold": "Zimno na zewnątrz",
+        "cheap_power": "Tania energia",
+        "entity": "Własna encja"
+      }
+    },
+    "device_change": {
+      "options": {
+        "device": "Tylko ten termostat",
+        "room": "Cały pokój"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Nieobecność",
+        "vacation": "Wyjazd",
+        "off": "Wyłączone",
+        "summer": "Lato"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Pauza",
+        "guests": "Goście",
+        "vacation": "Wyjazd",
+        "reevaluate": "Przelicz ponownie",
+        "automatic": "Automatycznie (usuń ręczne zmiany)"
+      }
+    }
+  },
+  "services": {
+    "set_override": {
+      "name": "Ustaw ręczną zmianę",
+      "description": "Ustawia poziom lub temperaturę i utrzymuje jako ręczną zmianę.",
+      "fields": {
+        "room": {
+          "name": "Pokój",
+          "description": "Nazwa lub identyfikator pokoju."
+        },
+        "entity_id": {
+          "name": "Encje",
+          "description": "Dowolna encja pokoju (lub jego termostat)."
+        },
+        "preset": {
+          "name": "Poziom",
+          "description": "Poziom do ustawienia."
+        },
+        "temperature": {
+          "name": "Temperatura",
+          "description": "Temperatura do ustawienia w jednostce domu (°C lub °F)."
+        },
+        "duration_hours": {
+          "name": "Czas trwania",
+          "description": "Godziny; puste = skonfigurowana reguła dla ręcznych zmian."
+        }
+      }
+    },
+    "clear_override": {
+      "name": "Usuń ręczną zmianę",
+      "description": "Wraca do sterowania automatycznego (wszystkie pokoje, gdy nie podano żadnego).",
+      "fields": {
+        "room": {
+          "name": "Pokój",
+          "description": "Nazwa lub identyfikator pokoju."
+        },
+        "entity_id": {
+          "name": "Encje",
+          "description": "Dowolna encja pokoju (lub jego termostat)."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Ustaw wyjazd",
+      "description": "Ustawia okres wyjazdu; puste wartości go usuwają.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Dom",
+          "description": "Wymagane tylko przy kilku domach."
+        },
+        "start": {
+          "name": "Początek wyjazdu",
+          "description": "Początek wyjazdu."
+        },
+        "end": {
+          "name": "Koniec wyjazdu",
+          "description": "Koniec wyjazdu (wstępne grzanie zaczyna się wcześniej)."
+        }
+      }
+    },
+    "reevaluate": {
+      "name": "Przelicz ponownie",
+      "description": "Przelicza teraz wszystkie pokoje.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Dom",
+          "description": "Wymagane tylko przy kilku domach."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Ustaw harmonogram",
+      "description": "Zastępuje harmonogram pokoju.",
+      "fields": {
+        "room": {
+          "name": "Pokój",
+          "description": "Nazwa lub identyfikator pokoju."
+        },
+        "entity_id": {
+          "name": "Encje",
+          "description": "Dowolna encja pokoju (lub jego termostat)."
+        },
+        "schedule": {
+          "name": "Harmonogram",
+          "description": "np. `workday: 00:00 sleep, 06:00 home, 22:00 sleep`"
+        },
+        "profiles": {
+          "name": "Profile",
+          "description": "Profile jako obiekt: nazwa profilu -> lista godzin i poziomów (używane przez kartę)."
+        },
+        "profile_days": {
+          "name": "Dni profili",
+          "description": "Dni i stan włącz/wyłącz każdego profilu: nazwa profilu -> days (all, workday, weekend lub lista mon … sun) oraz enabled (true / false). Używane przez kartę. Włączone profile nie mogą na siebie nachodzić."
+        }
+      }
+    },
+    "advance_schedule": {
+      "name": "Następny poziom teraz",
+      "description": "Przesuwa harmonogram pokoju na kolejny poziom już teraz, do czasu jego planowego początku (lub wraca do harmonogramu z opcją Anuluj). Działa tylko, gdy pokój podąża za harmonogramem.",
+      "fields": {
+        "room": {
+          "name": "Pokój",
+          "description": "Nazwa lub identyfikator pokoju."
+        },
+        "entity_id": {
+          "name": "Encje",
+          "description": "Dowolna encja pokoju (lub jego termostat)."
+        },
+        "cancel": {
+          "name": "Anuluj",
+          "description": "Powrót do bieżącego harmonogramu."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "house_not_found": {
+      "message": "Nie znaleziono domu Smart Heating Control o identyfikatorze {entry}."
+    },
+    "house_ambiguous": {
+      "message": "Skonfigurowano kilka domów; podaj config_entry_id."
+    },
+    "room_not_found": {
+      "message": "Nie znaleziono pasującego pokoju."
+    },
+    "preset_or_temperature": {
+      "message": "Podaj poziom albo temperaturę."
+    },
+    "unknown_preset": {
+      "message": "Nieznany poziom {preset}."
+    },
+    "vacation_order": {
+      "message": "Koniec musi być po początku."
+    },
+    "schedule_or_profiles": {
+      "message": "Podaj harmonogram albo profile."
+    },
+    "schedule_external": {
+      "message": "Ten pokój korzysta z pomocnika Harmonogram; edytuj pomocnik."
+    },
+    "invalid_schedule": {
+      "message": "Nieprawidłowy harmonogram: {error}"
+    },
+    "temperature_invalid": {
+      "message": "Temperatura musi być liczbą."
+    },
+    "duration_invalid": {
+      "message": "Czas trwania musi mieścić się między {min} a {max} godzin."
+    },
+    "advance_unavailable": {
+      "message": "Pokój {room} nie podąża teraz za harmonogramem lub nie ma kolejnego poziomu do przełączenia."
+    }
+  },
+  "issues": {
+    "scenario_problem": {
+      "title": "Nie można w pełni zastosować scenariusza {scenario}",
+      "description": "W domu {house} scenariusz **{scenario}** ma pokoje pomijane po jego wyborze: {details}.\n\nZmień konfigurację scenariusza (Ustawienia → Urządzenia i usługi → Smart Heating Control) albo go usuń. Ten komunikat zniknie sam po naprawieniu problemu."
+    }
+  }
+}

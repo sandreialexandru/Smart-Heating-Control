@@ -56,7 +56,7 @@ class NotificationTextsTest(unittest.TestCase):
         alerts = load("alerts")
         self.assertEqual(
             set(alerts.TEXTS),
-            {"en", "en-GB", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru", "hu", "cs"},
+            {"en", "en-GB", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru", "hu", "cs", "pl"},
         )
         self.assertEqual(set(alerts.WEEKDAYS), set(alerts.TEXTS))
         for lang, texts in alerts.TEXTS.items():
@@ -77,6 +77,8 @@ class NotificationTextsTest(unittest.TestCase):
         self.assertEqual(alerts.language("hu"), "hu")
         self.assertEqual(alerts.language("cs"), "cs")
         self.assertEqual(alerts.language("cs-CZ"), "cs")
+        self.assertEqual(alerts.language("pl"), "pl")
+        self.assertEqual(alerts.language("pl-PL"), "pl")
         self.assertEqual(alerts.language("pt"), "en")
         self.assertEqual(alerts.language("en-GB"), "en-GB")
         self.assertEqual(alerts.language("en-gb"), "en-GB")
@@ -104,6 +106,15 @@ class NotificationTextsTest(unittest.TestCase):
             "x",
         )
         self.assertIn("sobota 2026-12-19, neděle 2026-12-20", text)
+        text = alerts.alert_text("pl", "battery_low", {"device": "TRV", "level": 9}, "x")
+        self.assertEqual(text, "Niski poziom baterii urządzenia TRV (9%).")
+        text = alerts.alert_text(
+            "pl",
+            "schedule_gap",
+            {"days": ["sat", "sun"], "dates": ["2026-12-19", "2026-12-20"]},
+            "x",
+        )
+        self.assertIn("sobota 2026-12-19, niedziela 2026-12-20", text)
 
 
 class BritishTest(unittest.TestCase):
@@ -149,7 +160,8 @@ class ScenarioTextsTest(unittest.TestCase):
         )
         found = ast.literal_eval(texts)
         self.assertEqual(
-            set(found), {"en", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru", "hu", "cs"}
+            set(found),
+            {"en", "ro", "de", "nl", "fr", "it", "es", "sv", "da", "ru", "hu", "cs", "pl"},
         )
         for lang, keys in found.items():
             with self.subTest(language=lang):

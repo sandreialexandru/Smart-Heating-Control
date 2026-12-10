@@ -6564,7 +6564,7 @@ export const TEXT = {
     learn_state_done_short: "навчено",
     learn_curve: "Залежність від погоди",
     learn_curve_value: "{value} {u}/год",
-    learn_curve_sub: "на кожен градус зниження зовнішньої температури",
+    learn_curve_sub: "на кожен градус зниження зовнішньої температури ({u})",
     learn_curve_none: "немає",
     learn_curve_none_sub: "однакове значення за будь-якої зовнішньої температури",
     learn_sun: "Сонце",

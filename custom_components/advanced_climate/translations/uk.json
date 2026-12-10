@@ -154,9 +154,9 @@
           "arrival_delay": "Зазвичай 0: опалення повертається до звичайного режиму, щойно хтось приходить додому. Збільшуйте значення, лише якщо GPS іноді помилково показує стан «Вдома».",
           "presence_sensors": "Поки датчик увімкнений, будинок вважається станом «Вдома» (mmWave, рух або перемикач для людей без телефона). Залиште порожнім, якщо всі користуються Companion App.",
           "guest_expire_hours": "Режим гостей підтримує стан будинку «Вдома» та автоматично вимикається через указану кількість годин. 0 — лише вручну.",
-          "proximity_distance": "Distance sensor of the Proximity integration, for preheating on the way home (recommended, with the direction sensor). With several people, its nearest distance sensor. Leave empty without Proximity.",
-          "proximity_direction": "Direction sensor of Proximity (with several people, its nearest direction of travel). Only the direction tells that someone is coming home: it also applies to the travel time.",
-          "travel_time": "Travel time to home (Waze, Google Travel Time), one sensor per person: the shortest trip counts (not the one of a person who is home, about 0 minutes). It only tells how close someone is, not whether they are coming home: someone staying nearby keeps the house warm. Proximity is recommended instead, because it can tell the direction."
+          "proximity_distance": "Датчик відстані інтеграції Proximity для попереднього нагрівання дорогою додому (рекомендовано використовувати разом із датчиком напрямку). Якщо людей кілька, використовується найменша відстань. Залиште порожнім, якщо Proximity не налаштовано.",
+          "proximity_direction": "Датчик напрямку інтеграції Proximity (якщо людей кілька, використовується найближчий напрямок руху). Лише напрямок дає змогу визначити, що людина прямує додому; це також важливо для датчика часу в дорозі.",
+          "travel_time": "Час у дорозі додому (Waze, Google Travel Time), окремий датчик для кожної людини: враховується найкоротший час (але не нульовий час людини, яка вже вдома). Він показує лише відстань у часі, але не напрямок руху: людина, яка просто перебуває неподалік, підтримуватиме опалення. Натомість рекомендовано Proximity, оскільки він визначає напрямок."
         }
       },
       "calendar": {
@@ -187,10 +187,10 @@
           "outdoor_sensor": "Зовнішня температура для обмеження опалення, визначення сезону та компенсації. Якщо не вказано, використовується температура із сутності погоди.",
           "weather": "Використовується для прогнозу, врахування сонячного нагрівання та як зовнішня температура, якщо окремого датчика немає.",
           "cutoff_enabled": "Зупиняє опалення, коли середня зовнішня температура досягає граничного значення. Потрібен датчик зовнішньої температури або сутність погоди.",
-          "forecast_enabled": "Uses the mean forecast of the next Forecast hours, never a single hour. Heating off by the outdoor average: it may run again when that mean is at or below cutoff minus hysteresis. Heating running: it is turned off earlier when that mean reaches the cutoff, and stays off until the mean falls to cutoff minus hysteresis. Needs a weather entity with an hourly forecast and the cutoff turned on.",
-          "season_mode": "'Always' if you switch the season with the Summer mode. 'Between dates' or 'Automatic' to stop heating outside the season by itself. 'Automatic' needs an outdoor sensor or a weather entity.",
-          "compensation_enabled": "Raises the target a little when it is very cold outside (walls are colder). Needs an outdoor sensor or a weather entity. Leave off if the rooms keep the temperature well.",
-          "window_ignore_above": "Open windows do not lower the heating when it is this warm outside. Needs an outdoor sensor or a weather entity. Leave empty to always react."
+          "forecast_enabled": "Використовується середнє значення прогнозу за наступні години, а не окрема година. Якщо опалення вимкнене за середньою зовнішньою температурою, воно може знову ввімкнутися, коли середнє значення стане не вищим за граничну температуру мінус гістерезис. Якщо опалення працює, воно вимикається завчасно, коли середнє значення досягає межі, і залишається вимкненим, доки середнє не опуститься до межі мінус гістерезис. Потрібна сутність погоди з погодинним прогнозом і ввімкнене обмеження опалення.",
+          "season_mode": "Виберіть «Завжди», якщо перемикаєте сезон вручну літнім режимом. «Між датами» або «Автоматично» — щоб опалення самостійно вимикалося поза сезоном. Для автоматичного режиму потрібен датчик зовнішньої температури або сутність погоди.",
+          "compensation_enabled": "Трохи підвищує задану температуру, коли надворі дуже холодно (стіни сильніше охолоджуються). Потрібен датчик зовнішньої температури або сутність погоди. Не вмикайте, якщо кімнати й так добре підтримують температуру.",
+          "window_ignore_above": "За такої зовнішньої температури відчинені вікна не знижують опалення. Потрібен датчик зовнішньої температури або сутність погоди. Залиште порожнім, щоб реагувати на відчинені вікна завжди."
         }
       },
       "energy": {
@@ -211,10 +211,10 @@
           "secondary_source": "Додаткове джерело тепла"
         },
         "data_description": {
-          "boiler_entity": "The boiler (or the relay that starts the heat source) when the rooms cannot start it themselves (TRVs, zone valves). The integration starts it when rooms ask for heat, and the learning and the heating time count only while it runs. Never the relay a Generic Thermostat already uses. With TRVs and a boiler started by a thermostat that is not in Home Assistant, the learning is not reliable: optimal start and stop are not recommended. Empty: no heat source; the next step can still take circuit relays (zone valves wired to the boiler).",
-          "secondary_source": "Optional, only with a heat source above: a second one (e.g. a heat pump next to the boiler) that heats the same rooms and circuits. Only one of them runs: while the secondary one is in use, the first one stays off. You choose which one in the card or with the Heat source select of the house (by hand, by an automation, or Automatic by a criterion, in the next step). If the chosen one is unavailable, the other one heats. Empty (default): one heat source."
+          "boiler_entity": "Котел (або реле запуску джерела тепла), якщо кімнати не можуть запускати його самостійно (TRV, зональні клапани). Інтеграція запускає котел за запитом кімнат; навчання та облік часу опалення відбуваються лише під час його роботи. Не вибирайте реле, яким уже керує Generic Thermostat. Якщо TRV керують кімнатами, а котел запускає термостат поза Home Assistant, навчання буде ненадійним — оптимальний запуск і вимкнення не рекомендовані. Порожнє значення означає відсутність джерела тепла; на наступному кроці все одно можна налаштувати реле контурів (зональні клапани, підключені до котла).",
+          "secondary_source": "Необов’язково; доступно лише за наявності основного джерела тепла вище. Друге джерело (наприклад, тепловий насос поруч із котлом) опалює ті самі кімнати й контури. Одночасно працює лише одне джерело: коли використовується додаткове, основне вимкнене. Вибрати джерело можна в картці або перемикачем «Джерело тепла» будинку — вручну, автоматизацією або автоматично за критерієм на наступному кроці. Якщо вибране джерело недоступне, опалює інше. Порожнє значення (типово) — одне джерело тепла."
         },
-        "description": "Only for houses where the rooms cannot start the heat source themselves (TRVs or zone valves): the integration then starts it when rooms ask for heat, and a room heats (for the learning and the heating time) only while it runs.\n\n⚠️ With TRVs on every radiator, the installation must let the water through (an automatic bypass, a boiler with an internal bypass or one radiator without a TRV): the TRVs close at their target, and the heat source may run until its minimum on time ends."
+        "description": "Лише для будинків, у яких кімнати не можуть самостійно запускати джерело тепла (TRV або зональні клапани): інтеграція запускає його за запитом кімнат. Час опалення та навчання кімнати враховуються лише тоді, коли джерело працює.\n\n⚠️ Якщо на кожному радіаторі встановлено TRV, система має забезпечувати циркуляцію води (автоматичний байпас, внутрішній байпас котла або один радіатор без TRV): TRV закриваються після досягнення заданої температури, а джерело тепла може продовжувати працювати до завершення мінімального часу ввімкнення."
       },
       "behavior": {
         "title": "Ручні зміни, відпустка та обмеження",
@@ -240,36 +240,36 @@
       "alerts": {
         "title": "Сповіщення",
         "data": {
-          "notify_critical": "Important alerts to",
-          "notify_warning": "Warnings to",
-          "notify_info": "Information to",
-          "notify_resolved": "Tell when an alert ends",
-          "quiet_start": "Quiet hours from",
-          "quiet_end": "Quiet hours until",
-          "pause_remind_hours": "Remind when the pause lasts longer than",
-          "alert_window_minutes": "Alert when a window is open longer than",
-          "alert_unavailable_minutes": "Alert when a device is unavailable longer than",
-          "alert_silent_hours": "Alert when a temperature sensor sends nothing for",
-          "alert_no_effect_hours": "Alert when heating has no effect for",
-          "battery_threshold": "Low battery below",
-          "verify_commands": "Verify commands",
-          "room_diff_alert": "Alert when a room stays colder than"
+          "notify_critical": "Важливі сповіщення надсилати до",
+          "notify_warning": "Попередження надсилати до",
+          "notify_info": "Інформаційні повідомлення надсилати до",
+          "notify_resolved": "Повідомляти про завершення сповіщення",
+          "quiet_start": "Початок тихих годин",
+          "quiet_end": "Завершення тихих годин",
+          "pause_remind_hours": "Нагадувати, якщо пауза триває довше ніж",
+          "alert_window_minutes": "Сповіщати, якщо вікно відчинене довше ніж",
+          "alert_unavailable_minutes": "Сповіщати, якщо пристрій недоступний довше ніж",
+          "alert_silent_hours": "Сповіщати, якщо датчик температури не передає дані протягом",
+          "alert_no_effect_hours": "Сповіщати, якщо опалення не дає результату протягом",
+          "battery_threshold": "Низький заряд батареї нижче",
+          "verify_commands": "Перевіряти виконання команд",
+          "room_diff_alert": "Сповіщати, якщо кімната холодніша за інші на"
         },
         "data_description": {
-          "notify_critical": "No heating: the heat source or a thermostat unavailable. Sent at once, also in the quiet hours. Choose phones (notify.mobile_app_...) or other notify services. For email write the addresses after the service, e.g. notify.me_gmail_com: ana@example.com, ion@example.com (Google Mail needs them). Leave empty for notifications in Home Assistant.",
-          "notify_warning": "Something to look at: an open window, a low battery, a failed sensor, frost protection in a room, a pause left on, a room colder than the others, a setting that does not work. Email: the addresses after the service, as above. Leave empty for notifications in Home Assistant.",
-          "notify_info": "What the house did by itself: the heating season started or ended, a planned vacation started, the house warms up for your return, the automatic vacation started or ended, guest mode ended by itself. Leave empty to not be told.",
-          "notify_resolved": "A message when a device works again, a window is closed or a battery was replaced (only for alerts sent to the recipients above). On a phone it replaces the alert.",
-          "quiet_start": "From this time only the important alerts are sent; the others wait until the quiet hours end and are sent only if they still apply. Leave both empty for no quiet hours.",
-          "quiet_end": "End of the quiet hours (may be the next morning).",
-          "pause_remind_hours": "A warning when the heating stays paused this long, then once a day (a pause left on means a cold house). 0 = never.",
-          "alert_window_minutes": "Alert when a window stays open this long while heating is needed.",
-          "alert_unavailable_minutes": "Alert when a thermostat or sensor is unavailable this long.",
-          "alert_silent_hours": "Alert when a room temperature sensor stays available but has sent no value (not even the same one) for this long: a flat battery or a lost signal often keeps the last value. A silent sensor of the room is left out until it reports again, like an unavailable one (the other sensors are used, else the thermostat, else eco). 0 = off. Raise it for sensors that report only when the temperature changes, and for a template or group sensor (an average), which writes a value only when one of its sensors changes.",
-          "alert_no_effect_hours": "Alert when a room heats this long, clearly below its target, and its temperature rises much less than its learned model expects: a stuck valve, a heat source that does not start, a window open without a sensor. Only once the room has learned its model (a slow floor heating could not be told from a stuck one before). 0 = off.",
-          "battery_threshold": "Alert when the battery of a room device (TRV, sensor) drops below this.",
-          "verify_commands": "After 2 minutes checks that the device accepted the command, retries once, then alerts. Turn off only if a device reports its state slowly.",
-          "room_diff_alert": "Alert when one room stays this much below its target while others are warm (stuck valve, open window). 0 = off; useful only with several rooms."
+          "notify_critical": "Немає опалення: джерело тепла або термостат недоступні. Надсилається негайно, навіть у тихі години. Виберіть телефони (notify.mobile_app_...) або інші служби notify. Для електронної пошти вкажіть адреси після назви служби, наприклад notify.me_gmail_com: user@example.com (для Google Mail це обов’язково). Залиште порожнім, щоб отримувати сповіщення в Home Assistant.",
+          "notify_warning": "Події, на які варто звернути увагу: відчинене вікно, низький заряд батареї, несправний датчик, захист від замерзання в кімнаті, увімкнена пауза, кімната холодніша за інші або параметр, який не працює. Для електронної пошти вкажіть адреси після назви служби, як описано вище. Залиште порожнім для сповіщень у Home Assistant.",
+          "notify_info": "Автоматичні дії будинку: початок або завершення опалювального сезону, початок запланованої відпустки, попередній нагрів до повернення, автоматичний початок або завершення відпустки, автоматичне вимкнення режиму гостей. Залиште порожнім, якщо не потрібно повідомляти про ці події.",
+          "notify_resolved": "Повідомлення, коли пристрій знову працює, вікно зачинено або батарею замінено (лише для сповіщень, надісланих указаним вище адресатам). На телефоні воно замінює початкове сповіщення.",
+          "quiet_start": "Починаючи з цього часу надсилаються лише важливі сповіщення. Решта очікують завершення тихих годин і надсилаються, лише якщо подія все ще актуальна. Залиште обидва поля порожніми, щоб не використовувати тихі години.",
+          "quiet_end": "Час завершення тихих годин (може бути наступного ранку).",
+          "pause_remind_hours": "Попередження, якщо опалення залишається на паузі довше цього часу; далі — раз на добу. Забута пауза може призвести до охолодження будинку. 0 — не нагадувати.",
+          "alert_window_minutes": "Сповіщати, якщо вікно залишається відчиненим протягом цього часу, коли потрібне опалення.",
+          "alert_unavailable_minutes": "Сповіщати, якщо термостат або датчик недоступний протягом цього часу.",
+          "alert_silent_hours": "Сповіщати, якщо датчик температури кімнати залишається доступним, але протягом цього часу не передає жодного значення (навіть незмінного). Через розряджену батарею або втрату зв’язку часто зберігається останнє значення. Мовчазний датчик тимчасово виключається з розрахунків, як і недоступний: використовуються інші датчики, за їх відсутності — термостат, а потім екорежим. 0 — вимкнено. Збільшіть значення для датчиків, які передають дані лише зі зміною температури, а також для шаблонних або групових датчиків (середніх значень), що оновлюються лише після зміни одного з датчиків.",
+          "alert_no_effect_hours": "Сповіщати, якщо кімната опалюється протягом цього часу, її температура помітно нижча за задану, але зростає значно повільніше, ніж передбачає навчена модель. Можливі причини: заклинив клапан, джерело тепла не запускається або відчинене вікно без датчика. Працює лише після навчання моделі кімнати (до цього повільну теплу підлогу неможливо відрізнити від несправності). 0 — вимкнено.",
+          "battery_threshold": "Сповіщати, коли заряд батареї пристрою кімнати (TRV, датчика) опускається нижче цього значення.",
+          "verify_commands": "Через 2 хвилини перевіряє, чи прийняв пристрій команду; якщо ні — повторює її один раз, а потім надсилає сповіщення. Вимикайте лише тоді, коли пристрій повільно повідомляє про свій стан.",
+          "room_diff_alert": "Сповіщати, якщо одна кімната залишається холоднішою за задану на вказане значення, тоді як інші вже теплі (можливо, заклинив клапан або відчинене вікно). 0 — вимкнено; корисно лише за наявності кількох кімнат."
         }
       },
       "heating": {
@@ -326,82 +326,82 @@
         }
       },
       "presence_details": {
-        "title": "Preheating on the way home",
+        "title": "Попередній нагрів дорогою додому",
         "data": {
-          "arrival_distance": "Preheat below distance",
-          "arrival_minutes": "Preheat below travel time"
+          "arrival_distance": "Починати нагрівання, коли відстань менша за",
+          "arrival_minutes": "Починати нагрівання, коли час у дорозі менший за"
         },
         "data_description": {
-          "arrival_distance": "Preheating starts when someone is closer than this (with the distance sensor).",
-          "arrival_minutes": "Preheating starts when someone is closer than this many minutes (with the travel time sensor)."
+          "arrival_distance": "Попередній нагрів починається, коли хтось наближається на відстань меншу за вказану (за датчиком відстані).",
+          "arrival_minutes": "Попередній нагрів починається, коли за датчиком часу в дорозі до повернення залишається менше вказаної кількості хвилин."
         }
       },
       "weather_details": {
         "title": "Weather and season values",
         "data": {
-          "cutoff_temp": "Outdoor cutoff temperature",
-          "cutoff_hysteresis": "Cutoff hysteresis",
-          "cutoff_avg_hours": "Average over",
-          "forecast_hours": "Forecast hours",
-          "season_start": "Season start (MM-DD)",
-          "season_end": "Season end (MM-DD)",
-          "season_days": "Automatic season: consecutive days",
-          "season_temp": "Automatic season threshold",
-          "compensation_below": "Compensate below",
-          "compensation_offset": "Compensation"
+          "cutoff_temp": "Гранична зовнішня температура",
+          "cutoff_hysteresis": "Гістерезис граничної температури",
+          "cutoff_avg_hours": "Усереднювати за",
+          "forecast_hours": "Години прогнозу",
+          "season_start": "Початок сезону (ММ-ДД)",
+          "season_end": "Завершення сезону (ММ-ДД)",
+          "season_days": "Автоматичний сезон: кількість днів поспіль",
+          "season_temp": "Порогова температура автоматичного сезону",
+          "compensation_below": "Компенсувати за температури нижче",
+          "compensation_offset": "Компенсація"
         },
         "data_description": {
-          "cutoff_temp": "Heating stops at or above this average outdoor temperature.",
-          "cutoff_hysteresis": "Heating starts again only at or below cutoff minus this value, so it does not flip around the cutoff. The forecast mean uses the same limit.",
-          "cutoff_avg_hours": "The cutoff uses the average of the last hours, so a sunny afternoon does not stop the heating.",
-          "forecast_hours": "Hours of forecast in the mean (each value for its hour, the measured value until the next forecast hour). More hours turn the heating off earlier before a warm period.",
-          "season_start": "First day of the season: month and day, e.g. 10-15.",
-          "season_end": "Last day of the season: month and day, e.g. 04-15.",
-          "season_days": "Days in a row below (or above) the threshold before the season starts (or ends).",
-          "season_temp": "Daily average outdoor temperature that starts or ends the season.",
-          "compensation_below": "Outdoor temperature below which the compensation is added.",
-          "compensation_offset": "Degrees added to the target (e.g. 0.5)."
+          "cutoff_temp": "Опалення зупиняється, коли середня зовнішня температура досягає цього значення або перевищує його.",
+          "cutoff_hysteresis": "Опалення знову запускається лише тоді, коли температура опускається до граничного значення мінус це значення. Це запобігає частому перемиканню біля межі. Для середнього прогнозу використовується те саме обмеження.",
+          "cutoff_avg_hours": "Для обмеження використовується середня температура за останні години, щоб сонячний полудень не вимикав опалення передчасно.",
+          "forecast_hours": "Кількість годин прогнозу, що враховуються в середньому значенні (кожне прогнозне значення діє для своєї години, виміряне — до наступної прогнозної години). Більша кількість годин вимикає опалення завчасно перед потеплінням.",
+          "season_start": "Перший день сезону: місяць і день, наприклад 10-15.",
+          "season_end": "Останній день сезону: місяць і день, наприклад 04-15.",
+          "season_days": "Кількість днів поспіль, протягом яких температура має бути нижчою (або вищою) за поріг, щоб сезон почався (або завершився).",
+          "season_temp": "Середня добова зовнішня температура, за якої сезон починається або завершується.",
+          "compensation_below": "Зовнішня температура, нижче якої додається компенсація.",
+          "compensation_offset": "Кількість градусів, що додаються до заданої температури (наприклад, 0,5)."
         }
       },
       "energy_details": {
-        "title": "Energy thresholds",
+        "title": "Порогові значення енергії",
         "data": {
-          "price_high": "High price from",
-          "price_high_entity": "High price from (entity)",
-          "price_high_offset": "Adjustment at high price",
-          "price_low": "Low price up to",
-          "price_low_entity": "Low price up to (entity)",
-          "price_low_offset": "Adjustment at low price",
-          "pv_threshold": "Surplus from",
-          "pv_offset": "Adjustment with surplus"
+          "price_high": "Високий тариф від",
+          "price_high_entity": "Високий тариф від (сутність)",
+          "price_high_offset": "Коригування за високого тарифу",
+          "price_low": "Низький тариф до",
+          "price_low_entity": "Низький тариф до (сутність)",
+          "price_low_offset": "Коригування за низького тарифу",
+          "pv_threshold": "Надлишок від",
+          "pv_offset": "Коригування за надлишку"
         },
         "data_description": {
-          "price_high": "At or above this price the high-price adjustment is applied.",
-          "price_high_entity": "Optional: an entity (a template sensor, an input_number) whose value is the high price, used instead of the fixed one and followed when it changes. While it has no value, no price adjustment.",
-          "price_high_offset": "Usually negative, e.g. -1° while energy is expensive.",
-          "price_low": "At or below this price the low-price adjustment is applied.",
-          "price_low_entity": "Optional: an entity (a template sensor, an input_number) whose value is the low price, used instead of the fixed one and followed when it changes. While it has no value, no price adjustment.",
-          "price_low_offset": "Usually positive, e.g. +1° while energy is cheap (electric heating, heat pump).",
-          "pv_threshold": "Surplus from which the adjustment is applied.",
-          "pv_offset": "Degrees added while there is surplus (e.g. +1)."
+          "price_high": "За цієї або вищої ціни застосовується коригування для високого тарифу.",
+          "price_high_entity": "Необов’язково: сутність (шаблонний датчик або input_number), значення якої використовується як високий тариф замість фіксованого та відстежується при зміні. Поки значення немає, коригування ціни не застосовується.",
+          "price_high_offset": "Зазвичай від’ємне значення, наприклад −1 °C, коли електроенергія дорога.",
+          "price_low": "За цієї або нижчої ціни застосовується коригування для низького тарифу.",
+          "price_low_entity": "Необов’язково: сутність (шаблонний датчик або input_number), значення якої використовується як низький тариф замість фіксованого та відстежується при зміні. Поки значення немає, коригування ціни не застосовується.",
+          "price_low_offset": "Зазвичай додатне значення, наприклад +1 °C, коли електроенергія дешева (електричне опалення, тепловий насос).",
+          "pv_threshold": "Рівень надлишку, починаючи з якого застосовується коригування.",
+          "pv_offset": "Кількість градусів, що додаються за наявності надлишку (наприклад, +1)."
         }
       },
       "boiler_details": {
         "title": "Джерело тепла",
         "data": {
-          "boiler_min_rooms": "Rooms needed to start the heat source",
-          "boiler_min_on": "Heat source minimum on time",
-          "boiler_min_off": "Heat source minimum off time",
-          "keep_last_open": "Keep the last TRV open",
-          "circuits": "Circuit relays",
-          "boiler_boost": "Start and stop the source by its temperature",
-          "boiler_idle_temp": "Heat source idle temperature",
-          "source_criterion": "Automatic choice of the source"
+          "boiler_min_rooms": "Кількість кімнат для запуску джерела тепла",
+          "boiler_min_on": "Мінімальний час роботи джерела тепла",
+          "boiler_min_off": "Мінімальний час вимкнення джерела тепла",
+          "keep_last_open": "Залишати останній TRV відкритим",
+          "circuits": "Реле контурів",
+          "boiler_boost": "Запускати та зупиняти джерело за температурою",
+          "boiler_idle_temp": "Температура очікування джерела тепла",
+          "source_criterion": "Автоматичний вибір джерела тепла"
         },
         "data_description": {
-          "boiler_min_rooms": "How many rooms must ask for heat to start it. 1 = any room. Secondary rooms (Can start the house heat source off) do not count.",
-          "boiler_min_on": "Minimum run time, against short cycles. 0 (default) = the heat source stops as soon as no room asks for heat. A longer time needs a bypass or a radiator without a TRV.",
-          "boiler_min_off": "Minimum pause between starts.",
+          "boiler_min_rooms": "Скільки кімнат мають запросити тепло, щоб запустити джерело. 1 — достатньо будь-якої кімнати. Додаткові кімнати (для яких вимкнено можливість запуску джерела тепла будинку) не враховуються.",
+          "boiler_min_on": "Мінімальний час роботи для запобігання коротким циклам. 0 (типово) — джерело тепла зупиняється, щойно жодна кімната не запитує тепло. Для довшого часу потрібен байпас або радіатор без TRV.",
+          "boiler_min_off": "Мінімальна пауза між запусками.",
           "keep_last_open": "When no room asks for heat any more, the TRVs of the last room that asked stay open (they get the maximum temperature of the room, or are left on), so the heat left in the heat source and the pipes has a way through, as with a bypass, and the valve does not move again during the night. Until another room asks for heat, a stronger rule takes the room (window, manual change, pause, mode, warm outside) or the room itself needs heat. The room asks for no heat meanwhile, but it may get warmer than its target, and its learning skips that time. Off by default.",
           "circuits": "Only with several heating circuits on the boiler (e.g. floor heating and radiators), each with its own pump or zone valve relay. A room on the heat source then picks its circuit (in its settings): when it asks for heat its circuit relay is turned on first, then the boiler; when no room needs it, the boiler stops first, then the circuit relay. The boiler is not started for a room whose circuit is off. Empty (default): no circuits, nothing changes.",
           "boiler_boost": "A thermostat as the heat source (e.g. Hive, Nest, Tado, a Generic Thermostat) starts the boiler only by its own target and sensor. On (default): it stays in its heat mode; to start it gets the maximum temperature of the house, to stop it the idle temperature (by default the frost protection temperature of the house) (it then still protects against frost if Home Assistant stops). Its own target set by hand is taken back. Off: only its mode is switched (heat / off). A thermostat without a target temperature is always switched by its mode. Not the same as 'Heat by the room sensors' of the whole-house zone: that one is for a thermostat that heats the whole home itself.",
@@ -412,7 +412,7 @@
       "boiler_circuits": {
         "title": "Heating circuits",
         "data": {
-          "circuits": "Circuit relays"
+          "circuits": "Реле контурів"
         },
         "data_description": {
           "circuits": "The relays of the zone valves (or pumps) of the heating circuits, e.g. one per floor. A room then picks its circuit (in its settings): its relay is turned on while a room of it asks for heat, and off as soon as none does. Empty (default): no circuits."
@@ -445,7 +445,7 @@
         }
       },
       "boiler_source": {
-        "title": "Automatic choice of the source",
+        "title": "Автоматичний вибір джерела тепла",
         "description": "The source changes only once the criterion has stayed changed for the switching time.",
         "data": {
           "source_criterion_entity": "Criterion entity",
@@ -514,8 +514,8 @@
           },
           "data_description": {
             "name": "Відображається на пристроях і в картці.",
-            "area": "Optional; links the room to a Home Assistant area.",
-            "source": "Generic Thermostat: it keeps its own presets and temperatures, the integration only picks them. Other thermostats / TRVs: set the command in the next step. Relay: the integration switches it on and off itself."
+            "area": "Необов’язково; пов’язує кімнату із зоною Home Assistant.",
+            "source": "Generic Thermostat: він сам підтримує власні пресети й температури, інтеграція лише вибирає їх. Інші термостати / TRV: тип команди задається на наступному кроці. Реле: інтеграція самостійно вмикає та вимикає його."
           }
         },
         "devices": {
@@ -524,8 +524,8 @@
             "climates": "Термостати",
             "switches": "Вимикачі (реле)",
             "command_mode": "Команда",
-            "trv_boost": "Heat by the room sensor",
-            "use_house_source": "Heats from the heat source of the house"
+            "trv_boost": "Нагрівання за датчиком кімнати",
+            "use_house_source": "Опалюється від джерела тепла будинку"
           },
           "data_description": {
             "climates": "The thermostats of this room. Several thermostats in one room all get the same command.",
@@ -536,11 +536,11 @@
           }
         },
         "house_source": {
-          "title": "Heat source of the house",
+          "title": "Джерело тепла будинку",
           "data": {
-            "starts_house_source": "Can start the house heat source",
-            "circuit": "Circuit",
-            "top_up": "Top up while the boiler runs"
+            "starts_house_source": "Може запускати джерело тепла будинку",
+            "circuit": "Контур",
+            "top_up": "Додатковий нагрів під час роботи котла"
           },
           "data_description": {
             "starts_house_source": "On (default): when this room asks for heat it starts the heat source of the house (the boiler), like every room. Off: a secondary room. It never starts the boiler for itself; its TRVs, valves or relays still open when it is below its target, so it takes heat only while the boiler runs for another room. Good for rooms that should not be cold but do not need to be warm at a set time: enclosed balconies, a guest room, a hall, a storage room. On a mild day the boiler may run little, so the room may stay below its target for hours. Frost protection still starts the boiler for it, for safety. It does not count for Rooms needed to start the heat source.",
@@ -551,7 +551,7 @@
         "room_circuit": {
           "title": "Heating circuit",
           "data": {
-            "circuit": "Circuit"
+            "circuit": "Контур"
           },
           "data_description": {
             "circuit": "The heating circuit of this room (its zone valve or pump relay), among those of the house. Its relay is turned on while the room asks for heat and off when no room of it does. Empty: the room has no circuit."
@@ -584,51 +584,51 @@
           }
         },
         "levels": {
-          "title": "Levels",
+          "title": "Рівні",
           "data": {
-            "nearby_mode": "When nobody is home but someone is nearby",
-            "nearby_not_above_schedule": "Not above the schedule",
-            "name_home": "Name of the 'home' level",
-            "name_sleep": "Name of the 'sleep' level",
-            "name_eco": "Name of the 'eco' level",
-            "name_away": "Name of the 'away' level",
-            "name_comfort": "Name of the 'comfort' level",
-            "name_activity": "Name of the 'activity' level",
-            "device_home": "Thermostat preset for 'home'",
-            "device_sleep": "Thermostat preset for 'sleep'",
-            "device_eco": "Thermostat preset for 'eco'",
-            "device_away": "Thermostat preset for 'away'",
-            "device_comfort": "Thermostat preset for 'comfort'",
-            "device_activity": "Thermostat preset for 'activity'",
-            "temp_home": "Temperature of 'home'",
-            "temp_sleep": "Temperature of 'sleep'",
-            "temp_eco": "Temperature of 'eco'",
-            "temp_away": "Temperature of 'away'",
-            "temp_comfort": "Temperature of 'comfort'",
-            "temp_activity": "Temperature of 'activity'"
+            "nearby_mode": "Коли нікого немає вдома, але хтось поруч",
+            "nearby_not_above_schedule": "Не вище за розклад",
+            "name_home": "Назва рівня «Вдома»",
+            "name_sleep": "Назва рівня «Сон»",
+            "name_eco": "Назва рівня «Еко»",
+            "name_away": "Назва рівня «Відсутність»",
+            "name_comfort": "Назва рівня «Комфорт»",
+            "name_activity": "Назва рівня «Активність»",
+            "device_home": "Пресет термостата для рівня «Вдома»",
+            "device_sleep": "Пресет термостата для рівня «Сон»",
+            "device_eco": "Пресет термостата для рівня «Еко»",
+            "device_away": "Пресет термостата для рівня «Відсутність»",
+            "device_comfort": "Пресет термостата для рівня «Комфорт»",
+            "device_activity": "Пресет термостата для рівня «Активність»",
+            "temp_home": "Температура рівня «Вдома»",
+            "temp_sleep": "Температура рівня «Сон»",
+            "temp_eco": "Температура рівня «Еко»",
+            "temp_away": "Температура рівня «Відсутність»",
+            "temp_comfort": "Температура рівня «Комфорт»",
+            "temp_activity": "Температура рівня «Активність»"
           },
-          "description": "The levels have fixed roles: home, sleep, eco (nearby), away (far / vacation), comfort and activity.",
+          "description": "Рівні мають фіксоване призначення: «Вдома», «Сон», «Еко» (поруч), «Відсутність» (далеко / відпустка), «Комфорт» та «Активність».",
           "data_description": {
-            "nearby_mode": "Eco preset: uses the eco level. Fixed temperature: the temperature is chosen on the next page (with Generic Thermostat the preset becomes none).",
-            "nearby_not_above_schedule": "Checked: when the schedule is lower than the nearby level or temperature, the lower one applies (being in town at night does not heat more than being home). Unchecked: the nearby level or temperature applies.",
-            "name_home": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
-            "name_sleep": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
-            "name_eco": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
-            "name_away": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
-            "name_comfort": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
-            "name_activity": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
-            "device_home": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
-            "device_sleep": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
-            "device_eco": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
-            "device_away": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
-            "device_comfort": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
-            "device_activity": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
-            "temp_home": "Temperature of this level. Can be changed later from the card.",
-            "temp_sleep": "Temperature of this level. Can be changed later from the card.",
-            "temp_eco": "Temperature of this level. Can be changed later from the card.",
-            "temp_away": "Temperature of this level. Can be changed later from the card.",
-            "temp_comfort": "Temperature of this level. Can be changed later from the card.",
-            "temp_activity": "Temperature of this level. Can be changed later from the card."
+            "nearby_mode": "Пресет «Еко»: використовується рівень «Еко». Фіксована температура: її можна вибрати на наступній сторінці (для Generic Thermostat пресет стає порожнім).",
+            "nearby_not_above_schedule": "Увімкнено: якщо розклад задає нижчу температуру, ніж рівень або температура режиму «Поруч», застосовується нижче значення (перебування в місті вночі не означає сильніше опалення, ніж удома). Вимкнено: застосовується рівень або температура режиму «Поруч».",
+            "name_home": "Назва цього рівня в розкладі та картці. Залиште типову назву, якщо не потрібна інша.",
+            "name_sleep": "Назва цього рівня в розкладі та картці. Залиште типову назву, якщо не потрібна інша.",
+            "name_eco": "Назва цього рівня в розкладі та картці. Залиште типову назву, якщо не потрібна інша.",
+            "name_away": "Назва цього рівня в розкладі та картці. Залиште типову назву, якщо не потрібна інша.",
+            "name_comfort": "Назва цього рівня в розкладі та картці. Залиште типову назву, якщо не потрібна інша.",
+            "name_activity": "Назва цього рівня в розкладі та картці. Залиште типову назву, якщо не потрібна інша.",
+            "device_home": "Пресет термостата для цього рівня (знайдені пресети: {presets}); термостат сам підтримує відповідну температуру. Якщо такого пресету немає, залиште поле порожнім: замість нього надсилатиметься температура рівня нижче (вона також відображається, якщо термостат не повідомляє температуру пресету).",
+            "device_sleep": "Пресет термостата для цього рівня (знайдені пресети: {presets}); термостат сам підтримує відповідну температуру. Якщо такого пресету немає, залиште поле порожнім: замість нього надсилатиметься температура рівня нижче (вона також відображається, якщо термостат не повідомляє температуру пресету).",
+            "device_eco": "Пресет термостата для цього рівня (знайдені пресети: {presets}); термостат сам підтримує відповідну температуру. Якщо такого пресету немає, залиште поле порожнім: замість нього надсилатиметься температура рівня нижче (вона також відображається, якщо термостат не повідомляє температуру пресету).",
+            "device_away": "Пресет термостата для цього рівня (знайдені пресети: {presets}); термостат сам підтримує відповідну температуру. Якщо такого пресету немає, залиште поле порожнім: замість нього надсилатиметься температура рівня нижче (вона також відображається, якщо термостат не повідомляє температуру пресету).",
+            "device_comfort": "Пресет термостата для цього рівня (знайдені пресети: {presets}); термостат сам підтримує відповідну температуру. Якщо такого пресету немає, залиште поле порожнім: замість нього надсилатиметься температура рівня нижче (вона також відображається, якщо термостат не повідомляє температуру пресету).",
+            "device_activity": "Пресет термостата для цього рівня (знайдені пресети: {presets}); термостат сам підтримує відповідну температуру. Якщо такого пресету немає, залиште поле порожнім: замість нього надсилатиметься температура рівня нижче (вона також відображається, якщо термостат не повідомляє температуру пресету).",
+            "temp_home": "Температура цього рівня. Її можна змінити пізніше в картці.",
+            "temp_sleep": "Температура цього рівня. Її можна змінити пізніше в картці.",
+            "temp_eco": "Температура цього рівня. Її можна змінити пізніше в картці.",
+            "temp_away": "Температура цього рівня. Її можна змінити пізніше в картці.",
+            "temp_comfort": "Температура цього рівня. Її можна змінити пізніше в картці.",
+            "temp_activity": "Температура цього рівня. Її можна змінити пізніше в картці."
           }
         },
         "sensors": {
@@ -642,24 +642,24 @@
           },
           "data_description": {
             "temperature_sensors": "Датчики в кімнаті, які використовуються замість датчика термостата (це точніше, якщо термостат розташований біля джерела тепла). Залиште порожнім, щоб використовувати датчик термостата. Для реле датчик обов’язковий, оскільки власного датчика воно не має.",
-            "calibration_mode": "Needs a room temperature sensor above. Offset: corrects the TRV sensor. External temperature: writes the room temperature into the TRV (if it supports it). Off otherwise.",
-            "occupancy_sensors": "Motion / presence sensors of the room: when the room is empty for a while it goes to eco even if someone is home. Leave empty for rooms that should follow only the schedule.",
-            "humidity_sensor": "Only for the mold risk alert: the humidity of the room, with the outdoor temperature of the house, gives the humidity at the coldest wall. Without it (or without an outdoor temperature) no mold alert is sent.",
-            "room_users": "People (or switches and helpers that are on while the room is used) the room is heated for. While others are home but none of these is, the room goes to away (eco when one of them is nearby), with the arrival and departure delays of the house. Leave empty to heat it for everyone, as the rest of the house."
+            "calibration_mode": "Потрібен зазначений вище датчик температури кімнати. «Зміщення» коригує показання датчика TRV. «Зовнішня температура» передає температуру кімнати безпосередньо в TRV (якщо пристрій це підтримує). В інших випадках — вимкнено.",
+            "occupancy_sensors": "Датчики руху / присутності в кімнаті: якщо кімната певний час порожня, вмикається екорежим, навіть коли хтось є вдома. Залиште порожнім для кімнат, які мають керуватися лише розкладом.",
+            "humidity_sensor": "Використовується лише для сповіщення про ризик плісняви: за вологістю в кімнаті та зовнішньою температурою будинку оцінюється вологість біля найхолоднішої стіни. Без цього датчика (або зовнішньої температури) сповіщення про плісняву не надсилається.",
+            "room_users": "Люди, для яких опалюється кімната (або перемикачі й допоміжні сутності, увімкнені під час використання кімнати). Якщо інші люди вдома, але жодного з указаних користувачів немає, кімната переходить у режим «Відсутність» (або «Еко», якщо хтось із них поруч) з урахуванням затримок приходу та виходу будинку. Залиште порожнім, щоб опалювати кімнату для всіх, як решту будинку."
           }
         },
         "sensors_gt": {
           "title": "Датчики",
-          "description": "A Generic Thermostat keeps the temperature by the sensor of its own configuration, so the integration uses that one too. To use another sensor, change it in the Generic Thermostat settings.",
+          "description": "Generic Thermostat підтримує температуру за датчиком, указаним у його власних налаштуваннях, тому інтеграція також використовує саме його. Щоб використовувати інший датчик, змініть його в налаштуваннях Generic Thermostat.",
           "data": {
             "occupancy_sensors": "Датчики зайнятості кімнати",
             "humidity_sensor": "Датчик вологості",
             "room_users": "Для кого опалюється"
           },
           "data_description": {
-            "occupancy_sensors": "Motion / presence sensors of the room: when the room is empty for a while it goes to eco even if someone is home. Leave empty for rooms that should follow only the schedule.",
-            "humidity_sensor": "Only for the mold risk alert: the humidity of the room, with the outdoor temperature of the house, gives the humidity at the coldest wall. Without it (or without an outdoor temperature) no mold alert is sent.",
-            "room_users": "People (or switches and helpers that are on while the room is used) the room is heated for. While others are home but none of these is, the room goes to away (eco when one of them is nearby), with the arrival and departure delays of the house. Leave empty to heat it for everyone, as the rest of the house."
+            "occupancy_sensors": "Датчики руху / присутності в кімнаті: якщо кімната певний час порожня, вмикається екорежим, навіть коли хтось є вдома. Залиште порожнім для кімнат, які мають керуватися лише розкладом.",
+            "humidity_sensor": "Використовується лише для сповіщення про ризик плісняви: за вологістю в кімнаті та зовнішньою температурою будинку оцінюється вологість біля найхолоднішої стіни. Без цього датчика (або зовнішньої температури) сповіщення про плісняву не надсилається.",
+            "room_users": "Люди, для яких опалюється кімната (або перемикачі й допоміжні сутності, увімкнені під час використання кімнати). Якщо інші люди вдома, але жодного з указаних користувачів немає, кімната переходить у режим «Відсутність» (або «Еко», якщо хтось із них поруч) з урахуванням затримок приходу та виходу будинку. Залиште порожнім, щоб опалювати кімнату для всіх, як решту будинку."
           }
         },
         "windows": {
@@ -672,8 +672,8 @@
           },
           "data_description": {
             "window_sensors": "Windows and doors of this room. Leave empty if there are none (the temperature drop detection below can help).",
-            "linked_window_sensors": "Windows of other rooms that also cool this one, e.g. the living room balcony door for the hall.",
-            "window_drop_detect": "Treats a quick temperature drop as an open window for 15 minutes. Useful for rooms without window sensors.",
+            "linked_window_sensors": "Вікна інших кімнат, які також охолоджують цю кімнату, наприклад балконні двері вітальні для коридору.",
+            "window_drop_detect": "Швидке падіння температури вважається відчиненим вікном протягом 15 хвилин. Корисно для кімнат без датчиків вікон.",
             "other_heat": "Devices you use yourself to heat this room, e.g. a split A/C. While one heats (in heat mode; in auto only while it says it heats), the room does not heat from its own devices, as with a window open on frost protection, and nothing is learned meanwhile. SHC only reads them, it never switches them. Not a device of this room."
           }
         },
@@ -685,22 +685,22 @@
             "optimal_stop": "Оптимальне вимкнення"
           },
           "data_description": {
-            "schedule_source": "Internal schedule: written here or edited from the card. Schedule helper: a Home Assistant Schedule helper decides between two levels.",
-            "optimal_start": "Starts heating early so the next level is reached on time. The heating speed is learned in a few days.",
-            "optimal_stop": "Lowers the level before the next colder one, as early as the room can cool without falling out of the comfort of the current level. The cooling is learned from the periods without heat demand. Needs an outdoor temperature (sensor or weather) in the house settings; shown only then."
+            "schedule_source": "Внутрішній розклад: задається тут або редагується в картці. Помічник розкладу: помічник Schedule у Home Assistant перемикає кімнату між двома рівнями.",
+            "optimal_start": "Запускає опалення завчасно, щоб до запланованого часу досягти наступного рівня. Швидкість нагрівання визначається протягом кількох днів навчання.",
+            "optimal_stop": "Знижує рівень перед наступним, холоднішим періодом настільки завчасно, наскільки кімната може охолонути, не втрачаючи комфорту поточного рівня. Швидкість охолодження визначається за періодами без запиту на тепло. Потрібна зовнішня температура (датчик або сутність погоди) у налаштуваннях будинку; параметр відображається лише за її наявності."
           }
         },
         "extras": {
           "title": "Додатково",
           "data": {
-            "device_change": "A change on one thermostat",
+            "device_change": "Зміна на одному термостаті",
             "solar_offset": "Сонячне нагрівання",
             "valve_exercise": "Розробка клапанів"
           },
           "data_description": {
             "device_change": "With several thermostats in the room. Only that thermostat: a temperature or a preset set on a thermostat stays on it (the others keep the decision). The whole room: it is taken like a change from the card, sent to every thermostat of the room (each within its own limits and offset); a preset of a level sets that level. Off and a preset that is no level (boost) stay on that thermostat. With the whole room, turn off the thermostats' own features that change their target (window detection, boost) and use window sensors in the room instead.",
-            "solar_offset": "Negative value (e.g. -1) lowers the target while the sun shines, for rooms that get warm from the sun. Uses the weather entity of the house (shown only when one is set). 0 = off. Independent of it, how much the sun warms the room is learned by itself for the optimal start and stop.",
-            "valve_exercise": "Opens the TRVs fully 5 minutes once a week, against limescale, in every mode (also in summer). A pause, a manual change or an open window postpones it to later the same day; it does not ask for heat."
+            "solar_offset": "Від’ємне значення (наприклад, −1) знижує задану температуру, поки світить сонце, для кімнат, які від нього нагріваються. Використовується сутність погоди будинку (параметр доступний лише за її наявності). 0 — вимкнено. Незалежно від цього, вплив сонця на нагрівання кімнати окремо враховується під час навчання оптимального запуску та вимкнення.",
+            "valve_exercise": "Раз на тиждень повністю відкриває TRV на 5 хвилин, щоб запобігти утворенню накипу, у будь-якому режимі (також улітку). Пауза, ручна зміна або відчинене вікно переносять процедуру на пізніший час того самого дня. Запит на тепло не створюється."
           }
         },
         "levels_nearby": {
@@ -709,7 +709,7 @@
             "nearby_temp": "Фіксована температура в режимі «Поруч»"
           },
           "data_description": {
-            "nearby_temp": "Temperature sent while nobody is home and someone is nearby. Can be changed later from the card."
+            "nearby_temp": "Температура, яка надсилається, коли нікого немає вдома, але хтось перебуває поруч. Її можна змінити пізніше в картці."
           }
         },
         "sensors_details": {
@@ -722,11 +722,11 @@
             "hysteresis": "Гістерезис"
           },
           "data_description": {
-            "temperature_aggregation": "With several sensors: average, the coldest or the median.",
-            "calibration_entities": "The TRV number entities (offset or external temperature).",
-            "occupancy_minutes": "How long the room must be empty before eco.",
-            "occupancy_return_minutes": "How long someone must be present without a break before a room in eco for no occupancy follows its schedule again. 0 = at once (as before). A shorter visit (someone takes something and leaves) keeps the room in eco, and the count starts again at the next presence. Presence counts without a break: a motion sensor that turns off between movements starts the count again, so a presence sensor (mmWave) or a motion sensor with a long clear time suits it better.",
-            "hysteresis": "With a room sensor, it decides the frost protection: below it the TRVs are boosted to open, until frost protection plus this value. With Top up while the boiler runs: while the boiler runs for other rooms, the room is topped up when it is below its target by less than this value (it does not ask for heat yet)."
+            "temperature_aggregation": "Якщо датчиків кілька: використовувати середнє, найнижче або медіанне значення.",
+            "calibration_entities": "Числові сутності TRV, до яких записується калібрування (зміщення або зовнішня температура).",
+            "occupancy_minutes": "Як довго кімната має залишатися порожньою перед переходом в екорежим.",
+            "occupancy_return_minutes": "Як довго хтось має безперервно бути присутнім, щоб кімната, переведена в екорежим через відсутність, знову почала виконувати розклад. 0 — негайно (як раніше). Короткий візит (хтось зайшов по річ і вийшов) не вимикає екорежим; відлік починається знову після наступної появи. Присутність має бути безперервною: якщо датчик руху вимикається між рухами, відлік починається спочатку. Тому краще використовувати датчик присутності (mmWave) або датчик руху з довгою затримкою вимкнення.",
+            "hysteresis": "За наявності датчика кімнати це значення визначає захист від замерзання: коли температура нижча, TRV примусово відкриваються до досягнення температури захисту від замерзання плюс це значення. Для функції «Додатковий нагрів під час роботи котла»: поки котел працює для інших кімнат, ця кімната догрівається, якщо її температура нижча за задану менше ніж на це значення (власного запиту на тепло ще немає)."
           }
         },
         "windows_details": {
@@ -739,11 +739,11 @@
             "window_drop_minutes": "Протягом"
           },
           "data_description": {
-            "window_open_delay": "How long a window must be open before the heating reacts. Short airing below this is ignored.",
-            "window_close_delay": "How long to wait after closing before heating again.",
-            "window_action": "Frost protection keeps a minimum temperature. Turn off stops the heating.",
-            "window_drop_degrees": "Drop that counts as an open window.",
-            "window_drop_minutes": "Time in which the drop must happen."
+            "window_open_delay": "Як довго вікно має залишатися відчиненим, перш ніж опалення відреагує. Коротке провітрювання меншої тривалості ігнорується.",
+            "window_close_delay": "Скільки часу зачекати після зачинення вікна перед відновленням опалення.",
+            "window_action": "«Захист від замерзання» підтримує мінімальну температуру. «Вимкнути» повністю зупиняє опалення.",
+            "window_drop_degrees": "Падіння температури, яке вважається відчиненням вікна.",
+            "window_drop_minutes": "Проміжок часу, протягом якого має відбутися падіння температури."
           }
         },
         "schedule_internal": {
@@ -751,9 +751,9 @@
           "data": {
             "schedule": "Розклад"
           },
-          "description": "One profile per line: `profile: HH:MM preset, HH:MM preset`. Which days each profile is for, and whether it is on, is set in the card (Schedule). Earlier profiles named workday, weekend or mon…sun keep their days. {error}",
+          "description": "Один профіль на рядок: `profile: HH:MM preset, HH:MM preset`. Дні дії кожного профілю та його активність задаються в картці (розділ «Розклад»). Раніше створені профілі з назвами workday, weekend або mon…sun зберігають прив’язку до днів. {error}",
           "data_description": {
-            "schedule": "e.g. `workday: 00:00 sleep, 06:00 home, 22:00 sleep`. Easier to edit from the card."
+            "schedule": "Наприклад: `workday: 00:00 sleep, 06:00 home, 22:00 sleep`. Зручніше редагувати в картці."
           }
         },
         "schedule_helper": {
@@ -764,9 +764,9 @@
             "helper_off_preset": "Рівень, коли помічник вимкнений"
           },
           "data_description": {
-            "schedule_helper": "A Schedule helper of Home Assistant (Settings → Helpers).",
-            "helper_on_preset": "Level while the helper is on.",
-            "helper_off_preset": "Level while the helper is off."
+            "schedule_helper": "Помічник Schedule у Home Assistant (Налаштування → Допоміжні сутності).",
+            "helper_on_preset": "Рівень, коли помічник увімкнений.",
+            "helper_off_preset": "Рівень, коли помічник вимкнений."
           }
         },
         "schedule_optimal": {
@@ -777,9 +777,9 @@
             "stop_tolerance": "Допуск оптимального вимкнення"
           },
           "data_description": {
-            "optimal_start_max_minutes": "Never starts earlier than this.",
-            "optimal_stop_minutes": "Never stops earlier than this. Until the cooling is learned, the lower level starts this early.",
-            "stop_tolerance": "For thermostats that report hvac_action: how far below the current level the room may fall before the scheduled change (its comfort). 0 = the room must not fall below the level, so it stops early only when warmer than the level."
+            "optimal_start_max_minutes": "Запуск не відбуватиметься раніше за це значення.",
+            "optimal_stop_minutes": "Вимкнення не відбуватиметься раніше за це значення. Поки швидкість охолодження не визначено, нижчий рівень починає діяти з таким випередженням.",
+            "stop_tolerance": "Для термостатів, які повідомляють hvac_action: наскільки температура кімнати може опуститися нижче поточного рівня до запланованої зміни (межа комфорту). 0 — температура не повинна опускатися нижче рівня, тому опалення вимикається завчасно лише тоді, коли в кімнаті тепліше за заданий рівень."
           }
         },
         "extras_valves": {
@@ -789,21 +789,21 @@
             "valve_exercise_time": "Час"
           },
           "data_description": {
-            "valve_exercise_day": "Day of the valve exercise.",
-            "valve_exercise_time": "Time of the valve exercise (best when nobody needs heat)."
+            "valve_exercise_day": "День розробки клапанів.",
+            "valve_exercise_time": "Час розробки клапанів (краще, коли нікому не потрібне опалення)."
           }
         },
         "control_boost": {
           "title": "Heating by the room sensor",
-          "description": "While the room asks for heat the TRVs get the temperature while heating, the rest of the time the target. The room asks for heat from target minus the hysteresis until target plus the hysteresis, measured by the room sensor.",
+          "description": "Поки кімната запитує тепло, TRV отримують температуру нагрівання; в інший час — задану температуру. Запит на тепло визначається датчиком кімнати в межах від заданої температури мінус гістерезис до заданої температури плюс гістерезис.",
           "data": {
             "trv_boost_temperature": "Температура під час нагрівання",
             "hysteresis": "Гістерезис",
             "inertia_control": "Враховувати навчену теплову інерцію"
           },
           "data_description": {
-            "trv_boost_temperature": "Sent to the TRVs while the room asks for heat, never below the target and never above the maximum temperature of the house or of the TRVs. Empty = the maximum temperature of the house.",
-            "hysteresis": "The room asks for heat below target minus this value and stops above target plus this value, measured by the room sensor.",
+            "trv_boost_temperature": "Надсилається TRV, поки кімната запитує тепло. Значення не може бути нижчим за задану температуру або вищим за максимальну температуру будинку чи TRV. Порожнє значення — максимальна температура будинку.",
+            "hysteresis": "Кімната запитує тепло, коли температура нижча за задану на це значення, і припиняє запит, коли вища на це значення (за датчиком кімнати).",
             "inertia_control": "Once the room learned how slowly its heating reacts, the heating ends a little early when the heat already given would take the room to the top of the hysteresis band by itself, and starts a little early when the room would fall to its bottom before the heat arrives. The band stays the limit. Off: only the hysteresis decides."
           }
         }
@@ -843,19 +843,19 @@
       "step": {
         "rooms": {
           "title": "Сценарій",
-          "description": "A scenario turns on chosen profiles in several rooms at once, from the house's *Scenario* select (or an automation). It adds nothing of its own: choosing it does in every room what its profile select does.",
+          "description": "Сценарій одночасно вмикає вибрані профілі в кількох кімнатах через перемикач *Сценарій* будинку (або автоматизацію). Він не додає власних правил: вибір сценарію виконує в кожній кімнаті ту саму дію, що й вибір її профілю.",
           "data": {
             "name": "Назва",
             "rooms": "Кімнати"
           },
           "data_description": {
-            "name": "Shown in the house's Scenario select, e.g. Home office.",
+            "name": "Відображається в перемикачі «Сценарій» будинку, наприклад «Робота з дому».",
             "rooms": "Лише кімнати з власним розкладом. Для кімнат, які не вибрано, залишаються поточні профілі."
           }
         },
         "profiles": {
           "title": "Профілі сценарію {scenario}",
-          "description": "For every room, the profiles to turn on. The active profiles of the same days are turned off, as when you turn one on in the card. The profiles of a room must not share days."
+          "description": "Профілі, які потрібно ввімкнути для кожної кімнати. Активні профілі для тих самих днів вимикаються, як і під час увімкнення профілю в картці. Профілі однієї кімнати не повинні мати спільних днів."
         }
       },
       "error": {
@@ -863,7 +863,7 @@
         "name_taken": "Інший сценарій цього будинку вже має таку назву.",
         "rooms_required": "Виберіть принаймні одну кімнату.",
         "profiles_required": "Виберіть принаймні один профіль.",
-        "profiles_overlap": "These profiles share days: {overlap}. Choose profiles for different days."
+        "profiles_overlap": "Ці профілі мають спільні дні: {overlap}. Виберіть профілі з різними днями."
       },
       "abort": {
         "reconfigure_successful": "Сценарій збережено.",
@@ -962,7 +962,7 @@
     },
     "select": {
       "mode": {
-        "name": "Mode",
+        "name": "Режим",
         "state": {
           "auto": "Автоматично",
           "away": "Відсутність",
@@ -1290,11 +1290,11 @@
         },
         "profiles": {
           "name": "Профілі",
-          "description": "Profiles as an object: profile name -> list of time and preset (used by the card)."
+          "description": "Профілі у вигляді об’єкта: назва профілю → список часу та пресету (використовується карткою)."
         },
         "profile_days": {
           "name": "Дні профілів",
-          "description": "Days and on / off of each profile: profile name -> days (all, workday, weekend, or a list of mon … sun) and enabled (true / false). Used by the card. Profiles that are on cannot overlap."
+          "description": "Дні дії та стан кожного профілю: назва профілю → дні (all, workday, weekend або список mon … sun) і enabled (true / false). Використовується карткою. Увімкнені профілі не можуть перетинатися."
         }
       }
     },
@@ -1312,7 +1312,7 @@
         },
         "cancel": {
           "name": "Скасувати",
-          "description": "Back to the schedule as it is."
+          "description": "Повернутися до поточного розкладу."
         }
       }
     }
@@ -1357,8 +1357,8 @@
   },
   "issues": {
     "scenario_problem": {
-      "title": "Scenario {scenario} cannot be fully applied",
-      "description": "In the house {house}, the scenario **{scenario}** has rooms that are skipped when it is chosen: {details}.\n\nReconfigure the scenario (Settings → Devices & services → Smart Heating Control) or delete it. This message goes away by itself once it is fixed."
+      "title": "Не вдалося повністю застосувати сценарій {scenario}",
+      "description": "У будинку {house} сценарій **{scenario}** містить кімнати, які пропускаються під час його вибору: {details}.\n\nПереналаштуйте сценарій (Налаштування → Пристрої та служби → Smart Heating Control) або видаліть його. Це повідомлення зникне автоматично після виправлення."
     }
   }
 }

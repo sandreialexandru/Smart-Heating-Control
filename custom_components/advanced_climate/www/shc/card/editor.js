@@ -270,5 +270,24 @@ export const EDITOR_LABELS = {
   },
 };
 
+// Ukrainian
+EDITOR_PERIODS.uk = { day: "День", week: "Тиждень", month: "Місяць" };
+EDITOR_LABELS.uk = {
+  title: "Заголовок",
+  rooms: "Кімнати (датчики рішень; порожньо — усі)",
+  show_title: "Показувати заголовок",
+  show_house: "Будинок: присутність, режим, пауза, гості, відпустка",
+  show_rooms: "Кімнати",
+  show_timeline: "Графік: останні 24 години та наступні 12",
+  show_quick_override: "Тимчасова зміна",
+  show_target_buttons: "+ / − біля регулятора",
+  show_levels: "Температурні рівні",
+  show_details: "Докладніше",
+  show_schedule_editor: "Редактор розкладу",
+  collapsed: "Згортати кімнати на початку",
+  compact: "Компактний вигляд: одна плитка на кімнату, натисніть, щоб відкрити",
+  runtime_period: "Період відображення часу опалення (натисніть значення на картці, щоб змінити)",
+};
+
 EDITOR_LABELS[BRITISH] = britishTexts(EDITOR_LABELS.en);
 EDITOR_PERIODS[BRITISH] = EDITOR_PERIODS.en;

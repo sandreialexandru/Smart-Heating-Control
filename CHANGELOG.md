@@ -9,6 +9,8 @@ GitHub releases.
 
 ### New
 
+- 🇵🇱 **Polish language support** for the integration, card, panel, visual card
+  editor, notifications and scenarios, by mjasek.
 - 💶 **Price thresholds from an entity**: *High price from* and *Low price up
   to* can each come from an entity (a template sensor, an `input_number`)
   instead of a fixed price, followed when it changes, so the thresholds can

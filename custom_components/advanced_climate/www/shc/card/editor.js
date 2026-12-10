@@ -56,6 +56,7 @@ export const EDITOR_PERIODS = {
   ru: {"day": "День", "week": "Неделя", "month": "Месяц"},
   hu: {"day": "Nap", "week": "Hét", "month": "Hónap"},
   cs: {"day": "Den", "week": "Týden", "month": "Měsíc"},
+  pl: {"day": "Dzień", "week": "Tydzień", "month": "Miesiąc"},
 };
 
 export const EDITOR_LABELS = {
@@ -250,6 +251,22 @@ export const EDITOR_LABELS = {
     collapsed: "Místnosti na začátku sbalené",
     compact: "Kompaktně: jedna dlaždice na místnost, klepnutím otevřít",
     runtime_period: "Doba topení zobrazená za (změníte klepnutím na hodnotu v kartě)",
+  },
+  pl: {
+    title: "Tytuł",
+    rooms: "Pokoje (czujniki Decyzja; puste = wszystkie)",
+    show_title: "Pokaż tytuł",
+    show_house: "Dom: obecność, tryb, pauza, goście, wyjazd",
+    show_rooms: "Pokoje",
+    show_timeline: "Wykres: ostatnie 24 i kolejne 12 godzin",
+    show_quick_override: "Ustaw na pewien czas",
+    show_target_buttons: "+ / − przy tarczy",
+    show_levels: "Temperatury poziomów",
+    show_details: "Szczegóły",
+    show_schedule_editor: "Edytor harmonogramu",
+    collapsed: "Pokoje domyślnie zwinięte",
+    compact: "Kompaktowo: jeden kafelek na pokój, dotknięcie otwiera",
+    runtime_period: "Okres czasu grzania (dotknij wartości na karcie, aby zmienić)",
   },
 };
 

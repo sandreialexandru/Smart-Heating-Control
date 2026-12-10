@@ -70,7 +70,7 @@ cu ultimele 100 de decizii.
 **Se potrivește casei.** Generic Thermostat (se alege doar presetul;
 termostatul funcționează la fel ca înainte), TRV-uri cu calibrare după un
 senzor din cameră, alte termostate, relee. °C sau °F pe casă. În română,
-engleză, germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă, maghiară și cehă.
+engleză, germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă, maghiară, cehă și poloneză.
 
 ## Cardul
 
@@ -186,9 +186,9 @@ Fișierul se descarcă și se deschide într-un browser.
 
 ## Traduceri
 
-Integrarea și cardul: română, engleză (și engleza britanică, cu holiday în loc de vacation), germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă, maghiară și cehă. Documentația: română și engleză.
+Integrarea și cardul: română, engleză (și engleza britanică, cu holiday în loc de vacation), germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă, maghiară, cehă și poloneză. Documentația: română și engleză.
 
-Textele în germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă, maghiară și cehă sunt noi: dacă vorbești una dintre ele, ajută la verificarea lor în [acest issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
+Textele în germană, olandeză, franceză, italiană, spaniolă, suedeză, daneză, rusă, maghiară, cehă și poloneză sunt noi: dacă vorbești una dintre ele, ajută la verificarea lor în [acest issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
 
 ## Susținere
 

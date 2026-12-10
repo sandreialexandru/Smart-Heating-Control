@@ -382,7 +382,7 @@ moment on the server.
 ## Language
 
 The card is in English, Romanian, German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian,
-Hungarian and Czech,
+Hungarian, Czech and Polish,
 following the Home Assistant language (another language shows English). The
 decision reason and the adjustment names are translated (the *Decision* sensor
 has them as `reason_key` and `reason_params`; `reason` stays the English text).

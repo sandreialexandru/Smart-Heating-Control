@@ -117,7 +117,7 @@
   "options": {
     "step": {
       "init": {
-        "title": "Smart Heating Control options",
+        "title": "Налаштування Smart Heating Control",
         "menu_options": {
           "heating": "Опалення всього будинку",
           "presence": "Присутність",
@@ -671,10 +671,10 @@
             "other_heat": "Інші пристрої, що опалюють кімнату"
           },
           "data_description": {
-            "window_sensors": "Windows and doors of this room. Leave empty if there are none (the temperature drop detection below can help).",
+            "window_sensors": "Вікна та двері цієї кімнати. Залиште порожнім, якщо їх немає (можна скористатися виявленням за падінням температури нижче).",
             "linked_window_sensors": "Вікна інших кімнат, які також охолоджують цю кімнату, наприклад балконні двері вітальні для коридору.",
             "window_drop_detect": "Швидке падіння температури вважається відчиненим вікном протягом 15 хвилин. Корисно для кімнат без датчиків вікон.",
-            "other_heat": "Devices you use yourself to heat this room, e.g. a split A/C. While one heats (in heat mode; in auto only while it says it heats), the room does not heat from its own devices, as with a window open on frost protection, and nothing is learned meanwhile. SHC only reads them, it never switches them. Not a device of this room."
+            "other_heat": "Пристрої, якими ви самостійно опалюєте кімнату, наприклад спліт-кондиціонер. Поки такий пристрій нагріває кімнату (у режимі нагрівання; в автоматичному режимі — лише коли повідомляє про нагрівання), власні пристрої кімнати не вмикаються, як і при відчиненому вікні з режимом захисту від замерзання; навчання на цей час призупиняється. SHC лише зчитує їхній стан і ніколи не перемикає їх. Це не пристрої самої кімнати."
           }
         },
         "schedule": {
@@ -698,7 +698,7 @@
             "valve_exercise": "Розробка клапанів"
           },
           "data_description": {
-            "device_change": "With several thermostats in the room. Only that thermostat: a temperature or a preset set on a thermostat stays on it (the others keep the decision). The whole room: it is taken like a change from the card, sent to every thermostat of the room (each within its own limits and offset); a preset of a level sets that level. Off and a preset that is no level (boost) stay on that thermostat. With the whole room, turn off the thermostats' own features that change their target (window detection, boost) and use window sensors in the room instead.",
+            "device_change": "Для кімнат із кількома термостатами. «Лише цей термостат»: температура або пресет, установлені на одному термостаті, залишаються лише на ньому (інші продовжують виконувати власні команди). «Уся кімната»: зміна обробляється як команда з картки та надсилається всім термостатам кімнати (з урахуванням індивідуальних обмежень і зміщень); вибір пресету рівня встановлює цей рівень. Вимкнення та пресет, який не є рівнем (наприклад, Boost), залишаються лише на цьому термостаті. Для режиму «Уся кімната» вимкніть власні функції термостатів, які змінюють задану температуру (виявлення вікна, Boost), і натомість використовуйте датчики вікон кімнати.",
             "solar_offset": "Від’ємне значення (наприклад, −1) знижує задану температуру, поки світить сонце, для кімнат, які від нього нагріваються. Використовується сутність погоди будинку (параметр доступний лише за її наявності). 0 — вимкнено. Незалежно від цього, вплив сонця на нагрівання кімнати окремо враховується під час навчання оптимального запуску та вимкнення.",
             "valve_exercise": "Раз на тиждень повністю відкриває TRV на 5 хвилин, щоб запобігти утворенню накипу, у будь-якому режимі (також улітку). Пауза, ручна зміна або відчинене вікно переносять процедуру на пізніший час того самого дня. Запит на тепло не створюється."
           }
@@ -713,7 +713,7 @@
           }
         },
         "sensors_details": {
-          "title": "Sensors: details",
+          "title": "Датчики: докладно",
           "data": {
             "temperature_aggregation": "Кілька датчиків",
             "calibration_entities": "Сутності калібрування",
@@ -730,7 +730,7 @@
           }
         },
         "windows_details": {
-          "title": "Windows: delays and action",
+          "title": "Вікна: затримки та дія",
           "data": {
             "window_open_delay": "Затримка відкривання",
             "window_close_delay": "Затримка закривання",
@@ -794,7 +794,7 @@
           }
         },
         "control_boost": {
-          "title": "Heating by the room sensor",
+          "title": "Нагрівання за датчиком кімнати",
           "description": "Поки кімната запитує тепло, TRV отримують температуру нагрівання; в інший час — задану температуру. Запит на тепло визначається датчиком кімнати в межах від заданої температури мінус гістерезис до заданої температури плюс гістерезис.",
           "data": {
             "trv_boost_temperature": "Температура під час нагрівання",
@@ -804,7 +804,7 @@
           "data_description": {
             "trv_boost_temperature": "Надсилається TRV, поки кімната запитує тепло. Значення не може бути нижчим за задану температуру або вищим за максимальну температуру будинку чи TRV. Порожнє значення — максимальна температура будинку.",
             "hysteresis": "Кімната запитує тепло, коли температура нижча за задану на це значення, і припиняє запит, коли вища на це значення (за датчиком кімнати).",
-            "inertia_control": "Once the room learned how slowly its heating reacts, the heating ends a little early when the heat already given would take the room to the top of the hysteresis band by itself, and starts a little early when the room would fall to its bottom before the heat arrives. The band stays the limit. Off: only the hysteresis decides."
+            "inertia_control": "Після того як кімната навчиться реагувати на опалення із затримкою, нагрівання завершується трохи раніше, якщо вже поданого тепла достатньо для досягнення верхньої межі гістерезису. Воно також запускається трохи раніше, якщо до надходження тепла температура може опуститися до нижньої межі. Діапазон гістерезису залишається граничним. Якщо вимкнено — рішення визначає лише гістерезис."
           }
         }
       },
@@ -821,13 +821,13 @@
         "entity_is_source": "{entity} є джерелом тепла для {owner}. Його не можна одночасно використовувати як пристрій кімнати.",
         "entity_is_gt_heater": "{entity} — реле Generic Thermostat, який використовується в {owner}. Ним не можна додатково керувати тут.",
         "room_sensor_is_outdoor": "{entity} — датчик зовнішньої температури {owner}. Виберіть датчик, розташований у кімнаті.",
-        "humidity_sensor_is_outdoor": "{entity} is on the device of the outdoor sensor or of the weather entity of {owner}: it measures outdoors. Choose a humidity sensor in the room.",
-        "boost_sensor_required": "Heating by the room sensor needs a temperature sensor of the room.",
-        "boost_temperature_only": "Heating by the room sensor works only with the Temperature command.",
-        "invalid_level_name": "The level name “{name}” cannot be used in the schedule: use letters, digits, spaces, “_” or “-” (no “,” “:” “#”).",
-        "level_name_is_key": "The name “{name}” is the name of another level inside the schedule (home, sleep, eco, away, comfort, activity, frost): choose another one.",
-        "calibration_sensor_required": "TRV calibration writes the room temperature into the TRV, so it needs a temperature sensor of the room. Add one, or set the calibration to Off.",
-        "calibration_entities_required": "Pick the TRV number entities the calibration writes to (the offset or the external temperature input), or set the calibration to Off on the previous page.",
+        "humidity_sensor_is_outdoor": "{entity} належить пристрою зовнішнього датчика або сутності погоди {owner}: він вимірює показники надворі. Виберіть датчик вологості, розташований у кімнаті.",
+        "boost_sensor_required": "Для нагрівання за датчиком кімнати потрібен датчик температури цієї кімнати.",
+        "boost_temperature_only": "Нагрівання за датчиком кімнати працює лише з командою «Температура».",
+        "invalid_level_name": "Назву рівня «{name}» не можна використовувати в розкладі: дозволено літери, цифри, пробіли, «_» або «-» (не можна використовувати «,», «:», «#»).",
+        "level_name_is_key": "Назва «{name}» уже використовується для іншого рівня в розкладі (home, sleep, eco, away, comfort, activity, frost). Виберіть іншу назву.",
+        "calibration_sensor_required": "Калібрування TRV записує температуру кімнати в TRV, тому потрібен датчик температури кімнати. Додайте його або вимкніть калібрування.",
+        "calibration_entities_required": "Виберіть числові сутності TRV, у які калібрування записуватиме значення (зміщення або зовнішню температуру), або вимкніть калібрування на попередній сторінці.",
         "entity_is_circuit": "{entity} — реле контуру {owner}. Його не можна одночасно використовувати як пристрій кімнати або іншого контуру.",
         "other_heat_own_device": "Пристрій цієї кімнати не можна одночасно вказувати як її додаткове джерело тепла.",
         "room_users_own_device": "Термостат або реле кімнати не може визначати, хто користується цією кімнатою.",

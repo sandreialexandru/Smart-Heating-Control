@@ -1,0 +1,1364 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Smart Heating Control",
+        "description": "Create the house. Rooms are added afterwards with \"Add room\"; all other options are in the integration options.",
+        "data": {
+          "temperature_unit": "Temperature unit",
+          "name": "Name",
+          "persons": "People",
+          "nearby_zones": "Nearby zones",
+          "home_rule": "The house state is Home when"
+        },
+        "data_description": {
+          "temperature_unit": "Every temperature of this house is entered and shown in this unit. It can be changed later with Reconfigure; the values are converted.",
+          "name": "Shown on the devices and in the card.",
+          "persons": "People whose location decides home / nearby / far. Leave empty only if presence should not matter: the house state is then always 'home' and only the schedule decides.",
+          "nearby_zones": "Zones where the house state is 'nearby' (eco), e.g. your city. Outside home and every zone = 'far' (away). Leave empty if you only want home / far.",
+          "home_rule": "'At least one' suits most homes. 'Everybody' lowers the heating as soon as one person leaves."
+        }
+      },
+      "reconfigure": {
+        "title": "Temperature unit",
+        "description": "Every temperature of this house (settings, levels, card) is shown in this unit. The values are converted, nothing has to be entered again.",
+        "data": {
+          "temperature_unit": "Temperature unit"
+        },
+        "data_description": {
+          "temperature_unit": "Every temperature of this house is entered and shown in this unit. It can be changed later with Reconfigure; the values are converted."
+        }
+      },
+      "heating": {
+        "title": "Heating of the whole house",
+        "data": {
+          "source": "Heated by"
+        },
+        "description": "The one thermostat (or relay) that heats the whole home. It becomes the zone {zone} and works with every option of the house. If the rooms heat separately (TRVs on the radiators, heaters, air conditioners), choose \"Each room heats separately\" and add every room with \"Add room\".",
+        "data_description": {
+          "source": "What heats the whole house: a Generic Thermostat, another thermostat (Nest, Tado, Hive…) or a relay that starts the boiler. 'Each room heats separately' when no single device heats the whole home: TRVs or valves on the radiators, electric heaters, air conditioners, underfloor zones; every room is then added with its own device, and with TRVs the boiler relay (or the thermostat that starts the boiler) is picked as the heat source."
+        }
+      },
+      "heating_devices": {
+        "title": "Devices",
+        "data": {
+          "climates": "Thermostats",
+          "switches": "Switches (relays)",
+          "command_mode": "Command",
+          "trv_boost": "Heat by the room sensors"
+        },
+        "data_description": {
+          "climates": "The thermostat that controls the boiler, e.g. the Generic Thermostat entity (climate.climate).",
+          "switches": "Only when a relay heats the house directly, without a thermostat.",
+          "command_mode": "Only for thermostats other than Generic Thermostat. See the room settings for the difference.",
+          "trv_boost": "While the house asks for heat (by its temperature sensors, with the hysteresis), the thermostat or the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they keep heating until the house is warm; the rest of the time they get the target. Useful when the device measures in the wrong place (a thermostat in the hallway, a TRV next to the radiator). Needs a temperature sensor. Only with the Temperature command. Not the same as 'Start and stop the source by its temperature': that one is for a thermostat that only starts the boiler for rooms with their own TRVs (then choose 'Each room heats separately' and pick the thermostat as the heat source)."
+        }
+      },
+      "heating_on_off": {
+        "title": "On / off control",
+        "data": {
+          "temperature_sensors": "Temperature sensors",
+          "hysteresis": "Hysteresis",
+          "min_on_minutes": "Minimum on time",
+          "min_off_minutes": "Minimum off time",
+          "inertia_control": "Use the learned inertia"
+        },
+        "description": "The integration switches the heating on and off around the target.",
+        "data_description": {
+          "temperature_sensors": "Sensors in the room, used instead of the thermostat sensor (more accurate when the thermostat sits next to a heat source). Leave empty to use the thermostat sensor; needed for relays, which have no sensor.",
+          "hysteresis": "Heating starts below target minus this value and stops above target plus this value.",
+          "min_on_minutes": "Minimum time on. 0 for heaters that do not mind short cycles.",
+          "min_off_minutes": "Minimum time off between two starts.",
+          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the hysteresis band, and starts a little early when the room would fall to its bottom before the heat arrives. The band itself stays the limit. Most useful for slow heating (cast iron radiators, floor heating). Off: only the hysteresis decides."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Thermostat",
+        "data": {
+          "hysteresis": "Hysteresis"
+        },
+        "description": "The thermostat keeps the temperature; the integration only sends the level or the temperature.",
+        "data_description": {
+          "hysteresis": "This thermostat does not report when it heats (no hvac_action): it counts as heating from this far below its set temperature until this far above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the comfort of the optimal stop."
+        }
+      },
+      "heating_boost": {
+        "title": "Heating by the room sensors",
+        "description": "While the house asks for heat the thermostat (or the TRVs) get the temperature below, the rest of the time the target. The house asks for heat from target minus the hysteresis until target plus the hysteresis, measured by its sensors.",
+        "data": {
+          "temperature_sensors": "Temperature sensors",
+          "trv_boost_temperature": "Temperature while heating",
+          "hysteresis": "Hysteresis",
+          "inertia_control": "Use the learned inertia"
+        },
+        "data_description": {
+          "temperature_sensors": "Sensors in the rooms of the house: the heat demand is decided from them, not from the sensor of the thermostat or of the TRVs.",
+          "trv_boost_temperature": "Sent to the thermostat (or the TRVs) while the house asks for heat, never below the target and never above the maximum temperature of the house or of the device. Empty = the maximum temperature of the house.",
+          "hysteresis": "The house asks for heat below target minus this value and stops above target plus this value, measured by its sensors.",
+          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the hysteresis band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. The band stays the limit. Off: only the hysteresis decides."
+        }
+      }
+    },
+    "error": {
+      "no_devices": "Select at least one device.",
+      "sensor_required": "Relays need a temperature sensor of the room.",
+      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only.",
+      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room.",
+      "entity_is_gt_heater": "{entity} is the relay of a Generic Thermostat used by {owner}. It cannot also be controlled here.",
+      "room_sensor_is_outdoor": "{entity} is the outdoor sensor of {owner}. Choose a sensor in the room.",
+      "boost_sensor_required": "Heating by the room sensors needs a temperature sensor.",
+      "boost_temperature_only": "Heating by the room sensors works only with the Temperature command.",
+      "entity_is_circuit": "{entity} is a circuit relay of {owner}. It cannot also be a device of a room or another circuit."
+    },
+    "abort": {
+      "reconfigure_successful": "Saved."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Smart Heating Control options",
+        "menu_options": {
+          "heating": "Heating of the whole house",
+          "presence": "Присутність",
+          "calendar": "Workdays and calendar",
+          "weather": "Weather and season",
+          "energy": "Energy",
+          "boiler": "Heat source and heat demand",
+          "behavior": "Manual changes, vacation and limits",
+          "alerts": "Alerts",
+          "display": "Display in the panel and the card"
+        }
+      },
+      "presence": {
+        "title": "Присутність",
+        "data": {
+          "persons": "People",
+          "home_rule": "The house state is Home when",
+          "nearby_zones": "Nearby zones",
+          "nearby_geometric": "Use coordinates for nearby zones",
+          "departure_delay": "Departure delay",
+          "arrival_delay": "Arrival delay",
+          "presence_sensors": "Presence sensors",
+          "guest_expire_hours": "Guest mode turns off after",
+          "proximity_distance": "Proximity distance sensor",
+          "proximity_direction": "Proximity direction sensor",
+          "travel_time": "Travel time sensors"
+        },
+        "data_description": {
+          "persons": "People whose location decides home / nearby / far. Leave empty only if presence should not matter: the house state is then always 'home' and only the schedule decides.",
+          "home_rule": "'At least one' suits most homes. 'Everybody' lowers the heating as soon as one person leaves.",
+          "nearby_zones": "Zones where the house state is 'nearby' (eco), e.g. your city. Outside home and every zone = 'far' (away). Leave empty if you only want home / far.",
+          "nearby_geometric": "Uses the GPS coordinates: someone in a zone that lies inside a nearby zone (e.g. Office in the city) counts as nearby. Turn off if people have no GPS location.",
+          "departure_delay": "How long everybody must be gone before the heating is lowered. Avoids reacting to short trips (shop, walking the dog).",
+          "arrival_delay": "Usually 0: the heating returns as soon as someone is home. Raise it only if GPS sometimes reports 'home' by mistake.",
+          "presence_sensors": "Keep the house state 'home' while on (mmWave, motion, a switch for people without a phone). Leave empty if everybody has the companion app.",
+          "guest_expire_hours": "Guest mode keeps the house state 'home'; it turns off by itself after this many hours. 0 = only manually.",
+          "proximity_distance": "Distance sensor of the Proximity integration, for preheating on the way home (recommended, with the direction sensor). With several people, its nearest distance sensor. Leave empty without Proximity.",
+          "proximity_direction": "Direction sensor of Proximity (with several people, its nearest direction of travel). Only the direction tells that someone is coming home: it also applies to the travel time.",
+          "travel_time": "Travel time to home (Waze, Google Travel Time), one sensor per person: the shortest trip counts (not the one of a person who is home, about 0 minutes). It only tells how close someone is, not whether they are coming home: someone staying nearby keeps the house warm. Proximity is recommended instead, because it can tell the direction."
+        }
+      },
+      "calendar": {
+        "title": "Workdays and calendar",
+        "data": {
+          "workday_sensor": "Workday sensor",
+          "calendar": "Calendar",
+          "day_boundary": "Schedule day starts at"
+        },
+        "data_description": {
+          "workday_sensor": "Workday integration sensor, so holidays use the profile of weekend days. Without it Mon–Fri are workdays.",
+          "calendar": "Optional. An event titled with a profile name (e.g. home_office) or a level name (e.g. away) applies it while the event lasts. Leave empty if you do not plan days in a calendar.",
+          "day_boundary": "Leave 00:00. Change it only for night shifts, so a night belongs to the previous day."
+        }
+      },
+      "weather": {
+        "title": "Weather and season",
+        "data": {
+          "outdoor_sensor": "Outdoor temperature sensor",
+          "weather": "Weather entity",
+          "cutoff_enabled": "Turn heating off when it is warm outside",
+          "forecast_enabled": "Use the forecast",
+          "season_mode": "Опалювальний сезон",
+          "compensation_enabled": "Outdoor compensation",
+          "window_ignore_above": "Ignore windows above"
+        },
+        "data_description": {
+          "outdoor_sensor": "Outdoor temperature for the cutoff, season and compensation. If empty, the weather entity temperature is used.",
+          "weather": "Used for the forecast, for the solar gain and as outdoor temperature when there is no sensor.",
+          "cutoff_enabled": "Stops heating when the outdoor average reaches the cutoff temperature. Needs an outdoor sensor or a weather entity.",
+          "forecast_enabled": "Uses the mean forecast of the next Forecast hours, never a single hour. Heating off by the outdoor average: it may run again when that mean is at or below cutoff minus hysteresis. Heating running: it is turned off earlier when that mean reaches the cutoff, and stays off until the mean falls to cutoff minus hysteresis. Needs a weather entity with an hourly forecast and the cutoff turned on.",
+          "season_mode": "'Always' if you switch the season with the Summer mode. 'Between dates' or 'Automatic' to stop heating outside the season by itself. 'Automatic' needs an outdoor sensor or a weather entity.",
+          "compensation_enabled": "Raises the target a little when it is very cold outside (walls are colder). Needs an outdoor sensor or a weather entity. Leave off if the rooms keep the temperature well.",
+          "window_ignore_above": "Open windows do not lower the heating when it is this warm outside. Needs an outdoor sensor or a weather entity. Leave empty to always react."
+        }
+      },
+      "energy": {
+        "title": "Energy",
+        "data": {
+          "price_sensor": "Energy price sensor",
+          "pv_sensor": "PV surplus sensor"
+        },
+        "data_description": {
+          "price_sensor": "Energy price sensor (dynamic tariff). Leave empty with a fixed price.",
+          "pv_sensor": "Power exported to the grid (W). Only useful with electric heating or a heat pump."
+        }
+      },
+      "boiler": {
+        "title": "Heat source and heat demand",
+        "data": {
+          "boiler_entity": "Джерело тепла",
+          "secondary_source": "Secondary heat source"
+        },
+        "data_description": {
+          "boiler_entity": "The boiler (or the relay that starts the heat source) when the rooms cannot start it themselves (TRVs, zone valves). The integration starts it when rooms ask for heat, and the learning and the heating time count only while it runs. Never the relay a Generic Thermostat already uses. With TRVs and a boiler started by a thermostat that is not in Home Assistant, the learning is not reliable: optimal start and stop are not recommended. Empty: no heat source; the next step can still take circuit relays (zone valves wired to the boiler).",
+          "secondary_source": "Optional, only with a heat source above: a second one (e.g. a heat pump next to the boiler) that heats the same rooms and circuits. Only one of them runs: while the secondary one is in use, the first one stays off. You choose which one in the card or with the Heat source select of the house (by hand, by an automation, or Automatic by a criterion, in the next step). If the chosen one is unavailable, the other one heats. Empty (default): one heat source."
+        },
+        "description": "Only for houses where the rooms cannot start the heat source themselves (TRVs or zone valves): the integration then starts it when rooms ask for heat, and a room heats (for the learning and the heating time) only while it runs.\n\n⚠️ With TRVs on every radiator, the installation must let the water through (an automatic bypass, a boiler with an internal bypass or one radiator without a TRV): the TRVs close at their target, and the heat source may run until its minimum on time ends."
+      },
+      "behavior": {
+        "title": "Manual changes, vacation and limits",
+        "data": {
+          "override_mode": "Manual changes are kept",
+          "override_scope": "Manual change applies to",
+          "vacation_preheat_hours": "Preheat before the end of a vacation",
+          "auto_vacation_hours": "Automatic vacation after everyone is far for",
+          "frost_temp": "Захист від замерзання",
+          "max_temp": "Максимальна температура",
+          "reevaluation_minutes": "Periodic check every"
+        },
+        "data_description": {
+          "override_mode": "One rule for every manual change. 'Fixed duration' keeps it for the hours below. 'Until next reevaluation' ends when the schedule, presence, a window or the mode changes; the periodic check does not end it.",
+          "override_scope": "'Only that room' suits most homes. 'Whole house' copies a manual change to every room; use it only when every room has its own valves.",
+          "vacation_preheat_hours": "The schedule returns this many hours before the vacation ends, so the house is warm when you arrive.",
+          "auto_vacation_hours": "Turns on the vacation by itself after everybody has been far this long. 0 = only manually.",
+          "frost_temp": "Used with an open window or the Off mode. Rooms with Generic Thermostat use its minimum temperature instead.",
+          "max_temp": "No level, adjustment or manual change from the integration goes above this.",
+          "reevaluation_minutes": "Safety check that resends the decision if a device lost it. Changes are applied immediately anyway; 5–15 minutes is fine."
+        }
+      },
+      "alerts": {
+        "title": "Alerts",
+        "data": {
+          "notify_critical": "Important alerts to",
+          "notify_warning": "Warnings to",
+          "notify_info": "Information to",
+          "notify_resolved": "Tell when an alert ends",
+          "quiet_start": "Quiet hours from",
+          "quiet_end": "Quiet hours until",
+          "pause_remind_hours": "Remind when the pause lasts longer than",
+          "alert_window_minutes": "Alert when a window is open longer than",
+          "alert_unavailable_minutes": "Alert when a device is unavailable longer than",
+          "alert_silent_hours": "Alert when a temperature sensor sends nothing for",
+          "alert_no_effect_hours": "Alert when heating has no effect for",
+          "battery_threshold": "Low battery below",
+          "verify_commands": "Verify commands",
+          "room_diff_alert": "Alert when a room stays colder than"
+        },
+        "data_description": {
+          "notify_critical": "No heating: the heat source or a thermostat unavailable. Sent at once, also in the quiet hours. Choose phones (notify.mobile_app_...) or other notify services. For email write the addresses after the service, e.g. notify.me_gmail_com: ana@example.com, ion@example.com (Google Mail needs them). Leave empty for notifications in Home Assistant.",
+          "notify_warning": "Something to look at: an open window, a low battery, a failed sensor, frost protection in a room, a pause left on, a room colder than the others, a setting that does not work. Email: the addresses after the service, as above. Leave empty for notifications in Home Assistant.",
+          "notify_info": "What the house did by itself: the heating season started or ended, a planned vacation started, the house warms up for your return, the automatic vacation started or ended, guest mode ended by itself. Leave empty to not be told.",
+          "notify_resolved": "A message when a device works again, a window is closed or a battery was replaced (only for alerts sent to the recipients above). On a phone it replaces the alert.",
+          "quiet_start": "From this time only the important alerts are sent; the others wait until the quiet hours end and are sent only if they still apply. Leave both empty for no quiet hours.",
+          "quiet_end": "End of the quiet hours (may be the next morning).",
+          "pause_remind_hours": "A warning when the heating stays paused this long, then once a day (a pause left on means a cold house). 0 = never.",
+          "alert_window_minutes": "Alert when a window stays open this long while heating is needed.",
+          "alert_unavailable_minutes": "Alert when a thermostat or sensor is unavailable this long.",
+          "alert_silent_hours": "Alert when a room temperature sensor stays available but has sent no value (not even the same one) for this long: a flat battery or a lost signal often keeps the last value. A silent sensor of the room is left out until it reports again, like an unavailable one (the other sensors are used, else the thermostat, else eco). 0 = off. Raise it for sensors that report only when the temperature changes, and for a template or group sensor (an average), which writes a value only when one of its sensors changes.",
+          "alert_no_effect_hours": "Alert when a room heats this long, clearly below its target, and its temperature rises much less than its learned model expects: a stuck valve, a heat source that does not start, a window open without a sensor. Only once the room has learned its model (a slow floor heating could not be told from a stuck one before). 0 = off.",
+          "battery_threshold": "Alert when the battery of a room device (TRV, sensor) drops below this.",
+          "verify_commands": "After 2 minutes checks that the device accepted the command, retries once, then alerts. Turn off only if a device reports its state slowly.",
+          "room_diff_alert": "Alert when one room stays this much below its target while others are warm (stuck valve, open window). 0 = off; useful only with several rooms."
+        }
+      },
+      "heating": {
+        "title": "Heating of the whole house",
+        "data": {
+          "source": "Heated by"
+        },
+        "description": "The one thermostat (or relay) that heats the whole home. It becomes the zone {zone} and works with every option of the house. If the rooms heat separately (TRVs on the radiators, heaters, air conditioners), choose \"Each room heats separately\" and add every room with \"Add room\".",
+        "data_description": {
+          "source": "What heats the whole house: a Generic Thermostat, another thermostat (Nest, Tado, Hive…) or a relay that starts the boiler. 'Each room heats separately' when no single device heats the whole home: TRVs or valves on the radiators, electric heaters, air conditioners, underfloor zones; every room is then added with its own device, and with TRVs the boiler relay (or the thermostat that starts the boiler) is picked as the heat source."
+        }
+      },
+      "heating_devices": {
+        "title": "Devices",
+        "data": {
+          "climates": "Thermostats",
+          "switches": "Switches (relays)",
+          "command_mode": "Command",
+          "trv_boost": "Heat by the room sensors"
+        },
+        "data_description": {
+          "climates": "The thermostat that controls the boiler, e.g. the Generic Thermostat entity (climate.climate).",
+          "switches": "Only when a relay heats the house directly, without a thermostat.",
+          "command_mode": "Only for thermostats other than Generic Thermostat. See the room settings for the difference.",
+          "trv_boost": "While the house asks for heat (by its temperature sensors, with the hysteresis), the thermostat or the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they keep heating until the house is warm; the rest of the time they get the target. Useful when the device measures in the wrong place (a thermostat in the hallway, a TRV next to the radiator). Needs a temperature sensor. Only with the Temperature command. Not the same as 'Start and stop the source by its temperature': that one is for a thermostat that only starts the boiler for rooms with their own TRVs (then choose 'Each room heats separately' and pick the thermostat as the heat source)."
+        }
+      },
+      "heating_on_off": {
+        "title": "On / off control",
+        "data": {
+          "temperature_sensors": "Temperature sensors",
+          "hysteresis": "Hysteresis",
+          "min_on_minutes": "Minimum on time",
+          "min_off_minutes": "Minimum off time",
+          "inertia_control": "Use the learned inertia"
+        },
+        "description": "The integration switches the heating on and off around the target.",
+        "data_description": {
+          "temperature_sensors": "Sensors in the room, used instead of the thermostat sensor (more accurate when the thermostat sits next to a heat source). Leave empty to use the thermostat sensor; needed for relays, which have no sensor.",
+          "hysteresis": "Heating starts below target minus this value and stops above target plus this value.",
+          "min_on_minutes": "Minimum time on. 0 for heaters that do not mind short cycles.",
+          "min_off_minutes": "Minimum time off between two starts.",
+          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the hysteresis band, and starts a little early when the room would fall to its bottom before the heat arrives. The band itself stays the limit. Most useful for slow heating (cast iron radiators, floor heating). Off: only the hysteresis decides."
+        }
+      },
+      "heating_thermostat": {
+        "title": "Thermostat",
+        "data": {
+          "hysteresis": "Hysteresis"
+        },
+        "description": "The thermostat keeps the temperature; the integration only sends the level or the temperature.",
+        "data_description": {
+          "hysteresis": "This thermostat does not report when it heats (no hvac_action): it counts as heating from this far below its set temperature until this far above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the comfort of the optimal stop."
+        }
+      },
+      "presence_details": {
+        "title": "Preheating on the way home",
+        "data": {
+          "arrival_distance": "Preheat below distance",
+          "arrival_minutes": "Preheat below travel time"
+        },
+        "data_description": {
+          "arrival_distance": "Preheating starts when someone is closer than this (with the distance sensor).",
+          "arrival_minutes": "Preheating starts when someone is closer than this many minutes (with the travel time sensor)."
+        }
+      },
+      "weather_details": {
+        "title": "Weather and season values",
+        "data": {
+          "cutoff_temp": "Outdoor cutoff temperature",
+          "cutoff_hysteresis": "Cutoff hysteresis",
+          "cutoff_avg_hours": "Average over",
+          "forecast_hours": "Forecast hours",
+          "season_start": "Season start (MM-DD)",
+          "season_end": "Season end (MM-DD)",
+          "season_days": "Automatic season: consecutive days",
+          "season_temp": "Automatic season threshold",
+          "compensation_below": "Compensate below",
+          "compensation_offset": "Compensation"
+        },
+        "data_description": {
+          "cutoff_temp": "Heating stops at or above this average outdoor temperature.",
+          "cutoff_hysteresis": "Heating starts again only at or below cutoff minus this value, so it does not flip around the cutoff. The forecast mean uses the same limit.",
+          "cutoff_avg_hours": "The cutoff uses the average of the last hours, so a sunny afternoon does not stop the heating.",
+          "forecast_hours": "Hours of forecast in the mean (each value for its hour, the measured value until the next forecast hour). More hours turn the heating off earlier before a warm period.",
+          "season_start": "First day of the season: month and day, e.g. 10-15.",
+          "season_end": "Last day of the season: month and day, e.g. 04-15.",
+          "season_days": "Days in a row below (or above) the threshold before the season starts (or ends).",
+          "season_temp": "Daily average outdoor temperature that starts or ends the season.",
+          "compensation_below": "Outdoor temperature below which the compensation is added.",
+          "compensation_offset": "Degrees added to the target (e.g. 0.5)."
+        }
+      },
+      "energy_details": {
+        "title": "Energy thresholds",
+        "data": {
+          "price_high": "High price from",
+          "price_high_entity": "High price from (entity)",
+          "price_high_offset": "Adjustment at high price",
+          "price_low": "Low price up to",
+          "price_low_entity": "Low price up to (entity)",
+          "price_low_offset": "Adjustment at low price",
+          "pv_threshold": "Surplus from",
+          "pv_offset": "Adjustment with surplus"
+        },
+        "data_description": {
+          "price_high": "At or above this price the high-price adjustment is applied.",
+          "price_high_entity": "Optional: an entity (a template sensor, an input_number) whose value is the high price, used instead of the fixed one and followed when it changes. While it has no value, no price adjustment.",
+          "price_high_offset": "Usually negative, e.g. -1° while energy is expensive.",
+          "price_low": "At or below this price the low-price adjustment is applied.",
+          "price_low_entity": "Optional: an entity (a template sensor, an input_number) whose value is the low price, used instead of the fixed one and followed when it changes. While it has no value, no price adjustment.",
+          "price_low_offset": "Usually positive, e.g. +1° while energy is cheap (electric heating, heat pump).",
+          "pv_threshold": "Surplus from which the adjustment is applied.",
+          "pv_offset": "Degrees added while there is surplus (e.g. +1)."
+        }
+      },
+      "boiler_details": {
+        "title": "Джерело тепла",
+        "data": {
+          "boiler_min_rooms": "Rooms needed to start the heat source",
+          "boiler_min_on": "Heat source minimum on time",
+          "boiler_min_off": "Heat source minimum off time",
+          "keep_last_open": "Keep the last TRV open",
+          "circuits": "Circuit relays",
+          "boiler_boost": "Start and stop the source by its temperature",
+          "boiler_idle_temp": "Heat source idle temperature",
+          "source_criterion": "Automatic choice of the source"
+        },
+        "data_description": {
+          "boiler_min_rooms": "How many rooms must ask for heat to start it. 1 = any room. Secondary rooms (Can start the house heat source off) do not count.",
+          "boiler_min_on": "Minimum run time, against short cycles. 0 (default) = the heat source stops as soon as no room asks for heat. A longer time needs a bypass or a radiator without a TRV.",
+          "boiler_min_off": "Minimum pause between starts.",
+          "keep_last_open": "When no room asks for heat any more, the TRVs of the last room that asked stay open (they get the maximum temperature of the room, or are left on), so the heat left in the heat source and the pipes has a way through, as with a bypass, and the valve does not move again during the night. Until another room asks for heat, a stronger rule takes the room (window, manual change, pause, mode, warm outside) or the room itself needs heat. The room asks for no heat meanwhile, but it may get warmer than its target, and its learning skips that time. Off by default.",
+          "circuits": "Only with several heating circuits on the boiler (e.g. floor heating and radiators), each with its own pump or zone valve relay. A room on the heat source then picks its circuit (in its settings): when it asks for heat its circuit relay is turned on first, then the boiler; when no room needs it, the boiler stops first, then the circuit relay. The boiler is not started for a room whose circuit is off. Empty (default): no circuits, nothing changes.",
+          "boiler_boost": "A thermostat as the heat source (e.g. Hive, Nest, Tado, a Generic Thermostat) starts the boiler only by its own target and sensor. On (default): it stays in its heat mode; to start it gets the maximum temperature of the house, to stop it the idle temperature (by default the frost protection temperature of the house) (it then still protects against frost if Home Assistant stops). Its own target set by hand is taken back. Off: only its mode is switched (heat / off). A thermostat without a target temperature is always switched by its mode. Not the same as 'Heat by the room sensors' of the whole-house zone: that one is for a thermostat that heats the whole home itself.",
+          "boiler_idle_temp": "Only with 'Start and stop the source by its temperature': what the thermostat gets while no room asks for heat. Empty (default): the frost protection temperature of the house, so the boiler stays off. A higher value (e.g. 17.5 °C) lets the thermostat keep its own area, by its own sensor, at that temperature: useful when it also heats radiators without TRVs. It must be below the maximum temperature of the house.",
+          "source_criterion": "What chooses the secondary source in Automatic: PV surplus (the PV sensor is above its threshold, in Energy), Cold outside (below a temperature, in the next step), Cheap power (the price is at or below its low limit, in Energy), Your own entity (an on / off entity you choose: on = the secondary source). Only what the house has set up is listed. None (default): no Automatic, the source is chosen by hand or by an automation. With PV surplus, use the production of the panels or a surplus that includes the heat pump: an export sensor drops as soon as the heat pump starts, and the sources would switch back and forth."
+        }
+      },
+      "boiler_circuits": {
+        "title": "Heating circuits",
+        "data": {
+          "circuits": "Circuit relays"
+        },
+        "data_description": {
+          "circuits": "The relays of the zone valves (or pumps) of the heating circuits, e.g. one per floor. A room then picks its circuit (in its settings): its relay is turned on while a room of it asks for heat, and off as soon as none does. Empty (default): no circuits."
+        },
+        "description": "Without a heat source: for zone valves wired to the boiler, which start it themselves when they open (e.g. one valve per floor). The integration opens the valve of a circuit while one of its rooms asks for heat and closes it when none does; the boiler follows the valves."
+      },
+      "behavior_details": {
+        "title": "Manual changes",
+        "data": {
+          "override_hours": "Фіксована тривалість"
+        },
+        "data_description": {
+          "override_hours": "How long a manual change is kept."
+        }
+      },
+      "heating_boost": {
+        "title": "Heating by the room sensors",
+        "description": "While the house asks for heat the thermostat (or the TRVs) get the temperature below, the rest of the time the target. The house asks for heat from target minus the hysteresis until target plus the hysteresis, measured by its sensors.",
+        "data": {
+          "temperature_sensors": "Temperature sensors",
+          "trv_boost_temperature": "Temperature while heating",
+          "hysteresis": "Hysteresis",
+          "inertia_control": "Use the learned inertia"
+        },
+        "data_description": {
+          "temperature_sensors": "Sensors in the rooms of the house: the heat demand is decided from them, not from the sensor of the thermostat or of the TRVs.",
+          "trv_boost_temperature": "Sent to the thermostat (or the TRVs) while the house asks for heat, never below the target and never above the maximum temperature of the house or of the device. Empty = the maximum temperature of the house.",
+          "hysteresis": "The house asks for heat below target minus this value and stops above target plus this value, measured by its sensors.",
+          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the hysteresis band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. The band stays the limit. Off: only the hysteresis decides."
+        }
+      },
+      "boiler_source": {
+        "title": "Automatic choice of the source",
+        "description": "The source changes only once the criterion has stayed changed for the switching time.",
+        "data": {
+          "source_criterion_entity": "Criterion entity",
+          "source_cold_below": "Secondary source below",
+          "source_switch_minutes": "Switching time"
+        },
+        "data_description": {
+          "source_criterion_entity": "On: the secondary source heats; off: the primary one. For example a template binary sensor or an input boolean.",
+          "source_cold_below": "Outdoor temperature below which the secondary source heats (e.g. the boiler, when the heat pump is the primary source and no longer copes).",
+          "source_switch_minutes": "How long the criterion must stay changed before the source changes (default 15 min), so a cloud or a short price change does not switch the sources back and forth. 0 = at once. A source chosen by hand changes at once."
+        }
+      },
+      "display": {
+        "title": "Display in the panel and the card",
+        "data": {
+          "shown_modes": "Mode buttons shown",
+          "show_people": "People",
+          "show_house_values": "Values of the house",
+          "shown_buttons": "Buttons shown"
+        },
+        "data_description": {
+          "shown_modes": "Auto is always shown, and so is the active mode even when it is unticked. The mode entity keeps every mode, for automations.",
+          "show_people": "The pictures of the people next to the presence.",
+          "show_house_values": "Outdoor, season, heat demand and heating time.",
+          "shown_buttons": "A button that is on (pause, guests, a vacation set) is shown even when it is unticked, so it can be seen and stopped."
+        }
+      }
+    },
+    "error": {
+      "invalid_month_day": "Use the MM-DD format, e.g. 10-15.",
+      "no_devices": "Select at least one device.",
+      "sensor_required": "Relays need a temperature sensor of the room.",
+      "outdoor_required": "Needs an outdoor temperature sensor or a weather entity (above).",
+      "weather_required": "The forecast needs a weather entity (above).",
+      "cutoff_required": "The forecast works with the cutoff: turn on Turn heating off when it is warm outside.",
+      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only.",
+      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room.",
+      "entity_is_gt_heater": "{entity} is the relay of a Generic Thermostat used by {owner}. It cannot also be controlled here.",
+      "outdoor_is_room_sensor": "{entity} is a temperature sensor of {owner}. The outdoor sensor must be a different sensor.",
+      "room_sensor_is_outdoor": "{entity} is the outdoor sensor of {owner}. Choose a sensor in the room.",
+      "boost_sensor_required": "Heating by the room sensors needs a temperature sensor.",
+      "boost_temperature_only": "Heating by the room sensors works only with the Temperature command.",
+      "invalid_recipient": "“{recipient}” cannot be used: write a notify service (notify.name), optionally followed by email addresses, e.g. notify.me_gmail_com: ana@example.com, ion@example.com.",
+      "idle_not_below_max": "The idle temperature must be below the maximum temperature of the house.",
+      "entity_is_circuit": "{entity} is a circuit relay of {owner}. It cannot also be a device of a room or another circuit.",
+      "circuit_is_source": "The heat source cannot also be a circuit relay.",
+      "secondary_without_primary": "The secondary source needs a heat source.",
+      "secondary_is_primary": "The secondary source must be another device than the heat source.",
+      "criterion_is_source": "The criterion cannot be one of the heat sources."
+    }
+  },
+  "config_subentries": {
+    "room": {
+      "entry_type": "Кімната",
+      "initiate_flow": {
+        "user": "Add room",
+        "reconfigure": "Reconfigure room"
+      },
+      "step": {
+        "basics": {
+          "title": "Кімната",
+          "data": {
+            "name": "Name",
+            "area": "Area",
+            "source": "Heated by"
+          },
+          "data_description": {
+            "name": "Shown on the devices and in the card.",
+            "area": "Optional; links the room to a Home Assistant area.",
+            "source": "Generic Thermostat: it keeps its own presets and temperatures, the integration only picks them. Other thermostats / TRVs: set the command in the next step. Relay: the integration switches it on and off itself."
+          }
+        },
+        "devices": {
+          "title": "Devices",
+          "data": {
+            "climates": "Thermostats",
+            "switches": "Switches (relays)",
+            "command_mode": "Command",
+            "trv_boost": "Heat by the room sensor",
+            "use_house_source": "Heats from the heat source of the house"
+          },
+          "data_description": {
+            "climates": "The thermostats of this room. Several thermostats in one room all get the same command.",
+            "switches": "The relays that heat this room. Empty, with Heats from the heat source of the house on: plain radiators without valves, which heat whenever the boiler runs; the room starts the boiler by its temperature sensor.",
+            "command_mode": "Temperature: the integration sends the temperature of each level (most TRVs); a TRV in auto (its own schedule) is put in heat. Preset: each level uses a preset of the thermostat, with the thermostat's temperature. On / off: the thermostat is only switched on and off, the integration keeps the temperature.",
+            "trv_boost": "While the room asks for heat, the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they stay open until the room is warm; the rest of the time they get the target. The heat demand then comes from the room sensor, with the hysteresis. Needs a temperature sensor in the room. Only with the Temperature command.",
+            "use_house_source": "On: the room's heat comes from the heat source of the house (radiators on the boiler): it starts the boiler when it asks for heat (unless it is made a secondary room on the next step), and it heats only while the boiler runs. Off: the room has its own heat (electric heater, heat pump, air conditioner): it does not start the boiler, and it heats while its own device runs."
+          }
+        },
+        "house_source": {
+          "title": "Heat source of the house",
+          "data": {
+            "starts_house_source": "Can start the house heat source",
+            "circuit": "Circuit",
+            "top_up": "Top up while the boiler runs"
+          },
+          "data_description": {
+            "starts_house_source": "On (default): when this room asks for heat it starts the heat source of the house (the boiler), like every room. Off: a secondary room. It never starts the boiler for itself; its TRVs, valves or relays still open when it is below its target, so it takes heat only while the boiler runs for another room. Good for rooms that should not be cold but do not need to be warm at a set time: enclosed balconies, a guest room, a hall, a storage room. On a mild day the boiler may run little, so the room may stay below its target for hours. Frost protection still starts the boiler for it, for safety. It does not count for Rooms needed to start the heat source.",
+            "circuit": "The heating circuit of this room (its pump or zone valve relay), among those of the house. Its relay is turned on before the boiler when the room asks for heat, and off after the boiler stops when no room of it needs it. Empty: the room has no circuit.",
+            "top_up": "Off (default). On: while the boiler runs for other rooms and this room is a little below its target (within its hysteresis, 0.3 °C by default, so it does not ask for heat yet), its TRVs or relay open and it heats up to its target. It would ask soon and start the boiler again: this way the boiler starts less often. It never starts the boiler nor keeps it running, does not count for Rooms needed and, with a circuit, heats only while that circuit is already open. Not during a manual change, with a window open, in pause or during the optimal stop. For a secondary room, which does not start the boiler, it catches the heat while the boiler runs for other rooms, so it does not stay below its target until the next start."
+          }
+        },
+        "room_circuit": {
+          "title": "Heating circuit",
+          "data": {
+            "circuit": "Circuit"
+          },
+          "data_description": {
+            "circuit": "The heating circuit of this room (its zone valve or pump relay), among those of the house. Its relay is turned on while the room asks for heat and off when no room of it does. Empty: the room has no circuit."
+          }
+        },
+        "control_on_off": {
+          "title": "On / off control",
+          "description": "The integration switches the heating on and off around the target.",
+          "data": {
+            "hysteresis": "Hysteresis",
+            "min_on_minutes": "Minimum on time",
+            "min_off_minutes": "Minimum off time",
+            "inertia_control": "Use the learned inertia"
+          },
+          "data_description": {
+            "hysteresis": "Heating starts below target minus this value and stops above target plus this value.",
+            "min_on_minutes": "Minimum time on. 0 for heaters that do not mind short cycles.",
+            "min_off_minutes": "Minimum time off between two starts.",
+            "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the hysteresis band, and starts a little early when the room would fall to its bottom before the heat arrives. The band itself stays the limit. Most useful for slow heating (cast iron radiators, floor heating). Off: only the hysteresis decides."
+          }
+        },
+        "control_thermostat": {
+          "title": "Thermostat",
+          "description": "The thermostat keeps the temperature; the integration only sends the level or the temperature.",
+          "data": {
+            "hysteresis": "Hysteresis"
+          },
+          "data_description": {
+            "hysteresis": "This thermostat does not report when it heats (no hvac_action): it counts as heating from this far below its set temperature until this far above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the comfort of the optimal stop."
+          }
+        },
+        "levels": {
+          "title": "Levels",
+          "data": {
+            "nearby_mode": "When nobody is home but someone is nearby",
+            "nearby_not_above_schedule": "Not above the schedule",
+            "name_home": "Name of the 'home' level",
+            "name_sleep": "Name of the 'sleep' level",
+            "name_eco": "Name of the 'eco' level",
+            "name_away": "Name of the 'away' level",
+            "name_comfort": "Name of the 'comfort' level",
+            "name_activity": "Name of the 'activity' level",
+            "device_home": "Thermostat preset for 'home'",
+            "device_sleep": "Thermostat preset for 'sleep'",
+            "device_eco": "Thermostat preset for 'eco'",
+            "device_away": "Thermostat preset for 'away'",
+            "device_comfort": "Thermostat preset for 'comfort'",
+            "device_activity": "Thermostat preset for 'activity'",
+            "temp_home": "Temperature of 'home'",
+            "temp_sleep": "Temperature of 'sleep'",
+            "temp_eco": "Temperature of 'eco'",
+            "temp_away": "Temperature of 'away'",
+            "temp_comfort": "Temperature of 'comfort'",
+            "temp_activity": "Temperature of 'activity'"
+          },
+          "description": "The levels have fixed roles: home, sleep, eco (nearby), away (far / vacation), comfort and activity.",
+          "data_description": {
+            "nearby_mode": "Eco preset: uses the eco level. Fixed temperature: the temperature is chosen on the next page (with Generic Thermostat the preset becomes none).",
+            "nearby_not_above_schedule": "Checked: when the schedule is lower than the nearby level or temperature, the lower one applies (being in town at night does not heat more than being home). Unchecked: the nearby level or temperature applies.",
+            "name_home": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
+            "name_sleep": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
+            "name_eco": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
+            "name_away": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
+            "name_comfort": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
+            "name_activity": "How this level is called in the schedule and in the card. Leave the default name if you do not need another one.",
+            "device_home": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
+            "device_sleep": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
+            "device_eco": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
+            "device_away": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
+            "device_comfort": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
+            "device_activity": "Preset of the thermostat used for this level (presets found: {presets}); the thermostat keeps its temperature. Leave empty if the thermostat has no such preset: the temperature of the level below is sent instead (it is also shown when the thermostat does not report the preset temperature).",
+            "temp_home": "Temperature of this level. Can be changed later from the card.",
+            "temp_sleep": "Temperature of this level. Can be changed later from the card.",
+            "temp_eco": "Temperature of this level. Can be changed later from the card.",
+            "temp_away": "Temperature of this level. Can be changed later from the card.",
+            "temp_comfort": "Temperature of this level. Can be changed later from the card.",
+            "temp_activity": "Temperature of this level. Can be changed later from the card."
+          }
+        },
+        "sensors": {
+          "title": "Sensors",
+          "data": {
+            "temperature_sensors": "Temperature sensors",
+            "calibration_mode": "TRV calibration",
+            "occupancy_sensors": "Occupancy sensors",
+            "humidity_sensor": "Humidity sensor",
+            "room_users": "Used by"
+          },
+          "data_description": {
+            "temperature_sensors": "Sensors in the room, used instead of the thermostat sensor (more accurate when the thermostat sits next to a heat source). Leave empty to use the thermostat sensor; needed for relays, which have no sensor.",
+            "calibration_mode": "Needs a room temperature sensor above. Offset: corrects the TRV sensor. External temperature: writes the room temperature into the TRV (if it supports it). Off otherwise.",
+            "occupancy_sensors": "Motion / presence sensors of the room: when the room is empty for a while it goes to eco even if someone is home. Leave empty for rooms that should follow only the schedule.",
+            "humidity_sensor": "Only for the mold risk alert: the humidity of the room, with the outdoor temperature of the house, gives the humidity at the coldest wall. Without it (or without an outdoor temperature) no mold alert is sent.",
+            "room_users": "People (or switches and helpers that are on while the room is used) the room is heated for. While others are home but none of these is, the room goes to away (eco when one of them is nearby), with the arrival and departure delays of the house. Leave empty to heat it for everyone, as the rest of the house."
+          }
+        },
+        "sensors_gt": {
+          "title": "Sensors",
+          "description": "A Generic Thermostat keeps the temperature by the sensor of its own configuration, so the integration uses that one too. To use another sensor, change it in the Generic Thermostat settings.",
+          "data": {
+            "occupancy_sensors": "Occupancy sensors",
+            "humidity_sensor": "Humidity sensor",
+            "room_users": "Used by"
+          },
+          "data_description": {
+            "occupancy_sensors": "Motion / presence sensors of the room: when the room is empty for a while it goes to eco even if someone is home. Leave empty for rooms that should follow only the schedule.",
+            "humidity_sensor": "Only for the mold risk alert: the humidity of the room, with the outdoor temperature of the house, gives the humidity at the coldest wall. Without it (or without an outdoor temperature) no mold alert is sent.",
+            "room_users": "People (or switches and helpers that are on while the room is used) the room is heated for. While others are home but none of these is, the room goes to away (eco when one of them is nearby), with the arrival and departure delays of the house. Leave empty to heat it for everyone, as the rest of the house."
+          }
+        },
+        "windows": {
+          "title": "Windows and doors",
+          "data": {
+            "window_sensors": "Window sensors",
+            "linked_window_sensors": "Windows of other rooms",
+            "window_drop_detect": "Detect open windows from the temperature",
+            "other_heat": "Other devices that heat the room"
+          },
+          "data_description": {
+            "window_sensors": "Windows and doors of this room. Leave empty if there are none (the temperature drop detection below can help).",
+            "linked_window_sensors": "Windows of other rooms that also cool this one, e.g. the living room balcony door for the hall.",
+            "window_drop_detect": "Treats a quick temperature drop as an open window for 15 minutes. Useful for rooms without window sensors.",
+            "other_heat": "Devices you use yourself to heat this room, e.g. a split A/C. While one heats (in heat mode; in auto only while it says it heats), the room does not heat from its own devices, as with a window open on frost protection, and nothing is learned meanwhile. SHC only reads them, it never switches them. Not a device of this room."
+          }
+        },
+        "schedule": {
+          "title": "Розклад",
+          "data": {
+            "schedule_source": "Schedule source",
+            "optimal_start": "Оптимальний запуск",
+            "optimal_stop": "Оптимальне вимкнення"
+          },
+          "data_description": {
+            "schedule_source": "Internal schedule: written here or edited from the card. Schedule helper: a Home Assistant Schedule helper decides between two levels.",
+            "optimal_start": "Starts heating early so the next level is reached on time. The heating speed is learned in a few days.",
+            "optimal_stop": "Lowers the level before the next colder one, as early as the room can cool without falling out of the comfort of the current level. The cooling is learned from the periods without heat demand. Needs an outdoor temperature (sensor or weather) in the house settings; shown only then."
+          }
+        },
+        "extras": {
+          "title": "Extras",
+          "data": {
+            "device_change": "A change on one thermostat",
+            "solar_offset": "Solar gain",
+            "valve_exercise": "Розробка клапанів"
+          },
+          "data_description": {
+            "device_change": "With several thermostats in the room. Only that thermostat: a temperature or a preset set on a thermostat stays on it (the others keep the decision). The whole room: it is taken like a change from the card, sent to every thermostat of the room (each within its own limits and offset); a preset of a level sets that level. Off and a preset that is no level (boost) stay on that thermostat. With the whole room, turn off the thermostats' own features that change their target (window detection, boost) and use window sensors in the room instead.",
+            "solar_offset": "Negative value (e.g. -1) lowers the target while the sun shines, for rooms that get warm from the sun. Uses the weather entity of the house (shown only when one is set). 0 = off. Independent of it, how much the sun warms the room is learned by itself for the optimal start and stop.",
+            "valve_exercise": "Opens the TRVs fully 5 minutes once a week, against limescale, in every mode (also in summer). A pause, a manual change or an open window postpones it to later the same day; it does not ask for heat."
+          }
+        },
+        "levels_nearby": {
+          "title": "Поруч",
+          "data": {
+            "nearby_temp": "Fixed temperature when nearby"
+          },
+          "data_description": {
+            "nearby_temp": "Temperature sent while nobody is home and someone is nearby. Can be changed later from the card."
+          }
+        },
+        "sensors_details": {
+          "title": "Sensors: details",
+          "data": {
+            "temperature_aggregation": "Several sensors",
+            "calibration_entities": "Calibration entities",
+            "occupancy_minutes": "Eco after no occupancy for",
+            "occupancy_return_minutes": "Back from eco after presence of",
+            "hysteresis": "Hysteresis"
+          },
+          "data_description": {
+            "temperature_aggregation": "With several sensors: average, the coldest or the median.",
+            "calibration_entities": "The TRV number entities (offset or external temperature).",
+            "occupancy_minutes": "How long the room must be empty before eco.",
+            "occupancy_return_minutes": "How long someone must be present without a break before a room in eco for no occupancy follows its schedule again. 0 = at once (as before). A shorter visit (someone takes something and leaves) keeps the room in eco, and the count starts again at the next presence. Presence counts without a break: a motion sensor that turns off between movements starts the count again, so a presence sensor (mmWave) or a motion sensor with a long clear time suits it better.",
+            "hysteresis": "With a room sensor, it decides the frost protection: below it the TRVs are boosted to open, until frost protection plus this value. With Top up while the boiler runs: while the boiler runs for other rooms, the room is topped up when it is below its target by less than this value (it does not ask for heat yet)."
+          }
+        },
+        "windows_details": {
+          "title": "Windows: delays and action",
+          "data": {
+            "window_open_delay": "Open delay",
+            "window_close_delay": "Close delay",
+            "window_action": "When a window is open",
+            "window_drop_degrees": "Temperature drop",
+            "window_drop_minutes": "Within"
+          },
+          "data_description": {
+            "window_open_delay": "How long a window must be open before the heating reacts. Short airing below this is ignored.",
+            "window_close_delay": "How long to wait after closing before heating again.",
+            "window_action": "Frost protection keeps a minimum temperature. Turn off stops the heating.",
+            "window_drop_degrees": "Drop that counts as an open window.",
+            "window_drop_minutes": "Time in which the drop must happen."
+          }
+        },
+        "schedule_internal": {
+          "title": "Розклад",
+          "data": {
+            "schedule": "Розклад"
+          },
+          "description": "One profile per line: `profile: HH:MM preset, HH:MM preset`. Which days each profile is for, and whether it is on, is set in the card (Schedule). Earlier profiles named workday, weekend or mon…sun keep their days. {error}",
+          "data_description": {
+            "schedule": "e.g. `workday: 00:00 sleep, 06:00 home, 22:00 sleep`. Easier to edit from the card."
+          }
+        },
+        "schedule_helper": {
+          "title": "Помічник розкладу",
+          "data": {
+            "schedule_helper": "Помічник розкладу",
+            "helper_on_preset": "Level while the helper is on",
+            "helper_off_preset": "Level while the helper is off"
+          },
+          "data_description": {
+            "schedule_helper": "A Schedule helper of Home Assistant (Settings → Helpers).",
+            "helper_on_preset": "Level while the helper is on.",
+            "helper_off_preset": "Level while the helper is off."
+          }
+        },
+        "schedule_optimal": {
+          "title": "Optimal start / stop",
+          "data": {
+            "optimal_start_max_minutes": "Maximum early start",
+            "optimal_stop_minutes": "Maximum early stop",
+            "stop_tolerance": "Optimal stop tolerance"
+          },
+          "data_description": {
+            "optimal_start_max_minutes": "Never starts earlier than this.",
+            "optimal_stop_minutes": "Never stops earlier than this. Until the cooling is learned, the lower level starts this early.",
+            "stop_tolerance": "For thermostats that report hvac_action: how far below the current level the room may fall before the scheduled change (its comfort). 0 = the room must not fall below the level, so it stops early only when warmer than the level."
+          }
+        },
+        "extras_valves": {
+          "title": "Розробка клапанів",
+          "data": {
+            "valve_exercise_day": "Day",
+            "valve_exercise_time": "Time"
+          },
+          "data_description": {
+            "valve_exercise_day": "Day of the valve exercise.",
+            "valve_exercise_time": "Time of the valve exercise (best when nobody needs heat)."
+          }
+        },
+        "control_boost": {
+          "title": "Heating by the room sensor",
+          "description": "While the room asks for heat the TRVs get the temperature while heating, the rest of the time the target. The room asks for heat from target minus the hysteresis until target plus the hysteresis, measured by the room sensor.",
+          "data": {
+            "trv_boost_temperature": "Temperature while heating",
+            "hysteresis": "Hysteresis",
+            "inertia_control": "Use the learned inertia"
+          },
+          "data_description": {
+            "trv_boost_temperature": "Sent to the TRVs while the room asks for heat, never below the target and never above the maximum temperature of the house or of the TRVs. Empty = the maximum temperature of the house.",
+            "hysteresis": "The room asks for heat below target minus this value and stops above target plus this value, measured by the room sensor.",
+            "inertia_control": "Once the room learned how slowly its heating reacts, the heating ends a little early when the heat already given would take the room to the top of the hysteresis band by itself, and starts a little early when the room would fall to its bottom before the heat arrives. The band stays the limit. Off: only the hysteresis decides."
+          }
+        }
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      },
+      "error": {
+        "no_devices": "Select at least one device.",
+        "duplicate_names": "Two levels have the same name.",
+        "invalid_schedule": "Invalid schedule.",
+        "helper_required": "Select the schedule helper.",
+        "sensor_required": "Relays need a temperature sensor of the room.",
+        "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only.",
+        "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room.",
+        "entity_is_gt_heater": "{entity} is the relay of a Generic Thermostat used by {owner}. It cannot also be controlled here.",
+        "room_sensor_is_outdoor": "{entity} is the outdoor sensor of {owner}. Choose a sensor in the room.",
+        "humidity_sensor_is_outdoor": "{entity} is on the device of the outdoor sensor or of the weather entity of {owner}: it measures outdoors. Choose a humidity sensor in the room.",
+        "boost_sensor_required": "Heating by the room sensor needs a temperature sensor of the room.",
+        "boost_temperature_only": "Heating by the room sensor works only with the Temperature command.",
+        "invalid_level_name": "The level name “{name}” cannot be used in the schedule: use letters, digits, spaces, “_” or “-” (no “,” “:” “#”).",
+        "level_name_is_key": "The name “{name}” is the name of another level inside the schedule (home, sleep, eco, away, comfort, activity, frost): choose another one.",
+        "calibration_sensor_required": "TRV calibration writes the room temperature into the TRV, so it needs a temperature sensor of the room. Add one, or set the calibration to Off.",
+        "calibration_entities_required": "Pick the TRV number entities the calibration writes to (the offset or the external temperature input), or set the calibration to Off on the previous page.",
+        "entity_is_circuit": "{entity} is a circuit relay of {owner}. It cannot also be a device of a room or another circuit.",
+        "other_heat_own_device": "A device of this room cannot also be its other heat.",
+        "room_users_own_device": "A thermostat or relay of the room cannot say who uses it.",
+        "no_relay_needs_source": "Without a relay the room needs the heat source of the house: its radiators heat with the boiler."
+      }
+    },
+    "scenario": {
+      "entry_type": "Сценарій",
+      "initiate_flow": {
+        "user": "Add scenario",
+        "reconfigure": "Reconfigure scenario"
+      },
+      "step": {
+        "rooms": {
+          "title": "Сценарій",
+          "description": "A scenario turns on chosen profiles in several rooms at once, from the house's *Scenario* select (or an automation). It adds nothing of its own: choosing it does in every room what its profile select does.",
+          "data": {
+            "name": "Name",
+            "rooms": "Rooms"
+          },
+          "data_description": {
+            "name": "Shown in the house's Scenario select, e.g. Home office.",
+            "rooms": "Only rooms with their own schedule. Rooms left out keep their profiles."
+          }
+        },
+        "profiles": {
+          "title": "Profiles of {scenario}",
+          "description": "For every room, the profiles to turn on. The active profiles of the same days are turned off, as when you turn one on in the card. The profiles of a room must not share days."
+        }
+      },
+      "error": {
+        "name_required": "Enter a name.",
+        "name_taken": "Another scenario of this house has this name.",
+        "rooms_required": "Choose at least one room.",
+        "profiles_required": "Choose at least one profile.",
+        "profiles_overlap": "These profiles share days: {overlap}. Choose profiles for different days."
+      },
+      "abort": {
+        "reconfigure_successful": "The scenario was saved.",
+        "house_not_loaded": "The house is not running; scenarios can be edited once it has started.",
+        "no_rooms": "There is no room with its own schedule in this house."
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "presence": {
+        "name": "Присутність",
+        "state": {
+          "home": "Вдома",
+          "nearby": "Поруч",
+          "far": "Далеко"
+        }
+      },
+      "outdoor_average": {
+        "name": "Середня зовнішня температура"
+      },
+      "heating_runtime": {
+        "name": "Час опалення"
+      },
+      "time_away": {
+        "name": "Час відсутності"
+      },
+      "time_unoccupied": {
+        "name": "Час із порожніми кімнатами"
+      },
+      "time_optimal_stop": {
+        "name": "Час оптимального вимкнення"
+      },
+      "time_window": {
+        "name": "Час із відчиненим вікном"
+      },
+      "decision": {
+        "name": "Рішення",
+        "state": {
+          "starting": "Запуск",
+          "frost_protection": "Захист від замерзання",
+          "maximum_temperature": "Максимальна температура",
+          "pause": "Пауза",
+          "mode_off": "Режим вимкнено",
+          "summer": "Літній режим",
+          "out_of_season": "Поза сезоном",
+          "valve_exercise": "Розробка клапанів",
+          "window_open": "Вікно відчинене",
+          "other_heat": "Опалення від іншого пристрою",
+          "manual_override": "Ручна зміна",
+          "vacation": "Відпустка",
+          "house_away": "Режим відсутності",
+          "presence_far": "Далеко",
+          "presence_nearby": "Поруч",
+          "room_unoccupied": "Кімната не використовується",
+          "sensor_fallback": "Датчик недоступний",
+          "schedule": "Розклад",
+          "optimal_start": "Оптимальний запуск",
+          "optimal_stop": "Оптимальне вимкнення",
+          "outdoor_cutoff": "Надворі тепло",
+          "room_users": "Нікого з користувачів кімнати немає вдома"
+        }
+      },
+      "target_temperature": {
+        "name": "Задана температура"
+      },
+      "room_temperature": {
+        "name": "Температура в кімнаті"
+      },
+      "next_change": {
+        "name": "Наступна зміна"
+      },
+      "heating_rate": {
+        "name": "Швидкість нагрівання"
+      },
+      "cooling_rate": {
+        "name": "Швидкість охолодження"
+      }
+    },
+    "binary_sensor": {
+      "heating_season": {
+        "name": "Опалювальний сезон"
+      },
+      "outdoor_cutoff": {
+        "name": "Надворі тепло"
+      },
+      "heat_demand": {
+        "name": "Запит на тепло"
+      },
+      "window_open": {
+        "name": "Вікно відчинене"
+      },
+      "manual_override": {
+        "name": "Ручна зміна"
+      }
+    },
+    "select": {
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "auto": "Автоматично",
+          "away": "Відсутність",
+          "vacation": "Відпустка",
+          "off": "Вимкнено",
+          "summer": "Літо"
+        }
+      },
+      "scenario": {
+        "name": "Сценарій"
+      },
+      "schedule_profile": {
+        "name": "Профіль розкладу",
+        "state_attributes": {
+          "today": {
+            "name": "Використовується сьогодні"
+          }
+        }
+      },
+      "heat_source": {
+        "name": "Джерело тепла",
+        "state": {
+          "auto": "Автоматично",
+          "primary": "Основне",
+          "secondary": "Додаткове"
+        },
+        "state_attributes": {
+          "active": {
+            "name": "Використовується",
+            "state": {
+              "primary": "Основне",
+              "secondary": "Додаткове"
+            }
+          }
+        }
+      }
+    },
+    "switch": {
+      "pause": {
+        "name": "Пауза"
+      },
+      "guest_mode": {
+        "name": "Режим гостей"
+      },
+      "child_lock": {
+        "name": "Захист від дітей"
+      }
+    },
+    "number": {
+      "level_home": {
+        "name": "Рівень «Вдома»"
+      },
+      "level_sleep": {
+        "name": "Рівень «Сон»"
+      },
+      "level_eco": {
+        "name": "Рівень «Еко»"
+      },
+      "level_away": {
+        "name": "Рівень «Відсутність»"
+      },
+      "level_comfort": {
+        "name": "Рівень «Комфорт»"
+      },
+      "level_activity": {
+        "name": "Рівень «Активність»"
+      },
+      "level_nearby": {
+        "name": "Температура режиму «Поруч»"
+      },
+      "level_custom": {
+        "name": "Рівень {name}"
+      }
+    },
+    "datetime": {
+      "vacation_start": {
+        "name": "Початок відпустки"
+      },
+      "vacation_end": {
+        "name": "Завершення відпустки"
+      }
+    },
+    "button": {
+      "clear_overrides": {
+        "name": "Скасувати ручні зміни"
+      },
+      "reevaluate": {
+        "name": "Перерахувати"
+      },
+      "clear_vacation": {
+        "name": "Скасувати відпустку"
+      },
+      "clear_override": {
+        "name": "Скасувати ручну зміну"
+      },
+      "reset_learning": {
+        "name": "Скинути навчання"
+      }
+    }
+  },
+  "selector": {
+    "home_rule": {
+      "options": {
+        "any": "Принаймні одна людина вдома",
+        "all": "Усі вдома"
+      }
+    },
+    "season_mode": {
+      "options": {
+        "always": "Завжди",
+        "dates": "Між датами",
+        "auto": "Автоматично (за зовнішньою температурою)"
+      }
+    },
+    "override_mode": {
+      "options": {
+        "fixed": "Фіксована тривалість",
+        "until_next_reevaluation": "До наступного перерахунку"
+      }
+    },
+    "override_scope": {
+      "options": {
+        "room": "Лише ця кімната",
+        "house": "Увесь будинок"
+      }
+    },
+    "source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Інші термостати / TRV",
+        "switch": "Вимикач (реле)"
+      }
+    },
+    "house_source": {
+      "options": {
+        "generic_thermostat": "Generic Thermostat",
+        "climate": "Інший термостат для всього будинку",
+        "switch": "Вимикач (реле)",
+        "none": "Кожна кімната опалюється окремо (TRV, обігрівачі, кондиціонери)"
+      }
+    },
+    "command_mode": {
+      "options": {
+        "temperature": "Температура",
+        "preset": "Пресет",
+        "hvac_mode": "Увімкнення / вимкнення (режим HVAC)"
+      }
+    },
+    "nearby_mode": {
+      "options": {
+        "preset": "Пресет «Еко»",
+        "temperature": "Фіксована температура"
+      }
+    },
+    "aggregation": {
+      "options": {
+        "mean": "Середнє",
+        "min": "Мінімум",
+        "median": "Медіана"
+      }
+    },
+    "calibration": {
+      "options": {
+        "off": "Вимкнено",
+        "offset": "Зміщення",
+        "external": "Зовнішній датчик температури"
+      }
+    },
+    "window_action": {
+      "options": {
+        "frost": "Захист від замерзання",
+        "off": "Вимкнути"
+      }
+    },
+    "schedule_source": {
+      "options": {
+        "internal": "Внутрішній розклад",
+        "helper": "Помічник розкладу"
+      }
+    },
+    "preset": {
+      "options": {
+        "home": "Вдома",
+        "sleep": "Сон",
+        "eco": "Еко",
+        "away": "Відсутність",
+        "comfort": "Комфорт",
+        "activity": "Активність"
+      }
+    },
+    "weekday": {
+      "options": {
+        "mon": "Понеділок",
+        "tue": "Вівторок",
+        "wed": "Середа",
+        "thu": "Четвер",
+        "fri": "П’ятниця",
+        "sat": "Субота",
+        "sun": "Неділя"
+      }
+    },
+    "temperature_unit": {
+      "options": {
+        "celsius": "Цельсій (°C)",
+        "fahrenheit": "Фаренгейт (°F)"
+      }
+    },
+    "source_criterion": {
+      "options": {
+        "none": "Немає (вручну або автоматизацією)",
+        "pv_surplus": "Надлишок сонячної енергії",
+        "cold": "Холодно надворі",
+        "cheap_power": "Дешева електроенергія",
+        "entity": "Власна сутність"
+      }
+    },
+    "device_change": {
+      "options": {
+        "device": "Лише цей термостат",
+        "room": "Уся кімната"
+      }
+    },
+    "shown_modes": {
+      "options": {
+        "away": "Відсутність",
+        "vacation": "Відпустка",
+        "off": "Вимкнено",
+        "summer": "Літо"
+      }
+    },
+    "shown_buttons": {
+      "options": {
+        "pause": "Пауза",
+        "guests": "Гості",
+        "vacation": "Відпустка",
+        "reevaluate": "Перерахувати",
+        "automatic": "Автоматично (скасувати ручні зміни)"
+      }
+    }
+  },
+  "services": {
+    "set_override": {
+      "name": "Встановити ручну зміну",
+      "description": "Встановити рівень або температуру як ручну зміну.",
+      "fields": {
+        "room": {
+          "name": "Кімната",
+          "description": "Назва або ID кімнати."
+        },
+        "entity_id": {
+          "name": "Сутності",
+          "description": "Будь-яка сутність кімнати (або її термостата)."
+        },
+        "preset": {
+          "name": "Пресет",
+          "description": "Рівень, який потрібно встановити."
+        },
+        "temperature": {
+          "name": "Температура",
+          "description": "Температура для встановлення в одиницях будинку (°C або °F)."
+        },
+        "duration_hours": {
+          "name": "Тривалість",
+          "description": "Години; порожнє значення — правило ручних змін із налаштувань."
+        }
+      }
+    },
+    "clear_override": {
+      "name": "Скасувати ручну зміну",
+      "description": "Повернути автоматичне керування (усіма кімнатами, якщо не вказано інше).",
+      "fields": {
+        "room": {
+          "name": "Кімната",
+          "description": "Назва або ID кімнати."
+        },
+        "entity_id": {
+          "name": "Сутності",
+          "description": "Будь-яка сутність кімнати (або її термостата)."
+        }
+      }
+    },
+    "set_vacation": {
+      "name": "Встановити відпустку",
+      "description": "Встановити період відпустки; порожні значення скасовують її.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Будинок",
+          "description": "Потрібно лише за наявності кількох будинків."
+        },
+        "start": {
+          "name": "Початок відпустки",
+          "description": "Початок відпустки."
+        },
+        "end": {
+          "name": "Завершення відпустки",
+          "description": "Завершення відпустки (попередній нагрів починається раніше)."
+        }
+      }
+    },
+    "reevaluate": {
+      "name": "Перерахувати",
+      "description": "Перерахувати стан усіх кімнат зараз.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Будинок",
+          "description": "Потрібно лише за наявності кількох будинків."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Встановити розклад",
+      "description": "Замінити розклад кімнати.",
+      "fields": {
+        "room": {
+          "name": "Кімната",
+          "description": "Назва або ID кімнати."
+        },
+        "entity_id": {
+          "name": "Сутності",
+          "description": "Будь-яка сутність кімнати (або її термостата)."
+        },
+        "schedule": {
+          "name": "Розклад",
+          "description": "e.g. `workday: 00:00 sleep, 06:00 home, 22:00 sleep`"
+        },
+        "profiles": {
+          "name": "Профілі",
+          "description": "Profiles as an object: profile name -> list of time and preset (used by the card)."
+        },
+        "profile_days": {
+          "name": "Дні профілів",
+          "description": "Days and on / off of each profile: profile name -> days (all, workday, weekend, or a list of mon … sun) and enabled (true / false). Used by the card. Profiles that are on cannot overlap."
+        }
+      }
+    },
+    "advance_schedule": {
+      "name": "Перейти до наступного рівня",
+      "description": "Негайно перейти до наступного рівня розкладу кімнати й утримувати його до запланованої зміни (або повернутися до розкладу кнопкою «Скасувати»). Доступно, лише коли кімната працює за розкладом.",
+      "fields": {
+        "room": {
+          "name": "Кімната",
+          "description": "Назва або ID кімнати."
+        },
+        "entity_id": {
+          "name": "Сутності",
+          "description": "Будь-яка сутність кімнати (або її термостата)."
+        },
+        "cancel": {
+          "name": "Скасувати",
+          "description": "Back to the schedule as it is."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "house_not_found": {
+      "message": "Не знайдено будинок Smart Heating Control з ID {entry}."
+    },
+    "house_ambiguous": {
+      "message": "Налаштовано кілька будинків; вкажіть config_entry_id."
+    },
+    "room_not_found": {
+      "message": "Відповідну кімнату не знайдено."
+    },
+    "preset_or_temperature": {
+      "message": "Вкажіть або пресет, або температуру."
+    },
+    "unknown_preset": {
+      "message": "Невідомий пресет {preset}."
+    },
+    "vacation_order": {
+      "message": "Час завершення має бути пізніше часу початку."
+    },
+    "schedule_or_profiles": {
+      "message": "Вкажіть або розклад, або профілі."
+    },
+    "schedule_external": {
+      "message": "Ця кімната використовує помічник розкладу; відредагуйте сам помічник."
+    },
+    "invalid_schedule": {
+      "message": "Некоректний розклад: {error}"
+    },
+    "temperature_invalid": {
+      "message": "Температура має бути числом."
+    },
+    "duration_invalid": {
+      "message": "Тривалість має бути від {min} до {max} годин."
+    },
+    "advance_unavailable": {
+      "message": "{room} зараз не працює за розкладом або не має наступного рівня."
+    }
+  },
+  "issues": {
+    "scenario_problem": {
+      "title": "Scenario {scenario} cannot be fully applied",
+      "description": "In the house {house}, the scenario **{scenario}** has rooms that are skipped when it is chosen: {details}.\n\nReconfigure the scenario (Settings → Devices & services → Smart Heating Control) or delete it. This message goes away by itself once it is fixed."
+    }
+  }
+}

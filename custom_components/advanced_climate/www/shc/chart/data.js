@@ -185,8 +185,11 @@ export const ChartDataMixin = (Base) =>
       // Target: history for the past, the plan for the future.
       const segs = [];
       if (hist && hist.target.length) {
-        const points = hist.target.filter((p) => p.v !== null);
+        // A point without a target (the room turned off by SHC) ends the line: a
+        // gap until the next target, not the last one carried over (#102).
+        const points = hist.target;
         points.forEach((p, i) => {
+          if (p.v === null) return;
           const s = Math.max(t0, p.t);
           const e = i + 1 < points.length ? Math.min(points[i + 1].t, now) : now;
           if (e > s) segs.push({ s, e, v: p.v, preset: p.preset, future: false });

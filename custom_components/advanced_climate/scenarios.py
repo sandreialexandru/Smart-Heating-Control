@@ -109,6 +109,12 @@ _TEXTS: dict[str, dict[str, str]] = {
         "overlap": "{room}: profile {profiles} mają wspólne dni",
         "helper": "{room}: pokój nie ma własnego harmonogramu",
     },
+    "uk": {
+        "empty": "у ньому немає кімнат",
+        "missing": "{room}: немає профілю {profile}",
+        "overlap": "{room}: профілі {profiles} мають спільні дні",
+        "helper": "{room}: кімната не має власного розкладу",
+    },
 }
 
 

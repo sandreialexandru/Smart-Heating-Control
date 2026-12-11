@@ -71,7 +71,7 @@ vann och varför, en händelse vid varje ändring och diagnostik med de senaste
 termostat fungerar som förut), termostatventiler med kalibrering från en
 rumssensor, andra termostater, reläer. °C eller °F per hus. På svenska,
 engelska, rumänska, tyska, nederländska, franska, italienska, spanska,
-danska, ryska, ungerska, tjeckiska och polska.
+danska, ryska, ungerska, tjeckiska, polska och ukrainska.
 
 ## Kortet
 
@@ -191,7 +191,7 @@ Dokumentationen finns på engelska och rumänska.
 ## Översättningar
 
 Integrationen och kortet: engelska (även brittisk engelska), rumänska, tyska,
-nederländska, franska, italienska, spanska, svenska, danska, ryska, ungerska, tjeckiska och polska.
+nederländska, franska, italienska, spanska, svenska, danska, ryska, ungerska, tjeckiska, polska och ukrainska.
 Dokumentationen: engelska och rumänska.
 
 De svenska texterna är nya. Låter något konstigt eller inte som du skulle

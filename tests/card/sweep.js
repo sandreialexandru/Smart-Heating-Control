@@ -10,7 +10,7 @@ const { SCENES, ACTIONS, PANEL, NOW } = require("./scenes");
 
 const args = process.argv.slice(2);
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
-const LANGS = (opt("--langs") || "en,ro,de,nl,fr,it,es,cs,pl").split(",");
+const LANGS = (opt("--langs") || "en,ro,de,nl,fr,it,es,cs,pl,uk").split(",");
 const only = opt("--only");
 const DARK = { "--primary-background-color": "#111", "--card-background-color": "#1c1c1c", "--primary-text-color": "#e1e1e1", "--secondary-text-color": "#9b9b9b", "--divider-color": "#333" };
 const STUBS = `customElements.define("ha-icon", class extends HTMLElement {});`;

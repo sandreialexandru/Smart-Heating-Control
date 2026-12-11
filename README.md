@@ -68,7 +68,7 @@ decisions.
 
 **Fits your house.** Generic Thermostat (only the preset is chosen; your
 thermostat keeps working as before), TRVs with calibration from a room sensor,
-other thermostats, relays. °C or °F per house. In English, Romanian, German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian, Hungarian, Czech and Polish.
+other thermostats, relays. °C or °F per house. In English, Romanian, German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian, Hungarian, Czech, Polish and Ukrainian.
 
 ## The card
 
@@ -183,9 +183,9 @@ Download the file and open it in a browser.
 
 ## Translations
 
-The integration and the card: English (also British English, with holiday for vacation), Romanian, German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian, Hungarian, Czech and Polish. The documentation: English and Romanian.
+The integration and the card: English (also British English, with holiday for vacation), Romanian, German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian, Hungarian, Czech, Polish and Ukrainian. The documentation: English and Romanian.
 
-The German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian, Hungarian, Czech and Polish texts are new: if you speak one of them, help make them sound right in [this issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
+The German, Dutch, French, Italian, Spanish, Swedish, Danish, Russian, Hungarian, Czech, Polish and Ukrainian texts are new: if you speak one of them, help make them sound right in [this issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).
 
 ## Support
 

@@ -9,6 +9,8 @@ GitHub releases.
 
 ### New
 
+- 🇺🇦 **Ukrainian language support** for the integration, card, panel, visual card
+  editor, notifications and scenarios, by afok1977-collab.
 - 🇵🇱 **Polish language support** for the integration, card, panel, visual card
   editor, notifications and scenarios, by mjasek.
 - 💶 **Price thresholds from an entity**: *High price from* and *Low price up

@@ -72,7 +72,7 @@ seneste 100 beslutninger.
 termostat arbejder videre som før), radiatortermostater med kalibrering fra
 en rumsensor, andre termostater, relæer. °C eller °F pr. hus. På dansk,
 engelsk, rumænsk, tysk, nederlandsk, fransk, italiensk, spansk, svensk,
-russisk, ungarsk, tjekkisk og polsk.
+russisk, ungarsk, tjekkisk, polsk og ukrainsk.
 
 ## Kortet
 
@@ -192,7 +192,7 @@ Dokumentationen findes på engelsk og rumænsk.
 ## Oversættelser
 
 Integrationen og kortet: engelsk (også britisk engelsk), rumænsk, tysk,
-nederlandsk, fransk, italiensk, spansk, svensk, dansk, russisk, ungarsk, tjekkisk og polsk.
+nederlandsk, fransk, italiensk, spansk, svensk, dansk, russisk, ungarsk, tjekkisk, polsk og ukrainsk.
 Dokumentationen: engelsk og rumænsk.
 
 De danske tekster er nye. Lyder noget mærkeligt eller ikke, som du ville

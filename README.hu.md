@@ -71,7 +71,7 @@ az utolsó 100 döntéssel.
 termosztátod úgy működik, mint eddig), termosztátfejek szobaérzékelős
 kalibrációval, más termosztátok, relék. °C vagy °F házanként. Magyarul,
 angolul, románul, németül, hollandul, franciául, olaszul, spanyolul, svédül,
-dánul, oroszul, csehül és lengyelül.
+dánul, oroszul, csehül, lengyelül és ukránul.
 
 ## A kártya
 
@@ -193,7 +193,7 @@ A dokumentáció angolul és románul érhető el.
 ## Fordítások
 
 Az integráció és a kártya: angol (brit angol is), román, német, holland,
-francia, olasz, spanyol, svéd, dán, orosz, magyar, cseh és lengyel. A dokumentáció: angol és
+francia, olasz, spanyol, svéd, dán, orosz, magyar, cseh, lengyel és ukrán. A dokumentáció: angol és
 román.
 
 A magyar szövegek újak. Valami furcsán hangzik, vagy nem így mondanád? Segíts

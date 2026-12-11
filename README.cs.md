@@ -68,7 +68,7 @@ které rozhodlo, a jeho důvodem, událost při každé změně a diagnostiku s 
 termostat funguje jako dosud), termostatické hlavice s kalibrací podle čidla
 místnosti, jiné termostaty, relé. °C nebo °F pro každý dům. Česky, anglicky,
 rumunsky, německy, nizozemsky, francouzsky, italsky, španělsky, švédsky,
-dánsky, rusky, maďarsky a polsky.
+dánsky, rusky, maďarsky, polsky a ukrajinsky.
 
 ## Karta
 
@@ -189,7 +189,7 @@ Dokumentace je v angličtině a rumunštině.
 
 Integrace a karta: angličtina (i britská angličtina), rumunština, němčina,
 nizozemština, francouzština, italština, španělština, švédština, dánština,
-ruština, maďarština, čeština a polština. Dokumentace: angličtina a rumunština.
+ruština, maďarština, čeština, polština a ukrajinština. Dokumentace: angličtina a rumunština.
 
 České texty jsou nové, od Zdobra. Zní něco divně, nebo byste to řekli jinak?
 Napište to [do tohoto issue](https://github.com/sandreialexandru/Smart-Heating-Control/issues/12).

@@ -316,7 +316,7 @@ test("every language has every text of English, with the same placeholders", asy
   eq(problems.join("; "), "", "texts");
 });
 
-test("the card speaks German, Dutch, French, Italian, Spanish, Russian, Hungarian, Czech and Polish", async (p) => {
+test("the card speaks German, Dutch, French, Italian, Spanish, Russian, Hungarian, Czech, Polish and Ukrainian", async (p) => {
   const titles = {
     de: "Heizung",
     nl: "Verwarming",
@@ -327,6 +327,7 @@ test("the card speaks German, Dutch, French, Italian, Spanish, Russian, Hungaria
     hu: "Fűtés",
     cs: "Vytápění",
     pl: "Ogrzewanie",
+    uk: "Опалення",
   };
   for (const [lang, title] of Object.entries(titles)) {
     await mount(p, {}, { rooms: R, lang });

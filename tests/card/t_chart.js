@@ -58,6 +58,25 @@ test("zoom buttons: 1h, 6h, +, −, ⤢", async (p) => {
   eq(await p.evaluate(() => !!card.shadowRoot.querySelector('[data-zoom="reset"]')), false, "reset hidden on default view");
 });
 
+test("#102: while the room had no target (turned off by SHC) the target line leaves a gap", async (p) => {
+  await mount(p, {}, { rooms: R1, historyTargetOff: [5, 3] }); await openChart(p);
+  const r = await p.evaluate(() => {
+    const H = 3600e3, now = Date.now();
+    const past = card._charts.r1.segs.filter((x) => !x.future);
+    const inGap = past.filter((x) => x.s < now - 3 * H - 60e3 && x.e > now - 5 * H + 60e3).length;
+    const endsAtGap = past.some((x) => Math.abs(x.e - (now - 5 * H)) < 120e3);
+    const startsAfter = past.some((x) => Math.abs(x.s - (now - 3 * H)) < 120e3);
+    return { inGap, endsAtGap, startsAfter };
+  });
+  eq(r, { inGap: 0, endsAtGap: true, startsAfter: true }, "no target drawn between 5 h and 3 h ago");
+});
+
+test("#102: a target history without gaps is drawn as one line, as before", async (p) => {
+  await mount(p, {}, { rooms: R1 }); await openChart(p);
+  const n = await p.evaluate(() => card._charts.r1.segs.filter((x) => !x.future).length);
+  eq(n, 1, "one past segment");
+});
+
 test("#98: 7 days of a temperature every 3 s (200 000 points) are drawn and zoomed without an error", async (p) => {
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));

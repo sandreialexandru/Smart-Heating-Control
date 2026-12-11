@@ -231,6 +231,8 @@ export const ChartMixin = (Base) =>
         .slice(1)
         .map((sg, i) => {
           const prev = d.segs[i];
+          // No step across a gap (no target in between, #102).
+          if (prev.e < sg.s - 1000) return "";
           return `<line x1="${x(sg.s)}" x2="${x(sg.s)}" y1="${y(prev.v)}" y2="${y(sg.v)}" class="tstep"></line>`;
         })
         .join("");

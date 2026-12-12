@@ -198,13 +198,13 @@ export const HouseMixin = (Base) =>
       const shown = (key, on = false) => !buttons || buttons.includes(key) || on;
       return [
         pause && shown("pause", pause.state === "on")
-          ? abtn("pause", this._t("pause"), `data-action="toggle" data-entity="${esc(e.pause)}" role="switch" aria-checked="${pause.state === "on"}"`, pause.state === "on" ? "warn on" : "warn")
+          ? abtn("pause", this._t("pause"), `data-action="toggle" data-entity="${esc(e.pause)}" role="switch" aria-checked="${pause.state === "on"}"`, pause.state === "on" ? "warn on act act-pause" : "warn")
           : "",
         guest && shown("guests", guestOn)
-          ? abtn("account-group-outline", this._t("guests"), `data-action="toggle" data-entity="${esc(e.guest_mode)}" role="switch" aria-checked="${guestOn}"`, `teal ${guestOn ? "on" : ""}`)
+          ? abtn("account-group-outline", this._t("guests"), `data-action="toggle" data-entity="${esc(e.guest_mode)}" role="switch" aria-checked="${guestOn}"`, `teal ${guestOn ? "on act act-guests" : ""}`)
           : "",
         shown("vacation", vacationSet || !!this._open[vacKey])
-          ? abtn("airplane", this._t("vacation"), fold(vacKey), `blue ${vacationSet ? "on" : ""} ${this._open[vacKey] ? "open" : ""}`)
+          ? abtn("airplane", this._t("vacation"), fold(vacKey), `blue ${vacationSet ? "on act act-vacation" : ""} ${this._open[vacKey] ? "open" : ""}`)
           : "",
         e.reevaluate && shown("reevaluate") ? abtn("refresh", this._t("reevaluate"), `data-action="press" data-entity="${esc(e.reevaluate)}"`) : "",
         e.clear_overrides && shown("automatic")

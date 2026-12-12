@@ -757,6 +757,21 @@ export const STYLE = `
   .tile-info .tval { font-size: 1.15em; font-weight: 600; }
   .tile-info .muted { font-size: 0.8em; line-height: 1.35; overflow-wrap: anywhere; max-width: 100%; }
 
-  :host([offscreen]) .flame.on ha-icon, :host([offscreen]) .flame.glow, :host([offscreen]) .ghalo { animation-play-state: paused; }
-  @media (prefers-reduced-motion: reduce) { .flame.on ha-icon, .flame.glow { animation: none; } .gauge .ghalo { animation: none; opacity: 0; } .gauge.nudging .gsub, .gauge.nudging .gtarget { animation: none; opacity: 0.55; } * { transition: none !important; } }
+  /* A button whose temporary state is on moves its icon while it lasts: the pause breathes,
+     the guests sway, the plane of a set vacation floats, Next nudges forward while the
+     schedule is moved, the arrows of Automatic turn now and then while a manual change holds. */
+  .act ha-icon, .sbtn.back ha-icon, .sbtn.on[data-cancel] ha-icon { transform-origin: 50% 50%; }
+  .act-pause ha-icon { animation: shc-breathe 2.4s ease-in-out infinite; }
+  .act-guests ha-icon { animation: shc-bob 2.2s ease-in-out infinite; }
+  .act-vacation ha-icon { animation: shc-drift 3s ease-in-out infinite; }
+  .sbtn.on[data-cancel] ha-icon { animation: shc-forward 3s ease-in-out infinite; }
+  .sbtn.back ha-icon { animation: shc-turn 4s ease-in-out infinite; }
+  @keyframes shc-breathe { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.88); } }
+  @keyframes shc-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+  @keyframes shc-drift { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(2px, -2px) rotate(-6deg); } }
+  @keyframes shc-forward { 0%, 70%, 100% { transform: translateX(0); } 80% { transform: translateX(3px); } 90% { transform: translateX(0); } }
+  @keyframes shc-turn { 0%, 70% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+  :host([offscreen]) .flame.on ha-icon, :host([offscreen]) .flame.glow, :host([offscreen]) .ghalo, :host([offscreen]) .act ha-icon, :host([offscreen]) .sbtn.back ha-icon, :host([offscreen]) .sbtn.on[data-cancel] ha-icon { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .flame.on ha-icon, .flame.glow, .act ha-icon, .sbtn.back ha-icon, .sbtn.on[data-cancel] ha-icon { animation: none; } .gauge .ghalo { animation: none; opacity: 0; } .gauge.nudging .gsub, .gauge.nudging .gtarget { animation: none; opacity: 0.55; } * { transition: none !important; } }
 `;

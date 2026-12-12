@@ -109,3 +109,48 @@ test("motion: a chart draws itself from the left when it opens, once", async (p)
   await update(p, { rooms: [{ id: "r1", name: "Bedroom", current: 20.4 }] });
   eq(await p.evaluate(() => card.shadowRoot.querySelector(".hchart svg").getAnimations().length), 0, "not again on an update");
 });
+
+// Buttons whose temporary state is on move their icon while it lasts; off, they are still.
+const actAnims = (p) => p.evaluate(() => {
+  const sr = card.shadowRoot;
+  const anim = (sel) => { const i = sr.querySelector(sel + " ha-icon"); return i ? getComputedStyle(i).animationName : "missing"; };
+  return {
+    pause: anim('[data-entity="switch.home_pause"]'),
+    guests: anim('[data-entity="switch.home_guest_mode"]'),
+    vacation: anim('.abtn.blue'),
+    back: anim('.sbtn.back'),
+    next: anim('[data-action="advance"]'),
+    lock: anim('[data-entity="switch.bedroom_child_lock"]'),
+    automatic: anim('[data-entity="button.home_clear_overrides"]'),
+  };
+});
+
+test("motion: the icons of Pause, Guests, Vacation, Next and Automatic move while their state is on", async (p) => {
+  const at = new Date(Date.now() + 3 * 3600e3).toISOString();
+  await mount(p, {}, {
+    pause: true, guest: true,
+    rooms: [{ id: "r1", name: "Bedroom", override: { until: at }, attrs: { can_advance: false, advance: { until: at, preset: "sleep" } } }],
+    extra: [["datetime.home_vacation_start", at], ["switch.bedroom_child_lock", "on"]],
+  });
+  eq(await actAnims(p), { pause: "shc-breathe", guests: "shc-bob", vacation: "shc-drift", back: "shc-turn", next: "shc-forward", lock: "none", automatic: "none" }, "moving while on; the lock and Automatic of the house stay still");
+});
+
+test("motion: the same buttons are still while their state is off", async (p) => {
+  const at = new Date(Date.now() + 3 * 3600e3).toISOString();
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", attrs: { can_advance: true, next_change: at, next_preset: "sleep" } }] });
+  const r = await actAnims(p);
+  eq([r.pause, r.guests, r.vacation, r.next, r.automatic], ["none", "none", "none", "none", "none"], "still");
+  eq(r.back, "missing", "no Automatic button without a manual change");
+});
+
+test("motion: the active buttons are still with reduced motion", async (p) => {
+  await p.emulateMedia({ reducedMotion: "reduce" });
+  try {
+    const at = new Date(Date.now() + 3 * 3600e3).toISOString();
+    await mount(p, {}, { pause: true, guest: true, rooms: [{ id: "r1", name: "Bedroom", override: { until: at } }], extra: [["datetime.home_vacation_start", at]] });
+    const r = await actAnims(p);
+    eq([r.pause, r.guests, r.vacation, r.back], ["none", "none", "none", "none"], "still");
+  } finally {
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+  }
+});

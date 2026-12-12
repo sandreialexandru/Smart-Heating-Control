@@ -1289,13 +1289,17 @@ class RoomDevices:
                 mismatched.append(eid)
             if not mismatched:
                 self._verify_attempts = 0
+                self.not_accepted.clear()
                 self.house.clear_alert(f"verify_{self.id}")
+                self._update_demand()
                 return
             self._verify_attempts += 1
             if self._verify_attempts == 1:
                 await self._async_apply(expected, force=True)
             else:
                 self._verify_attempts = 0
+                self.not_accepted = dict.fromkeys(mismatched, expected)
+                self._update_demand()
                 self.house.notify(
                     f"verify_{self.id}",
                     f"{self.name}: {', '.join(mismatched)} did not accept "

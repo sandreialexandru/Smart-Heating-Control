@@ -1232,6 +1232,76 @@ async def test_rounded_down_to_the_step_at_the_maximum(
     await hass.async_block_till_done()
 
 
+async def test_a_thermostat_that_does_not_take_the_target_is_not_trusted_heating(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """A TRV stuck after a reset stays online, says heating and keeps its old setpoint:
+    once it did not accept the target, its "heating" no longer holds the heat demand;
+    the room's temperature and target decide, until it holds a target again (#104)."""
+    trv = {
+        "hvac_modes": ["heat", "off"],
+        "current_temperature": 18.0,
+        "temperature": 21.0,
+        "hvac_action": "heating",
+    }
+    hass.states.async_set("climate.trv", "heat", trv)
+    entry = await _trv_house(hass, freezer, boiler_entity=None)
+    await _tick(hass, freezer, 15)
+    room = next(iter(entry.runtime_data.rooms.values()))
+    for level in room.levels:
+        room.levels[level] = 17.0
+    await hass.services.async_call(DOMAIN, "reevaluate", {}, blocking=True)
+    await hass.async_block_till_done()
+    assert room.target_temperature == 17.0
+    assert room.heat_demand  # trusted until the check
+    for _ in range(3):
+        await _tick(hass, freezer, 121)  # VERIFY_DELAY is 120 s
+    assert [a for a in room.house.alerts_for(room) if a["code"] == "not_accepted"]
+    assert "climate.trv" in room.not_accepted
+    assert not room.heat_demand  # 18.0 is above 17.0 + 0.3: no heat asked for
+    # Colder than the target of the room: asked for, by the room's own reading.
+    for level in room.levels:
+        room.levels[level] = 20.0
+    await hass.services.async_call(DOMAIN, "reevaluate", {}, blocking=True)
+    await _tick(hass, freezer, 15)
+    assert room.heat_demand
+    # It holds the target again: its own state is trusted again.
+    hass.states.async_set(
+        "climate.trv", "heat", {**trv, "temperature": 20.0, "hvac_action": "idle"}
+    )
+    await _tick(hass, freezer, 15)
+    assert not room.not_accepted
+    assert not room.heat_demand
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+
+
+async def test_a_thermostat_that_takes_the_target_keeps_its_heating_trusted(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """A TRV that holds the target says heating above it (its own sensor is colder):
+    still trusted, as before (#104)."""
+    trv = {
+        "hvac_modes": ["heat", "off"],
+        "current_temperature": 18.0,
+        "temperature": 17.0,
+        "hvac_action": "heating",
+    }
+    hass.states.async_set("climate.trv", "heat", trv)
+    entry = await _trv_house(hass, freezer, boiler_entity=None)
+    await _tick(hass, freezer, 15)
+    room = next(iter(entry.runtime_data.rooms.values()))
+    for level in room.levels:
+        room.levels[level] = 17.0
+    await hass.services.async_call(DOMAIN, "reevaluate", {}, blocking=True)
+    for _ in range(3):
+        await _tick(hass, freezer, 121)
+    assert not room.not_accepted
+    assert room.heat_demand
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+
+
 async def test_a_level_on_a_tenth_rounded_by_the_thermostat_is_no_manual_change(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory
 ) -> None:

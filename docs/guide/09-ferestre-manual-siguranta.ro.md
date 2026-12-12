@@ -320,6 +320,12 @@ verifică la fel: un dispozitiv care nu a raportat starea trimisă o primește
 încă o dată, apoi vine alerta *… nu a pornit* sau *… nu s-a oprit*. Verificarea
 se oprește doar dacă un dispozitiv își raportează starea foarte încet.
 
+Un termostat care nu a acceptat ținta nu mai e crezut când spune că încălzește:
+un TRV blocat după o resetare poate rămâne online cu ultimele valori (încălzire,
+ținta veche) și ar ține sursa de căldură pornită ore întregi. Până când ține din
+nou o țintă, camera cere căldură după propria temperatură și țintă, cu
+histerezisul, ca la un termostat care nu spune dacă încălzește.
+
 Până când un dispozitiv pornit / oprit raportează starea trimisă (un TRV sau un
 releu Zigbee poate confirma după câteva secunde), camera îl consideră în starea
 trimisă: starea lui veche, citită între timp, nu pornește din nou cererea de

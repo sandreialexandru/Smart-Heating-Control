@@ -358,6 +358,10 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self._verify_unsub: Callable[[], None] | None = None
         self._stopped = False
         self._verify_attempts = 0
+        # Thermostats that did not accept the target sent twice (the not accepted
+        # alert), with that target: their "heating" is not trusted for the demand
+        # until they hold a target again (#104).
+        self.not_accepted: dict[str, Target] = {}
         self._unavailable_since: dict[str, datetime] = {}
         # Temperature sensors told as silent (no report for long).
         self._silent: set[str] = set()
@@ -1807,6 +1811,22 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
                 if not valid(state):
                     continue
                 action = state.attributes.get("hvac_action")  # type: ignore[union-attr]
+                expected = self.not_accepted.get(entity_id)
+                if expected is not None and self._matches(state, expected):  # type: ignore[arg-type]
+                    del self.not_accepted[entity_id]  # it holds the target again
+                    expected = None
+                if expected is not None:
+                    # It does not take the target: its own "heating" (a TRV stuck
+                    # after a reset, still online) is not trusted. The room's own
+                    # temperature and target decide, with the hysteresis (#104).
+                    current, target = self.current_temp, self.target_temperature
+                    if current is None or target is None:
+                        continue
+                    if current <= target - hysteresis or (
+                        current < target + hysteresis and self.heat_demand
+                    ):
+                        demand = True  # below the band, or inside it while heating
+                    continue
                 if action is not None:
                     demand = demand or action == "heating"
                     continue

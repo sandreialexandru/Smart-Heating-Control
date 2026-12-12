@@ -118,6 +118,11 @@ GitHub releases.
 
 ### Fixed
 
+- 🧯 **A thermostat that did not accept the target no longer keeps the heat
+  source on**: a TRV stuck after a reset stayed online saying it heats with its
+  old setpoint, and the room asked for heat all day; until it holds a target
+  again, the room asks by its own temperature and target, with the hysteresis
+  (#104).
 - 〰️ **The chart leaves a gap while SHC kept a room off**: an open window set
   to turn off, Summer, out of season or the cutoff on warm days left the room
   without a target, and the chart carried the last target over that time; the

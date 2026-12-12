@@ -319,6 +319,13 @@ off) is checked the same way: a device that never reported the state sent to
 it gets it once more, then the alert *… did not turn on* or *… did not turn
 off*. Turn the check off only if a device reports its state very slowly.
 
+A thermostat that did not accept the target is no longer believed when it says
+it heats: a TRV stuck after a reset can stay online with its last values
+(heating, the old setpoint) and would keep the heat source on for hours. Until
+it holds a target again, the room asks for heat by its own temperature and
+target, with the hysteresis, like a thermostat that does not report whether it
+heats.
+
 Until an on / off device reports the state sent to it (a Zigbee TRV or relay
 may confirm seconds later), the room takes it as sent: its older state, read
 back meanwhile, does not turn the room's heat demand on again, nor start the

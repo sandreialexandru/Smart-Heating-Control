@@ -64,6 +64,11 @@ GitHub releases.
 
 ### Changed
 
+- ✨ **Buttons show a temporary state that is on**: while it lasts, the icon of
+  Pause breathes, Guests sway, the plane of a set Vacation floats, Next nudges
+  forward while the schedule is moved and the arrows of Automatic turn now and
+  then while a manual change holds; still when the card is off screen and with
+  reduced motion.
 - 🧹 **Less repeated in the open room**: the pill at the top shows only the
   level (the rule is under *Now*, a manual change has its band); the *Device*
   chip shows only when the thermostat reads otherwise than the room (#71).

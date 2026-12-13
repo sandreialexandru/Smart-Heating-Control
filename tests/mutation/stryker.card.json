@@ -11,7 +11,7 @@
   "dryRunTimeoutMinutes": 15,
   "reporters": ["json", "clear-text", "progress"],
   "jsonReporter": { "fileName": "reports/card-mutation.json" },
-  "ignorePatterns": ["docs", "tests/ha", ".github", "*.png", "*.gif", "*.mp4"],
+  "ignorePatterns": ["tests/ha", ".github", "*.png", "*.gif", "*.mp4", "*.jpg", "*.webm"],
   "tempDirName": ".stryker-tmp",
   "cleanTempDir": true
 }

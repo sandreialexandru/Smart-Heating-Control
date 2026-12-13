@@ -137,8 +137,10 @@ jobs:
           FILES: ${{ needs.plan.outputs.files }}
         run: |
           mkdir -p results
+          # --rotate: every week starts a third further (the week of the year), so
+          # the modules late in the alphabet (the rooms) are reached too.
           args=(--shard "$SHARD" --shards "$SHARDS" --limit "$LIMIT" --max-minutes 320
-                --out "results/shard-$SHARD.json")
+                --rotate "$(date +%V)" --out "results/shard-$SHARD.json")
           if [ -n "$FILES" ]; then
             read -ra modules <<< "$FILES"
             args+=(--files "${modules[@]}")

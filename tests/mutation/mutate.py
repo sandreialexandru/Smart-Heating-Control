@@ -35,6 +35,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE = ROOT / "custom_components" / "advanced_climate"
+# --rotate: the mutants are split in this many parts, a weekly run reaches about one.
+ROTATE_PARTS = 3
 # Constants only: a changed constant is a changed setting, not a mistake in the logic.
 SKIP_FILES = {"const.py"}
 # The modules the standard-library tests load (tests/pure.py).
@@ -340,6 +342,12 @@ def main() -> int:
     parser.add_argument("--shards", type=int, default=1)
     parser.add_argument("--limit", type=int, default=0, help="at most this many mutants")
     parser.add_argument("--max-minutes", type=float, default=0, help="stop after this time")
+    parser.add_argument(
+        "--rotate",
+        type=int,
+        default=0,
+        help="start a third further for every step (the week: all modules in three weeks)",
+    )
     parser.add_argument("--list", action="store_true", help="only count the mutants")
     parser.add_argument("--out", default="mutation-results.json")
     args = parser.parse_args()
@@ -354,6 +362,14 @@ def main() -> int:
             print(f"{count:6} {name}")
         print(f"{len(every):6} in total")
         return 0
+    if args.rotate and every:
+        # About a third of the mutants run in the time of a weekly run (1676 of 5090
+        # on 13 December 2026), always the first modules in alphabetical order: the
+        # rooms were never reached. Starting a third further every week covers all.
+        # Week 51 of 2026 (the first run with it) starts with the rooms.
+        part = (args.rotate - 1) % ROTATE_PARTS
+        start = part * len(every) // ROTATE_PARTS
+        every = every[start:] + every[:start]
     chosen = every[args.shard :: args.shards]
     if args.limit:
         chosen = chosen[: args.limit]

@@ -830,6 +830,14 @@ class MutationGapsEngineTest(unittest.TestCase):
         # The optimal stop: exactly at the comfort floor is not below it.
         self.assertEqual(engine.optimal_stop_state(False, False, 21.5, 21.5), (True, False, False))
 
+    def test_frost_text_exactly_at_the_limit(self) -> None:
+        # Holding at exactly the frost temperature it says "heating up", not "below".
+        summer = {"mode": const.MODE_SUMMER}
+        held = engine.decide(inputs(current_temp=7.0, frost_holding=True, **summer))
+        self.assertTrue(held.description.startswith("Frost protection: heating up to"))
+        below = engine.decide(inputs(current_temp=6.9, **summer))
+        self.assertIn("is below", below.description)
+
 
 class KeepOpenTest(unittest.TestCase):
     """The last room that asked for heat keeps its TRVs open (house option)."""

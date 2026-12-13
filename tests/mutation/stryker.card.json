@@ -8,6 +8,7 @@
   "concurrency": 4,
   "timeoutMS": 90000,
   "timeoutFactor": 1.5,
+  "dryRunTimeoutMinutes": 15,
   "reporters": ["json", "clear-text", "progress"],
   "jsonReporter": { "fileName": "reports/card-mutation.json" },
   "ignorePatterns": ["docs", "tests/ha", ".github", "*.png", "*.gif", "*.mp4"],

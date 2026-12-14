@@ -7,6 +7,8 @@ GitHub releases.
 
 ## Unreleased
 
+## 2.7.2 – 2026-12-14
+
 ### New
 
 - 🇺🇦 **Ukrainian language support** for the integration, card, panel, visual card

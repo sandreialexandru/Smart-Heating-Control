@@ -7,6 +7,8 @@ GitHub releases.
 
 ## Unreleased
 
+## 2.7.2 – 2026-12-14
+
 ### New
 
 - 🚪 **Raise when occupied** (alpha, #105): a room's occupancy sensors can now

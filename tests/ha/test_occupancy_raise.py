@@ -57,7 +57,9 @@ async def test_a_stay_raises_the_room_and_it_goes_back_after_the_empty_time(
     entry = await _start(hass, freezer)
     assert _decision(hass) == ("schedule", "sleep")
     hass.states.async_set("binary_sensor.presence", "on")
-    await _minutes(hass, freezer, 4)
+    # The count starts at the evaluation after the change (a second later at
+    # home; here at the next minute of the test): 5 minutes from there.
+    await _minutes(hass, freezer, 5)
     assert _decision(hass) == ("schedule", "sleep")
     await _minutes(hass, freezer, 2)
     assert _decision(hass) == ("room_occupied", "home")

@@ -1828,7 +1828,11 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
                         demand = True  # below the band, or inside it while heating
                     continue
                 if action is not None:
-                    demand = demand or action == "heating"
+                    # A thermostat that is off asks for nothing: its "heating" is
+                    # an old report (a TRV turned off, or one whose state was not
+                    # sent again after Home Assistant restarted, #109).
+                    if state.state != STATE_OFF:  # type: ignore[union-attr]
+                        demand = demand or action == "heating"
                     continue
                 # No hvac_action: heating is decided with the hysteresis, like a relay.
                 current = climate_temp(self.hass, state, "current_temperature")

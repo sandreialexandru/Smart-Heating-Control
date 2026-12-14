@@ -38,9 +38,20 @@ sitemap: false
 <script type="module">
 // The real card and panel of the latest release, on a made-up house (the fake Home
 // Assistant of the card tests). On the website they come from the repository through
-// jsDelivr; served from the repository itself (the tests), from the files next to it.
+// jsDelivr, at the tag of the latest release: a tag never changes, so every file is of
+// the same version (at @main jsDelivr keeps each file in its cache for hours, and a new
+// card.js with an older module of the day before fails). Served from the repository
+// itself (the tests), from the files next to it.
 const local = !location.hostname.endsWith("github.io");
-const base = local ? "/" : "https://cdn.jsdelivr.net/gh/sandreialexandru/Smart-Heating-Control@main/";
+const REPO = "sandreialexandru/Smart-Heating-Control";
+const latestTag = async () => {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`);
+    if (r.ok) return (await r.json()).tag_name || "main";
+  } catch (e) { /* offline or limited: the branch */ }
+  return "main";
+};
+const base = local ? "/" : `https://cdn.jsdelivr.net/gh/${REPO}@${await latestTag()}/`;
 
 // The two elements of Home Assistant the card uses.
 const icons = new Map();

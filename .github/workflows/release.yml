@@ -10,7 +10,7 @@ name: Release
 # main:     a stable version (e.g. 2.3.30) becomes a normal release (the latest).
 # dev:      a beta version (e.g. 2.3.30b1) becomes a pre-release, shown in HACS
 #           only to those who turned on the beta versions for this repository.
-# refactor: an alpha version (e.g. 2.6.0a1) becomes a pre-release too, for
+# refactor and alpha/...: an alpha version (e.g. 2.6.0a1) becomes a pre-release too, for
 #           trying bigger changes at home before they go to dev.
 # Any other combination (a beta on main, an alpha on dev...) is skipped.
 
@@ -18,7 +18,7 @@ on:
   workflow_run:
     workflows: [Tests]
     types: [completed]
-    branches: [main, dev, refactor]
+    branches: [main, dev, refactor, "alpha/**"]
   workflow_dispatch:
 
 permissions:
@@ -57,6 +57,8 @@ jobs:
           if [[ "$BRANCH" == "main" && "$beta" == "false" ]]; then allowed=true; fi
           if [[ "$BRANCH" == "dev" && "$version" =~ (b|rc)[0-9]+$ ]]; then allowed=true; fi
           if [[ "$BRANCH" == "refactor" && "$version" =~ a[0-9]+$ ]]; then allowed=true; fi
+          # A feature tried on its own branch before dev (alpha/...): alpha versions only.
+          if [[ "$BRANCH" == alpha/* && "$version" =~ a[0-9]+$ ]]; then allowed=true; fi
           if [[ "$allowed" == "false" ]]; then
             echo "exists=true" >> "$GITHUB_OUTPUT"
             echo "Version $version on $BRANCH: main releases stable versions, dev beta versions (b, rc) and refactor alpha versions (a)."

@@ -7,8 +7,6 @@ GitHub releases.
 
 ## Unreleased
 
-## 2.7.2 – 2026-12-14
-
 ### New
 
 - 🚪 **Raise when occupied** (alpha, #105): a room's occupancy sensors can now
@@ -21,6 +19,11 @@ GitHub releases.
   room in the new *Occupancy* form, followed by the delays of the choice only
   (the two delays of *Lower when empty* moved there from *Sensors: details*);
   rooms left on *Lower when empty* work as before.
+
+## 2.7.2 – 2026-12-14
+
+### New
+
 - 🇺🇦 **Ukrainian language support** for the integration, card, panel, visual card
   editor, notifications and scenarios, by afok1977-collab.
 - 🇵🇱 **Polish language support** for the integration, card, panel, visual card

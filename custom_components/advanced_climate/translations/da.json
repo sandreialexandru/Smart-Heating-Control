@@ -806,6 +806,30 @@
             "hysteresis": "Rummet beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af rumsensoren.",
             "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
           }
+        },
+        "occupancy": {
+          "title": "Tilstedeværelse: hvad sensorerne gør",
+          "description": "Vælg, hvad rummets tilstedeværelsessensorer gør. I et rum virker kun én af de to.\n\n- **Lower when empty** (som før): tidsplanen gælder, når nogen er der; et tomt rum går til eco. Eksempel: tidsplan home 21, tomt i 30 min: eco 18.\n- **Raise when occupied**: tidsplanen gælder for det tomme rum; den, der bliver, hæver det til et valgt niveau. Eksempel: et kontor på sleep 19 om natten, nogen bliver 5 min: home 22; tomt i 30 min: tilbage til sleep 19.",
+          "data": {
+            "occupancy_mode": "Tilstedeværelsessensorerne"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty passer til de fleste rum. Raise when occupied passer til et rum, der bruges en gang imellem og varmes hurtigt op (aircondition, konvektor, lille rum): med langsomme radiatorer eller gulvvarme bliver rummet måske først varmt, når du er gået."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Tilstedeværelse: raise when occupied",
+          "description": "Så længe nogen bliver i rummet, får det niveauet nedenfor, hvis tidsplanen er koldere i det øjeblik. Vinduer, manuelle ændringer, pause, Away, ferie, varmt vejr og optimal start eller stop går stadig forud.\n\nEksempel: niveau home, hæv efter 5 min, tilbage efter 30 min. Om natten (sleep 19) arbejder nogen i rummet: efter 5 minutter varmer det op til home 22; 30 minutter efter sidste tilstedeværelse er det tilbage på sleep.",
+          "data": {
+            "occupied_level": "Niveau ved tilstedeværelse",
+            "occupied_minutes": "Hæv efter tilstedeværelse i",
+            "occupied_end_minutes": "Tilbage til tidsplanen efter ingen tilstedeværelse i"
+          },
+          "data_description": {
+            "occupied_level": "Rummets niveau, så længe nogen er der. Over et lige så varmt eller varmere niveau i tidsplanen ændres intet.",
+            "occupied_minutes": "Hvor længe nogen skal være til stede uden afbrydelse, før rummet hæves. 0 = med det samme. Et kort besøg (nogen henter noget og går) hæver ikke, og en bevægelsessensor, der slukker mellem bevægelser, starter tællingen forfra: en tilstedeværelsessensor (mmWave) passer bedre. Efter en genstart venter rummet på en ny tilstedeværelse.",
+            "occupied_end_minutes": "Hvor længe rummet skal være tomt, før det følger tidsplanen igen."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Langt væk",
           "presence_nearby": "I nærheden",
           "room_unoccupied": "Rum ubeboet",
+          "room_occupied": "Rum i brug",
           "sensor_fallback": "Sensor utilgængelig",
           "schedule": "Tidsplan",
           "optimal_start": "Optimal start",
@@ -1200,6 +1225,12 @@
         "vacation": "Ferie",
         "reevaluate": "Genberegn",
         "automatic": "Automatisk (ryd manuelle ændringer)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

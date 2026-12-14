@@ -264,6 +264,15 @@ test("reason: a room topped up while the heat source runs, with what it would be
   ok(t.startsWith("Topped up while the heat source runs for other rooms (would be Home 21"), t);
 });
 
+test("reason: a room raised because it is occupied names the level and the schedule under it (#105)", async (p) => {
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Study", reasonKey: "occupied" }] });
+  const t = await p.evaluate(() =>
+    card._reasonText({ reason_key: "occupied", reason_params: { preset: "home", schedule: "sleep" }, preset_names: {}, offsets: [] }));
+  eq(t, "Room occupied: Home (schedule: Sleep)");
+  const icon = await p.evaluate(() => card._ruleIcon("room_occupied"));
+  eq(icon, "account-clock-outline");
+});
+
 
 test("set for a while: no button looks active until opened; the fields start again from the target once the manual change ends", async (p) => {
   const until = new Date(Date.now() + H).toISOString();

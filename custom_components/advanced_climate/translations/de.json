@@ -806,6 +806,30 @@
             "hysteresis": "Der Raum fordert Wärme unter Zieltemperatur minus diesem Wert an und hört über Zieltemperatur plus diesem Wert auf, gemessen vom Raumsensor.",
             "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, endet das Heizen etwas früher, wenn die bereits abgegebene Wärme den Raum von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet."
           }
+        },
+        "occupancy": {
+          "title": "Belegung: was die Sensoren tun",
+          "description": "Wähle, was die Belegungssensoren dieses Raums tun. In einem Raum wirkt nur eine der beiden Varianten.\n\n- **Lower when empty** (wie bisher): der Zeitplan gilt, wenn jemand da ist; ein leerer Raum geht auf Eco. Beispiel: Zeitplan home 21, 30 min leer: eco 18.\n- **Raise when occupied**: der Zeitplan gilt für den leeren Raum; wer bleibt, hebt ihn auf eine gewählte Stufe. Beispiel: ein Arbeitszimmer nachts auf sleep 19, jemand bleibt 5 min: home 22; 30 min leer: zurück auf sleep 19.",
+          "data": {
+            "occupancy_mode": "Die Belegungssensoren"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty passt für die meisten Räume. Raise when occupied passt für einen Raum, der ab und zu genutzt wird und schnell warm wird (Klimagerät, Konvektor, kleiner Raum): mit trägen Heizkörpern oder Fußbodenheizung wird der Raum eventuell erst warm, wenn man schon gegangen ist."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Belegung: raise when occupied",
+          "description": "Solange jemand im Raum bleibt, nimmt er die Stufe unten an, wenn sein Zeitplan in dem Moment kälter ist. Fenster, manuelle Änderungen, Pause, Away, Urlaub, warmes Wetter und der optimale Start oder Stopp gehen weiterhin vor.\n\nBeispiel: Stufe home, anheben nach 5 min, zurück nach 30 min. Nachts (sleep 19) arbeitet jemand im Raum: nach 5 Minuten heizt er auf home 22; 30 Minuten nach der letzten Anwesenheit ist er wieder auf sleep.",
+          "data": {
+            "occupied_level": "Stufe bei Belegung",
+            "occupied_minutes": "Anheben nach Anwesenheit von",
+            "occupied_end_minutes": "Zurück zum Zeitplan nach keiner Anwesenheit seit"
+          },
+          "data_description": {
+            "occupied_level": "Die Stufe dieses Raums, solange jemand darin ist. Über einer gleich warmen oder wärmeren Stufe des Zeitplans ändert sich nichts.",
+            "occupied_minutes": "Wie lange jemand ohne Unterbrechung anwesend sein muss, bevor der Raum angehoben wird. 0 = sofort. Ein kurzer Besuch (jemand holt etwas und geht) hebt ihn nicht an, und ein Bewegungsmelder, der zwischen Bewegungen ausgeht, startet die Zählung neu: ein Präsenzsensor (mmWave) passt besser. Nach einem Neustart wartet der Raum auf eine neue Anwesenheit.",
+            "occupied_end_minutes": "Wie lange der Raum leer sein muss, bevor er wieder seinem Zeitplan folgt."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Weit weg",
           "presence_nearby": "In der Nähe",
           "room_unoccupied": "Raum unbelegt",
+          "room_occupied": "Raum belegt",
           "sensor_fallback": "Sensor nicht verfügbar",
           "schedule": "Zeitplan",
           "optimal_start": "Optimaler Start",
@@ -1200,6 +1225,12 @@
         "vacation": "Urlaub",
         "reevaluate": "Neu bewerten",
         "automatic": "Automatisch (manuelle Änderungen löschen)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

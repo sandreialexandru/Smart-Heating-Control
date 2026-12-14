@@ -9,6 +9,15 @@ GitHub releases.
 
 ### New
 
+- 🚪 **Raise when occupied** (alpha, #105): a room's occupancy sensors can now
+  raise the room instead of lowering it. The schedule is then for the empty
+  room, and someone who stays for *Raise after presence of* (5 min by default)
+  raises it to a chosen level, until nobody was seen for *Back to the schedule
+  after no presence for* (30 min by default). Only over a colder plain
+  schedule; windows, manual changes, the modes, presence and the optimal start
+  or stop still come first, and nothing is kept over a restart. Chosen per
+  room in the new *Occupancy* form; rooms left on *Lower when empty* work as
+  before.
 - 🇺🇦 **Ukrainian language support** for the integration, card, panel, visual card
   editor, notifications and scenarios, by afok1977-collab.
 - 🇵🇱 **Polish language support** for the integration, card, panel, visual card

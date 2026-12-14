@@ -52,8 +52,12 @@ from .const import (
     CONF_NEARBY_MODE,
     CONF_NEARBY_TEMP,
     CONF_OCCUPANCY_MINUTES,
+    CONF_OCCUPANCY_MODE,
     CONF_OCCUPANCY_RETURN_MINUTES,
     CONF_OCCUPANCY_SENSORS,
+    CONF_OCCUPIED_END_MINUTES,
+    CONF_OCCUPIED_LEVEL,
+    CONF_OCCUPIED_MINUTES,
     CONF_OPTIMAL_START,
     CONF_OPTIMAL_START_MAX,
     CONF_OPTIMAL_STOP,
@@ -97,6 +101,7 @@ from .const import (
     MODE_OFF,
     MODE_SUMMER,
     MODE_VACATION,
+    OCCUPANCY_RAISE,
     OCCUPANCY_RETURN_MAX,
     PRESENCE_FAR,
     PRESENCE_HOME,
@@ -335,6 +340,12 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         # Since when someone is present in a room that is in eco for no occupancy.
         self._present_since: datetime | None = None
         self._occupancy_wakeup: datetime | None = None
+        # Raise when occupied: since when someone is present without a break (not
+        # raised yet), the last moment someone was seen, and whether the room is
+        # raised. Not kept over a restart: the room waits for a presence again.
+        self._raise_present_since: datetime | None = None
+        self._raise_last_seen: datetime | None = None
+        self._raised = False
         # The house at the last evaluation for the occupancy: gone (far, nearby,
         # Away, Vacation), returning (on the way home, vacation preheating) or
         # home; None until known after a start (#52).
@@ -1105,6 +1116,56 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self._last_occupied = now
         return False
 
+    def _room_occupied(self, now: datetime) -> bool:
+        """True while the room counts as occupied (*Raise when occupied*).
+
+        Occupied after someone was present without a break for *Raise after
+        presence of* (0 = at once); a presence that ends sooner counts for
+        nothing and the count starts again. Occupied until nobody was seen for
+        *Back to the schedule after no presence for*: the end of the presence is
+        when the last sensor turned off (or became unavailable). Nothing is kept
+        over a restart: the room follows its schedule until a presence is seen.
+        """
+        self._occupancy_wakeup = None
+        sensors = as_list(self.config.get(CONF_OCCUPANCY_SENSORS))
+        if not sensors:
+            self._raise_present_since = self._raise_last_seen = None
+            self._raised = False
+            return False
+        states = [self.hass.states.get(eid) for eid in sensors]
+        present = any(st is not None and st.state == STATE_ON for st in states)
+        up = timedelta(
+            minutes=min(
+                max(float(self.config.get(CONF_OCCUPIED_MINUTES) or 0), 0.0),
+                OCCUPANCY_RETURN_MAX,
+            )
+        )
+        end = timedelta(minutes=max(float(self.config.get(CONF_OCCUPIED_END_MINUTES) or 0), 1.0))
+        if present:
+            self._raise_last_seen = now
+            if self._raised:
+                return True
+            self._raise_present_since = self._raise_present_since or now
+            if now - self._raise_present_since >= up:
+                self._raised = True
+                self._raise_present_since = None
+                return True
+            self._occupancy_wakeup = self._raise_present_since + up
+            return False
+        self._raise_present_since = None
+        if not self._raised:
+            return False
+        # The presence ended when the last sensor turned off, not at the next look.
+        last = max(
+            [self._raise_last_seen or now, *(st.last_changed for st in states if st is not None)]
+        )
+        if now - last >= end:
+            self._raised = False
+            self._raise_last_seen = None
+            return False
+        self._occupancy_wakeup = last + end
+        return True
+
     def _day_info(self, day: date) -> tuple[bool, str | None]:
         """Whether a day is a workday, and a profile forced by the calendar.
 
@@ -1464,6 +1525,7 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self._check_override(now, signature)
         valve = self._valve_exercise_due(now)
         self._note_return(now, house, vacation, room_users)
+        raise_mode = self.config.get(CONF_OCCUPANCY_MODE) == OCCUPANCY_RAISE
 
         return RoomInputs(
             now=now,
@@ -1481,7 +1543,9 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             vacation_active=vacation,
             presence=house.presence_state or "home",
             arriving=house.arriving,
-            room_unoccupied=self._room_unoccupied(now),
+            room_unoccupied=not raise_mode and self._room_unoccupied(now),
+            room_occupied=raise_mode and self._room_occupied(now),
+            occupied_level=self.config.get(CONF_OCCUPIED_LEVEL) if raise_mode else None,
             sensor_failed=self.sensor_failed,
             schedule_preset=preset,
             schedule_rule=schedule_rule,

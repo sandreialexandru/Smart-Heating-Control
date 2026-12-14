@@ -30,6 +30,7 @@ from .const import (
     DOMAIN,
     PRESENCE_STATES,
     PRESETS,
+    RULE_OCCUPIED,
     RULE_OPTIMAL_START,
     RULE_OPTIMAL_STOP,
     RULE_SCHEDULE,
@@ -618,6 +619,7 @@ def _estimate(room: Room, unit: str) -> dict[str, Any] | None:
         RULE_OPTIMAL_START,
         RULE_OPTIMAL_STOP,
         RULE_UNOCCUPIED,
+        RULE_OCCUPIED,
     ):
         return None
     change = estimate["change"]

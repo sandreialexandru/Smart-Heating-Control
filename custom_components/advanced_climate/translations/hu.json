@@ -806,6 +806,30 @@
             "hysteresis": "A szoba a célérték mínusz ez az érték alatt kér hőt, és a célérték plusz ez az érték fölött áll le, a szobaérzékelő mérése szerint.",
             "inertia_control": "Ha a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban véget ér, ha a már leadott hő magától a hiszterézissáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. A sáv marad a határ. Ki: csak a hiszterézis dönt."
           }
+        },
+        "occupancy": {
+          "title": "Jelenlét: mit tesznek az érzékelők",
+          "description": "Válaszd ki, mit tegyenek a szoba jelenlét-érzékelői. Egy szobában csak az egyik működik.\n\n- **Lower when empty** (mint eddig): az ütemezés arra az időre szól, amikor valaki bent van; az üres szoba eco-ra vált. Példa: ütemezés home 21, 30 percig üres: eco 18.\n- **Raise when occupied**: az ütemezés az üres szobára szól; aki bent marad, a választott szintre emeli. Példa: dolgozószoba éjjel sleep 19-en, valaki 5 percig bent marad: home 22; 30 percig üres: vissza sleep 19-re.",
+          "data": {
+            "occupancy_mode": "A jelenlét-érzékelők"
+          },
+          "data_description": {
+            "occupancy_mode": "A Lower when empty a legtöbb szobához illik. A Raise when occupied olyan szobához illik, amelyet néha használnak és gyorsan felmelegszik (klíma, konvektor, kis szoba): lassú radiátorokkal vagy padlófűtéssel a szoba lehet, hogy csak a távozásod után melegszik fel."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Jelenlét: raise when occupied",
+          "description": "Amíg valaki a szobában marad, az lenti szintre vált, ha az ütemezés abban a pillanatban hidegebb. Az ablakok, a kézi módosítások, a szünet, az Away, a szabadság, a meleg idő és az optimális indítás vagy leállítás továbbra is előbbre valók.\n\nPélda: home szint, emelés 5 perc után, vissza 30 perc után. Éjjel (sleep 19) valaki dolgozik a szobában: 5 perc után home 22-re fűt; 30 perccel az utolsó jelenlét után újra sleep.",
+          "data": {
+            "occupied_level": "Szint jelenlétkor",
+            "occupied_minutes": "Emelés ennyi jelenlét után",
+            "occupied_end_minutes": "Vissza az ütemezéshez ennyi jelenlét nélküli idő után"
+          },
+          "data_description": {
+            "occupied_level": "A szoba szintje, amíg valaki bent van. Ha az ütemezés szintje ugyanilyen meleg vagy melegebb, nem változik semmi.",
+            "occupied_minutes": "Mennyi ideig kell valakinek megszakítás nélkül jelen lennie, mielőtt a szoba megemelkedik. 0 = azonnal. Egy rövid látogatás (valaki elvesz valamit és kimegy) nem emeli meg, és a mozgások között kikapcsoló mozgásérzékelő újraindítja a számlálást: jobb egy jelenlét-érzékelő (mmWave). Újraindítás után a szoba új jelenlétre vár.",
+            "occupied_end_minutes": "Mennyi ideig kell üresnek lennie a szobának, mielőtt újra az ütemezést követi."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Messze",
           "presence_nearby": "A közelben",
           "room_unoccupied": "A szoba üres",
+          "room_occupied": "A szoba foglalt",
           "sensor_fallback": "Az érzékelő nem érhető el",
           "schedule": "Ütemezés",
           "optimal_start": "Optimális indítás",
@@ -1200,6 +1225,12 @@
         "vacation": "Szabadság",
         "reevaluate": "Újraértékelés",
         "automatic": "Automatikus (kézi módosítások törlése)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

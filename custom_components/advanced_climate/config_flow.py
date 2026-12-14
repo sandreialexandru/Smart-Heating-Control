@@ -91,8 +91,12 @@ from .const import (
     CONF_NOTIFY_SERVICE,
     CONF_NOTIFY_WARNING,
     CONF_OCCUPANCY_MINUTES,
+    CONF_OCCUPANCY_MODE,
     CONF_OCCUPANCY_RETURN_MINUTES,
     CONF_OCCUPANCY_SENSORS,
+    CONF_OCCUPIED_END_MINUTES,
+    CONF_OCCUPIED_LEVEL,
+    CONF_OCCUPIED_MINUTES,
     CONF_OPTIMAL_START,
     CONF_OPTIMAL_START_MAX,
     CONF_OPTIMAL_STOP,
@@ -187,6 +191,8 @@ from .const import (
     HOUSE_DEFAULTS,
     NEARBY_PRESET,
     NEARBY_TEMPERATURE,
+    OCCUPANCY_LOWER,
+    OCCUPANCY_RAISE,
     OCCUPANCY_RETURN_MAX,
     OVERRIDE_FIXED,
     OVERRIDE_HOURS_MAX,
@@ -194,6 +200,7 @@ from .const import (
     OVERRIDE_NEXT,
     OVERRIDE_SCOPE_HOUSE,
     OVERRIDE_SCOPE_ROOM,
+    PRESET_AWAY,
     PRESET_FROST,
     PRESETS,
     PRICE_LIMIT_DOMAINS,
@@ -270,6 +277,11 @@ def _bool() -> selector.BooleanSelector:
 def _text(multiline: bool = False) -> selector.TextSelector:
     """Text field, on one or more lines."""
     return selector.TextSelector(selector.TextSelectorConfig(multiline=multiline))
+
+
+def _raises(values: dict[str, Any]) -> bool:
+    """The occupancy sensors raise an occupied room (instead of lowering an empty one)."""
+    return values.get(CONF_OCCUPANCY_MODE) == OCCUPANCY_RAISE
 
 
 def _opt(key: str, values: dict[str, Any]) -> vol.Optional:
@@ -2315,7 +2327,9 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
             fields[_req(CONF_CALIBRATION_ENTITIES, d, ROOM_DEFAULTS)] = _entity(
                 "number", multiple=True
             )
-        if as_list(d.get(CONF_OCCUPANCY_SENSORS)):
+        # The delays of *Lower when empty*; a room set to raise when occupied has
+        # its own on the next page.
+        if as_list(d.get(CONF_OCCUPANCY_SENSORS)) and not _raises(d):
             fields[_req(CONF_OCCUPANCY_MINUTES, d, ROOM_DEFAULTS)] = _number(1, 720, 1, "min")
             # A value saved with the older maximum (120) is shown as the new one.
             back = min(float(d.get(CONF_OCCUPANCY_RETURN_MINUTES, 0) or 0), OCCUPANCY_RETURN_MAX)
@@ -2335,7 +2349,7 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
             fields[_req(CONF_HYSTERESIS, d, ROOM_DEFAULTS)] = _number(0.1, 3, 0.1, "°C")
         schema = vol.Schema(fields)
         if not fields:
-            return await self.async_step_windows()
+            return await self._after_sensors()
         errors: dict[str, str] = {}
         if user_input is not None:
             if CONF_CALIBRATION_ENTITIES in schema.schema and not as_list(
@@ -2345,8 +2359,54 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
                 errors[CONF_CALIBRATION_ENTITIES] = "calibration_entities_required"
             else:
                 self._data = _merge(self._data, schema, self._kept(user_input))
-                return await self.async_step_windows()
+                return await self._after_sensors()
         return self.async_show_form(step_id="sensors_details", data_schema=schema, errors=errors)
+
+    async def _after_sensors(self) -> SubentryFlowResult:
+        """With occupancy sensors, what they do; else the windows."""
+        if as_list(self._data.get(CONF_OCCUPANCY_SENSORS)):
+            return await self.async_step_occupancy()
+        return await self.async_step_windows()
+
+    async def async_step_occupancy(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """What the occupancy sensors do: lower an empty room, or raise an occupied one."""
+        d = self._shown()
+        schema = vol.Schema(
+            {
+                _req(CONF_OCCUPANCY_MODE, d, ROOM_DEFAULTS): _select(
+                    [OCCUPANCY_LOWER, OCCUPANCY_RAISE], "occupancy_mode"
+                )
+            }
+        )
+        if user_input is not None:
+            self._data = _merge(self._data, schema, self._kept(user_input))
+            if _raises(self._data):
+                return await self.async_step_occupancy_raise()
+            return await self.async_step_windows()
+        return self.async_show_form(step_id="occupancy", data_schema=schema)
+
+    async def async_step_occupancy_raise(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """Raise when occupied: the level and the two delays."""
+        d = self._shown()
+        schema = vol.Schema(
+            {
+                _req(CONF_OCCUPIED_LEVEL, d, ROOM_DEFAULTS): _select(
+                    [p for p in PRESETS if p != PRESET_AWAY], "preset"
+                ),
+                _req(CONF_OCCUPIED_MINUTES, d, ROOM_DEFAULTS): _number(
+                    0, OCCUPANCY_RETURN_MAX, 1, "min"
+                ),
+                _req(CONF_OCCUPIED_END_MINUTES, d, ROOM_DEFAULTS): _number(1, 720, 1, "min"),
+            }
+        )
+        if user_input is not None:
+            self._data = _merge(self._data, schema, self._kept(user_input))
+            return await self.async_step_windows()
+        return self.async_show_form(step_id="occupancy_raise", data_schema=schema)
 
     async def async_step_windows(
         self, user_input: dict[str, Any] | None = None

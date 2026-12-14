@@ -806,6 +806,30 @@
             "hysteresis": "Rumsgivaren anger värmebehov under börvärdet minus det här värdet och avslutar det över börvärdet plus värdet.",
             "inertia_control": "När rummets termiska tröghet har lärts in kan uppvärmningen stanna tidigare om restvärmen väntas räcka till hysteresens övre gräns. Den kan också starta tidigare om rummet annars skulle nå den nedre gränsen innan värmen kommer fram. Hysteresgränserna gäller fortfarande. Med funktionen av styr enbart hysteresen."
           }
+        },
+        "occupancy": {
+          "title": "Närvaro: vad sensorerna gör",
+          "description": "Välj vad rummets närvarosensorer gör. I ett rum fungerar bara ett av de två alternativen.\n\n- **Lower when empty** (som tidigare): schemat gäller när någon är där; ett tomt rum går till eco. Exempel: schema home 21, tomt i 30 min: eco 18.\n- **Raise when occupied**: schemat gäller för det tomma rummet; den som stannar höjer det till en vald nivå. Exempel: ett arbetsrum på sleep 19 på natten, någon stannar 5 min: home 22; tomt i 30 min: tillbaka till sleep 19.",
+          "data": {
+            "occupancy_mode": "Närvarosensorerna"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty passar de flesta rum. Raise when occupied passar ett rum som används ibland och värms snabbt (luftkonditionering, konvektor, litet rum): med tröga radiatorer eller golvvärme blir rummet kanske varmt först när du har gått."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Närvaro: raise when occupied",
+          "description": "Så länge någon stannar i rummet får det nivån nedan, om schemat är kallare just då. Fönster, manuella ändringar, paus, Away, semester, varmt väder och optimal start eller stopp går fortfarande före.\n\nExempel: nivå home, höj efter 5 min, tillbaka efter 30 min. På natten (sleep 19) arbetar någon i rummet: efter 5 minuter värms det till home 22; 30 minuter efter sista närvaron är det tillbaka på sleep.",
+          "data": {
+            "occupied_level": "Nivå vid närvaro",
+            "occupied_minutes": "Höj efter närvaro i",
+            "occupied_end_minutes": "Tillbaka till schemat efter ingen närvaro i"
+          },
+          "data_description": {
+            "occupied_level": "Rummets nivå så länge någon är där. Över en lika varm eller varmare nivå i schemat ändras inget.",
+            "occupied_minutes": "Hur länge någon måste vara närvarande utan avbrott innan rummet höjs. 0 = direkt. Ett kort besök (någon hämtar något och går) höjer inte, och en rörelsesensor som slocknar mellan rörelser börjar räkna om: en närvarosensor (mmWave) passar bättre. Efter en omstart väntar rummet på en ny närvaro.",
+            "occupied_end_minutes": "Hur länge rummet måste vara tomt innan det följer schemat igen."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Utanför närområdet",
           "presence_nearby": "Närområde",
           "room_unoccupied": "Tomt rum",
+          "room_occupied": "Rummet används",
           "sensor_fallback": "Sensor otillgänglig",
           "schedule": "Schema",
           "optimal_start": "Optimerad start",
@@ -1200,6 +1225,12 @@
         "vacation": "Semester",
         "reevaluate": "Omvärdera",
         "automatic": "Automatisk (återställ manuella ändringar)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

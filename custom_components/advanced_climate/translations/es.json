@@ -806,6 +806,30 @@
             "hysteresis": "La habitación pide calor por debajo del objetivo menos este valor y deja de pedirlo por encima del objetivo más este valor, medido por el sensor de la habitación.",
             "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, la calefacción termina un poco antes cuando el calor ya aportado llevaría la habitación por sí solo al límite superior de la banda de histéresis, y empieza un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo decide la histéresis."
           }
+        },
+        "occupancy": {
+          "title": "Ocupación: qué hacen los sensores",
+          "description": "Elige qué hacen los sensores de ocupación de esta habitación. En una habitación solo funciona una de las dos opciones.\n\n- **Lower when empty** (como antes): la programación vale cuando hay alguien; una habitación vacía pasa a eco. Ejemplo: programación home 21, vacía 30 min: eco 18.\n- **Raise when occupied**: la programación vale para la habitación vacía; quien se queda la sube a un nivel elegido. Ejemplo: un despacho de noche en sleep 19, alguien se queda 5 min: home 22; vacía 30 min: vuelve a sleep 19.",
+          "data": {
+            "occupancy_mode": "Los sensores de ocupación"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty sirve para la mayoría de las habitaciones. Raise when occupied sirve para una habitación que se usa de vez en cuando y se calienta rápido (aire acondicionado, convector, habitación pequeña): con radiadores lentos o suelo radiante, la habitación puede calentarse solo cuando ya te has ido."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Ocupación: raise when occupied",
+          "description": "Mientras alguien se queda en la habitación, esta toma el nivel de abajo, si su programación es más fría en ese momento. Las ventanas, los cambios manuales, la pausa, Away, las vacaciones, el tiempo cálido y el arranque o la parada óptimos siguen teniendo prioridad.\n\nEjemplo: nivel home, subir tras 5 min, volver tras 30 min. De noche (sleep 19) alguien trabaja en la habitación: tras 5 minutos calienta a home 22; 30 minutos después de la última presencia vuelve a sleep.",
+          "data": {
+            "occupied_level": "Nivel si está ocupada",
+            "occupied_minutes": "Subir tras una presencia de",
+            "occupied_end_minutes": "Volver a la programación tras ninguna presencia durante"
+          },
+          "data_description": {
+            "occupied_level": "El nivel de esta habitación mientras hay alguien. Sobre un nivel de la programación igual de cálido o más, no cambia nada.",
+            "occupied_minutes": "Cuánto tiempo debe estar alguien presente sin interrupción antes de subir la habitación. 0 = al instante. Una visita corta (alguien coge algo y se va) no la sube, y un sensor de movimiento que se apaga entre movimientos reinicia la cuenta: es mejor un sensor de presencia (mmWave). Tras un reinicio, la habitación espera una nueva presencia.",
+            "occupied_end_minutes": "Cuánto tiempo debe estar vacía la habitación antes de volver a seguir su programación."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Lejos",
           "presence_nearby": "Cerca",
           "room_unoccupied": "Habitación desocupada",
+          "room_occupied": "Habitación ocupada",
           "sensor_fallback": "Sensor no disponible",
           "schedule": "Programación",
           "optimal_start": "Arranque óptimo",
@@ -1200,6 +1225,12 @@
         "vacation": "Vacaciones",
         "reevaluate": "Reevaluar",
         "automatic": "Automático (borrar cambios manuales)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

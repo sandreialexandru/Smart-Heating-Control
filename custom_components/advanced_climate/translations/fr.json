@@ -806,6 +806,30 @@
             "hysteresis": "La pièce demande de la chaleur sous la consigne moins cette valeur et s'arrête au-dessus de la consigne plus cette valeur, mesurée par le capteur de la pièce.",
             "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, la chauffe prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la pièce en haut de la bande d'hystérésis, et commence un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seule l'hystérésis décide."
           }
+        },
+        "occupancy": {
+          "title": "Occupation : ce que font les capteurs",
+          "description": "Choisissez ce que font les capteurs d'occupation de cette pièce. Une seule des deux variantes agit dans une pièce.\n\n- **Lower when empty** (comme avant) : le planning vaut quand quelqu'un est là ; une pièce vide passe en eco. Exemple : planning home 21, vide 30 min : eco 18.\n- **Raise when occupied** : le planning vaut pour la pièce vide ; quelqu'un qui reste la monte à un niveau choisi. Exemple : un bureau en sleep 19 la nuit, quelqu'un reste 5 min : home 22 ; vide 30 min : retour en sleep 19.",
+          "data": {
+            "occupancy_mode": "Les capteurs d'occupation"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty convient à la plupart des pièces. Raise when occupied convient à une pièce utilisée de temps en temps qui chauffe vite (climatiseur, convecteur, petite pièce) : avec des radiateurs lents ou un plancher chauffant, la pièce risque de chauffer seulement après votre départ."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Occupation : raise when occupied",
+          "description": "Tant que quelqu'un reste dans la pièce, elle prend le niveau ci-dessous, si son planning est plus froid à ce moment. Les fenêtres, les changements manuels, la pause, Away, les vacances, le temps doux et le démarrage ou l'arrêt optimal restent prioritaires.\n\nExemple : niveau home, montée après 5 min, retour après 30 min. La nuit (sleep 19) quelqu'un travaille dans la pièce : après 5 minutes elle chauffe à home 22 ; 30 minutes après la dernière présence elle revient en sleep.",
+          "data": {
+            "occupied_level": "Niveau si occupée",
+            "occupied_minutes": "Monter après une présence de",
+            "occupied_end_minutes": "Retour au planning après absence de présence pendant"
+          },
+          "data_description": {
+            "occupied_level": "Le niveau de cette pièce tant que quelqu'un y est. Au-dessus d'un niveau du planning aussi chaud ou plus chaud, rien ne change.",
+            "occupied_minutes": "Combien de temps quelqu'un doit être présent sans interruption avant que la pièce monte. 0 = tout de suite. Une visite courte (quelqu'un prend quelque chose et repart) ne la fait pas monter, et un détecteur de mouvement qui s'éteint entre deux mouvements relance le décompte : un capteur de présence (mmWave) convient mieux. Après un redémarrage, la pièce attend une nouvelle présence.",
+            "occupied_end_minutes": "Combien de temps la pièce doit être vide avant de reprendre son planning."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Loin",
           "presence_nearby": "À proximité",
           "room_unoccupied": "Pièce inoccupée",
+          "room_occupied": "Pièce occupée",
           "sensor_fallback": "Capteur indisponible",
           "schedule": "Planning",
           "optimal_start": "Démarrage optimal",
@@ -1200,6 +1225,12 @@
         "vacation": "Vacances",
         "reevaluate": "Réévaluer",
         "automatic": "Automatique (effacer les modifications manuelles)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

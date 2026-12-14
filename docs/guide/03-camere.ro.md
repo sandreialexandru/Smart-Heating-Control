@@ -251,6 +251,45 @@ program. Ultima prezență se păstrează la o repornire, deci o cameră goală
 rămâne goală; cineva prezent imediat după o repornire contează pe loc, fără
 *Revenire din eco după prezență de*.
 
+**Ce fac senzorii de ocupare** (formularul *Ocupare*, doar cu senzori de
+ocupare). Una din două, pentru fiecare cameră:
+
+- **Lower when empty** (implicit, ca în versiunile anterioare): programul e
+  pentru când e cineva în cameră, iar camera goală trece pe `eco`, ca mai sus.
+- **Raise when occupied**: programul e pentru camera goală, iar cineva care
+  stă în cameră o urcă la un nivel ales. Pentru o cameră folosită din când în
+  când, de exemplu un birou folosit în unele seri. Întârzierile de la *Lower
+  when empty* nu se mai cer.
+
+| Câmp | Implicit | Ce face |
+| --- | --- | --- |
+| Nivel când e ocupată | `home` | Nivelul camerei cât e cineva în ea. Peste un nivel din program la fel de cald sau mai cald nu se schimbă nimic. `away` nu e oferit. |
+| Urcare după prezență de | 5 min (0 – 60) | Cât trebuie să fie cineva prezent fără întrerupere până la urcare. 0 = imediat. O vizită mai scurtă nu urcă camera. |
+| Revenire la program după lipsă de prezență de | 30 min (1 – 720) | Cât trebuie să fie goală camera până revine la program. Se numără de când s-a stins ultimul senzor (sau a devenit indisponibil). |
+
+Exemplu (valori alese): `eco` 21 °C, `sleep` 19 °C, `home` 22 °C; programul
+pune biroul pe `eco` ziua și pe `sleep` noaptea; nivel `home`, 5 și 30 de
+minute. Ziua biroul gol ține 21 °C; cine lucrează acolo 5 minute îl urcă la
+22 °C. Noaptea ține 19 °C, iar aceleași 5 minute îl urcă la 22 °C. La 30 de
+minute după ultima prezență revine la program.
+
+Camera e urcată doar peste programul simplu. Tot ce decide înaintea
+programului are în continuare prioritate: fereastra, modificarea manuală,
+pauza, modurile, vacanța, prezența (nimeni acasă sau doar în apropiere),
+persoanele care folosesc camera, senzorii căzuți, o zi fără profil. Cât
+pornirea optimă încălzește pentru nivelul următor sau oprirea optimă coboară
+din timp, camera le urmează. Vremea caldă o oprește ca pe orice alt nivel, iar
+ajustările de preț și solare se aplică nivelului urcat. O cameră urcată cere
+căldură ca oricare alta: singură noaptea pornește sursa de căldură (dacă
+*Camere necesare pentru pornirea sursei* nu cere mai multe). Nimic nu se
+păstrează la o repornire: camera urmează programul până când cineva e din nou
+prezent cât *Urcare după prezență de*. Decizia arată *Cameră ocupată: home
+(program: sleep)*.
+
+Se potrivește unei camere care se încălzește repede (aer condiționat,
+convector, cameră mică). Cu calorifere lente sau încălzire în pardoseală, o
+ședere scurtă se poate termina înainte să se încălzească camera.
+
 ## Pasul 6: Ferestre și uși
 
 | Câmp | Ce se completează |

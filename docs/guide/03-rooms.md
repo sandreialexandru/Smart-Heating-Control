@@ -249,6 +249,45 @@ time someone was seen is kept over a restart, so an empty room stays empty;
 someone present right after a restart counts at once, without *Back from eco
 after presence of*.
 
+**What the occupancy sensors do** (form *Occupancy*, only with occupancy
+sensors). One of two, for each room:
+
+- **Lower when empty** (the default, as in earlier versions): the schedule is
+  for when someone is in, and an empty room goes to `eco` as described above.
+- **Raise when occupied**: the schedule is for when the room is empty, and
+  someone who stays raises the room to a level you choose. For a room used now
+  and then, such as a study used some evenings. The delays of *Lower when
+  empty* are then not asked.
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| Level when occupied | `home` | The level of the room while someone is in it. Over a schedule level as warm or warmer nothing changes. `away` is not offered. |
+| Raise after presence of | 5 min (0 – 60) | How long someone must be present without a break before the room is raised. 0 = at once. A shorter visit does not raise it. |
+| Back to the schedule after no presence for | 30 min (1 – 720) | How long the room must be empty before it follows its schedule again. It counts from when the last sensor turned off (or became unavailable). |
+
+Example (chosen values): `eco` 21 °C, `sleep` 19 °C, `home` 22 °C; the
+schedule puts the study on `eco` by day and on `sleep` at night; level `home`,
+5 and 30 minutes. By day the empty study keeps 21 °C; someone who works there
+for 5 minutes raises it to 22 °C. At night it keeps 19 °C, and the same 5
+minutes raise it to 22 °C. 30 minutes after the last presence it is back on
+its schedule.
+
+The room is raised only over the plain schedule. Everything that decides before
+the schedule still comes first: a window, a manual change, the pause, the
+modes, vacation, presence (nobody home or only nearby), the people the room is
+used by, failed sensors, a day without a profile. While the optimal start heats
+for the next level or the optimal stop lowers early, the room follows them.
+Warm weather turns it off as any other level, and the price and solar
+adjustments apply to the raised level. A raised room asks for heat like any
+other: alone at night it starts the heat source (unless *Rooms needed to start
+the heat source* asks for more). Nothing is kept over a restart: the room
+follows its schedule until someone is present again for *Raise after presence
+of*. The decision shows *Room occupied: home (schedule: sleep)*.
+
+It suits a room that heats up fast (an A/C, a convector, a small room). With
+slow radiators or underfloor heating, a short stay may end before the room is
+warm.
+
 ## Step 6: Windows and doors
 
 | Field | What to do |

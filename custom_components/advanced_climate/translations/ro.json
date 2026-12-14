@@ -806,6 +806,30 @@
             "hysteresis": "Camera cere căldură sub ținta minus această valoare și se oprește peste ținta plus această valoare, măsurat de senzorul camerei.",
             "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se termină puțin mai devreme când căldura deja dată ar duce singură camera până la limita de sus a histerezisului și începe puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decide doar histerezisul."
           }
+        },
+        "occupancy": {
+          "title": "Ocupare: ce fac senzorii",
+          "description": "Se alege ce fac senzorii de ocupare ai camerei. Într-o cameră funcționează doar una dintre variante.\n\n- **Lower when empty** (ca până acum): programul e pentru când e cineva în cameră; camera goală trece pe eco. Exemplu: program home 21, goală de 30 min: eco 18.\n- **Raise when occupied**: programul e pentru camera goală; cineva care stă în cameră o urcă la un nivel ales. Exemplu: un birou pe sleep 19 noaptea, cineva stă 5 min: home 22; goală de 30 min: înapoi la sleep 19.",
+          "data": {
+            "occupancy_mode": "Senzorii de ocupare"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty se potrivește majorității camerelor. Raise when occupied se potrivește unei camere folosite din când în când, care se încălzește repede (aer condiționat, convector, cameră mică): cu calorifere lente sau încălzire în pardoseală, camera se poate încălzi abia după plecare."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Ocupare: raise when occupied",
+          "description": "Cât stă cineva în cameră, aceasta trece pe nivelul de mai jos, dacă programul e mai rece în acel moment. Fereastra, modificarea manuală, pauza, Away, vacanța, vremea caldă și pornirea sau oprirea optimă au în continuare prioritate.\n\nExemplu: nivel home, urcare după 5 min, revenire după 30 min. Noaptea (sleep 19) cineva lucrează în cameră: după 5 minute se încălzește la home 22; la 30 de minute după ultima prezență revine pe sleep.",
+          "data": {
+            "occupied_level": "Nivel când e ocupată",
+            "occupied_minutes": "Urcare după prezență de",
+            "occupied_end_minutes": "Revenire la program după lipsă de prezență de"
+          },
+          "data_description": {
+            "occupied_level": "Nivelul camerei folosit cât e cineva în ea. Peste un nivel din program la fel de cald sau mai cald nu se schimbă nimic.",
+            "occupied_minutes": "Cât timp trebuie să fie cineva prezent fără întrerupere până la urcare. 0 = imediat. O vizită scurtă (cineva ia ceva și pleacă) nu urcă camera, iar un senzor de mișcare care se stinge între mișcări reia numărătoarea: se potrivește mai bine un senzor de prezență (mmWave). După o repornire, camera așteaptă o prezență nouă.",
+            "occupied_end_minutes": "Cât timp trebuie să fie camera goală până revine la program."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Departe",
           "presence_nearby": "Aproape",
           "room_unoccupied": "Cameră neocupată",
+          "room_occupied": "Cameră ocupată",
           "sensor_fallback": "Senzor indisponibil",
           "schedule": "Program",
           "optimal_start": "Pornire anticipată",
@@ -1200,6 +1225,12 @@
         "vacation": "Vacanță",
         "reevaluate": "Reevaluează",
         "automatic": "Automat (anulează modificările manuale)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

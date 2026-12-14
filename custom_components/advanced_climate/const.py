@@ -114,6 +114,8 @@ RULE_FAR: Final = "presence_far"
 RULE_ROOM_USERS: Final = "room_users"
 RULE_NEARBY: Final = "presence_nearby"
 RULE_UNOCCUPIED: Final = "room_unoccupied"
+# Raise when occupied: the room is occupied, the chosen level over a colder schedule.
+RULE_OCCUPIED: Final = "room_occupied"
 RULE_SENSOR_FALLBACK: Final = "sensor_fallback"
 RULE_SCHEDULE: Final = "schedule"
 RULE_OPTIMAL_START: Final = "optimal_start"
@@ -138,6 +140,7 @@ RULES: Final = (
     RULE_NEARBY,
     RULE_ROOM_USERS,
     RULE_UNOCCUPIED,
+    RULE_OCCUPIED,
     RULE_SENSOR_FALLBACK,
     RULE_SCHEDULE,
     RULE_OPTIMAL_START,
@@ -387,6 +390,16 @@ CONF_OCCUPANCY_MINUTES: Final = "occupancy_minutes"
 # its schedule again (0 = at once).
 CONF_OCCUPANCY_RETURN_MINUTES: Final = "occupancy_return_minutes"
 OCCUPANCY_RETURN_MAX: Final = 60  # minutes
+# What the occupancy sensors do: lower an empty room to eco (as always), or raise
+# an occupied room to a chosen level over a colder schedule (a study used at night).
+CONF_OCCUPANCY_MODE: Final = "occupancy_mode"
+OCCUPANCY_LOWER: Final = "lower_when_empty"
+OCCUPANCY_RAISE: Final = "raise_when_occupied"
+# Raise when occupied: the level, the minutes of continuous presence before it,
+# and the minutes without presence before the room follows its schedule again.
+CONF_OCCUPIED_LEVEL: Final = "occupied_level"
+CONF_OCCUPIED_MINUTES: Final = "occupied_minutes"
+CONF_OCCUPIED_END_MINUTES: Final = "occupied_end_minutes"
 CONF_WINDOW_SENSORS: Final = "window_sensors"
 # Other devices that heat the room, used by the person (climate entities): while one
 # heats, the room does not heat from its own system.
@@ -482,6 +495,10 @@ ROOM_DEFAULTS: Final = {
     CONF_OCCUPANCY_SENSORS: [],
     CONF_OCCUPANCY_MINUTES: 30,
     CONF_OCCUPANCY_RETURN_MINUTES: 0,
+    CONF_OCCUPANCY_MODE: OCCUPANCY_LOWER,
+    CONF_OCCUPIED_LEVEL: PRESET_HOME,
+    CONF_OCCUPIED_MINUTES: 5,
+    CONF_OCCUPIED_END_MINUTES: 30,
     CONF_WINDOW_SENSORS: [],
     CONF_OTHER_HEAT: [],
     CONF_ROOM_USERS: [],

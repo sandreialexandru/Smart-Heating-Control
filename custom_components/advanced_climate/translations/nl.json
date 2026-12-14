@@ -806,6 +806,30 @@
             "hysteresis": "De kamer vraagt om warmte onder de doeltemperatuur min deze waarde en stopt boven de doeltemperatuur plus deze waarde, gemeten door de kamersensor.",
             "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt het verwarmen iets eerder als de al geleverde warmte de kamer vanzelf naar de bovengrens van de hysterese brengt, en begint het iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de hysterese beslist."
           }
+        },
+        "occupancy": {
+          "title": "Bezetting: wat de sensoren doen",
+          "description": "Kies wat de bezettingssensoren van deze kamer doen. In een kamer werkt maar één van de twee.\n\n- **Lower when empty** (zoals voorheen): het schema geldt als er iemand is; een lege kamer gaat naar eco. Voorbeeld: schema home 21, 30 min leeg: eco 18.\n- **Raise when occupied**: het schema geldt voor de lege kamer; wie blijft, zet hem op een gekozen niveau. Voorbeeld: een werkkamer 's nachts op sleep 19, iemand blijft 5 min: home 22; 30 min leeg: terug naar sleep 19.",
+          "data": {
+            "occupancy_mode": "De bezettingssensoren"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty past bij de meeste kamers. Raise when occupied past bij een kamer die af en toe wordt gebruikt en snel opwarmt (airco, convector, kleine kamer): met trage radiatoren of vloerverwarming wordt de kamer misschien pas warm als je al weg bent."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Bezetting: raise when occupied",
+          "description": "Zolang iemand in de kamer blijft, krijgt die het niveau hieronder, als het schema op dat moment kouder is. Ramen, handmatige wijzigingen, pauze, Away, vakantie, warm weer en de optimale start of stop gaan nog steeds voor.\n\nVoorbeeld: niveau home, verhogen na 5 min, terug na 30 min. 's Nachts (sleep 19) werkt iemand in de kamer: na 5 minuten verwarmt die naar home 22; 30 minuten na de laatste aanwezigheid is die weer op sleep.",
+          "data": {
+            "occupied_level": "Niveau bij bezetting",
+            "occupied_minutes": "Verhogen na aanwezigheid van",
+            "occupied_end_minutes": "Terug naar het schema na geen aanwezigheid gedurende"
+          },
+          "data_description": {
+            "occupied_level": "Het niveau van deze kamer zolang er iemand is. Boven een even warm of warmer niveau van het schema verandert er niets.",
+            "occupied_minutes": "Hoe lang iemand zonder onderbreking aanwezig moet zijn voordat de kamer wordt verhoogd. 0 = meteen. Een kort bezoek (iemand pakt iets en gaat weg) verhoogt niet, en een bewegingssensor die tussen bewegingen uitgaat start de telling opnieuw: een aanwezigheidssensor (mmWave) past beter. Na een herstart wacht de kamer op een nieuwe aanwezigheid.",
+            "occupied_end_minutes": "Hoe lang de kamer leeg moet zijn voordat die weer het schema volgt."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Ver weg",
           "presence_nearby": "In de buurt",
           "room_unoccupied": "Kamer niet bezet",
+          "room_occupied": "Kamer bezet",
           "sensor_fallback": "Sensor onbeschikbaar",
           "schedule": "Schema",
           "optimal_start": "Optimale start",
@@ -1200,6 +1225,12 @@
         "vacation": "Vakantie",
         "reevaluate": "Opnieuw beoordelen",
         "automatic": "Automatisch (handmatige wijzigingen wissen)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

@@ -806,6 +806,30 @@
             "hysteresis": "La stanza chiede calore sotto l'obiettivo meno questo valore e smette sopra l'obiettivo più questo valore, misurato dal sensore della stanza.",
             "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo finisce un po' prima se il calore già dato porterebbe da solo la stanza in cima alla fascia di isteresi, e comincia un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decide solo l'isteresi."
           }
+        },
+        "occupancy": {
+          "title": "Occupazione: cosa fanno i sensori",
+          "description": "Scegli cosa fanno i sensori di occupazione di questa stanza. In una stanza funziona solo una delle due varianti.\n\n- **Lower when empty** (come prima): il programma vale quando c'è qualcuno; una stanza vuota passa a eco. Esempio: programma home 21, vuota per 30 min: eco 18.\n- **Raise when occupied**: il programma vale per la stanza vuota; chi resta la porta a un livello scelto. Esempio: uno studio di notte su sleep 19, qualcuno resta 5 min: home 22; vuota per 30 min: di nuovo sleep 19.",
+          "data": {
+            "occupancy_mode": "I sensori di occupazione"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty va bene per la maggior parte delle stanze. Raise when occupied va bene per una stanza usata ogni tanto che si scalda in fretta (condizionatore, convettore, stanza piccola): con radiatori lenti o riscaldamento a pavimento la stanza potrebbe scaldarsi solo dopo che sei uscito."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Occupazione: raise when occupied",
+          "description": "Finché qualcuno resta nella stanza, questa prende il livello qui sotto, se in quel momento il programma è più freddo. Finestre, modifiche manuali, pausa, Away, vacanza, tempo mite e l'avvio o arresto ottimale restano prioritari.\n\nEsempio: livello home, alzare dopo 5 min, ritorno dopo 30 min. Di notte (sleep 19) qualcuno lavora nella stanza: dopo 5 minuti scalda a home 22; 30 minuti dopo l'ultima presenza torna su sleep.",
+          "data": {
+            "occupied_level": "Livello se occupata",
+            "occupied_minutes": "Alzare dopo presenza di",
+            "occupied_end_minutes": "Ritorno al programma dopo nessuna presenza per"
+          },
+          "data_description": {
+            "occupied_level": "Il livello di questa stanza finché c'è qualcuno. Sopra un livello del programma altrettanto caldo o più caldo non cambia nulla.",
+            "occupied_minutes": "Per quanto tempo qualcuno deve essere presente senza interruzioni prima che la stanza venga alzata. 0 = subito. Una visita breve (qualcuno prende qualcosa ed esce) non la alza, e un sensore di movimento che si spegne tra un movimento e l'altro fa ripartire il conteggio: è meglio un sensore di presenza (mmWave). Dopo un riavvio la stanza attende una nuova presenza.",
+            "occupied_end_minutes": "Per quanto tempo la stanza deve restare vuota prima di seguire di nuovo il programma."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Lontano",
           "presence_nearby": "Vicino",
           "room_unoccupied": "Stanza vuota",
+          "room_occupied": "Stanza occupata",
           "sensor_fallback": "Sensore non disponibile",
           "schedule": "Programma",
           "optimal_start": "Avvio ottimale",
@@ -1200,6 +1225,12 @@
         "vacation": "Vacanza",
         "reevaluate": "Rivaluta",
         "automatic": "Automatico (cancella le modifiche manuali)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

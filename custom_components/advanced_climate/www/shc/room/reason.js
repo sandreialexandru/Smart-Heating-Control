@@ -13,6 +13,8 @@ export const ReasonMixin = (Base) =>
       const temp = (v) => (num(v) === null ? "–" : this._temp(v));
       const values = {
         preset: p.preset ? this._presetName(a, p.preset) : "",
+        // The level of the schedule under a room raised because it is occupied.
+        schedule: p.schedule ? this._presetName(a, p.schedule) : "",
         temperature: temp(p.temperature),
         max: temp(p.max),
         frost: temp(p.frost),
@@ -175,6 +177,7 @@ export const ReasonMixin = (Base) =>
         optimal_start: "calendar-clock",
         optimal_stop: "calendar-clock",
         room_unoccupied: "calendar-clock",
+        room_occupied: "account-clock-outline",
         vacation: "airplane",
         house_away: "home-export-outline",
         presence_far: "map-marker-distance",

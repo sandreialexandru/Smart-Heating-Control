@@ -43,6 +43,7 @@ from .const import (
     RULE_MAX,
     RULE_MODE_OFF,
     RULE_NEARBY,
+    RULE_OCCUPIED,
     RULE_OPTIMAL_START,
     RULE_OPTIMAL_STOP,
     RULE_OTHER_HEAT,
@@ -163,6 +164,10 @@ class RoomInputs:
     # The people the room is used by (room option *Used by*), when the house is
     # home: home, nearby or far; None when the room has no such list.
     room_users: str | None = None
+    # Raise when occupied (room option): the room is occupied, and the level it
+    # is raised to over a colder schedule; None in the rooms that lower to eco.
+    room_occupied: bool = False
+    occupied_level: str | None = None
 
 
 @dataclass(slots=True)
@@ -404,6 +409,24 @@ def base_decision(inputs: RoomInputs) -> Decision:
             f"Room unoccupied (schedule: {preset})",
             key="unoccupied",
             params={"preset": preset},
+        )
+    # Raise when occupied: someone stays in a room whose schedule is colder. Only
+    # over the plain schedule: the optimal start already heats for the next level,
+    # and the optimal stop lowers early on purpose.
+    level = inputs.occupied_level
+    if (
+        inputs.room_occupied
+        and level
+        and level != preset
+        and inputs.schedule_rule == RULE_SCHEDULE
+        and _warmer(inputs, level, preset)
+    ):
+        return Decision(
+            RULE_OCCUPIED,
+            Target(KIND_PRESET, preset=level),
+            f"Room occupied: {level} (schedule: {preset})",
+            key="occupied",
+            params={"preset": level, "schedule": preset},
         )
     descriptions = {
         RULE_SCHEDULE: f"Schedule: {preset}",

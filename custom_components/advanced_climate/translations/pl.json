@@ -806,6 +806,30 @@
             "hysteresis": "Pokój zgłasza zapotrzebowanie na ciepło poniżej celu minus ta wartość i kończy powyżej celu plus ta wartość, według czujnika pokoju.",
             "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi pokój do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza."
           }
+        },
+        "occupancy": {
+          "title": "Obecność: co robią czujniki",
+          "description": "Wybierz, co robią czujniki obecności tego pokoju. W pokoju działa tylko jedna z dwóch opcji.\n\n- **Lower when empty** (jak dotąd): harmonogram obowiązuje, gdy ktoś jest; pusty pokój przechodzi na eco. Przykład: harmonogram home 21, pusto 30 min: eco 18.\n- **Raise when occupied**: harmonogram obowiązuje dla pustego pokoju; kto zostaje, podnosi go do wybranego poziomu. Przykład: gabinet w nocy na sleep 19, ktoś zostaje 5 min: home 22; pusto 30 min: z powrotem sleep 19.",
+          "data": {
+            "occupancy_mode": "Czujniki obecności"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty pasuje do większości pokoi. Raise when occupied pasuje do pokoju używanego od czasu do czasu, który szybko się nagrzewa (klimatyzator, konwektor, mały pokój): przy wolnych grzejnikach lub ogrzewaniu podłogowym pokój może się nagrzać dopiero po twoim wyjściu."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Obecność: raise when occupied",
+          "description": "Dopóki ktoś zostaje w pokoju, przyjmuje on poziom poniżej, jeśli harmonogram jest w tej chwili chłodniejszy. Okna, zmiany ręczne, pauza, Away, urlop, ciepła pogoda oraz optymalny start lub stop nadal mają pierwszeństwo.\n\nPrzykład: poziom home, podnieś po 5 min, powrót po 30 min. W nocy (sleep 19) ktoś pracuje w pokoju: po 5 minutach grzeje do home 22; 30 minut po ostatniej obecności wraca na sleep.",
+          "data": {
+            "occupied_level": "Poziom przy obecności",
+            "occupied_minutes": "Podnieś po obecności przez",
+            "occupied_end_minutes": "Powrót do harmonogramu po braku obecności przez"
+          },
+          "data_description": {
+            "occupied_level": "Poziom tego pokoju, dopóki ktoś w nim jest. Ponad równie ciepłym lub cieplejszym poziomem harmonogramu nic się nie zmienia.",
+            "occupied_minutes": "Jak długo ktoś musi być obecny bez przerwy, zanim pokój zostanie podniesiony. 0 = od razu. Krótka wizyta (ktoś coś bierze i wychodzi) go nie podnosi, a czujnik ruchu, który gaśnie między ruchami, zaczyna liczyć od nowa: lepiej pasuje czujnik obecności (mmWave). Po restarcie pokój czeka na nową obecność.",
+            "occupied_end_minutes": "Jak długo pokój musi być pusty, zanim znów będzie podążał za harmonogramem."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Daleko",
           "presence_nearby": "W pobliżu",
           "room_unoccupied": "Pusty pokój",
+          "room_occupied": "Pokój zajęty",
           "sensor_fallback": "Czujnik niedostępny",
           "schedule": "Harmonogram",
           "optimal_start": "Optymalny start",
@@ -1200,6 +1225,12 @@
         "vacation": "Wyjazd",
         "reevaluate": "Przelicz ponownie",
         "automatic": "Automatycznie (usuń ręczne zmiany)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

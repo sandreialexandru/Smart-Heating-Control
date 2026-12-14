@@ -806,6 +806,30 @@
             "hysteresis": "Místnost požaduje teplo pod cílovou teplotou minus tato hodnota a přestane nad cílovou teplotou plus tato hodnota, měřeno čidlem v místnosti.",
             "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení skončí o něco dříve, když už dodané teplo samo ohřeje místnost k horní hranici hysterezního pásma, a začne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze."
           }
+        },
+        "occupancy": {
+          "title": "Obsazenost: co dělají senzory",
+          "description": "Vyberte, co dělají senzory obsazenosti této místnosti. V místnosti funguje jen jedna ze dvou možností.\n\n- **Lower when empty** (jako dosud): rozvrh platí, když je někdo přítomen; prázdná místnost přejde na eco. Příklad: rozvrh home 21, prázdno 30 min: eco 18.\n- **Raise when occupied**: rozvrh platí pro prázdnou místnost; kdo zůstane, zvýší ji na zvolenou úroveň. Příklad: pracovna v noci na sleep 19, někdo zůstane 5 min: home 22; prázdno 30 min: zpět na sleep 19.",
+          "data": {
+            "occupancy_mode": "Senzory obsazenosti"
+          },
+          "data_description": {
+            "occupancy_mode": "Lower when empty se hodí pro většinu místností. Raise when occupied se hodí pro místnost používanou občas, která se rychle ohřeje (klimatizace, konvektor, malá místnost): s pomalými radiátory nebo podlahovým topením se místnost možná ohřeje až po vašem odchodu."
+          }
+        },
+        "occupancy_raise": {
+          "title": "Obsazenost: raise when occupied",
+          "description": "Dokud někdo v místnosti zůstává, dostane úroveň níže, pokud je rozvrh v tu chvíli chladnější. Okna, ruční změny, pauza, Away, dovolená, teplé počasí a optimální start nebo stop mají stále přednost.\n\nPříklad: úroveň home, zvýšit po 5 min, zpět po 30 min. V noci (sleep 19) někdo v místnosti pracuje: po 5 minutách topí na home 22; 30 minut po poslední přítomnosti je zpět na sleep.",
+          "data": {
+            "occupied_level": "Úroveň při obsazení",
+            "occupied_minutes": "Zvýšit po přítomnosti",
+            "occupied_end_minutes": "Zpět na rozvrh po nepřítomnosti"
+          },
+          "data_description": {
+            "occupied_level": "Úroveň této místnosti, dokud v ní někdo je. Nad stejně teplou nebo teplejší úrovní rozvrhu se nic nemění.",
+            "occupied_minutes": "Jak dlouho musí být někdo přítomen bez přerušení, než se místnost zvýší. 0 = hned. Krátká návštěva (někdo si něco vezme a odejde) ji nezvýší a pohybový senzor, který mezi pohyby zhasne, začne počítat znovu: lépe se hodí senzor přítomnosti (mmWave). Po restartu místnost čeká na novou přítomnost.",
+            "occupied_end_minutes": "Jak dlouho musí být místnost prázdná, než se znovu řídí rozvrhem."
+          }
         }
       },
       "abort": {
@@ -919,6 +943,7 @@
           "presence_far": "Daleko",
           "presence_nearby": "Poblíž",
           "room_unoccupied": "Místnost neobsazená",
+          "room_occupied": "Místnost obsazená",
           "sensor_fallback": "Čidlo nedostupné",
           "schedule": "Rozvrh",
           "optimal_start": "Optimální start",
@@ -1200,6 +1225,12 @@
         "vacation": "Dovolená",
         "reevaluate": "Přehodnotit",
         "automatic": "Automaticky (zrušit ruční změny)"
+      }
+    },
+    "occupancy_mode": {
+      "options": {
+        "lower_when_empty": "Lower when empty (eco)",
+        "raise_when_occupied": "Raise when occupied"
       }
     }
   },

@@ -69,6 +69,8 @@ NUMBER_LIMITS: dict[tuple[str, str], tuple[Any, ...]] = {
     ("levels", "temp_home"): (7.0, 25.0, 0.1, "°C"),
     ("levels", "temp_sleep"): (7.0, 25.0, 0.1, "°C"),
     ("levels_nearby", "nearby_temp"): (7.0, 25.0, 0.1, "°C"),
+    ("occupancy_raise", "occupied_end_minutes"): (1.0, 720.0, 1.0, "min"),
+    ("occupancy_raise", "occupied_minutes"): (0.0, 60.0, 1.0, "min"),
     ("presence", "arrival_delay"): (0.0, 240.0, 1.0, "min"),
     ("presence", "departure_delay"): (0.0, 240.0, 1.0, "min"),
     ("presence", "guest_expire_hours"): (0.0, 720.0, 1.0, "h"),

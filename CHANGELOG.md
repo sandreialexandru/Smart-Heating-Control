@@ -20,6 +20,12 @@ GitHub releases.
   (the two delays of *Lower when empty* moved there from *Sensors: details*);
   rooms left on *Lower when empty* work as before.
 
+### Fixed
+
+- 🧯 **A TRV that is off no longer starts the heat source**: a thermostat
+  turned off asks for no heat, even when it still reports *heating* (an old
+  report, e.g. a state not sent again after Home Assistant restarted) (#109).
+
 ## 2.7.2 – 2026-12-14
 
 ### New

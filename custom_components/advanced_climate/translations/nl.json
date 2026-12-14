@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Meerdere sensoren",
             "calibration_entities": "Kalibratie-entiteiten",
-            "occupancy_minutes": "Eco na geen bezetting gedurende",
-            "occupancy_return_minutes": "Terug uit eco na aanwezigheid van",
             "hysteresis": "Hysterese"
           },
           "data_description": {
             "temperature_aggregation": "Met meerdere sensoren: gemiddelde, de koudste of de mediaan.",
             "calibration_entities": "De number-entiteiten van de radiatorkraan (offset of externe temperatuur).",
-            "occupancy_minutes": "Hoe lang de kamer leeg moet zijn voordat hij naar eco gaat.",
-            "occupancy_return_minutes": "Hoe lang iemand zonder onderbreking aanwezig moet zijn voordat een kamer die wegens geen bezetting op eco staat, weer zijn schema volgt. 0 = meteen (zoals vroeger). Een korter bezoek (iemand pakt iets en gaat weer) houdt de kamer op eco, en de telling begint opnieuw bij de volgende aanwezigheid. Aanwezigheid telt alleen zonder onderbreking: een bewegingssensor die tussen bewegingen uitgaat, start de telling opnieuw. Een aanwezigheidssensor (mmWave) of een bewegingssensor met een lange vrijgavetijd past beter.",
             "hysteresis": "Met een kamersensor bepaalt deze de vorstbeveiliging: daaronder worden de radiatorkranen opengezet, tot vorstbeveiliging plus deze waarde. Met 'Meeverwarmen als de ketel toch draait': zolang de ketel voor andere kamers draait, verwarmt de kamer mee als hij minder dan deze waarde onder zijn doeltemperatuur zit (hij vraagt nog niet om warmte)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Bezetting: wat de sensoren doen",
-          "description": "Kies wat de bezettingssensoren van deze kamer doen. In een kamer werkt maar één van de twee.\n\n- **Lower when empty** (zoals voorheen): het schema geldt als er iemand is; een lege kamer gaat naar eco. Voorbeeld: schema home 21, 30 min leeg: eco 18.\n- **Raise when occupied**: het schema geldt voor de lege kamer; wie blijft, zet hem op een gekozen niveau. Voorbeeld: een werkkamer 's nachts op sleep 19, iemand blijft 5 min: home 22; 30 min leeg: terug naar sleep 19.",
+          "description": "Kies wat de bezettingssensoren van deze kamer doen. In een kamer werkt maar één van de twee.\n\n- **Lower when empty** (zoals voorheen): het schema geldt als er iemand is; een lege kamer gaat naar eco. Voorbeeld: schema home 21, 30 min leeg: eco 18.\n- **Raise when occupied**: het schema geldt voor de lege kamer; wie blijft, zet hem op een gekozen niveau. Voorbeeld: een werkkamer 's nachts op sleep 19, iemand blijft 5 min: home 22; 30 min leeg: terug naar sleep 19.\n\nDe volgende pagina vraagt alleen de vertragingen van de gekozen optie.",
           "data": {
             "occupancy_mode": "De bezettingssensoren"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty past bij de meeste kamers. Raise when occupied past bij een kamer die af en toe wordt gebruikt en snel opwarmt (airco, convector, kleine kamer): met trage radiatoren of vloerverwarming wordt de kamer misschien pas warm als je al weg bent."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Bezetting: lower when empty",
+          "description": "Een lege kamer gaat na de eerste vertraging naar eco en volgt weer het schema zodra iemand zo lang als de tweede aanwezig was.\n\nVoorbeeld: 30 en 10 min. 30 minuten niemand in de kamer: eco. Iemand komt binnen en blijft: 10 minuten later terug naar het schema.",
+          "data": {
+            "occupancy_minutes": "Eco na geen bezetting gedurende",
+            "occupancy_return_minutes": "Terug uit eco na aanwezigheid van"
+          },
+          "data_description": {
+            "occupancy_minutes": "Hoe lang de kamer leeg moet zijn voordat hij naar eco gaat.",
+            "occupancy_return_minutes": "Hoe lang iemand zonder onderbreking aanwezig moet zijn voordat een kamer die wegens geen bezetting op eco staat, weer zijn schema volgt. 0 = meteen (zoals vroeger). Een korter bezoek (iemand pakt iets en gaat weer) houdt de kamer op eco, en de telling begint opnieuw bij de volgende aanwezigheid. Aanwezigheid telt alleen zonder onderbreking: een bewegingssensor die tussen bewegingen uitgaat, start de telling opnieuw. Een aanwezigheidssensor (mmWave) of een bewegingssensor met een lange vrijgavetijd past beter."
           }
         },
         "occupancy_raise": {

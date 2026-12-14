@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Sammanvägning av flera givare",
             "calibration_entities": "Entiteter för kalibrering",
-            "occupancy_minutes": "Använd eco när rummet har varit tomt i",
-            "occupancy_return_minutes": "Återgå från eco efter rumsnärvaro i",
             "hysteresis": "Hysteres"
           },
           "data_description": {
             "temperature_aggregation": "Välj medelvärdet, det lägsta värdet eller medianen när det finns flera givare.",
             "calibration_entities": "Radiatortermostatens numeriska entiteter för korrigeringsvärde eller extern temperatur.",
-            "occupancy_minutes": "Hur länge rummet måste stå tomt innan eco används.",
-            "occupancy_return_minutes": "Hur länge kontinuerlig rumsnärvaro måste registreras för att schemat ska börja gälla igen efter eco. Med 0 återgår rummet direkt. Vid ett kortare besök behålls eco och tidtagningen börjar om vid nästa besök. En rörelsesensor som slår av mellan rörelserna börjar om varje gång. En mmWave-närvarosensor eller en rörelsesensor med lång frånslagsfördröjning passar därför bättre.",
             "hysteresis": "Med en rumsgivare styr värdet frostskyddets hysteres. Under frostskyddstemperaturen får radiatortermostaterna ett högre börvärde för att öppna, tills temperaturen når frostskydd plus det här värdet. Med ”Stödvärme vid panndrift” får rummet extra värme medan pannan går för andra rum när det ligger mindre än det här värdet under sitt börvärde och ännu inte har eget värmebehov."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Närvaro: vad sensorerna gör",
-          "description": "Välj vad rummets närvarosensorer gör. I ett rum fungerar bara ett av de två alternativen.\n\n- **Lower when empty** (som tidigare): schemat gäller när någon är där; ett tomt rum går till eco. Exempel: schema home 21, tomt i 30 min: eco 18.\n- **Raise when occupied**: schemat gäller för det tomma rummet; den som stannar höjer det till en vald nivå. Exempel: ett arbetsrum på sleep 19 på natten, någon stannar 5 min: home 22; tomt i 30 min: tillbaka till sleep 19.",
+          "description": "Välj vad rummets närvarosensorer gör. I ett rum fungerar bara ett av de två alternativen.\n\n- **Lower when empty** (som tidigare): schemat gäller när någon är där; ett tomt rum går till eco. Exempel: schema home 21, tomt i 30 min: eco 18.\n- **Raise when occupied**: schemat gäller för det tomma rummet; den som stannar höjer det till en vald nivå. Exempel: ett arbetsrum på sleep 19 på natten, någon stannar 5 min: home 22; tomt i 30 min: tillbaka till sleep 19.\n\nNästa sida frågar bara efter fördröjningarna för det valda alternativet.",
           "data": {
             "occupancy_mode": "Närvarosensorerna"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty passar de flesta rum. Raise when occupied passar ett rum som används ibland och värms snabbt (luftkonditionering, konvektor, litet rum): med tröga radiatorer eller golvvärme blir rummet kanske varmt först när du har gått."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Närvaro: lower when empty",
+          "description": "Ett tomt rum går till eco efter den första fördröjningen och följer schemat igen när någon har varit närvarande lika länge som den andra.\n\nExempel: 30 och 10 min. Ingen i rummet i 30 minuter: eco. Någon kommer in och stannar: tillbaka till schemat 10 minuter senare.",
+          "data": {
+            "occupancy_minutes": "Använd eco när rummet har varit tomt i",
+            "occupancy_return_minutes": "Återgå från eco efter rumsnärvaro i"
+          },
+          "data_description": {
+            "occupancy_minutes": "Hur länge rummet måste stå tomt innan eco används.",
+            "occupancy_return_minutes": "Hur länge kontinuerlig rumsnärvaro måste registreras för att schemat ska börja gälla igen efter eco. Med 0 återgår rummet direkt. Vid ett kortare besök behålls eco och tidtagningen börjar om vid nästa besök. En rörelsesensor som slår av mellan rörelserna börjar om varje gång. En mmWave-närvarosensor eller en rörelsesensor med lång frånslagsfördröjning passar därför bättre."
           }
         },
         "occupancy_raise": {

@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Più sensori",
             "calibration_entities": "Entità di calibrazione",
-            "occupancy_minutes": "Eco dopo un'assenza di",
-            "occupancy_return_minutes": "Esce da eco dopo una presenza di",
             "hysteresis": "Isteresi"
           },
           "data_description": {
             "temperature_aggregation": "Con più sensori: media, il più freddo o la mediana.",
             "calibration_entities": "Le entità number della valvola termostatica (offset o temperatura da sensore remoto).",
-            "occupancy_minutes": "Per quanto la stanza deve restare vuota prima di passare a eco.",
-            "occupancy_return_minutes": "Per quanto qualcuno deve essere presente senza interruzioni prima che una stanza passata a eco per mancanza di occupazione torni al suo programma. 0 = subito (come prima). Una visita più breve (qualcuno prende qualcosa ed esce) lascia la stanza in eco, e il conteggio riparte alla presenza successiva. La presenza conta solo senza interruzioni: un sensore di movimento che si spegne tra un movimento e l'altro fa ripartire il conteggio. Un sensore di presenza (mmWave) o un sensore di movimento con un tempo di reset lungo va meglio.",
             "hysteresis": "Con un sensore della stanza decide l'antigelo: sotto questo valore le valvole termostatiche vengono forzate ad aprirsi, fino ad antigelo più questo valore. Con 'Approfittare della caldaia già accesa': mentre la caldaia è accesa per altre stanze, la stanza ne approfitta quando è sotto il suo obiettivo di meno di questo valore (non chiede ancora calore)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Occupazione: cosa fanno i sensori",
-          "description": "Scegli cosa fanno i sensori di occupazione di questa stanza. In una stanza funziona solo una delle due varianti.\n\n- **Lower when empty** (come prima): il programma vale quando c'è qualcuno; una stanza vuota passa a eco. Esempio: programma home 21, vuota per 30 min: eco 18.\n- **Raise when occupied**: il programma vale per la stanza vuota; chi resta la porta a un livello scelto. Esempio: uno studio di notte su sleep 19, qualcuno resta 5 min: home 22; vuota per 30 min: di nuovo sleep 19.",
+          "description": "Scegli cosa fanno i sensori di occupazione di questa stanza. In una stanza funziona solo una delle due varianti.\n\n- **Lower when empty** (come prima): il programma vale quando c'è qualcuno; una stanza vuota passa a eco. Esempio: programma home 21, vuota per 30 min: eco 18.\n- **Raise when occupied**: il programma vale per la stanza vuota; chi resta la porta a un livello scelto. Esempio: uno studio di notte su sleep 19, qualcuno resta 5 min: home 22; vuota per 30 min: di nuovo sleep 19.\n\nLa pagina successiva chiede solo i ritardi della variante scelta.",
           "data": {
             "occupancy_mode": "I sensori di occupazione"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty va bene per la maggior parte delle stanze. Raise when occupied va bene per una stanza usata ogni tanto che si scalda in fretta (condizionatore, convettore, stanza piccola): con radiatori lenti o riscaldamento a pavimento la stanza potrebbe scaldarsi solo dopo che sei uscito."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Occupazione: lower when empty",
+          "description": "Una stanza vuota passa a eco dopo il primo ritardo e torna a seguire il programma quando qualcuno è stato presente per il secondo.\n\nEsempio: 30 e 10 min. Nessuno nella stanza per 30 minuti: eco. Qualcuno entra e resta: di nuovo il programma 10 minuti dopo.",
+          "data": {
+            "occupancy_minutes": "Eco dopo un'assenza di",
+            "occupancy_return_minutes": "Esce da eco dopo una presenza di"
+          },
+          "data_description": {
+            "occupancy_minutes": "Per quanto la stanza deve restare vuota prima di passare a eco.",
+            "occupancy_return_minutes": "Per quanto qualcuno deve essere presente senza interruzioni prima che una stanza passata a eco per mancanza di occupazione torni al suo programma. 0 = subito (come prima). Una visita più breve (qualcuno prende qualcosa ed esce) lascia la stanza in eco, e il conteggio riparte alla presenza successiva. La presenza conta solo senza interruzioni: un sensore di movimento che si spegne tra un movimento e l'altro fa ripartire il conteggio. Un sensore di presenza (mmWave) o un sensore di movimento con un tempo di reset lungo va meglio."
           }
         },
         "occupancy_raise": {

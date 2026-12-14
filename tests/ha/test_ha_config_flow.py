@@ -1139,7 +1139,11 @@ async def test_occupancy_and_humidity_fields(hass: HomeAssistant) -> None:
             "humidity_sensor": "sensor.hum",
         },
     )
-    assert result["step_id"] == "sensors_details"
+    # With occupancy sensors: what they do first, then only the delays of that choice.
+    assert result["step_id"] == "occupancy"
+    assert _keys(result) == {"occupancy_mode"}
+    result = await rooms.async_configure(result["flow_id"], {"occupancy_mode": "lower_when_empty"})
+    assert result["step_id"] == "occupancy_lower"
     assert _keys(result) == {"occupancy_minutes", "occupancy_return_minutes"}
     result = await rooms.async_configure(
         result["flow_id"], {"occupancy_minutes": 20, "occupancy_return_minutes": 5}

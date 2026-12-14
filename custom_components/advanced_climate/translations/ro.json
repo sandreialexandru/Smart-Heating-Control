@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Mai mulți senzori",
             "calibration_entities": "Entități de calibrare",
-            "occupancy_minutes": "Eco după lipsă de ocupare de",
-            "occupancy_return_minutes": "Revenire din eco după prezență de",
             "hysteresis": "Histerezis"
           },
           "data_description": {
             "temperature_aggregation": "Cu mai mulți senzori: media, cel mai rece sau mediana.",
             "calibration_entities": "Entitățile number ale TRV-urilor (offset sau temperatură externă).",
-            "occupancy_minutes": "Cât timp trebuie să fie camera goală până la eco.",
-            "occupancy_return_minutes": "Cât timp trebuie să fie cineva prezent fără întrerupere până când o cameră aflată pe eco din lipsă de ocupare revine la program. 0 = imediat (ca înainte). O vizită mai scurtă (cineva ia ceva și pleacă) lasă camera pe eco, iar numărătoarea reîncepe la următoarea prezență. Prezența se numără fără întrerupere: un senzor de mișcare care se stinge între mișcări reia numărătoarea, deci se potrivește mai bine un senzor de prezență (mmWave) sau unul de mișcare cu timp lung de stingere.",
             "hysteresis": "Cu un senzor de cameră, decide antiînghețul: sub el TRV-urile sunt forțate să se deschidă, până la antiîngheț plus această valoare. Cu Se încălzește la ocazie: cât centrala merge pentru alte camere, camera se încălzește la ocazie când e sub țintă cu mai puțin de această valoare (încă nu cere căldură)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Ocupare: ce fac senzorii",
-          "description": "Se alege ce fac senzorii de ocupare ai camerei. Într-o cameră funcționează doar una dintre variante.\n\n- **Lower when empty** (ca până acum): programul e pentru când e cineva în cameră; camera goală trece pe eco. Exemplu: program home 21, goală de 30 min: eco 18.\n- **Raise when occupied**: programul e pentru camera goală; cineva care stă în cameră o urcă la un nivel ales. Exemplu: un birou pe sleep 19 noaptea, cineva stă 5 min: home 22; goală de 30 min: înapoi la sleep 19.",
+          "description": "Se alege ce fac senzorii de ocupare ai camerei. Într-o cameră funcționează doar una dintre variante.\n\n- **Lower when empty** (ca până acum): programul e pentru când e cineva în cameră; camera goală trece pe eco. Exemplu: program home 21, goală de 30 min: eco 18.\n- **Raise when occupied**: programul e pentru camera goală; cineva care stă în cameră o urcă la un nivel ales. Exemplu: un birou pe sleep 19 noaptea, cineva stă 5 min: home 22; goală de 30 min: înapoi la sleep 19.\n\nPagina următoare cere doar întârzierile variantei alese.",
           "data": {
             "occupancy_mode": "Senzorii de ocupare"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty se potrivește majorității camerelor. Raise when occupied se potrivește unei camere folosite din când în când, care se încălzește repede (aer condiționat, convector, cameră mică): cu calorifere lente sau încălzire în pardoseală, camera se poate încălzi abia după plecare."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Ocupare: lower when empty",
+          "description": "Camera goală trece pe eco după prima întârziere și revine la program după ce cineva a fost prezent cât a doua.\n\nExemplu: 30 și 10 min. Nimeni în cameră 30 de minute: eco. Cineva intră și rămâne: revine la program după 10 minute.",
+          "data": {
+            "occupancy_minutes": "Eco după lipsă de ocupare de",
+            "occupancy_return_minutes": "Revenire din eco după prezență de"
+          },
+          "data_description": {
+            "occupancy_minutes": "Cât timp trebuie să fie camera goală până la eco.",
+            "occupancy_return_minutes": "Cât timp trebuie să fie cineva prezent fără întrerupere până când o cameră aflată pe eco din lipsă de ocupare revine la program. 0 = imediat (ca înainte). O vizită mai scurtă (cineva ia ceva și pleacă) lasă camera pe eco, iar numărătoarea reîncepe la următoarea prezență. Prezența se numără fără întrerupere: un senzor de mișcare care se stinge între mișcări reia numărătoarea, deci se potrivește mai bine un senzor de prezență (mmWave) sau unul de mișcare cu timp lung de stingere."
           }
         },
         "occupancy_raise": {

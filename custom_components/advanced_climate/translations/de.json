@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Mehrere Sensoren",
             "calibration_entities": "Kalibrierungs-Entitäten",
-            "occupancy_minutes": "Eco nach keiner Belegung seit",
-            "occupancy_return_minutes": "Zurück aus Eco nach Anwesenheit von",
             "hysteresis": "Hysterese"
           },
           "data_description": {
             "temperature_aggregation": "Bei mehreren Sensoren: Mittelwert, der kälteste oder der Median.",
             "calibration_entities": "Die number-Entitäten des Heizkörperthermostats (Offset oder externe Temperatur).",
-            "occupancy_minutes": "Wie lange der Raum leer sein muss, bevor er auf Eco geht.",
-            "occupancy_return_minutes": "Wie lange jemand ohne Unterbrechung anwesend sein muss, bevor ein Raum, der wegen fehlender Belegung auf Eco ist, wieder seinem Zeitplan folgt. 0 = sofort (wie bisher). Ein kürzerer Besuch (jemand holt etwas und geht) lässt den Raum auf Eco, und die Zählung beginnt bei der nächsten Anwesenheit neu. Anwesenheit zählt nur ohne Unterbrechung: Ein Bewegungsmelder, der zwischen Bewegungen ausgeht, startet die Zählung neu. Ein Präsenzsensor (mmWave) oder ein Bewegungsmelder mit langer Nachlaufzeit passt besser.",
             "hysteresis": "Mit einem Raumsensor entscheidet sie über den Frostschutz: Darunter werden die Heizkörperthermostate zum Öffnen hochgesetzt, bis Frostschutz plus diesem Wert. Mit „Mitheizen, solange der Kessel läuft“: Solange der Kessel für andere Räume läuft, heizt der Raum mit, wenn er weniger als diesen Wert unter seiner Zieltemperatur liegt (er fordert noch keine Wärme an)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Belegung: was die Sensoren tun",
-          "description": "Wähle, was die Belegungssensoren dieses Raums tun. In einem Raum wirkt nur eine der beiden Varianten.\n\n- **Lower when empty** (wie bisher): der Zeitplan gilt, wenn jemand da ist; ein leerer Raum geht auf Eco. Beispiel: Zeitplan home 21, 30 min leer: eco 18.\n- **Raise when occupied**: der Zeitplan gilt für den leeren Raum; wer bleibt, hebt ihn auf eine gewählte Stufe. Beispiel: ein Arbeitszimmer nachts auf sleep 19, jemand bleibt 5 min: home 22; 30 min leer: zurück auf sleep 19.",
+          "description": "Wähle, was die Belegungssensoren dieses Raums tun. In einem Raum wirkt nur eine der beiden Varianten.\n\n- **Lower when empty** (wie bisher): der Zeitplan gilt, wenn jemand da ist; ein leerer Raum geht auf Eco. Beispiel: Zeitplan home 21, 30 min leer: eco 18.\n- **Raise when occupied**: der Zeitplan gilt für den leeren Raum; wer bleibt, hebt ihn auf eine gewählte Stufe. Beispiel: ein Arbeitszimmer nachts auf sleep 19, jemand bleibt 5 min: home 22; 30 min leer: zurück auf sleep 19.\n\nDie nächste Seite fragt nur die Verzögerungen der gewählten Variante.",
           "data": {
             "occupancy_mode": "Die Belegungssensoren"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty passt für die meisten Räume. Raise when occupied passt für einen Raum, der ab und zu genutzt wird und schnell warm wird (Klimagerät, Konvektor, kleiner Raum): mit trägen Heizkörpern oder Fußbodenheizung wird der Raum eventuell erst warm, wenn man schon gegangen ist."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Belegung: lower when empty",
+          "description": "Ein leerer Raum geht nach der ersten Verzögerung auf Eco und folgt wieder seinem Zeitplan, sobald jemand so lange wie die zweite anwesend war.\n\nBeispiel: 30 und 10 min. 30 Minuten niemand im Raum: Eco. Jemand kommt und bleibt: 10 Minuten später zurück zum Zeitplan.",
+          "data": {
+            "occupancy_minutes": "Eco nach keiner Belegung seit",
+            "occupancy_return_minutes": "Zurück aus Eco nach Anwesenheit von"
+          },
+          "data_description": {
+            "occupancy_minutes": "Wie lange der Raum leer sein muss, bevor er auf Eco geht.",
+            "occupancy_return_minutes": "Wie lange jemand ohne Unterbrechung anwesend sein muss, bevor ein Raum, der wegen fehlender Belegung auf Eco ist, wieder seinem Zeitplan folgt. 0 = sofort (wie bisher). Ein kürzerer Besuch (jemand holt etwas und geht) lässt den Raum auf Eco, und die Zählung beginnt bei der nächsten Anwesenheit neu. Anwesenheit zählt nur ohne Unterbrechung: Ein Bewegungsmelder, der zwischen Bewegungen ausgeht, startet die Zählung neu. Ein Präsenzsensor (mmWave) oder ein Bewegungsmelder mit langer Nachlaufzeit passt besser."
           }
         },
         "occupancy_raise": {

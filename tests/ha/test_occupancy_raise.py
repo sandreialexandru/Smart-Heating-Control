@@ -222,9 +222,8 @@ async def test_the_forms(hass: HomeAssistant) -> None:
         result["flow_id"],
         {"temperature_sensors": ["sensor.room"], "occupancy_sensors": ["binary_sensor.presence"]},
     )
-    assert result["step_id"] == "sensors_details"
-    assert {"occupancy_minutes", "occupancy_return_minutes"} <= _keys(result)
-    result = await _until(hass, result, rooms, stop={"occupancy"})
+    # The mode first; the sensors details have nothing to ask here and are skipped.
+    assert result["step_id"] == "occupancy"
     _check(result, ("config_subentries", "room"), seen)
     assert _keys(result) == {"occupancy_mode"}
     result = await rooms.async_configure(
@@ -262,8 +261,14 @@ async def test_the_forms(hass: HomeAssistant) -> None:
         {"temperature_sensors": ["sensor.room"], "occupancy_sensors": ["binary_sensor.presence"]},
     )
     assert result["step_id"] == "occupancy"
-    # Back to Lower when empty: no raise page.
+    # Back to Lower when empty: its delays, not the raise page.
     result = await rooms.async_configure(result["flow_id"], {"occupancy_mode": "lower_when_empty"})
+    assert result["step_id"] == "occupancy_lower"
+    _check(result, ("config_subentries", "room"), seen)
+    assert _keys(result) == {"occupancy_minutes", "occupancy_return_minutes"}
+    result = await rooms.async_configure(
+        result["flow_id"], {"occupancy_minutes": 30, "occupancy_return_minutes": 0}
+    )
     assert result["step_id"] == "windows"
     # Without occupancy sensors there is no occupancy page at all.
     result = await _reopen(hass, entry, sub)
@@ -284,5 +289,7 @@ async def _reopen(hass: HomeAssistant, entry, sub) -> dict:
 
 def test_the_limits_of_the_new_fields() -> None:
     """Listed with the others, so the guide and the configurator show the same."""
+    assert NUMBER_LIMITS[("occupancy_lower", "occupancy_minutes")] == (1.0, 720.0, 1.0, "min")
+    assert NUMBER_LIMITS[("occupancy_lower", "occupancy_return_minutes")] == (0.0, 60.0, 1.0, "min")
     assert NUMBER_LIMITS[("occupancy_raise", "occupied_minutes")] == (0.0, 60.0, 1.0, "min")
     assert NUMBER_LIMITS[("occupancy_raise", "occupied_end_minutes")] == (1.0, 720.0, 1.0, "min")

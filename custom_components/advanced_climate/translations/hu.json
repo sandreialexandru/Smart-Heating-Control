@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Több érzékelő",
             "calibration_entities": "Kalibrációs entitások",
-            "occupancy_minutes": "Eco, ha nincs mozgás ennyi ideig",
-            "occupancy_return_minutes": "Visszatérés az eco-ból ennyi jelenlét után",
             "hysteresis": "Hiszterézis"
           },
           "data_description": {
             "temperature_aggregation": "Több érzékelő esetén: átlag, a leghidegebb vagy a medián.",
             "calibration_entities": "A termosztátfejek szám entitásai (eltolás vagy külső hőmérséklet).",
-            "occupancy_minutes": "Mennyi ideig legyen üres a szoba, mielőtt eco-ra áll.",
-            "occupancy_return_minutes": "Mennyi ideig kell megszakítás nélkül valakinek jelen lennie, hogy a mozgás hiánya miatt eco-ban lévő szoba újra az ütemezését kövesse. 0 = azonnal (mint korábban). Egy rövidebb látogatás (valaki elvesz valamit és kimegy) a szobát eco-ban hagyja, és a számlálás a következő jelenlétnél indul újra. A jelenlét megszakítás nélkül számít: az a mozgásérzékelő, amely a mozdulatok között kikapcsol, újraindítja a számlálást, ezért jobb a jelenlétérzékelő (mmWave) vagy a hosszú visszaesési idejű mozgásérzékelő.",
             "hysteresis": "Szobaérzékelővel ez dönt a fagyvédelemről: ez alatt a termosztátfejek nyitásra kényszerülnek, a fagyvédelem plusz ez az érték eléréséig. Az „Utántöltés, amíg a kazán megy” opcióval: amíg a kazán más szobákért megy, a szoba utántöltést kap, ha a célértéke alatt ennél kisebb mértékben van (még nem kér hőt)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Jelenlét: mit tesznek az érzékelők",
-          "description": "Válaszd ki, mit tegyenek a szoba jelenlét-érzékelői. Egy szobában csak az egyik működik.\n\n- **Lower when empty** (mint eddig): az ütemezés arra az időre szól, amikor valaki bent van; az üres szoba eco-ra vált. Példa: ütemezés home 21, 30 percig üres: eco 18.\n- **Raise when occupied**: az ütemezés az üres szobára szól; aki bent marad, a választott szintre emeli. Példa: dolgozószoba éjjel sleep 19-en, valaki 5 percig bent marad: home 22; 30 percig üres: vissza sleep 19-re.",
+          "description": "Válaszd ki, mit tegyenek a szoba jelenlét-érzékelői. Egy szobában csak az egyik működik.\n\n- **Lower when empty** (mint eddig): az ütemezés arra az időre szól, amikor valaki bent van; az üres szoba eco-ra vált. Példa: ütemezés home 21, 30 percig üres: eco 18.\n- **Raise when occupied**: az ütemezés az üres szobára szól; aki bent marad, a választott szintre emeli. Példa: dolgozószoba éjjel sleep 19-en, valaki 5 percig bent marad: home 22; 30 percig üres: vissza sleep 19-re.\n\nA következő oldal csak a választott változat késleltetéseit kérdezi.",
           "data": {
             "occupancy_mode": "A jelenlét-érzékelők"
           },
           "data_description": {
             "occupancy_mode": "A Lower when empty a legtöbb szobához illik. A Raise when occupied olyan szobához illik, amelyet néha használnak és gyorsan felmelegszik (klíma, konvektor, kis szoba): lassú radiátorokkal vagy padlófűtéssel a szoba lehet, hogy csak a távozásod után melegszik fel."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Jelenlét: lower when empty",
+          "description": "Az üres szoba az első késleltetés után eco-ra vált, és újra az ütemezést követi, ha valaki a második ideig jelen volt.\n\nPélda: 30 és 10 perc. 30 percig senki a szobában: eco. Valaki bejön és marad: 10 perc múlva vissza az ütemezéshez.",
+          "data": {
+            "occupancy_minutes": "Eco, ha nincs mozgás ennyi ideig",
+            "occupancy_return_minutes": "Visszatérés az eco-ból ennyi jelenlét után"
+          },
+          "data_description": {
+            "occupancy_minutes": "Mennyi ideig legyen üres a szoba, mielőtt eco-ra áll.",
+            "occupancy_return_minutes": "Mennyi ideig kell megszakítás nélkül valakinek jelen lennie, hogy a mozgás hiánya miatt eco-ban lévő szoba újra az ütemezését kövesse. 0 = azonnal (mint korábban). Egy rövidebb látogatás (valaki elvesz valamit és kimegy) a szobát eco-ban hagyja, és a számlálás a következő jelenlétnél indul újra. A jelenlét megszakítás nélkül számít: az a mozgásérzékelő, amely a mozdulatok között kikapcsol, újraindítja a számlálást, ezért jobb a jelenlétérzékelő (mmWave) vagy a hosszú visszaesési idejű mozgásérzékelő."
           }
         },
         "occupancy_raise": {

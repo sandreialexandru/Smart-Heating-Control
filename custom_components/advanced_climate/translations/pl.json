@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Kilka czujników",
             "calibration_entities": "Encje kalibracji",
-            "occupancy_minutes": "Eco po braku obecności przez",
-            "occupancy_return_minutes": "Powrót z eco po obecności przez",
             "hysteresis": "Histereza"
           },
           "data_description": {
             "temperature_aggregation": "Przy kilku czujnikach: średnia, najniższy odczyt lub mediana.",
             "calibration_entities": "Encje liczbowe głowic TRV (offset lub temperatura zewnętrzna).",
-            "occupancy_minutes": "Jak długo pokój musi być pusty przed przejściem na eco.",
-            "occupancy_return_minutes": "Jak długo ktoś musi przebywać bez przerwy, zanim pokój w eco z powodu braku obecności wróci do harmonogramu. 0 = natychmiast (jak dawniej). Krótsza wizyta (ktoś po coś wchodzi i wychodzi) utrzymuje eco, a odliczanie zaczyna się od nowa przy kolejnej obecności. Obecność musi być ciągła: czujnik ruchu wyłączający się między ruchami resetuje odliczanie, więc lepiej sprawdza się czujnik obecności (mmWave) lub czujnik ruchu z długim czasem podtrzymania.",
             "hysteresis": "Z czujnikiem pokoju decyduje o ochronie przed zamarzaniem: poniżej progu głowice TRV są otwierane aż do progu plus ta wartość. Z opcją „Dogrzewaj podczas pracy kotła”: gdy kocioł pracuje dla innych pokojów, pokój jest dogrzewany, gdy znajduje się poniżej celu o mniej niż ta wartość (jeszcze nie zgłasza zapotrzebowania)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Obecność: co robią czujniki",
-          "description": "Wybierz, co robią czujniki obecności tego pokoju. W pokoju działa tylko jedna z dwóch opcji.\n\n- **Lower when empty** (jak dotąd): harmonogram obowiązuje, gdy ktoś jest; pusty pokój przechodzi na eco. Przykład: harmonogram home 21, pusto 30 min: eco 18.\n- **Raise when occupied**: harmonogram obowiązuje dla pustego pokoju; kto zostaje, podnosi go do wybranego poziomu. Przykład: gabinet w nocy na sleep 19, ktoś zostaje 5 min: home 22; pusto 30 min: z powrotem sleep 19.",
+          "description": "Wybierz, co robią czujniki obecności tego pokoju. W pokoju działa tylko jedna z dwóch opcji.\n\n- **Lower when empty** (jak dotąd): harmonogram obowiązuje, gdy ktoś jest; pusty pokój przechodzi na eco. Przykład: harmonogram home 21, pusto 30 min: eco 18.\n- **Raise when occupied**: harmonogram obowiązuje dla pustego pokoju; kto zostaje, podnosi go do wybranego poziomu. Przykład: gabinet w nocy na sleep 19, ktoś zostaje 5 min: home 22; pusto 30 min: z powrotem sleep 19.\n\nNastępna strona pyta tylko o opóźnienia wybranej opcji.",
           "data": {
             "occupancy_mode": "Czujniki obecności"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty pasuje do większości pokoi. Raise when occupied pasuje do pokoju używanego od czasu do czasu, który szybko się nagrzewa (klimatyzator, konwektor, mały pokój): przy wolnych grzejnikach lub ogrzewaniu podłogowym pokój może się nagrzać dopiero po twoim wyjściu."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Obecność: lower when empty",
+          "description": "Pusty pokój przechodzi na eco po pierwszym opóźnieniu i znów podąża za harmonogramem, gdy ktoś był obecny tak długo jak drugie.\n\nPrzykład: 30 i 10 min. Nikogo w pokoju przez 30 minut: eco. Ktoś wchodzi i zostaje: powrót do harmonogramu 10 minut później.",
+          "data": {
+            "occupancy_minutes": "Eco po braku obecności przez",
+            "occupancy_return_minutes": "Powrót z eco po obecności przez"
+          },
+          "data_description": {
+            "occupancy_minutes": "Jak długo pokój musi być pusty przed przejściem na eco.",
+            "occupancy_return_minutes": "Jak długo ktoś musi przebywać bez przerwy, zanim pokój w eco z powodu braku obecności wróci do harmonogramu. 0 = natychmiast (jak dawniej). Krótsza wizyta (ktoś po coś wchodzi i wychodzi) utrzymuje eco, a odliczanie zaczyna się od nowa przy kolejnej obecności. Obecność musi być ciągła: czujnik ruchu wyłączający się między ruchami resetuje odliczanie, więc lepiej sprawdza się czujnik obecności (mmWave) lub czujnik ruchu z długim czasem podtrzymania."
           }
         },
         "occupancy_raise": {

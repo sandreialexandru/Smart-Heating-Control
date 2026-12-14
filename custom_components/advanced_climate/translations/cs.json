@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Více čidel",
             "calibration_entities": "Kalibrační entity",
-            "occupancy_minutes": "Eco po neobsazenosti trvající",
-            "occupancy_return_minutes": "Návrat z eco po přítomnosti trvající",
             "hysteresis": "Hystereze"
           },
           "data_description": {
             "temperature_aggregation": "Při více čidlech: průměr, nejnižší hodnota nebo medián.",
             "calibration_entities": "Číselné (number) entity TRV hlavic (offset nebo externí teplota).",
-            "occupancy_minutes": "Jak dlouho musí být místnost prázdná, než přejde na eco.",
-            "occupancy_return_minutes": "Jak dlouho musí být někdo nepřetržitě přítomen, než se místnost v eco kvůli neobsazenosti vrátí k rozvrhu. 0 = ihned (jako dříve). Kratší návštěva (někdo si něco vezme a odejde) ponechá místnost v eco a počítání začne při další přítomnosti znovu. Přítomnost se počítá bez přerušení: pohybové čidlo, které se mezi pohyby vypíná, spouští počítání znovu, proto se lépe hodí čidlo přítomnosti (mmWave) nebo pohybové čidlo s dlouhou dobou vypnutí.",
             "hysteresis": "S čidlem v místnosti rozhoduje o protimrazové ochraně: pod ní se TRV hlavice naplno otevřou, až do teploty protimrazové ochrany plus tato hodnota. S volbou Dotápět, když běží kotel: když kotel běží pro jiné místnosti, místnost se dotopí, pokud je pod cílem o méně než tuto hodnotu (zatím teplo nepožaduje)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Obsazenost: co dělají senzory",
-          "description": "Vyberte, co dělají senzory obsazenosti této místnosti. V místnosti funguje jen jedna ze dvou možností.\n\n- **Lower when empty** (jako dosud): rozvrh platí, když je někdo přítomen; prázdná místnost přejde na eco. Příklad: rozvrh home 21, prázdno 30 min: eco 18.\n- **Raise when occupied**: rozvrh platí pro prázdnou místnost; kdo zůstane, zvýší ji na zvolenou úroveň. Příklad: pracovna v noci na sleep 19, někdo zůstane 5 min: home 22; prázdno 30 min: zpět na sleep 19.",
+          "description": "Vyberte, co dělají senzory obsazenosti této místnosti. V místnosti funguje jen jedna ze dvou možností.\n\n- **Lower when empty** (jako dosud): rozvrh platí, když je někdo přítomen; prázdná místnost přejde na eco. Příklad: rozvrh home 21, prázdno 30 min: eco 18.\n- **Raise when occupied**: rozvrh platí pro prázdnou místnost; kdo zůstane, zvýší ji na zvolenou úroveň. Příklad: pracovna v noci na sleep 19, někdo zůstane 5 min: home 22; prázdno 30 min: zpět na sleep 19.\n\nDalší stránka se ptá jen na zpoždění zvolené možnosti.",
           "data": {
             "occupancy_mode": "Senzory obsazenosti"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty se hodí pro většinu místností. Raise when occupied se hodí pro místnost používanou občas, která se rychle ohřeje (klimatizace, konvektor, malá místnost): s pomalými radiátory nebo podlahovým topením se místnost možná ohřeje až po vašem odchodu."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Obsazenost: lower when empty",
+          "description": "Prázdná místnost přejde na eco po prvním zpoždění a znovu se řídí rozvrhem, jakmile v ní někdo byl tak dlouho jako druhé.\n\nPříklad: 30 a 10 min. 30 minut nikdo v místnosti: eco. Někdo přijde a zůstane: za 10 minut zpět na rozvrh.",
+          "data": {
+            "occupancy_minutes": "Eco po neobsazenosti trvající",
+            "occupancy_return_minutes": "Návrat z eco po přítomnosti trvající"
+          },
+          "data_description": {
+            "occupancy_minutes": "Jak dlouho musí být místnost prázdná, než přejde na eco.",
+            "occupancy_return_minutes": "Jak dlouho musí být někdo nepřetržitě přítomen, než se místnost v eco kvůli neobsazenosti vrátí k rozvrhu. 0 = ihned (jako dříve). Kratší návštěva (někdo si něco vezme a odejde) ponechá místnost v eco a počítání začne při další přítomnosti znovu. Přítomnost se počítá bez přerušení: pohybové čidlo, které se mezi pohyby vypíná, spouští počítání znovu, proto se lépe hodí čidlo přítomnosti (mmWave) nebo pohybové čidlo s dlouhou dobou vypnutí."
           }
         },
         "occupancy_raise": {

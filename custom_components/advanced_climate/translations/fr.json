@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Plusieurs capteurs",
             "calibration_entities": "Entités de calibrage",
-            "occupancy_minutes": "Éco après absence d'occupation pendant",
-            "occupancy_return_minutes": "Retour d'éco après une présence de",
             "hysteresis": "Hystérésis"
           },
           "data_description": {
             "temperature_aggregation": "Avec plusieurs capteurs : moyenne, le plus froid ou la médiane.",
             "calibration_entities": "Les entités number de la tête thermostatique (décalage ou température externe).",
-            "occupancy_minutes": "Combien de temps la pièce doit rester vide avant de passer en éco.",
-            "occupancy_return_minutes": "Combien de temps quelqu'un doit être présent sans interruption avant qu'une pièce passée en éco faute d'occupation reprenne son planning. 0 = tout de suite (comme avant). Une visite plus courte (quelqu'un prend quelque chose et repart) laisse la pièce en éco, et le décompte reprend à zéro à la présence suivante. La présence ne compte que sans interruption : un détecteur de mouvement qui s'éteint entre deux mouvements relance le décompte. Un capteur de présence (mmWave) ou un détecteur de mouvement avec un long délai de retombée convient mieux.",
             "hysteresis": "Avec un capteur de pièce, elle décide du hors-gel : en dessous, les têtes thermostatiques sont forcées à s'ouvrir, jusqu'au hors-gel plus cette valeur. Avec « Profiter de la chaudière déjà en marche » : tant que la chaudière tourne pour d'autres pièces, la pièce en profite quand elle est sous sa consigne de moins que cette valeur (elle ne demande pas encore de chaleur)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Occupation : ce que font les capteurs",
-          "description": "Choisissez ce que font les capteurs d'occupation de cette pièce. Une seule des deux variantes agit dans une pièce.\n\n- **Lower when empty** (comme avant) : le planning vaut quand quelqu'un est là ; une pièce vide passe en eco. Exemple : planning home 21, vide 30 min : eco 18.\n- **Raise when occupied** : le planning vaut pour la pièce vide ; quelqu'un qui reste la monte à un niveau choisi. Exemple : un bureau en sleep 19 la nuit, quelqu'un reste 5 min : home 22 ; vide 30 min : retour en sleep 19.",
+          "description": "Choisissez ce que font les capteurs d'occupation de cette pièce. Une seule des deux variantes agit dans une pièce.\n\n- **Lower when empty** (comme avant) : le planning vaut quand quelqu'un est là ; une pièce vide passe en eco. Exemple : planning home 21, vide 30 min : eco 18.\n- **Raise when occupied** : le planning vaut pour la pièce vide ; quelqu'un qui reste la monte à un niveau choisi. Exemple : un bureau en sleep 19 la nuit, quelqu'un reste 5 min : home 22 ; vide 30 min : retour en sleep 19.\n\nLa page suivante demande seulement les délais de la variante choisie.",
           "data": {
             "occupancy_mode": "Les capteurs d'occupation"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty convient à la plupart des pièces. Raise when occupied convient à une pièce utilisée de temps en temps qui chauffe vite (climatiseur, convecteur, petite pièce) : avec des radiateurs lents ou un plancher chauffant, la pièce risque de chauffer seulement après votre départ."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Occupation : lower when empty",
+          "description": "Une pièce vide passe en eco après le premier délai et reprend son planning dès que quelqu'un a été présent pendant le second.\n\nExemple : 30 et 10 min. Personne dans la pièce pendant 30 minutes : eco. Quelqu'un entre et reste : retour au planning 10 minutes plus tard.",
+          "data": {
+            "occupancy_minutes": "Éco après absence d'occupation pendant",
+            "occupancy_return_minutes": "Retour d'éco après une présence de"
+          },
+          "data_description": {
+            "occupancy_minutes": "Combien de temps la pièce doit rester vide avant de passer en éco.",
+            "occupancy_return_minutes": "Combien de temps quelqu'un doit être présent sans interruption avant qu'une pièce passée en éco faute d'occupation reprenne son planning. 0 = tout de suite (comme avant). Une visite plus courte (quelqu'un prend quelque chose et repart) laisse la pièce en éco, et le décompte reprend à zéro à la présence suivante. La présence ne compte que sans interruption : un détecteur de mouvement qui s'éteint entre deux mouvements relance le décompte. Un capteur de présence (mmWave) ou un détecteur de mouvement avec un long délai de retombée convient mieux."
           }
         },
         "occupancy_raise": {

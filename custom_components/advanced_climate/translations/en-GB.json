@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Several sensors",
             "calibration_entities": "Calibration entities",
-            "occupancy_minutes": "Eco after no occupancy for",
-            "occupancy_return_minutes": "Back from eco after presence of",
             "hysteresis": "Hysteresis"
           },
           "data_description": {
             "temperature_aggregation": "With several sensors: average, the coldest or the median.",
             "calibration_entities": "The TRV number entities (offset or external temperature).",
-            "occupancy_minutes": "How long the room must be empty before eco.",
-            "occupancy_return_minutes": "How long someone must be present without a break before a room in eco for no occupancy follows its schedule again. 0 = at once (as before). A shorter visit (someone takes something and leaves) keeps the room in eco, and the count starts again at the next presence. Presence counts without a break: a motion sensor that turns off between movements starts the count again, so a presence sensor (mmWave) or a motion sensor with a long clear time suits it better.",
             "hysteresis": "With a room sensor, it decides the frost protection: below it the TRVs are boosted to open, until frost protection plus this value. With Top up while the boiler runs: while the boiler runs for other rooms, the room is topped up when it is below its target by less than this value (it does not ask for heat yet)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Occupancy: what the sensors do",
-          "description": "Choose what the occupancy sensors of this room do. Only one of the two works in a room.\n\n- **Lower when empty** (as before): the schedule is for when someone is in; an empty room goes to eco. Example: schedule home 21, empty for 30 min: eco 18.\n- **Raise when occupied**: the schedule is for when the room is empty; someone who stays raises it to a level you choose. Example: a study on sleep 19 at night, someone stays 5 min: home 22; empty for 30 min: back to sleep 19.",
+          "description": "Choose what the occupancy sensors of this room do. Only one of the two works in a room.\n\n- **Lower when empty** (as before): the schedule is for when someone is in; an empty room goes to eco. Example: schedule home 21, empty for 30 min: eco 18.\n- **Raise when occupied**: the schedule is for when the room is empty; someone who stays raises it to a level you choose. Example: a study on sleep 19 at night, someone stays 5 min: home 22; empty for 30 min: back to sleep 19.\n\nThe next page asks only the delays of the one you choose.",
           "data": {
             "occupancy_mode": "The occupancy sensors"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty fits most rooms. Raise when occupied fits a room used now and then that heats up fast (an AC, a convector, a small room): with slow radiators or underfloor heating, the room may get warm only after you have left."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Occupancy: lower when empty",
+          "description": "An empty room goes to eco after the first delay, and follows its schedule again once someone has been present for the second.\n\nExample: 30 and 10 min. Nobody in the room for 30 minutes: eco. Someone comes in and stays: back to the schedule 10 minutes later.",
+          "data": {
+            "occupancy_minutes": "Eco after no occupancy for",
+            "occupancy_return_minutes": "Back from eco after presence of"
+          },
+          "data_description": {
+            "occupancy_minutes": "How long the room must be empty before eco.",
+            "occupancy_return_minutes": "How long someone must be present without a break before a room in eco for no occupancy follows its schedule again. 0 = at once (as before). A shorter visit (someone takes something and leaves) keeps the room in eco, and the count starts again at the next presence. Presence counts without a break: a motion sensor that turns off between movements starts the count again, so a presence sensor (mmWave) or a motion sensor with a long clear time suits it better."
           }
         },
         "occupancy_raise": {

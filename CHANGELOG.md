@@ -16,8 +16,9 @@ GitHub releases.
   after no presence for* (30 min by default). Only over a colder plain
   schedule; windows, manual changes, the modes, presence and the optimal start
   or stop still come first, and nothing is kept over a restart. Chosen per
-  room in the new *Occupancy* form; rooms left on *Lower when empty* work as
-  before.
+  room in the new *Occupancy* form, followed by the delays of the choice only
+  (the two delays of *Lower when empty* moved there from *Sensors: details*);
+  rooms left on *Lower when empty* work as before.
 - 🇺🇦 **Ukrainian language support** for the integration, card, panel, visual card
   editor, notifications and scenarios, by afok1977-collab.
 - 🇵🇱 **Polish language support** for the integration, card, panel, visual card

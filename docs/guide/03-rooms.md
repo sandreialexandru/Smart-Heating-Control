@@ -219,8 +219,6 @@ The second form, **Sensors: details**, appears only when needed:
 | --- | --- | --- | --- |
 | Several sensors | Average | with several temperature sensors | *Average*, *Minimum* (the coldest) or *Median*. |
 | Calibration entities | – | with calibration | The TRV number entities (offset or external temperature). The integration finds the TRV of every entity by itself (same device). Required: without them the calibration would do nothing. |
-| Eco after no occupancy for | 30 min (1 – 720) | with occupancy sensors | How long the room must be empty before `eco`. |
-| Back from eco after presence of | 0 min (0 – 60) | with occupancy sensors | How long someone must be present without a break before a room in `eco` for no occupancy follows the schedule again. 0 = at once. A shorter visit keeps the room in `eco` and the count starts again at the next presence. |
 
 **Calibration example** (chosen values). The TRV says 22 °C (it sits next to the
 radiator), the wall sensor says 20.5 °C, and the TRV offset is 0 now. With
@@ -256,8 +254,16 @@ sensors). One of two, for each room:
   for when someone is in, and an empty room goes to `eco` as described above.
 - **Raise when occupied**: the schedule is for when the room is empty, and
   someone who stays raises the room to a level you choose. For a room used now
-  and then, such as a study used some evenings. The delays of *Lower when
-  empty* are then not asked.
+  and then, such as a study used some evenings.
+
+The next form asks only the delays of the choice. **Lower when empty**:
+
+| Field | Default | What it does |
+| --- | --- | --- |
+| Eco after no occupancy for | 30 min (1 – 720) | How long the room must be empty before `eco`. |
+| Back from eco after presence of | 0 min (0 – 60) | How long someone must be present without a break before a room in `eco` for no occupancy follows the schedule again. 0 = at once. A shorter visit keeps the room in `eco` and the count starts again at the next presence. |
+
+**Raise when occupied**:
 
 | Field | Default | What it does |
 | --- | --- | --- |

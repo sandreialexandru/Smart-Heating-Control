@@ -717,15 +717,11 @@
           "data": {
             "temperature_aggregation": "Flere sensorer",
             "calibration_entities": "Kalibreringsentiteter",
-            "occupancy_minutes": "Eco efter ingen tilstedeværelse i",
-            "occupancy_return_minutes": "Tilbage fra eco efter tilstedeværelse i",
             "hysteresis": "Hysterese"
           },
           "data_description": {
             "temperature_aggregation": "Ved flere sensorer: gennemsnit, den koldeste eller medianen.",
             "calibration_entities": "Radiatortermostatens nummerentiteter (forskydning eller ekstern temperatur).",
-            "occupancy_minutes": "Hvor længe rummet skal være tomt før eco.",
-            "occupancy_return_minutes": "Hvor længe nogen skal være til stede uden afbrydelse, før et rum i eco pga. manglende tilstedeværelse følger sin tidsplan igen. 0 = med det samme (som før). Et kortere besøg (nogen henter noget og går igen) holder rummet i eco, og optællingen starter forfra ved næste tilstedeværelse. Tilstedeværelse tæller uden afbrydelse: en bevægelsessensor, der slukker mellem bevægelser, starter optællingen forfra, så en tilstedeværelsessensor (mmWave) eller en bevægelsessensor med lang udløbstid passer bedre.",
             "hysteresis": "Med en rumsensor afgør den frostsikringen: under denne værdi åbnes radiatortermostaterne helt indtil frostsikring plus denne værdi. Med 'Eftervarm, mens fyret kører': mens fyret kører for andre rum, eftervarmes rummet, når det er under måltemperaturen med mindre end denne værdi (det beder endnu ikke om varme)."
           }
         },
@@ -809,12 +805,24 @@
         },
         "occupancy": {
           "title": "Tilstedeværelse: hvad sensorerne gør",
-          "description": "Vælg, hvad rummets tilstedeværelsessensorer gør. I et rum virker kun én af de to.\n\n- **Lower when empty** (som før): tidsplanen gælder, når nogen er der; et tomt rum går til eco. Eksempel: tidsplan home 21, tomt i 30 min: eco 18.\n- **Raise when occupied**: tidsplanen gælder for det tomme rum; den, der bliver, hæver det til et valgt niveau. Eksempel: et kontor på sleep 19 om natten, nogen bliver 5 min: home 22; tomt i 30 min: tilbage til sleep 19.",
+          "description": "Vælg, hvad rummets tilstedeværelsessensorer gør. I et rum virker kun én af de to.\n\n- **Lower when empty** (som før): tidsplanen gælder, når nogen er der; et tomt rum går til eco. Eksempel: tidsplan home 21, tomt i 30 min: eco 18.\n- **Raise when occupied**: tidsplanen gælder for det tomme rum; den, der bliver, hæver det til et valgt niveau. Eksempel: et kontor på sleep 19 om natten, nogen bliver 5 min: home 22; tomt i 30 min: tilbage til sleep 19.\n\nNæste side spørger kun om forsinkelserne for det valgte.",
           "data": {
             "occupancy_mode": "Tilstedeværelsessensorerne"
           },
           "data_description": {
             "occupancy_mode": "Lower when empty passer til de fleste rum. Raise when occupied passer til et rum, der bruges en gang imellem og varmes hurtigt op (aircondition, konvektor, lille rum): med langsomme radiatorer eller gulvvarme bliver rummet måske først varmt, når du er gået."
+          }
+        },
+        "occupancy_lower": {
+          "title": "Tilstedeværelse: lower when empty",
+          "description": "Et tomt rum går til eco efter den første forsinkelse og følger tidsplanen igen, når nogen har været til stede lige så længe som den anden.\n\nEksempel: 30 og 10 min. Ingen i rummet i 30 minutter: eco. Nogen kommer ind og bliver: tilbage til tidsplanen 10 minutter senere.",
+          "data": {
+            "occupancy_minutes": "Eco efter ingen tilstedeværelse i",
+            "occupancy_return_minutes": "Tilbage fra eco efter tilstedeværelse i"
+          },
+          "data_description": {
+            "occupancy_minutes": "Hvor længe rummet skal være tomt før eco.",
+            "occupancy_return_minutes": "Hvor længe nogen skal være til stede uden afbrydelse, før et rum i eco pga. manglende tilstedeværelse følger sin tidsplan igen. 0 = med det samme (som før). Et kortere besøg (nogen henter noget og går igen) holder rummet i eco, og optællingen starter forfra ved næste tilstedeværelse. Tilstedeværelse tæller uden afbrydelse: en bevægelsessensor, der slukker mellem bevægelser, starter optællingen forfra, så en tilstedeværelsessensor (mmWave) eller en bevægelsessensor med lang udløbstid passer bedre."
           }
         },
         "occupancy_raise": {

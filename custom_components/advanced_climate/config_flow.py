@@ -2327,15 +2327,6 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
             fields[_req(CONF_CALIBRATION_ENTITIES, d, ROOM_DEFAULTS)] = _entity(
                 "number", multiple=True
             )
-        # The delays of *Lower when empty*; a room set to raise when occupied has
-        # its own on the next page.
-        if as_list(d.get(CONF_OCCUPANCY_SENSORS)) and not _raises(d):
-            fields[_req(CONF_OCCUPANCY_MINUTES, d, ROOM_DEFAULTS)] = _number(1, 720, 1, "min")
-            # A value saved with the older maximum (120) is shown as the new one.
-            back = min(float(d.get(CONF_OCCUPANCY_RETURN_MINUTES, 0) or 0), OCCUPANCY_RETURN_MAX)
-            fields[vol.Required(CONF_OCCUPANCY_RETURN_MINUTES, default=back)] = _number(
-                0, OCCUPANCY_RETURN_MAX, 1, "min"
-            )
         # TRVs with a room sensor are boosted for frost protection until frost
         # protection + hysteresis, and a room topped up while the boiler runs
         # uses it as its band; asked here when no earlier step asked for it.
@@ -2384,8 +2375,28 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
             self._data = _merge(self._data, schema, self._kept(user_input))
             if _raises(self._data):
                 return await self.async_step_occupancy_raise()
-            return await self.async_step_windows()
+            return await self.async_step_occupancy_lower()
         return self.async_show_form(step_id="occupancy", data_schema=schema)
+
+    async def async_step_occupancy_lower(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """Lower when empty: the two delays."""
+        d = self._shown()
+        # A value saved with the older maximum (120) is shown as the new one.
+        back = min(float(d.get(CONF_OCCUPANCY_RETURN_MINUTES, 0) or 0), OCCUPANCY_RETURN_MAX)
+        schema = vol.Schema(
+            {
+                _req(CONF_OCCUPANCY_MINUTES, d, ROOM_DEFAULTS): _number(1, 720, 1, "min"),
+                vol.Required(CONF_OCCUPANCY_RETURN_MINUTES, default=back): _number(
+                    0, OCCUPANCY_RETURN_MAX, 1, "min"
+                ),
+            }
+        )
+        if user_input is not None:
+            self._data = _merge(self._data, schema, self._kept(user_input))
+            return await self.async_step_windows()
+        return self.async_show_form(step_id="occupancy_lower", data_schema=schema)
 
     async def async_step_occupancy_raise(
         self, user_input: dict[str, Any] | None = None

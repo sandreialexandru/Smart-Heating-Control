@@ -235,7 +235,13 @@ atingere (tăiat cât e ascuns); alegerea se păstrează în acest browser pentr
 toate graficele.
 
 Valorile se citesc cu mouse-ul, la atingere sau trăgând pe grafic, într-o
-căsuță opacă (și la temele cu carduri transparente). Zoom cu butoanele (1h, 6h,
+căsuță opacă (și la temele cu carduri transparente). Peste o perioadă de
+încălzire, căsuța spune și cât a durat (*Încălzește · 42 min*), cât a durat
+până acum dacă încă încălzește (*Încălzește · 18 min până acum*) și cât durează
+încălzirea așteptată; pe telefon se mută în partea în care încape. Cât SHC a
+ținut camera oprită (o fereastră setată să oprească, Summer, în afara
+sezonului, vreme caldă), linia țintei se oprește și reîncepe la următoarea
+țintă, în loc să ducă ultima țintă peste acel timp. Zoom cu butoanele (1h, 6h,
 −, +), dublu clic, ciupire sau Ctrl + rotiță, de la 20 de minute până la cele 7
 zile; **⤢** revine la ultimele 24 de ore și următoarele 12. Deplasarea prin
 istoric se face trăgând fereastra din **bara de navigare** de sub grafic sau

@@ -236,7 +236,13 @@ tapped (crossed out while hidden); the choice is kept in this browser for all
 the charts.
 
 Values are read with the mouse, by tapping or by dragging on the chart, in an
-opaque box (also with themes whose cards are transparent). Zoom with the
+opaque box (also with themes whose cards are transparent). Over a heating
+period the box also says how long it lasted (*Heating · 42 min*), how long so
+far while the room still heats (*Heating · 18 min so far*), and how long the
+expected heating ahead lasts; on a phone it goes to the side where it fits.
+While SHC kept the room off (a window set to turn off, Summer, out of season,
+warm outside), the target line stops and starts again with the next target,
+instead of carrying the last one over that time. Zoom with the
 buttons (1h, 6h, −, +), double click, pinch or Ctrl + wheel, from 20 minutes up
 to the 7 days; **⤢** goes back to the last 24 hours and the next 12. Move through
 the history by dragging the window in the **navigation bar** below the chart, or

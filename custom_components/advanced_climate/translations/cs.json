@@ -1398,6 +1398,14 @@
     "scenario_problem": {
       "title": "Scénář {scenario} nelze plně použít",
       "description": "V domě {house} má scénář **{scenario}** místnosti, které se při jeho volbě přeskočí: {details}.\n\nPřekonfigurujte scénář (Nastavení → Zařízení a služby → Smart Heating Control) nebo ho smažte. Tato zpráva sama zmizí, jakmile bude vše opraveno."
+    },
+    "room_heats_nothing": {
+      "title": "{room}: nic ji nevytápí",
+      "description": "V domě {house} je místnost **{room}** vytápěna přes relé, ale žádné relé nemá a netopí ani ze zdroje tepla domu (žádný není nastaven, nebo je pro tuto místnost vypnutý). Nic ji nevytápí.\n\nOtevřete místnost (Nastavení → Zařízení a služby → Smart Heating Control) a přidejte její relé, nebo nastavte zdroj tepla domu. Zpráva zmizí sama, jakmile bude opraveno."
+    },
+    "room_circuit_missing": {
+      "title": "{room} je na okruhu, který dům už nemá",
+      "description": "V domě {house} je místnost **{room}** na relé okruhu {circuit}, které už není okruhem domu. Místnost se bere jako bez okruhu, takže její radiátory nemusí dostávat vodu, i když topí.\n\nVraťte relé mezi okruhy domu, nebo zvolte pro místnost jiný okruh. Zpráva zmizí sama, jakmile bude opraveno."
     }
   }
 }

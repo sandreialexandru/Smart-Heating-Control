@@ -41,6 +41,7 @@ jobs:
       - run: >-
           mypy --follow-imports=silent --ignore-missing-imports
           custom_components/advanced_climate/alerts.py
+          custom_components/advanced_climate/device_trust.py
           custom_components/advanced_climate/device_echo.py
           custom_components/advanced_climate/engine.py
           custom_components/advanced_climate/learning.py

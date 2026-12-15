@@ -1398,6 +1398,14 @@
     "scenario_problem": {
       "title": "Szenario {scenario} lässt sich nicht vollständig anwenden",
       "description": "Im Haus {house} hat das Szenario **{scenario}** Räume, die beim Auswählen übersprungen werden: {details}.\n\nKonfiguriere das Szenario neu (Einstellungen → Geräte & Dienste → Smart Heating Control) oder lösche es. Diese Meldung verschwindet von selbst, sobald es behoben ist."
+    },
+    "room_heats_nothing": {
+      "title": "{room} hat nichts, was ihn heizt",
+      "description": "Im Haus {house} wird der Raum **{room}** über ein Relais geheizt, hat aber kein Relais und heizt auch nicht über eine Wärmequelle des Hauses (keine eingestellt oder für diesen Raum ausgeschaltet). Nichts heizt ihn.\n\nÖffne den Raum (Einstellungen → Geräte & Dienste → Smart Heating Control) und füge sein Relais hinzu, oder stelle die Wärmequelle des Hauses ein. Diese Meldung verschwindet von selbst, sobald es behoben ist."
+    },
+    "room_circuit_missing": {
+      "title": "{room} liegt auf einem Heizkreis, den das Haus nicht mehr hat",
+      "description": "Im Haus {house} liegt der Raum **{room}** auf dem Kreisrelais {circuit}, das kein Heizkreis des Hauses mehr ist. Der Raum gilt als ohne Heizkreis, daher bekommen seine Heizkörper eventuell kein Wasser, während er heizt.\n\nFüge das Relais wieder zu den Heizkreisen des Hauses hinzu oder wähle einen anderen Heizkreis für den Raum. Diese Meldung verschwindet von selbst, sobald es behoben ist."
     }
   }
 }

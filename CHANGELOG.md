@@ -20,6 +20,21 @@ GitHub releases.
   (the two delays of *Lower when empty* moved there from *Sensors: details*);
   rooms left on *Lower when empty* work as before.
 
+### Changed
+
+- 🔎 **What a thermostat reports is judged in one place**: off, did not accept
+  the target, says heating against its own reading, or believed. The heat
+  demand is the same as before; the *Decision* sensor now shows the verdict on
+  each thermostat in `device_trust`, with the reason, and a thermostat that keeps
+  saying heating over a degree above its own target raises an alert (after the
+  time of an unavailable device), since the device or its integration needs a
+  look.
+
+- 🛠️ **Setup mistakes in Repairs**: a relay room with no relay and no heat
+  source of the house to heat it, and a room on a circuit relay that is no
+  longer a circuit of the house, are told in *Settings → Repairs*. Messages
+  only; they go away once the setting is fixed.
+
 ### Fixed
 
 - 🧯 **A TRV that is off no longer starts the heat source**: a thermostat

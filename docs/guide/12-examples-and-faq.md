@@ -71,6 +71,88 @@ The schedule day now starts at 05:00. On Friday between 00:00 and 05:00 (still a
 work) Thursday is used, i.e. the `workday` profile with `home` from 14:00. At
 05:00 Friday begins: you sleep (`sleep`) until 14:00.
 
+### E. Boiler with a relay and zone pumps
+
+**What you have:** a boiler started by a relay, two zones of the house, each with
+its own pump on a smart plug, and a temperature sensor (or a thermostat that
+reports its temperature) in each zone.
+
+1. Create the house, *Heating of the whole house*: *Each room heats separately*.
+2. Options → *Heat source and heat demand*: *Heat source* = the relay of the
+   boiler.
+3. Add one room per zone: *Switch (relay)*, *Switches (relays)* = the plug of
+   that zone's pump, *Heats from the heat source of the house* on, the
+   temperature sensor of the zone.
+
+A zone that needs heat turns its pump on and the boiler starts; when no zone
+asks any more, the boiler stops. The boiler relay is set **once**, at the house,
+not in the zones: a device has one role, so the same relay cannot be the relay
+of two rooms.
+
+### F. A boiler thermostat as the heat source, TRVs in some rooms
+
+**What you have:** a thermostat that starts the boiler (in the hallway, for
+example), TRVs in a few rooms, plain radiators without valves in the others.
+
+1. Create the house, *Heating of the whole house*: *Each room heats separately*.
+2. Options → *Heat source and heat demand*: *Heat source* = the thermostat; on
+   the next page *Start and stop the source by its temperature* on, and *Heat
+   source idle temperature* for the rooms without valves (e.g. 18.5 °C).
+3. Add a room for each room with TRVs: *Other thermostats / TRVs*, command
+   *Temperature*.
+
+While a TRV room asks for heat, the thermostat gets the maximum and the boiler
+runs; while none asks, the thermostat keeps its own area at the idle
+temperature by its own sensor, which also warms the rooms without valves. The
+thermostat cannot also be the device of a room. For those rooms only at certain
+hours, see the next setup.
+
+### G. Radiators without valves on a schedule
+
+**What you have:** setup B or F, plus rooms with plain radiators (no TRV, no
+relay) that should be kept warm only at certain hours.
+
+1. Add a room for them: *Switch (relay)*, leave *Switches (relays)* empty,
+   *Heats from the heat source of the house* on.
+2. Its *Temperature sensors*: a sensor in one of those rooms.
+3. Its schedule: e.g. `home` only in the hours you want, a lower level the rest
+   of the time.
+
+While that room is below its target it starts the heat source like any room;
+the rest of the time it asks for nothing. (Without a heat source of the house,
+such a room has nothing to heat it: it is told in *Settings → Repairs*.)
+
+### H. TRVs that measure next to the radiator
+
+**What you have:** TRVs that read too warm (they sit on the radiator) and a room
+sensor in each room.
+
+1. In the room: the room sensor in *Temperature sensors*, *TRV calibration* =
+   *External temperature input* (or *Offset* when the TRV has no input for an
+   outside temperature).
+2. Optionally *Heat by the room sensor*: the room then asks for heat by its
+   sensor, not by what the TRV reports. *Temperature while heating* sets what
+   the TRVs get meanwhile: empty = the maximum of the house (the TRV stays open
+   until the room is warm); the lowest value = the target itself (the TRV also
+   stops at the target by itself if Home Assistant is down).
+
+The *Decision* sensor of the room shows in `device_trust` whether the report of
+each TRV is believed, and why not when it is not.
+
+### I. One boiler, several heating circuits
+
+**What you have:** a boiler, a zone valve or a pump per floor on relays, TRVs in
+the rooms of each floor.
+
+1. Options → *Heat source and heat demand*: *Heat source* = the relay of the
+   boiler, and *Circuit relays* = the relays of the floors.
+2. In each room, on the page *Heat source of the house*: its *Circuit*.
+
+A room that asks for heat opens its circuit first, then the boiler starts; when
+no room of a circuit needs it, the boiler stops first and the circuit closes
+after it. If a circuit relay is removed from the house later, its rooms are
+told in *Settings → Repairs*.
+
 ## Frequent questions
 
 **Do I have to add rooms?**

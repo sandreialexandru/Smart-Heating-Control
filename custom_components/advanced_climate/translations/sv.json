@@ -1398,6 +1398,14 @@
     "scenario_problem": {
       "title": "Scenario {scenario} kunde inte aktiveras för alla rum",
       "description": "I huset {house} hoppas följande rum över när scenariot **{scenario}** väljs: {details}.\n\nKonfigurera om scenariot under Inställningar → Enheter och tjänster → Smart Heating Control, eller ta bort det. Meddelandet försvinner när problemet är åtgärdat."
+    },
+    "room_heats_nothing": {
+      "title": "{room} har inget som värmer det",
+      "description": "I huset {house} värms rummet **{room}** med ett relä men har inget relä, och värms inte heller av en värmekälla i huset (ingen inställd, eller avstängd för detta rum). Inget värmer det.\n\nÖppna rummet (Inställningar → Enheter och tjänster → Smart Heating Control) och lägg till dess relä, eller ställ in husets värmekälla. Meddelandet försvinner av sig självt när det är åtgärdat."
+    },
+    "room_circuit_missing": {
+      "title": "{room} ligger på en krets som huset inte längre har",
+      "description": "I huset {house} ligger rummet **{room}** på kretsreläet {circuit}, som inte längre är en krets i huset. Rummet räknas som utan krets, så dess element kanske inte får vatten medan det värmer.\n\nLägg tillbaka reläet bland husets kretsar eller välj en annan krets för rummet. Meddelandet försvinner av sig självt när det är åtgärdat."
     }
   }
 }

@@ -381,6 +381,12 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "circuit": room.circuit,
             # The entities of the room with their role, for the Details of the card.
             "devices": room.devices(),
+            # What the room made of each thermostat's own report (device_trust):
+            # believed, off, did not take the target, an old report...
+            "device_trust": {
+                entity_id: {"verdict": v.kind, "reason": v.reason}
+                for entity_id, v in room.device_verdicts.items()
+            },
             "device_levels": room.device_levels,
             "heat_demand": room.heat_demand,
             "heating": room.heating,

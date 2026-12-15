@@ -1398,6 +1398,14 @@
     "scenario_problem": {
       "title": "Scenario {scenario} kan niet volledig worden toegepast",
       "description": "In het huis {house} heeft het scenario **{scenario}** kamers die worden overgeslagen als je het kiest: {details}.\n\nConfigureer het scenario opnieuw (Instellingen → Apparaten en diensten → Smart Heating Control) of verwijder het. Deze melding verdwijnt vanzelf zodra het is opgelost."
+    },
+    "room_heats_nothing": {
+      "title": "{room} heeft niets dat hem verwarmt",
+      "description": "In het huis {house} wordt de kamer **{room}** via een relais verwarmd, maar heeft geen relais en verwarmt ook niet via een warmtebron van het huis (geen ingesteld of uitgezet voor deze kamer). Niets verwarmt hem.\n\nOpen de kamer (Instellingen → Apparaten & diensten → Smart Heating Control) en voeg het relais toe, of stel de warmtebron van het huis in. Deze melding verdwijnt vanzelf zodra het is opgelost."
+    },
+    "room_circuit_missing": {
+      "title": "{room} ligt op een circuit dat het huis niet meer heeft",
+      "description": "In het huis {house} ligt de kamer **{room}** op het circuitrelais {circuit}, dat geen circuit van het huis meer is. De kamer geldt als zonder circuit, dus de radiatoren krijgen misschien geen water terwijl ze verwarmt.\n\nVoeg het relais weer toe aan de circuits van het huis of kies een ander circuit voor de kamer. Deze melding verdwijnt vanzelf zodra het is opgelost."
     }
   }
 }

@@ -1398,6 +1398,14 @@
     "scenario_problem": {
       "title": "A(z) {scenario} forgatókönyv nem alkalmazható teljesen",
       "description": "A(z) {house} házban a(z) **{scenario}** forgatókönyvnek vannak szobái, amelyeket kiválasztáskor kihagy: {details}.\n\nÁllítsd át a forgatókönyvet (Beállítások → Eszközök és szolgáltatások → Smart Heating Control), vagy töröld. Ez az üzenet magától eltűnik, ha javítva van."
+    },
+    "room_heats_nothing": {
+      "title": "{room}: semmi sem fűti",
+      "description": "A(z) {house} házban a(z) **{room}** szobát relé fűtené, de nincs relé, és a ház hőforrásáról sem fűt (nincs beállítva, vagy ki van kapcsolva ehhez a szobához). Semmi sem fűti.\n\nNyisd meg a szobát (Beállítások → Eszközök és szolgáltatások → Smart Heating Control), és add hozzá a reléjét, vagy állítsd be a ház hőforrását. Ez az üzenet magától eltűnik, ha javítva van."
+    },
+    "room_circuit_missing": {
+      "title": "{room}: olyan körön van, amely már nincs a házban",
+      "description": "A(z) {house} házban a(z) **{room}** szoba a(z) {circuit} körrelén van, amely már nem köre a háznak. A szobát kör nélkülinek veszi, így a radiátorai fűtés közben is víz nélkül maradhatnak.\n\nAdd vissza a relét a ház köreihez, vagy válassz másik kört a szobának. Ez az üzenet magától eltűnik, ha javítva van."
     }
   }
 }

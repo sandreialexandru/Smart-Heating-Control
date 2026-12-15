@@ -17,7 +17,7 @@ from homeassistant.const import (
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
 )
-from homeassistant.core import Event, EventStateChangedData, HomeAssistant, State, callback
+from homeassistant.core import Event, EventStateChangedData, State, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import (
     area_registry as ar,
@@ -127,6 +127,7 @@ from .const import (
     WEEKDAYS,
 )
 from .device_echo import DeviceLimits, SentValues
+from .device_trust import FALLBACK, OWN, TRUSTED, Verdict, judge
 from .engine import (
     KIND_NONE,
     KIND_OFF,
@@ -180,20 +181,6 @@ if TYPE_CHECKING:
     from .house import House
 
 _LOGGER = logging.getLogger(__name__)
-
-
-# A thermostat that says "heating" while its own reading is more than this above
-# its own target contradicts itself: it regulates within a few tenths around the
-# target, so over a degree above it is an old report, not heat asked for (#111).
-# Up to a degree above is still believed (#104).
-STALE_HEATING_MARGIN = 1.0
-
-
-def _stale_heating(hass: HomeAssistant, state: State) -> bool:
-    """Its "heating" is an old report: its own reading is over a degree above its target."""
-    current = climate_temp(hass, state, "current_temperature")
-    target = climate_temp(hass, state, ATTR_TEMPERATURE)
-    return current is not None and target is not None and current > target + STALE_HEATING_MARGIN
 
 
 class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
@@ -387,6 +374,10 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         # alert), with that target: their "heating" is not trusted for the demand
         # until they hold a target again (#104).
         self.not_accepted: dict[str, Target] = {}
+        # What the room made of each thermostat at the last evaluation (device_trust).
+        self.device_verdicts: dict[str, Verdict] = {}
+        # Since when each thermostat says heating against its own reading (alert).
+        self._ignored_since: dict[str, datetime] = {}
         self._unavailable_since: dict[str, datetime] = {}
         # Temperature sensors told as silent (no report for long).
         self._silent: set[str] = set()
@@ -1884,46 +1875,49 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
             demand = self._boost_demand  # from the room sensor, with the hysteresis
         else:
             hysteresis = float(self.config[CONF_HYSTERESIS])
+            verdicts: dict[str, Verdict] = {}
             for entity_id in self.climates:
                 state = self.hass.states.get(entity_id)
-                if not valid(state):
-                    continue
-                action = state.attributes.get("hvac_action")  # type: ignore[union-attr]
                 expected = self.not_accepted.get(entity_id)
-                if expected is not None and self._matches(state, expected):  # type: ignore[arg-type]
+                if expected is not None and valid(state) and self._matches(state, expected):  # type: ignore[arg-type]
                     del self.not_accepted[entity_id]  # it holds the target again
                     expected = None
-                if expected is not None:
-                    # It does not take the target: its own "heating" (a TRV stuck
-                    # after a reset, still online) is not trusted. The room's own
-                    # temperature and target decide, with the hysteresis (#104).
+                verdict = judge(
+                    available=valid(state),
+                    is_off=valid(state) and state.state == STATE_OFF,  # type: ignore[union-attr]
+                    action=state.attributes.get("hvac_action") if valid(state) else None,  # type: ignore[union-attr]
+                    current=climate_temp(self.hass, state, "current_temperature")
+                    if valid(state)
+                    else None,
+                    target=climate_temp(self.hass, state, ATTR_TEMPERATURE)
+                    if valid(state)
+                    else None,
+                    not_accepted=expected is not None,
+                )
+                verdicts[entity_id] = verdict
+                if verdict.kind == TRUSTED:
+                    demand = demand or verdict.heating
+                elif verdict.kind == FALLBACK:
+                    # It does not take the target: the room's own temperature and
+                    # target decide, with the hysteresis (#104).
                     current, target = self.current_temp, self.target_temperature
-                    if current is None or target is None:
-                        continue
-                    if current <= target - hysteresis or (
-                        current < target + hysteresis and self.heat_demand
+                    if (
+                        current is not None
+                        and target is not None
+                        and (
+                            current <= target - hysteresis
+                            or (current < target + hysteresis and self.heat_demand)
+                        )
                     ):
                         demand = True  # below the band, or inside it while heating
-                    continue
-                if action is not None:
-                    # A thermostat that is off asks for nothing: its "heating" is
-                    # an old report (a TRV turned off, or one whose state was not
-                    # sent again after Home Assistant restarted, #109). Nor does
-                    # one whose own reading is well above its own target (#111):
-                    # it contradicts itself, e.g. "heating" at 7 degrees in a room
-                    # at 18, which kept the boiler on even in mode Off.
-                    if state.state != STATE_OFF and not _stale_heating(self.hass, state):  # type: ignore[arg-type,union-attr]
-                        demand = demand or action == "heating"
-                    continue
-                # No hvac_action: heating is decided with the hysteresis, like a relay.
-                current = climate_temp(self.hass, state, "current_temperature")
-                target = climate_temp(self.hass, state, ATTR_TEMPERATURE)
-                if state.state == STATE_OFF or current is None or target is None:  # type: ignore[union-attr]
-                    continue
-                if current <= target - hysteresis:
-                    demand = True
-                elif current < target + hysteresis and self.heat_demand:
-                    demand = True  # between the limits: keep heating
+                elif verdict.kind == OWN:
+                    # No hvac_action: heating is decided with the hysteresis, like a relay.
+                    current, target = verdict.current, verdict.target
+                    if current <= target - hysteresis or (  # type: ignore[operator]
+                        current < target + hysteresis and self.heat_demand  # type: ignore[operator]
+                    ):
+                        demand = True
+            self.device_verdicts = verdicts
             if self._top_up_settle:
                 if self._in_top_up_band():
                     demand = False

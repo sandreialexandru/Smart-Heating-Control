@@ -326,6 +326,20 @@ it holds a target again, the room asks for heat by its own temperature and
 target, with the hysteresis, like a thermostat that does not report whether it
 heats.
 
+The same goes for what a thermostat reports in two more cases. A thermostat
+that is off asks for no heat, whatever it reports. One that says it heats while
+its own reading is over a degree above its own target contradicts itself (an
+old state, e.g. a Zigbee TRV whose state was not sent again after Home Assistant
+restarted) and is not believed either; up to a degree above, the normal
+regulation of a TRV, it is. The *Decision* sensor of the room shows, in
+`device_trust`, what the room made of each thermostat (`trusted`, `off`,
+`fallback` for one that did not accept the target, `ignored`, `own` for one
+that does not report whether it heats), with the reason. A thermostat that keeps
+contradicting itself for the time of an unavailable device raises the alert
+*… says it heats while it reads over a degree above its own target*: its report
+is not used meanwhile, but the device or its integration needs a look. Its end
+is told when it reports normally again.
+
 Until an on / off device reports the state sent to it (a Zigbee TRV or relay
 may confirm seconds later), the room takes it as sent: its older state, read
 back meanwhile, does not turn the room's heat demand on again, nor start the
@@ -388,6 +402,7 @@ as the recipient of the important alerts and of the warnings.
 | Heating for … h, but the temperature rose by only …° | see *Heating without effect* below |
 | Low battery on … | below *Low battery below* (20 % by default) |
 | … did not accept … | the command check failed twice |
+| … says it heats while it reads over a degree above its own target | a thermostat contradicts itself for longer than the alert threshold of unavailable devices; its report is not used (above, *A thermostat that did not accept the target*); its end is told |
 | … did not turn on / off | the command check of an on / off room failed twice: the device never reported the state sent to it |
 | … got … commands in … min, something keeps changing it back … | a device is changed back again and again (its own schedule, an automation, a TRV that does not keep the value): no commands to it for 15 min, to save its battery; the alert ends after a calm hour |
 | … accepts at least …, so the room is held at … | the entity of the thermostat goes no lower than that minimum (above, *The range of the entity*) |
@@ -403,6 +418,14 @@ as the recipient of the important alerts and of the warnings.
 | The control of the room / of the heat source failed … times in a row | three evaluations in a row ended in an error (the details are in the Home Assistant log); it ends at the first evaluation without one |
 | Mold risk: the coldest wall reached about …% humidity | only for a room with a *Humidity sensor* and a house with an outdoor temperature: see *Mold risk* below |
 
+
+Two setup mistakes are told in *Settings → Repairs* instead, since they come
+from the settings, not from a device: a relay room with no relay that does not
+heat from a heat source of the house either (nothing heats it; usually after the
+heat source of the house was removed), and a room on a circuit relay that is no
+longer a circuit of the house (the room is then taken as having no circuit, so
+its radiators may get no water). They change no decision and go away by
+themselves once the setting is fixed.
 
 ### Mold risk
 

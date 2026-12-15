@@ -1398,6 +1398,14 @@
     "scenario_problem": {
       "title": "Le scénario {scenario} ne peut pas être entièrement appliqué",
       "description": "Dans la maison {house}, le scénario **{scenario}** contient des pièces ignorées quand on le choisit : {details}.\n\nReconfigurez le scénario (Paramètres → Appareils et services → Smart Heating Control) ou supprimez-le. Ce message disparaît tout seul une fois le problème réglé."
+    },
+    "room_heats_nothing": {
+      "title": "{room} n'a rien qui la chauffe",
+      "description": "Dans la maison {house}, la pièce **{room}** est chauffée par un relais mais n'a pas de relais, et ne chauffe pas non plus par une source de chaleur de la maison (aucune réglée, ou désactivée pour cette pièce). Rien ne la chauffe.\n\nOuvrez la pièce (Paramètres → Appareils et services → Smart Heating Control) et ajoutez son relais, ou réglez la source de chaleur de la maison. Ce message disparaît de lui-même une fois corrigé."
+    },
+    "room_circuit_missing": {
+      "title": "{room} est sur un circuit que la maison n'a plus",
+      "description": "Dans la maison {house}, la pièce **{room}** est sur le relais de circuit {circuit}, qui n'est plus un circuit de la maison. La pièce est considérée sans circuit, ses radiateurs risquent donc de ne pas recevoir d'eau pendant qu'elle chauffe.\n\nRajoutez le relais aux circuits de la maison ou choisissez un autre circuit pour la pièce. Ce message disparaît de lui-même une fois corrigé."
     }
   }
 }

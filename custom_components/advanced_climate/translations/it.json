@@ -1398,6 +1398,14 @@
     "scenario_problem": {
       "title": "Lo scenario {scenario} non si può applicare del tutto",
       "description": "Nella casa {house}, lo scenario **{scenario}** ha stanze che vengono saltate quando lo scegli: {details}.\n\nRiconfigura lo scenario (Impostazioni → Dispositivi e servizi → Smart Heating Control) o eliminalo. Questo messaggio sparisce da solo quando il problema è risolto."
+    },
+    "room_heats_nothing": {
+      "title": "{room} non ha nulla che la scaldi",
+      "description": "Nella casa {house}, la stanza **{room}** è riscaldata da un relè ma non ha un relè, e non si scalda nemmeno con una fonte di calore della casa (nessuna impostata, o spenta per questa stanza). Nulla la scalda.\n\nApri la stanza (Impostazioni → Dispositivi e servizi → Smart Heating Control) e aggiungi il suo relè, oppure imposta la fonte di calore della casa. Questo messaggio sparisce da solo una volta corretto."
+    },
+    "room_circuit_missing": {
+      "title": "{room} è su un circuito che la casa non ha più",
+      "description": "Nella casa {house}, la stanza **{room}** è sul relè di circuito {circuit}, che non è più un circuito della casa. La stanza è considerata senza circuito, quindi i suoi radiatori potrebbero non ricevere acqua mentre scalda.\n\nAggiungi di nuovo il relè ai circuiti della casa o scegli un altro circuito per la stanza. Questo messaggio sparisce da solo una volta corretto."
     }
   }
 }

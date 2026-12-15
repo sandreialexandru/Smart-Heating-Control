@@ -1398,6 +1398,14 @@
     "scenario_problem": {
       "title": "Scenariul {scenario} nu poate fi aplicat complet",
       "description": "În casa {house}, scenariul **{scenario}** are camere care sunt sărite când e ales: {details}.\n\nReconfigurează scenariul (Setări → Dispozitive și servicii → Smart Heating Control) sau șterge-l. Mesajul dispare singur după ce problema e rezolvată."
+    },
+    "room_heats_nothing": {
+      "title": "{room} nu are nimic care s-o încălzească",
+      "description": "În casa {house}, camera **{room}** e încălzită prin releu, dar nu are releu și nici nu se încălzește de la o sursă de căldură a casei (nu e setată sau e oprită pentru această cameră). Nimic nu o încălzește.\n\nSe deschide camera (Setări → Dispozitive și servicii → Smart Heating Control) și se adaugă releul ei, sau se setează sursa de căldură a casei. Mesajul dispare singur după corectare."
+    },
+    "room_circuit_missing": {
+      "title": "{room} e pe un circuit pe care casa nu-l mai are",
+      "description": "În casa {house}, camera **{room}** e pe releul de circuit {circuit}, care nu mai e un circuit al casei. Camera e considerată fără circuit, așa că caloriferele ei pot rămâne fără apă cât încălzește.\n\nSe adaugă releul înapoi la circuitele casei sau se alege alt circuit pentru cameră. Mesajul dispare singur după corectare."
     }
   }
 }

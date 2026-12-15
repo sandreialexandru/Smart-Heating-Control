@@ -72,6 +72,91 @@ Ziua programului începe acum la 05:00. Vineri între 00:00 și 05:00 (încă î
 tură) se folosește ziua de joi, adică profilul `workday` cu `home` de la 14:00.
 La 05:00 începe ziua de vineri: somn (`sleep`) până la 14:00.
 
+### E. Centrală cu releu și pompe de zonă
+
+**Ce există:** o centrală pornită de un releu, două zone ale casei, fiecare cu
+pompa ei pe o priză smart, și un senzor de temperatură (sau un termostat care
+își raportează temperatura) în fiecare zonă.
+
+1. Se creează casa, *Încălzirea întregii case*: *Fiecare cameră se încălzește
+   separat*.
+2. Opțiuni → *Sursa de căldură și cererea de căldură*: *Sursa de căldură* =
+   releul centralei.
+3. Se adaugă câte o cameră pentru fiecare zonă: *Comutator (releu)*,
+   *Comutatoare (relee)* = priza pompei acelei zone, *Se încălzește de la sursa
+   de căldură a casei* bifat, senzorul de temperatură al zonei.
+
+O zonă care are nevoie de căldură își pornește pompa și pornește centrala; când
+nu mai cere nicio zonă, centrala se oprește. Releul centralei se pune **o
+singură dată**, la casă, nu la zone: un dispozitiv are un singur rol, deci
+același releu nu poate fi releul a două camere.
+
+### F. Termostatul centralei ca sursă, TRV-uri în unele camere
+
+**Ce există:** un termostat care pornește centrala (pe hol, de exemplu),
+TRV-uri în câteva camere, calorifere simple fără robinete în celelalte.
+
+1. Se creează casa, *Încălzirea întregii case*: *Fiecare cameră se încălzește
+   separat*.
+2. Opțiuni → *Sursa de căldură și cererea de căldură*: *Sursa de căldură* =
+   termostatul; pe pagina următoare *Pornește și oprește sursa prin temperatura
+   ei* bifat și *Temperatura sursei în repaus* pentru camerele fără robinete
+   (de exemplu 18,5 °C).
+3. Se adaugă câte o cameră pentru fiecare cameră cu TRV-uri: *Alte termostate /
+   TRV-uri*, comanda *Temperatură*.
+
+Cât o cameră cu TRV cere căldură, termostatul primește maximul și centrala
+merge; cât nu cere niciuna, termostatul își ține zona la temperatura de repaus
+după propriul senzor, ceea ce încălzește și camerele fără robinete.
+Termostatul nu poate fi în același timp dispozitivul unei camere. Pentru acele
+camere doar la anumite ore, vezi configurarea următoare.
+
+### G. Calorifere fără robinete, după program
+
+**Ce există:** configurarea B sau F, plus camere cu calorifere simple (fără
+TRV, fără releu) care trebuie ținute calde doar la anumite ore.
+
+1. Se adaugă o cameră pentru ele: *Comutator (releu)*, *Comutatoare (relee)*
+   lăsat gol, *Se încălzește de la sursa de căldură a casei* bifat.
+2. La *Senzori de temperatură*: un senzor într-una din acele camere.
+3. Programul ei: de exemplu `home` doar la orele dorite, un nivel mai jos în
+   rest.
+
+Cât acea cameră e sub țintă, pornește sursa de căldură ca orice cameră; în rest
+nu cere nimic. (Fără sursă de căldură a casei, o asemenea cameră nu are nimic
+care s-o încălzească: e semnalată în *Setări → Reparații*.)
+
+### H. TRV-uri care măsoară lângă calorifer
+
+**Ce există:** TRV-uri care citesc prea cald (stau pe calorifer) și un senzor
+de cameră în fiecare cameră.
+
+1. În cameră: senzorul camerei la *Senzori de temperatură*, *Calibrare TRV* =
+   *Temperatură externă* (sau *Offset* când TRV-ul nu are intrare pentru o
+   temperatură din afară).
+2. Opțional *Încălzește după senzorul camerei*: camera cere atunci căldură
+   după senzorul ei, nu după ce raportează TRV-ul. *Temperatura cât încălzește*
+   stabilește ce primesc TRV-urile între timp: gol = maximul casei (TRV-ul
+   rămâne deschis până se încălzește camera); valoarea cea mai mică = chiar
+   ținta (TRV-ul se oprește singur la țintă și dacă Home Assistant e oprit).
+
+Senzorul *Decision* al camerei arată în `device_trust` dacă raportul fiecărui
+TRV e crezut și, când nu e, de ce.
+
+### I. O centrală, mai multe circuite de încălzire
+
+**Ce există:** o centrală, o vană de zonă sau o pompă pe fiecare etaj, pe
+relee, TRV-uri în camerele fiecărui etaj.
+
+1. Opțiuni → *Sursa de căldură și cererea de căldură*: *Sursa de căldură* =
+   releul centralei, iar *Releele circuitelor* = releele etajelor.
+2. În fiecare cameră, pe pagina *Sursa de căldură a casei*: *Circuit*-ul ei.
+
+O cameră care cere căldură își deschide întâi circuitul, apoi pornește
+centrala; când nicio cameră a unui circuit nu mai are nevoie, întâi se
+oprește centrala, apoi se închide circuitul. Dacă un releu de circuit e scos
+mai târziu din casă, camerele lui sunt semnalate în *Setări → Reparații*.
+
 ## Întrebări frecvente
 
 **Trebuie adăugate camere?**

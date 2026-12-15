@@ -44,6 +44,8 @@ from .house import House
 from .scenarios import check as check_scenarios
 from .scenarios import remove_issues as remove_scenario_issues
 from .services import async_setup_services
+from .setup_checks import check as check_setup
+from .setup_checks import remove_issues as remove_setup_issues
 from .websocket import async_setup_websocket
 
 _LOGGER = logging.getLogger(__name__)
@@ -126,6 +128,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: AdvancedClimateConfigEnt
         await house.async_unload()
         raise
     check_scenarios(house)
+    check_setup(house)
     entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     return True
 
@@ -199,6 +202,7 @@ async def _async_update_listener(hass: HomeAssistant, entry: ConfigEntry) -> Non
             if key in entry.options:
                 house.options[key] = entry.options[key]
         check_scenarios(house)
+        check_setup(house)
         house.async_save()
         house.async_request_evaluate(0)
         return
@@ -217,6 +221,7 @@ async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Remove the Repairs issues and the saved state of the house; the panel and the
     dashboard resource with the last house."""
     remove_scenario_issues(hass, entry.entry_id)
+    remove_setup_issues(hass, entry.entry_id)
     # What the house saved (learning, manual changes, history): gone with it.
     await Store(hass, STORAGE_VERSION, f"{DOMAIN}.{entry.entry_id}").async_remove()
     if hass.config_entries.async_entries(DOMAIN):

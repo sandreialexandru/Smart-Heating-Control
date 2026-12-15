@@ -1359,6 +1359,14 @@
     "scenario_problem": {
       "title": "Nie można w pełni zastosować scenariusza {scenario}",
       "description": "W domu {house} scenariusz **{scenario}** ma pokoje pomijane po jego wyborze: {details}.\n\nZmień konfigurację scenariusza (Ustawienia → Urządzenia i usługi → Smart Heating Control) albo go usuń. Ten komunikat zniknie sam po naprawieniu problemu."
+    },
+    "room_heats_nothing": {
+      "title": "{room}: nic go nie ogrzewa",
+      "description": "W domu {house} pokój **{room}** jest ogrzewany przez przekaźnik, ale nie ma przekaźnika i nie grzeje też ze źródła ciepła domu (żadne nie jest ustawione lub jest wyłączone dla tego pokoju). Nic go nie ogrzewa.\n\nOtwórz pokój (Ustawienia → Urządzenia i usługi → Smart Heating Control) i dodaj jego przekaźnik albo ustaw źródło ciepła domu. Ten komunikat zniknie sam po poprawieniu."
+    },
+    "room_circuit_missing": {
+      "title": "{room} jest na obiegu, którego dom już nie ma",
+      "description": "W domu {house} pokój **{room}** jest na przekaźniku obiegu {circuit}, który nie jest już obiegiem domu. Pokój jest traktowany jako bez obiegu, więc jego grzejniki mogą nie dostawać wody, gdy grzeje.\n\nDodaj przekaźnik z powrotem do obiegów domu albo wybierz inny obieg dla pokoju. Ten komunikat zniknie sam po poprawieniu."
     }
   }
 }

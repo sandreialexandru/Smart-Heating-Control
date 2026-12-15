@@ -420,6 +420,14 @@ pentru avertizări.
 | Controlul camerei / al sursei de căldură a dat eroare de … ori la rând | trei evaluări la rând s-au terminat cu o eroare (detaliile sunt în jurnalul Home Assistant); se încheie la prima evaluare fără eroare |
 | Risc de mucegai: umiditatea la peretele cel mai rece a ajuns la circa …% | doar pentru o cameră cu *Senzor de umiditate* și o casă cu temperatură de afară: vezi *Riscul de mucegai* mai jos |
 
+Două greșeli de configurare apar în schimb în *Setări → Reparații*, fiindcă
+vin din setări, nu de la un dispozitiv: o cameră încălzită prin releu fără
+releu, care nici nu se încălzește de la o sursă de căldură a casei (nimic nu o
+încălzește; de obicei după ce sursa casei a fost scoasă), și o cameră pe un
+releu de circuit care nu mai e circuit al casei (camera e considerată atunci
+fără circuit, deci caloriferele ei pot rămâne fără apă). Nu schimbă nicio
+decizie și dispar singure după corectarea setării.
+
 ### Riscul de mucegai
 
 Aerul camerei își păstrează vaporii de apă; locul cel mai rece al unui perete

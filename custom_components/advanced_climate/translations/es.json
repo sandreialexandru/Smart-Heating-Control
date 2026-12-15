@@ -1359,6 +1359,14 @@
     "scenario_problem": {
       "title": "El escenario {scenario} no se puede aplicar del todo",
       "description": "En la casa {house}, el escenario **{scenario}** tiene habitaciones que se omiten al elegirlo: {details}.\n\nReconfigura el escenario (Ajustes → Dispositivos y servicios → Smart Heating Control) o elimínalo. Este mensaje desaparece solo cuando se corrige."
+    },
+    "room_heats_nothing": {
+      "title": "{room} no tiene nada que la caliente",
+      "description": "En la casa {house}, la habitación **{room}** se calienta con un relé pero no tiene relé, y tampoco se calienta con una fuente de calor de la casa (ninguna configurada, o desactivada para esta habitación). Nada la calienta.\n\nAbre la habitación (Ajustes → Dispositivos y servicios → Smart Heating Control) y añade su relé, o configura la fuente de calor de la casa. Este mensaje desaparece solo una vez corregido."
+    },
+    "room_circuit_missing": {
+      "title": "{room} está en un circuito que la casa ya no tiene",
+      "description": "En la casa {house}, la habitación **{room}** está en el relé de circuito {circuit}, que ya no es un circuito de la casa. La habitación se toma como sin circuito, así que sus radiadores pueden quedarse sin agua mientras calienta.\n\nVuelve a añadir el relé a los circuitos de la casa o elige otro circuito para la habitación. Este mensaje desaparece solo una vez corregido."
     }
   }
 }

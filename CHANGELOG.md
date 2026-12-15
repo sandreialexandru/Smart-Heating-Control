@@ -17,6 +17,11 @@ GitHub releases.
   time of an unavailable device), since the device or its integration needs a
   look.
 
+- 🛠️ **Setup mistakes in Repairs**: a relay room with no relay and no heat
+  source of the house to heat it, and a room on a circuit relay that is no
+  longer a circuit of the house, are told in *Settings → Repairs*. Messages
+  only; they go away once the setting is fixed.
+
 ### Fixed
 
 - 🧯 **A TRV that is off no longer starts the heat source**: a thermostat

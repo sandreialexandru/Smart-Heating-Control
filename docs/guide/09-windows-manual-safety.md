@@ -419,6 +419,14 @@ as the recipient of the important alerts and of the warnings.
 | Mold risk: the coldest wall reached about …% humidity | only for a room with a *Humidity sensor* and a house with an outdoor temperature: see *Mold risk* below |
 
 
+Two setup mistakes are told in *Settings → Repairs* instead, since they come
+from the settings, not from a device: a relay room with no relay that does not
+heat from a heat source of the house either (nothing heats it; usually after the
+heat source of the house was removed), and a room on a circuit relay that is no
+longer a circuit of the house (the room is then taken as having no circuit, so
+its radiators may get no water). They change no decision and go away by
+themselves once the setting is fixed.
+
 ### Mold risk
 
 The air of a room holds its water vapour; the coldest place of an outer wall

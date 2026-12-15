@@ -1359,6 +1359,14 @@
     "scenario_problem": {
       "title": "Scenario {scenario} cannot be fully applied",
       "description": "In the house {house}, the scenario **{scenario}** has rooms that are skipped when it is chosen: {details}.\n\nReconfigure the scenario (Settings → Devices & services → Smart Heating Control) or delete it. This message goes away by itself once it is fixed."
+    },
+    "room_heats_nothing": {
+      "title": "{room} has nothing that heats it",
+      "description": "In the house {house}, the room **{room}** is heated by a relay but has no relay, and it does not heat from a heat source of the house (none is set, or it is turned off for this room). Nothing heats it.\n\nOpen the room (Settings → Devices & services → Smart Heating Control) and add its relay, or set the heat source of the house. This message goes away by itself once it is fixed."
+    },
+    "room_circuit_missing": {
+      "title": "{room} is on a circuit the house no longer has",
+      "description": "In the house {house}, the room **{room}** is on the circuit relay {circuit}, which is no longer a circuit of the house. The room is taken as having no circuit, so its radiators may get no water while it heats.\n\nAdd the relay back to the circuits of the house, or choose another circuit for the room. This message goes away by itself once it is fixed."
     }
   }
 }

@@ -1359,6 +1359,14 @@
     "scenario_problem": {
       "title": "Scenariet {scenario} kan ikke anvendes fuldt ud",
       "description": "I boligen {house} har scenariet {scenario} rum, der springes over, når det vælges: {details}.\n\nKonfigurer scenariet igen (Indstillinger → Enheder og tjenester → Smart Heating Control), eller slet det. Denne besked forsvinder af sig selv, når problemet er løst."
+    },
+    "room_heats_nothing": {
+      "title": "{room} har intet, der varmer det",
+      "description": "I huset {house} varmes rummet **{room}** af et relæ, men har intet relæ og varmes heller ikke af en varmekilde i huset (ingen indstillet, eller slået fra for dette rum). Intet varmer det.\n\nÅbn rummet (Indstillinger → Enheder og tjenester → Smart Heating Control) og tilføj dets relæ, eller indstil husets varmekilde. Beskeden forsvinder af sig selv, når det er rettet."
+    },
+    "room_circuit_missing": {
+      "title": "{room} er på et kredsløb, huset ikke længere har",
+      "description": "I huset {house} er rummet **{room}** på kredsløbsrelæet {circuit}, som ikke længere er et kredsløb i huset. Rummet regnes som uden kredsløb, så dets radiatorer får måske intet vand, mens det varmer.\n\nTilføj relæet til husets kredsløb igen, eller vælg et andet kredsløb til rummet. Beskeden forsvinder af sig selv, når det er rettet."
     }
   }
 }

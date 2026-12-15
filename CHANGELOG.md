@@ -12,6 +12,11 @@ GitHub releases.
 - 🧯 **A TRV that is off no longer starts the heat source**: a thermostat
   turned off asks for no heat, even when it still reports *heating* (an old
   report, e.g. a state not sent again after Home Assistant restarted) (#109).
+- 🧯 **A TRV whose own reading is over a degree above its own target no longer
+  starts the heat source**: its *heating* is an old report (#111). A TRV kept
+  saying *heating* with its target at 7 °C (mode Off) in a room at about 18 °C,
+  and the zone and the boiler kept running. Up to a degree above its target, a
+  TRV's *heating* is believed as before.
 
 ## 2.7.2 – 2026-12-14
 

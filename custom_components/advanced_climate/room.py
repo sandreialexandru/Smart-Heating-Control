@@ -17,7 +17,7 @@ from homeassistant.const import (
     STATE_UNAVAILABLE,
     STATE_UNKNOWN,
 )
-from homeassistant.core import Event, EventStateChangedData, State, callback
+from homeassistant.core import Event, EventStateChangedData, HomeAssistant, State, callback
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers import (
     area_registry as ar,
@@ -175,6 +175,20 @@ if TYPE_CHECKING:
     from .house import House
 
 _LOGGER = logging.getLogger(__name__)
+
+
+# A thermostat that says "heating" while its own reading is more than this above
+# its own target contradicts itself: it regulates within a few tenths around the
+# target, so over a degree above it is an old report, not heat asked for (#111).
+# Up to a degree above is still believed (#104).
+STALE_HEATING_MARGIN = 1.0
+
+
+def _stale_heating(hass: HomeAssistant, state: State) -> bool:
+    """Its "heating" is an old report: its own reading is over a degree above its target."""
+    current = climate_temp(hass, state, "current_temperature")
+    target = climate_temp(hass, state, ATTR_TEMPERATURE)
+    return current is not None and target is not None and current > target + STALE_HEATING_MARGIN
 
 
 class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
@@ -1830,8 +1844,11 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
                 if action is not None:
                     # A thermostat that is off asks for nothing: its "heating" is
                     # an old report (a TRV turned off, or one whose state was not
-                    # sent again after Home Assistant restarted, #109).
-                    if state.state != STATE_OFF:  # type: ignore[union-attr]
+                    # sent again after Home Assistant restarted, #109). Nor does
+                    # one whose own reading is well above its own target (#111):
+                    # it contradicts itself, e.g. "heating" at 7 degrees in a room
+                    # at 18, which kept the boiler on even in mode Off.
+                    if state.state != STATE_OFF and not _stale_heating(self.hass, state):  # type: ignore[arg-type,union-attr]
                         demand = demand or action == "heating"
                     continue
                 # No hvac_action: heating is decided with the hysteresis, like a relay.

@@ -11,9 +11,10 @@ Document intern, în română, ca `cereri.md`. Nu face parte din ghid.
   urmează. Reparațiile se grupează în același rc cât se poate, ca testerii să
   aibă timp să-l încerce; un rc nou nu înlocuiește în aceeași zi un rc nefolosit
   decât pentru o reparație urgentă.
-- **Alpha** (ramură `alpha/...`): mereu cu **minorul următor**, `X.(Y+1).0aN`,
-  ca să fie peste orice `X.Y.ZrcN`. Altfel HACS îi oferă testerului alpha un rc
-  mai nou, fără funcția testată (s-a întâmplat cu `2.7.3a1` / `2.7.3rc1`).
+- **Alpha** (ramură `alpha/...`): `X.Y.ZaN`, cu aceeași versiune ca rc-ul în
+  lucru. Atenție: un alpha e mai mic decât orice rc al aceleiași versiuni, deci
+  HACS îi oferă testerului alpha rc-ul (fără funcția testată); testerul e
+  anunțat să nu-l instaleze, iar alpha se aduce în rc cât de repede se poate.
 - **Alpha primește tot ce intră în `dev`**: după fiecare commit pe `dev`,
   `dev` se aduce în ramura alpha (merge), cu un alpha nou dacă testerul trebuie
   să-l primească. Niciodată invers, până la decizia de a intra în `dev`.

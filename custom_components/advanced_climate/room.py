@@ -365,6 +365,8 @@ class Room(RoomDevices, RoomOverride, RoomOptimal, RoomAlerts, RoomStatus):
         self.not_accepted: dict[str, Target] = {}
         # What the room made of each thermostat at the last evaluation (device_trust).
         self.device_verdicts: dict[str, Verdict] = {}
+        # Since when each thermostat says heating against its own reading (alert).
+        self._ignored_since: dict[str, datetime] = {}
         self._unavailable_since: dict[str, datetime] = {}
         # Temperature sensors told as silent (no report for long).
         self._silent: set[str] = set()

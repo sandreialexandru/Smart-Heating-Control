@@ -7,6 +7,16 @@ GitHub releases.
 
 ## Unreleased
 
+### Changed
+
+- 🔎 **What a thermostat reports is judged in one place**: off, did not accept
+  the target, says heating against its own reading, or believed. The heat
+  demand is the same as before; the *Decision* sensor now shows the verdict on
+  each thermostat in `device_trust`, with the reason, and a thermostat that keeps
+  saying heating over a degree above its own target raises an alert (after the
+  time of an unavailable device), since the device or its integration needs a
+  look.
+
 ### Fixed
 
 - 🧯 **A TRV that is off no longer starts the heat source**: a thermostat

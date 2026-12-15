@@ -326,6 +326,20 @@ un TRV blocat după o resetare poate rămâne online cu ultimele valori (încăl
 nou o țintă, camera cere căldură după propria temperatură și țintă, cu
 histerezisul, ca la un termostat care nu spune dacă încălzește.
 
+La fel se întâmplă cu ce raportează un termostat în încă două cazuri. Un
+termostat oprit nu cere căldură, orice ar raporta. Unul care spune că încălzește
+deși propria citire e cu peste un grad peste propria țintă se contrazice (o
+stare veche, de exemplu un TRV Zigbee a cărui stare nu a mai fost trimisă după
+repornirea Home Assistant) și nici el nu e crezut; până la un grad peste,
+reglajul normal al unui TRV, e crezut. Senzorul *Decision* al camerei arată, în
+`device_trust`, ce a făcut camera cu fiecare termostat (`trusted`, `off`,
+`fallback` pentru unul care nu a acceptat ținta, `ignored`, `own` pentru unul
+care nu spune dacă încălzește), cu motivul. Un termostat care se contrazice cât
+timpul unui dispozitiv indisponibil dă alerta *… spune că încălzește, deși
+citește cu peste un grad peste propria țintă*: raportul lui nu e folosit între
+timp, dar dispozitivul sau integrarea lui trebuie verificate. Sfârșitul e
+anunțat când raportează din nou normal.
+
 Până când un dispozitiv pornit / oprit raportează starea trimisă (un TRV sau un
 releu Zigbee poate confirma după câteva secunde), camera îl consideră în starea
 trimisă: starea lui veche, citită între timp, nu pornește din nou cererea de
@@ -390,6 +404,7 @@ pentru avertizări.
 | Încălzește de … h, dar temperatura a crescut doar cu …° | vezi *Încălzire fără efect* mai jos |
 | Baterie descărcată la … | sub *Baterie descărcată sub* (implicit 20 %) |
 | … nu a acceptat … | verificarea comenzilor a eșuat de două ori |
+| … spune că încălzește, deși citește cu peste un grad peste propria țintă | un termostat se contrazice mai mult decât pragul de alertă al dispozitivelor indisponibile; raportul lui nu e folosit (mai sus, *Un termostat care nu a acceptat ținta*); sfârșitul e anunțat |
 | … nu a pornit / nu s-a oprit | verificarea comenzilor unei camere pornit / oprit a eșuat de două ori: dispozitivul nu a raportat starea trimisă |
 | … a primit … comenzi în … min, ceva îl tot schimbă înapoi … | un aparat e schimbat înapoi iar și iar (programul lui, o automatizare, un TRV care nu păstrează valoarea): fără comenzi către el 15 min, ca să-i cruțe bateria; alerta se încheie după o oră liniștită |
 | … acceptă cel puțin …, așa că camera e ținută la … | entitatea termostatului nu coboară sub acel minim (mai sus, *Intervalul entității*) |

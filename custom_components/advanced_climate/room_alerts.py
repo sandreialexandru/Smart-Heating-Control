@@ -38,6 +38,7 @@ from .const import (
     SCHEDULE_HELPER,
     SOURCE_GT,
 )
+from .device_trust import IGNORED, Verdict
 from .mold import MOLD_CLEAR_RH, MOLD_MINUTES, MOLD_SURFACE_RH, surface_humidity
 from .room_common import (
     FROST_ALERT_MARGIN,
@@ -70,6 +71,8 @@ class RoomAlerts:
     """Alerts of a room (mixin of the room)."""
 
     house: House
+    device_verdicts: dict[str, Verdict]
+    _ignored_since: dict[str, datetime]
 
     # ------------------------------------------------------------------
     # Alerts
@@ -279,6 +282,32 @@ class RoomAlerts:
             room=self.id,
         )
 
+    def _check_stale_heating(self, now: datetime, limit: timedelta) -> None:
+        """Alert for a thermostat that keeps saying heating against its own reading.
+
+        Its report is not used for the heat demand (device_trust, #111), but the
+        device or its integration needs a look: told after the same time as an
+        unavailable device, and the end is told when it reports normally again.
+        """
+        house = self.house
+        for entity_id in self.climates:
+            verdict = self.device_verdicts.get(entity_id)
+            key = f"stale_heating_{entity_id}"
+            if verdict is None or verdict.kind != IGNORED:
+                if self._ignored_since.pop(entity_id, None) is not None:
+                    house.clear_alert(key)
+                continue
+            since = self._ignored_since.setdefault(entity_id, now)
+            if now - since >= limit:
+                house.notify(
+                    key,
+                    f"{self.name}: {entity_id} says it heats while it reads over a degree "
+                    "above its own target; the report is not used.",
+                    code="stale_heating",
+                    params={"entities": [entity_id]},
+                    room=self.id,
+                )
+
     def _check_alerts(self, now: datetime) -> None:
         """Alerts for long open windows, unavailable devices, failed sensors and schedule errors."""
         house = self.house
@@ -317,6 +346,7 @@ class RoomAlerts:
         self._check_no_effect(now)
         # Unavailable devices.
         limit = timedelta(minutes=house.alert_unavailable_minutes)
+        self._check_stale_heating(now, limit)
         for entity_id in self.climates + self.switches:
             state = self.hass.states.get(entity_id)
             if valid(state):

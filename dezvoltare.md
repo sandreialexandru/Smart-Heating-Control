@@ -1,32 +1,3 @@
-# Dezvoltare: reguli de versiuni și valorile fixe din cod
-
-Document intern, în română, ca `cereri.md`. Nu face parte din ghid.
-
-## Versiuni și release-uri
-
-- **Stabil** (`main`): `X.Y.Z`. Un release stabil iese la un ritm previzibil,
-  de exemplu la două săptămâni, sau mai devreme doar pentru o reparație urgentă
-  (fără încălzire, centrala pornită fără motiv, pierderi de setări).
-- **Release candidate** (`dev`): `X.Y.ZrcN`, pentru versiunea stabilă care
-  urmează. Reparațiile se grupează în același rc cât se poate, ca testerii să
-  aibă timp să-l încerce; un rc nou nu înlocuiește în aceeași zi un rc nefolosit
-  decât pentru o reparație urgentă.
-- **Alpha** (ramură `alpha/...`): `X.Y.ZaN`, cu aceeași versiune ca rc-ul în
-  lucru. Atenție: un alpha e mai mic decât orice rc al aceleiași versiuni, deci
-  HACS îi oferă testerului alpha rc-ul (fără funcția testată); testerul e
-  anunțat să nu-l instaleze, iar alpha se aduce în rc cât de repede se poate.
-- **Alpha primește tot ce intră în `dev`**: după fiecare commit pe `dev`,
-  `dev` se aduce în ramura alpha (merge), cu un alpha nou dacă testerul trebuie
-  să-l primească. Niciodată invers, până la decizia de a intra în `dev`.
-- Versiunea e în 3 locuri: `manifest.json`, `www/shc/card.js` (`CARD_VERSION`)
-  și `www/smart-heating-control-card.js`.
-- Release-ul automat rulează după testele de pe `main`, `dev` și `refactor`;
-  pentru `alpha/...` se pornește manual (*Run workflow* pe ramură), după ce
-  testele ramurii au trecut, cât regula nouă din `release.yml` nu e pe `main`.
-- Regula de bază rămâne: **testele vechi nu se modifică** ca să treacă o
-  schimbare nouă. Un test vechi care pică arată o regresie sau o decizie de
-  luat împreună.
-
 ## Valorile fixe din cod
 
 Valorile numerice puse direct în cod (nu setări), cu originea lor. Coloana

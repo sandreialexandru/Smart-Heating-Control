@@ -7,7 +7,8 @@ body:
         to one setup, or a gap in another integration, is usually better solved there
         or with a Home Assistant helper. Please read
         [how requests are decided](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/CONTRIBUTING.md#how-feature-requests-are-decided) first: ideas
-        that don't fit it may be closed.
+        that don't fit it may be closed. A feature that is implemented is first
+        released for testing, and the person who asked for it tests it.
   - type: checkboxes
     id: guide
     attributes:
@@ -15,6 +16,15 @@ body:
       description: Many requests turn out to exist already, sometimes under another name (rooms as zones, the calendar for custom modes, manual changes for a while).
       options:
         - label: I have read the [guide](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/guide/README.md) and did not find a way to do this.
+          required: true
+  - type: checkboxes
+    id: commitment
+    attributes:
+      label: I understand
+      options:
+        - label: Smart Heating Control controls gas and electric heating, so a new feature is added only once it is safe and works for many homes, not just one setup.
+          required: true
+        - label: If it is implemented, I will test it on my own home for the agreed time and send the diagnostics (and logs if asked).
           required: true
   - type: textarea
     id: idea

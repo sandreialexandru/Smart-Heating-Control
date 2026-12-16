@@ -37,6 +37,11 @@ GitHub releases.
 
 ### Fixed
 
+- 🌡️ **An empty external temperature input is written to**: after a restart
+  the input of some TRVs has no value yet (its state is unknown), and the room
+  temperature was not sent until a value was typed in by hand (#112). The
+  value sent does not depend on what is there, so it goes at once; an
+  unavailable device and the offset mode wait as before.
 - 🧯 **A TRV that is off no longer starts the heat source**: a thermostat
   turned off asks for no heat, even when it still reports *heating* (an old
   report, e.g. a state not sent again after Home Assistant restarted) (#109).

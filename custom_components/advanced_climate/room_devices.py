@@ -24,6 +24,7 @@ from homeassistant.const import (
     SERVICE_TURN_ON,
     STATE_OFF,
     STATE_ON,
+    STATE_UNKNOWN,
 )
 from homeassistant.core import Context, State
 from homeassistant.exceptions import HomeAssistantError
@@ -1330,7 +1331,16 @@ class RoomDevices:
         entity_reg = er.async_get(self.hass)
         for number_id in as_list(self.config.get(CONF_CALIBRATION_ENTITIES)):
             number = self.hass.states.get(number_id)
-            if not valid(number):
+            # An empty external temperature input (unknown, e.g. after a restart
+            # before anything was written to it) is written to: the value sent
+            # does not depend on it (#112). An offset needs the value it has;
+            # an unavailable device is not written to.
+            empty_input = (
+                mode == CALIBRATION_EXTERNAL
+                and number is not None
+                and number.state == STATE_UNKNOWN
+            )
+            if not valid(number) and not empty_input:
                 continue
             assert number is not None
             last = self._calibration_written.get(number_id)
@@ -1340,7 +1350,8 @@ class RoomDevices:
             step = float_attr(number, "step") or 0.1
             minimum = float_attr(number, "min")
             maximum = float_attr(number, "max")
-            if (current := finite(number.state)) is None:
+            current = finite(number.state)
+            if current is None and not empty_input:
                 continue  # not a number: this entity is skipped
             # The TRV number has its own unit (usually °C).
             number_unit = number.attributes.get("unit_of_measurement") or system_unit(self.hass)
@@ -1357,10 +1368,10 @@ class RoomDevices:
                 # added a second time (many TRVs report seldom, or only on a change).
                 if last is not None and climate is not None and climate.last_reported <= last:
                     continue
-                value = current + float(delta_from_celsius(external - device_temp, number_unit))
+                value = current + float(delta_from_celsius(external - device_temp, number_unit))  # type: ignore[operator]
             value = round(round(value / step) * step, 2)
             if mode == CALIBRATION_OFFSET:
-                self._check_offset_limit(number_id, value, current, minimum, maximum, step)
+                self._check_offset_limit(number_id, value, current, minimum, maximum, step)  # type: ignore[arg-type]
             if minimum is not None:
                 value = max(minimum, value)
             if maximum is not None:
@@ -1371,7 +1382,7 @@ class RoomDevices:
             # CALIBRATION_REFRESH_MINUTES even when unchanged: some TRVs (Sonoff
             # TRVZB: after about 2 hours) go back to their own sensor when no
             # value comes.
-            small = abs(value - current) < max(step, 0.1) - 1e-6
+            small = current is not None and abs(value - current) < max(step, 0.1) - 1e-6
             refresh_due = mode == CALIBRATION_EXTERNAL and (
                 last is None or now - last >= timedelta(minutes=CALIBRATION_REFRESH_MINUTES)
             )

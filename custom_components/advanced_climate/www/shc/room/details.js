@@ -352,9 +352,14 @@ export const DetailsMixin = (Base) =>
       const rows = list
         .map(([entityId, role]) => {
           const { name, value, bad, icon } = this._deviceInfo(entityId, role);
-          return `<div class="wide dev link ${bad ? "bad" : ""}" ${this._more(entityId)}>
+          // A thermostat whose report the room does not believe (device_trust):
+          // why, under its name. Nothing when it is believed, or off.
+          const verdict = a.device_trust?.[entityId]?.verdict;
+          const distrust = verdict === "fallback" || verdict === "ignored";
+          const note = distrust ? `<small class="trust">${esc(this._t(`trust_${verdict}`))}</small>` : "";
+          return `<div class="wide dev link ${bad || distrust ? "bad" : ""}" ${this._more(entityId)}>
               ${this._icon(icon)}
-              <span class="dname"><span>${esc(name)}</span><small>${esc(this._t(`dev_${role}`))}</small></span>
+              <span class="dname"><span>${esc(name)}</span><small>${esc(this._t(`dev_${role}`))}</small>${note}</span>
               <span class="dval">${esc(value)}</span>
             </div>`;
         })

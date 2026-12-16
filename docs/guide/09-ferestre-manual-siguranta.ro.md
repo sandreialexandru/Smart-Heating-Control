@@ -334,7 +334,8 @@ repornirea Home Assistant) și nici el nu e crezut; până la un grad peste,
 reglajul normal al unui TRV, e crezut. Senzorul *Decision* al camerei arată, în
 `device_trust`, ce a făcut camera cu fiecare termostat (`trusted`, `off`,
 `fallback` pentru unul care nu a acceptat ținta, `ignored`, `own` pentru unul
-care nu spune dacă încălzește), cu motivul. Un termostat care se contrazice cât
+care nu spune dacă încălzește), cu motivul; în card, detaliile camerei arată
+sub un asemenea termostat de ce nu e crezut. Un termostat care se contrazice cât
 timpul unui dispozitiv indisponibil dă alerta *… spune că încălzește, deși
 citește cu peste un grad peste propria țintă*: raportul lui nu e folosit între
 timp, dar dispozitivul sau integrarea lui trebuie verificate. Sfârșitul e

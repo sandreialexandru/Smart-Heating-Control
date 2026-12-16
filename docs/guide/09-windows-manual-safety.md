@@ -334,7 +334,9 @@ restarted) and is not believed either; up to a degree above, the normal
 regulation of a TRV, it is. The *Decision* sensor of the room shows, in
 `device_trust`, what the room made of each thermostat (`trusted`, `off`,
 `fallback` for one that did not accept the target, `ignored`, `own` for one
-that does not report whether it heats), with the reason. A thermostat that keeps
+that does not report whether it heats), with the reason; in the card, the
+details of the room show under such a thermostat why it is not believed. A
+thermostat that keeps
 contradicting itself for the time of an unavailable device raises the alert
 *… says it heats while it reads over a degree above its own target*: its report
 is not used meanwhile, but the device or its integration needs a look. Its end

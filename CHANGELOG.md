@@ -9,6 +9,10 @@ GitHub releases.
 
 ### Changed
 
+- 🃏 **The card says why a thermostat is not believed**: in the details of the
+  room, under a thermostat that did not take the target or says it heats above
+  its own target, a line gives the reason, and the row stands out. Nothing is
+  shown while it is believed.
 - 🔎 **What a thermostat reports is judged in one place**: off, did not accept
   the target, says heating against its own reading, or believed. The heat
   demand is the same as before; the *Decision* sensor now shows the verdict on

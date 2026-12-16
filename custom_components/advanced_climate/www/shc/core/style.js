@@ -206,6 +206,7 @@ export const STYLE = `
   .details.devices .dval { flex: none; font-variant-numeric: tabular-nums; font-weight: 500; }
   .details.devices div.dev.bad { box-shadow: inset 3px 0 0 var(--ac-warn); }
   .details.devices div.dev.bad .dval, .details.devices div.dev.bad ha-icon { color: var(--ac-warn); }
+  .details.devices .dname small.trust { color: var(--ac-warn); white-space: normal; }
   .alertbox { border-radius: 12px; box-shadow: inset 0 0 0 1px var(--ac-line); overflow: hidden; }
   .ahead { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--ac-line); }
   .acount { min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; font-size: 0.78em; font-weight: 700;

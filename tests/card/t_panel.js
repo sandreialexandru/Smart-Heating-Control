@@ -1032,3 +1032,14 @@ test("display: everything without the options (an older integration)", async (p)
   eq(await inPanel(p, (sr) => sr.querySelectorAll(".pbar .seg").length), 5, "five modes");
   eq(await inPanel(p, (sr) => sr.querySelectorAll(".pbar .pb-stats").length), 1, "values");
 });
+
+test("the panel shows why a thermostat is not believed, as the card (device_trust)", async (p) => {
+  const devices = [["climate.trv", "thermostat"]];
+  const extra = [["climate.trv", "heat", { friendly_name: "TRV 1", current_temperature: 18, temperature: 7, hvac_action: "heating" }]];
+  const trust = { "climate.trv": { verdict: "ignored", reason: "says heating over a degree above its own target" } };
+  await openPanel(p, { rooms: [{ id: "r1", name: "Office", devices, attrs: { device_trust: trust } }], extra });
+  await clickIn(p, '.pside [data-action="fold"][data-key="room-r1"]'); await p.waitForTimeout(150);
+  await clickIn(p, '.pmain [data-key="details-r1"]'); await p.waitForTimeout(150);
+  const note = await inPanel(p, (sr) => [...sr.querySelectorAll(".pmain .details.devices small.trust")].map((el) => el.innerText.trim()));
+  eq(note, ["Not believed: says it heats above its own target (an old report)"], "the line in the panel");
+});

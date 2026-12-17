@@ -410,17 +410,12 @@ def base_decision(inputs: RoomInputs) -> Decision:
             key="unoccupied",
             params={"preset": preset},
         )
-    # Raise when occupied: someone stays in a room whose schedule is colder. Only
-    # over the plain schedule: the optimal start already heats for the next level,
-    # and the optimal stop lowers early on purpose.
+    # Raise when occupied: someone stays in a room whose schedule is colder. Also
+    # over the optimal start and stop (#105): someone in the room now wins over
+    # heating early for a colder level, or lowering early to it; a warmer next
+    # level keeps them.
     level = inputs.occupied_level
-    if (
-        inputs.room_occupied
-        and level
-        and level != preset
-        and inputs.schedule_rule == RULE_SCHEDULE
-        and _warmer(inputs, level, preset)
-    ):
+    if inputs.room_occupied and level and level != preset and _warmer(inputs, level, preset):
         return Decision(
             RULE_OCCUPIED,
             Target(KIND_PRESET, preset=level),

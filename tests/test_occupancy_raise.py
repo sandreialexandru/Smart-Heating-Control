@@ -62,10 +62,23 @@ class RaiseRuleTest(unittest.TestCase):
         d = engine.decide(raised(schedule_preset="eco", room_occupied=False))
         self.assertEqual((d.rule, d.target.preset), (const.RULE_SCHEDULE, "eco"))
 
-    def test_only_over_the_plain_schedule(self) -> None:
-        """The optimal start heats for the next level, the optimal stop lowers early."""
+    def test_over_the_optimal_start_and_stop(self) -> None:
+        """#105: someone in the room wins over lowering early to sleep (23:42 in the
+        report), and over heating early for a level colder than the chosen one."""
+        d = engine.decide(raised(schedule_rule=const.RULE_OPTIMAL_STOP))
+        self.assertEqual((d.rule, d.target.preset), (const.RULE_OCCUPIED, "home"))
+        self.assertEqual(d.params, {"preset": "home", "schedule": "sleep"})
+        d = engine.decide(raised(schedule_rule=const.RULE_OPTIMAL_START, schedule_preset="eco"))
+        self.assertEqual((d.rule, d.target.preset), (const.RULE_OCCUPIED, "home"))
+
+    def test_a_warmer_next_level_keeps_the_optimal_rule(self) -> None:
+        """Heating early for comfort, warmer than the chosen level: it stays."""
         for rule in (const.RULE_OPTIMAL_START, const.RULE_OPTIMAL_STOP):
-            d = engine.decide(raised(schedule_rule=rule))
+            d = engine.decide(raised(schedule_rule=rule, schedule_preset="comfort"))
+            self.assertEqual((d.rule, d.target.preset), (rule, "comfort"))
+        # Empty: the optimal rules as before.
+        for rule in (const.RULE_OPTIMAL_START, const.RULE_OPTIMAL_STOP):
+            d = engine.decide(raised(schedule_rule=rule, room_occupied=False))
             self.assertEqual(d.rule, rule)
 
     def test_higher_rules_win(self) -> None:
@@ -122,7 +135,7 @@ class RaiseRuleTest(unittest.TestCase):
 
 
 class RaiseNeverTouchesTheRestTest(unittest.TestCase):
-    """On random rooms, the raise changes only a plain schedule, and only upwards."""
+    """On random rooms, the raise changes only the schedule (plain or optimal), and only upwards."""
 
     def test_random_rooms(self) -> None:
         rng = random.Random(105)
@@ -163,7 +176,10 @@ class RaiseNeverTouchesTheRestTest(unittest.TestCase):
             ):
                 continue
             changed += 1
-            self.assertEqual(room.schedule_rule, const.RULE_SCHEDULE)
+            self.assertIn(
+                room.schedule_rule,
+                (const.RULE_SCHEDULE, const.RULE_OPTIMAL_START, const.RULE_OPTIMAL_STOP),
+            )
             self.assertNotIn(room.schedule_preset, (None, const.PRESET_FROST))
             self.assertFalse(room.sensor_failed or room.window_open or room.override_active)
             self.assertFalse(room.paused or room.vacation_active or room.other_heat)

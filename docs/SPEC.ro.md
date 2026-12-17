@@ -140,6 +140,7 @@ opțională a fiecărei camere.
 | Întârziere la sosire | 0 min | Așteptare înainte ca cineva să fie considerat sosit |
 | Senzori de prezență | niciunul | mmWave / mișcare / comutatoare țin starea casei *acasă* |
 | Ocuparea camerei | oprită | Camera trece pe eco după X minute fără ocupare (implicit 30); revine la program după Y minute de prezență fără întrerupere (implicit 0 = imediat; o prezență mai scurtă păstrează eco, iar numărătoarea reîncepe); cât casa e plecată (departe, aproape, Plecat, Vacanță) nu se numără: pe drumul înapoi (spre casă, preîncălzirea vacanței) camera e socotită ocupată, iar numărătoarea reîncepe când e cineva acasă (#52) |
+| Urcare când e ocupată (Raise when occupied) | oprită | Alegere a camerei în locul rândului de mai sus: programul e pentru camera goală; cineva prezent X minute fără întrerupere (implicit 5) urcă camera la un nivel ales (implicit home), doar când acel nivel e mai cald decât programul, pornirea optimă sau oprirea optimă; revine la ele la Y minute după ultima prezență (implicit 30); nimic nu se păstrează la o repornire (#105) |
 | Mod oaspeți | oprit | Forțează *acasă*, cu expirare automată opțională; are prioritate față de orice vacanță (mod, date, automată), care continuă când e oprit |
 
 Stările `unknown` / `unavailable` ale persoanelor sunt tratate ca „nicio

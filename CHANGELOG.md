@@ -9,13 +9,14 @@ GitHub releases.
 
 ### New
 
-- 🚪 **Raise when occupied** (alpha, #105): a room's occupancy sensors can now
+- 🚪 **Raise when occupied** (#105): a room's occupancy sensors can now
   raise the room instead of lowering it. The schedule is then for the empty
   room, and someone who stays for *Raise after presence of* (5 min by default)
   raises it to a chosen level, until nobody was seen for *Back to the schedule
-  after no presence for* (30 min by default). Only over a colder plain
-  schedule; windows, manual changes, the modes, presence and the optimal start
-  or stop still come first, and nothing is kept over a restart. Chosen per
+  after no presence for* (30 min by default). Only when the chosen level is
+  warmer than the schedule, also while the optimal start or stop runs (someone
+  in the room wins over lowering early to sleep); windows, manual changes, the
+  modes and presence still come first, and nothing is kept over a restart. Chosen per
   room in the new *Occupancy* form, followed by the delays of the choice only
   (the two delays of *Lower when empty* moved there from *Sensors: details*);
   rooms left on *Lower when empty* work as before.

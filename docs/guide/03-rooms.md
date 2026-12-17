@@ -278,11 +278,19 @@ for 5 minutes raises it to 22 °C. At night it keeps 19 °C, and the same 5
 minutes raise it to 22 °C. 30 minutes after the last presence it is back on
 its schedule.
 
-The room is raised only over the plain schedule. Everything that decides before
-the schedule still comes first: a window, a manual change, the pause, the
-modes, vacation, presence (nobody home or only nearby), the people the room is
-used by, failed sensors, a day without a profile. While the optimal start heats
-for the next level or the optimal stop lowers early, the room follows them.
+With this choice the schedule describes the empty room, and the room is raised
+only when the schedule is colder than the chosen level. A schedule that had
+`home` by day, the level for someone in the room, raises nothing by day; for an
+empty room colder by day, put a colder level in the schedule (here `eco` from
+09:00).
+
+The room is raised over the schedule, the optimal start and the optimal stop:
+someone in the room wins over lowering early to `sleep`, and over heating early
+for a level colder than the chosen one. Heating early for a warmer level is
+kept. Everything that decides before the schedule still comes first: a window,
+a manual change, the pause, the modes, vacation, presence (nobody home or only
+nearby), the people the room is used by, failed sensors, a day without a
+profile.
 Warm weather turns it off as any other level, and the price and solar
 adjustments apply to the raised level. A raised room asks for heat like any
 other: alone at night it starts the heat source (unless *Rooms needed to start

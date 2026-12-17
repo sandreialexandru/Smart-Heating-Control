@@ -138,6 +138,7 @@ per-room occupancy.
 | Arrival delay | 0 min | Wait before someone counts as arrived |
 | Presence sensors | none | mmWave / motion / switches keep the house state *home* |
 | Room occupancy | off | The room goes to eco after X minutes without occupancy (30 by default); it follows the schedule again after Y minutes of presence without a break (0 by default = at once; a shorter presence keeps eco and the count starts again); while the house is gone (far, nearby, Away, Vacation) it does not count: on the way back (arriving, vacation preheating) the room counts as occupied, and its count starts again when someone is home (#52) |
+| Raise when occupied | off | Room choice instead of the line above: the schedule is for the empty room; someone present for X minutes without a break (5 by default) raises the room to a chosen level (home by default), only when that level is warmer than the schedule, the optimal start or the optimal stop; back to them Y minutes after the last presence (30 by default); nothing is kept over a restart (#105) |
 | Guest mode | off | Forces *home*, with optional automatic expiry; wins over every vacation (mode, dates, automatic), which goes on when it is turned off |
 
 `unknown` / `unavailable` person states are treated as "no change", never as a

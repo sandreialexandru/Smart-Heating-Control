@@ -67,6 +67,7 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 | `presence_nearby` | Nimeni acasă, cineva aproape |
 | `room_users` | Alții sunt acasă, nimeni dintre cei care folosesc camera (opțiunea camerei *Folosită de*) |
 | `room_unoccupied` | Camera neocupată |
+| `room_occupied` | Cameră ocupată (*Raise when occupied*) |
 | `sensor_fallback` | Senzorii de temperatură indisponibili |
 | `schedule` | Programul |
 | `optimal_start` | Pornire anticipată |

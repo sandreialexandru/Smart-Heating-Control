@@ -67,6 +67,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | `presence_nearby` | Nobody home, someone nearby |
 | `room_users` | Others are home, nobody the room is used by (room option *Used by*) |
 | `room_unoccupied` | Room unoccupied |
+| `room_occupied` | Room occupied (*Raise when occupied*) |
 | `sensor_fallback` | Temperature sensors unavailable |
 | `schedule` | The schedule |
 | `optimal_start` | Optimal start |

@@ -279,12 +279,18 @@ minute. Ziua biroul gol ține 21 °C; cine lucrează acolo 5 minute îl urcă la
 22 °C. Noaptea ține 19 °C, iar aceleași 5 minute îl urcă la 22 °C. La 30 de
 minute după ultima prezență revine la program.
 
-Camera e urcată doar peste programul simplu. Tot ce decide înaintea
-programului are în continuare prioritate: fereastra, modificarea manuală,
-pauza, modurile, vacanța, prezența (nimeni acasă sau doar în apropiere),
-persoanele care folosesc camera, senzorii căzuți, o zi fără profil. Cât
-pornirea optimă încălzește pentru nivelul următor sau oprirea optimă coboară
-din timp, camera le urmează. Vremea caldă o oprește ca pe orice alt nivel, iar
+Cu această variantă programul descrie camera goală, iar camera e urcată doar
+când programul e mai rece decât nivelul ales. Un program care avea ziua `home`,
+nivelul pentru cineva în cameră, nu urcă nimic ziua; pentru o cameră goală mai
+rece ziua, în program se pune un nivel mai rece (aici `eco` de la 09:00).
+
+Camera e urcată peste program, peste pornirea optimă și peste oprirea optimă:
+cineva în cameră are prioritate față de coborârea din timp la `sleep` și față
+de încălzirea din timp pentru un nivel mai rece decât cel ales. Încălzirea din
+timp pentru un nivel mai cald se păstrează. Tot ce decide înaintea programului
+are în continuare prioritate: fereastra, modificarea manuală, pauza, modurile,
+vacanța, prezența (nimeni acasă sau doar în apropiere), persoanele care
+folosesc camera, senzorii căzuți, o zi fără profil. Vremea caldă o oprește ca pe orice alt nivel, iar
 ajustările de preț și solare se aplică nivelului urcat. O cameră urcată cere
 căldură ca oricare alta: singură noaptea pornește sursa de căldură (dacă
 *Camere necesare pentru pornirea sursei* nu cere mai multe). Nimic nu se

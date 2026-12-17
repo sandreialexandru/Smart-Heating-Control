@@ -45,7 +45,7 @@ trecute mai jos.
 | `MAX_TOTAL_OFFSET` 3,0 °C | engine.py | raționament | suma ajustărilor (preț, solar, compensare) e limitată la atât |
 | `OVERRIDE_HOURS_MIN` 0,25 / `MAX` 72 h | const.py | raționament | limitele duratei unei modificări manuale |
 | `OCCUPANCY_RETURN_MAX` 60 min | const.py | raționament | limita formularului pentru revenirea din eco |
-| `AT_HOME_MINUTES` 1 | house.py | raționament | un timp de drum sub un minut înseamnă deja acasă |
+| `AT_HOME_MINUTES` 1 | house_presence.py | raționament | un timp de drum sub un minut înseamnă deja acasă |
 
 ### Învățare și estimări
 

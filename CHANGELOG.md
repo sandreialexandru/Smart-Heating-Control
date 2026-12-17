@@ -56,6 +56,16 @@ GitHub releases.
   and the zone and the boiler kept running. Up to a degree above its target, a
   TRV's *heating* is believed as before.
 
+### Code
+
+- 🧩 The largest files are split by job, with the code moved as it was:
+  the setup forms (`config_flow.py`) into `flow_fields.py`, `flow_devices.py`,
+  `flow_house.py`, `flow_room.py` and `flow_scenario.py`; the house controller
+  (`house.py`) into `house_presence.py`, `house_calendar.py`,
+  `house_weather.py`, `house_source.py` and `house_alerts.py`; the room into
+  `room_presence.py`, `room_schedule.py`, `room_heating.py`, `room_relay.py`
+  and `room_calibration.py`. Nothing changes in what it does.
+
 ## 2.7.2 – 2026-12-14
 
 ### New

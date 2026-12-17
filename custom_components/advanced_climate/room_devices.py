@@ -13,7 +13,6 @@ import asyncio
 import contextvars
 import logging
 import math
-from collections.abc import Callable
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Any
 
@@ -24,29 +23,16 @@ from homeassistant.const import (
     SERVICE_TURN_ON,
     STATE_OFF,
     STATE_ON,
-    STATE_UNKNOWN,
 )
 from homeassistant.core import Context, State
 from homeassistant.exceptions import HomeAssistantError
-from homeassistant.helpers import (
-    entity_registry as er,
-)
-from homeassistant.helpers.event import async_call_later
 from homeassistant.util import dt as dt_util
 
 from .const import (
-    CALIBRATION_EXTERNAL,
-    CALIBRATION_OFFSET,
-    CALIBRATION_REFRESH_MINUTES,
     COMMAND_HVAC,
     COMMAND_PRESET,
     COMMAND_TEMPERATURE,
-    CONF_CALIBRATION_ENTITIES,
-    CONF_CALIBRATION_MODE,
     CONF_HYSTERESIS,
-    CONF_INERTIA_CONTROL,
-    CONF_MIN_OFF,
-    CONF_MIN_ON,
     CONF_TEMP_SENSORS,
     CONF_TRV_BOOST_TEMP,
     CONF_VERIFY_COMMANDS,
@@ -70,15 +56,14 @@ from .engine import (
     Target,
     on_off_wanted,
 )
+from .room_calibration import RoomCalibration
 from .room_common import (
     SENT_RECENT,
 )
+from .room_relay import RoomRelay
 from .util import (
     as_list,
     call_service,
-    climate_temp,
-    delta_from_celsius,
-    finite,
     float_attr,
     from_celsius,
     heat_mode,
@@ -134,7 +119,7 @@ async def _at_once(*calls: Any) -> list[Any]:
     return results
 
 
-class RoomDevices:
+class RoomDevices(RoomRelay, RoomCalibration):
     """Commands to the devices of a room (mixin of the room)."""
 
     house: House
@@ -1129,311 +1114,9 @@ class RoomDevices:
         if current is not None and current != value:
             await self._send(entity_id, "set_temperature", ATTR_TEMPERATURE, value)
 
-    def _inertia_extreme(self, now: datetime) -> Callable[[bool], float] | None:
-        """The learned model for starting and stopping by the inertia (None: the band only).
-
-        Only once the room learned its model and with *Use the learned
-        inertia* on.
-        """
-        if not self.config.get(CONF_INERTIA_CONTROL, True) or self.current_temp is None:
-            return None
-        learner = self.learner
-        if not learner.model.learned:
-            return None
-        house = self.house
-        outdoor = house.outdoor_now
-        sun = house.sun_ahead(now)
-        current = self.current_temp
-
-        def extreme(heating: bool) -> float:
-            value = learner.model.extreme(current, outdoor, learner.q, heating, sun)
-            if not heating:
-                self._inertia_peak = value
-            return value
-
-        return extreme
-
-    def _note_relay_state(self, actual: bool, now: datetime) -> None:
-        """Remember the real relay state; a switch from outside starts the minimum time."""
-        if self._relay_on is not None and actual != self._relay_on:
-            self._relay_changed = now
-        self._relay_on = actual
-
-    def _relay_must_wait(self, actual: bool, now: datetime) -> bool:
-        """True while the minimum on / off time of the relay runs (and note until when)."""
-        if self._relay_changed is None:
-            return False
-        minimum = timedelta(
-            minutes=float(self.config[CONF_MIN_ON] if actual else self.config[CONF_MIN_OFF])
-        )
-        if now - self._relay_changed < minimum:
-            self.relay_waiting = "min_on" if actual else "min_off"
-            self._relay_wait_until = self._relay_changed + minimum
-            return True
-        return False
-
-    def _relay_actual(self) -> bool | None:
-        """True when a relay (or on / off thermostat) is on now.
-
-        A device sent on or off that has not reported it yet (a Zigbee TRV or
-        relay may confirm seconds later) is taken as sent, until it reports a
-        change of its state (also a person's) or the verification delay ends:
-        its older state read back is not the room's (#44).
-        """
-        if self.follows_source:
-            # No relay: the room's own (virtual) relay, as last decided.
-            return bool(self._relay_on)
-        now = dt_util.utcnow()
-        found: list[bool] = []
-        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.climates:
-            state = self.hass.states.get(entity_id)
-            if not valid(state):
-                continue
-            pending = self.pending_command.get(entity_id, {}).get("state")
-            if pending is not None and now - pending[2] < timedelta(seconds=VERIFY_DELAY):
-                found.append(pending[1] != STATE_OFF)
-            else:
-                found.append(state.state != STATE_OFF)  # type: ignore[union-attr]
-        if not found:
-            return None
-        return any(found)
-
-    async def _async_verify_relay(self, expected: Target) -> None:
-        """The relays (or on / off thermostats) that never reported the state sent
-        to them get it once more, then an alert."""
-        mismatched: list[tuple[str, str]] = []
-        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.climates:
-            state = self.hass.states.get(entity_id)
-            pending = self.pending_command.get(entity_id, {}).get("state")
-            # Reported (the command, or a person's change) or there already: fine.
-            if pending is None or not valid(state):
-                continue
-            if (state.state != STATE_OFF) == (pending[1] != STATE_OFF):  # type: ignore[union-attr]
-                continue
-            mismatched.append((entity_id, pending[1]))
-        if not mismatched:
-            self._verify_attempts = 0
-            self.house.clear_alert(f"verify_{self.id}")
-            return
-        self._verify_attempts += 1
-        if self._verify_attempts == 1:
-            sent = False
-            for entity_id, value in mismatched:
-                if self.source == SOURCE_SWITCH:
-                    sent = await self._async_switch(entity_id, value != STATE_OFF) or sent
-                else:
-                    sent = (
-                        await self._send(
-                            entity_id, "set_hvac_mode", "hvac_mode", value, "state", force=True
-                        )
-                        or sent
-                    )
-            if sent:
-                self._schedule_verify(expected)
-            else:
-                self._verify_attempts = 0
-            return
-        self._verify_attempts = 0
-        on = mismatched[0][1] != STATE_OFF
-        entities = [entity_id for entity_id, _ in mismatched]
-        self.house.notify(
-            f"verify_{self.id}",
-            f"{self.name}: {', '.join(entities)} did not turn {'on' if on else 'off'}.",
-            repeat=timedelta(hours=6),
-            code="not_turned_on" if on else "not_turned_off",
-            params={"entities": entities},
-            room=self.id,
-        )
-
-    def _schedule_verify(self, target: Target) -> None:
-        """Check later that the devices accepted the command; retry once, then alert."""
-        if self._verify_unsub:
-            self._verify_unsub()
-            self._verify_unsub = None
-        if self._stopped:
-            return
-        expected = target
-
-        async def _verify(_now: datetime) -> None:
-            """Compare the devices with the command sent."""
-            self._verify_unsub = None
-            # A manual change set by the card or a service has no target in the
-            # decision (it is "respected"); its stored target is checked instead.
-            current = (
-                self._override_target()
-                if self.decision is not None and self.decision.rule == RULE_OVERRIDE
-                else self.decision.target
-                if self.decision is not None
-                else None
-            )
-            if current != expected:
-                self._verify_attempts = 0
-                return
-            if self.source == SOURCE_SWITCH or self.command_mode == COMMAND_HVAC:
-                await self._async_verify_relay(expected)
-                return
-            mismatched = []
-            for eid in self.climates:
-                state = self.hass.states.get(eid)
-                if not valid(state) or self._matches(state, expected):  # type: ignore[arg-type]
-                    continue
-                # Still not there after the command was sent again: a TRV that
-                # holds its own limit (it may have held it already, so it reported
-                # no change) is learned instead of the alert. Not at the first
-                # check: a TRV may just not have reported yet.
-                if (
-                    self._verify_attempts >= 1
-                    and self._learn_device_limit(eid, state)
-                    and self._matches(state, expected)  # type: ignore[arg-type]
-                ):
-                    continue
-                mismatched.append(eid)
-            if not mismatched:
-                self._verify_attempts = 0
-                self.not_accepted.clear()
-                self.house.clear_alert(f"verify_{self.id}")
-                self._update_demand()
-                return
-            self._verify_attempts += 1
-            if self._verify_attempts == 1:
-                await self._async_apply(expected, force=True)
-            else:
-                self._verify_attempts = 0
-                self.not_accepted = dict.fromkeys(mismatched, expected)
-                self._update_demand()
-                self.house.notify(
-                    f"verify_{self.id}",
-                    f"{self.name}: {', '.join(mismatched)} did not accept "
-                    f"{expected.describe(self.house.unit)}.",
-                    repeat=timedelta(hours=6),
-                    code="not_accepted",
-                    params={"entities": mismatched, "target": expected.describe(self.house.unit)},
-                    room=self.id,
-                )
-
-        self._verify_unsub = async_call_later(self.hass, VERIFY_DELAY, _verify)
-
     async def async_apply_manual(self, target: Target, hours: float | None) -> None:
         """Service: set a manual target and keep it as an override."""
         self.apply_manual_target(target, hours)
-
-    # ------------------------------------------------------------------
-    # Calibration
-    # ------------------------------------------------------------------
-    async def _async_calibrate(self, now: datetime) -> None:
-        """Write the external temperature (or the offset) to the TRV calibration entities."""
-        mode = self.config[CONF_CALIBRATION_MODE]
-        if mode not in (CALIBRATION_OFFSET, CALIBRATION_EXTERNAL) or self.house.paused:
-            return
-        external = self.external_temperature()
-        if external is None:
-            return
-        entity_reg = er.async_get(self.hass)
-        for number_id in as_list(self.config.get(CONF_CALIBRATION_ENTITIES)):
-            number = self.hass.states.get(number_id)
-            # An empty external temperature input (unknown, e.g. after a restart
-            # before anything was written to it) is written to: the value sent
-            # does not depend on it (#112). An offset needs the value it has;
-            # an unavailable device is not written to.
-            empty_input = (
-                mode == CALIBRATION_EXTERNAL
-                and number is not None
-                and number.state == STATE_UNKNOWN
-            )
-            if not valid(number) and not empty_input:
-                continue
-            assert number is not None
-            last = self._calibration_written.get(number_id)
-            interval = timedelta(minutes=10 if mode == CALIBRATION_OFFSET else 5)
-            if last is not None and now - last < interval:
-                continue
-            step = float_attr(number, "step") or 0.1
-            minimum = float_attr(number, "min")
-            maximum = float_attr(number, "max")
-            current = finite(number.state)
-            if current is None and not empty_input:
-                continue  # not a number: this entity is skipped
-            # The TRV number has its own unit (usually °C).
-            number_unit = number.attributes.get("unit_of_measurement") or system_unit(self.hass)
-            if mode == CALIBRATION_EXTERNAL:
-                value = float(from_celsius(external, number_unit))
-            else:
-                climate_id = self._climate_on_same_device(entity_reg, number_id)
-                climate = self.hass.states.get(climate_id) if climate_id else None
-                device_temp = climate_temp(self.hass, climate, "current_temperature")
-                if device_temp is None:
-                    continue
-                # The offset written last is in what the TRV reports only once it
-                # reported again after it: until then the same difference would be
-                # added a second time (many TRVs report seldom, or only on a change).
-                if last is not None and climate is not None and climate.last_reported <= last:
-                    continue
-                value = current + float(delta_from_celsius(external - device_temp, number_unit))  # type: ignore[operator]
-            value = round(round(value / step) * step, 2)
-            if mode == CALIBRATION_OFFSET:
-                self._check_offset_limit(number_id, value, current, minimum, maximum, step)  # type: ignore[arg-type]
-            if minimum is not None:
-                value = max(minimum, value)
-            if maximum is not None:
-                value = min(maximum, value)
-            # A change smaller than a step (or 0.1) is not sent, with a small
-            # tolerance: in floating point 19.7 − 19.6 is 0.0999999… In the
-            # external temperature mode the value is sent again at least every
-            # CALIBRATION_REFRESH_MINUTES even when unchanged: some TRVs (Sonoff
-            # TRVZB: after about 2 hours) go back to their own sensor when no
-            # value comes.
-            small = current is not None and abs(value - current) < max(step, 0.1) - 1e-6
-            refresh_due = mode == CALIBRATION_EXTERNAL and (
-                last is None or now - last >= timedelta(minutes=CALIBRATION_REFRESH_MINUTES)
-            )
-            if small and not refresh_due:
-                continue
-            if await self._call("number", "set_value", {ATTR_ENTITY_ID: number_id, "value": value}):
-                self._calibration_written[number_id] = now
-
-    def _check_offset_limit(
-        self,
-        number_id: str,
-        wanted: float,
-        current: float,
-        minimum: float | None,
-        maximum: float | None,
-        step: float,
-    ) -> None:
-        """Alert while the offset sits at its limit and more would still be needed:
-        the TRV measures too far from the room sensor (placed by a radiator or a
-        cold wall, or the room sensor in a draught)."""
-        key = f"calibration_limit_{number_id}"
-        half = step / 2
-        limit = None
-        if minimum is not None and wanted < minimum - half:
-            limit = minimum
-        elif maximum is not None and wanted > maximum + half:
-            limit = maximum
-        if limit is None:
-            self.house.clear_alert(key)
-            return
-        if abs(current - limit) > half:
-            return  # not there yet: it is written now
-        self.house.notify(
-            key,
-            f"{self.name}: the temperature offset of {number_id} sits at its limit ({limit:g}°) "
-            "and the TRV still measures differently from the room sensor.",
-            code="calibration_limit",
-            params={"entity": number_id, "value": f"{limit:g}"},
-            room=self.id,
-        )
-
-    def _climate_on_same_device(self, registry: er.EntityRegistry, entity_id: str) -> str | None:
-        """Thermostat on the same device as a calibration entity."""
-        entry = registry.async_get(entity_id)
-        if entry is None or entry.device_id is None:
-            return self.climates[0] if len(self.climates) == 1 else None
-        for climate_id in self.climates:
-            climate_entry = registry.async_get(climate_id)
-            if climate_entry is not None and climate_entry.device_id == entry.device_id:
-                return climate_id
-        return None
 
     # ------------------------------------------------------------------
     # Setters used by entities and services

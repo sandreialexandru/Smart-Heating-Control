@@ -530,7 +530,7 @@ async def test_a_device_that_keeps_failing_is_told_once(
 
 
 async def test_learning_waits_while_every_device_is_unavailable(
-    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """A TRV that dropped out stays where it was, open or closed: while every device
     of the room is unavailable the episode is not learned from."""
@@ -552,13 +552,16 @@ async def test_learning_waits_while_every_device_is_unavailable(
     )
     room = _room(entry, "Bedroom")
     seen: list[bool] = []
-    original = room.learner.observe
+    learner_class = type(room.learner)
+    original = learner_class.observe
 
-    def observe(now, heating, current, outdoor, disturbed=False, *args, **kwargs):
-        seen.append(disturbed)
-        return original(now, heating, current, outdoor, disturbed, *args, **kwargs)
+    def observe(self, now, heating, current, outdoor, disturbed=False, *args, **kwargs):
+        if self is room.learner:
+            seen.append(disturbed)
+        return original(self, now, heating, current, outdoor, disturbed, *args, **kwargs)
 
-    room.learner.observe = observe  # type: ignore[method-assign]
+    # The learner has __slots__: the method is replaced on its class, for this test.
+    monkeypatch.setattr(learner_class, "observe", observe)
     assert room._devices_unavailable() is False
     hass.states.async_set("climate.trv", "unavailable")
     await _tick(hass, freezer, 65)

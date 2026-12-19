@@ -419,6 +419,8 @@ class Room(
         self.pending_command: dict[str, dict[str, tuple[str, Any, datetime]]] = {}
         # Commands to each device (a loop guard), and the pauses after too many.
         self.command_times: dict[str, list[datetime]] = {}
+        # Devices whose last command failed: told once in the log, not every cycle.
+        self.calls_failed: set[str] = set()
         self.commands_paused_until: dict[str, datetime] = {}
         self.commands_paused_at: dict[str, datetime] = {}
 

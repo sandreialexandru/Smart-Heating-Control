@@ -477,6 +477,104 @@ async def test_a_failing_relay_command_is_logged(
     await _unload(hass, entry)
 
 
+async def test_a_device_that_keeps_failing_is_told_once(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, caplog: pytest.LogCaptureFixture
+) -> None:
+    """A dead device fills no log: one warning, then quiet until a command goes
+    through again, and a new failure after that is told again."""
+    answering = False
+
+    async def relay(call: ServiceCall) -> None:
+        if not answering:
+            raise HomeAssistantError("the device does not answer")
+        hass.states.async_set("relay_test.heater", "on")
+
+    hass.services.async_register("relay_test", "turn_on", relay)
+    hass.services.async_register("relay_test", "turn_off", relay)
+    hass.states.async_set("relay_test.heater", "off")
+    hass.states.async_set("sensor.room_temp", "18.0", {"unit_of_measurement": "°C"})
+    with caplog.at_level(logging.DEBUG):
+        entry = await _house(
+            hass,
+            freezer,
+            [
+                (
+                    "Bedroom",
+                    {
+                        "source": "switch",
+                        "switches": ["relay_test.heater"],
+                        "temperature_sensors": ["sensor.room_temp"],
+                    },
+                )
+            ],
+        )
+        for _ in range(5):
+            await _tick(hass, freezer, 65)
+            hass.states.async_set(
+                "sensor.room_temp", "18.0", {"unit_of_measurement": "°C"}, force_update=True
+            )
+        warnings = [
+            r
+            for r in caplog.records
+            if r.levelno == logging.WARNING and "relay_test.turn_on failed" in r.getMessage()
+        ]
+        assert len(warnings) == 1
+        answering = True
+        await _tick(hass, freezer, 65)
+        hass.states.async_set("sensor.room_temp", "17.9", {"unit_of_measurement": "°C"})
+        await _tick(hass, freezer, 65)
+    assert hass.states.get("relay_test.heater").state == "on"
+    assert "relay_test.turn_on works again" in caplog.text
+    assert not _room(entry, "Bedroom").calls_failed
+    await _unload(hass, entry)
+
+
+async def test_learning_waits_while_every_device_is_unavailable(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """A TRV that dropped out stays where it was, open or closed: while every device
+    of the room is unavailable the episode is not learned from."""
+    hass.states.async_set("climate.trv", "heat", {**TRV, "hvac_action": "idle"})
+    hass.states.async_set("sensor.room_temp", "18.0", {"unit_of_measurement": "°C"})
+    entry = await _house(
+        hass,
+        freezer,
+        [
+            (
+                "Bedroom",
+                {
+                    "source": "climate",
+                    "climates": ["climate.trv"],
+                    "temperature_sensors": ["sensor.room_temp"],
+                },
+            )
+        ],
+    )
+    room = _room(entry, "Bedroom")
+    seen: list[bool] = []
+    original = room.learner.observe
+
+    def observe(now, heating, current, outdoor, disturbed=False, *args, **kwargs):
+        seen.append(disturbed)
+        return original(now, heating, current, outdoor, disturbed, *args, **kwargs)
+
+    room.learner.observe = observe  # type: ignore[method-assign]
+    assert room._devices_unavailable() is False
+    hass.states.async_set("climate.trv", "unavailable")
+    await _tick(hass, freezer, 65)
+    assert room._devices_unavailable() is True
+    # No outdoor temperature: the heating season is always on, so it learns.
+    assert seen
+    assert seen[-1] is True
+    hass.states.async_set("climate.trv", "heat", {**TRV, "hvac_action": "idle"})
+    seen.clear()
+    await _tick(hass, freezer, 65)
+    assert room._devices_unavailable() is False
+    assert seen
+    assert seen[-1] is False
+    await _unload(hass, entry)
+
+
 # ---------------------------------------------------------------------------
 # TRVs: child lock, whole-house manual changes, until the next reevaluation
 # ---------------------------------------------------------------------------

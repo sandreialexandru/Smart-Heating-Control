@@ -148,11 +148,19 @@ class RoomDevices(RoomRelay, RoomCalibration):
         entity_id = data.get(ATTR_ENTITY_ID)
         if isinstance(entity_id, str) and not self._command_allowed(entity_id):
             return False
+        key = f"{entity_id}:{domain}.{service}"
         try:
             await call_service(self.hass, domain, service, data, context=self.house.new_context())
         except (HomeAssistantError, ValueError) as err:
-            _LOGGER.warning("Room %s: %s.%s failed: %s", self.name, domain, service, err)
+            # A device that keeps failing (dead battery, out of range) is told once
+            # in the log until a command to it goes through again.
+            log = _LOGGER.debug if key in self.calls_failed else _LOGGER.warning
+            log("Room %s: %s.%s failed: %s", self.name, domain, service, err)
+            self.calls_failed.add(key)
             return False
+        if key in self.calls_failed:
+            self.calls_failed.discard(key)
+            _LOGGER.info("Room %s: %s.%s works again", self.name, domain, service)
         return True
 
     def _command_allowed(self, entity_id: str) -> bool:

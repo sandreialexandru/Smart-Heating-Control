@@ -42,6 +42,13 @@ GitHub releases.
 
 ### Fixed
 
+- 🧠 **Nothing is learned while every device of a room is unavailable**: a TRV
+  that dropped out (a flat battery, out of range) stays where it was, open or
+  closed, so the room was learned as not heating while it might have been.
+  Such a stretch is now left out, like one with a window open.
+- 📝 **A device that keeps failing is told once in the log**: a warning at the
+  first failed command, then quiet until a command to it goes through again
+  (said in the log too); a new failure after that is told again.
 - 🏠 **"Each room heats separately" shown as chosen**: a house whose rooms
   heat with their own devices has no whole-home zone, and the form of the
   whole-home heating showed *Generic Thermostat* when opened again; it now

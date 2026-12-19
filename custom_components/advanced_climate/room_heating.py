@@ -180,6 +180,7 @@ class RoomHeating:
                 or self.source_unknown
                 or self._exercise_until is not None
                 or self.opened_for_source
+                or self._devices_unavailable()
             )
             self.learner.observe(
                 now,
@@ -192,6 +193,13 @@ class RoomHeating:
             )
         else:
             self.learner.cancel()
+
+    def _devices_unavailable(self) -> bool:
+        """True when the room has devices and none of them is available: what the
+        radiators do is then unknown (a TRV that dropped out stays where it was,
+        open or closed), so the episode is not learned from."""
+        devices = list(self.climates) + list(self.switches)
+        return bool(devices) and not any(valid(self.hass.states.get(e)) for e in devices)
 
     def _next_wakeup(self, now: datetime, state: ScheduleState | None) -> datetime | None:
         """When to look again: the next change of the schedule, an end, a start."""

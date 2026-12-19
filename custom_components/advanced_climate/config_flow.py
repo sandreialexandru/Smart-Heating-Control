@@ -69,6 +69,7 @@ from .flow_house import (
     HOUSE_ZONE_ID,
     HOUSE_ZONE_TITLE,
     NOTIFY_KEYS,
+    SOURCE_NONE,
     _alerts_schema,
     _behavior_details,
     _behavior_schema,
@@ -247,6 +248,11 @@ class AdvancedClimateOptionsFlow(_UnitForms, _HouseHeatingSteps, OptionsFlow):
         """Current data of the whole-house zone (empty for a new one)."""
         zone = self._house_zone()
         return dict(zone.data) if zone else {}
+
+    def _source_default(self) -> str:
+        """An existing house without a whole-house zone heats room by room: "Each room
+        heats separately" is what was chosen (#114)."""
+        return SOURCE_NONE
 
     def _zone_title(self) -> str:
         """Title of the whole-house zone."""

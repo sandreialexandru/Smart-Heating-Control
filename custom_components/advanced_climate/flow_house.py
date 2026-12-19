@@ -523,11 +523,16 @@ class _HouseHeatingSteps:
         """Current data of the whole-house zone (empty for a new one)."""
         return {}
 
+    def _source_default(self) -> str:
+        """The choice shown without a whole-house zone: a Generic Thermostat for a new
+        house."""
+        return SOURCE_GT
+
     def _heating_last(self, step_id: str) -> bool | None:
         """The steps of what heats the whole house: whether nothing follows them
         (None: not one of them)."""
         zone = getattr(self, "_zone", None) or self._zone_base()
-        source = zone.get(CONF_SOURCE, SOURCE_GT)
+        source = zone.get(CONF_SOURCE, self._source_default())
         if step_id == "heating":
             return source == SOURCE_NONE
         if step_id == "heating_devices":
@@ -571,9 +576,9 @@ class _HouseHeatingSteps:
             return await self.async_step_heating_devices()
         schema = vol.Schema(
             {
-                vol.Required(CONF_SOURCE, default=base.get(CONF_SOURCE, SOURCE_GT)): _select(
-                    [SOURCE_GT, SOURCE_CLIMATE, SOURCE_SWITCH, SOURCE_NONE], "house_source"
-                )
+                vol.Required(
+                    CONF_SOURCE, default=base.get(CONF_SOURCE, self._source_default())
+                ): _select([SOURCE_GT, SOURCE_CLIMATE, SOURCE_SWITCH, SOURCE_NONE], "house_source")
             }
         )
         return self.async_show_form(  # type: ignore[attr-defined]

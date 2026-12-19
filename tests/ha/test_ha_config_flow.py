@@ -76,6 +76,35 @@ async def test_user_flow_without_devices(hass: HomeAssistant) -> None:
     assert not result["result"].subentries
 
 
+async def test_options_heating_shows_each_room_separately(hass: HomeAssistant) -> None:
+    """#114: a house without a whole-house zone heats room by room; the form shows that
+    choice, not a Generic Thermostat, and submitting it keeps the house as it is."""
+    entry = MockConfigEntry(domain=DOMAIN, title="Home", options={})
+    entry.add_to_hass(hass)
+    flow = hass.config_entries.options
+    result = await flow.async_init(entry.entry_id)
+    result = await flow.async_configure(result["flow_id"], {"next_step_id": "heating"})
+    assert result["step_id"] == "heating"
+    key = next(iter(result["data_schema"].schema))
+    assert key.default() == "none"
+    # Nothing follows "Each room heats separately": Submit.
+    assert result["last_step"] is True
+    result = await flow.async_configure(result["flow_id"], {"source": "none"})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert not entry.subentries
+
+
+async def test_new_house_still_offers_a_generic_thermostat(hass: HomeAssistant) -> None:
+    """A new house keeps the Generic Thermostat as the first choice."""
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": SOURCE_USER})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {"name": "Home", "persons": [], "nearby_zones": []}
+    )
+    assert result["step_id"] == "heating"
+    key = next(iter(result["data_schema"].schema))
+    assert key.default() == "generic_thermostat"
+
+
 async def test_options_heating_adds_zone(hass: HomeAssistant) -> None:
     """The options add the whole-house zone to an existing house, then edit it."""
     entry = MockConfigEntry(domain=DOMAIN, title="Home 101", options={})

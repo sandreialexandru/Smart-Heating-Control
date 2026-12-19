@@ -42,6 +42,11 @@ GitHub releases.
 
 ### Fixed
 
+- 🏠 **"Each room heats separately" shown as chosen**: a house whose rooms
+  heat with their own devices has no whole-home zone, and the form of the
+  whole-home heating showed *Generic Thermostat* when opened again; it now
+  shows *Each room heats separately*. The setting itself was always kept
+  (#114).
 - 🌡️ **An empty external temperature input is written to**: after a restart
   the input of some TRVs has no value yet (its state is unknown), and the room
   temperature was not sent until a value was typed in by hand (#112). The

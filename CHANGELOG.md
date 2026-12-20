@@ -42,6 +42,11 @@ GitHub releases.
 
 ### Fixed
 
+- 🔧 **No "rooms stay cold" alert during the valve exercise**: the exercise sets
+  a high target only to open the valve, and the room was counted as far below
+  it while the others were warm. A room in the valve exercise is now left out
+  of that check, and out of the choice of the room kept open for the heat
+  source (#116).
 - 🧠 **Nothing is learned while every device of a room is unavailable**: a TRV
   that dropped out (a flat battery, out of range) stays where it was, open or
   closed, so the room was learned as not heating while it might have been.

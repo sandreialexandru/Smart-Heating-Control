@@ -27,6 +27,7 @@ from .const import (
     RULE_PAUSE,
     RULE_SAFETY,
     RULE_SCHEDULE,
+    RULE_VALVE_EXERCISE,
     SOURCE_CLIMATE,
     SOURCE_GT,
     SOURCE_SWITCH,
@@ -515,6 +516,10 @@ class RoomHeating:
         if self.current_temp is None or self.target_temperature is None:
             return None
         if self.decision is None or self.decision.target.kind == KIND_OFF:
+            return None
+        # The valve exercise sets a high target only to open the valve: no room
+        # is cold against it (#116).
+        if self.decision.rule == RULE_VALVE_EXERCISE:
             return None
         return round(self.target_temperature - self.current_temp, 2)
 

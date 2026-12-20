@@ -1696,6 +1696,44 @@ async def test_rooms_that_stay_cold_while_others_are_warm(
     await _unload(hass, entry)
 
 
+async def test_a_room_in_the_valve_exercise_is_not_cold(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """#116: the exercise's high target opens the valve; the room is not counted as
+    cold against it while the others are warm, and is counted again after it."""
+    calls = async_mock_service(hass, "climate", "set_temperature")
+    hass.states.async_set("climate.trv", "heat", {**TRV, "current_temperature": 21.5})
+    hass.states.async_set("climate.trv2", "heat", {**TRV, "current_temperature": 21.0})
+    office = {"source": "climate", "climates": ["climate.trv"], "command_mode": "temperature"}
+    kitchen = {
+        "source": "climate",
+        "climates": ["climate.trv2"],
+        "command_mode": "temperature",
+        "valve_exercise": True,
+        "valve_exercise_day": "mon",
+        "valve_exercise_time": "12:02:00",
+    }
+    entry = await _house(
+        hass, freezer, [("Office", office), ("Kitchen", kitchen)], room_diff_alert=2.0
+    )
+    house = entry.runtime_data
+    for _ in range(3):
+        await _tick(hass, freezer, 60)
+    assert hass.states.get("sensor.kitchen_decision").state == "valve_exercise"
+    assert any(c.data["temperature"] >= 30.0 for c in calls)
+    assert _room(entry, "Kitchen").temperature_gap() is None
+    await _reevaluate(hass)
+    assert "room_difference" not in house.active_alerts
+    # After the exercise the room counts again: 3 °C below its target is cold.
+    for _ in range(6):
+        await _tick(hass, freezer, 60)
+    assert hass.states.get("sensor.kitchen_decision").state == "schedule"
+    hass.states.async_set("climate.trv2", "heat", {**TRV, "current_temperature": 18.0})
+    await _reevaluate(hass)
+    assert house.active_alerts["room_difference"]["params"] == {"rooms": [["Kitchen", 3.0]]}
+    await _unload(hass, entry)
+
+
 async def test_hive_simulation_heats_the_room_and_stops(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory
 ) -> None:

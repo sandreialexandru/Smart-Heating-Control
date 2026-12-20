@@ -1719,6 +1719,8 @@ async def test_a_room_in_the_valve_exercise_is_not_cold(
     house = entry.runtime_data
     for _ in range(3):
         await _tick(hass, freezer, 60)
+    # The periodic evaluation may not have come yet: evaluated now, 12:03.
+    await _reevaluate(hass)
     assert hass.states.get("sensor.kitchen_decision").state == "valve_exercise"
     assert any(c.data["temperature"] >= 30.0 for c in calls)
     assert _room(entry, "Kitchen").temperature_gap() is None
@@ -1727,6 +1729,7 @@ async def test_a_room_in_the_valve_exercise_is_not_cold(
     # After the exercise the room counts again: 3 °C below its target is cold.
     for _ in range(6):
         await _tick(hass, freezer, 60)
+    await _reevaluate(hass)
     assert hass.states.get("sensor.kitchen_decision").state == "schedule"
     hass.states.async_set("climate.trv2", "heat", {**TRV, "current_temperature": 18.0})
     await _reevaluate(hass)

@@ -171,7 +171,7 @@ Fișierul se descarcă și se deschide într-un browser.
 | Document | Ce conține |
 |---|---|
 | [Ghid](docs/guide/README.ro.md) | Pas cu pas, pe înțelesul tuturor: fiecare setare, fiecare fel de încălzire, exemple |
-| [Testat cu](docs/tested-with.ro.md) | Dispozitivele confirmate de utilizatori |
+| [Dispozitive testate](docs/tested-with.ro.md) | Dispozitivele de încălzire testate cu SHC |
 | [Cum învață integrarea](docs/learning.ro.md) | Modelul camerei, cu exemple calculate și simulări |
 | [Referință](docs/reference.ro.md) | Fiecare regulă, senzor, atribut, serviciu și opțiune a cardului, în detaliu tehnic |
 | [Specificație](docs/SPEC.ro.md) | Specificația completă |

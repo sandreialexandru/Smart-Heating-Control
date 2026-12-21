@@ -53,6 +53,8 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
 .feat .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px; background: color-mix(in srgb, var(--c) 16%, transparent); color: var(--c); }
 .feat h3 { font-size: 20px; margin-bottom: 8px; }
 .feat p { margin: 0; color: var(--muted); font-size: 15.5px; }
+.devices-note { margin: 22px 0 0; color: var(--muted); font-size: 16px; }
+.devices-note a { color: var(--heat); }
 /* gallery */
 .gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(300px, 46%); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; }
 .gallery figure { margin: 0; scroll-snap-align: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
@@ -112,6 +114,7 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
     <nav aria-label="Sections">
       <a href="#demo">Live demo</a>
       <a href="#features">Features</a>
+      <a href="#devices">Devices</a>
       <a href="#configurator">Configurator</a>
       <a href="#guide">Guide</a>
       <a href="#install">Install</a>
@@ -194,6 +197,26 @@ section.alt { background: var(--bg2); border-top: 1px solid var(--line); border-
       <div class="feat" style="--c: var(--sleep)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3v18M4 12h8" stroke="currentColor" stroke-width="2"/></svg></div><h3>Windows and weather</h3><p>Window sensors with delays, or a sudden drop of the temperature. No heating when it is warm outside, a heating season, the forecast.</p></div>
       <div class="feat" style="--c: var(--comfort)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M7 11V7a5 5 0 0 1 10 0v4M5 11h14v10H5z"/></svg></div><h3>Respects your hand</h3><p>Turn a thermostat by hand and SHC keeps it for a while, then goes back to the schedule. A child lock if you do not want that.</p></div>
       <div class="feat" style="--c: var(--away)"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg></div><h3>Boiler and safety</h3><p>Starts the boiler or heat pump from the rooms that need heat, with circuits and minimum run times. Frost protection, a maximum temperature, alerts for dead batteries and devices that stop answering.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="devices">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag">Tested devices</span>
+      <h2>Works with the heating devices you already have.</h2>
+      <p>Any thermostat or TRV that Home Assistant shows as a climate entity can be used. These have been tested with SHC.</p>
+    </div>
+    <div class="grid">
+      <div class="feat" style="--c: var(--heat)"><h3>TRVs</h3><p>Sonoff TRVZB, Sonoff TRV Gen2 (TRV-ZBT), Aqara W600, Bosch Smart Home radiator thermostat, IKEA Liljebagge, Moes TS0601, Tuya TRV602Z, EARU TRV06, AVATTO ME167, AVATTO TRV26, Danfoss Living Connect</p></div>
+      <div class="feat" style="--c: var(--home)"><h3>Thermostats</h3><p>Generic Thermostat, Hive, Google Nest, Drayton Wiser, tado X, Aqara W500</p></div>
+      <div class="feat" style="--c: var(--comfort)"><h3>Other heating devices</h3><p>Homematic IP underfloor heating, Heatmiser infrared floor heating, pilot wire radiators</p></div>
+    </div>
+    <p class="devices-note"><strong>Not tested yet:</strong> Danfoss Ally, Eurotronic Spirit, Homematic IP radiator thermostat, Netatmo, Shelly TRV, Popp, Aqara E1, tado X radiator thermostat, ecobee, Honeywell evohome.</p>
+    <p class="devices-note">Questions about a device, or a device you'd like to see here: <a href="mailto:ha.smartheatingcontrol@gmail.com">ha.smartheatingcontrol@gmail.com</a></p>
+    <div class="more">
+      <a class="btn" href="tested-with.html">Devices and notes</a>
     </div>
   </div>
 </section>

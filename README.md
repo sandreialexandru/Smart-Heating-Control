@@ -168,7 +168,7 @@ Download the file and open it in a browser.
 | Document | What it covers |
 |---|---|
 | [Guide](docs/guide/README.md) | Step by step, in plain words: every setting, every kind of heating, examples |
-| [Tested with](docs/tested-with.md) | The devices users have confirmed |
+| [Tested devices](docs/tested-with.md) | The heating devices tested with SHC |
 | [How the integration learns](docs/learning.md) | The room model, with worked examples and simulations |
 | [Reference](docs/reference.md) | Every rule, sensor, attribute, service and card option, in technical detail |
 | [Specification](docs/SPEC.md) | The full specification |

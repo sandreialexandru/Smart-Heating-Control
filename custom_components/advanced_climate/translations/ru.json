@@ -12,6 +12,9 @@
       "outdoor_average": {
         "name": "Средняя температура на улице"
       },
+      "heat_demand_gap": {
+        "name": "Отклонение запроса тепла"
+      },
       "heating_runtime": {
         "name": "Время нагрева"
       },

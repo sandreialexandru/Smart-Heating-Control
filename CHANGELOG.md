@@ -9,6 +9,10 @@ GitHub releases.
 
 ### New
 
+- 🔥 **Heat demand gap** (#118): a house sensor with how far below its target
+  the coldest room is among those that start the heat source now, and that
+  room; 0 when the heat source would stay off, unavailable while paused. Read
+  only, it changes no decision: for heat sources that can modulate.
 - 🚪 **Raise when occupied** (#105): a room's occupancy sensors can now
   raise the room instead of lowering it. The schedule is then for the empty
   room, and someone who stays for *Raise after presence of* (5 min by default)

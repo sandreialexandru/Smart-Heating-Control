@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Průměrná venkovní teplota"
       },
+      "heat_demand_gap": {
+        "name": "Odchylka požadavku na teplo"
+      },
       "heating_runtime": {
         "name": "Doba topení"
       },

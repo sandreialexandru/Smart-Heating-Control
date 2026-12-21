@@ -58,6 +58,7 @@ async def async_setup_entry(
             OutdoorAverageSensor(house),
             HouseRuntimeSensor(house),
             *(HouseRuleTimeSensor(house, key) for key in RULE_TIME_GROUPS),
+            HeatDemandGapSensor(house),
         ]
     )
     for room in house.rooms.values():
@@ -465,6 +466,42 @@ class NextChangeSensor(RoomEntity, SensorEntity):
         return {
             "next_preset": state.next_preset if state else None,
             "profile": state.profile if state else None,
+        }
+
+
+class HeatDemandGapSensor(HouseEntity, SensorEntity):
+    """How far below its target the coldest room is among those that start the heat
+    source now (#118): 0 when none does, unavailable while paused. Read only, for a
+    heat source that can modulate; it changes no decision."""
+
+    _attr_state_class = SensorStateClass.MEASUREMENT
+    _attr_suggested_display_precision = 1
+
+    def __init__(self, house: House) -> None:
+        """Initialize."""
+        super().__init__(house, "heat_demand_gap")
+
+    @property
+    def native_unit_of_measurement(self) -> str:
+        """A difference of temperature, in the unit of the house."""
+        return self.house.unit
+
+    @property
+    def available(self) -> bool:
+        """Unavailable while paused: something else controls the heating then."""
+        return super().available and not self.house.paused
+
+    @property
+    def native_value(self) -> float | None:
+        """The gap, in the unit of the house."""
+        return _d(self.house.demand_gap, self.house.unit)
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """The room that sets it and when it was worked out."""
+        return {
+            "room": self.house.demand_gap_room,
+            "last_evaluation": iso(self.house._last_eval),
         }
 
 

@@ -27,7 +27,7 @@ import { esc } from "./core/format.js";
 import { languageOf, TEXT } from "./core/i18n.js";
 import { STYLE } from "./core/style.js";
 
-const CARD_VERSION = "2.7.3rc10";
+const CARD_VERSION = "2.7.3rc11";
 
 class SmartHeatingControlCard extends ShcBase {
   /** Visual editor of the card (Home Assistant form). */

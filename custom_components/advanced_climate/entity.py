@@ -105,6 +105,7 @@ HOUSE_ENTITY_KEYS: dict[str, str] = {
     "heating_season": "binary_sensor",
     "outdoor_cutoff": "binary_sensor",
     "heat_demand": "binary_sensor",
+    "heat_demand_gap": "sensor",
     "pause": "switch",
     "guest_mode": "switch",
     "vacation_start": "datetime",

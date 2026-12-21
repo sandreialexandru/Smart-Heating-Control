@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Media esterna"
       },
+      "heat_demand_gap": {
+        "name": "Scarto della richiesta di calore"
+      },
       "heating_runtime": {
         "name": "Tempo di riscaldamento"
       },

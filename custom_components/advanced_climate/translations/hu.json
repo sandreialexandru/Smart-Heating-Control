@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Kültéri átlag"
       },
+      "heat_demand_gap": {
+        "name": "Hőigény eltérése"
+      },
       "heating_runtime": {
         "name": "Fűtési idő"
       },

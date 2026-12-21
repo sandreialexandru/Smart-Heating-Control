@@ -147,6 +147,11 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
         # Events of the next days (start, end, summary): profiles of the coming days.
         self.calendar_events: list[tuple[datetime, datetime, str]] = []
         self.heat_demand = False
+        # How far below its target the coldest room is among those that start the
+        # heat source now (°C, 0 when none does, None while paused or unknown),
+        # and that room (#118): read only, for heat sources that modulate.
+        self.demand_gap: float | None = None
+        self.demand_gap_room: str | None = None
         # The room whose TRVs are kept open for the heat source (the last room
         # that asked for heat), and the rooms that asked at the last evaluation.
         self.keep_open_room: str | None = None

@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Outdoor average"
       },
+      "heat_demand_gap": {
+        "name": "Heat demand gap"
+      },
       "heating_runtime": {
         "name": "Heating time"
       },

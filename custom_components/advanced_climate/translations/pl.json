@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Średnia na zewnątrz"
       },
+      "heat_demand_gap": {
+        "name": "Odchyłka zapotrzebowania na ciepło"
+      },
       "heating_runtime": {
         "name": "Czas grzania"
       },

@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Середня зовнішня температура"
       },
+      "heat_demand_gap": {
+        "name": "Відхилення запиту на тепло"
+      },
       "heating_runtime": {
         "name": "Час опалення"
       },

@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Außenmittelwert"
       },
+      "heat_demand_gap": {
+        "name": "Wärmebedarf-Abstand"
+      },
       "heating_runtime": {
         "name": "Heizzeit"
       },

@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Buitengemiddelde"
       },
+      "heat_demand_gap": {
+        "name": "Warmtevraag-afstand"
+      },
       "heating_runtime": {
         "name": "Verwarmingstijd"
       },

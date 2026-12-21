@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Moyenne extérieure"
       },
+      "heat_demand_gap": {
+        "name": "Écart de la demande de chaleur"
+      },
       "heating_runtime": {
         "name": "Temps de chauffe"
       },

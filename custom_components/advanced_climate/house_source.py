@@ -172,6 +172,7 @@ class HouseSource:
             count = sum(1 for room in starters.values() if room.heat_demand and open_path(room))
             demand = count >= needed if starters else False
             frost = any(room.frost_demand and open_path(room) for room in sourced.values())
+        self._note_demand_gap(starters, sourced, demand, frost, held)
         demand = demand or frost
         # Heating time of the house: while the heat source runs (its real state),
         # without one while at least one room heats.
@@ -512,6 +513,46 @@ class HouseSource:
             _LOGGER.warning("Could not switch the heat source %s: %s", boiler, err)
             return False
         return True
+
+    def _note_demand_gap(
+        self,
+        starters: dict[str, Room],
+        sourced: dict[str, Room],
+        demand: bool,
+        frost: bool,
+        held: bool,
+    ) -> None:
+        """How far below its target the coldest room is among those that start the
+        heat source now (#118).
+
+        The rooms are the ones the heat demand counts: those that may start the
+        source and ask for heat (enough of them, on an open circuit), and those
+        in frost protection. 0 when they would not start it (a room kept open or
+        topped up asks for no heat); None while paused, right after a start
+        (the source is left as it was) or when no such room knows its gap.
+        """
+        self.demand_gap = None
+        self.demand_gap_room = None
+        if self.paused or held:
+            return
+        if not demand and not frost:
+            self.demand_gap = 0.0
+            return
+
+        def open_path(room: Room) -> bool:
+            return room.circuit is None or self.circuit_on(room.circuit) is True
+
+        rooms = [room for room in sourced.values() if room.frost_demand and open_path(room)]
+        if demand:
+            rooms += [r for r in starters.values() if r.heat_demand and open_path(r)]
+        best: tuple[float, str] | None = None
+        for room in rooms:
+            gap = room.temperature_gap()
+            if gap is not None and (best is None or gap > best[0]):
+                best = (gap, room.name)
+        if best is not None:
+            self.demand_gap = round(max(0.0, best[0]), 2)
+            self.demand_gap_room = best[1]
 
     def _update_keep_open(self) -> bool:
         """Choose, keep or end the room whose TRVs stay open for the heat source.

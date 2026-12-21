@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Medeltemperatur ute"
       },
+      "heat_demand_gap": {
+        "name": "Värmebehovets avstånd"
+      },
       "heating_runtime": {
         "name": "Uppvärmningstid"
       },

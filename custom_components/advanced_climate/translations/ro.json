@@ -917,6 +917,9 @@
       "outdoor_average": {
         "name": "Medie afară"
       },
+      "heat_demand_gap": {
+        "name": "Diferența cererii de căldură"
+      },
       "heating_runtime": {
         "name": "Timp de încălzire"
       },

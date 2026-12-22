@@ -413,6 +413,11 @@ at once), and a *Lock* button for the child lock of the room.
   different levels. *Light of the rooms* in the options of the house, *Display
   in the panel and the card*, turns it off
   ([The light of a room](guide/10-card.md#the-light-of-a-room)).
+- **Picture of the room**: under the light, the `picture` of the Home Assistant
+  area of the room (its `area`), coloured by the light (`shc-light-cold`,
+  `shc-light-warm`). None without an area or without a picture. *Pictures of the
+  rooms* in the options of the house turns it off
+  ([The picture of a room](guide/10-card.md#the-picture-of-a-room)).
 - **Not heating**: below its target, a room says why it does not heat (within
   the thermostat tolerance or the hysteresis, a minimum on / off time, waiting
   for other rooms, a secondary room, its circuit off, the heat source off or unknown, the

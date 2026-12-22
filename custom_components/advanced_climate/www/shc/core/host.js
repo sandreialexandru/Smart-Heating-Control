@@ -102,7 +102,8 @@ export const HostMixin = (Base) =>
         .map((id) => {
           const s = hass.states[id];
           if (s?.attributes?.override?.until) timed = true;
-          return s ? `${id}:${s.state}:${s.last_updated}` : id;
+          // The picture of the area of a room is not in a state.
+          return s ? `${id}:${s.state}:${s.last_updated}${this._areaPicture(s.attributes)}` : id;
         })
         .join("|");
       // A manual change shows the time it has left: drawn again every minute while there is one.

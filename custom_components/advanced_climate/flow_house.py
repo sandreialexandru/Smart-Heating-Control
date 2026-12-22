@@ -82,6 +82,7 @@ from .const import (
     CONF_SHOW_HOUSE_VALUES,
     CONF_SHOW_PEOPLE,
     CONF_SHOW_ROOM_LIGHT,
+    CONF_SHOW_ROOM_PICTURE,
     CONF_SHOWN_BUTTONS,
     CONF_SHOWN_MODES,
     CONF_SOURCE,
@@ -224,6 +225,7 @@ def _display_schema(v: dict[str, Any]) -> vol.Schema:
             _req(CONF_SHOW_PEOPLE, v, d): _bool(),
             _req(CONF_SHOW_HOUSE_VALUES, v, d): _bool(),
             _req(CONF_SHOW_ROOM_LIGHT, v, d): _bool(),
+            _req(CONF_SHOW_ROOM_PICTURE, v, d): _bool(),
             _req(CONF_SHOWN_BUTTONS, v, d): _checks(HOUSE_BUTTONS, CONF_SHOWN_BUTTONS),
         }
     )

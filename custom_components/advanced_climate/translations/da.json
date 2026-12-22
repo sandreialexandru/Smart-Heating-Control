@@ -465,6 +465,7 @@
           "show_people": "Personer",
           "show_house_values": "Husets værdier",
           "show_room_light": "Rummenes lys",
+          "show_room_picture": "Rummenes billeder",
           "shown_buttons": "Viste knapper"
         },
         "data_description": {
@@ -472,6 +473,7 @@
           "show_people": "Billederne af personerne ved siden af tilstedeværelsen.",
           "show_house_values": "Udendørs, sæson, varmebehov og varmetid.",
           "show_room_light": "Et lys i hjørnet af et åbent rum, efter temperaturen: blåt ved det koldeste niveau, der bruges, hvidt halvvejs, orange ved det varmeste.",
+          "show_room_picture": "Billedet af rummets område i Home Assistant (Indstillinger > Områder) i hjørnet af et åbent rum, farvet af dets lys. Kun for rum med et område, der har et billede.",
           "shown_buttons": "En knap, der er slået til (pause, gæster, en planlagt ferie), vises, selv når den ikke er markeret, så den kan ses og stoppes."
         }
       }

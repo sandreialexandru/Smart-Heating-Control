@@ -355,6 +355,7 @@ them. Saved without reloading the integration.
 | People | on | The pictures of the people next to the presence. |
 | Values of the house | on | Outdoor, season, heat demand and heating time. |
 | Light of the rooms | on | A light in the corner of an open room, by its temperature: blue at the coldest level it uses, white halfway, orange at the warmest ([The light of a room](10-card.md#the-light-of-a-room)). |
+| Pictures of the rooms | on | The picture of the room's Home Assistant area (*Settings → Areas, labels & zones*) in the corner of an open room, coloured by its light. Only for rooms with an area that has a picture. ([The picture of a room](10-card.md#the-picture-of-a-room)). |
 | Buttons shown | all | Pause, Guests, Vacation, Reevaluate, Automatic. A button that is on (the pause, guest mode, a vacation set) is shown even when it is unticked, so it can be seen and stopped. |
 
 The card keeps its own *House* option, for the whole block.

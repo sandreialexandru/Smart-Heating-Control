@@ -15,6 +15,11 @@ GitHub releases.
   between (*away* is not counted). It follows the temperature of the room, not
   the target. In every card and in the panel; turned off in the options of the
   house, *Display in the panel and the card* → *Light of the rooms*; its colours can be changed by a theme (`shc-light-cold`, `shc-light-home`, `shc-light-warm`).
+- 🖼️ **The picture of a room**: an open room shows, under that light and coloured
+  by it, the picture of its Home Assistant area (*Settings → Areas, labels &
+  zones*). For rooms with an area that has a picture; nothing to upload in the
+  integration. Turned off in the options of the house, *Display in the panel and
+  the card* → *Pictures of the rooms*.
 - 🔥 **Heat demand gap** (#118): a house sensor with how far below its target
   the coldest room is among those that start the heat source now, and that
   room; 0 when the heat source would stay off, unavailable while paused. Read

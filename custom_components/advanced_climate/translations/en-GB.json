@@ -465,6 +465,7 @@
           "show_people": "People",
           "show_house_values": "Values of the house",
           "show_room_light": "Light of the rooms",
+          "show_room_picture": "Pictures of the rooms",
           "shown_buttons": "Buttons shown"
         },
         "data_description": {
@@ -472,6 +473,7 @@
           "show_people": "The pictures of the people next to the presence.",
           "show_house_values": "Outdoor, season, heat demand and heating time.",
           "show_room_light": "A light in the corner of an open room, by its temperature: blue at the coldest level it uses, white halfway, orange at the warmest.",
+          "show_room_picture": "The picture of the room's Home Assistant area (Settings > Areas) in the corner of an open room, coloured by its light. Only for rooms with an area that has a picture.",
           "shown_buttons": "A button that is on (pause, guests, a holiday set) is shown even when it is unticked, so it can be seen and stopped."
         }
       }

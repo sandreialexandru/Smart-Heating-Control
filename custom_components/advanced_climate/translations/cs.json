@@ -465,6 +465,7 @@
           "show_people": "Osoby",
           "show_house_values": "Hodnoty domu",
           "show_room_light": "Světlo místností",
+          "show_room_picture": "Obrázky místností",
           "shown_buttons": "Zobrazená tlačítka"
         },
         "data_description": {
@@ -472,6 +473,7 @@
           "show_people": "Obrázky osob vedle údaje o přítomnosti.",
           "show_house_values": "Venkovní teplota, sezóna, požadavek na teplo a doba topení.",
           "show_room_light": "Světlo v rohu otevřené místnosti podle její teploty: modré na nejchladnější používané úrovni, bílé v polovině, oranžové na nejteplejší.",
+          "show_room_picture": "Obrázek oblasti místnosti z Home Assistanta (Nastavení > Oblasti) v rohu otevřené místnosti, zbarvený jejím světlem. Jen u místností s oblastí, která má obrázek.",
           "shown_buttons": "Zapnuté tlačítko (pauza, hosté, nastavená dovolená) se zobrazí, i když není zaškrtnuté, aby bylo vidět a šlo vypnout."
         }
       }

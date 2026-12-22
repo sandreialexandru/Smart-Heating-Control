@@ -27,7 +27,7 @@ import { esc } from "./core/format.js";
 import { languageOf, TEXT } from "./core/i18n.js";
 import { STYLE } from "./core/style.js";
 
-const CARD_VERSION = "2.7.3rc16";
+const CARD_VERSION = "2.7.3rc17";
 
 class SmartHeatingControlCard extends ShcBase {
   /** Visual editor of the card (Home Assistant form). */
@@ -152,7 +152,7 @@ class SmartHeatingControlCard extends ShcBase {
         ]);
         // A value of + / − waiting to be sent or to come back draws the room again too.
         const nudge = this._nudge?.[a.room_id];
-        const key = deps + (nudge ? `|${nudge.value}|${nudge.sent}` : "");
+        const key = deps + this._areaPicture(a) + (nudge ? `|${nudge.value}|${nudge.sent}` : "");
         return { k: `room-${a.room_id}`, html: cached(`room-${a.room_id}`, key, () => this._roomHtml(r)) };
       });
       if (cfg.compact) blocks.push({ k: `list-${house.id}`, html: `<div class="rooms-list"></div>`, children: rooms });

@@ -340,7 +340,8 @@ detaliile entității.
 
 ## Lumina camerei
 
-O cameră deschisă are o lumină în colțul dreapta sus,
+Cu *Lumina camerelor* pornită în opțiunile casei ([Afișare în panou și în
+card](02-instalare-si-casa.ro.md#afișare-în-panou-și-în-card)), o cameră deschisă are o lumină în colțul dreapta sus,
 care arată dintr-o privire cât de cald e **pentru camera respectivă**:
 
 - albastră la cel mai rece nivel folosit de cameră sau sub el;
@@ -358,9 +359,32 @@ albă, la 20° e 20% portocalie și 80% albă, iar la 21° e 60% portocalie și 
 Capetele sunt nivelurile camerei, deci 20° poate fi cald într-un dormitor și răcoare
 într-o baie. Lumina urmează temperatura camerei, nu ținta: se schimbă pe măsură ce
 camera se încălzește sau se răcește. Nu apare fără temperatură sau fără două
-niveluri diferite, la camerele pliate sau la casă. E aceeași în toate
-cardurile și în panou și se oprește din *Lumina camerelor*, în opțiunile casei
-([Afișare în panou și în card](02-instalare-si-casa.ro.md#afișare-în-panou-și-în-card)).
+niveluri diferite, la camerele pliate sau la casă. Implicit e oprită și e aceeași în
+toate cardurile și în panou.
+
+## Poza camerei
+
+O cameră deschisă poate arăta în același colț și o poză. Cu lumina camerelor
+pornită, poza îi ia culoarea: mai caldă într-o cameră caldă, mai rece într-una
+rece. Cu lumina oprită își păstrează culorile.
+
+Se alege în setările camerei, la *Poză* ([Camere](03-camere.ro.md)). Implicit e
+*Fără poză*. Acestea vin cu integrarea:
+
+![Pozele camerelor](../images/room-pictures.jpg)
+
+În ordine: dormitor, living, sufragerie, bucătărie, baie, camera copilului, birou,
+hol, spălătorie sau cameră tehnică, garaj sau atelier, altă cameră.
+
+*Din Media* cere, la pasul următor, o imagine din Media din Home Assistant, unde se
+pot încărca și poze proprii. Fișierul rămâne acolo:
+
+- cel mult 1 MB, pentru că cardul o încarcă așa cum este, și pe telefon, departe de
+  casă. Ajung cam 700 de pixeli lățime (dublul lățimii la care se afișează, pentru
+  ecranele fine); cele ale integrării au între 30 și 45 KB;
+- un fișier JPEG, PNG, WebP, AVIF, GIF sau SVG. O poză HEIC, o cameră video sau o
+  imagine de pe alt server e refuzată;
+- dacă e mutată sau ștearsă, camera apare fără poză.
 
 ## Culorile
 

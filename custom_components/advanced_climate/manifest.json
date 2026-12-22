@@ -7,6 +7,7 @@
     "generic_thermostat",
     "http",
     "lovelace",
+    "media_source",
     "proximity",
     "schedule",
     "weather",
@@ -25,5 +26,5 @@
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/sandreialexandru/Smart-Heating-Control/issues",
   "requirements": [],
-  "version": "2.7.3rc16"
+  "version": "2.7.3rc17"
 }

@@ -294,7 +294,7 @@ HOUSE_DEFAULTS: Final = {
     CONF_SHOWN_MODES: list(HIDABLE_MODES),
     CONF_SHOW_PEOPLE: True,
     CONF_SHOW_HOUSE_VALUES: True,
-    CONF_SHOW_ROOM_LIGHT: True,
+    CONF_SHOW_ROOM_LIGHT: False,
     CONF_SHOWN_BUTTONS: list(HOUSE_BUTTONS),
     CONF_CUTOFF_ENABLED: False,
     CONF_CUTOFF_TEMP: 18.0,
@@ -345,6 +345,35 @@ HOUSE_DEFAULTS: Final = {
 # Room (subentry) data
 # ---------------------------------------------------------------------------
 CONF_AREA: Final = "area"
+# The picture of the room in the card and the panel: one of those in www/shc/pictures,
+# or an image from the media of Home Assistant (what its selector returns).
+CONF_ROOM_PICTURE: Final = "room_picture"
+CONF_ROOM_PICTURE_MEDIA: Final = "room_picture_media"
+ROOM_PICTURE_MEDIA: Final = "media"
+# The card loads such an image as it is: small enough for a phone, in a format browsers show.
+ROOM_PICTURE_MAX_BYTES: Final = 1_000_000
+ROOM_PICTURE_TYPES: Final = (
+    "image/avif",
+    "image/gif",
+    "image/jpeg",
+    "image/png",
+    "image/svg+xml",
+    "image/webp",
+)
+ROOM_PICTURE_NONE: Final = "none"
+ROOM_PICTURES: Final = (
+    "bedroom",
+    "living",
+    "dining",
+    "kitchen",
+    "bathroom",
+    "kids",
+    "office",
+    "hall",
+    "laundry",
+    "garage",
+    "other",
+)
 CONF_SOURCE: Final = "source"
 CONF_CLIMATES: Final = "climates"
 CONF_SWITCHES: Final = "switches"
@@ -475,6 +504,7 @@ DEFAULT_SCHEDULE: Final = (
 )
 
 ROOM_DEFAULTS: Final = {
+    CONF_ROOM_PICTURE: ROOM_PICTURE_NONE,
     CONF_SOURCE: SOURCE_GT,
     CONF_USE_HOUSE_SOURCE: True,
     CONF_STARTS_HOUSE_SOURCE: True,

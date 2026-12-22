@@ -512,12 +512,23 @@
           "data": {
             "name": "Name",
             "area": "Area",
+            "room_picture": "Picture",
             "source": "Heated by"
           },
           "data_description": {
             "name": "Shown on the devices and in the card.",
             "area": "Optional; links the room to a Home Assistant area.",
+            "room_picture": "A picture in the corner of the open room, in the card and in the panel: one that comes with the integration, or your own, from the media of Home Assistant.",
             "source": "Generic Thermostat: it keeps its own presets and temperatures, the integration only picks them. Other thermostats / TRVs: set the command in the next step. Relay: the integration switches it on and off itself."
+          }
+        },
+        "picture": {
+          "title": "Picture from the media",
+          "data": {
+            "room_picture_media": "Image"
+          },
+          "data_description": {
+            "room_picture_media": "At most 1 MB, in a format browsers show (JPEG, PNG, WebP, AVIF, GIF, SVG); about 700 pixels wide is enough. It is loaded as it is. If it is later moved or deleted, the room is shown without a picture."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "{entity} is a circuit relay of {owner}. It cannot also be a device of a room or another circuit.",
         "other_heat_own_device": "A device of this room cannot also be its other heat.",
         "room_users_own_device": "A thermostat or relay of the room cannot say who uses it.",
-        "no_relay_needs_source": "Without a relay the room needs the heat source of the house: its radiators heat with the boiler."
+        "no_relay_needs_source": "Without a relay the room needs the heat source of the house: its radiators heat with the boiler.",
+        "picture_too_large": "The image has {size} MB. Choose one of at most 1 MB: the card loads it as it is, also on a phone.",
+        "picture_not_usable": "This image cannot be used. Choose a JPEG, PNG, WebP, AVIF, GIF or SVG file kept in the media of Home Assistant."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "No picture",
+        "bedroom": "Bedroom",
+        "living": "Living room",
+        "kitchen": "Kitchen",
+        "bathroom": "Bathroom",
+        "kids": "Children's room",
+        "office": "Office",
+        "hall": "Hallway",
+        "dining": "Dining room",
+        "laundry": "Laundry or utility room",
+        "garage": "Garage or workshop",
+        "other": "Another room",
+        "media": "From the media"
       }
     }
   },

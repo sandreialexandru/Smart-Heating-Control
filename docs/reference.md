@@ -405,14 +405,19 @@ a while; a manual change with an end shows the time it has left), *Schedule* (ea
 days are chosen in the editor), *Chart*, *Levels* (level temperatures) and *Details*, each on its own (several
 at once), and a *Lock* button for the child lock of the room.
 
-- **Light of the room**: an open room, in the card and in the panel, has a light
+- **Light of the room**: an open room, in the card and in the panel, can have a light
   in its top right corner after `current_temperature`: blue (`shc-light-cold`)
   at the coldest of its `used_levels` or below, white (`shc-light-home`)
   halfway, orange (`shc-light-warm`) at the warmest one or above, mixed in
   between; *away* is not counted. No light without a temperature or without two
   different levels. *Light of the rooms* in the options of the house, *Display
-  in the panel and the card*, turns it off
+  in the panel and the card*, turns it on (off by default)
   ([The light of a room](guide/10-card.md#the-light-of-a-room)).
+- **Picture of the room**: in the same corner, the picture chosen in the settings of
+  the room (*Picture*; the `picture` of the *Decision* sensor: its name, or the
+  media-source id of an image from the media of Home Assistant), coloured by the
+  light when that is on (`shc-light-cold`, `shc-light-warm`). None by default
+  ([The picture of a room](guide/10-card.md#the-picture-of-a-room)).
 - **Not heating**: below its target, a room says why it does not heat (within
   the thermostat tolerance or the hysteresis, a minimum on / off time, waiting
   for other rooms, a secondary room, its circuit off, the heat source off or unknown, the

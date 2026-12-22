@@ -151,6 +151,7 @@ export const HostMixin = (Base) =>
       for (const [k, v] of Object.entries(this._stats || {})) if (v.failed) delete this._stats[k];
       Object.values(this._hist || {}).forEach(due);
       Object.values(this._stats || {}).forEach(due);
+      for (const [k, v] of Object.entries(this._pictures || {})) if (v.failed) delete this._pictures[k];
       if (this._historyLog?.failed) this._historyLog = null;
       if (this._weekLog?.failed) this._weekLog = null;
       if (this._heatmap?.failed) this._heatmap = null;

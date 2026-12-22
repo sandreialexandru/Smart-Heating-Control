@@ -262,6 +262,7 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "humidity",
             "surface_humidity",
             "area",
+            "picture",
             "circuit",
             "day_boundary",
             "schedule_editable",
@@ -379,6 +380,8 @@ class DecisionSensor(RoomEntity, SensorEntity):
             # The area of Home Assistant and the heating circuit (its relay) of the
             # room: the panel groups the rooms by floor or by circuit.
             "area": room.config.get("area") or None,
+            # The picture shown in the corner of the open room, by its name or its media id (None: none).
+            "picture": room.picture,
             "circuit": room.circuit,
             # The entities of the room with their role, for the Details of the card.
             "devices": room.devices(),

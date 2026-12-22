@@ -1,4 +1,4 @@
-"""The light of the rooms (options of the house, Display): on by default, saved without a reload."""
+"""The light of the rooms (options of the house, Display): off by default, saved without a reload."""
 
 from __future__ import annotations
 
@@ -36,7 +36,7 @@ async def test_the_light_of_the_rooms_follows_the_option(
     entry = await _setup(hass, freezer)
     house = entry.runtime_data
     assert "room_light" not in hass.states.get("sensor.home_presence").attributes["display"]
-    assert (await _save(hass, freezer, entry.entry_id, False))["room_light"] is False
-    assert "room_light" not in await _save(hass, freezer, entry.entry_id, True)
+    assert (await _save(hass, freezer, entry.entry_id, True))["room_light"] is True
+    assert "room_light" not in await _save(hass, freezer, entry.entry_id, False)
     assert entry.runtime_data is house  # not reloaded
     assert await hass.config_entries.async_unload(entry.entry_id)

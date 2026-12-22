@@ -512,12 +512,23 @@
           "data": {
             "name": "Navn",
             "area": "Område",
+            "room_picture": "Billede",
             "source": "Opvarmes af"
           },
           "data_description": {
             "name": "Vises på enhederne og i kortet.",
             "area": "Valgfri; knytter rummet til et område i Home Assistant.",
+            "room_picture": "Et billede i hjørnet af det åbne rum, i kortet og i panelet: et af dem, der følger med integrationen, eller dit eget fra medierne i Home Assistant.",
             "source": "Generic Thermostat: beholder sine egne forudindstillinger og temperaturer, integrationen vælger dem kun. Andre termostater / radiatortermostater: angiv kommandoen i næste trin. Relæ: integrationen tænder og slukker det selv."
+          }
+        },
+        "picture": {
+          "title": "Billede fra medierne",
+          "data": {
+            "room_picture_media": "Billede"
+          },
+          "data_description": {
+            "room_picture_media": "Højst 1 MB, i et format browsere kan vise (JPEG, PNG, WebP, AVIF, GIF, SVG); ca. 700 pixel i bredden er nok. Det indlæses, som det er. Hvis det senere flyttes eller slettes, vises rummet uden billede."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "{entity} er et kredsløbsrelæ for {owner}. Den kan ikke samtidig være en enhed i et rum eller et andet kredsløb.",
         "other_heat_own_device": "En enhed i dette rum kan ikke også være dets anden varmekilde.",
         "room_users_own_device": "En termostat eller et relæ i rummet kan ikke angive, hvem der bruger det.",
-        "no_relay_needs_source": "Uden et relæ skal rummet bruge husets varmekilde: dets radiatorer varmer med fyret."
+        "no_relay_needs_source": "Uden et relæ skal rummet bruge husets varmekilde: dets radiatorer varmer med fyret.",
+        "picture_too_large": "Billedet fylder {size} MB. Vælg et på højst 1 MB: kortet indlæser det, som det er, også på en telefon.",
+        "picture_not_usable": "Dette billede kan ikke bruges. Vælg en JPEG-, PNG-, WebP-, AVIF-, GIF- eller SVG-fil, der ligger i medierne i Home Assistant."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "Intet billede",
+        "bedroom": "Soveværelse",
+        "living": "Stue",
+        "kitchen": "Køkken",
+        "bathroom": "Badeværelse",
+        "kids": "Børneværelse",
+        "office": "Kontor",
+        "hall": "Entré",
+        "dining": "Spisestue",
+        "laundry": "Vaskerum eller bryggers",
+        "garage": "Garage eller værksted",
+        "other": "Et andet rum",
+        "media": "Fra medierne"
       }
     }
   },

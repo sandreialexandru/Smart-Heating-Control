@@ -512,12 +512,23 @@
           "data": {
             "name": "Nume",
             "area": "Zonă",
+            "room_picture": "Poză",
             "source": "Încălzită prin"
           },
           "data_description": {
             "name": "Apare pe dispozitive și în card.",
             "area": "Opțional; leagă camera de o zonă din Home Assistant.",
+            "room_picture": "O poză în colțul camerei deschise, în card și în panou: una dintre cele care vin cu integrarea sau una proprie, din Media din Home Assistant.",
             "source": "Generic Thermostat: își păstrează preseturile și temperaturile, integrarea doar le alege. Alte termostate / TRV-uri: comanda se alege la pasul următor. Releu: integrarea îl pornește și oprește singură."
+          }
+        },
+        "picture": {
+          "title": "Poză din Media",
+          "data": {
+            "room_picture_media": "Imagine"
+          },
+          "data_description": {
+            "room_picture_media": "Cel mult 1 MB, într-un format pe care îl afișează browserele (JPEG, PNG, WebP, AVIF, GIF, SVG); ajung cam 700 de pixeli lățime. Se încarcă așa cum este. Dacă e mutată sau ștearsă ulterior, camera apare fără poză."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "{entity} e releul unui circuit al casei {owner}. Nu poate fi și dispozitivul unei camere sau alt circuit.",
         "other_heat_own_device": "Un dispozitiv al camerei nu poate fi și altă căldură a ei.",
         "room_users_own_device": "Un termostat sau un releu al camerei nu poate spune cine o folosește.",
-        "no_relay_needs_source": "Fără releu, camera are nevoie de sursa de căldură a casei: caloriferele ei încălzesc odată cu cazanul."
+        "no_relay_needs_source": "Fără releu, camera are nevoie de sursa de căldură a casei: caloriferele ei încălzesc odată cu cazanul.",
+        "picture_too_large": "Imaginea are {size} MB. Alege una de cel mult 1 MB: cardul o încarcă așa cum este, și pe telefon.",
+        "picture_not_usable": "Imaginea aceasta nu poate fi folosită. Alege un fișier JPEG, PNG, WebP, AVIF, GIF sau SVG păstrat în Media din Home Assistant."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "Fără poză",
+        "bedroom": "Dormitor",
+        "living": "Living",
+        "kitchen": "Bucătărie",
+        "bathroom": "Baie",
+        "kids": "Camera copilului",
+        "office": "Birou",
+        "hall": "Hol",
+        "dining": "Sufragerie",
+        "laundry": "Spălătorie sau cameră tehnică",
+        "garage": "Garaj sau atelier",
+        "other": "Altă cameră",
+        "media": "Din Media"
       }
     }
   },

@@ -512,12 +512,23 @@
           "data": {
             "name": "Name",
             "area": "Bereich",
+            "room_picture": "Bild",
             "source": "Beheizt durch"
           },
           "data_description": {
             "name": "Wird an den Geräten und in der Karte angezeigt.",
             "area": "Optional; verknüpft den Raum mit einem Bereich in Home Assistant.",
+            "room_picture": "Ein Bild in der Ecke des geöffneten Raums, in der Karte und im Panel: eines aus der Integration oder ein eigenes aus den Medien von Home Assistant.",
             "source": "Generic Thermostat: Es behält seine eigenen Presets und Temperaturen, die Integration wählt sie nur aus. Andere Thermostate / Heizkörperthermostate: Den Befehl legst du im nächsten Schritt fest. Relais: Die Integration schaltet es selbst ein und aus."
+          }
+        },
+        "picture": {
+          "title": "Bild aus den Medien",
+          "data": {
+            "room_picture_media": "Bild"
+          },
+          "data_description": {
+            "room_picture_media": "Höchstens 1 MB, in einem Format, das Browser anzeigen (JPEG, PNG, WebP, AVIF, GIF, SVG); etwa 700 Pixel Breite genügen. Es wird unverändert geladen. Wird es später verschoben oder gelöscht, erscheint der Raum ohne Bild."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "{entity} ist ein Kreisrelais von {owner}. Es kann nicht zusätzlich Gerät eines Raums oder ein anderer Kreis sein.",
         "other_heat_own_device": "Ein Gerät dieses Raums kann nicht zugleich seine andere Wärme sein.",
         "room_users_own_device": "Ein Thermostat oder Relais des Raums kann nicht sagen, wer ihn nutzt.",
-        "no_relay_needs_source": "Ohne Relais braucht der Raum die Wärmequelle des Hauses: seine Heizkörper heizen mit dem Kessel."
+        "no_relay_needs_source": "Ohne Relais braucht der Raum die Wärmequelle des Hauses: seine Heizkörper heizen mit dem Kessel.",
+        "picture_too_large": "Das Bild hat {size} MB. Wähle eines mit höchstens 1 MB: Die Karte lädt es unverändert, auch auf dem Handy.",
+        "picture_not_usable": "Dieses Bild kann nicht verwendet werden. Wähle eine JPEG-, PNG-, WebP-, AVIF-, GIF- oder SVG-Datei, die in den Medien von Home Assistant liegt."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "Kein Bild",
+        "bedroom": "Schlafzimmer",
+        "living": "Wohnzimmer",
+        "kitchen": "Küche",
+        "bathroom": "Badezimmer",
+        "kids": "Kinderzimmer",
+        "office": "Büro",
+        "hall": "Flur",
+        "dining": "Esszimmer",
+        "laundry": "Waschküche oder Hauswirtschaftsraum",
+        "garage": "Garage oder Werkstatt",
+        "other": "Anderer Raum",
+        "media": "Aus den Medien"
       }
     }
   },

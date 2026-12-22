@@ -21,7 +21,7 @@
 что у вас уже есть: Generic Thermostat, термоголовки, умные термостаты или
 простое реле.
 
-<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif?v=20261205" alt="Карточка в работе · вымышленные люди и данные" width="440"></a></p>
+<p align="center"><a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-demo.gif?v=20261222" alt="Карточка в работе · вымышленные люди и данные" width="440"></a></p>
 
 <p align="center"><sub>Карточка в работе · вымышленные люди и данные · <a href="https://sandreialexandru.github.io/Smart-Heating-Control/images/card-demo.mp4">видео в лучшем качестве</a></sub></p>
 
@@ -83,21 +83,24 @@ Proximity (рекомендуется, с направлением) или да�
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png?v=20261205" alt="Дом и его комнаты" width="360"><br><sub>Дом и его комнаты</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png?v=20261205" alt="Что узнала комната" width="360"><br><sub>Что узнала комната</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-hero.png?v=20261222" alt="Дом и его комнаты" width="360"><br><sub>Дом и его комнаты</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-details.png?v=20261222" alt="Что узнала комната" width="360"><br><sub>Что узнала комната</sub></td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png?v=20261205" alt="7 дней истории и следующие 12 часов, с температурой, которую ожидает комната" width="720"><br><sub>7 дней истории и следующие 12 часов, с температурой, которую ожидает комната</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-chart.png?v=20261222" alt="7 дней истории и следующие 12 часов, с температурой, которую ожидает комната" width="720"><br><sub>7 дней истории и следующие 12 часов, с температурой, которую ожидает комната</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png?v=20261205" alt="Задать уровень или температуру на время" width="360"><br><sub>Задать уровень или температуру на время</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png?v=20261205" alt="Компактно: плитка на комнату" width="360"><br><sub>Компактно: плитка на комнату</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-light.png?v=20261222" alt="Задать уровень или температуру на время" width="360"><br><sub>Задать уровень или температуру на время</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/card-compact.png?v=20261222" alt="Компактно: плитка на комнату" width="360"><br><sub>Компактно: плитка на комнату</sub></td>
   </tr>
 </table>
 
 ```yaml
 type: custom:smart-heating-control-card
 ```
+
+В углу открытая комната может показывать изображение и свет по своей температуре,
+от синего до оранжевого (по умолчанию выключены).
 
 Любую часть можно скрыть; параметры описаны в
 [руководстве](docs/guide/10-card.md) (на английском).
@@ -115,24 +118,24 @@ type: custom:smart-heating-control-card
 
 <table>
   <tr>
-    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png?v=20261205" alt="Весь дом на одном экране, комнаты по этажам · вымышленные люди и данные" width="720"><br><sub>Весь дом на одном экране, комнаты по этажам</sub></td>
+    <td colspan="2" align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-rooms.png?v=20261222" alt="Весь дом на одном экране, комнаты по этажам · вымышленные люди и данные" width="720"><br><sub>Весь дом на одном экране, комнаты по этажам</sub></td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png?v=20261205" alt="Неделя вперёд для каждой комнаты, с календарём · вымышленные люди и данные" width="360"><br><sub>Неделя вперёд для каждой комнаты, с календарём</sub></td>
-    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png?v=20261205" alt="Время нагрева в зависимости от уличной температуры · вымышленные люди и данные" width="360"><br><sub>Время нагрева в зависимости от уличной температуры</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-schedule.png?v=20261222" alt="Неделя вперёд для каждой комнаты, с календарём · вымышленные люди и данные" width="360"><br><sub>Неделя вперёд для каждой комнаты, с календарём</sub></td>
+    <td align="center" width="50%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-stats.png?v=20261222" alt="Время нагрева в зависимости от уличной температуры · вымышленные люди и данные" width="360"><br><sub>Время нагрева в зависимости от уличной температуры</sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png?v=20261205" alt="Когда греет каждая комната, час за часом · вымышленные люди и данные" width="360"><br><sub>Когда греет каждая комната, час за часом</sub></td>
-    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png?v=20261205" alt="Влажность и риск плесени, каждое устройство с его батареей · вымышленные люди и данные" width="360"><br><sub>Влажность и риск плесени, каждое устройство с его батареей</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-heatmap.png?v=20261222" alt="Когда греет каждая комната, час за часом · вымышленные люди и данные" width="360"><br><sub>Когда греет каждая комната, час за часом</sub></td>
+    <td align="center"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/panel-devices.png?v=20261222" alt="Влажность и риск плесени, каждое устройство с его батареей · вымышленные люди и данные" width="360"><br><sub>Влажность и риск плесени, каждое устройство с его батареей</sub></td>
   </tr>
 </table>
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png?v=20261205" alt="На телефоне · вымышленные люди и данные" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png?v=20261205" alt="На телефоне · вымышленные люди и данные" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png?v=20261205" alt="На телефоне · вымышленные люди и данные" width="180"></td>
-    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png?v=20261205" alt="На телефоне · вымышленные люди и данные" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-rooms.png?v=20261222" alt="На телефоне · вымышленные люди и данные" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-room.png?v=20261222" alt="На телефоне · вымышленные люди и данные" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-schedule.png?v=20261222" alt="На телефоне · вымышленные люди и данные" width="180"></td>
+    <td align="center" width="25%"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/phone-heatmap.png?v=20261222" alt="На телефоне · вымышленные люди и данные" width="180"></td>
   </tr>
 </table>
 
@@ -160,7 +163,7 @@ type: custom:smart-heating-control-card
 
 Нужен Home Assistant **2026.6.0** или новее.
 
-<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png?v=20261205" alt="Конфигуратор: каждый выбор объяснён, с тем, что он меняет, и примером" width="420" align="right"></a>
+<a href="https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html"><img src="https://raw.githubusercontent.com/sandreialexandru/Smart-Heating-Control/main/docs/images/configurator.png?v=20261222" alt="Конфигуратор: каждый выбор объяснён, с тем, что он меняет, и примером" width="420" align="right"></a>
 
 **Не знаете, что выбрать?**
 [Интерактивный конфигуратор](https://github.com/sandreialexandru/Smart-Heating-Control/blob/main/docs/configurator.html)

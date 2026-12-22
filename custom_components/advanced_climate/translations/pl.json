@@ -512,12 +512,23 @@
           "data": {
             "name": "Nazwa",
             "area": "Obszar",
+            "room_picture": "Obraz",
             "source": "Źródło ogrzewania"
           },
           "data_description": {
             "name": "Wyświetlana na urządzeniach i na karcie.",
             "area": "Opcjonalnie; łączy pokój z obszarem Home Assistant.",
+            "room_picture": "Obraz w rogu otwartego pokoju, na karcie i w panelu: jeden z dołączonych do integracji albo własny, z mediów Home Assistant.",
             "source": "Generic Thermostat: zachowuje własne presety i temperatury, integracja tylko je wybiera. Inne termostaty / TRV: sposób sterowania wybierzesz w kolejnym kroku. Przekaźnik: integracja sama go włącza i wyłącza."
+          }
+        },
+        "picture": {
+          "title": "Obraz z mediów",
+          "data": {
+            "room_picture_media": "Obraz"
+          },
+          "data_description": {
+            "room_picture_media": "Najwyżej 1 MB, w formacie wyświetlanym przez przeglądarki (JPEG, PNG, WebP, AVIF, GIF, SVG); wystarczy około 700 pikseli szerokości. Jest wczytywany bez zmian. Jeśli zostanie później przeniesiony lub usunięty, pokój będzie wyświetlany bez obrazu."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "Encja {entity} jest przekaźnikiem obiegu dla {owner}. Nie może być jednocześnie urządzeniem pokoju ani innego obiegu.",
         "other_heat_own_device": "Urządzenie tego pokoju nie może być jednocześnie jego innym źródłem ciepła.",
         "room_users_own_device": "Termostat lub przekaźnik pokoju nie może określać, kto z niego korzysta.",
-        "no_relay_needs_source": "Bez przekaźnika pokój wymaga źródła ciepła domu: jego grzejniki grzeją razem z kotłem."
+        "no_relay_needs_source": "Bez przekaźnika pokój wymaga źródła ciepła domu: jego grzejniki grzeją razem z kotłem.",
+        "picture_too_large": "Obraz ma {size} MB. Wybierz obraz do 1 MB: karta wczytuje go bez zmian, także na telefonie.",
+        "picture_not_usable": "Tego obrazu nie można użyć. Wybierz plik JPEG, PNG, WebP, AVIF, GIF lub SVG zapisany w mediach Home Assistant."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "Bez obrazu",
+        "bedroom": "Sypialnia",
+        "living": "Salon",
+        "kitchen": "Kuchnia",
+        "bathroom": "Łazienka",
+        "kids": "Pokój dziecięcy",
+        "office": "Gabinet",
+        "hall": "Przedpokój",
+        "dining": "Jadalnia",
+        "laundry": "Pralnia lub pomieszczenie techniczne",
+        "garage": "Garaż lub warsztat",
+        "other": "Inny pokój",
+        "media": "Z mediów"
       }
     }
   },

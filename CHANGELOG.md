@@ -9,12 +9,18 @@ GitHub releases.
 
 ### New
 
-- 💡 **A light in the corner of a room**: an open room shows how warm it is at
+- 💡 **A light in the corner of a room**: an open room can show how warm it is at
   a glance, with a light from its top right corner: blue at the coldest level it
   uses, a soft white halfway, orange at the warmest one, mixed little by little in
   between (*away* is not counted). It follows the temperature of the room, not
-  the target. In every card and in the panel; turned off in the options of the
-  house, *Display in the panel and the card* → *Light of the rooms*; its colours can be changed by a theme (`shc-light-cold`, `shc-light-home`, `shc-light-warm`).
+  the target. Off by default: turned on in the options of the house, *Display in
+  the panel and the card* → *Light of the rooms*, for every card and the panel; its colours can be changed by a theme (`shc-light-cold`, `shc-light-home`, `shc-light-warm`).
+- 🖼️ **A picture of the room**: in the same corner, an open room can show a
+  picture, coloured by the light when that is on. Chosen in the settings of the
+  room, at *Picture* (none by default): one of the 11 that come with the
+  integration (bedroom, living room, dining room, kitchen, bathroom, children's
+  room, office, hallway, laundry, garage, another room) or your own, *From the
+  media* of Home Assistant (at most 1 MB).
 - 🔥 **Heat demand gap** (#118): a house sensor with how far below its target
   the coldest room is among those that start the heat source now, and that
   room; 0 when the heat source would stay off, unavailable while paused. Read

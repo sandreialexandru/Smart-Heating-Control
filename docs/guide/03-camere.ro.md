@@ -26,6 +26,7 @@ de încălzire sunt săriți.
 | --- | --- |
 | **Nume** | Numele camerei, de exemplu „Dormitor”. |
 | **Zonă** | Opțional, leagă camera de o zonă (area) din Home Assistant. |
+| **Poză** | O poză în colțul camerei deschise, în card și în panou: una care vine cu integrarea sau, cu *Din Media*, o imagine proprie, aleasă la pasul următor. Implicit *Fără poză* ([Poza camerei](10-card.ro.md#poza-camerei)). |
 | **Încălzită prin** | Tipul de încălzire, din tabelul de mai sus. |
 
 ## Pasul 2: Dispozitive

@@ -512,12 +512,23 @@
           "data": {
             "name": "Nom",
             "area": "Pièce Home Assistant",
+            "room_picture": "Image",
             "source": "Chauffé par"
           },
           "data_description": {
             "name": "Affiché sur les appareils et dans la carte.",
             "area": "Facultatif ; relie la pièce à une pièce (area) de Home Assistant.",
+            "room_picture": "Une image dans le coin de la pièce ouverte, dans la carte et dans le panneau : une de celles fournies avec l'intégration, ou la vôtre, depuis les médias de Home Assistant.",
             "source": "Generic Thermostat : il garde ses propres préréglages et températures, l'intégration ne fait que les choisir. Autres thermostats / têtes thermostatiques : la commande se règle à l'étape suivante. Relais : l'intégration l'allume et l'éteint elle-même."
+          }
+        },
+        "picture": {
+          "title": "Image depuis les médias",
+          "data": {
+            "room_picture_media": "Image"
+          },
+          "data_description": {
+            "room_picture_media": "1 Mo au maximum, dans un format affiché par les navigateurs (JPEG, PNG, WebP, AVIF, GIF, SVG) ; environ 700 pixels de large suffisent. Elle est chargée telle quelle. Si elle est ensuite déplacée ou supprimée, la pièce s'affiche sans image."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "{entity} est un relais de circuit de {owner}. Il ne peut pas aussi être un appareil d'une pièce ou un autre circuit.",
         "other_heat_own_device": "Un appareil de cette pièce ne peut pas être aussi son autre chauffage.",
         "room_users_own_device": "Un thermostat ou un relais de la pièce ne peut pas dire qui l'utilise.",
-        "no_relay_needs_source": "Sans relais, la pièce a besoin de la source de chaleur de la maison : ses radiateurs chauffent avec la chaudière."
+        "no_relay_needs_source": "Sans relais, la pièce a besoin de la source de chaleur de la maison : ses radiateurs chauffent avec la chaudière.",
+        "picture_too_large": "L'image fait {size} Mo. Choisissez-en une de 1 Mo au maximum : la carte la charge telle quelle, aussi sur un téléphone.",
+        "picture_not_usable": "Cette image ne peut pas être utilisée. Choisissez un fichier JPEG, PNG, WebP, AVIF, GIF ou SVG conservé dans les médias de Home Assistant."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "Aucune image",
+        "bedroom": "Chambre",
+        "living": "Salon",
+        "kitchen": "Cuisine",
+        "bathroom": "Salle de bain",
+        "kids": "Chambre d'enfant",
+        "office": "Bureau",
+        "hall": "Couloir",
+        "dining": "Salle à manger",
+        "laundry": "Buanderie ou local technique",
+        "garage": "Garage ou atelier",
+        "other": "Autre pièce",
+        "media": "Depuis les médias"
       }
     }
   },

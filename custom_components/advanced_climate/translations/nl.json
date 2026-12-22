@@ -512,12 +512,23 @@
           "data": {
             "name": "Naam",
             "area": "Ruimte",
+            "room_picture": "Afbeelding",
             "source": "Verwarmd door"
           },
           "data_description": {
             "name": "Wordt getoond bij de apparaten en in de kaart.",
             "area": "Optioneel; koppelt de kamer aan een ruimte in Home Assistant.",
+            "room_picture": "Een afbeelding in de hoek van de geopende kamer, in de kaart en in het paneel: een van de integratie of een eigen afbeelding uit de media van Home Assistant.",
             "source": "Generic Thermostat: hij houdt zijn eigen presets en temperaturen, de integratie kiest ze alleen. Andere thermostaten / radiatorkranen: de aansturing stel je in de volgende stap in. Relais: de integratie zet het zelf aan en uit."
+          }
+        },
+        "picture": {
+          "title": "Afbeelding uit de media",
+          "data": {
+            "room_picture_media": "Afbeelding"
+          },
+          "data_description": {
+            "room_picture_media": "Hoogstens 1 MB, in een formaat dat browsers tonen (JPEG, PNG, WebP, AVIF, GIF, SVG); ongeveer 700 pixels breed is genoeg. Hij wordt ongewijzigd geladen. Wordt hij later verplaatst of verwijderd, dan verschijnt de kamer zonder afbeelding."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "{entity} is een circuitrelais van {owner}. Het kan niet ook een apparaat van een kamer of een ander circuit zijn.",
         "other_heat_own_device": "Een apparaat van deze kamer kan niet ook haar andere warmte zijn.",
         "room_users_own_device": "Een thermostaat of relais van de ruimte kan niet zeggen wie haar gebruikt.",
-        "no_relay_needs_source": "Zonder relais heeft de ruimte de warmtebron van het huis nodig: haar radiatoren verwarmen met de ketel."
+        "no_relay_needs_source": "Zonder relais heeft de ruimte de warmtebron van het huis nodig: haar radiatoren verwarmen met de ketel.",
+        "picture_too_large": "De afbeelding is {size} MB. Kies er een van hoogstens 1 MB: de kaart laadt hem ongewijzigd, ook op een telefoon.",
+        "picture_not_usable": "Deze afbeelding kan niet worden gebruikt. Kies een JPEG-, PNG-, WebP-, AVIF-, GIF- of SVG-bestand uit de media van Home Assistant."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "Geen afbeelding",
+        "bedroom": "Slaapkamer",
+        "living": "Woonkamer",
+        "kitchen": "Keuken",
+        "bathroom": "Badkamer",
+        "kids": "Kinderkamer",
+        "office": "Werkkamer",
+        "hall": "Hal",
+        "dining": "Eetkamer",
+        "laundry": "Wasruimte of bijkeuken",
+        "garage": "Garage of werkplaats",
+        "other": "Andere kamer",
+        "media": "Uit de media"
       }
     }
   },

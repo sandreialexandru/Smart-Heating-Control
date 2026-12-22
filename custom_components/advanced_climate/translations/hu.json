@@ -512,12 +512,23 @@
           "data": {
             "name": "Név",
             "area": "Terület",
+            "room_picture": "Kép",
             "source": "Fűti"
           },
           "data_description": {
             "name": "Az eszközökön és a kártyán jelenik meg.",
             "area": "Opcionális; a szobát egy Home Assistant területhez köti.",
+            "room_picture": "Egy kép a megnyitott szoba sarkában, a kártyán és a panelen: az integrációval érkezők egyike, vagy saját kép a Home Assistant médiatárából.",
             "source": "Generic Thermostat: megtartja a saját előbeállításait és hőmérsékleteit, az integráció csak kiválasztja őket. Más termosztátok / termosztátfejek: a parancsot a következő lépésben add meg. Relé: az integráció maga kapcsolja be és ki."
+          }
+        },
+        "picture": {
+          "title": "Kép a médiatárból",
+          "data": {
+            "room_picture_media": "Kép"
+          },
+          "data_description": {
+            "room_picture_media": "Legfeljebb 1 MB, a böngészők által megjeleníthető formátumban (JPEG, PNG, WebP, AVIF, GIF, SVG); kb. 700 képpont szélesség elég. Változtatás nélkül töltődik be. Ha később áthelyezik vagy törlik, a szoba kép nélkül jelenik meg."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "A(z) {entity} a(z) {owner} körrelé. Nem lehet egyben egy szoba eszköze vagy egy másik kör.",
         "other_heat_own_device": "A szoba egyik eszköze nem lehet egyben a szoba másik hője.",
         "room_users_own_device": "A szoba termosztátja vagy relé nem tudja megmondani, ki használja.",
-        "no_relay_needs_source": "Relé nélkül a szobának szüksége van a ház hőforrására: a radiátorai a kazánnal fűtenek."
+        "no_relay_needs_source": "Relé nélkül a szobának szüksége van a ház hőforrására: a radiátorai a kazánnal fűtenek.",
+        "picture_too_large": "A kép {size} MB méretű. Válassz legfeljebb 1 MB-osat: a kártya változtatás nélkül tölti be, telefonon is.",
+        "picture_not_usable": "Ez a kép nem használható. Válassz egy JPEG, PNG, WebP, AVIF, GIF vagy SVG fájlt a Home Assistant médiatárából."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "Nincs kép",
+        "bedroom": "Hálószoba",
+        "living": "Nappali",
+        "kitchen": "Konyha",
+        "bathroom": "Fürdőszoba",
+        "kids": "Gyerekszoba",
+        "office": "Dolgozószoba",
+        "hall": "Előszoba",
+        "dining": "Étkező",
+        "laundry": "Mosókonyha vagy háztartási helyiség",
+        "garage": "Garázs vagy műhely",
+        "other": "Másik helyiség",
+        "media": "A médiatárból"
       }
     }
   },

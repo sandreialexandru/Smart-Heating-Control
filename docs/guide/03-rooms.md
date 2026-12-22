@@ -26,6 +26,7 @@ heating are skipped.
 | --- | --- |
 | **Name** | The name of the room, e.g. "Bedroom". |
 | **Area** | Optional, links the room to a Home Assistant area. |
+| **Picture** | A picture in the corner of the open room, in the card and in the panel: one that comes with the integration or, with *From the media*, an image of your own, chosen in the next step. *No picture* by default ([The picture of a room](10-card.md#the-picture-of-a-room)). |
 | **Heated by** | The kind of heating, from the table above. |
 
 ## Step 2: Devices

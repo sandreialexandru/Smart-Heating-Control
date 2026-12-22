@@ -343,7 +343,8 @@ tapped.
 
 ## The light of a room
 
-An open room has a light in its top right corner,
+With *Light of the rooms* turned on in the options of the house ([Display in the panel
+and the card](02-install-and-house.md#display-in-the-panel-and-the-card)) an open room has a light in its top right corner,
 which says at a glance how warm it is **for that room**:
 
 - blue at the coldest level the room uses, or below;
@@ -361,10 +362,32 @@ white, at 20° 20% orange and 80% white, at 21° 60% orange and 40% white.
 The ends are the levels of the room, so 20° can be warm in a bedroom and cool in a
 bathroom. The light follows the temperature of the room, not the target: it
 changes as the room warms or cools. It is not shown without a temperature or
-without two different levels, on folded rooms or on the house. It is the
-same in every card and in the panel, and *Light of the rooms* turns it off, in the
-options of the house ([Display in the panel and the
-card](02-install-and-house.md#display-in-the-panel-and-the-card)).
+without two different levels, on folded rooms or on the house. It is off by default,
+and it is the same in every card and in the panel.
+
+## The picture of a room
+
+An open room can also show a picture in the same corner. With the light of the
+rooms on, the picture takes its colour: warmer in a warm room, colder in a cold
+one. With the light off it keeps its own colours.
+
+It is chosen in the settings of the room, at *Picture* ([Rooms](03-rooms.md)).
+*No picture* is the default. These come with the integration:
+
+![The pictures of the rooms](../images/room-pictures.jpg)
+
+In order: bedroom, living room, dining room, kitchen, bathroom, children's room,
+office, hallway, laundry or utility room, garage or workshop, another room.
+
+*From the media* asks, in the next step, for an image from the media of Home
+Assistant, where your own pictures can be uploaded too. The file stays there:
+
+- at most 1 MB, since the card loads it as it is, also on a phone away from home.
+  About 700 pixels wide is enough (twice the width it is shown at, for sharp
+  screens); the ones of the integration have 30 to 45 KB;
+- a JPEG, PNG, WebP, AVIF, GIF or SVG file. A HEIC photo, a camera or an image
+  from another server is refused;
+- if it is moved or deleted, the room is shown without a picture.
 
 ## Colours
 

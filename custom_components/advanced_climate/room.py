@@ -54,6 +54,8 @@ from .const import (
     CONF_PRESET_MAP,
     CONF_PRESET_NAMES,
     CONF_PROFILE_DAYS,
+    CONF_ROOM_PICTURE,
+    CONF_ROOM_PICTURE_MEDIA,
     CONF_ROOM_USERS,
     CONF_SCHEDULE,
     CONF_SCHEDULE_HELPER,
@@ -84,6 +86,8 @@ from .const import (
     PRESET_FROST,
     PRESETS,
     ROOM_DEFAULTS,
+    ROOM_PICTURE_MEDIA,
+    ROOM_PICTURES,
     RULE_MAX,
     RULE_OPTIMAL_START,
     RULE_OPTIMAL_STOP,
@@ -578,6 +582,15 @@ class Room(
     def is_whole_house(self) -> bool:
         """True for the zone created with the house."""
         return self.unique_id == "whole_house"
+
+    @property
+    def picture(self) -> str | None:
+        """Picture chosen for the room, if any: its name, or the id of an image of the media."""
+        name = self.config.get(CONF_ROOM_PICTURE)
+        if name == ROOM_PICTURE_MEDIA:
+            media = self.config.get(CONF_ROOM_PICTURE_MEDIA) or {}
+            return media.get("media_content_id")
+        return name if name in ROOM_PICTURES else None
 
     @property
     def area_name(self) -> str | None:

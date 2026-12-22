@@ -91,13 +91,14 @@ const at = (ms) => new Date(now + ms).toISOString();
 const house = {
   houseName: "Home",
   outdoor: 3,
+  display: { room_light: true }, // with a picture and the light in every open room
   rooms: [
-    { id: "living", name: "Living", current: 20.6, target: 21, preset: "home", tau: 30 },
-    { id: "bedroom", name: "Bedroom", current: 18.9, target: 18.5, preset: "sleep", heating: false, demand: false, humidity: 52 },
-    { id: "kids", name: "Kids", current: 19.1, target: 7, window: true, state: "window_open", reasonKey: "window_open", heating: false, demand: false },
-    { id: "office", name: "Office", current: 21.4, target: 22, state: "manual_override", tau: 15, tauOff: 45,
+    { id: "living", attrs: { picture: "living" }, name: "Living", current: 20.6, target: 21, preset: "home", tau: 30 },
+    { id: "bedroom", attrs: { picture: "bedroom" }, name: "Bedroom", current: 18.9, target: 18.5, preset: "sleep", heating: false, demand: false, humidity: 52 },
+    { id: "kids", attrs: { picture: "kids" }, name: "Kids", current: 19.1, target: 7, window: true, state: "window_open", reasonKey: "window_open", heating: false, demand: false },
+    { id: "office", attrs: { picture: "office" }, name: "Office", current: 21.4, target: 22, state: "manual_override", tau: 15, tauOff: 45,
       override: { origin: "card", until: at(2 * H), preset: "comfort", temperature: 22, applied: true } },
-    { id: "bath", name: "Bathroom", current: 22.3, target: 23, preset: "comfort", tau: 180 },
+    { id: "bath", attrs: { picture: "bathroom" }, name: "Bathroom", current: 22.3, target: 23, preset: "comfort", tau: 180 },
   ],
 };
 // The rooms that follow their schedule say which level it gives.

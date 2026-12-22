@@ -512,12 +512,23 @@
           "data": {
             "name": "Nome",
             "area": "Area",
+            "room_picture": "Immagine",
             "source": "Riscaldata da"
           },
           "data_description": {
             "name": "Mostrato sui dispositivi e nella scheda.",
             "area": "Facoltativo; collega la stanza a un'area di Home Assistant.",
+            "room_picture": "Un'immagine nell'angolo della stanza aperta, nella scheda e nel pannello: una di quelle incluse nell'integrazione o una propria, dai contenuti multimediali di Home Assistant.",
             "source": "Generic Thermostat: mantiene i propri preset e temperature, l'integrazione li sceglie soltanto. Altri termostati / valvole termostatiche: il comando si imposta nel passo successivo. Relè: l'integrazione lo accende e lo spegne da sé."
+          }
+        },
+        "picture": {
+          "title": "Immagine dai contenuti multimediali",
+          "data": {
+            "room_picture_media": "Immagine"
+          },
+          "data_description": {
+            "room_picture_media": "Al massimo 1 MB, in un formato mostrato dai browser (JPEG, PNG, WebP, AVIF, GIF, SVG); bastano circa 700 pixel di larghezza. Viene caricata così com'è. Se in seguito viene spostata o eliminata, la stanza appare senza immagine."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "{entity} è un relè di circuito di {owner}. Non può essere anche un dispositivo di una stanza o un altro circuito.",
         "other_heat_own_device": "Un dispositivo di questa stanza non può essere anche il suo altro calore.",
         "room_users_own_device": "Un termostato o un relè della stanza non può dire chi la usa.",
-        "no_relay_needs_source": "Senza relè la stanza ha bisogno della fonte di calore della casa: i suoi radiatori scaldano con la caldaia."
+        "no_relay_needs_source": "Senza relè la stanza ha bisogno della fonte di calore della casa: i suoi radiatori scaldano con la caldaia.",
+        "picture_too_large": "L'immagine è di {size} MB. Scegline una di al massimo 1 MB: la scheda la carica così com'è, anche sul telefono.",
+        "picture_not_usable": "Questa immagine non può essere usata. Scegli un file JPEG, PNG, WebP, AVIF, GIF o SVG conservato nei contenuti multimediali di Home Assistant."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "Nessuna immagine",
+        "bedroom": "Camera da letto",
+        "living": "Soggiorno",
+        "kitchen": "Cucina",
+        "bathroom": "Bagno",
+        "kids": "Cameretta",
+        "office": "Studio",
+        "hall": "Ingresso",
+        "dining": "Sala da pranzo",
+        "laundry": "Lavanderia o locale tecnico",
+        "garage": "Garage o officina",
+        "other": "Altra stanza",
+        "media": "Dai contenuti multimediali"
       }
     }
   },

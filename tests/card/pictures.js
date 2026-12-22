@@ -40,21 +40,21 @@ const ROOMS = [
   { id: "bath", name: "Bathroom", prefix: "bathroom", current: 21.2, target: 23, preset: "comfort", state: "manual_override", trend: 1, area: "bath",
     reasonKey: "override", reasonParams: {},
     override: { origin: "card", until: at(40 * 60e3), preset: "comfort", temperature: null, applied: true },
-    attrs: { ...next("comfort", "19", "30"), schedule: SCHED, levels: { home: 21.5, eco: 20, away: 17, sleep: 19, comfort: 23, activity: 22 } } },
+    attrs: { picture: "bathroom", ...next("comfort", "19", "30"), schedule: SCHED, levels: { home: 21.5, eco: 20, away: 17, sleep: 19, comfort: 23, activity: 22 } } },
   { id: "bedroom", name: "Bedroom", current: 18.2, target: 18, preset: "eco", trend: -1, demand: false, heating: false, area: "bed", humidity: 58, wall: 82,
     alerts: [{ code: "mold_risk", params: { surface: 82, humidity: 58 }, room: "bedroom", message: "m" }, { code: "no_effect", params: { hours: 3, rise: 0.1, expected: 1.2 }, room: "bedroom", message: "m" }],
-    attrs: { ...next("home", "21", "30"), schedule: SCHED } },
+    attrs: { picture: "bedroom", ...next("home", "21", "30"), schedule: SCHED } },
   { id: "guest", name: "Guest room", prefix: "guest_room", current: 15, target: 15, preset: "away", trend: -1, demand: false, heating: false, area: "guest",
     alerts: [{ code: "device_unavailable", params: { entity: "climate.guest_room_trv", minutes: 25 }, room: "guest", message: "m" }],
-    attrs: { next_change: null, next_preset: null, schedule: SCHED } },
-  { id: "kitchen", name: "Kitchen", current: 19.9, target: 20, preset: "home", trend: -1, demand: false, heating: false, area: "kitchen", attrs: { ...next("sleep", "22"), schedule: SCHED, levels: { ...LEVELS, home: 20 } } },
-  { id: "leo", name: "Leo's room", prefix: "leo_s_room", current: 21.7, target: 21.5, preset: "home", trend: -1, demand: false, heating: false, area: "leo", attrs: { ...next("sleep", "21"), schedule: SCHED, levels: { ...LEVELS, home: 21.5 } } },
+    attrs: { picture: "other", next_change: null, next_preset: null, schedule: SCHED } },
+  { id: "kitchen", name: "Kitchen", current: 19.9, target: 20, preset: "home", trend: -1, demand: false, heating: false, area: "kitchen", attrs: { picture: "kitchen", ...next("sleep", "22"), schedule: SCHED, levels: { ...LEVELS, home: 20 } } },
+  { id: "leo", name: "Leo's room", prefix: "leo_s_room", current: 21.7, target: 21.5, preset: "home", trend: -1, demand: false, heating: false, area: "leo", attrs: { picture: "kids", ...next("sleep", "21"), schedule: SCHED, levels: { ...LEVELS, home: 21.5 } } },
   { id: "living", name: "Living room", prefix: "living_room", current: 20.8, target: 21, preset: "home", trend: -1, demand: false, heating: false, area: "living", humidity: 47, wall: 63,
     climates: ["climate.living_room_trv_left", "climate.living_room_trv_right"],
     devices: [["climate.living_room_trv_left", "thermostat"], ["climate.living_room_trv_right", "thermostat"], ["sensor.living_room_temperature", "temperature"], ["sensor.living_room_humidity", "humidity"], ["binary_sensor.living_room_window", "window"]],
-    attrs: { ...next("sleep", "23"), schedule: SCHED, levels: LEVELS, time_to_target: null } },
+    attrs: { picture: "living", ...next("sleep", "23"), schedule: SCHED, levels: LEVELS, time_to_target: null } },
   { id: "office", name: "Office", current: 18.4, target: 7, preset: null, state: "window_open", reasonKey: "window_open", reasonParams: {}, window: true, trend: -1, demand: false, heating: false, area: "office",
-    attrs: { ...next("sleep", "22"), schedule: SCHED, preset: null } },
+    attrs: { picture: "office", ...next("sleep", "22"), schedule: SCHED, preset: null } },
 ];
 const EXTRA = [
   ["climate.living_room_trv_left", "heat", { friendly_name: "Living room TRV left", current_temperature: 20.8, temperature: 21, hvac_action: "idle" }],
@@ -69,7 +69,7 @@ const EXTRA = [
 const AREAS = Object.fromEntries([["bath", "first"], ["bed", "first"], ["guest", "first"], ["leo", "first"], ["kitchen", "ground"], ["living", "ground"], ["office", "ground"]]
   .map(([a, f]) => [a, { area_id: a, floor_id: f }]));
 const FLOORS = { ground: { floor_id: "ground", name: "Ground floor", level: 0 }, first: { floor_id: "first", name: "First floor", level: 1 } };
-const HOUSE = { now: NOW, rooms: ROOMS, extra: EXTRA, areas: AREAS, floors: FLOORS, outdoor: 2.8 };
+const HOUSE = { now: NOW, rooms: ROOMS, extra: EXTRA, areas: AREAS, floors: FLOORS, outdoor: 2.8, display: { room_light: true } };
 // The states as Home Assistant shows them (the English names of the integration).
 const EN = JSON.parse(fs.readFileSync(path.join(REPO, "custom_components", "advanced_climate", "translations", "en.json"), "utf8"));
 const STATE_NAMES = {};

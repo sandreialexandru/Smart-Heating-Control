@@ -2,13 +2,16 @@
 
 from __future__ import annotations
 
+from math import ceil
 from typing import Any
 
 import voluptuous as vol
+from homeassistant.components.media_source import MediaSourceError, async_resolve_media
 from homeassistant.config_entries import (
     ConfigSubentryFlow,
     SubentryFlowResult,
 )
+from homeassistant.core import HomeAssistant
 from homeassistant.helpers import selector
 
 from .const import (
@@ -56,6 +59,8 @@ from .const import (
     CONF_OUTDOOR_SENSOR,
     CONF_PRESET_MAP,
     CONF_PRESET_NAMES,
+    CONF_ROOM_PICTURE,
+    CONF_ROOM_PICTURE_MEDIA,
     CONF_ROOM_USERS,
     CONF_SCHEDULE,
     CONF_SCHEDULE_HELPER,
@@ -95,6 +100,11 @@ from .const import (
     PRESET_FROST,
     PRESETS,
     ROOM_DEFAULTS,
+    ROOM_PICTURE_MAX_BYTES,
+    ROOM_PICTURE_MEDIA,
+    ROOM_PICTURE_NONE,
+    ROOM_PICTURE_TYPES,
+    ROOM_PICTURES,
     SCHEDULE_HELPER,
     SCHEDULE_INTERNAL,
     SOURCE_CLIMATE,
@@ -142,6 +152,25 @@ from .util import (
 # ---------------------------------------------------------------------------
 # Room subentry flow
 # ---------------------------------------------------------------------------
+
+
+async def _picture_error(
+    hass: HomeAssistant, media_id: str, placeholders: dict[str, str]
+) -> str | None:
+    """Why an image of the media cannot be the picture of a room, if it cannot."""
+    try:
+        media = await async_resolve_media(hass, media_id, None)
+        # Only a file of Home Assistant: a stream or a remote image has no size to check.
+        if media.path is None or media.mime_type not in ROOM_PICTURE_TYPES:
+            return "picture_not_usable"
+        size = (await hass.async_add_executor_job(media.path.stat)).st_size
+    except (MediaSourceError, OSError):
+        return "picture_not_usable"
+    if size > ROOM_PICTURE_MAX_BYTES:
+        # Rounded up: just over the limit does not read as the limit.
+        placeholders["size"] = f"{ceil(size / 100_000) / 10:g}"
+        return "picture_too_large"
+    return None
 
 
 class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
@@ -202,11 +231,14 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
     async def async_step_basics(
         self, user_input: dict[str, Any] | None = None
     ) -> SubentryFlowResult:
-        """Name, area and how the room is heated."""
+        """Name, area, picture and how the room is heated."""
         schema = vol.Schema(
             {
                 vol.Required(CONF_NAME, default=self._data.get(CONF_NAME, "")): _text(),
                 _opt(CONF_AREA, self._data): selector.AreaSelector(),
+                _req(CONF_ROOM_PICTURE, self._data, ROOM_DEFAULTS): _select(
+                    [ROOM_PICTURE_NONE, *ROOM_PICTURES, ROOM_PICTURE_MEDIA], "room_picture"
+                ),
                 vol.Required(CONF_SOURCE, default=self._data[CONF_SOURCE]): _select(
                     [SOURCE_GT, SOURCE_CLIMATE, SOURCE_SWITCH], "source"
                 ),
@@ -214,8 +246,43 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         )
         if user_input is not None:
             self._data = _merge(self._data, schema, self._kept(user_input))
+            if self._data[CONF_ROOM_PICTURE] == ROOM_PICTURE_MEDIA:
+                return await self.async_step_picture()
+            self._data.pop(CONF_ROOM_PICTURE_MEDIA, None)
             return await self.async_step_devices()
         return self.async_show_form(step_id="basics", data_schema=schema)
+
+    async def async_step_picture(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """The image of the room, from the media of Home Assistant."""
+        chosen = self._data.get(CONF_ROOM_PICTURE_MEDIA)
+        errors: dict[str, str] = {}
+        placeholders = {"size": ""}
+        if user_input is not None:
+            image = user_input[CONF_ROOM_PICTURE_MEDIA]
+            # The one already chosen is kept without a check, also when it is gone meanwhile.
+            if image != chosen and (
+                error := await _picture_error(self.hass, image["media_content_id"], placeholders)
+            ):
+                errors[CONF_ROOM_PICTURE_MEDIA] = error
+                chosen = image
+            else:
+                self._data[CONF_ROOM_PICTURE_MEDIA] = image
+                return await self.async_step_devices()
+        schema = vol.Schema(
+            {
+                vol.Required(
+                    CONF_ROOM_PICTURE_MEDIA, description={"suggested_value": chosen}
+                ): selector.MediaSelector({"accept": ["image/*"]})
+            }
+        )
+        return self.async_show_form(
+            step_id="picture",
+            data_schema=schema,
+            errors=errors,
+            description_placeholders=placeholders,
+        )
 
     async def async_step_devices(
         self, user_input: dict[str, Any] | None = None

@@ -512,12 +512,23 @@
           "data": {
             "name": "Název",
             "area": "Oblast",
+            "room_picture": "Obrázek",
             "source": "Vytápí"
           },
           "data_description": {
             "name": "Zobrazuje se u zařízení a na kartě.",
             "area": "Volitelné; propojí místnost s oblastí v Home Assistantu.",
+            "room_picture": "Obrázek v rohu otevřené místnosti, na kartě i v panelu: jeden z těch, které jsou součástí integrace, nebo vlastní z médií Home Assistantu.",
             "source": "Generic Thermostat: ponechává si vlastní předvolby a teploty, integrace je jen přepíná. Jiné termostaty / TRV hlavice: způsob ovládání nastavíte v dalším kroku. Relé: integrace ho sama zapíná a vypíná."
+          }
+        },
+        "picture": {
+          "title": "Obrázek z médií",
+          "data": {
+            "room_picture_media": "Obrázek"
+          },
+          "data_description": {
+            "room_picture_media": "Nejvýše 1 MB, ve formátu, který prohlížeče zobrazí (JPEG, PNG, WebP, AVIF, GIF, SVG); stačí šířka asi 700 pixelů. Načítá se tak, jak je. Pokud ho později přesunete nebo smažete, místnost se zobrazí bez obrázku."
           }
         },
         "devices": {
@@ -865,7 +876,9 @@
         "entity_is_circuit": "{entity} je relé okruhu, které patří: {owner}. Nemůže být zároveň zařízením místnosti nebo jiného okruhu.",
         "other_heat_own_device": "Zařízení této místnosti nemůže být zároveň jejím jiným zdrojem tepla.",
         "room_users_own_device": "Termostat nebo relé místnosti nemůže určovat, kdo ji používá.",
-        "no_relay_needs_source": "Bez relé potřebuje místnost zdroj tepla domu: její radiátory topí s kotlem."
+        "no_relay_needs_source": "Bez relé potřebuje místnost zdroj tepla domu: její radiátory topí s kotlem.",
+        "picture_too_large": "Obrázek má {size} MB. Vyberte obrázek do 1 MB: karta ho načítá tak, jak je, i na telefonu.",
+        "picture_not_usable": "Tento obrázek nelze použít. Vyberte soubor JPEG, PNG, WebP, AVIF, GIF nebo SVG uložený v médiích Home Assistantu."
       }
     },
     "scenario": {
@@ -1244,6 +1257,23 @@
       "options": {
         "lower_when_empty": "Lower when empty (eco)",
         "raise_when_occupied": "Raise when occupied"
+      }
+    },
+    "room_picture": {
+      "options": {
+        "none": "Bez obrázku",
+        "bedroom": "Ložnice",
+        "living": "Obývací pokoj",
+        "kitchen": "Kuchyně",
+        "bathroom": "Koupelna",
+        "kids": "Dětský pokoj",
+        "office": "Pracovna",
+        "hall": "Chodba",
+        "dining": "Jídelna",
+        "laundry": "Prádelna nebo technická místnost",
+        "garage": "Garáž nebo dílna",
+        "other": "Jiná místnost",
+        "media": "Z médií"
       }
     }
   },

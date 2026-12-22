@@ -7,6 +7,8 @@ GitHub releases.
 
 ## Unreleased
 
+## 2.7.3 – 2026-12-22
+
 ### Highlight: rooms with a picture and a light
 
 An open room can now show a picture of the room and a light by its temperature,

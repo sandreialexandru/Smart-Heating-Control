@@ -248,7 +248,7 @@ export const RoomMixin = (Base) =>
         this._sectionsHtml(a, e, stateObj),
         this._todayHtml(a),
       ];
-      return `<section class="block room open ${this._alertLevel(a)}" style="--c:${color}">${parts.join("")}</section>`;
+      return `<section class="block room open ${this._alertLevel(a)}" style="--c:${color}">${this._lightHtml(a)}${parts.join("")}</section>`;
     }
 
     /** The title row of an open room (name, reason, badges), its arc with the chips, and its manual change. */

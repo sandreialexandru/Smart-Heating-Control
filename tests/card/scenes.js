@@ -106,6 +106,8 @@ const SCENES = [
   ["rooms-no-house", { show_house: false }, { rooms: R1 }],
   ["rooms-no-target-buttons", { show_target_buttons: false }, { rooms: ROOMS }],
   // A room.
+  ["room-light-cold", { show_room_light: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 16 }] }],
+  ["room-light-warm", { show_room_light: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 22 }] }],
   ["room-trend-up", {}, { rooms: [{ id: "r1", name: "Bedroom", trend: 1 }] }],
   ["room-trend-down", {}, { rooms: [{ id: "r1", name: "Bedroom", trend: -1, demand: false, heating: false }] }],
   ["room-near-target", { collapsed: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 20.8, target: 21 }, { id: "r2", name: "Office", current: 20.5, target: 21 }] }],

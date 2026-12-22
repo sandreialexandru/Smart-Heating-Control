@@ -12,6 +12,7 @@ import { AlertsMixin } from "../room/alerts.js";
 import { CompactMixin } from "../room/compact.js";
 import { DetailsMixin } from "../room/details.js";
 import { GaugeMixin } from "../room/gauge.js";
+import { LightMixin } from "../room/light.js";
 import { QuickMixin } from "../room/quick.js";
 import { ReasonMixin } from "../room/reason.js";
 import { RoomMixin } from "../room/room.js";
@@ -37,6 +38,7 @@ const MIXINS = [
   ProfilesMixin,
   ScheduleMixin,
   GaugeMixin,
+  LightMixin,
   ReasonMixin,
   QuickMixin,
   DetailsMixin,

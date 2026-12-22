@@ -11,6 +11,7 @@
  *   show_timeline: true          # today's schedule as a temperature profile
  *   show_quick_override: true    # set a level / temperature for a while
  *   show_target_buttons: true    # + / − beside the dial of an open room
+ *   show_room_light: false       # a light in the corner of an open room, cold or warm after its temperature
  *   show_levels: true            # level temperatures (rooms without Generic Thermostat)
  *   show_details: true           # temperatures, heating rate, runtime, adjustments
  *   show_schedule_editor: true
@@ -27,7 +28,7 @@ import { esc } from "./core/format.js";
 import { languageOf, TEXT } from "./core/i18n.js";
 import { STYLE } from "./core/style.js";
 
-const CARD_VERSION = "2.7.3rc11";
+const CARD_VERSION = "2.7.3rc12";
 
 class SmartHeatingControlCard extends ShcBase {
   /** Visual editor of the card (Home Assistant form). */

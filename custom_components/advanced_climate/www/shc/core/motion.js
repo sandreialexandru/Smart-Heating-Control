@@ -4,6 +4,7 @@
 const EASE = "cubic-bezier(.2,.7,.2,1)";
 const CHART_MS = 700;
 const BARS_MS = 600;
+const LIGHT_MS = 900;
 
 export const MotionMixin = (Base) =>
   class extends Base {
@@ -18,7 +19,7 @@ export const MotionMixin = (Base) =>
     }
 
     /**
-     * After a drawing: a dial drawn anew goes from where it was to where it is now;
+     * After a drawing: a dial and the light of a room go from where they were to where they are now;
      * a chart shown for the first time draws itself from the left.
      */
     _afterDraw() {
@@ -35,6 +36,19 @@ export const MotionMixin = (Base) =>
         this._gaugeWas[key] = now;
         if (!move || !was || (was.len === now.len && was.cur === now.cur)) continue;
         this._moveGauge(g, was, now);
+      }
+      this._lightWas ||= {};
+      for (const l of root.querySelectorAll(".light[data-light]")) {
+        if (l.__drawn) continue;
+        l.__drawn = true;
+        const layers = [...l.children];
+        const was = this._lightWas[l.dataset.light];
+        const now = layers.map((x) => x.style.opacity);
+        this._lightWas[l.dataset.light] = now;
+        if (!move || !was) continue;
+        layers.forEach((x, i) => {
+          if (was[i] !== now[i]) x.animate([{ opacity: was[i] }, { opacity: now[i] }], { duration: LIGHT_MS, easing: EASE });
+        });
       }
       this._chartSeen ||= {};
       const charts = new Set();

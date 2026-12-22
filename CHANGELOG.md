@@ -64,6 +64,15 @@ default**, each is turned on by itself, and together the light colours the pictu
 
 ### Fixed
 
+- 🔁 **The primary heat source is used again when it is back**: while it was
+  unavailable the secondary one stood in, and if the criterion of *Automatic* was
+  unknown at that moment (a price or PV sensor down), the secondary one kept
+  heating after the primary one was back. The source chosen is now kept apart
+  from the one standing in. The time the criterion is unknown no longer counts
+  for the switching time either: it starts again once the criterion is known.
+- 🏖️ **The automatic vacation is told once**: each change of mode while it lasted
+  told again that it had started.
+
 - 🚪 **An occupied room's level counts among the room's levels**: with *Raise
   when occupied*, the chosen level was missing from the levels of the card and
   from the scale of the room light when the schedule does not use it. So is the

@@ -122,6 +122,8 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
         # The automatic vacation was on when guest mode ended: it comes back even
         # while the departure delay of a person who came by meanwhile still runs.
         self._auto_vacation_resume = False
+        # The automatic vacation was just ended by a change of mode (no message).
+        self._auto_vacation_by_mode = False
         self.presence = PresenceDebouncer()
         self.outdoor = OutdoorTracker()
         self.boiler_runtime_s = 0.0
@@ -240,7 +242,9 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
         if not self.source_changed and old and (primary := self.options.get(CONF_BOILER_ENTITY)):
             # Saved before 2.6.5: one time, that of the heat source (the primary).
             self.source_changed[str(primary)] = old
-        self.source_chooser = SourceChooser(house.get("source_choice"), house.get("source_active"))
+        self.source_chooser = SourceChooser(
+            house.get("source_choice"), house.get("source_active"), house.get("source_decided")
+        )
         self.workday_cache = dict(house.get("workday_cache", {}))
         restart = dt_util.utcnow()
         self.notifier.load_journal(house.get("alert_journal") or [], restart)
@@ -406,6 +410,7 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
                 "source_changed": {k: iso(v) for k, v in self.source_changed.items()},
                 "source_choice": self.source_chooser.choice,
                 "source_active": self.source_chooser.active,
+                "source_decided": self.source_chooser.decided,
                 "workday_cache": dict(list(self.workday_cache.items())[-20:]),
                 "alert_journal": list(self.notifier.journal),
                 "alerts": self.notifier.as_dict(),

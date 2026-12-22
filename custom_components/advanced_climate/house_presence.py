@@ -206,8 +206,14 @@ class HousePresence:
         hours = float(opts[CONF_AUTO_VACATION_HOURS] or 0)
         was_auto_vacation = self.auto_vacation
         self._update_auto_vacation(now, classes, hours)
-        if self.auto_vacation != was_auto_vacation:
+        if self.auto_vacation != was_auto_vacation and not (
+            self.auto_vacation and self._auto_vacation_by_mode
+        ):
             self.inform("auto_vacation_on" if self.auto_vacation else "auto_vacation_off")
+        # A change of mode ends the automatic vacation without a message; when
+        # everyone is still far away it starts again at once, without one either
+        # (it was told when it started).
+        self._auto_vacation_by_mode = False
 
     def _update_auto_vacation(self, now: datetime, classes: dict, hours: float) -> None:
         """Start or end the automatic vacation from the presence of the people."""
@@ -281,8 +287,9 @@ class HousePresence:
         if mode not in MODES:
             raise HomeAssistantError(f"Unknown mode {mode}")
         self.mode = mode
-        if mode != MODE_VACATION:
+        if mode != MODE_VACATION and self.auto_vacation:
             self.auto_vacation = False
+            self._auto_vacation_by_mode = True
         await self.async_evaluate_or_notify()
 
     async def async_set_vacation(

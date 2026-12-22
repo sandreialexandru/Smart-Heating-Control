@@ -35,7 +35,6 @@ type: custom:smart-heating-control-card
 | `show_timeline` | `true` | Butonul **Grafic** al fiecărei camere (graficul se deschide cu el). |
 | `show_quick_override` | `true` | *Setează temporar*. |
 | `show_target_buttons` | `true` | Butoanele **+ / −** de lângă arcul unei camere deschise (și în panou); *+ / − lângă cerc* în editorul vizual. |
-| `show_room_light` | `false` | O lumină din colțul dreapta sus al unei camere deschise: albastră, albă sau portocalie după temperatura ei ([Lumina camerei](#lumina-camerei)); *Lumină în colțul camerei, după temperatura ei* în editorul vizual. |
 | `show_levels` | `true` | Temperaturile nivelurilor. |
 | `show_details` | `true` | *Detaliile* camerei. |
 | `show_schedule_editor` | `true` | Editorul programului. |
@@ -341,7 +340,8 @@ detaliile entității.
 
 ## Lumina camerei
 
-Cu `show_room_light: true`, o cameră deschisă are o lumină în colțul dreapta sus,
+Cu *Lumina camerelor* pornită în opțiunile casei ([Afișare în panou și în
+card](02-instalare-si-casa.ro.md#afișare-în-panou-și-în-card)), o cameră deschisă are o lumină în colțul dreapta sus,
 care arată dintr-o privire cât de cald e **pentru camera respectivă**:
 
 - albastră la cel mai rece nivel folosit de cameră sau sub el;
@@ -359,7 +359,8 @@ albă, la 20° e 20% portocalie și 80% albă, iar la 21° e 60% portocalie și 
 Capetele sunt nivelurile camerei, deci 20° poate fi cald într-un dormitor și răcoare
 într-o baie. Lumina urmează temperatura camerei, nu ținta: se schimbă pe măsură ce
 camera se încălzește sau se răcește. Nu apare fără temperatură sau fără două
-niveluri diferite, la camerele pliate, la casă sau în panou. Implicit e oprită.
+niveluri diferite, la camerele pliate sau la casă. Implicit e oprită și e aceeași în
+toate cardurile și în panou.
 
 ## Culorile
 

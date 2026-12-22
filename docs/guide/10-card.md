@@ -35,7 +35,6 @@ type: custom:smart-heating-control-card
 | `show_timeline` | `true` | The **Chart** button of every room (the chart opens with it). |
 | `show_quick_override` | `true` | *Set for a while*. |
 | `show_target_buttons` | `true` | The **+ / −** beside the arc of an open room (and in the panel); *+ / − beside the dial* in the visual editor. |
-| `show_room_light` | `false` | A light from the top right corner of an open room: blue, white or orange after its temperature ([The light of a room](#the-light-of-a-room)); *Light in the corner of a room, by its temperature* in the visual editor. |
 | `show_levels` | `true` | The level temperatures. |
 | `show_details` | `true` | The room *Details*. |
 | `show_schedule_editor` | `true` | The schedule editor. |
@@ -344,7 +343,8 @@ tapped.
 
 ## The light of a room
 
-With `show_room_light: true` an open room has a light in its top right corner,
+With *Light of the rooms* turned on in the options of the house ([Display in the panel
+and the card](02-install-and-house.md#display-in-the-panel-and-the-card)) an open room has a light in its top right corner,
 which says at a glance how warm it is **for that room**:
 
 - blue at the coldest level the room uses, or below;
@@ -362,8 +362,8 @@ white, at 20° 20% orange and 80% white, at 21° 60% orange and 40% white.
 The ends are the levels of the room, so 20° can be warm in a bedroom and cool in a
 bathroom. The light follows the temperature of the room, not the target: it
 changes as the room warms or cools. It is not shown without a temperature or
-without two different levels, on folded rooms, on the house or in the panel. It is
-off by default.
+without two different levels, on folded rooms or on the house. It is off by default,
+and it is the same in every card and in the panel.
 
 ## Colours
 

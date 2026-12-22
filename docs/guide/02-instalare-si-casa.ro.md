@@ -354,6 +354,7 @@ salvează fără reîncărcarea integrării.
 | Butoanele de mod afișate | toate | Modurile care au buton. Auto se afișează mereu, la fel și modul activ, chiar dacă e debifat, ca un mod pus de o automatizare să se vadă. Entitatea modului păstrează toate modurile: automatizările și scripturile merg ca înainte. |
 | Persoanele | pornit | Pozele persoanelor de lângă prezență. |
 | Valorile casei | pornit | Afară, sezon, cerere de căldură și timp de încălzire. |
+| Lumina camerelor | oprit | O lumină în colțul unei camere deschise, după temperatura ei: albastră la cel mai rece nivel folosit, albă la jumătate, portocalie la cel mai cald ([Lumina camerei](10-card.ro.md#lumina-camerei)). |
 | Butoanele afișate | toate | Pauză, Oaspeți, Vacanță, Reevaluează, Automat. Un buton pornit (pauza, modul oaspeți, o vacanță setată) se afișează chiar dacă e debifat, ca să se vadă și să poată fi oprit. |
 
 Cardul își păstrează opțiunea proprie *Casa*, pentru tot blocul.

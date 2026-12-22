@@ -464,12 +464,14 @@
           "shown_modes": "Zobrazená tlačítka režimů",
           "show_people": "Osoby",
           "show_house_values": "Hodnoty domu",
+          "show_room_light": "Světlo místností",
           "shown_buttons": "Zobrazená tlačítka"
         },
         "data_description": {
           "shown_modes": "Režim Automaticky se zobrazuje vždy, stejně jako aktivní režim, i když není zaškrtnutý. Entita režimu si ponechává všechny režimy pro automatizace.",
           "show_people": "Obrázky osob vedle údaje o přítomnosti.",
           "show_house_values": "Venkovní teplota, sezóna, požadavek na teplo a doba topení.",
+          "show_room_light": "Světlo v rohu otevřené místnosti podle její teploty: modré na nejchladnější používané úrovni, bílé v polovině, oranžové na nejteplejší.",
           "shown_buttons": "Zapnuté tlačítko (pauza, hosté, nastavená dovolená) se zobrazí, i když není zaškrtnuté, aby bylo vidět a šlo vypnout."
         }
       }

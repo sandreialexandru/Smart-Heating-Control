@@ -464,12 +464,14 @@
           "shown_modes": "Viste tilstandsknapper",
           "show_people": "Personer",
           "show_house_values": "Husets værdier",
+          "show_room_light": "Rummenes lys",
           "shown_buttons": "Viste knapper"
         },
         "data_description": {
           "shown_modes": "Auto vises altid, og det gør den aktive tilstand også, selv når den ikke er markeret. Tilstandsentiteten beholder alle tilstande til automatiseringer.",
           "show_people": "Billederne af personerne ved siden af tilstedeværelsen.",
           "show_house_values": "Udendørs, sæson, varmebehov og varmetid.",
+          "show_room_light": "Et lys i hjørnet af et åbent rum, efter temperaturen: blåt ved det koldeste niveau, der bruges, hvidt halvvejs, orange ved det varmeste.",
           "shown_buttons": "En knap, der er slået til (pause, gæster, en planlagt ferie), vises, selv når den ikke er markeret, så den kan ses og stoppes."
         }
       }

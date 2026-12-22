@@ -464,12 +464,14 @@
           "shown_modes": "Getoonde modusknoppen",
           "show_people": "Personen",
           "show_house_values": "Waarden van het huis",
+          "show_room_light": "Licht van de kamers",
           "shown_buttons": "Getoonde knoppen"
         },
         "data_description": {
           "shown_modes": "Auto wordt altijd getoond, net als de actieve modus, ook als die niet aangevinkt is. De modus-entiteit houdt alle modi, voor automatiseringen.",
           "show_people": "De foto's van de personen naast de aanwezigheid.",
           "show_house_values": "Buiten, seizoen, warmtevraag en verwarmingstijd.",
+          "show_room_light": "Een licht in de hoek van een geopende kamer, naar de temperatuur: blauw bij het koudste gebruikte niveau, wit halverwege, oranje bij het warmste.",
           "shown_buttons": "Een knop die aan staat (pauze, gasten, een ingestelde vakantie) wordt ook zonder vinkje getoond, zodat hij te zien is en uitgezet kan worden."
         }
       }

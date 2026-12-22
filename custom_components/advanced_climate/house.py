@@ -44,6 +44,7 @@ from .const import (
     CONF_REEVAL_MINUTES,
     CONF_SHOW_HOUSE_VALUES,
     CONF_SHOW_PEOPLE,
+    CONF_SHOW_ROOM_LIGHT,
     CONF_SHOWN_BUTTONS,
     CONF_SHOWN_MODES,
     CONF_SOURCE_CRITERION_ENTITY,
@@ -429,6 +430,8 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
             "people": bool(opts[CONF_SHOW_PEOPLE]),
             "values": bool(opts[CONF_SHOW_HOUSE_VALUES]),
             "buttons": [b for b in HOUSE_BUTTONS if b in opts[CONF_SHOWN_BUTTONS]],
+            # Only while it is on: without the key the rooms have no light.
+            **({"room_light": True} if opts[CONF_SHOW_ROOM_LIGHT] else {}),
         }
 
     def async_request_evaluate(self, delay: float = 1.0) -> None:

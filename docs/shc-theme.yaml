@@ -30,7 +30,7 @@ My theme:
   # The outdoor temperature, and the sun and the solar power in the charts.
   shc-outdoor-color: "#7d8ea8"
   shc-sun-color: "#ffc61a"
-  # The light of a room (card option show_room_light): at its coldest level, halfway and at its warmest level.
+  # The light of a room (options of the house, Display: Light of the rooms): at its coldest level, halfway and at its warmest level.
   shc-light-cold: "#3c82e6"
   shc-light-home: "#fff1dc"
   shc-light-warm: "#ff7a1e"

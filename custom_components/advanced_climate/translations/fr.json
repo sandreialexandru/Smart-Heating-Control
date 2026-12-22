@@ -464,12 +464,14 @@
           "shown_modes": "Boutons de mode affichés",
           "show_people": "Personnes",
           "show_house_values": "Valeurs de la maison",
+          "show_room_light": "Lumière des pièces",
           "shown_buttons": "Boutons affichés"
         },
         "data_description": {
           "shown_modes": "Auto est toujours affiché, ainsi que le mode actif même s'il est décoché. L'entité du mode garde tous les modes, pour les automatisations.",
           "show_people": "Les photos des personnes à côté de la présence.",
           "show_house_values": "Extérieur, saison, demande de chaleur et temps de chauffe.",
+          "show_room_light": "Une lumière dans le coin d'une pièce ouverte, selon sa température : bleue au niveau utilisé le plus froid, blanche à mi-chemin, orange au plus chaud.",
           "shown_buttons": "Un bouton activé (pause, invités, des vacances réglées) reste affiché même décoché, pour qu'on le voie et qu'on puisse l'arrêter."
         }
       }

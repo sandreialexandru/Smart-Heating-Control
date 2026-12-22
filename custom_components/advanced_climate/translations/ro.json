@@ -464,12 +464,14 @@
           "shown_modes": "Butoanele de mod afișate",
           "show_people": "Persoanele",
           "show_house_values": "Valorile casei",
+          "show_room_light": "Lumina camerelor",
           "shown_buttons": "Butoanele afișate"
         },
         "data_description": {
           "shown_modes": "Auto se afișează mereu, la fel și modul activ, chiar dacă e debifat. Entitatea modului păstrează toate modurile, pentru automatizări.",
           "show_people": "Pozele persoanelor de lângă prezență.",
           "show_house_values": "Afară, sezon, cerere de căldură și timp de încălzire.",
+          "show_room_light": "O lumină în colțul unei camere deschise, după temperatura ei: albastră la cel mai rece nivel folosit, albă la jumătate, portocalie la cel mai cald.",
           "shown_buttons": "Un buton pornit (pauză, oaspeți, o vacanță setată) se afișează chiar dacă e debifat, ca să se vadă și să poată fi oprit."
         }
       }

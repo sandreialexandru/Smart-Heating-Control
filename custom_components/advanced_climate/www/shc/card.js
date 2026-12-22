@@ -11,7 +11,6 @@
  *   show_timeline: true          # today's schedule as a temperature profile
  *   show_quick_override: true    # set a level / temperature for a while
  *   show_target_buttons: true    # + / − beside the dial of an open room
- *   show_room_light: false       # a light in the corner of an open room: blue, white or orange after its temperature
  *   show_levels: true            # level temperatures (rooms without Generic Thermostat)
  *   show_details: true           # temperatures, heating rate, runtime, adjustments
  *   show_schedule_editor: true
@@ -28,7 +27,7 @@ import { esc } from "./core/format.js";
 import { languageOf, TEXT } from "./core/i18n.js";
 import { STYLE } from "./core/style.js";
 
-const CARD_VERSION = "2.7.3rc13";
+const CARD_VERSION = "2.7.3rc14";
 
 class SmartHeatingControlCard extends ShcBase {
   /** Visual editor of the card (Home Assistant form). */
@@ -148,6 +147,8 @@ class SmartHeatingControlCard extends ShcBase {
           ...(Array.isArray(a.devices) ? a.devices.map((d) => d[0]) : []),
           house.entities.guest_mode,
           house.entities.outdoor_average,
+          // What the house shows (the light of the rooms).
+          house.entities.presence,
         ]);
         // A value of + / − waiting to be sent or to come back draws the room again too.
         const nudge = this._nudge?.[a.room_id];

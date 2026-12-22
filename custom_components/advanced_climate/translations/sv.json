@@ -464,12 +464,14 @@
           "shown_modes": "Lägesknappar som visas",
           "show_people": "Personer",
           "show_house_values": "Husets värden",
+          "show_room_light": "Rummens ljus",
           "shown_buttons": "Knappar som visas"
         },
         "data_description": {
           "shown_modes": "Auto visas alltid, liksom det aktiva läget även om det inte är markerat. Lägesentiteten behåller alla lägen, för automationer.",
           "show_people": "Bilderna på personerna bredvid närvaron.",
           "show_house_values": "Ute, säsong, värmebehov och uppvärmningstid.",
+          "show_room_light": "Ett ljus i hörnet av ett öppet rum, efter temperaturen: blått vid den kallaste nivån som används, vitt halvvägs, orange vid den varmaste.",
           "shown_buttons": "En knapp som är på (paus, gästläge, en inställd semester) visas även utan markering, så att den syns och kan stängas av."
         }
       }

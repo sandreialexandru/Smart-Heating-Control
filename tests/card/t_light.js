@@ -1,6 +1,11 @@
-// The light in the corner of an open room (option show_room_light): cold or warm after its temperature.
-const ON = { show_room_light: true };
-const mount = async (p, config, hass) => { await p.evaluate(([c, h]) => mount(c, h), [config, hass]); await p.waitForTimeout(200); };
+// The light in the corner of an open room (options of the house, Display): cold, white or warm after its temperature.
+const DISPLAY = { room_light: true };
+const ON = { on: true }; // the house shows the light; the rest is the configuration of the card
+const mount = async (p, { on, ...config }, hass) => {
+  if (on) hass = { ...hass, display: DISPLAY };
+  await p.evaluate(([c, h]) => mount(c, h), [config, hass]);
+  await p.waitForTimeout(200);
+};
 const light = (p) => p.evaluate(() => {
   const l = card.shadowRoot.querySelector(".light");
   return l && Object.fromEntries([...l.children].map((x) => [x.className, Number(x.style.opacity)]));
@@ -10,8 +15,8 @@ const room = (current, more = {}) => ({ rooms: [{ id: "r1", name: "Bedroom", cur
 
 test("light: off unless turned on", async (p) => {
   await mount(p, {}, room(16));
-  eq(await light(p), null, "a card without the option");
-  await mount(p, { show_room_light: false }, room(16));
+  eq(await light(p), null, "a house without the option");
+  await mount(p, {}, { ...room(16), display: { modes: [], people: true, values: true, buttons: [] } });
   eq(await light(p), null, "turned off");
 });
 
@@ -70,7 +75,7 @@ test("light: behind the content, takes no room and no taps", async (p) => {
 
 test("light: goes to its new strength when the temperature changes, not with reduced motion", async (p) => {
   const moving = () => p.evaluate(() => {
-    card.hass = makeHass({ rooms: [{ id: "r1", name: "Bedroom", current: 21 }], tick: 1 });
+    card.hass = makeHass({ display: { room_light: true }, rooms: [{ id: "r1", name: "Bedroom", current: 21 }], tick: 1 });
     return new Promise((done) => setTimeout(() => done([...card.shadowRoot.querySelectorAll(".light i")].reduce((n, x) => n + x.getAnimations().length, 0)), 60));
   });
   await mount(p, ON, room(20));
@@ -104,7 +109,7 @@ test("light: on the background of the room, also without the container query tha
 
 test("light: back after it was gone, it does not start from its old strength", async (p) => {
   const set = (current, tick) => p.evaluate(([current, tick]) => {
-    card.hass = makeHass({ rooms: [{ id: "r1", name: "Bedroom", current }], tick });
+    card.hass = makeHass({ display: { room_light: true }, rooms: [{ id: "r1", name: "Bedroom", current }], tick });
     return new Promise((done) => setTimeout(() => done([...card.shadowRoot.querySelectorAll(".light i")].reduce((n, x) => n + x.getAnimations().length, 0)), 60));
   }, [current, tick]);
   await mount(p, ON, room(16));
@@ -157,4 +162,26 @@ test("light: the white from the theme (--shc-light-home)", async (p) => {
   ok(before.includes("gradient"), before);
   await p.evaluate(() => card.style.setProperty("--shc-light-home", "rgb(1, 2, 3)"));
   ok((await bg()) !== before, "changed by --shc-light-home");
+});
+
+test("light: turned on in the house, an open card shows it at once", async (p) => {
+  await mount(p, {}, room(17));
+  eq(await light(p), null, "off");
+  await p.evaluate(() => { card.hass = makeHass({ rooms: [{ id: "r1", name: "Bedroom", current: 17 }], display: { room_light: true }, tick: 1 }); });
+  await p.waitForTimeout(100);
+  eq(await light(p), { cold: 1, warm: 0 }, "on");
+});
+
+test("light: in the panel too, wide and on a phone, only when the house shows it", async (p) => {
+  const lights = () => p.evaluate(() => [...panel.shadowRoot.querySelectorAll(".light")].map((l) => l.parentElement.className.includes("room open")));
+  for (const width of [1200, 400]) {
+    await p.setViewportSize({ width, height: 900 });
+    for (const on of [true, false]) {
+      await p.evaluate(([h, o]) => mountPanel(h, o), [{ ...room(17), ...(on ? { display: DISPLAY } : {}) }, { narrow: width < 800 }]);
+      await p.waitForTimeout(250);
+      await p.evaluate(() => { if (!panel.shadowRoot.querySelector(".block.room.open")) panel.shadowRoot.querySelector('.pside [data-action="fold"]').click(); });
+      await p.waitForTimeout(250);
+      eq(await lights(), on ? [true] : [], `${width}px, ${on ? "on" : "off"}`);
+    }
+  }
 });

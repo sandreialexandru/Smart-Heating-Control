@@ -82,6 +82,7 @@ MODES: Final = (MODE_AUTO, MODE_AWAY, MODE_VACATION, MODE_OFF, MODE_SUMMER)
 CONF_SHOWN_MODES: Final = "shown_modes"
 CONF_SHOW_PEOPLE: Final = "show_people"
 CONF_SHOW_HOUSE_VALUES: Final = "show_house_values"
+CONF_SHOW_ROOM_LIGHT: Final = "show_room_light"
 CONF_SHOWN_BUTTONS: Final = "shown_buttons"
 HIDABLE_MODES: Final = (MODE_AWAY, MODE_VACATION, MODE_OFF, MODE_SUMMER)
 HOUSE_BUTTONS: Final = ("pause", "guests", "vacation", "reevaluate", "automatic")
@@ -89,6 +90,7 @@ DISPLAY_KEYS: Final = (
     CONF_SHOWN_MODES,
     CONF_SHOW_PEOPLE,
     CONF_SHOW_HOUSE_VALUES,
+    CONF_SHOW_ROOM_LIGHT,
     CONF_SHOWN_BUTTONS,
 )
 
@@ -292,6 +294,7 @@ HOUSE_DEFAULTS: Final = {
     CONF_SHOWN_MODES: list(HIDABLE_MODES),
     CONF_SHOW_PEOPLE: True,
     CONF_SHOW_HOUSE_VALUES: True,
+    CONF_SHOW_ROOM_LIGHT: False,
     CONF_SHOWN_BUTTONS: list(HOUSE_BUTTONS),
     CONF_CUTOFF_ENABLED: False,
     CONF_CUTOFF_TEMP: 18.0,

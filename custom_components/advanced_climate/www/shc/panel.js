@@ -634,6 +634,7 @@ class ShcPanel extends ShcBase {
       {
         k: `room-${id}`,
         html: `<section class="block room open prw-left ${this._alertLevel(a)}" style="--c:${color}">${[
+          this._lightHtml(a),
           head,
           hero,
           overrideMsg,

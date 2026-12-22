@@ -464,12 +464,14 @@
           "shown_modes": "Widoczne przyciski trybów",
           "show_people": "Osoby",
           "show_house_values": "Wartości domu",
+          "show_room_light": "Światło pokoi",
           "shown_buttons": "Widoczne przyciski"
         },
         "data_description": {
           "shown_modes": "Tryb Auto jest zawsze widoczny, podobnie jak aktywny tryb nawet po odznaczeniu. Encja trybu zachowuje wszystkie opcje dla automatyzacji.",
           "show_people": "Zdjęcia osób obok wskaźnika obecności.",
           "show_house_values": "Temperatura zewnętrzna, sezon, zapotrzebowanie na ciepło i czas grzania.",
+          "show_room_light": "Światło w rogu otwartego pokoju, zależnie od temperatury: niebieskie przy najzimniejszym używanym poziomie, białe w połowie, pomarańczowe przy najcieplejszym.",
           "shown_buttons": "Aktywny przycisk (pauza, goście, zaplanowany wyjazd) jest widoczny nawet po odznaczeniu, aby można było zobaczyć jego stan i go wyłączyć."
         }
       }

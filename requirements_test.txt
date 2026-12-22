@@ -1,3 +1,6 @@
 # Pinned: the newest tested Home Assistant (2026.10.2). CI also runs the tests on the
 # minimum in hacs.json (2026.6.0, pytest-homeassistant-custom-component 0.13.336).
 pytest-homeassistant-custom-component==0.13.373
+# habluetooth 10 dropped util.recover_adapter, which the Home Assistant test plugin
+# patches at every test: kept below 10 until the plugin follows.
+habluetooth<10

@@ -67,7 +67,8 @@ jobs:
             coverage: "--cov --cov-report=term-missing:skip-covered --cov-fail-under=93"
           # The minimum in hacs.json (Home Assistant 2026.6.0).
           - name: minimum (2026.6.0)
-            requirements: pytest-homeassistant-custom-component==0.13.336
+            # habluetooth kept below 10, as in requirements_test.txt.
+            requirements: pytest-homeassistant-custom-component==0.13.336 "habluetooth<10"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

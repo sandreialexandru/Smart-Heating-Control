@@ -7,6 +7,14 @@ GitHub releases.
 
 ## Unreleased
 
+### Fixed
+
+- 🔁 **A criterion that drops out for a few seconds no longer holds the heat
+  source back**: in *Automatic*, each short gap of the criterion (a price or PV
+  sensor unavailable for a moment) started the switching time again, so with a
+  sensor that dropped out often the source never changed. The waiting now starts
+  again only after the criterion was unknown for at least the switching time.
+
 ## 2.7.3 – 2026-12-22
 
 ### Highlight: rooms with a picture and a light

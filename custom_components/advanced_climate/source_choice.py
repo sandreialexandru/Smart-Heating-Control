@@ -33,6 +33,8 @@ class SourceChooser:
         self.decided: str | None = decided if decided in sources else None
         self._criterion: bool | None = None
         self._since: datetime | None = None
+        # Since when the criterion is unknown (None: known).
+        self._unknown_since: datetime | None = None
 
     def effective_choice(self, auto_available: bool) -> str:
         """The choice that applies: Automatic needs a criterion, else the primary source."""
@@ -47,9 +49,11 @@ class SourceChooser:
 
         A source chosen by hand applies at once. In Automatic the criterion
         decides once it has stayed the same for ``delay``; an unknown criterion
-        keeps the source chosen last, and the time it was unknown does not count
-        (the delay starts again once it is known). The source chosen, not the
-        other one heating while it is unavailable: back, it is used again.
+        keeps the source chosen last. Unknown for at least ``delay`` (a sensor
+        that was gone), the waiting starts again once it is known; a shorter gap
+        (a sensor that drops out for a few seconds) changes nothing. The source
+        chosen, not the other one heating while it is unavailable: back, it is
+        used again.
         """
         result = self._wanted(now, criterion, auto_available, delay)
         self.decided = result
@@ -63,9 +67,13 @@ class SourceChooser:
             return choice
         current = self.decided or self.active or HEAT_SOURCE_PRIMARY
         if criterion is None:
-            self._criterion = None
-            self._since = None
+            if self._unknown_since is None:
+                self._unknown_since = now
             return current
+        if self._unknown_since is not None:
+            if now - self._unknown_since >= delay:
+                self._criterion = None  # gone for long: the waiting starts again
+            self._unknown_since = None
         if criterion != self._criterion:
             self._criterion = criterion
             self._since = now

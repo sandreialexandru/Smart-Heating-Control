@@ -66,3 +66,32 @@ async def test_the_unknown_criterion_starts_the_switching_time_again(
         await _tick(hass, freezer, 60)
     assert entry.runtime_data.active_source == "secondary"
     await _unload(hass, entry)
+
+
+async def test_a_criterion_that_drops_out_for_seconds_still_switches(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    entry = await _setup(
+        hass,
+        freezer,
+        source_criterion="entity",
+        source_criterion_entity="input_boolean.sunny",
+        source_switch_minutes=15,
+    )
+    _report(hass, "heating")
+    await _tick(hass, freezer, 5)
+    assert _on(hass, BOILER)
+    hass.states.async_set("input_boolean.sunny", "on")
+    # Every 10 minutes it drops out for 10 seconds.
+    for minute in range(1, 21):
+        if minute % 10 == 0:
+            hass.states.async_set("input_boolean.sunny", "unavailable")
+            await _tick(hass, freezer, 10)
+            hass.states.async_set("input_boolean.sunny", "on")
+            await _tick(hass, freezer, 50)
+        else:
+            await _tick(hass, freezer, 60)
+        if minute == 14:
+            assert entry.runtime_data.active_source == "primary"
+    assert entry.runtime_data.active_source == "secondary"
+    await _unload(hass, entry)

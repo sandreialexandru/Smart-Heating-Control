@@ -35,7 +35,7 @@ type: custom:smart-heating-control-card
 | `show_timeline` | `true` | Butonul **Grafic** al fiecărei camere (graficul se deschide cu el). |
 | `show_quick_override` | `true` | *Setează temporar*. |
 | `show_target_buttons` | `true` | Butoanele **+ / −** de lângă arcul unei camere deschise (și în panou); *+ / − lângă cerc* în editorul vizual. |
-| `show_room_light` | `false` | O lumină din colțul dreapta sus al unei camere deschise, rece sau caldă după temperatura ei ([Lumina camerei](#lumina-camerei)); *Lumină în colțul camerei, după temperatura ei* în editorul vizual. |
+| `show_room_light` | `false` | O lumină din colțul dreapta sus al unei camere deschise: albastră, albă sau portocalie după temperatura ei ([Lumina camerei](#lumina-camerei)); *Lumină în colțul camerei, după temperatura ei* în editorul vizual. |
 | `show_levels` | `true` | Temperaturile nivelurilor. |
 | `show_details` | `true` | *Detaliile* camerei. |
 | `show_schedule_editor` | `true` | Editorul programului. |
@@ -344,14 +344,22 @@ detaliile entității.
 Cu `show_room_light: true`, o cameră deschisă are o lumină în colțul dreapta sus,
 care arată dintr-o privire cât de cald e **pentru camera respectivă**:
 
-- albastră la cel mai rece nivel al ei sau sub el (de exemplu *away* 16°),
-  portocalie la cel mai cald nivel sau peste el (de exemplu *comfort* 22°);
-- mai slabă spre mijloc și deloc la jumătatea dintre cele două (aici 19°).
+- albastră la cel mai rece nivel folosit de cameră sau sub el;
+- un alb discret la jumătatea dintre cel mai rece și cel mai cald nivel;
+- portocalie la cel mai cald nivel folosit sau peste el.
 
-Cele două capete sunt nivelurile camerei, deci 20° poate fi cald într-un dormitor și
-răcoare într-o baie. Lumina urmează temperatura camerei, nu ținta: se schimbă pe
-măsură ce camera se încălzește sau se răcește. Implicit e oprită și nu apare la
-camerele pliate, la casă sau în panou.
+Între ele, albul trece treptat în albastru sau în portocaliu. Se iau în calcul
+nivelurile din programul camerei și *eco*; *away* nu intră, pentru că e nivelul
+casei goale. Cu un calendar al casei contează toate nivelurile, în afară de *away*.
+
+**Exemplu.** O cameră care folosește eco 17°, sleep 18°, home 21° și comfort 22° are
+albul la 19,5° (jumătatea dintre 17° și 22°). La 18° lumina e 60% albastră și 40%
+albă, la 20° e 20% portocalie și 80% albă, iar la 21° e 60% portocalie și 40% albă.
+
+Capetele sunt nivelurile camerei, deci 20° poate fi cald într-un dormitor și răcoare
+într-o baie. Lumina urmează temperatura camerei, nu ținta: se schimbă pe măsură ce
+camera se încălzește sau se răcește. Nu apare fără temperatură sau fără două
+niveluri diferite, la camerele pliate, la casă sau în panou. Implicit e oprită.
 
 ## Culorile
 
@@ -365,7 +373,7 @@ implicite proprii, iar o temă le poate schimba cu variabilele `shc-*` din
 - `shc-level-comfort`, `shc-level-home`, `shc-level-activity`, `shc-level-eco`,
   `shc-level-sleep`, `shc-level-away`, `shc-level-frost`: nivelurile, pe arc, în
   grafic, în program și în săptămână;
-- `shc-light-cold`, `shc-light-warm`: lumina camerei;
+- `shc-light-cold`, `shc-light-home`, `shc-light-warm`: lumina camerei (rece, la jumătate, caldă);
 - `shc-accent-color`: butoanele alese (implicit accentul temei);
 - `shc-teal-color`, `shc-blue-color`, `shc-warning-color`, `shc-error-color`,
   `shc-ok-color`, `shc-outdoor-color`, `shc-sun-color`: aproape și oaspeții,
@@ -387,7 +395,7 @@ Tema mea:
 ## Mișcarea
 
 Se mișcă doar ce se schimbă: o temperatură sau o țintă nouă mută arcul, cercul
-și cifra la noua valoare, iar lumina camerei la noua ei intensitate; un grafic se desenează de la stânga când se deschide;
+și cifra la noua valoare, iar lumina camerei la noua ei culoare; un grafic se desenează de la stânga când se deschide;
 flacăra pâlpâie și un halou iese din cercul arcului cât camera încălzește. Cu
 *mișcare redusă* setată în sistem, sau cât cardul nu e pe ecran, nu se mișcă
 nimic.

@@ -35,7 +35,7 @@ type: custom:smart-heating-control-card
 | `show_timeline` | `true` | The **Chart** button of every room (the chart opens with it). |
 | `show_quick_override` | `true` | *Set for a while*. |
 | `show_target_buttons` | `true` | The **+ / −** beside the arc of an open room (and in the panel); *+ / − beside the dial* in the visual editor. |
-| `show_room_light` | `false` | A light from the top right corner of an open room, cold or warm after its temperature ([The light of a room](#the-light-of-a-room)); *Light in the corner of a room, by its temperature* in the visual editor. |
+| `show_room_light` | `false` | A light from the top right corner of an open room: blue, white or orange after its temperature ([The light of a room](#the-light-of-a-room)); *Light in the corner of a room, by its temperature* in the visual editor. |
 | `show_levels` | `true` | The level temperatures. |
 | `show_details` | `true` | The room *Details*. |
 | `show_schedule_editor` | `true` | The schedule editor. |
@@ -347,14 +347,23 @@ tapped.
 With `show_room_light: true` an open room has a light in its top right corner,
 which says at a glance how warm it is **for that room**:
 
-- blue at its coldest level or below (e.g. *away* 16°), orange at its warmest
-  level or above (e.g. *comfort* 22°);
-- weaker towards the middle, and none halfway between the two (19° here).
+- blue at the coldest level the room uses, or below;
+- a soft white halfway between its coldest and its warmest level;
+- orange at the warmest level it uses, or above.
 
-The two ends are the levels of the room, so 20° can be warm in a bedroom and cool
-in a bathroom. The light follows the temperature of the room, not the target: it
-changes as the room warms or cools. It is off by default, and it is not shown on
-folded rooms, on the house or in the panel.
+In between, the white goes little by little into blue or into orange. The levels
+counted are the ones of its schedule and *eco*; *away* is left out, since it is for
+an empty house. With a house calendar every level counts, except *away*.
+
+**Example.** A room that uses eco 17°, sleep 18°, home 21° and comfort 22° has its
+white at 19.5° (halfway from 17° to 22°). At 18° the light is 60% blue and 40%
+white, at 20° 20% orange and 80% white, at 21° 60% orange and 40% white.
+
+The ends are the levels of the room, so 20° can be warm in a bedroom and cool in a
+bathroom. The light follows the temperature of the room, not the target: it
+changes as the room warms or cools. It is not shown without a temperature or
+without two different levels, on folded rooms, on the house or in the panel. It is
+off by default.
 
 ## Colours
 
@@ -368,7 +377,7 @@ defaults, in [shc-theme.yaml](../shc-theme.yaml):
 - `shc-level-comfort`, `shc-level-home`, `shc-level-activity`, `shc-level-eco`,
   `shc-level-sleep`, `shc-level-away`, `shc-level-frost`: the levels, on the arc,
   the chart, the schedule and the week;
-- `shc-light-cold`, `shc-light-warm`: the light of a room;
+- `shc-light-cold`, `shc-light-home`, `shc-light-warm`: the light of a room (cold, halfway, warm);
 - `shc-accent-color`: the chosen buttons (the accent of the theme by default);
 - `shc-teal-color`, `shc-blue-color`, `shc-warning-color`, `shc-error-color`,
   `shc-ok-color`, `shc-outdoor-color`, `shc-sun-color`: nearby and guests, the
@@ -389,7 +398,7 @@ My theme:
 ## Motion
 
 Only what changes moves: a new temperature or target moves the arc, the ring
-and the number to their new value, and the light of a room to its new strength; a chart draws itself from the left when it
+and the number to their new value, and the light of a room to its new colour; a chart draws itself from the left when it
 opens; the flame flickers and a halo goes out of the ring of the arc while the
 room heats. With *reduce motion* set in the system, or while the card is not on the
 screen, nothing moves.

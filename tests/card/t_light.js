@@ -5,7 +5,7 @@ const light = (p) => p.evaluate(() => {
   const l = card.shadowRoot.querySelector(".light");
   return l && Object.fromEntries([...l.children].map((x) => [x.className, Number(x.style.opacity)]));
 });
-// Fixture: the levels go from away 16 to comfort 22, so the middle is 19.
+// Fixture: without away, the levels go from eco 18 to comfort 22, so the middle is 20.
 const room = (current, more = {}) => ({ rooms: [{ id: "r1", name: "Bedroom", current, ...more }] });
 
 test("light: off unless turned on", async (p) => {
@@ -16,7 +16,7 @@ test("light: off unless turned on", async (p) => {
 });
 
 test("light: cold at the coldest level, none halfway, warm at the warmest, no more past them", async (p) => {
-  for (const [t, cold, warm] of [[7, 1, 0], [16, 1, 0], [17.5, 0.5, 0], [19, 0, 0], [20.5, 0, 0.5], [22, 0, 1], [27, 0, 1]]) {
+  for (const [t, cold, warm] of [[7, 1, 0], [16, 1, 0], [17.5, 1, 0], [19, 0.5, 0], [20.5, 0, 0.25], [22, 0, 1], [27, 0, 1]]) {
     await mount(p, ON, room(t));
     eq(await light(p), { cold, warm }, `${t}°`);
   }
@@ -24,9 +24,9 @@ test("light: cold at the coldest level, none halfway, warm at the warmest, no mo
 
 test("light: by the levels of the room, the same in °F", async (p) => {
   await mount(p, ON, room(20, { attrs: { levels: { away: 17, comfort: 24 } } }));
-  eq(await light(p), { cold: 0.143, warm: 0 }, "20° is cool where comfort is 24°");
+  eq(await light(p), null, "away is not counted: comfort alone is no scale");
   await mount(p, ON, room(20, { attrs: { levels: { away: 15, comfort: 20 } } }));
-  eq(await light(p), { cold: 0, warm: 1 }, "and warm where it is 20°");
+  eq(await light(p), null, "the same");
   await mount(p, ON, { ...room(22), unit: "°F" });
   ok((await light(p)).warm > 0.98, "22 °C in °F");
 });
@@ -87,4 +87,74 @@ test("light: its colours from the theme", async (p) => {
   ok(before.includes("gradient"), before);
   await p.evaluate(() => card.style.setProperty("--shc-light-cold", "rgb(1, 2, 3)"));
   ok((await bg()) !== before, "changed by --shc-light-cold");
+});
+
+test("light: on the background of the room, also without the container query that isolates it", async (p) => {
+  await mount(p, ON, room(16));
+  const top = await p.evaluate(() => {
+    const sr = card.shadowRoot;
+    const s = document.createElement("style");
+    s.textContent = ".light, .light i { pointer-events: auto !important; } .block.room.open { container-type: normal !important; }";
+    sr.append(s);
+    const r = sr.querySelector(".block.room.open").getBoundingClientRect();
+    return sr.elementFromPoint(r.right - 6, r.top + 40)?.closest(".light") !== null;
+  });
+  ok(top, "the light is seen in the corner");
+});
+
+test("light: back after it was gone, it does not start from its old strength", async (p) => {
+  const set = (current, tick) => p.evaluate(([current, tick]) => {
+    card.hass = makeHass({ rooms: [{ id: "r1", name: "Bedroom", current }], tick });
+    return new Promise((done) => setTimeout(() => done([...card.shadowRoot.querySelectorAll(".light i")].reduce((n, x) => n + x.getAnimations().length, 0)), 60));
+  }, [current, tick]);
+  await mount(p, ON, room(16));
+  await set(null, 1);
+  eq(await light(p), null, "gone");
+  eq(await set(22, 2), 0, "back at once");
+});
+
+// The default levels of the integration (const.py), with a schedule on home, sleep and comfort.
+const REAL = { away: 12, eco: 17, sleep: 18, activity: 20, home: 21, comfort: 22 };
+const real = (current, used = ["home", "sleep", "eco", "away", "comfort"]) => room(current, { attrs: { levels: REAL, used_levels: used } });
+const mix = (p) => p.evaluate(() => {
+  const l = card.shadowRoot.querySelector(".light");
+  if (!l) return null;
+  const [cold, warm] = [...l.children].map((x) => Number(getComputedStyle(x).opacity));
+  return { cold, white: Number(getComputedStyle(l, "::before").opacity), warm };
+});
+
+test("light: white halfway, going to blue or to orange on each side, at the default levels", async (p) => {
+  for (const [t, cold, white, warm] of [
+    [12, 1, 0, 0], [17, 1, 0, 0], [18, 0.6, 0.4, 0], [19.5, 0, 1, 0], [20, 0, 0.8, 0.2], [21, 0, 0.4, 0.6], [22, 0, 0, 1], [25, 0, 0, 1],
+  ]) {
+    await mount(p, ON, real(t));
+    eq(await mix(p), { cold, white, warm }, `${t}°`);
+  }
+});
+
+test("light: away is not on the scale, whatever its temperature", async (p) => {
+  for (const away of [5, 12, 19, 30]) {
+    await mount(p, ON, room(20, { attrs: { levels: { ...REAL, away }, used_levels: ["home", "sleep", "eco", "away", "comfort"] } }));
+    eq(await mix(p), { cold: 0, white: 0.8, warm: 0.2 }, `away ${away}°`);
+  }
+});
+
+test("light: only the levels the room uses count; without them, every level but away", async (p) => {
+  await mount(p, ON, real(19, ["home", "sleep", "eco", "away"]));
+  eq(await mix(p), { cold: 0, white: 1, warm: 0 }, "home, sleep, eco: 17 to 21");
+  await mount(p, ON, real(21, ["home", "sleep", "eco", "away"]));
+  eq(await mix(p), { cold: 0, white: 0, warm: 1 }, "home is the warmest used");
+  await mount(p, ON, real(20, ["home", "away"]));
+  eq(await mix(p), null, "one level used");
+  await mount(p, ON, real(20, null));
+  eq(await mix(p), { cold: 0, white: 0.8, warm: 0.2 }, "no used_levels: 17 to 22");
+});
+
+test("light: the white from the theme (--shc-light-home)", async (p) => {
+  await mount(p, ON, real(19.5));
+  const bg = () => p.evaluate(() => getComputedStyle(card.shadowRoot.querySelector(".light"), "::before").backgroundImage);
+  const before = await bg();
+  ok(before.includes("gradient"), before);
+  await p.evaluate(() => card.style.setProperty("--shc-light-home", "rgb(1, 2, 3)"));
+  ok((await bg()) !== before, "changed by --shc-light-home");
 });

@@ -33,6 +33,9 @@ const WHOLE = { rooms: [{ id: "r1", name: "Living", climates: ["climate.living_l
 const OPTIMAL = { kind: "optimal_start", at: at(5 * H), preset: "comfort", minutes: 90, starts_at: at(3.5 * H), started_at: null,
   outdoor: 5, outdoor_source: "now", learned: true, sent_as: "temperature", temperature: 22 };
 
+// The light of a room at the default levels: from eco 17 to comfort 22, white at 19.5.
+const LIGHT = { levels: { away: 12, eco: 17, sleep: 18, activity: 20, home: 21, comfort: 22 }, used_levels: ["home", "sleep", "eco", "away", "comfort"] };
+
 // Actions, run in the page with the card under test.
 const click = (sel) => async (p) => {
   await p.evaluate((s) => { const el = card.shadowRoot.querySelector(s); if (!el) throw new Error("no " + s); el.click(); }, sel);
@@ -106,8 +109,9 @@ const SCENES = [
   ["rooms-no-house", { show_house: false }, { rooms: R1 }],
   ["rooms-no-target-buttons", { show_target_buttons: false }, { rooms: ROOMS }],
   // A room.
-  ["room-light-cold", { show_room_light: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 16 }] }],
-  ["room-light-warm", { show_room_light: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 22 }] }],
+  ["room-light-cold", { show_room_light: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 17, attrs: LIGHT }] }],
+  ["room-light-white", { show_room_light: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 19.5, attrs: LIGHT }] }],
+  ["room-light-warm", { show_room_light: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 22, attrs: LIGHT }] }],
   ["room-trend-up", {}, { rooms: [{ id: "r1", name: "Bedroom", trend: 1 }] }],
   ["room-trend-down", {}, { rooms: [{ id: "r1", name: "Bedroom", trend: -1, demand: false, heating: false }] }],
   ["room-near-target", { collapsed: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 20.8, target: 21 }, { id: "r2", name: "Office", current: 20.5, target: 21 }] }],

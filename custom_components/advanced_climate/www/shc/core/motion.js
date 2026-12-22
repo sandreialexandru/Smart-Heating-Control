@@ -38,18 +38,26 @@ export const MotionMixin = (Base) =>
         this._moveGauge(g, was, now);
       }
       this._lightWas ||= {};
+      const lights = new Set();
       for (const l of root.querySelectorAll(".light[data-light]")) {
+        lights.add(l.dataset.light);
         if (l.__drawn) continue;
         l.__drawn = true;
         const layers = [...l.children];
         const was = this._lightWas[l.dataset.light];
-        const now = layers.map((x) => x.style.opacity);
+        const now = [...layers.map((x) => x.style.opacity), l.style.getPropertyValue("--white")];
         this._lightWas[l.dataset.light] = now;
         if (!move || !was) continue;
+        const opts = { duration: LIGHT_MS, easing: EASE };
         layers.forEach((x, i) => {
-          if (was[i] !== now[i]) x.animate([{ opacity: was[i] }, { opacity: now[i] }], { duration: LIGHT_MS, easing: EASE });
+          if (was[i] !== now[i]) x.animate([{ opacity: was[i] }, { opacity: now[i] }], opts);
         });
+        // The white is the ::before of the light.
+        const k = layers.length;
+        if (was[k] !== now[k]) l.animate([{ opacity: was[k] }, { opacity: now[k] }], { ...opts, pseudoElement: "::before" });
       }
+      // A light gone (no temperature, the room folded): it does not start from its old strength when it is back.
+      for (const room of Object.keys(this._lightWas)) if (!lights.has(room)) delete this._lightWas[room];
       this._chartSeen ||= {};
       const charts = new Set();
       for (const ch of root.querySelectorAll(".hchart[data-chart]")) {

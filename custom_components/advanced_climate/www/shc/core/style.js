@@ -599,13 +599,15 @@ export const STYLE = `
   .block.room.open { container-type: inline-size; }
   /* The light of a room (light.js): behind its content, strong in the top right corner and
      fading out before the buttons. */
-  .block.room.open { position: relative; }
+  .block.room.open { position: relative; isolation: isolate; }
   .light { position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
-  .light i { position: absolute; inset: 0; background:
+  .light::before, .light i { position: absolute; inset: 0; background:
     radial-gradient(ellipse 48% 130px at 100% 0, color-mix(in srgb, var(--l2) 60%, transparent), color-mix(in srgb, var(--l) 34%, transparent) 32%,
       color-mix(in srgb, var(--l) 10%, transparent) 66%, transparent),
     radial-gradient(ellipse 85% 230px at 100% 0, color-mix(in srgb, var(--l) 28%, transparent), color-mix(in srgb, var(--l) 17%, transparent) 30%,
       color-mix(in srgb, var(--l) 7%, transparent) 60%, color-mix(in srgb, var(--l) 2%, transparent) 82%, transparent); }
+  /* Halfway: white, weaker than the two colours (no stain on a light theme). */
+  .light::before { content: ""; opacity: var(--white); filter: opacity(45%); --l: var(--shc-light-home, #fff1dc); --l2: var(--l); }
   .light .cold { --l: var(--shc-light-cold, #3c82e6); --l2: color-mix(in srgb, var(--l) 55%, #fff); }
   .light .warm { --l: var(--shc-light-warm, #ff7a1e); --l2: color-mix(in srgb, var(--l) 55%, #ffe070); }
   .hero { display: flex; gap: 16px; align-items: center; }

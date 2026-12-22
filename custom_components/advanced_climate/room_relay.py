@@ -202,6 +202,11 @@ class RoomRelay:
             else:
                 self._verify_attempts = 0
                 self.not_accepted = dict.fromkeys(mismatched, expected)
+                self.not_accepted_off = {
+                    eid
+                    for eid in mismatched
+                    if (st := self.hass.states.get(eid)) is not None and st.state == STATE_OFF
+                }
                 self._update_demand()
                 self.house.notify(
                     f"verify_{self.id}",

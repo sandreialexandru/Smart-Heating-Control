@@ -61,8 +61,14 @@ class HouseCalendar:
             return
         now = dt_util.now()
         boundary = timedelta(minutes=self.day_boundary_minutes)
-        # The start of the schedule day of now (an event that ended today counts).
-        day_start = datetime.combine((now - boundary).date(), time(0), tzinfo=now.tzinfo) + boundary
+        # From the start of the schedule day before now: before the first time of
+        # today's schedule, the last slot of yesterday's profile still applies.
+        day_start = (
+            datetime.combine(
+                (now - boundary).date() - timedelta(days=1), time(0), tzinfo=now.tzinfo
+            )
+            + boundary
+        )
         try:
             response = await call_service(
                 self.hass,
@@ -70,7 +76,7 @@ class HouseCalendar:
                 "get_events",
                 {
                     "start_date_time": day_start.isoformat(),
-                    "end_date_time": (day_start + timedelta(days=CALENDAR_DAYS)).isoformat(),
+                    "end_date_time": (day_start + timedelta(days=CALENDAR_DAYS + 1)).isoformat(),
                 },
                 target={"entity_id": calendar},
                 return_response=True,
@@ -121,7 +127,9 @@ class HouseCalendar:
             return
         today = dt_util.now().date()  # local calendar day
         again = force or self._workdays_read != today
-        for offset in range(CALENDAR_DAYS):
+        # Yesterday too: before the first time of today's schedule, the last slot
+        # of yesterday's profile still applies, and a holiday picks that profile.
+        for offset in range(-1, CALENDAR_DAYS):
             day = today + timedelta(days=offset)
             key = day.isoformat()
             if key in self.workday_cache and not again:
@@ -142,8 +150,9 @@ class HouseCalendar:
             if isinstance(result, dict) and "workday" in result:
                 self.workday_cache[key] = bool(result["workday"])
         self._workdays_read = today
-        # Drop old days.
-        for key in [k for k in self.workday_cache if k < today.isoformat()]:
+        # Drop old days (yesterday is kept).
+        yesterday = (today - timedelta(days=1)).isoformat()
+        for key in [k for k in self.workday_cache if k < yesterday]:
             del self.workday_cache[key]
 
     @property

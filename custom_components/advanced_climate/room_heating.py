@@ -366,6 +366,16 @@ class RoomHeating:
                 if expected is not None and valid(state) and self._matches(state, expected):  # type: ignore[arg-type]
                     del self.not_accepted[entity_id]  # it holds the target again
                     expected = None
+                elif (
+                    expected is not None
+                    and valid(state)
+                    and state.state == STATE_OFF  # type: ignore[union-attr]
+                    and entity_id not in self.not_accepted_off
+                ):
+                    # Turned off after it did not take the target (by hand): it is
+                    # off now, it asks for no heat (not the room's reading for it).
+                    del self.not_accepted[entity_id]
+                    expected = None
                 verdict = judge(
                     available=valid(state),
                     is_off=valid(state) and state.state == STATE_OFF,  # type: ignore[union-attr]

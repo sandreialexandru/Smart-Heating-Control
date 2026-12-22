@@ -232,7 +232,11 @@ class Notifier:
         for key, item in held:
             resolved = bool(item.pop("resolved", False))
             if key is not None and not resolved and key not in self.active:
-                continue  # it ended meanwhile
+                # It ended meanwhile, or is not known again yet after a restart:
+                # never sent, so not counted as sent (sent when it applies again).
+                if self.sent_at.get(key) is not None and key not in self.delivered:
+                    self.sent_at.pop(key, None)
+                continue
             category = alert_texts.category(item.get("code"))
             targets = self.targets(category)
             if targets:

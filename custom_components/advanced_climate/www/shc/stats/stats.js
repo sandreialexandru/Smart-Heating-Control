@@ -229,6 +229,19 @@ export const StatsMixin = (Base) =>
       return h > 0 ? this._duration(h * 60) : "0 min";
     }
 
+    /**
+     * The end of a period that starts at t: the start of the next one shown, else a day or a
+     * week later, or the same day of the next month (a month has 28 to 31 days).
+     */
+    _statsPeriodEnd(t, period, starts) {
+      const next = starts.filter((s) => s > t).sort((a, b) => a - b)[0];
+      if (next !== undefined) return next;
+      if (period !== "month") return t + PERIOD_MS[period];
+      const d = new Date(t);
+      d.setMonth(d.getMonth() + 1);
+      return d.getTime();
+    }
+
     /** The period chosen by a tap on its bar (its start), or null: the whole range. */
     _statsPicked(values) {
       const t = this._statsPick;
@@ -531,7 +544,7 @@ export const StatsMixin = (Base) =>
           ${this._statsPreheat(
             house,
             picked === null ? Date.now() - STATS_RANGE[period] * PERIOD_MS[period] : picked,
-            picked === null ? Date.now() + 1 : picked + PERIOD_MS[period]
+            picked === null ? Date.now() + 1 : this._statsPeriodEnd(picked, period, starts)
           )}`;
       });
       return `<section class="block ps-stats">${head}${parts.join("")}</section>`;

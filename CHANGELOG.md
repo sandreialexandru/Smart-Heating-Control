@@ -64,6 +64,32 @@ default**, each is turned on by itself, and together the light colours the pictu
 
 ### Fixed
 
+- 🚪 **An occupied room's level counts among the room's levels**: with *Raise
+  when occupied*, the chosen level was missing from the levels of the card and
+  from the scale of the room light when the schedule does not use it. So is the
+  level a block of a Schedule helper names (its `preset` data).
+- 🚪 **A presence sensor that drops out no longer keeps a room raised**: one that
+  kept going between off and unavailable, more often than *Back to the schedule
+  after no presence for*, kept the room on its occupied level with nobody in it.
+  The time now counts from the end of the last real presence.
+- 🧯 **A TRV turned off after it did not take the target no longer starts the
+  heat source**: it asked for heat by the room's reading as long as it was marked
+  as not taking the target. Turned off since, it asks for none.
+- 🏡 **The fixed *nearby* temperature changed in the room settings is used**: an
+  older value kept by the room always won. A new value from the settings now wins,
+  like the levels; one set from the card stays until the settings change.
+- 📅 **Yesterday is known after midnight**: before the first time of today's
+  schedule the last slot of yesterday's profile applies; a holiday of the Workday
+  integration or a calendar event of yesterday was forgotten at midnight, and that
+  slot came from the profile of an ordinary day.
+- 🔕 **An alert held by the quiet hours is not lost over a restart**: when Home
+  Assistant restarted shortly before the end of the quiet hours, the alert showed
+  in the card but never reached the phone. It is now sent when it applies again.
+- 🃏 **The heating time never shows "1 h 60 min"**: the minutes are rounded
+  before the hours ("2 h 00 min").
+- 📊 **A month of the statistics ends with the month**: a shorter month counted 31
+  days, so an optimal start of the 1st of the next month showed in it.
+
 - 🔧 **No "rooms stay cold" alert during the valve exercise**: the exercise sets
   a high target only to open the valve, and the room was counted as far below
   it while the others were warm. A room in the valve exercise is now left out

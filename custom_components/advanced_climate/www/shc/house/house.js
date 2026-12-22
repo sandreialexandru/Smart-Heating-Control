@@ -463,8 +463,10 @@ export const HouseMixin = (Base) =>
     _runtimeText(entityId) {
       const value = this._runtimeValue(entityId);
       if (value === null) return "–";
-      const h = Math.floor(value);
-      const m = Math.round((value - h) * 60);
+      // The minutes rounded first: 1.995 h is "2 h 00 min", not "1 h 60 min".
+      const total = Math.round(value * 60);
+      const h = Math.floor(total / 60);
+      const m = total % 60;
       return h ? `${h} h ${String(m).padStart(2, "0")} min` : `${m} min`;
     }
 

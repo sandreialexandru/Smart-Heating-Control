@@ -191,7 +191,7 @@ class RoomPresence:
         self._occupancy_wakeup = None
         sensors = as_list(self.config.get(CONF_OCCUPANCY_SENSORS))
         if not sensors:
-            self._raise_present_since = self._raise_last_seen = None
+            self._raise_present_since = self._raise_last_seen = self._raise_ended = None
             self._raised = False
             return False
         states = [self.hass.states.get(eid) for eid in sensors]
@@ -205,6 +205,7 @@ class RoomPresence:
         end = timedelta(minutes=max(float(self.config.get(CONF_OCCUPIED_END_MINUTES) or 0), 1.0))
         if present:
             self._raise_last_seen = now
+            self._raise_ended = None
             if self._raised:
                 return True
             self._raise_present_since = self._raise_present_since or now
@@ -217,13 +218,20 @@ class RoomPresence:
         self._raise_present_since = None
         if not self._raised:
             return False
-        # The presence ended when the last sensor turned off, not at the next look.
-        last = max(
-            [self._raise_last_seen or now, *(st.last_changed for st in states if st is not None)]
-        )
+        if self._raise_ended is None:
+            # The presence ended when the last sensor turned off, not at the next
+            # look. Kept from then: a sensor that keeps going between off and
+            # unavailable does not move the end again.
+            self._raise_ended = max(
+                [
+                    self._raise_last_seen or now,
+                    *(st.last_changed for st in states if st is not None),
+                ]
+            )
+        last = self._raise_ended
         if now - last >= end:
             self._raised = False
-            self._raise_last_seen = None
+            self._raise_last_seen = self._raise_ended = None
             return False
         self._occupancy_wakeup = last + end
         return True

@@ -239,9 +239,18 @@ class Room(
                 if preset in PRESETS and value is not None:
                     self.levels[preset] = float(value)
         self.levels_config: dict[str, float] | None = configured
-        self.nearby_temp: float = float(
-            stored.get("nearby_temp", self.config.get(CONF_NEARBY_TEMP) or 17.0)
-        )
+        nearby_config = self.config.get(CONF_NEARBY_TEMP)
+        self.nearby_temp: float = float(stored.get("nearby_temp", nearby_config or 17.0))
+        if (
+            "nearby_config" in stored
+            and nearby_config is not None
+            and nearby_config != stored["nearby_config"]
+        ):
+            # A new temperature chosen in the room settings wins over an older edit
+            # from the card, like the levels. State saved before 2.7.3 has no
+            # "nearby_config": what the card set is kept.
+            self.nearby_temp = float(nearby_config)
+        self.nearby_config: float | None = nearby_config
         self.override: dict[str, Any] | None = stored.get("override")
         if self.override is not None:
             self.override["until"] = from_iso(self.override.get("until"))
@@ -325,6 +334,7 @@ class Room(
         # raised. Not kept over a restart: the room waits for a presence again.
         self._raise_present_since: datetime | None = None
         self._raise_last_seen: datetime | None = None
+        self._raise_ended: datetime | None = None  # when the presence ended (None: not yet)
         self._raised = False
         # The house at the last evaluation for the occupancy: gone (far, nearby,
         # Away, Vacation), returning (on the way home, vacation preheating) or
@@ -353,6 +363,9 @@ class Room(
         # alert), with that target: their "heating" is not trusted for the demand
         # until they hold a target again (#104).
         self.not_accepted: dict[str, Target] = {}
+        # Of those, the ones that were off when marked: turned off later (by hand),
+        # one is off, not a thermostat that refuses the target.
+        self.not_accepted_off: set[str] = set()
         # What the room made of each thermostat at the last evaluation (device_trust).
         self.device_verdicts: dict[str, Verdict] = {}
         # Since when each thermostat says heating against its own reading (alert).
@@ -542,6 +555,7 @@ class Room(
             "levels": self.levels,
             "levels_config": self.levels_config,
             "nearby_temp": self.nearby_temp,
+            "nearby_config": self.nearby_config,
             "override": override,
             "child_lock": self.child_lock,
             "thermal": self.learner.as_dict(),
@@ -682,7 +696,7 @@ class Room(
     def used_levels(self) -> list[str]:
         """The levels this room can get: the ones of its schedule, plus away and eco.
 
-        Away and eco are set by the rules too (the Away mode, the vacation, people
+        With *Raise when occupied*, the level of an occupied room counts too. Away and eco are set by the rules too (the Away mode, the vacation, people
         nearby, an empty room, sensors that fail), so they are always counted. An
         event of the house calendar can name any level: then all of them count.
         """
@@ -692,8 +706,17 @@ class Room(
         cfg = self.config
         if cfg.get(CONF_SCHEDULE_SOURCE) == SCHEDULE_HELPER and cfg.get(CONF_SCHEDULE_HELPER):
             used |= {cfg[CONF_HELPER_ON_PRESET], cfg[CONF_HELPER_OFF_PRESET]}
+            # A block of the helper can name its own level (its "preset" data):
+            # the one it gives now counts too.
+            state = self.hass.states.get(cfg[CONF_SCHEDULE_HELPER])
+            if valid(state) and state.state == STATE_ON:  # type: ignore[union-attr]
+                named = state.attributes.get("preset")  # type: ignore[union-attr]
+                if named:
+                    used.add(self.aliases.get(str(named).lower(), cfg[CONF_HELPER_ON_PRESET]))
         else:
             used |= {slot.preset for slots in self.schedule.profiles.values() for slot in slots}
+        if cfg.get(CONF_OCCUPANCY_MODE) == OCCUPANCY_RAISE and cfg.get(CONF_OCCUPIED_LEVEL):
+            used.add(cfg[CONF_OCCUPIED_LEVEL])  # the level of an occupied room
         return [p for p in PRESETS if p in used]
 
     def level_temp(self, preset: str) -> float | None:

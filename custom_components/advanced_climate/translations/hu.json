@@ -465,7 +465,6 @@
           "show_people": "Személyek",
           "show_house_values": "A ház értékei",
           "show_room_light": "A szobák fénye",
-          "show_room_picture": "A szobák képei",
           "shown_buttons": "Megjelenített gombok"
         },
         "data_description": {
@@ -473,7 +472,6 @@
           "show_people": "A személyek képei a jelenlét mellett.",
           "show_house_values": "Kültéri hőmérséklet, szezon, hőigény és fűtési idő.",
           "show_room_light": "Fény a megnyitott szoba sarkában, a hőmérséklete szerint: kék a leghidegebb használt szintnél, fehér félúton, narancs a legmelegebbnél.",
-          "show_room_picture": "A szoba Home Assistant-területének képe (Beállítások > Területek) a megnyitott szoba sarkában, a fényével színezve. Csak azoknál a szobáknál, amelyek területének van képe.",
           "shown_buttons": "A bekapcsolt gomb (szünet, vendégek, beállított szabadság) akkor is látszik, ha nincs bejelölve, hogy látható és leállítható legyen."
         }
       }

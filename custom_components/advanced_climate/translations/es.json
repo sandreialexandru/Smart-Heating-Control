@@ -465,7 +465,6 @@
           "show_people": "Personas",
           "show_house_values": "Valores de la casa",
           "show_room_light": "Luz de las habitaciones",
-          "show_room_picture": "Imágenes de las habitaciones",
           "shown_buttons": "Botones mostrados"
         },
         "data_description": {
@@ -473,7 +472,6 @@
           "show_people": "Las fotos de las personas junto a la presencia.",
           "show_house_values": "Exterior, temporada, demanda de calor y tiempo de calefacción.",
           "show_room_light": "Una luz en la esquina de una habitación abierta, según su temperatura: azul en el nivel usado más frío, blanca a mitad de camino, naranja en el más cálido.",
-          "show_room_picture": "La imagen del área de Home Assistant de la habitación (Ajustes > Áreas) en la esquina de una habitación abierta, teñida por su luz. Solo en habitaciones con un área que tenga imagen.",
           "shown_buttons": "Un botón activado (pausa, invitados, unas vacaciones fijadas) se muestra aunque esté desmarcado, para que se vea y se pueda apagar."
         }
       }

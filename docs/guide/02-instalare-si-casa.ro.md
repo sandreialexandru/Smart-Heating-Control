@@ -355,7 +355,6 @@ salvează fără reîncărcarea integrării.
 | Persoanele | pornit | Pozele persoanelor de lângă prezență. |
 | Valorile casei | pornit | Afară, sezon, cerere de căldură și timp de încălzire. |
 | Lumina camerelor | pornit | O lumină în colțul unei camere deschise, după temperatura ei: albastră la cel mai rece nivel folosit, albă la jumătate, portocalie la cel mai cald ([Lumina camerei](10-card.ro.md#lumina-camerei)). |
-| Pozele camerelor | pornit | Poza spațiului din Home Assistant al camerei (*Setări → Spații, etichete și zone*), în colțul unei camere deschise, colorată de lumina ei. Doar la camerele cu o zonă aleasă, al cărei spațiu are poză. ([Poza camerei](10-card.ro.md#poza-camerei)). |
 | Butoanele afișate | toate | Pauză, Oaspeți, Vacanță, Reevaluează, Automat. Un buton pornit (pauza, modul oaspeți, o vacanță setată) se afișează chiar dacă e debifat, ca să se vadă și să poată fi oprit. |
 
 Cardul își păstrează opțiunea proprie *Casa*, pentru tot blocul.

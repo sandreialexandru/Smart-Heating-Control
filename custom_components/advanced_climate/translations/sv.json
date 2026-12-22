@@ -465,7 +465,6 @@
           "show_people": "Personer",
           "show_house_values": "Husets värden",
           "show_room_light": "Rummens ljus",
-          "show_room_picture": "Rummens bilder",
           "shown_buttons": "Knappar som visas"
         },
         "data_description": {
@@ -473,7 +472,6 @@
           "show_people": "Bilderna på personerna bredvid närvaron.",
           "show_house_values": "Ute, säsong, värmebehov och uppvärmningstid.",
           "show_room_light": "Ett ljus i hörnet av ett öppet rum, efter temperaturen: blått vid den kallaste nivån som används, vitt halvvägs, orange vid den varmaste.",
-          "show_room_picture": "Bilden av rummets område i Home Assistant (Inställningar > Områden) i hörnet av ett öppet rum, färgad av dess ljus. Bara för rum med ett område som har en bild.",
           "shown_buttons": "En knapp som är på (paus, gästläge, en inställd semester) visas även utan markering, så att den syns och kan stängas av."
         }
       }

@@ -366,23 +366,6 @@ same in every card and in the panel, and *Light of the rooms* turns it off, in t
 options of the house ([Display in the panel and the
 card](02-install-and-house.md#display-in-the-panel-and-the-card)).
 
-## The picture of a room
-
-An open room can also show its picture in the same corner, coloured by its light:
-warmer in a warm room, colder in a cold one, close to its own colours halfway. The
-picture is the one of the area in Home Assistant; nothing is uploaded in the
-integration.
-
-1. In Home Assistant: *Settings → Areas, labels & zones*, the area, edit, and add a
-   picture. One with the room seen as a whole works best: it is shown small, fading
-   out to the left and down.
-2. In the settings of the room, choose that area at *Area* ([Rooms](03-rooms.md)).
-
-A room without an area, or with an area without a picture, has only the light.
-*Pictures of the rooms* turns the pictures off, in the options of the house, separately
-from the light ([Display in the panel and the
-card](02-install-and-house.md#display-in-the-panel-and-the-card)).
-
 ## Colours
 
 The card and the [panel](13-panel.md) follow the Home Assistant theme: text,

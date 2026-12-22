@@ -435,10 +435,6 @@ multe deodată) și un buton *Blocare* pentru blocarea modificărilor în camer�
   niveluri diferite nu apare lumina. Se oprește din *Lumina camerelor*, în
   opțiunile casei, *Afișare în panou și în card*
   ([Lumina camerei](guide/10-card.ro.md#lumina-camerei)).
-- **Poza camerei**: sub lumină, poza (`picture`) spațiului din Home Assistant al
-  camerei (`area`), colorată de lumină (`shc-light-cold`, `shc-light-warm`). Fără
-  zonă aleasă sau fără poză nu apare. Se oprește din *Pozele camerelor*, în opțiunile
-  casei ([Poza camerei](guide/10-card.ro.md#poza-camerei)).
 - **Nu încălzește**: sub țintă, camera spune de ce nu încălzește (în toleranța
   termostatului sau în histerezis, timp minim pornit / oprit, așteaptă alte
   camere, cameră secundară, circuitul oprit, sursa de căldură oprită sau necunoscută,

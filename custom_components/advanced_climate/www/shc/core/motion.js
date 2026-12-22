@@ -24,7 +24,6 @@ export const MotionMixin = (Base) =>
      */
     _afterDraw() {
       const root = this.shadowRoot;
-      this._drawPictures();
       if (!root || typeof Element === "undefined" || !Element.prototype.animate) return;
       const move = this._mayMove();
       this._gaugeWas ||= {};
@@ -59,24 +58,6 @@ export const MotionMixin = (Base) =>
       }
       // A light gone (no temperature, the room folded): it does not start from its old strength when it is back.
       for (const room of Object.keys(this._lightWas)) if (!lights.has(room)) delete this._lightWas[room];
-      // The colour of the light on the picture of a room, while it stays on the same side (cold or warm).
-      this._tintWas ||= {};
-      const tints = new Set();
-      for (const box of root.querySelectorAll(".rpic[data-rpic]")) {
-        const room = box.dataset.rpic;
-        tints.add(room);
-        if (box.__moved) continue;
-        box.__moved = true;
-        const layers = [...box.querySelectorAll("i")];
-        const was = this._tintWas[room];
-        const now = [box.classList.contains("cold"), ...layers.map((x) => x.style.opacity)];
-        this._tintWas[room] = now;
-        if (!move || !was || was[0] !== now[0]) continue;
-        layers.forEach((x, i) => {
-          if (was[i + 1] !== now[i + 1]) x.animate([{ opacity: was[i + 1] }, { opacity: now[i + 1] }], { duration: LIGHT_MS, easing: EASE });
-        });
-      }
-      for (const room of Object.keys(this._tintWas)) if (!tints.has(room)) delete this._tintWas[room];
       this._chartSeen ||= {};
       const charts = new Set();
       for (const ch of root.querySelectorAll(".hchart[data-chart]")) {

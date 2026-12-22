@@ -34,7 +34,6 @@ const OPTIMAL = { kind: "optimal_start", at: at(5 * H), preset: "comfort", minut
   outdoor: 5, outdoor_source: "now", learned: true, sent_as: "temperature", temperature: 22 };
 
 // The light of a room at the default levels: from eco 17 to comfort 22, white at 19.5.
-const AREAS = { bed: { area_id: "bed", name: "Bedroom", picture: "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="600" height="400" fill="#b9c7b4"/><rect x="330" y="60" width="180" height="180" fill="#fff"/><rect y="300" width="600" height="100" fill="#8a6648"/></svg>') } };
 const LIGHT = { levels: { away: 12, eco: 17, sleep: 18, activity: 20, home: 21, comfort: 22 }, used_levels: ["home", "sleep", "eco", "away", "comfort"] };
 
 // Actions, run in the page with the card under test.
@@ -110,8 +109,6 @@ const SCENES = [
   ["rooms-no-house", { show_house: false }, { rooms: R1 }],
   ["rooms-no-target-buttons", { show_target_buttons: false }, { rooms: ROOMS }],
   // A room.
-  ["room-picture-cold", {}, { areas: AREAS, rooms: [{ id: "r1", name: "Bedroom", current: 17, area: "bed", window: true, attrs: LIGHT }] }],
-  ["room-picture-warm", {}, { areas: AREAS, rooms: [{ id: "r1", name: "Bedroom", current: 22, area: "bed", attrs: LIGHT }] }],
   ["room-light-off", {}, { display: { modes: ["away", "vacation", "off", "summer"], people: true, values: true, buttons: ["pause", "guests", "vacation", "reevaluate", "automatic"], room_light: false }, rooms: R1 }],
   ["room-light-cold", {}, { rooms: [{ id: "r1", name: "Bedroom", current: 17, attrs: LIGHT }] }],
   ["room-light-white", {}, { rooms: [{ id: "r1", name: "Bedroom", current: 19.5, attrs: LIGHT }] }],

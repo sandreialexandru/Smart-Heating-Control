@@ -601,21 +601,6 @@ export const STYLE = `
      fading out before the buttons. */
   .block.room.open { position: relative; isolation: isolate; }
   .light { position: absolute; z-index: -1; inset: 0; overflow: hidden; border-radius: inherit; pointer-events: none; }
-  /* The picture of its area under the light, fading out to the left and down; the light colours it. */
-  .rpic { position: absolute; z-index: -1; top: 0; right: 0; width: min(62%, 340px); height: 165px; overflow: hidden; isolation: isolate;
-    pointer-events: none; visibility: hidden; border-top-right-radius: inherit;
-    -webkit-mask-image: radial-gradient(ellipse 100% 100% at 100% 0, #000 34%, rgb(0 0 0 / 0.6) 56%, rgb(0 0 0 / 0.14) 80%, transparent);
-    mask-image: radial-gradient(ellipse 100% 100% at 100% 0, #000 34%, rgb(0 0 0 / 0.6) 56%, rgb(0 0 0 / 0.14) 80%, transparent); }
-  .rpic.on { visibility: visible; }
-  .rpic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; filter: saturate(0.8) brightness(0.92); }
-  .rpic i { position: absolute; inset: 0; }
-  .rpic.cold { --l: var(--shc-light-cold, #3c82e6); }
-  .rpic.warm { --l: var(--shc-light-warm, #ff7a1e); }
-  .rpic .tint { background: var(--l); mix-blend-mode: color; }
-  .rpic .glow { background: radial-gradient(ellipse 95% 120% at 100% 0, var(--l), transparent); mix-blend-mode: hard-light; }
-  /* What sits on the picture keeps a background of its own. */
-  .rpic.on ~ .room-head .pill.rule { background: color-mix(in srgb, var(--ac-opaque, var(--card-background-color)) 82%, transparent); }
-  .rpic.on ~ .room-head .pill.warn { background: color-mix(in srgb, var(--warning-color, #f0ad4e) 18%, var(--ac-opaque, var(--card-background-color))); }
   /* No wider than 440 px, so that on a wide card it stays in the corner. */
   .light::before, .light i { position: absolute; inset: 0 0 0 auto; width: min(100%, 440px); background:
     radial-gradient(ellipse 40% 105px at 100% 0, color-mix(in srgb, var(--l2) 42%, transparent), color-mix(in srgb, var(--l) 24%, transparent) 32%,

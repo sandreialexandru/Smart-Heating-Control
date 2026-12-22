@@ -465,7 +465,6 @@
           "show_people": "Personen",
           "show_house_values": "Waarden van het huis",
           "show_room_light": "Licht van de kamers",
-          "show_room_picture": "Afbeeldingen van de kamers",
           "shown_buttons": "Getoonde knoppen"
         },
         "data_description": {
@@ -473,7 +472,6 @@
           "show_people": "De foto's van de personen naast de aanwezigheid.",
           "show_house_values": "Buiten, seizoen, warmtevraag en verwarmingstijd.",
           "show_room_light": "Een licht in de hoek van een geopende kamer, naar de temperatuur: blauw bij het koudste gebruikte niveau, wit halverwege, oranje bij het warmste.",
-          "show_room_picture": "De afbeelding van de Home Assistant-ruimte van de kamer (Instellingen > Ruimtes) in de hoek van een geopende kamer, gekleurd door het licht. Alleen voor kamers met een ruimte die een afbeelding heeft.",
           "shown_buttons": "Een knop die aan staat (pauze, gasten, een ingestelde vakantie) wordt ook zonder vinkje getoond, zodat hij te zien is en uitgezet kan worden."
         }
       }

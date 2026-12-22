@@ -465,7 +465,6 @@
           "show_people": "Persone",
           "show_house_values": "Valori della casa",
           "show_room_light": "Luce delle stanze",
-          "show_room_picture": "Immagini delle stanze",
           "shown_buttons": "Pulsanti mostrati"
         },
         "data_description": {
@@ -473,7 +472,6 @@
           "show_people": "Le foto delle persone accanto alla presenza.",
           "show_house_values": "Esterno, stagione, richiesta di calore e tempo di riscaldamento.",
           "show_room_light": "Una luce nell'angolo di una stanza aperta, in base alla temperatura: blu al livello usato più freddo, bianca a metà, arancione al più caldo.",
-          "show_room_picture": "L'immagine dell'area di Home Assistant della stanza (Impostazioni > Aree) nell'angolo di una stanza aperta, colorata dalla sua luce. Solo per le stanze con un'area che ha un'immagine.",
           "shown_buttons": "Un pulsante attivo (pausa, ospiti, una vacanza impostata) è mostrato anche se non spuntato, così si vede e si può spegnere."
         }
       }

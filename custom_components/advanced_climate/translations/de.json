@@ -465,7 +465,6 @@
           "show_people": "Personen",
           "show_house_values": "Werte des Hauses",
           "show_room_light": "Licht der Räume",
-          "show_room_picture": "Bilder der Räume",
           "shown_buttons": "Angezeigte Schaltflächen"
         },
         "data_description": {
@@ -473,7 +472,6 @@
           "show_people": "Die Bilder der Personen neben der Anwesenheit.",
           "show_house_values": "Außen, Saison, Wärmeanforderung und Heizzeit.",
           "show_room_light": "Ein Licht in der Ecke eines geöffneten Raums, je nach Temperatur: blau bei der kältesten verwendeten Stufe, weiß in der Mitte, orange bei der wärmsten.",
-          "show_room_picture": "Das Bild des Home-Assistant-Bereichs des Raums (Einstellungen > Bereiche) in der Ecke eines geöffneten Raums, von seinem Licht gefärbt. Nur für Räume mit einem Bereich, der ein Bild hat.",
           "shown_buttons": "Eine eingeschaltete Schaltfläche (Pause, Gäste, ein gesetzter Urlaub) wird auch abgewählt angezeigt, damit sie sichtbar ist und ausgeschaltet werden kann."
         }
       }

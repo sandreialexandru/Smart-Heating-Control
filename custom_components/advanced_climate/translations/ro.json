@@ -465,7 +465,6 @@
           "show_people": "Persoanele",
           "show_house_values": "Valorile casei",
           "show_room_light": "Lumina camerelor",
-          "show_room_picture": "Pozele camerelor",
           "shown_buttons": "Butoanele afișate"
         },
         "data_description": {
@@ -473,7 +472,6 @@
           "show_people": "Pozele persoanelor de lângă prezență.",
           "show_house_values": "Afară, sezon, cerere de căldură și timp de încălzire.",
           "show_room_light": "O lumină în colțul unei camere deschise, după temperatura ei: albastră la cel mai rece nivel folosit, albă la jumătate, portocalie la cel mai cald.",
-          "show_room_picture": "Poza spațiului din Home Assistant al camerei (Setări > Spații), în colțul unei camere deschise, colorată de lumina ei. Doar la camerele cu o zonă aleasă, al cărei spațiu are poză.",
           "shown_buttons": "Un buton pornit (pauză, oaspeți, o vacanță setată) se afișează chiar dacă e debifat, ca să se vadă și să poată fi oprit."
         }
       }

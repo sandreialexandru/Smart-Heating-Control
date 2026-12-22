@@ -362,22 +362,6 @@ niveluri diferite, la camerele pliate sau la casă. E aceeași în toate
 cardurile și în panou și se oprește din *Lumina camerelor*, în opțiunile casei
 ([Afișare în panou și în card](02-instalare-si-casa.ro.md#afișare-în-panou-și-în-card)).
 
-## Poza camerei
-
-O cameră deschisă poate arăta în același colț și poza ei, colorată de lumină: mai
-caldă într-o cameră caldă, mai rece într-una rece, aproape de culorile ei la
-jumătate. Poza e cea a spațiului din Home Assistant; în integrare nu se încarcă
-nimic.
-
-1. În Home Assistant: *Setări → Spații, etichete și zone*, se deschide spațiul, se
-   apasă pe editare și se adaugă o poză. Merge cel mai bine una în care camera se
-   vede în întregime: apare mică și se stinge spre stânga și în jos.
-2. În setările camerei se alege acel spațiu la *Zonă* ([Camere](03-camere.ro.md)).
-
-O cameră fără zonă aleasă sau al cărei spațiu nu are poză are doar lumina. Pozele se
-opresc din *Pozele camerelor*, în opțiunile casei, separat de lumină ([Afișare în
-panou și în card](02-instalare-si-casa.ro.md#afișare-în-panou-și-în-card)).
-
 ## Culorile
 
 Cardul și [panoul](13-panou.ro.md) urmează tema Home Assistant: textul,

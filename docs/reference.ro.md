@@ -427,6 +427,14 @@ temporar; o modificare manuală cu sfârșit arată cât mai are), *Program* (fi
 oprit; zilele se aleg în editor), *Grafic*, *Niveluri* (temperaturile nivelurilor) și *Detalii*, fiecare separat (mai
 multe deodată) și un buton *Blocare* pentru blocarea modificărilor în cameră.
 
+- **Lumina camerei**: o cameră deschisă, în card și în panou, are o lumină în
+  colțul dreapta sus, după `current_temperature`: albastră (`shc-light-cold`) la
+  cel mai rece dintre `used_levels` sau sub el, albă (`shc-light-home`) la
+  jumătate, portocalie (`shc-light-warm`) la cel mai cald sau peste el,
+  amestecată între ele; *away* nu se ia în calcul. Fără temperatură sau fără două
+  niveluri diferite nu apare lumina. Se oprește din *Lumina camerelor*, în
+  opțiunile casei, *Afișare în panou și în card*
+  ([Lumina camerei](guide/10-card.ro.md#lumina-camerei)).
 - **Nu încălzește**: sub țintă, camera spune de ce nu încălzește (în toleranța
   termostatului sau în histerezis, timp minim pornit / oprit, așteaptă alte
   camere, cameră secundară, circuitul oprit, sursa de căldură oprită sau necunoscută,

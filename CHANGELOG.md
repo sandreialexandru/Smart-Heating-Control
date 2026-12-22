@@ -9,13 +9,12 @@ GitHub releases.
 
 ### New
 
-- 💡 **A light in the corner of a room**: an open room can show how warm it is at
+- 💡 **A light in the corner of a room**: an open room shows how warm it is at
   a glance, with a light from its top right corner: blue at the coldest level it
   uses, a soft white halfway, orange at the warmest one, mixed little by little in
   between (*away* is not counted). It follows the temperature of the room, not
-  the target. Turned on in the options of the house, *Display in the panel and
-  the card* → *Light of the rooms* (off by default), for every card and the
-  panel; its colours can be changed by a theme (`shc-light-cold`, `shc-light-home`, `shc-light-warm`).
+  the target. In every card and in the panel; turned off in the options of the
+  house, *Display in the panel and the card* → *Light of the rooms*; its colours can be changed by a theme (`shc-light-cold`, `shc-light-home`, `shc-light-warm`).
 - 🔥 **Heat demand gap** (#118): a house sensor with how far below its target
   the coldest room is among those that start the heat source now, and that
   room; 0 when the heat source would stay off, unavailable while paused. Read

@@ -343,8 +343,7 @@ tapped.
 
 ## The light of a room
 
-With *Light of the rooms* turned on in the options of the house ([Display in the panel
-and the card](02-install-and-house.md#display-in-the-panel-and-the-card)) an open room has a light in its top right corner,
+An open room has a light in its top right corner,
 which says at a glance how warm it is **for that room**:
 
 - blue at the coldest level the room uses, or below;
@@ -362,8 +361,10 @@ white, at 20° 20% orange and 80% white, at 21° 60% orange and 40% white.
 The ends are the levels of the room, so 20° can be warm in a bedroom and cool in a
 bathroom. The light follows the temperature of the room, not the target: it
 changes as the room warms or cools. It is not shown without a temperature or
-without two different levels, on folded rooms or on the house. It is off by default,
-and it is the same in every card and in the panel.
+without two different levels, on folded rooms or on the house. It is the
+same in every card and in the panel, and *Light of the rooms* turns it off, in the
+options of the house ([Display in the panel and the
+card](02-install-and-house.md#display-in-the-panel-and-the-card)).
 
 ## Colours
 

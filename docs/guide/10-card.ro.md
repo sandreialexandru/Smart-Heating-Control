@@ -340,8 +340,7 @@ detaliile entității.
 
 ## Lumina camerei
 
-Cu *Lumina camerelor* pornită în opțiunile casei ([Afișare în panou și în
-card](02-instalare-si-casa.ro.md#afișare-în-panou-și-în-card)), o cameră deschisă are o lumină în colțul dreapta sus,
+O cameră deschisă are o lumină în colțul dreapta sus,
 care arată dintr-o privire cât de cald e **pentru camera respectivă**:
 
 - albastră la cel mai rece nivel folosit de cameră sau sub el;
@@ -359,8 +358,9 @@ albă, la 20° e 20% portocalie și 80% albă, iar la 21° e 60% portocalie și 
 Capetele sunt nivelurile camerei, deci 20° poate fi cald într-un dormitor și răcoare
 într-o baie. Lumina urmează temperatura camerei, nu ținta: se schimbă pe măsură ce
 camera se încălzește sau se răcește. Nu apare fără temperatură sau fără două
-niveluri diferite, la camerele pliate sau la casă. Implicit e oprită și e aceeași în
-toate cardurile și în panou.
+niveluri diferite, la camerele pliate sau la casă. E aceeași în toate
+cardurile și în panou și se oprește din *Lumina camerelor*, în opțiunile casei
+([Afișare în panou și în card](02-instalare-si-casa.ro.md#afișare-în-panou-și-în-card)).
 
 ## Culorile
 

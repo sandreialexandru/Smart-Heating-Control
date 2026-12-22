@@ -23,12 +23,12 @@ export const LightMixin = (Base) =>
     }
 
     /**
-     * The light behind an open room (options of the house, Display): white halfway (the
+     * The light behind an open room (unless turned off in the options of the house, Display): white halfway (the
      * ``::before`` of the light), going to blue or to orange towards the ends.
      */
     _lightHtml(a) {
-      const on = this._state(a.house_entities?.presence)?.attributes?.display?.room_light === true;
-      const w = on ? this._warmth(a) : null;
+      const off = this._state(a.house_entities?.presence)?.attributes?.display?.room_light === false;
+      const w = off ? null : this._warmth(a);
       if (w === null) return "";
       const k = (x) => Math.max(0, x).toFixed(3);
       return `<div class="light" data-light="${esc(a.room_id)}" style="--white:${k(1 - Math.abs(w))}" aria-hidden="true"><i class="cold" style="opacity:${k(

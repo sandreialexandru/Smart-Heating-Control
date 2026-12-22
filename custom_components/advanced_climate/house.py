@@ -430,8 +430,8 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
             "people": bool(opts[CONF_SHOW_PEOPLE]),
             "values": bool(opts[CONF_SHOW_HOUSE_VALUES]),
             "buttons": [b for b in HOUSE_BUTTONS if b in opts[CONF_SHOWN_BUTTONS]],
-            # Only while it is on: without the key the rooms have no light.
-            **({"room_light": True} if opts[CONF_SHOW_ROOM_LIGHT] else {}),
+            # Only while it is off: without the key the rooms have their light.
+            **({} if opts[CONF_SHOW_ROOM_LIGHT] else {"room_light": False}),
         }
 
     def async_request_evaluate(self, delay: float = 1.0) -> None:

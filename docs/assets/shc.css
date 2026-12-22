@@ -5,6 +5,8 @@
   --heat: #ff6a2b; --heat-deep: #d9480f;
   --comfort: #e64980; --home: #f2a900; --eco: #2fb3a1; --sleep: #7c8cf0; --away: #9aa5b1;
   --kofi: #ff5e5b;
+  /* The blue of Home Assistant: the button that adds SHC to it. */
+  --ha: #18bcf2;
   --radius: 18px; --max: 1180px;
 }
 * { box-sizing: border-box; }
@@ -25,8 +27,8 @@ h1, h2, h3 { font-family: "Space Grotesk", Inter, sans-serif; line-height: 1.1; 
 /* buttons */
 .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1px solid var(--line); background: var(--card); color: var(--ink); transition: transform .15s ease, border-color .15s ease; }
 .btn:hover { transform: translateY(-1px); border-color: var(--muted); }
-.btn.primary { background: var(--heat); border-color: var(--heat); color: #1b0d06; }
-.btn.primary:hover { background: #ff7d45; }
+.btn.primary { background: var(--ha); border-color: var(--ha); color: #04202b; }
+.btn.primary:hover { background: #4fcdf5; border-color: #4fcdf5; }
 .btn.kofi { background: var(--kofi); border-color: var(--kofi); color: #fff; }
 .btn.small { min-height: 40px; padding: 0 16px; font-size: 14px; }
 footer { padding: 44px 0 56px; color: var(--dim); font-size: 14px; }

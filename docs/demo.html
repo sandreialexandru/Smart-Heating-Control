@@ -124,8 +124,16 @@ const answer = (domain, service, data = {}) => {
     }
   }
 };
+// The made-up people of the house, as in the pictures of the site.
+house.extra = [
+  ["person.mark", "home", { friendly_name: "Mark" }],
+  ["person.anna", "nearby", { friendly_name: "Anna" }],
+  ["person.leo", "home", { friendly_name: "Leo" }],
+];
 const hassFor = () => {
   const hass = makeHass(house);
+  const presence = Object.values(hass.states).find((s) => s.attributes.advanced_climate_house);
+  if (presence) presence.attributes.persons = { "person.mark": "home", "person.anna": "nearby", "person.leo": "home" };
   window.demoHass = hass;
   hass.callService = async (domain, service, data) => {
     answer(domain, service, data);

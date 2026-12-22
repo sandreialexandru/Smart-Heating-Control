@@ -7,20 +7,26 @@ GitHub releases.
 
 ## Unreleased
 
+### Highlight: rooms with a picture and a light
+
+An open room can now show a picture of the room and a light by its temperature,
+in its top right corner, in the card and in the panel. Both are **off by
+default**, each is turned on by itself, and together the light colours the picture.
+
+- 🖼️ **A picture of the room**: turned on for each room, in its settings, at
+  *Picture*. One of the 11 that come with the integration (bedroom, living room,
+  dining room, kitchen, bathroom, children's room, office, hallway, laundry,
+  garage, another room) or your own, *From the media* of Home Assistant (at most
+  1 MB).
+- 💡 **A light by the temperature of the room**: turned on for the whole house, in
+  its options, *Display in the panel and the card* → *Light of the rooms*. Blue at
+  the coldest level the room uses, a soft white halfway, orange at the warmest one,
+  mixed little by little in between (*away* is not counted), so it shows at a
+  glance how warm the room is. It follows the temperature, not the target. A theme
+  can change its colours (`shc-light-cold`, `shc-light-home`, `shc-light-warm`).
+
 ### New
 
-- 💡 **A light in the corner of a room**: an open room can show how warm it is at
-  a glance, with a light from its top right corner: blue at the coldest level it
-  uses, a soft white halfway, orange at the warmest one, mixed little by little in
-  between (*away* is not counted). It follows the temperature of the room, not
-  the target. Off by default: turned on in the options of the house, *Display in
-  the panel and the card* → *Light of the rooms*, for every card and the panel; its colours can be changed by a theme (`shc-light-cold`, `shc-light-home`, `shc-light-warm`).
-- 🖼️ **A picture of the room**: in the same corner, an open room can show a
-  picture, coloured by the light when that is on. Chosen in the settings of the
-  room, at *Picture* (none by default): one of the 11 that come with the
-  integration (bedroom, living room, dining room, kitchen, bathroom, children's
-  room, office, hallway, laundry, garage, another room) or your own, *From the
-  media* of Home Assistant (at most 1 MB).
 - 🔥 **Heat demand gap** (#118): a house sensor with how far below its target
   the coldest room is among those that start the heat source now, and that
   room; 0 when the heat source would stay off, unavailable while paused. Read

@@ -43,13 +43,14 @@ class RoomSchedule:
         """Whether a day is a workday, and a profile forced by the calendar.
 
         An event titled with a profile name selects it for the whole schedule
-        day it covers part of (read from the start of today for the next days,
-        every hour and when the calendar changes). Today the active event also
-        counts, in case the events cannot be read.
+        day it covers part of (read from the start of yesterday for the next days,
+        every hour and when the calendar changes: before the first time of today's
+        schedule, the last slot of yesterday's profile applies). Today the active
+        event also counts, in case the events cannot be read.
         """
         forced = None
         today = self.schedule.schedule_day(dt_util.now())  # local
-        if day >= today:
+        if day >= today - timedelta(days=1):
             forced = self.house.calendar_profile(day, self.schedule.profiles)
         if forced is None and day == today and self.house.calendar_message:
             message = self.house.calendar_message.lower()

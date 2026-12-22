@@ -44,8 +44,12 @@ async def test_a_holiday_yesterday_still_gives_its_night_after_midnight(
     )
     house = entry.runtime_data
     assert house.is_workday(MONDAY) is False
-    # To Tuesday 03:00, before the first time of Tuesday's schedule.
-    for _ in range(15):
+    # To Tuesday 03:00, before the first time of Tuesday's schedule (the room
+    # sensor keeps reporting, so it is not taken as failed).
+    for hour in range(15):
+        hass.states.async_set(
+            "sensor.room_temp", "18.1" if hour % 2 else "18.0", {"unit_of_measurement": "°C"}
+        )
         await _tick(hass, freezer, 3600)
     hass.states.async_set("binary_sensor.workday", "on")
     await _tick(hass, freezer, 60)

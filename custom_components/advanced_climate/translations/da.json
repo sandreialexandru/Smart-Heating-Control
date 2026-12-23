@@ -861,7 +861,7 @@
             "second_help": "Brug det som hjælp"
           },
           "data_description": {
-            "second_instead": "Så længe en betingelse er opfyldt (soloverskud, billig strøm, udetemperaturen eller en egen entitet), varmer apparatet rummet i stedet for dets egen varme, som træder tilbage; rummet beder så ikke husets varmekilde om noget. Ellers er apparatet slukket. Ikke for radiatorer uden ventil: de varmer altid, når kedlen kører.",
+            "second_instead": "Så længe en betingelse er opfyldt (soloverskud, billig strøm, udetemperaturen eller en egen entitet), varmer apparatet rummet i stedet for dets egen varme, som træder tilbage; rummet beder så ikke husets varmekilde om noget. Ellers er apparatet slukket. Ikke for radiatorer uden ventil: de varmer altid, når kedlen kører. I zonen Hele boligen stopper varmekilden for hele boligen, så længe betingelsen er opfyldt.",
             "second_help": "Så længe rummet er langt under sit mål, varmer apparatet sammen med rummets egen varme og stopper tæt på målet. Nyttigt ved langsom varme som gulvvarme."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Hjælp kun, så længe en betingelse er opfyldt"
           },
           "data_description": {
-            "second_command": "Temperatur: det får rummets temperatur og holder den med sin egen føler (de fleste aircondition-anlæg). Til / fra: rummets temperaturføler tænder og slukker det, med rummets hysterese, og tændt varmer det, så meget det kan. Et relæ tændes og slukkes altid efter rummets temperatur.",
+            "second_command": "Temperatur: det får rummets temperatur og holder den med sin egen føler (de fleste aircondition-anlæg). Til / fra: rummets temperaturføler tænder og slukker det, med rummets hysterese, og tændt får det rummets mål plus 2 °C (inden for husets maksimum), så det varmer. Et relæ tændes og slukkes altid efter rummets temperatur.",
             "second_criterion": "Det, der får det andet apparat til at varme i stedet for rummets egen varme. Soloverskud og Billig strøm bruger husets følere (indstillinger Energi), Mildt ude og Koldt ude husets udetemperatur, Egen entitet en kontakt, hjælper eller binær føler, der er tændt. Værdien vælges i næste formular.",
             "second_switch_minutes": "Hvor længe betingelsen skal være ændret, før rummet skifter, så en sky ikke skifter det frem og tilbage. 0 = med det samme.",
             "second_offset": "Så længe det andet apparat varmer i stedet, er dets mål så meget højere, fx gør 2 19 °C til 21 °C, for at gemme energien som varme. Ikke på Ude eller frostbeskyttelse, aldrig over maksimumtemperaturen. For dette apparat erstatter det husets overskudsjustering (de lægges ikke sammen). 0 = samme mål.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Et relæ, eller en termostat der tændes og slukkes, styres efter rummets temperatur: rummet skal have en temperaturføler (formularen Følere).",
         "second_needs_pv": "Soloverskud kræver husets føler for soloverskud (husets indstillinger, Energi).",
         "second_needs_price": "Billig strøm kræver husets elprisføler og lave pris (husets indstillinger, Energi).",
-        "second_needs_outdoor": "Udetemperaturen kræver en udeføler eller en vejrentitet i huset (husets indstillinger, Vejr og sæson)."
+        "second_needs_outdoor": "Udetemperaturen kræver en udeføler eller en vejrentitet i huset (husets indstillinger, Vejr og sæson).",
+        "second_no_heat": "{entity} har ingen varmetilstand (kun auto eller heat/cool): den kan køle rummet, så den kan ikke være det andet apparat."
       }
     },
     "scenario": {

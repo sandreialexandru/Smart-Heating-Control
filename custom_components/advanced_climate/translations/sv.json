@@ -861,7 +861,7 @@
             "second_help": "Använd den som hjälp"
           },
           "data_description": {
-            "second_instead": "Så länge ett villkor är uppfyllt (solöverskott, billig el, utetemperaturen eller en egen entitet) värmer apparaten rummet i stället för dess egen värme, som backar; rummet begär då inget av husets värmekälla. Annars är apparaten avstängd. Inte för element utan ventil: de värmer alltid när pannan går.",
+            "second_instead": "Så länge ett villkor är uppfyllt (solöverskott, billig el, utetemperaturen eller en egen entitet) värmer apparaten rummet i stället för dess egen värme, som backar; rummet begär då inget av husets värmekälla. Annars är apparaten avstängd. Inte för element utan ventil: de värmer alltid när pannan går. I zonen Hela huset stannar värmekällan för hela huset så länge villkoret är uppfyllt.",
             "second_help": "Så länge rummet är långt under sitt mål värmer apparaten tillsammans med rummets egen värme och slutar nära målet. Bra för långsam värme som golvvärme."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Hjälp bara så länge ett villkor är uppfyllt"
           },
           "data_description": {
-            "second_command": "Temperatur: den får rummets temperatur och håller den med sin egen givare (de flesta luftkonditioneringar). Av / på: rummets temperaturgivare slår på och av den, med rummets hysteres, och påslagen värmer den så mycket den kan. Ett relä slås alltid på och av efter rummets temperatur.",
+            "second_command": "Temperatur: den får rummets temperatur och håller den med sin egen givare (de flesta luftkonditioneringar). Av / på: rummets temperaturgivare slår på och av den, med rummets hysteres, och påslagen får den rummets mål plus 2 °C (inom husets maximum), så att den värmer. Ett relä slås alltid på och av efter rummets temperatur.",
             "second_criterion": "Det som får andra apparaten att värma i stället för rummets egen värme. Solöverskott och Billig el använder husets givare (alternativ Energi), Milt ute och Kallt ute husets utetemperatur, Egen entitet en strömbrytare, hjälpare eller binär givare som är på. Värdet anges i nästa formulär.",
             "second_switch_minutes": "Hur länge villkoret måste vara ändrat innan rummet byter, så att ett moln inte byter fram och tillbaka. 0 = direkt.",
             "second_offset": "Så länge andra apparaten värmer i stället är dess mål så mycket högre, t.ex. gör 2 av 19 °C 21 °C, för att lagra energin som värme. Inte på Borta eller frostskydd, aldrig över maxtemperaturen. För denna apparat ersätter det husets överskottsjustering (de läggs inte ihop). 0 = samma mål.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Ett relä, eller en termostat som slås på och av, styrs efter rummets temperatur: rummet behöver en temperaturgivare (formuläret Givare).",
         "second_needs_pv": "Solöverskott behöver husets givare för solöverskott (husets alternativ, Energi).",
         "second_needs_price": "Billig el behöver husets elprisgivare och låga pris (husets alternativ, Energi).",
-        "second_needs_outdoor": "Utetemperaturen behöver en utegivare eller en väderentitet i huset (husets alternativ, Väder och säsong)."
+        "second_needs_outdoor": "Utetemperaturen behöver en utegivare eller en väderentitet i huset (husets alternativ, Väder och säsong).",
+        "second_no_heat": "{entity} har inget värmeläge (bara auto eller heat/cool): den kan kyla rummet, så den kan inte vara den andra apparaten."
       }
     },
     "scenario": {

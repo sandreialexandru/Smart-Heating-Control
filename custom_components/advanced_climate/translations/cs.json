@@ -861,7 +861,7 @@
             "second_help": "Použít jako pomoc"
           },
           "data_description": {
-            "second_instead": "Dokud je splněna podmínka (solární přebytek, levná elektřina, venkovní teplota nebo vaše entita), toto zařízení vytápí místnost místo jejího topení, které ustoupí; místnost pak nic nežádá od zdroje tepla domu. Jinak zůstává zařízení vypnuté. Nenabízí se u radiátorů bez ventilu: topí vždy, když běží kotel.",
+            "second_instead": "Dokud je splněna podmínka (solární přebytek, levná elektřina, venkovní teplota nebo vaše entita), toto zařízení vytápí místnost místo jejího topení, které ustoupí; místnost pak nic nežádá od zdroje tepla domu. Jinak zůstává zařízení vypnuté. Nenabízí se u radiátorů bez ventilu: topí vždy, když běží kotel. V zóně Celý dům se zdroj tepla zastaví pro celý dům, dokud je podmínka splněna.",
             "second_help": "Dokud je místnost hodně pod cílem, toto zařízení topí spolu s topením místnosti a zastaví se blízko cíle. Užitečné u pomalého topení, jako je podlahové."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Pomáhat jen, dokud je splněna podmínka"
           },
           "data_description": {
-            "second_command": "Teplota: dostane teplotu místnosti a drží ji vlastním čidlem (většina klimatizací). Zap / vyp: teplotní čidlo místnosti ho zapíná a vypíná s hysterezí místnosti a zapnuté topí naplno. Relé se vždy spíná podle teploty místnosti.",
+            "second_command": "Teplota: dostane teplotu místnosti a drží ji vlastním čidlem (většina klimatizací). Zap / vyp: teplotní čidlo místnosti ho zapíná a vypíná s hysterezí místnosti a zapnuté dostane cíl místnosti plus 2 °C (v rámci maxima domu), aby topilo. Relé se vždy spíná podle teploty místnosti.",
             "second_criterion": "Co způsobí, že druhé zařízení topí místo topení místnosti. Solární přebytek a Levná elektřina používají čidla domu (nastavení Energie), Mírně venku a Chladno venku venkovní teplotu domu, Vaše entita jakýkoli zapnutý vypínač, pomocníka nebo binární senzor. Hodnota se nastaví v dalším formuláři.",
             "second_switch_minutes": "Jak dlouho musí podmínka zůstat změněná, než místnost přepne, aby ji mrak nepřepínal sem a tam. 0 = hned.",
             "second_offset": "Dokud druhé zařízení topí místo topení místnosti, je jeho cíl o tolik vyšší, např. 2 udělá z 19 °C 21 °C, aby se energie uložila jako teplo. Ne v režimu Pryč ani při ochraně proti mrazu, nikdy nad maximální teplotou. Pro toto zařízení nahrazuje úpravu přebytku domu (nesčítají se). 0 = stejný cíl.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Relé, nebo termostat, který se zapíná a vypíná, se spíná podle teploty místnosti: místnost potřebuje teplotní čidlo (formulář Čidla).",
         "second_needs_pv": "Solární přebytek potřebuje čidlo solárního přebytku domu (nastavení domu, Energie).",
         "second_needs_price": "Levná elektřina potřebuje čidlo ceny a nízkou cenu domu (nastavení domu, Energie).",
-        "second_needs_outdoor": "Venkovní teplota potřebuje venkovní čidlo nebo entitu počasí v domě (nastavení domu, Počasí a sezóna)."
+        "second_needs_outdoor": "Venkovní teplota potřebuje venkovní čidlo nebo entitu počasí v domě (nastavení domu, Počasí a sezóna).",
+        "second_no_heat": "{entity} nemá režim topení (jen auto nebo heat/cool): mohlo by místnost chladit, proto nemůže být druhým zařízením."
       }
     },
     "scenario": {

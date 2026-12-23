@@ -1023,6 +1023,13 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         skip = (self._get_entry().entry_id, self._subentry_id)
         if error := _in_use_error(self.hass, devices, skip, placeholders):
             return error
+        for entity_id in devices:
+            state = self.hass.states.get(entity_id)
+            modes = state.attributes.get("hvac_modes") if state is not None else None
+            # Known modes without heat (only auto or heat_cool): it might cool.
+            if entity_id.startswith("climate.") and modes and "heat" not in modes:
+                placeholders["entity"] = entity_id
+                return "second_no_heat"
         if not self._has_room_temperature() and self._second_needs_sensor(devices):
             return "second_needs_sensor"
         return None

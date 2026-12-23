@@ -861,7 +861,7 @@
             "second_help": "Usalo come aiuto"
           },
           "data_description": {
-            "second_instead": "Finché una condizione è soddisfatta (surplus solare, energia economica, la temperatura esterna o una tua entità), questo apparecchio riscalda la stanza al posto del suo riscaldamento, che si fa da parte; la stanza non chiede allora nulla alla fonte di calore della casa. Altrimenti l'apparecchio resta spento. Non disponibile per i radiatori senza valvola: riscaldano sempre quando gira la caldaia.",
+            "second_instead": "Finché una condizione è soddisfatta (surplus solare, energia economica, la temperatura esterna o una tua entità), questo apparecchio riscalda la stanza al posto del suo riscaldamento, che si fa da parte; la stanza non chiede allora nulla alla fonte di calore della casa. Altrimenti l'apparecchio resta spento. Non disponibile per i radiatori senza valvola: riscaldano sempre quando gira la caldaia. Nella zona Tutta la casa la fonte di calore si ferma per tutta la casa finché la condizione è soddisfatta.",
             "second_help": "Finché la stanza è molto sotto il suo obiettivo, questo apparecchio riscalda insieme al riscaldamento della stanza e si ferma vicino all'obiettivo. Utile con un riscaldamento lento, come quello a pavimento."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Aiuta solo finché una condizione è soddisfatta"
           },
           "data_description": {
-            "second_command": "Temperatura: riceve la temperatura della stanza e la mantiene con il proprio sensore (la maggior parte dei condizionatori). Acceso / spento: il sensore di temperatura della stanza lo accende e lo spegne, con l'isteresi della stanza, e acceso riscalda quanto può. Un relè è sempre acceso e spento secondo la temperatura della stanza.",
+            "second_command": "Temperatura: riceve la temperatura della stanza e la mantiene con il proprio sensore (la maggior parte dei condizionatori). Acceso / spento: il sensore di temperatura della stanza lo accende e lo spegne, con l'isteresi della stanza, e acceso riceve l'obiettivo della stanza più 2 °C (entro il massimo della casa), così riscalda. Un relè è sempre acceso e spento secondo la temperatura della stanza.",
             "second_criterion": "Cosa fa riscaldare il secondo apparecchio al posto del riscaldamento della stanza. Surplus solare ed Energia economica usano i sensori della casa (opzioni Energia), Mite fuori e Freddo fuori la temperatura esterna della casa, La tua entità qualsiasi interruttore, helper o sensore binario acceso. Il valore si imposta nel modulo successivo.",
             "second_switch_minutes": "Per quanto la condizione deve restare cambiata prima che la stanza passi, così una nuvola non la fa passare avanti e indietro. 0 = subito.",
             "second_offset": "Finché il secondo apparecchio riscalda al posto, il suo obiettivo è più alto di tanto, ad es. 2 fa di 19 °C 21 °C, per immagazzinare l'energia come calore. Non in Assente né in antigelo, mai sopra la temperatura massima. Per questo apparecchio sostituisce la regolazione di surplus della casa (non si sommano). 0 = lo stesso obiettivo.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Un relè, o un termostato acceso e spento, è comandato secondo la temperatura della stanza: la stanza ha bisogno di un sensore di temperatura (modulo Sensori).",
         "second_needs_pv": "Il surplus solare ha bisogno del sensore di surplus FV della casa (opzioni della casa, Energia).",
         "second_needs_price": "L'energia economica ha bisogno del sensore del prezzo e del prezzo basso della casa (opzioni della casa, Energia).",
-        "second_needs_outdoor": "La temperatura esterna ha bisogno di un sensore esterno o di un'entità meteo nella casa (opzioni della casa, Meteo e stagione)."
+        "second_needs_outdoor": "La temperatura esterna ha bisogno di un sensore esterno o di un'entità meteo nella casa (opzioni della casa, Meteo e stagione).",
+        "second_no_heat": "{entity} non ha la modalità Caldo (solo auto o heat/cool): potrebbe raffreddare la stanza, quindi non può essere il secondo apparecchio."
       }
     },
     "scenario": {

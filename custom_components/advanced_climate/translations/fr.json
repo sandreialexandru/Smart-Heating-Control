@@ -861,7 +861,7 @@
             "second_help": "L'utiliser en appoint"
           },
           "data_description": {
-            "second_instead": "Tant qu'une condition est remplie (surplus solaire, électricité bon marché, la température extérieure ou une entité à vous), cet appareil chauffe la pièce à la place de son chauffage, qui se met en retrait ; la pièce ne demande alors rien à la source de chaleur de la maison. Sinon l'appareil reste éteint. Non proposé pour les radiateurs sans robinet : ils chauffent dès que la chaudière tourne.",
+            "second_instead": "Tant qu'une condition est remplie (surplus solaire, électricité bon marché, la température extérieure ou une entité à vous), cet appareil chauffe la pièce à la place de son chauffage, qui se met en retrait ; la pièce ne demande alors rien à la source de chaleur de la maison. Sinon l'appareil reste éteint. Non proposé pour les radiateurs sans robinet : ils chauffent dès que la chaudière tourne. Sur la zone Toute la maison, la source de chaleur s'arrête pour toute la maison tant que la condition est remplie.",
             "second_help": "Tant que la pièce est loin sous sa consigne, cet appareil chauffe avec le chauffage de la pièce et s'arrête près de la consigne. Utile pour un chauffage lent, comme le plancher chauffant."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Appoint seulement tant qu'une condition est remplie"
           },
           "data_description": {
-            "second_command": "Température : il reçoit la température de la pièce et la tient avec son propre capteur (la plupart des climatiseurs). Marche / arrêt : le capteur de température de la pièce l'allume et l'éteint, avec l'hystérésis de la pièce, et allumé il chauffe autant qu'il peut. Un relais est toujours allumé et éteint selon la température de la pièce.",
+            "second_command": "Température : il reçoit la température de la pièce et la tient avec son propre capteur (la plupart des climatiseurs). Marche / arrêt : le capteur de température de la pièce l'allume et l'éteint, avec l'hystérésis de la pièce, et allumé il reçoit la consigne de la pièce plus 2 °C (dans la limite du maximum de la maison), pour qu'il chauffe. Un relais est toujours allumé et éteint selon la température de la pièce.",
             "second_criterion": "Ce qui fait chauffer le deuxième appareil à la place du chauffage de la pièce. Surplus solaire et Électricité bon marché utilisent les capteurs de la maison (options Énergie), Doux dehors et Froid dehors la température extérieure de la maison, Votre entité tout interrupteur, entrée ou capteur binaire allumé. La valeur se règle dans le formulaire suivant.",
             "second_switch_minutes": "Combien de temps la condition doit rester changée avant que la pièce bascule, pour qu'un nuage ne la fasse pas basculer dans tous les sens. 0 = tout de suite.",
             "second_offset": "Tant que le deuxième appareil chauffe à la place, sa consigne est plus haute de cette valeur, p. ex. 2 fait de 19 °C 21 °C, pour stocker l'énergie en chaleur. Pas en Absent ni en hors-gel, jamais au-dessus de la température maximale. Pour cet appareil elle remplace l'ajustement de surplus de la maison (les deux ne s'additionnent pas). 0 = la même consigne.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Un relais, ou un thermostat allumé et éteint, est commandé selon la température de la pièce : la pièce a besoin d'un capteur de température (formulaire Capteurs).",
         "second_needs_pv": "Le surplus solaire a besoin du capteur de surplus PV de la maison (options de la maison, Énergie).",
         "second_needs_price": "L'électricité bon marché a besoin du capteur de prix et du prix bas de la maison (options de la maison, Énergie).",
-        "second_needs_outdoor": "La température extérieure a besoin d'un capteur extérieur ou d'une entité météo dans la maison (options de la maison, Météo et saison)."
+        "second_needs_outdoor": "La température extérieure a besoin d'un capteur extérieur ou d'une entité météo dans la maison (options de la maison, Météo et saison).",
+        "second_no_heat": "{entity} n'a pas de mode Chauffage (seulement auto ou heat/cool) : il pourrait refroidir la pièce, il ne peut donc pas être le deuxième appareil."
       }
     },
     "scenario": {

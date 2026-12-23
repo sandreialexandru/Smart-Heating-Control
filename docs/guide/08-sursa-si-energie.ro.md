@@ -341,7 +341,7 @@ poate doar ajuta.
 
 | Câmp | Când | Implicit | Ce face |
 | --- | --- | --- | --- |
-| Cum e comandat termostatul | un aparat `climate` | Temperatură | *Temperatură*: primește ținta camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). *Pornit / oprit după senzorul camerei*: temperatura camerei îl pornește și îl oprește, cu histerezisul camerei, iar cât e pornit încălzește cât poate. Un releu e comandat mereu după temperatura camerei. |
+| Cum e comandat termostatul | un aparat `climate` | Temperatură | *Temperatură*: primește ținta camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). *Pornit / oprit după senzorul camerei*: temperatura camerei îl pornește și îl oprește, cu histerezisul camerei; cât e pornit primește ținta camerei plus 2 °C (în limita maximului casei), ca să încălzească, iar un aparat rămas pornit când Home Assistant se oprește nu încălzește până la maxim. Un releu e comandat mereu după temperatura camerei. |
 | Folosit în loc cât timp | În loc | Surplus solar | Condiția: *Surplus solar*, *Curent ieftin*, *Blând afară*, *Frig afară*, *Entitatea ta*. Sunt oferite doar cele pe care casa le are configurate. |
 | Comută după ce condiția a ținut | În loc | 15 min (0 – 240) | Cât trebuie să rămână schimbată condiția până comută camera, ca un nor să nu o comute încoace și încolo. |
 | Grade în plus pe al doilea aparat | În loc | 0 (0 – 3 °C) | Cât încălzește în loc, ținta lui e mai mare cu atât, de exemplu 2 face din 19 °C 21 °C, ca energia ieftină să fie stocată în căldură. Nu la Plecat și nici la protecția la îngheț, niciodată peste temperatura maximă. **Înlocuiește** ajustarea casei pentru surplus la acest aparat (nu se adună). |
@@ -399,7 +399,19 @@ din card merge tot la al doilea aparat.
 - a fost pus de mână pe răcire, uscare sau ventilație (e lăsat în pace);
 - nu poate coborî până la țintă (de exemplu un aer condiționat cu minimul de
   16 °C și un nivel Eco de 15 °C);
-- ar fi comandat după temperatura camerei, iar camera nu o are acum.
+- ar fi comandat după temperatura camerei, iar camera nu o are acum;
+- e un termostat fără modul *Heat* (doar *auto* sau *heat/cool*): ar putea răci
+  o cameră mai caldă decât ținta, deci nu e folosit niciodată (nici formularul nu
+  îl acceptă).
+
+**Cum e comandat.** Ca termostatele camerei: o temperatură arătată în limita a
+jumătate din pasul lui e considerată ținută (un aer condiționat cu pasul de 1 °C
+care arată 22 pentru 21,7 nu primește valoarea din nou și nici nu e luat drept
+schimbare manuală), iar un raport întârziat cu o valoare mai veche, în minutele
+de după o comandă (aparatele care răspund prin cloud), nu e o schimbare făcută
+de mână. O comandă pe care nu o ia e trimisă încă o dată după 2 minute, apoi nu
+mai e trimisă timp de o jumătate de oră, ca un aparat care piuie la fiecare
+comandă să nu primească una la câteva minute.
 
 Cât al doilea aparat încălzește în loc, camera nu ține niciodată un ventil
 deschis pentru centrală și nu e încălzită în plus; exercițiul ventilelor
@@ -466,7 +478,9 @@ alerta *Încălzire fără efect* nu apare atunci.
 - **O cameră cu Generic Thermostat.** Al doilea aparat merge la fel: Generic
   Thermostat se retrage cât timp acesta încălzește în loc.
 - **Zona Toată casa.** Poate avea și ea un al doilea aparat, de exemplu un aer
-  condiționat într-un apartament deschis.
+  condiționat într-un apartament deschis. Folosit în loc, sursa de căldură se
+  oprește pentru toată casa cât timp condiția e îndeplinită (camerele fără aer
+  condiționat nu primesc căldură între timp); ca ajutor, doar adaugă.
 
 ## Când „încălzește” o cameră
 

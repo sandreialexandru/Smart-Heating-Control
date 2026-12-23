@@ -861,7 +861,7 @@
             "second_help": "Segítségként használva"
           },
           "data_description": {
-            "second_instead": "Amíg egy feltétel teljesül (napelemes többlet, olcsó áram, a kinti hőmérséklet vagy egy saját entitás), ez a készülék fűti a szobát a saját fűtése helyett, amely visszalép; a szoba ilyenkor semmit sem kér a ház hőforrásától. Egyébként a készülék kikapcsolva marad. Szelep nélküli radiátoroknál nem érhető el: mindig fűtenek, amikor a kazán megy.",
+            "second_instead": "Amíg egy feltétel teljesül (napelemes többlet, olcsó áram, a kinti hőmérséklet vagy egy saját entitás), ez a készülék fűti a szobát a saját fűtése helyett, amely visszalép; a szoba ilyenkor semmit sem kér a ház hőforrásától. Egyébként a készülék kikapcsolva marad. Szelep nélküli radiátoroknál nem érhető el: mindig fűtenek, amikor a kazán megy. Az Egész ház zónában a hőforrás az egész házra leáll, amíg a feltétel teljesül.",
             "second_help": "Amíg a szoba jóval a célja alatt van, ez a készülék a szoba fűtésével együtt fűt, és a cél közelében leáll. Lassú fűtésnél hasznos, például padlófűtésnél."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Csak akkor segít, ha egy feltétel teljesül"
           },
           "data_description": {
-            "second_command": "Hőmérséklet: megkapja a szoba hőmérsékletét, és a saját érzékelőjével tartja (a legtöbb légkondicionáló). Be / ki: a szoba hőmérséklet-érzékelője kapcsolja be és ki a szoba hiszterézisével, és bekapcsolva amennyire tud, fűt. A relét mindig a szoba hőmérséklete kapcsolja.",
+            "second_command": "Hőmérséklet: megkapja a szoba hőmérsékletét, és a saját érzékelőjével tartja (a legtöbb légkondicionáló). Be / ki: a szoba hőmérséklet-érzékelője kapcsolja be és ki a szoba hiszterézisével, és bekapcsolva a szoba célját kapja plusz 2 °C-kal (a ház maximumán belül), hogy fűtsön. A relét mindig a szoba hőmérséklete kapcsolja.",
             "second_criterion": "Ami miatt a második készülék fűt a szoba saját fűtése helyett. A Napelemes többlet és az Olcsó áram a ház érzékelőit használja (Energia beállítások), az Enyhe kint és a Hideg kint a ház kinti hőmérsékletét, a Saját entitás bármely bekapcsolt kapcsolót, segédet vagy bináris érzékelőt. Az értéket a következő űrlapon adod meg.",
             "second_switch_minutes": "Mennyi ideig kell a feltételnek változva maradnia, mielőtt a szoba vált, hogy egy felhő ne kapcsolja ide-oda. 0 = azonnal.",
             "second_offset": "Amíg a második készülék helyette fűt, a célja ennyivel magasabb, pl. a 2 a 19 °C-ból 21 °C-ot csinál, hogy az energia hőként tárolódjon. Nem Távol módban és fagyvédelemnél, soha a maximális hőmérséklet fölött. Ennél a készüléknél a ház többlet-igazítását váltja ki (a kettő nem adódik össze). 0 = ugyanaz a cél.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Egy relét, vagy egy be- és kikapcsolt termosztátot a szoba hőmérséklete kapcsol: a szobának hőmérséklet-érzékelő kell (Érzékelők űrlap).",
         "second_needs_pv": "A napelemes többlethez kell a ház napelemes többlet-érzékelője (a ház beállításai, Energia).",
         "second_needs_price": "Az olcsó áramhoz kell a ház árérzékelője és alacsony ára (a ház beállításai, Energia).",
-        "second_needs_outdoor": "A kinti hőmérséklethez kell egy kinti érzékelő vagy időjárás-entitás a házban (a ház beállításai, Időjárás és szezon)."
+        "second_needs_outdoor": "A kinti hőmérséklethez kell egy kinti érzékelő vagy időjárás-entitás a házban (a ház beállításai, Időjárás és szezon).",
+        "second_no_heat": "{entity} nem rendelkezik fűtés üzemmóddal (csak auto vagy heat/cool): hűthetné a szobát, ezért nem lehet a második készülék."
       }
     },
     "scenario": {

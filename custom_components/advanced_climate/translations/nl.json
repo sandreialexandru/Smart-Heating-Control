@@ -861,7 +861,7 @@
             "second_help": "Als hulp gebruiken"
           },
           "data_description": {
-            "second_instead": "Zolang aan een voorwaarde wordt voldaan (zonne-overschot, goedkope stroom, de buitentemperatuur of een eigen entiteit), verwarmt dit apparaat de kamer in plaats van de eigen verwarming, die terugtreedt; de kamer vraagt dan niets van de warmtebron van het huis. Anders blijft het apparaat uit. Niet bij radiatoren zonder kraan: die verwarmen altijd als de ketel draait.",
+            "second_instead": "Zolang aan een voorwaarde wordt voldaan (zonne-overschot, goedkope stroom, de buitentemperatuur of een eigen entiteit), verwarmt dit apparaat de kamer in plaats van de eigen verwarming, die terugtreedt; de kamer vraagt dan niets van de warmtebron van het huis. Anders blijft het apparaat uit. Niet bij radiatoren zonder kraan: die verwarmen altijd als de ketel draait. In de zone Hele huis stopt de warmtebron voor het hele huis zolang aan de voorwaarde is voldaan.",
             "second_help": "Zolang de kamer ver onder haar doel is, verwarmt dit apparaat samen met de eigen verwarming en stopt het dicht bij het doel. Handig bij trage verwarming zoals vloerverwarming."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Alleen helpen zolang aan een voorwaarde wordt voldaan"
           },
           "data_description": {
-            "second_command": "Temperatuur: het krijgt de temperatuur van de kamer en houdt die met zijn eigen sensor (de meeste airco's). Aan / uit: de temperatuursensor van de kamer zet het aan en uit, met de hysterese van de kamer, en aan verwarmt het zoveel het kan. Een relais wordt altijd op de kamertemperatuur aan- en uitgezet.",
+            "second_command": "Temperatuur: het krijgt de temperatuur van de kamer en houdt die met zijn eigen sensor (de meeste airco's). Aan / uit: de temperatuursensor van de kamer zet het aan en uit, met de hysterese van de kamer, en aan krijgt het het doel van de kamer plus 2 °C (binnen het maximum van het huis), zodat het verwarmt. Een relais wordt altijd op de kamertemperatuur aan- en uitgezet.",
             "second_criterion": "Wat het tweede apparaat laat verwarmen in plaats van de eigen verwarming. Zonne-overschot en Goedkope stroom gebruiken de sensoren van het huis (opties Energie), Zacht buiten en Koud buiten de buitentemperatuur van het huis, Eigen entiteit elke schakelaar, helper of binaire sensor die aan is. De waarde wordt in het volgende formulier ingesteld.",
             "second_switch_minutes": "Hoe lang de voorwaarde veranderd moet blijven voordat de kamer omschakelt, zodat een wolk haar niet heen en weer schakelt. 0 = meteen.",
             "second_offset": "Zolang het tweede apparaat in plaats daarvan verwarmt, ligt zijn doel zoveel hoger, bv. 2 maakt van 19 °C 21 °C, om de energie als warmte op te slaan. Niet op Afwezig of vorstbeveiliging, nooit boven de maximumtemperatuur. Voor dit apparaat vervangt het de overschotaanpassing van het huis (ze worden niet opgeteld). 0 = hetzelfde doel.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Een relais, of een thermostaat die aan en uit wordt gezet, schakelt op de kamertemperatuur: de kamer heeft een temperatuursensor nodig (formulier Sensoren).",
         "second_needs_pv": "Zonne-overschot heeft de PV-overschotsensor van het huis nodig (opties van het huis, Energie).",
         "second_needs_price": "Goedkope stroom heeft de energieprijssensor en de lage prijs van het huis nodig (opties van het huis, Energie).",
-        "second_needs_outdoor": "De buitentemperatuur heeft een buitensensor of een weerentiteit in het huis nodig (opties van het huis, Weer en seizoen)."
+        "second_needs_outdoor": "De buitentemperatuur heeft een buitensensor of een weerentiteit in het huis nodig (opties van het huis, Weer en seizoen).",
+        "second_no_heat": "{entity} heeft geen verwarmingsmodus (alleen auto of heat/cool): het kan de kamer koelen, dus het kan niet het tweede apparaat zijn."
       }
     },
     "scenario": {

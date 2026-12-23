@@ -861,7 +861,7 @@
             "second_help": "Folosește-l ca ajutor"
           },
           "data_description": {
-            "second_instead": "Cât timp o condiție e îndeplinită (surplus solar, curent ieftin, temperatura de afară sau o entitate a ta), aparatul încălzește camera în locul încălzirii ei, care se retrage; camera nu mai cere nimic sursei de căldură a casei. Altfel aparatul rămâne oprit. Nu apare la caloriferele fără robinet: ele încălzesc mereu cât merge centrala.",
+            "second_instead": "Cât timp o condiție e îndeplinită (surplus solar, curent ieftin, temperatura de afară sau o entitate a ta), aparatul încălzește camera în locul încălzirii ei, care se retrage; camera nu mai cere nimic sursei de căldură a casei. Altfel aparatul rămâne oprit. Nu apare la caloriferele fără robinet: ele încălzesc mereu cât merge centrala. Pe zona Toată casa, sursa de căldură se oprește pentru toată casa cât timp condiția e îndeplinită.",
             "second_help": "Cât camera e mult sub țintă, aparatul încălzește împreună cu încălzirea camerei și se oprește când camera ajunge aproape de țintă. Util pentru încălzirea lentă, de ex. în pardoseală."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Ajută doar cât timp o condiție e îndeplinită"
           },
           "data_description": {
-            "second_command": "Temperatură: primește temperatura camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). Pornit / oprit: senzorul de temperatură al camerei îl pornește și îl oprește, cu histerezisul camerei, iar cât e pornit încălzește cât poate. Un releu e mereu pornit și oprit după temperatura camerei.",
+            "second_command": "Temperatură: primește temperatura camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). Pornit / oprit: senzorul de temperatură al camerei îl pornește și îl oprește, cu histerezisul camerei, iar cât e pornit primește ținta camerei plus 2 °C (în limita maximului casei), ca să încălzească. Un releu e mereu pornit și oprit după temperatura camerei.",
             "second_criterion": "Ce face ca al doilea aparat să încălzească în locul încălzirii camerei. Surplus solar și Curent ieftin folosesc senzorii casei (opțiunile Energie), Blând afară și Frig afară temperatura de afară a casei, Entitatea ta orice comutator, helper sau senzor binar pornit. Valoarea se alege în formularul următor.",
             "second_switch_minutes": "Cât timp trebuie să rămână schimbată condiția până comută camera, ca un nor să nu o comute încoace și încolo. 0 = imediat.",
             "second_offset": "Cât al doilea aparat încălzește în loc, ținta lui e mai mare cu atât, de ex. 2 face din 19 °C 21 °C, ca energia să fie stocată sub formă de căldură. Nu pe Away și nici la protecția la îngheț, niciodată peste temperatura maximă. Pentru acest aparat înlocuiește reglajul de surplus al casei (nu se adună). 0 = aceeași țintă.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Un releu, sau un termostat pornit și oprit, e comandat după temperatura camerei: camera are nevoie de un senzor de temperatură (formularul Senzori).",
         "second_needs_pv": "Surplusul solar are nevoie de senzorul de surplus PV al casei (opțiunile casei, Energie).",
         "second_needs_price": "Curentul ieftin are nevoie de senzorul de preț și de prețul mic al casei (opțiunile casei, Energie).",
-        "second_needs_outdoor": "Temperatura de afară are nevoie de un senzor de afară sau de o entitate meteo în casă (opțiunile casei, Vreme și sezon)."
+        "second_needs_outdoor": "Temperatura de afară are nevoie de un senzor de afară sau de o entitate meteo în casă (opțiunile casei, Vreme și sezon).",
+        "second_no_heat": "{entity} nu are modul Heat (doar auto sau heat/cool): ar putea răci camera, deci nu poate fi al doilea aparat."
       }
     },
     "scenario": {

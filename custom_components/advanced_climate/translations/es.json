@@ -861,7 +861,7 @@
             "second_help": "Usarlo como ayuda"
           },
           "data_description": {
-            "second_instead": "Mientras se cumple una condición (excedente solar, electricidad barata, la temperatura exterior o una entidad tuya), este aparato calienta la habitación en lugar de su calefacción, que se retira; la habitación no pide entonces nada a la fuente de calor de la casa. Si no, el aparato queda apagado. No se ofrece para radiadores sin válvula: calientan siempre que funciona la caldera.",
+            "second_instead": "Mientras se cumple una condición (excedente solar, electricidad barata, la temperatura exterior o una entidad tuya), este aparato calienta la habitación en lugar de su calefacción, que se retira; la habitación no pide entonces nada a la fuente de calor de la casa. Si no, el aparato queda apagado. No se ofrece para radiadores sin válvula: calientan siempre que funciona la caldera. En la zona Toda la casa la fuente de calor se detiene para toda la casa mientras se cumple la condición.",
             "second_help": "Mientras la habitación está muy por debajo de su objetivo, este aparato calienta junto con la calefacción de la habitación y se para cerca del objetivo. Útil con una calefacción lenta, como el suelo radiante."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Ayudar solo mientras se cumple una condición"
           },
           "data_description": {
-            "second_command": "Temperatura: recibe la temperatura de la habitación y la mantiene con su propio sensor (la mayoría de los aires acondicionados). Encendido / apagado: el sensor de temperatura de la habitación lo enciende y apaga, con la histéresis de la habitación, y encendido calienta lo que puede. Un relé siempre se enciende y apaga según la temperatura de la habitación.",
+            "second_command": "Temperatura: recibe la temperatura de la habitación y la mantiene con su propio sensor (la mayoría de los aires acondicionados). Encendido / apagado: el sensor de temperatura de la habitación lo enciende y apaga, con la histéresis de la habitación, y encendido recibe el objetivo de la habitación más 2 °C (dentro del máximo de la casa), para que caliente. Un relé siempre se enciende y apaga según la temperatura de la habitación.",
             "second_criterion": "Lo que hace calentar al segundo aparato en lugar de la calefacción de la habitación. Excedente solar y Electricidad barata usan los sensores de la casa (opciones Energía), Templado fuera y Frío fuera la temperatura exterior de la casa, Tu entidad cualquier interruptor, ayudante o sensor binario encendido. El valor se pone en el formulario siguiente.",
             "second_switch_minutes": "Cuánto debe seguir cambiada la condición antes de que la habitación cambie, para que una nube no la cambie de un lado a otro. 0 = enseguida.",
             "second_offset": "Mientras el segundo aparato calienta en su lugar, su objetivo es tanto más alto, p. ej. 2 convierte 19 °C en 21 °C, para guardar la energía como calor. No en Ausente ni en protección antiheladas, nunca por encima de la temperatura máxima. Para este aparato sustituye el ajuste de excedente de la casa (no se suman). 0 = el mismo objetivo.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Un relé, o un termostato encendido y apagado, se manda según la temperatura de la habitación: la habitación necesita un sensor de temperatura (formulario Sensores).",
         "second_needs_pv": "El excedente solar necesita el sensor de excedente FV de la casa (opciones de la casa, Energía).",
         "second_needs_price": "La electricidad barata necesita el sensor de precio y el precio bajo de la casa (opciones de la casa, Energía).",
-        "second_needs_outdoor": "La temperatura exterior necesita un sensor exterior o una entidad meteorológica en la casa (opciones de la casa, Tiempo y temporada)."
+        "second_needs_outdoor": "La temperatura exterior necesita un sensor exterior o una entidad meteorológica en la casa (opciones de la casa, Tiempo y temporada).",
+        "second_no_heat": "{entity} no tiene modo Calor (solo auto o heat/cool): podría enfriar la habitación, así que no puede ser el segundo aparato."
       }
     },
     "scenario": {

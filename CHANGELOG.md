@@ -19,7 +19,10 @@ GitHub releases.
   default). Both can be on. A select and a row of buttons in the card choose
   *Automatic*, *Main* or *Second*; a chip under *Now* says what heats and why;
   its heating time is apart (card details, panel Statistics) and the panel
-  History tells when it started and stopped. Only the fields that apply
+  History tells when it started and stopped. Commanded like the room's own
+  thermostats: a value it rounds to its step or reports late is no manual change,
+  and a command it does not take is sent once more, then not again for half an
+  hour. A thermostat without a Heat mode is not used (it might cool). Only the fields that apply
   are shown, and nothing changes for rooms without one. Guide: chapter 8.
 
 ### Improved

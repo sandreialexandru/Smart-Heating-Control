@@ -861,7 +861,7 @@
             "second_help": "Use it as a help"
           },
           "data_description": {
-            "second_instead": "While a condition is met (solar surplus, cheap power, the outdoor temperature or an entity of yours), this device heats the room instead of its own heating, which steps back; the room then asks the heat source of the house for nothing. Otherwise this device stays off. Not offered for plain radiators without valves: they heat whenever the boiler runs.",
+            "second_instead": "While a condition is met (solar surplus, cheap power, the outdoor temperature or an entity of yours), this device heats the room instead of its own heating, which steps back; the room then asks the heat source of the house for nothing. Otherwise this device stays off. Not offered for plain radiators without valves: they heat whenever the boiler runs. On the Whole house zone the heat source stops for the whole house while the condition is met.",
             "second_help": "While the room is far below its target, this device heats together with the room's own heating, and stops when the room is close to its target. Useful for slow heating, such as underfloor heating."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Help only while a condition is met"
           },
           "data_description": {
-            "second_command": "Temperature: it gets the temperature of the room and keeps it with its own sensor (most air conditioners). On / off: the room temperature sensor turns it on and off, with the hysteresis of the room, and it heats as far as it can while on. A relay is always turned on and off by the room temperature.",
+            "second_command": "Temperature: it gets the temperature of the room and keeps it with its own sensor (most air conditioners). On / off: the room temperature sensor turns it on and off, with the hysteresis of the room, and while on it gets the room's target plus 2 °C (within the maximum of the house), so it heats. A relay is always turned on and off by the room temperature.",
             "second_criterion": "What makes the second device heat instead of the room's own heating. Solar surplus and Cheap power use the sensors of the house (Energy options), Mild outside and Cold outside the outdoor temperature of the house, Your own entity any switch, helper or binary sensor that is on. Its value is set on the next form.",
             "second_switch_minutes": "How long the condition must stay changed before the room switches, so a passing cloud does not switch it back and forth. 0 = at once.",
             "second_offset": "While the second device heats instead, its target is this much higher, e.g. 2 makes 19 °C into 21 °C, to store the energy as heat. Not on Away or frost protection, never above the maximum temperature. For this device it replaces the surplus adjustment of the house (the two are not added). 0 = the same target.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "A relay, or a thermostat turned on and off, is switched by the room temperature: the room needs a temperature sensor (form Sensors).",
         "second_needs_pv": "Solar surplus needs the PV surplus sensor of the house (house options, Energy).",
         "second_needs_price": "Cheap power needs the energy price sensor and the low price of the house (house options, Energy).",
-        "second_needs_outdoor": "The outdoor temperature needs an outdoor sensor or a weather entity in the house (house options, Weather and season)."
+        "second_needs_outdoor": "The outdoor temperature needs an outdoor sensor or a weather entity in the house (house options, Weather and season).",
+        "second_no_heat": "{entity} has no Heat mode (only auto or heat/cool): it might cool the room, so it cannot be the second device."
       }
     },
     "scenario": {

@@ -90,7 +90,7 @@ from .const import (
     SECOND_INSTEAD,
     VERIFY_DELAY,
 )
-from .device_echo import close
+from .device_echo import SentValues, close, step_margin
 from .engine import (
     KIND_PRESET,
     KIND_TEMPERATURE,
@@ -99,6 +99,7 @@ from .engine import (
     Target,
     on_off_wanted,
 )
+from .room_common import SENT_RECENT, SENT_STABLE
 from .source_choice import SourceChooser
 from .util import (
     as_list,
@@ -106,7 +107,6 @@ from .util import (
     float_attr,
     float_state,
     from_celsius,
-    heat_mode,
     iso,
     system_unit,
     valid,
@@ -117,6 +117,14 @@ if TYPE_CHECKING:
 
 # The same logger as the rest of the room, so the log lines keep their name.
 _LOGGER = logging.getLogger(__name__.rsplit(".", 1)[0] + ".room")
+
+# Turned on and off by the room sensor: the target sent to a thermostat while on,
+# above the room's (within the maximum of the house), so it heats; not the maximum
+# itself, so a device left on (Home Assistant stopped) does not heat that far.
+SECOND_ON_OFF_ABOVE = 2.0
+# A command a device has not taken is sent once more after the check delay, then
+# not again for this long (no command every few minutes to a device that beeps).
+SECOND_RETRY_AFTER = timedelta(minutes=30)
 
 # The rules under which the room heats to a level of its own: the second device
 # may take over (or help). Not frost protection, a window, a pause, the modes Off
@@ -181,6 +189,11 @@ class RoomSecond:
         # The last value sent to each (a thermostat's temperature, or on / off).
         self._second_sent: dict[str, Any] = {}
         self._second_sent_at: dict[str, datetime] = {}
+        # What was sent and what each device showed before (a late report of
+        # an older value is no person's change), as for the room's own devices.
+        self._second_echo = SentValues(SENT_RECENT, SENT_STABLE)
+        # Each command tried: (entity, "state" | "temperature") -> (value, times, when).
+        self._second_tries: dict[tuple[str, str], tuple[Any, int, datetime]] = {}
         # When each device switched last by the room temperature (its minimum
         # on / off time, those of the room), and the end of a minimum time waited for.
         self._second_switched: dict[str, datetime] = {}
@@ -390,8 +403,9 @@ class RoomSecond:
         if entity_id.startswith("climate."):
             if self.house.unmanaged_mode(entity_id) is not None:
                 return "cooling"  # set by hand to cool: the person's
-            if not _HEAT_MODES & set(state.attributes.get("hvac_modes") or []):
-                return "unavailable"
+            if "heat" not in (state.attributes.get("hvac_modes") or []):
+                # Only auto / heat_cool: it might cool a room warmer than its target.
+                return "no_heat_mode"
             minimum = climate_temp(self.hass, state, "min_temp")
             if not self._second_on_off(entity_id) and minimum is not None and temp < minimum - 0.05:
                 # It cannot hold the temperature (an AC that goes no lower than 16).
@@ -527,7 +541,9 @@ class RoomSecond:
                     self._second_switched[entity_id] = dt_util.utcnow()
                 return
             if entity_id.startswith("climate."):
-                await self._second_climate(entity_id, state, self._second_limited(1e9))
+                await self._second_climate(
+                    entity_id, state, self._second_limited(plan.target + SECOND_ON_OFF_ABOVE)
+                )
             elif (
                 not _is_on(state) or entity_id not in self._second_on
             ) and await self._second_call(entity_id, SERVICE_TURN_ON, "on"):
@@ -571,8 +587,7 @@ class RoomSecond:
 
     async def _second_climate(self, entity_id: str, state: State, temp: float) -> None:
         """A thermostat heats at ``temp`` (°C): its heat mode, then the temperature."""
-        modes = list(state.attributes.get("hvac_modes") or [])
-        mode = "heat" if "heat" in modes else heat_mode(modes)
+        mode = "heat"  # a thermostat without it is not used (it might cool)
         if state.state != mode and not await self._second_call(
             entity_id, "set_hvac_mode", mode, {"hvac_mode": mode}
         ):
@@ -580,17 +595,12 @@ class RoomSecond:
         self._second_on.add(entity_id)
         value = self._device_value(state, temp)
         shown = float_attr(state, ATTR_TEMPERATURE)
-        if shown is not None and close(shown, value, 0.05):
+        # Held within half its step: a thermostat rounds what it gets to its step
+        # (21.7 shown as 22 on a step of 1), so it is neither sent again nor a person.
+        if shown is not None and close(shown, value, step_margin(state)):
             self._second_sent[entity_id] = value
             return
-        if self._second_sent.get(entity_id) == value and not self._second_resend(entity_id):
-            return  # sent already (or a person set it since): not again
         await self._second_call(entity_id, "set_temperature", value, {ATTR_TEMPERATURE: value})
-
-    def _second_resend(self, entity_id: str) -> bool:
-        """A command not taken after the check delay is sent once more."""
-        sent_at = self._second_sent_at.get(entity_id)
-        return sent_at is not None and dt_util.utcnow() - sent_at > timedelta(seconds=VERIFY_DELAY)
 
     async def _second_device_off(self, entity_id: str, *, keep: bool = False) -> None:
         """Turn a second device off (one SHC turned on)."""
@@ -624,14 +634,55 @@ class RoomSecond:
     async def _second_call(
         self, entity_id: str, service: str, value: Any, data: dict[str, Any] | None = None
     ) -> bool:
-        """One command to a second device; noted so its report is not a person's."""
+        """One command to a second device; noted so its report is not a person's.
+
+        The same command is not sent again while the device has not reported it
+        yet (the check delay), then once more, then not again for half an hour:
+        a device that does not take it (or answers late through its cloud) gets
+        no command every few minutes. True when sent, or sent already.
+        """
+        name = ATTR_TEMPERATURE if service == "set_temperature" else "state"
+        now = dt_util.utcnow()
+        tried = self._second_tries.get((entity_id, name))
+        times = 1
+        if tried is not None and tried[0] == value:
+            _value, times, at = tried
+            if now - at >= SECOND_RETRY_AFTER:
+                times = 1
+            elif times >= 2 or now - at < timedelta(seconds=VERIFY_DELAY):
+                return True  # sent already: waiting for its report, or sent twice
+            else:
+                times += 1
+        self._second_tries[(entity_id, name)] = (value, times, now)
+        state = self.hass.states.get(entity_id)
+        shown = None
+        if valid(state):
+            assert state is not None
+            shown = state.state if name == "state" else state.attributes.get(name)
+        # Noted before the call: the device may report before it returns.
+        self._second_echo.record(entity_id, name, value, shown, now)
         domain = "climate" if entity_id.startswith("climate.") else entity_id.split(".", 1)[0]
         self._second_sent[entity_id] = value
-        self._second_sent_at[entity_id] = dt_util.utcnow()
+        self._second_sent_at[entity_id] = now
         ok = await self._call(domain, service, {ATTR_ENTITY_ID: entity_id, **(data or {})})
         if not ok:
             self._second_sent.pop(entity_id, None)
         return ok
+
+    def _second_taken(self, entity_id: str, new: State) -> None:
+        """The device shows a command tried: it may be sent again when needed."""
+        for name in ("state", ATTR_TEMPERATURE):
+            tried = self._second_tries.get((entity_id, name))
+            if tried is None:
+                continue
+            shown = new.state if name == "state" else new.attributes.get(name)
+            same = (
+                close(shown, tried[0], step_margin(new))
+                if name == ATTR_TEMPERATURE
+                else shown == tried[0]
+            )
+            if same:
+                self._second_tries.pop((entity_id, name), None)
 
     # ------------------------------------------------------------------
     # Reports of the devices
@@ -649,7 +700,14 @@ class RoomSecond:
         """
         if old is None or new is None or not valid(new) or not valid(old):
             return
+        now = dt_util.utcnow()
+        self._second_taken(entity_id, new)
         if self.house.is_own_context(context) or self.house.paused:
+            self._second_echo.confirm(entity_id, new, now)
+            return
+        if self._second_echo.is_echo(entity_id, old, new, now):
+            # Its report of a command, late (also an older one, through a cloud).
+            self._second_echo.confirm(entity_id, new, now)
             return
         sent = self._second_sent.get(entity_id)
         if entity_id in self._second_on:
@@ -659,6 +717,7 @@ class RoomSecond:
                 if self._second_locked(entity_id):
                     return
                 _LOGGER.debug("Room %s: %s turned off by hand", self.name, entity_id)
+                self._second_echo.forget(entity_id)
                 self._second_on.discard(entity_id)
                 self._second_off_by_hand.add(entity_id)
                 self.house.async_save()
@@ -672,6 +731,7 @@ class RoomSecond:
                 return  # its report of what was sent, late
             if self._second_locked(entity_id):
                 return
+            self._second_echo.forget(entity_id)
             self._second_sent[entity_id] = value
             if self.second_plan.use == SECOND_INSTEAD:
                 unit = system_unit(self.hass)
@@ -698,6 +758,8 @@ class RoomSecond:
         # Sent again by the next evaluation (not taken as already sent).
         self._second_sent.pop(entity_id, None)
         self._second_sent_at.pop(entity_id, None)
+        for name in ("state", ATTR_TEMPERATURE):
+            self._second_tries.pop((entity_id, name), None)
         self.house.async_request_evaluate(0)
         return True
 

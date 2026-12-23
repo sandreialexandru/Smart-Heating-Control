@@ -338,7 +338,7 @@ only help.
 
 | Field | When | Default | What it does |
 | --- | --- | --- | --- |
-| How the thermostat is commanded | a `climate` device | Temperature | *Temperature*: it gets the target of the room and keeps it with its own sensor (most air conditioners). *On / off by the room sensor*: the room temperature turns it on and off, with the hysteresis of the room, and it heats as far as it can while on. A relay is always switched by the room temperature. |
+| How the thermostat is commanded | a `climate` device | Temperature | *Temperature*: it gets the target of the room and keeps it with its own sensor (most air conditioners). *On / off by the room sensor*: the room temperature turns it on and off, with the hysteresis of the room; while on it gets the room's target plus 2 °C (within the maximum of the house), so it heats, and a device left on when Home Assistant stops does not heat to the maximum. A relay is always switched by the room temperature. |
 | Used instead while | Instead | Solar surplus | The condition: *Solar surplus*, *Cheap power*, *Mild outside*, *Cold outside*, *Your own entity*. Only the ones the house has set up are offered. |
 | Switch once the condition has held for | Instead | 15 min (0 – 240) | How long the condition must stay changed before the room switches, so a cloud does not switch it back and forth. |
 | Degrees added on the second device | Instead | 0 (0 – 3 °C) | While it heats instead, its target is this much higher, e.g. 2 makes 19 °C into 21 °C, to store the cheap energy as heat. Not on Away or frost protection, never above the maximum temperature. It **replaces** the surplus adjustment of the house for this device (they are not added). |
@@ -394,7 +394,18 @@ second device:
 - was set to cool, dry or fan by hand (left alone);
 - cannot go as low as the target (e.g. an air conditioner whose minimum is 16 °C
   and an Eco level of 15 °C);
-- would be switched by the room temperature, and the room has none now.
+- would be switched by the room temperature, and the room has none now;
+- is a thermostat without a *Heat* mode (only *auto* or *heat/cool*): it might
+  cool a room warmer than its target, so it is never used (the form does not
+  accept one either).
+
+**How it is commanded.** As the room's own thermostats: a temperature it shows
+within half its step is held (an air conditioner with a step of 1 °C showing
+22 for 21.7 is neither sent it again nor taken as a manual change), and a late
+report of an older value, in the minutes after a command (devices that answer
+through their cloud), is not a person's change. A command it does not take is
+sent once more after 2 minutes, then not again for half an hour, so a device
+that beeps at each command is not sent one every few minutes.
 
 While the second device heats instead, the room never keeps a valve open for the
 boiler and is not topped up; the valve exercise waits until it is over.
@@ -458,7 +469,9 @@ faster than by its own heating, and that would spoil what it learned. The alert
 - **A room with the Generic Thermostat.** The second device works the same: the
   Generic Thermostat steps back while it heats instead.
 - **The Whole house zone.** It may have a second device too, e.g. one air
-  conditioner in an open flat.
+  conditioner in an open flat. Used instead, the heat source stops for the whole
+  house while the condition is met (rooms without an air conditioner get no heat
+  meanwhile); as a help, it only adds to it.
 
 ## When a room "heats"
 

@@ -273,6 +273,7 @@ async def test_the_ac_turned_off_by_hand_hands_the_room_back_until_the_next_time
 ) -> None:
     entry, climates = await _home(hass, freezer, [("Living", _trv_room())])
     await _surplus(hass, freezer, 1500)
+    await _tick(hass, freezer, 90)  # shown on for a minute: an off now is a person's
     climates.by_hand("climate.ac", state="off")
     await _tick(hass, freezer, 5)
     room = _room(entry, "Living")
@@ -391,10 +392,14 @@ async def test_on_off_by_the_room_sensor(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory
 ) -> None:
     """Commanded on / off: on at full power below the target, off above it."""
-    entry, _ = await _home(hass, freezer, [("Living", _trv_room(second_command="hvac_mode"))])
+    entry, _ = await _home(
+        hass, freezer, [("Living", _trv_room(second_command="hvac_mode", second_offset=0))]
+    )
     await _surplus(hass, freezer, 1500)
     assert _state(hass, "climate.ac").state == "heat"
-    assert _temp(hass, "climate.ac") == 25  # the maximum of the house
+    # 2 degrees above the room's 21, so it heats; not the maximum of the house (25):
+    # left on when Home Assistant stops, it does not heat that far.
+    assert _temp(hass, "climate.ac") == 23
     hass.states.async_set("sensor.room", "23.5", {"unit_of_measurement": "°C"})
     await _tick(hass, freezer, 5)
     assert _state(hass, "climate.ac").state == "off"
@@ -775,6 +780,12 @@ async def test_the_second_device_is_checked(hass: HomeAssistant) -> None:
     assert result["errors"] == {"second_devices": "second_other_heat"}
     result = await flow.async_configure(result["flow_id"], {"second_devices": ["switch.heater"]})
     assert result["errors"] == {"second_devices": "entity_in_room"}
+    hass.states.async_set("climate.auto_only", "auto", {"hvac_modes": ["off", "auto", "heat_cool"]})
+    result = await flow.async_configure(
+        result["flow_id"], {"second_devices": ["climate.auto_only"]}
+    )
+    assert result["errors"] == {"second_devices": "second_no_heat"}
+    assert result["description_placeholders"]["entity"] == "climate.auto_only"
     result = await flow.async_configure(result["flow_id"], {"second_devices": ["climate.ac"]})
     assert result["step_id"] != "windows"
 
@@ -979,4 +990,81 @@ async def test_the_history_tells_when_the_ac_started_and_stopped(
     living = next(r for r in sent["rooms"] if r["name"] == "Living")
     assert [s["use"] for s in living["second"]] == ["instead", None, None]
     assert room.as_dict()["second_log"] == list(room.second_log)
+    await _unload(hass, entry)
+
+
+# ---------------------------------------------------------------------------
+# Devices that round to their step, answer late, or have no heat mode
+# ---------------------------------------------------------------------------
+async def test_an_ac_with_a_step_of_one_degree_holds_a_target_between(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """21.5 shown as 22 (step 1): held, not sent again, no manual change."""
+    entry, climates = await _home(hass, freezer, [("Living", _trv_room(second_offset=0.5))])
+    hass.states.async_set("climate.ac", "off", {**AC, "target_temp_step": 1.0, "temperature": 26})
+    await _surplus(hass, freezer, 1500)
+    room = _room(entry, "Living")
+    sent = [c for c in climates.calls if c[0] == "climate.ac" and c[1] == "temperature"]
+    assert sent[-1][2] == 21.5
+    # The AC rounds it to its step and says so in a report of its own.
+    climates.by_hand("climate.ac", temperature=22)
+    for _ in range(20):
+        await _tick(hass, freezer, 60)
+    assert room.override is None
+    again = [c for c in climates.calls if c[0] == "climate.ac" and c[1] == "temperature"]
+    assert len(again) == len(sent)  # not sent again in 20 minutes
+    await _unload(hass, entry)
+
+
+async def test_a_late_report_through_the_cloud_is_not_a_person(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Right after SHC turns it on, the AC reports its old state (off, 22) once more."""
+    entry, climates = await _home(hass, freezer, [("Living", _trv_room())])
+    await _surplus(hass, freezer, 1500)
+    room = _room(entry, "Living")
+    assert _temp(hass, "climate.ac") == 23
+    climates.by_hand("climate.ac", state="off", temperature=22)  # the old state, late
+    await _tick(hass, freezer, 5)
+    assert room.second_plan.fallback is None
+    assert room.override is None
+    assert _state(hass, "climate.ac").state == "heat"  # turned on again, once
+    await _unload(hass, entry)
+
+
+async def test_a_device_that_does_not_take_a_command_is_not_sent_it_every_few_minutes(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Sent, sent once more after the check delay, then not again for half an hour."""
+    entry, climates = await _home(hass, freezer, [("Living", _trv_room())])
+
+    async def ignore(call: ServiceCall) -> None:
+        climates.calls.append((call.data["entity_id"], "ignored", call.data.get("temperature")))
+
+    hass.services.async_register("climate", "set_temperature", ignore)
+    hass.states.async_set(
+        "climate.ac", "heat", {**AC, "temperature": 22, "current_temperature": 18}
+    )
+    room = _room(entry, "Living")
+    room._second_on.add("climate.ac")
+    await _surplus(hass, freezer, 1500)
+    for _ in range(25):
+        await _tick(hass, freezer, 60)
+    tries = [c for c in climates.calls if c[1] == "ignored" and c[0] == "climate.ac"]
+    assert len(tries) == 2, tries
+    await _unload(hass, entry)
+
+
+async def test_a_thermostat_without_heat_mode_is_not_used(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Only auto / heat_cool (saved before, or changed since): never put in auto, the TRV heats."""
+    entry, climates = await _home(hass, freezer, [("Living", _trv_room())])
+    hass.states.async_set("climate.ac", "off", {**AC, "hvac_modes": ["off", "auto", "heat_cool"]})
+    await _surplus(hass, freezer, 1500)
+    room = _room(entry, "Living")
+    assert room.second_plan.fallback == "no_heat_mode"
+    assert _state(hass, "climate.ac").state == "off"
+    assert not [c for c in climates.calls if c[0] == "climate.ac"]
+    assert _temp(hass, "climate.trv") == 21.5  # 21 + the surplus adjustment of the house
     await _unload(hass, entry)

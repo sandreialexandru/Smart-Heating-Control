@@ -861,7 +861,7 @@
             "second_help": "Als Hilfe nutzen"
           },
           "data_description": {
-            "second_instead": "Solange eine Bedingung erfüllt ist (PV-Überschuss, günstiger Strom, die Außentemperatur oder eine eigene Entität), heizt dieses Gerät den Raum statt seiner eigenen Heizung, die zurücktritt; der Raum fordert dann nichts von der Wärmequelle des Hauses an. Sonst bleibt das Gerät aus. Nicht bei Heizkörpern ohne Ventil: sie heizen immer, wenn der Kessel läuft.",
+            "second_instead": "Solange eine Bedingung erfüllt ist (PV-Überschuss, günstiger Strom, die Außentemperatur oder eine eigene Entität), heizt dieses Gerät den Raum statt seiner eigenen Heizung, die zurücktritt; der Raum fordert dann nichts von der Wärmequelle des Hauses an. Sonst bleibt das Gerät aus. Nicht bei Heizkörpern ohne Ventil: sie heizen immer, wenn der Kessel läuft. In der Zone Ganzes Haus stoppt die Wärmequelle für das ganze Haus, solange die Bedingung erfüllt ist.",
             "second_help": "Solange der Raum weit unter seinem Ziel ist, heizt dieses Gerät zusammen mit der eigenen Heizung und hört nahe am Ziel auf. Nützlich bei träger Heizung wie einer Fußbodenheizung."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Nur helfen, solange eine Bedingung erfüllt ist"
           },
           "data_description": {
-            "second_command": "Temperatur: es bekommt die Temperatur des Raums und hält sie mit seinem eigenen Sensor (die meisten Klimageräte). Ein / aus: der Temperatursensor des Raums schaltet es ein und aus, mit der Hysterese des Raums, und eingeschaltet heizt es so stark es kann. Ein Relais wird immer nach der Raumtemperatur ein- und ausgeschaltet.",
+            "second_command": "Temperatur: es bekommt die Temperatur des Raums und hält sie mit seinem eigenen Sensor (die meisten Klimageräte). Ein / aus: der Temperatursensor des Raums schaltet es ein und aus, mit der Hysterese des Raums, und eingeschaltet bekommt es das Ziel des Raums plus 2 °C (bis zum Maximum des Hauses), damit es heizt. Ein Relais wird immer nach der Raumtemperatur ein- und ausgeschaltet.",
             "second_criterion": "Was das zweite Gerät statt der eigenen Heizung heizen lässt. PV-Überschuss und Günstiger Strom nutzen die Sensoren des Hauses (Optionen Energie), Mild draußen und Kalt draußen die Außentemperatur des Hauses, Eigene Entität jeden Schalter, Helfer oder Binärsensor, der an ist. Der Wert wird im nächsten Formular gesetzt.",
             "second_switch_minutes": "Wie lange die Bedingung geändert bleiben muss, bevor der Raum umschaltet, damit eine Wolke ihn nicht hin und her schaltet. 0 = sofort.",
             "second_offset": "Solange das zweite Gerät stattdessen heizt, liegt sein Ziel so viel höher, z. B. macht 2 aus 19 °C 21 °C, um die Energie als Wärme zu speichern. Nicht bei Abwesend oder Frostschutz, nie über der Höchsttemperatur. Für dieses Gerät ersetzt es die Überschuss-Anpassung des Hauses (beide werden nicht addiert). 0 = gleiches Ziel.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Ein Relais, oder ein ein- und ausgeschaltetes Thermostat, wird nach der Raumtemperatur geschaltet: der Raum braucht einen Temperatursensor (Formular Sensoren).",
         "second_needs_pv": "PV-Überschuss braucht den PV-Überschuss-Sensor des Hauses (Optionen des Hauses, Energie).",
         "second_needs_price": "Günstiger Strom braucht den Strompreissensor und den niedrigen Preis des Hauses (Optionen des Hauses, Energie).",
-        "second_needs_outdoor": "Die Außentemperatur braucht einen Außensensor oder eine Wetter-Entität im Haus (Optionen des Hauses, Wetter und Saison)."
+        "second_needs_outdoor": "Die Außentemperatur braucht einen Außensensor oder eine Wetter-Entität im Haus (Optionen des Hauses, Wetter und Saison).",
+        "second_no_heat": "{entity} hat keinen Heizmodus (nur auto oder heat/cool): es könnte den Raum kühlen, daher kann es nicht das zweite Gerät sein."
       }
     },
     "scenario": {

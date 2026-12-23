@@ -861,7 +861,7 @@
             "second_help": "Używaj jako pomocy"
           },
           "data_description": {
-            "second_instead": "Dopóki warunek jest spełniony (nadwyżka z fotowoltaiki, tani prąd, temperatura na zewnątrz lub twoja encja), to urządzenie ogrzewa pokój zamiast jego ogrzewania, które się wycofuje; pokój nie prosi wtedy o nic źródła ciepła domu. W przeciwnym razie urządzenie pozostaje wyłączone. Niedostępne dla grzejników bez zaworu: grzeją zawsze, gdy pracuje kocioł.",
+            "second_instead": "Dopóki warunek jest spełniony (nadwyżka z fotowoltaiki, tani prąd, temperatura na zewnątrz lub twoja encja), to urządzenie ogrzewa pokój zamiast jego ogrzewania, które się wycofuje; pokój nie prosi wtedy o nic źródła ciepła domu. W przeciwnym razie urządzenie pozostaje wyłączone. Niedostępne dla grzejników bez zaworu: grzeją zawsze, gdy pracuje kocioł. W strefie Cały dom źródło ciepła zatrzymuje się dla całego domu, dopóki warunek jest spełniony.",
             "second_help": "Dopóki pokój jest znacznie poniżej celu, to urządzenie grzeje razem z ogrzewaniem pokoju i zatrzymuje się blisko celu. Przydatne przy wolnym ogrzewaniu, np. podłogowym."
           }
         },
@@ -877,7 +877,7 @@
             "second_help_criterion": "Pomagaj tylko, dopóki warunek jest spełniony"
           },
           "data_description": {
-            "second_command": "Temperatura: dostaje temperaturę pokoju i utrzymuje ją własnym czujnikiem (większość klimatyzatorów). Wł. / wył.: czujnik temperatury pokoju włącza je i wyłącza z histerezą pokoju, a włączone grzeje, ile może. Przekaźnik jest zawsze włączany i wyłączany według temperatury pokoju.",
+            "second_command": "Temperatura: dostaje temperaturę pokoju i utrzymuje ją własnym czujnikiem (większość klimatyzatorów). Wł. / wył.: czujnik temperatury pokoju włącza je i wyłącza z histerezą pokoju, a włączone dostaje cel pokoju plus 2 °C (w granicach maksimum domu), żeby grzało. Przekaźnik jest zawsze włączany i wyłączany według temperatury pokoju.",
             "second_criterion": "Co sprawia, że drugie urządzenie grzeje zamiast ogrzewania pokoju. Nadwyżka PV i Tani prąd używają czujników domu (opcje Energia), Łagodnie na zewnątrz i Zimno na zewnątrz temperatury zewnętrznej domu, Twoja encja dowolnego włączonego przełącznika, pomocnika lub czujnika binarnego. Wartość ustawia się w następnym formularzu.",
             "second_switch_minutes": "Jak długo warunek musi pozostać zmieniony, zanim pokój się przełączy, żeby chmura nie przełączała go tam i z powrotem. 0 = od razu.",
             "second_offset": "Dopóki drugie urządzenie grzeje zamiast, jego cel jest o tyle wyższy, np. 2 robi z 19 °C 21 °C, aby zmagazynować energię jako ciepło. Nie w trybie Poza domem ani przy ochronie przed mrozem, nigdy powyżej temperatury maksymalnej. Dla tego urządzenia zastępuje korektę nadwyżki domu (nie sumują się). 0 = ten sam cel.",
@@ -944,7 +944,8 @@
         "second_needs_sensor": "Przekaźnik, albo termostat włączany i wyłączany, jest sterowany temperaturą pokoju: pokój potrzebuje czujnika temperatury (formularz Czujniki).",
         "second_needs_pv": "Nadwyżka PV wymaga czujnika nadwyżki PV domu (opcje domu, Energia).",
         "second_needs_price": "Tani prąd wymaga czujnika ceny i niskiej ceny domu (opcje domu, Energia).",
-        "second_needs_outdoor": "Temperatura na zewnątrz wymaga czujnika zewnętrznego lub encji pogody w domu (opcje domu, Pogoda i sezon)."
+        "second_needs_outdoor": "Temperatura na zewnątrz wymaga czujnika zewnętrznego lub encji pogody w domu (opcje domu, Pogoda i sezon).",
+        "second_no_heat": "{entity} nie ma trybu grzania (tylko auto lub heat/cool): mógłby chłodzić pokój, więc nie może być drugim urządzeniem."
       }
     },
     "scenario": {

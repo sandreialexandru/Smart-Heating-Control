@@ -160,7 +160,7 @@ in the same room (heat pump in heating mode), solar panels with a sensor of
 their production.
 
 1. Options → *Energy*: the *PV surplus sensor*.
-2. Living room → *Windows and doors*: *Second device* = the air conditioner.
+2. Living room → *Windows and other heat sources*: *Second device* = the air conditioner.
 3. After the schedule: *Use it instead, by a condition*; *Used instead while* =
    *Solar surplus*; *Solar surplus from* = 1500 W (the panels must cover the
    air conditioner, about 1000 W, with some left); *Degrees added* = 1.

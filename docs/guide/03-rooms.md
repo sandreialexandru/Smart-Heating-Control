@@ -303,7 +303,7 @@ It suits a room that heats up fast (an A/C, a convector, a small room). With
 slow radiators or underfloor heating, a short stay may end before the room is
 warm.
 
-## Step 6: Windows and doors
+## Step 6: Windows and other heat sources
 
 | Field | What to do |
 | --- | --- |

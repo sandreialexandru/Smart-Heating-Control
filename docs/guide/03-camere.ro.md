@@ -303,7 +303,7 @@ Se potrivește unei camere care se încălzește repede (aer condiționat,
 convector, cameră mică). Cu calorifere lente sau încălzire în pardoseală, o
 ședere scurtă se poate termina înainte să se încălzească camera.
 
-## Pasul 6: Ferestre și uși
+## Pasul 6: Ferestre și alte surse de căldură
 
 | Câmp | Ce se completează |
 | --- | --- |

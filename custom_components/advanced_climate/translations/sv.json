@@ -676,7 +676,7 @@
           }
         },
         "windows": {
-          "title": "Fönster och dörrar",
+          "title": "Fönster och andra värmekällor",
           "data": {
             "window_sensors": "Fönstersensorer",
             "linked_window_sensors": "Fönster i andra rum",

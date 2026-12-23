@@ -311,7 +311,7 @@ cu infraroșu, un port-prosop pe o priză smart. **Al doilea aparat** al camerei
 îl lasă pe SHC să îl pornească și să îl oprească singur, doar pentru acea
 cameră. Sursa de căldură a casei (și sursa ei secundară) rămâne cum e.
 
-Se alege în opțiunile camerei, la **Ferestre și uși**: câmpul **Al doilea
+Se alege în opțiunile camerei, la **Ferestre și alte surse de căldură**: câmpul **Al doilea
 aparat** (un termostat `climate` sau un releu, de exemplu un `switch`). Cu un
 aparat ales, după program urmează formularele **Al doilea aparat**. Fără el nu
 se schimbă nimic și nu se mai cere nimic.

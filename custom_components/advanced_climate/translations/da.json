@@ -676,7 +676,7 @@
           }
         },
         "windows": {
-          "title": "Vinduer og døre",
+          "title": "Vinduer og andre varmekilder",
           "data": {
             "window_sensors": "Vinduessensorer",
             "linked_window_sensors": "Vinduer i andre rum",

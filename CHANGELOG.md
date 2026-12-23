@@ -11,7 +11,7 @@ GitHub releases.
 
 - 🔁 **A second device in a room**: an air conditioner, an air-to-air heat pump,
   an electric heater or an infrared panel next to the room's own heating, switched
-  by SHC (room options, *Windows and doors* → *Second device*). Two switches, each
+  by SHC (room options, *Windows and other heat sources* → *Second device*). Two switches, each
   with its explanation: *Use it instead, by a condition* (solar surplus, cheap
   power, mild or cold outside, an entity of yours; the room's own heating steps
   back and the boiler is not asked for that room) and *Use it as a help* (it heats

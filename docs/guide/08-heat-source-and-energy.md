@@ -309,7 +309,7 @@ towel rail on a smart plug. The **Second device** of a room lets SHC switch it
 itself, for that room only. The heat source of the house (and its secondary
 source) stays as it is.
 
-It is set in the room options, at **Windows and doors**: the field **Second
+It is set in the room options, at **Windows and other heat sources**: the field **Second
 device** (a `climate` thermostat, or a relay such as a `switch`). With a device
 chosen, after the schedule come the forms **Second device**. Without one,
 nothing changes and nothing more is asked.

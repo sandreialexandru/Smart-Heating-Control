@@ -676,7 +676,7 @@
           }
         },
         "windows": {
-          "title": "Ramen en deuren",
+          "title": "Ramen en andere warmtebronnen",
           "data": {
             "window_sensors": "Raamsensoren",
             "linked_window_sensors": "Ramen van andere kamers",

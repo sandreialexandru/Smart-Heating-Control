@@ -676,7 +676,7 @@
           }
         },
         "windows": {
-          "title": "Ferestre și uși",
+          "title": "Ferestre și alte surse de căldură",
           "data": {
             "window_sensors": "Senzori de fereastră",
             "linked_window_sensors": "Ferestre din alte camere",

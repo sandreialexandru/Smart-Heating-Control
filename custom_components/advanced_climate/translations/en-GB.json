@@ -676,7 +676,7 @@
           }
         },
         "windows": {
-          "title": "Windows and doors",
+          "title": "Windows and other heat sources",
           "data": {
             "window_sensors": "Window sensors",
             "linked_window_sensors": "Windows of other rooms",

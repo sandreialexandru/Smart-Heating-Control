@@ -676,7 +676,7 @@
           }
         },
         "windows": {
-          "title": "Вікна та двері",
+          "title": "Вікна та інші джерела тепла",
           "data": {
             "window_sensors": "Датчики вікон",
             "linked_window_sensors": "Вікна інших кімнат",

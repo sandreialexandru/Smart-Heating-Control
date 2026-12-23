@@ -164,7 +164,7 @@ mai târziu din casă, camerele lui sunt semnalate în *Setări → Reparații*.
 al producției.
 
 1. Opțiuni → *Energie*: *Senzor surplus fotovoltaic*.
-2. Sufragerie → *Ferestre și uși*: *Al doilea aparat* = aerul condiționat.
+2. Sufragerie → *Ferestre și alte surse de căldură*: *Al doilea aparat* = aerul condiționat.
 3. După program: *Folosește-l în loc, după o condiție*; *Folosit în loc cât
    timp* = *Surplus solar*; *Surplus solar de la* = 1500 W (panourile trebuie
    să acopere aerul condiționat, cam 1000 W, și să mai rămână); *Grade în plus*

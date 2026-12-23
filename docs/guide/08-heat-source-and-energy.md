@@ -287,7 +287,10 @@ What the integration does:
 - If the chosen source is unavailable and the other one works, the other one
   heats. Unavailable longer than *Alert when a device is unavailable longer
   than*: a warning that says which one heats meanwhile; both unavailable: the
-  important alert, as with one source.
+  important alert, as with one source. Back, the chosen one heats again; but
+  when meanwhile the criterion has gone to the one already heating and waits
+  for the switching time, that one goes on (not the chosen one for a few
+  minutes and back), and becomes the chosen one once the criterion has held.
 - Rooms, circuits, *Rooms needed*, the minimum times and the pause work as with
   one source. In a pause the sources are not switched, except for frost
   protection.
@@ -389,7 +392,8 @@ the card goes to the second device too.
 The room's own heating takes over at once, and the card says why, when the
 second device:
 
-- is unavailable;
+- is unavailable (when it should stop then, it is turned off as soon as it is
+  back: it stays SHC's until it is seen off, also over a restart);
 - was turned off by hand (until the condition ends, or the choice changes);
 - was set to cool, dry or fan by hand (left alone);
 - cannot go as low as the target (e.g. an air conditioner whose minimum is 16 °C

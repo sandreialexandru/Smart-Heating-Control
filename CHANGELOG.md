@@ -44,6 +44,10 @@ GitHub releases.
 
 ### Fixed
 
+- 🔁 **No short switch between the two heat sources** when the chosen one comes
+  back while the criterion waits to go to the other one, already heating in its
+  place: that one goes on (before: the chosen one for a few minutes, then back).
+
 - ❄️ **A thermostat set to cool by hand is left alone**: a split, an A/C or the
   master of a ducted system put on cool, dry or fan only gets no command while
   it stays there (before, the heating target came back after the manual change,

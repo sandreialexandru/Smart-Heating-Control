@@ -603,11 +603,17 @@ class RoomSecond:
         await self._second_call(entity_id, "set_temperature", value, {ATTR_TEMPERATURE: value})
 
     async def _second_device_off(self, entity_id: str, *, keep: bool = False) -> None:
-        """Turn a second device off (one SHC turned on)."""
+        """Turn a second device off (one SHC turned on).
+
+        It stays SHC's until it is seen off: unavailable meanwhile (a device
+        that drops off the network, or appears late after a restart), or not
+        taking the command, it is still SHC's to turn off, never "turned on by
+        a person" (which would make the room step back and leave it heating).
+        The command is sent again by the rule of ``_second_call``.
+        """
         state = self.hass.states.get(entity_id)
         if not valid(state):
-            self._second_on.discard(entity_id)
-            return
+            return  # back, it is turned off then
         assert state is not None
         if entity_id.startswith("climate."):
             if self.house.unmanaged_mode(entity_id) is not None:
@@ -615,20 +621,28 @@ class RoomSecond:
                 self._second_on.discard(entity_id)
                 return
             if STATE_OFF in (state.attributes.get("hvac_modes") or []):
-                ok = state.state == STATE_OFF or await self._second_call(
+                shown_off = state.state == STATE_OFF
+                ok = shown_off or await self._second_call(
                     entity_id, "set_hvac_mode", STATE_OFF, {"hvac_mode": STATE_OFF}
                 )
             else:
                 minimum = float_attr(state, "min_temp")
-                ok = minimum is None or await self._second_call(
+                shown = float_attr(state, ATTR_TEMPERATURE)
+                shown_off = minimum is None or (
+                    shown is not None and close(shown, minimum, step_margin(state))
+                )
+                ok = shown_off or await self._second_call(
                     entity_id, "set_temperature", minimum, {ATTR_TEMPERATURE: minimum}
                 )
         else:
-            ok = not _is_on(state) or await self._second_call(entity_id, SERVICE_TURN_OFF, "off")
-        if ok and not keep:
+            shown_off = not _is_on(state)
+            ok = shown_off or await self._second_call(entity_id, SERVICE_TURN_OFF, "off")
+        if shown_off and not keep:
             self._second_on.discard(entity_id)
+            self.house.async_save()
         elif ok:
-            # Turned off by the room sensor while still used: SHC's, still.
+            # Sent off: SHC's until it shows it (and still used, when turned off
+            # by the room sensor).
             self._second_sent[entity_id] = "off"
 
     async def _second_call(
@@ -708,6 +722,10 @@ class RoomSecond:
         if self._second_echo.is_echo(entity_id, old, new, now):
             # Its report of a command, late (also an older one, through a cloud).
             self._second_echo.confirm(entity_id, new, now)
+            return
+        if entity_id.startswith("climate.") and self.house.unmanaged_mode(entity_id) is not None:
+            # Set to cool, dry or fan by hand: the person's, left alone; its
+            # temperature (also in the same report) is no target of the room.
             return
         sent = self._second_sent.get(entity_id)
         if entity_id in self._second_on:

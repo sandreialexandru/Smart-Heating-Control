@@ -290,7 +290,11 @@ Ce face integrarea:
 - Dacă sursa aleasă e indisponibilă și cealaltă merge, încălzește cealaltă.
   Indisponibilă mai mult decât *Alertă când un dispozitiv e indisponibil mai
   mult de*: un avertisment care spune care încălzește între timp; amândouă
-  indisponibile: alerta importantă, ca la o singură sursă.
+  indisponibile: alerta importantă, ca la o singură sursă. La revenire
+  încălzește din nou cea aleasă; dar dacă între timp criteriul a trecut pe cea
+  care deja încălzește și așteaptă timpul de comutare, aceea continuă (nu cea
+  aleasă câteva minute și apoi înapoi) și devine cea aleasă după ce criteriul a
+  ținut.
 - Camerele, circuitele, *Camere necesare*, timpii minimi și pauza merg ca la o
   singură sursă. În pauză sursele nu sunt comutate, în afară de antiîngheț.
 - Învățarea camerelor e una pentru ambele surse: o pompă pe pardoseală
@@ -394,7 +398,8 @@ din card merge tot la al doilea aparat.
 
 Încălzirea camerei preia imediat, iar cardul spune de ce, când al doilea aparat:
 
-- e indisponibil;
+- e indisponibil (dacă trebuie oprit tocmai atunci, e oprit imediat ce revine:
+  rămâne al lui SHC până e văzut oprit, și peste restart);
 - a fost oprit de mână (până se termină condiția sau se schimbă alegerea);
 - a fost pus de mână pe răcire, uscare sau ventilație (e lăsat în pace);
 - nu poate coborî până la țintă (de exemplu un aer condiționat cu minimul de

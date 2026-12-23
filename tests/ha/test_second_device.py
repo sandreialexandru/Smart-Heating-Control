@@ -1068,3 +1068,123 @@ async def test_a_thermostat_without_heat_mode_is_not_used(
     assert not [c for c in climates.calls if c[0] == "climate.ac"]
     assert _temp(hass, "climate.trv") == 21.5  # 21 + the surplus adjustment of the house
     await _unload(hass, entry)
+
+
+# ---------------------------------------------------------------------------
+# Dropped off the network, an off not taken, cooling set with its temperature
+# ---------------------------------------------------------------------------
+async def test_an_ac_that_drops_out_while_used_is_turned_off_when_back(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Used instead an hour, gone 10 s when the surplus ends, back still heating: turned off."""
+    entry, _ = await _home(hass, freezer, [("Living", _trv_room())])
+    await _surplus(hass, freezer, 1500)
+    await _tick(hass, freezer, 3600)
+    room = _room(entry, "Living")
+    heating = dict(_state(hass, "climate.ac").attributes)
+    hass.states.async_set("climate.ac", "unavailable", {})
+    await _surplus(hass, freezer, 0)
+    hass.states.async_set("climate.ac", "heat", heating)
+    await _tick(hass, freezer, 5)
+    assert _state(hass, "climate.ac").state == "off"
+    assert room.decision.rule != "other_heat"
+    assert _temp(hass, "climate.trv") == 21  # the TRV heats again
+    await _tick(hass, freezer, 2 * 3600)
+    assert _state(hass, "climate.ac").state == "off"
+    await _unload(hass, entry)
+
+
+async def test_a_heater_that_drops_out_when_the_surplus_ends_is_turned_off_when_back(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """An electric heater on a plug: never left on with nobody turning it off."""
+    room = {
+        "source": "switch",
+        "switches": ["input_boolean.floor"],
+        "temperature_sensors": ["sensor.room"],
+        "min_on_minutes": 0,
+        "min_off_minutes": 0,
+        "second_devices": ["input_boolean.heater"],
+        "second_instead": True,
+        "second_criterion": "entity",
+        "second_criterion_entity": "input_boolean.surplus",
+        "second_switch_minutes": 0,
+    }
+    entry, _ = await _home(hass, freezer, [("Office", room)])
+    await hass.services.async_call(
+        "input_boolean", "turn_on", {"entity_id": "input_boolean.surplus"}
+    )
+    await _tick(hass, freezer, 3600)
+    assert _state(hass, "input_boolean.heater").state == "on"
+    hass.states.async_set("input_boolean.heater", "unavailable", {})
+    await hass.services.async_call(
+        "input_boolean", "turn_off", {"entity_id": "input_boolean.surplus"}
+    )
+    await _tick(hass, freezer, 10)
+    hass.states.async_set("input_boolean.heater", "on", {})
+    await _tick(hass, freezer, 5)
+    assert _state(hass, "input_boolean.heater").state == "off"
+    await _unload(hass, entry)
+
+
+async def test_an_ac_that_appears_late_after_a_restart_is_turned_off(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Turned on by SHC before the restart, not there yet when it starts, then heating."""
+    entry, _ = await _home(hass, freezer, [("Living", _trv_room())])
+    await _surplus(hass, freezer, 1500)
+    heating = dict(_state(hass, "climate.ac").attributes)
+    await _unload(hass, entry)
+    hass.states.async_set("climate.ac", "unavailable", {})
+    hass.states.async_set("sensor.pv", "0", {"unit_of_measurement": "W"})
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    await _tick(hass, freezer, 30)
+    hass.states.async_set("climate.ac", "heat", heating)
+    await _tick(hass, freezer, 5)
+    assert _state(hass, "climate.ac").state == "off"
+    assert _room(entry, "Living").decision.rule != "other_heat"
+    await _unload(hass, entry)
+
+
+async def test_an_off_not_taken_is_sent_again(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """The first off is lost; the AC stays SHC's and gets the off once more."""
+    entry, _ = await _home(hass, freezer, [("Living", _trv_room())])
+    await _surplus(hass, freezer, 1500)
+    await _tick(hass, freezer, 600)
+    lost = {"n": 0}
+    real = hass.services.async_services()["climate"]["set_hvac_mode"].job.target
+
+    async def lose_first_off(call: ServiceCall) -> None:
+        if call.data["hvac_mode"] == "off" and lost["n"] == 0:
+            lost["n"] += 1
+            return
+        await real(call)
+
+    hass.services.async_register("climate", "set_hvac_mode", lose_first_off)
+    await _surplus(hass, freezer, 0)
+    room = _room(entry, "Living")
+    assert _state(hass, "climate.ac").state == "heat"  # the off was lost
+    await _tick(hass, freezer, 180)  # after the check delay: sent once more
+    assert _state(hass, "climate.ac").state == "off"
+    assert room.decision.rule != "other_heat"
+    await _unload(hass, entry)
+
+
+async def test_cooling_set_with_its_temperature_is_no_manual_change(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Cool at 18 °C in one report, while used instead: left alone, the room keeps its target."""
+    entry, climates = await _home(hass, freezer, [("Living", _trv_room())])
+    await _surplus(hass, freezer, 1500)
+    await _tick(hass, freezer, 90)
+    climates.by_hand("climate.ac", state="cool", temperature=18)
+    await _tick(hass, freezer, 5)
+    room = _room(entry, "Living")
+    assert room.override is None
+    assert room.second_plan.fallback == "cooling"
+    assert _state(hass, "climate.ac").state == "cool"  # the person's
+    assert _temp(hass, "climate.trv") == 21.5  # the TRV heats again (21 + the surplus)
+    await _unload(hass, entry)

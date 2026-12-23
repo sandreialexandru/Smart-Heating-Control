@@ -214,7 +214,13 @@ class RoomSchedule:
         local = dt_util.as_local(now)  # the day and time of the exercise are local
         if WEEKDAYS[local.weekday()] != self.config[CONF_VALVE_DAY]:
             return False
-        if self.house.paused or self.window_open or self.other_heat or self.override_active:
+        if (
+            self.house.paused
+            or self.window_open
+            or self.other_heat
+            or self.override_active
+            or self.device_mode is not None
+        ):
             # Postponed: it starts when the pause or the manual change ends, the
             # window closes or the other device stops heating.
             return False

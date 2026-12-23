@@ -61,6 +61,7 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 | `valve_exercise` | Mișcarea robinetelor |
 | `window_open` | Fereastră deschisă |
 | `other_heat` | Alt dispozitiv încălzește camera |
+| `device_mode` | Un termostat pus manual pe răcire (dezumidificare, ventilator): lăsat în pace |
 | `manual_override` | Modificare manuală |
 | `vacation` | Vacanță |
 | `house_away` | Mod plecat |

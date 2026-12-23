@@ -261,6 +261,7 @@ class RoomOptimal:
             or self.decision.target.kind == KIND_OFF
             or self.window_open
             or self.other_heat is not None
+            or self.device_mode is not None
         ):
             return None
         gap = self.target_temperature - self.current_temp

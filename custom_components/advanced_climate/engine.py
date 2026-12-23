@@ -38,6 +38,7 @@ from .const import (
     PRESET_ECO,
     PRESET_FROST,
     RULE_CUTOFF,
+    RULE_DEVICE_MODE,
     RULE_FAR,
     RULE_HOUSE_AWAY,
     RULE_MAX,
@@ -161,6 +162,9 @@ class RoomInputs:
     top_up: bool = False
     # Another device heats the room (its entity id), or None.
     other_heat: str | None = None
+    # Every thermostat of the room set by hand to a mode SHC does not run
+    # (cooling, drying, fan only): the first one and its mode, or None.
+    device_mode: tuple[str, str] | None = None
     # The people the room is used by (room option *Used by*), when the house is
     # home: home, nearby or far; None when the room has no such list.
     room_users: str | None = None
@@ -210,6 +214,17 @@ def base_decision(inputs: RoomInputs) -> Decision:
     if inputs.paused:
         return Decision(
             RULE_PAUSE, Target(KIND_NONE), "Paused: only safety commands are sent", key="pause"
+        )
+    if inputs.device_mode is not None:
+        # Set by hand to cool (or dry, fan only): the person's, in every mode of
+        # the house, summer and off included. Nothing is sent, not even safety.
+        entity, mode = inputs.device_mode
+        return Decision(
+            RULE_DEVICE_MODE,
+            Target(KIND_NONE),
+            f"{entity} is on {mode}, set by hand: left alone",
+            key="device_mode",
+            params={"entity": entity, "mode": mode},
         )
     # The valves are exercised in every mode (above all in summer), but not
     # with a window open.
@@ -486,6 +501,7 @@ def decide(inputs: RoomInputs) -> Decision:
             RULE_VALVE_EXERCISE,
             RULE_WINDOW,
             RULE_OTHER_HEAT,
+            RULE_DEVICE_MODE,
             RULE_OVERRIDE,
             # Heating off (frost protection on a device that cannot be turned off).
             RULE_SUMMER,
@@ -579,6 +595,9 @@ def decide(inputs: RoomInputs) -> Decision:
 
 def apply_safety(decision: Decision, inputs: RoomInputs) -> Decision:
     """Clamp to the safety limits and enforce frost protection."""
+    if decision.rule == RULE_DEVICE_MODE:
+        # The devices are the person's while they cool: no limit is sent either.
+        return decision
     target = decision.target
     frost, maximum = inputs.frost_temp, inputs.max_temp
     if target.kind == KIND_TEMPERATURE and target.temperature is not None:

@@ -963,6 +963,7 @@
           "valve_exercise": "Dégommage des vannes",
           "window_open": "Fenêtre ouverte",
           "other_heat": "Chauffée par un autre appareil",
+          "device_mode": "Refroidissement (ou ventilation) manuel : laissé tel quel",
           "manual_override": "Modification manuelle",
           "vacation": "Vacances",
           "house_away": "Mode absent",

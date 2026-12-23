@@ -963,6 +963,7 @@
           "valve_exercise": "Ventilmotionering",
           "window_open": "Fönster öppet",
           "other_heat": "Värms av en annan enhet",
+          "device_mode": "Kylning (eller fläkt) för hand: lämnas i fred",
           "manual_override": "Manuell ändring",
           "vacation": "Semester",
           "house_away": "Bortaläge",

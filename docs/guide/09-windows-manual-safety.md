@@ -97,6 +97,19 @@ switched on: the valve closes and the boiler stops. Switched off in the
 evening: the office follows its schedule again and the radiator heats if the
 room is below its target.
 
+## A thermostat set to cool by hand
+
+SHC heats only. A thermostat of a room (a split, an A/C, the master of a ducted
+system as the heat source) that the person sets to **cool**, **dry** or **fan
+only** (in *heat_cool* or *auto*: while it says it cools or dries) is theirs
+until it leaves that mode: SHC sends it nothing, in every mode of the house
+(*Summer* and *Off* do not turn it off), and as the heat source it is neither
+started nor stopped. When every thermostat of the room is in such a mode the
+room says so (*Cooling (or fan) set by hand: left alone*), asks for no heat and
+learns nothing meanwhile; a TRV next to a split on cool still heats as before.
+Set back to *heat* or *off*, that is a manual change like any
+other, and the device then follows the room again.
+
 ## Manual changes
 
 A **manual change** is any change made by a person: on the thermostat, on the

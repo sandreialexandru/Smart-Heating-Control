@@ -963,6 +963,7 @@
           "valve_exercise": "Protáčení ventilů",
           "window_open": "Otevřené okno",
           "other_heat": "Vytápí jiné zařízení",
+          "device_mode": "Chlazení (nebo ventilátor) ručně: neřízeno",
           "manual_override": "Ruční změna",
           "vacation": "Dovolená",
           "house_away": "Režim pryč",

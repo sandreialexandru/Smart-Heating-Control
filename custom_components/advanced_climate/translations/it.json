@@ -963,6 +963,7 @@
           "valve_exercise": "Movimento delle valvole",
           "window_open": "Finestra aperta",
           "other_heat": "Riscaldata da un altro dispositivo",
+          "device_mode": "Raffrescamento (o ventola) manuale: lasciato com'è",
           "manual_override": "Modifica manuale",
           "vacation": "Vacanza",
           "house_away": "Modalità fuori casa",

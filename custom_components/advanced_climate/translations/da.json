@@ -963,6 +963,7 @@
           "valve_exercise": "Ventilmotionering",
           "window_open": "Vindue åbent",
           "other_heat": "Opvarmet af en anden enhed",
+          "device_mode": "Køling (eller blæser) manuelt: røres ikke",
           "manual_override": "Manuel ændring",
           "vacation": "Ferie",
           "house_away": "Tilstand ude",

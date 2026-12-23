@@ -23,6 +23,12 @@ GitHub releases.
 
 ### Fixed
 
+- ❄️ **A thermostat set to cool by hand is left alone**: a split, an A/C or the
+  master of a ducted system put on cool, dry or fan only gets no command while
+  it stays there (before, the heating target came back after the manual change,
+  e.g. 18 °C at night on cool, and the *Summer* mode turned it off). The room
+  says so, asks for no heat and learns nothing meanwhile; as the heat source it
+  is neither started nor stopped. Set back to heat or off, it is SHC's again.
 - 🏠 **Presence no longer stays on *Far* once the people are removed**: with no
   people chosen nobody can be away, so the house counts as home (before, the last
   presence was kept, also across restarts, and the rooms stayed on *away*).

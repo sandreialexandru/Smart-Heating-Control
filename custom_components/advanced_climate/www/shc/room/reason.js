@@ -23,6 +23,8 @@ export const ReasonMixin = (Base) =>
         limited: temp(p.limited),
         // The other device that heats the room, by its name.
         name: p.entity ? this._hass?.states?.[p.entity]?.attributes?.friendly_name || p.entity : "",
+        // The mode a thermostat was set to by hand (cool, dry, fan only), as Home Assistant names it.
+        mode: p.mode ? this._label(this._hass?.states?.[p.entity], p.mode) : "",
         would: p.preset ? `${this._presetName(a, p.preset)}${num(p.temperature) !== null ? ` ${this._temp(p.temperature)}` : ""}` : temp(p.temperature),
       };
       const fill = (text) => text.replace(/\{(\w+)\}/g, (m, k) => (values[k] !== undefined ? values[k] : m));
@@ -172,6 +174,7 @@ export const ReasonMixin = (Base) =>
       const icons = {
         window_open: "window-open-variant",
         other_heat: "heat-wave",
+        device_mode: "snowflake",
         manual_override: "hand-back-right-outline",
         schedule: "calendar-clock",
         optimal_start: "calendar-clock",

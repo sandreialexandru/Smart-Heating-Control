@@ -963,6 +963,7 @@
           "valve_exercise": "Kranen doorbewegen",
           "window_open": "Raam open",
           "other_heat": "Verwarmd door een ander apparaat",
+          "device_mode": "Koelen (of ventilator) met de hand: niet aangestuurd",
           "manual_override": "Handmatige wijziging",
           "vacation": "Vakantie",
           "house_away": "Modus afwezig",

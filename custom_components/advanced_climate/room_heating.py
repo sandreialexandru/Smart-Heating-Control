@@ -23,6 +23,7 @@ from .const import (
     EVENT_DECISION_CHANGED,
     MODE_OFF,
     MODE_SUMMER,
+    RULE_DEVICE_MODE,
     RULE_MAX,
     RULE_OVERRIDE,
     RULE_PAUSE,
@@ -157,7 +158,12 @@ class RoomHeating:
         """What a decision means for a manual change and the optimal stop."""
         if self.override is not None and decision.rule == RULE_OVERRIDE:
             self.override["applied"] = True
-        if self.override is not None and decision.rule not in (RULE_OVERRIDE, RULE_PAUSE, RULE_MAX):
+        if self.override is not None and decision.rule not in (
+            RULE_OVERRIDE,
+            RULE_PAUSE,
+            RULE_MAX,
+            RULE_DEVICE_MODE,
+        ):
             # A higher rule changes the devices while the manual change lasts:
             # what the person set is set again afterwards. (Pause sends nothing;
             # the maximum limits the manual value for good.)
@@ -181,6 +187,7 @@ class RoomHeating:
             disturbed = (
                 self._window_sensor_open()
                 or self.other_heat is not None
+                or len(self.managed_climates) < len(self.climates)
                 or (house.outdoor_configured and outdoor is None)
                 or self.source_unknown
                 or self._exercise_until is not None
@@ -239,7 +246,7 @@ class RoomHeating:
             return None
         values = [
             v
-            for entity_id in self.climates
+            for entity_id in self.managed_climates
             if (v := climate_temp(self.hass, self.hass.states.get(entity_id), ATTR_TEMPERATURE))
             is not None
         ]
@@ -306,7 +313,7 @@ class RoomHeating:
         if target.kind == KIND_NONE and (stored := self._override_target()) is not None:
             return self._resolve_temperature(stored)
         if target.kind == KIND_NONE:
-            for entity_id in self.climates:
+            for entity_id in self.managed_climates or self.climates:
                 value = climate_temp(self.hass, self.hass.states.get(entity_id), ATTR_TEMPERATURE)
                 if value is not None:
                     return value
@@ -364,6 +371,9 @@ class RoomHeating:
             # The valves are exercised, or kept open or topped up for the heat
             # source: no heat is asked for.
             pass
+        elif self.device_mode is not None:
+            # Set by hand to cool (or dry, fan only): the room asks for no heat.
+            self.device_verdicts = {}
         elif self.source == SOURCE_SWITCH or self.command_mode == COMMAND_HVAC:
             demand = bool(self._relay_on)
         elif self.boost:
@@ -371,7 +381,8 @@ class RoomHeating:
         else:
             hysteresis = float(self.config[CONF_HYSTERESIS])
             verdicts: dict[str, Verdict] = {}
-            for entity_id in self.climates:
+            # Not a split set to cool next to TRVs that heat: it asks for no heat.
+            for entity_id in self.managed_climates:
                 state = self.hass.states.get(entity_id)
                 expected = self.not_accepted.get(entity_id)
                 if expected is not None and valid(state) and self._matches(state, expected):  # type: ignore[arg-type]

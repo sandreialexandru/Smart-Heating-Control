@@ -963,6 +963,7 @@
           "valve_exercise": "Antibloqueo de válvulas",
           "window_open": "Ventana abierta",
           "other_heat": "Calentada por otro aparato",
+          "device_mode": "Refrigeración (o ventilador) manual: no se toca",
           "manual_override": "Cambio manual",
           "vacation": "Vacaciones",
           "house_away": "Modo ausente",

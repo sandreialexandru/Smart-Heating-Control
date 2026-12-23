@@ -74,6 +74,7 @@ from .util import (
     heat_mode,
     iso,
     system_unit,
+    unmanaged_mode,
     valid,
 )
 
@@ -417,7 +418,8 @@ class HouseSource:
         """Keep a heat source not in use stopped (off, or at its idle temperature if
         boosted); False while it still runs its minimum on time."""
         state = self.hass.states.get(entity_id)
-        if not valid(state):
+        if not valid(state) or self.unmanaged_mode(entity_id) is not None:
+            # Set by hand to cool (or dry, fan only): the person's, not stopped.
             return True
         boost = self._source_boost(state)  # type: ignore[arg-type]
         is_on = self._source_is_on(state, boost)  # type: ignore[arg-type]
@@ -454,6 +456,10 @@ class HouseSource:
                 return
         state = self.hass.states.get(boiler)
         if not valid(state):
+            return
+        if self.unmanaged_mode(boiler) is not None:
+            # A thermostat as the heat source, set by hand to cool (or dry, fan
+            # only): neither started nor stopped until it leaves that mode.
             return
         boost = self._source_boost(state)  # type: ignore[arg-type]
         is_on = self._source_is_on(state, boost)  # type: ignore[arg-type]
@@ -850,6 +856,34 @@ class HouseSource:
             "until": iso(self._source_wait_until) if self.source_waiting else None,
         }
 
+    def unmanaged_mode(self, entity_id: str) -> str | None:
+        """The mode a thermostat was set to by hand that SHC does not run, or None.
+
+        One that cooled in auto or heat_cool counts until it leaves that mode or
+        heats: at its temperature it only idles, and is still cooling the room.
+        """
+        state = self.hass.states.get(entity_id)
+        if state is None or not valid(state):
+            return None
+        mode = unmanaged_mode(state)
+        if state.state not in ("auto", "heat_cool"):
+            self._cooled_in.pop(entity_id, None)
+            return mode
+        if mode is not None:
+            self._cooled_in[entity_id] = (state.state, mode)
+            return mode
+        known = self._cooled_in.get(entity_id)
+        if known is None:
+            return None
+        if known[0] != state.state or state.attributes.get("hvac_action") in (
+            "heating",
+            "preheating",
+            "defrosting",
+        ):
+            del self._cooled_in[entity_id]
+            return None
+        return known[1]
+
     def heat_source_state(self) -> tuple[bool, bool | None]:
         """(configured, running) of the heat source of the house in use.
 
@@ -861,6 +895,8 @@ class HouseSource:
         state = self.hass.states.get(entity_id)
         if not valid(state):
             return True, None
+        if self.unmanaged_mode(entity_id) is not None:
+            return True, False  # it cools (dries, blows): no heat from it
         if entity_id.startswith("climate.") and "hvac_action" in state.attributes:  # type: ignore[union-attr]
             # A thermostat in heat mode may be idle: it runs only while heating.
             return True, state.attributes["hvac_action"] == "heating"  # type: ignore[union-attr]

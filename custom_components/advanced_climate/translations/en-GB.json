@@ -963,6 +963,7 @@
           "valve_exercise": "Valve exercise",
           "window_open": "Window open",
           "other_heat": "Heated by another device",
+          "device_mode": "Cooling (or fan) set by hand: left alone",
           "manual_override": "Manual change",
           "vacation": "Holiday",
           "house_away": "Mode away",

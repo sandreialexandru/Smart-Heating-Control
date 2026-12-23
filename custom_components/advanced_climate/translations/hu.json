@@ -963,6 +963,7 @@
           "valve_exercise": "Szelepmozgatás",
           "window_open": "Nyitott ablak",
           "other_heat": "Más eszköz fűti",
+          "device_mode": "Kézi hűtés (vagy ventilátor): nem vezérli",
           "manual_override": "Kézi módosítás",
           "vacation": "Szabadság",
           "house_away": "Away mód",

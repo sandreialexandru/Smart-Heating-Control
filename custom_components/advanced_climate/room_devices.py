@@ -283,7 +283,7 @@ class RoomDevices(RoomRelay, RoomCalibration):
                 await _at_once(
                     *(
                         self._async_apply_climate(entity_id, target, force)
-                        for entity_id in self.climates
+                        for entity_id in self.managed_climates
                     )
                 )
             )
@@ -928,6 +928,14 @@ class RoomDevices(RoomRelay, RoomCalibration):
         delay; ``force`` (the verification) sends it anyway.
         """
         name = field or key
+        mode = self.house.unmanaged_mode(entity_id)
+        if mode is not None:
+            # Set by hand to cool (or dry, fan only): the person's until it leaves
+            # that mode. Nothing is sent, whatever the rule (MANAGED_HVAC_MODES).
+            _LOGGER.debug(
+                "%s: %s is on %s, set by hand: %s not sent", self.name, entity_id, mode, service
+            )
+            return False
         now = dt_util.utcnow()
         waiting = self.pending_command.setdefault(entity_id, {})
         pending = waiting.get(name)
@@ -1069,7 +1077,7 @@ class RoomDevices(RoomRelay, RoomCalibration):
                     await self._async_heat_to_max(entity_id)
                     return False
 
-                sent = any(await _at_once(*(keep_on(e) for e in self.climates)))
+                sent = any(await _at_once(*(keep_on(e) for e in self.managed_climates)))
             self._relay_held = held and want
             return sent
         if not released and self._relay_must_wait(actual, now):
@@ -1093,7 +1101,7 @@ class RoomDevices(RoomRelay, RoomCalibration):
                     self.max_sent.discard(entity_id)
                 return sent
 
-            ok = all(await _at_once(*(climate(e) for e in self.climates)))
+            ok = all(await _at_once(*(climate(e) for e in self.managed_climates)))
         if ok:
             self._relay_on = want
             self._relay_held = held and want

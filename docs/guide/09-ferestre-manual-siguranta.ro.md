@@ -98,6 +98,20 @@ robinetelor așteaptă până se oprește.
 splitul: robinetul se închide și centrala se oprește. Seara splitul e oprit:
 biroul urmează din nou programul, iar caloriferul încălzește dacă e sub țintă.
 
+## Un termostat pus manual pe răcire
+
+SHC face doar încălzire. Un termostat al camerei (un split, un aparat de aer
+condiționat, termostatul principal al unui sistem pe tubulatură pus ca sursă de
+căldură) pus manual pe **răcire**, **dezumidificare** sau **doar ventilator** (pe
+*heat_cool* sau *auto*: cât raportează că răcește sau dezumidifică) rămâne al
+utilizatorului cât stă în acel mod: SHC nu îi trimite nimic, în orice mod al
+casei (*Summer* și *Off* nu îl opresc), iar ca sursă de căldură nu e nici
+pornit, nici oprit. Când toate termostatele camerei sunt într-un astfel de mod,
+camera o spune (*Răcire (sau ventilator) pusă manual: lăsat în pace*), nu cere
+căldură și nu învață nimic între timp; un TRV de lângă un split pe răcire
+încălzește în continuare. Pus înapoi pe *heat* sau *off*, e o modificare
+manuală ca oricare alta, apoi aparatul urmează din nou camera.
+
 ## Modificările manuale
 
 O **modificare manuală** e orice schimbare făcută de o persoană: pe termostat,

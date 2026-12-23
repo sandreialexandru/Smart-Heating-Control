@@ -13,7 +13,7 @@ from homeassistant.core import HomeAssistant, State
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
 
-from .const import AGG_MEDIAN, AGG_MIN
+from .const import AGG_MEDIAN, AGG_MIN, COOLING_ACTIONS, MANAGED_HVAC_MODES
 
 INVALID = {"unknown", "unavailable", "", None}
 
@@ -176,6 +176,23 @@ def aggregate(values: list[float], method: str) -> float | None:
     if method == AGG_MEDIAN:
         return float(statistics.median(values))
     return round(sum(values) / len(values), 2)
+
+
+def unmanaged_mode(state: State | None) -> str | None:
+    """The mode a thermostat was set to that SHC does not run, or None.
+
+    Cooling, drying or fan only (``MANAGED_HVAC_MODES``); in heat_cool or auto
+    only while hvac_action says it cools or dries. Unknown or
+    unavailable: None (nothing known that SHC should not touch).
+    """
+    if state is None or state.state in ("unknown", "unavailable"):
+        return None
+    mode = str(state.state)
+    if mode not in MANAGED_HVAC_MODES:
+        return mode
+    if mode in ("heat_cool", "auto") and state.attributes.get("hvac_action") in COOLING_ACTIONS:
+        return "cool" if state.attributes.get("hvac_action") == "cooling" else "dry"
+    return None
 
 
 def heat_mode(modes: list[str] | None) -> str:

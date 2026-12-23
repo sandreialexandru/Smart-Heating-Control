@@ -108,6 +108,9 @@ RULE_VALVE_EXERCISE: Final = "valve_exercise"
 RULE_WINDOW: Final = "window_open"
 # Another device the person uses heats the room (a split in heat mode): the room steps back.
 RULE_OTHER_HEAT: Final = "other_heat"
+# A thermostat of the room set by hand to a mode SHC does not run (cooling, drying,
+# fan only): SHC leaves the room's devices alone until it leaves that mode.
+RULE_DEVICE_MODE: Final = "device_mode"
 RULE_OVERRIDE: Final = "manual_override"
 RULE_VACATION: Final = "vacation"
 RULE_HOUSE_AWAY: Final = "house_away"
@@ -135,6 +138,7 @@ RULES: Final = (
     RULE_VALVE_EXERCISE,
     RULE_WINDOW,
     RULE_OTHER_HEAT,
+    RULE_DEVICE_MODE,
     RULE_OVERRIDE,
     RULE_VACATION,
     RULE_HOUSE_AWAY,
@@ -575,3 +579,11 @@ DEVICE_LIMIT_HOURS: Final = 24
 MAX_DECISION_LOG: Final = 100
 # Alerts kept for the history of the panel (each with its start and end), per house.
 MAX_ALERT_LOG: Final = MAX_DECISION_LOG
+
+# The HVAC modes SHC runs a thermostat in: off and heating (heat_cool and auto
+# while it does not say it cools). Any other mode (cool, dry, fan_only...) is the
+# person's: no command goes to the device while it is in it, the heat source
+# included. The one place that says which modes SHC handles: a future cooling
+# would add its modes here and command them instead of leaving them alone.
+MANAGED_HVAC_MODES: Final = frozenset({"off", "heat", "heat_cool", "auto"})
+COOLING_ACTIONS: Final = frozenset({"cooling", "drying"})

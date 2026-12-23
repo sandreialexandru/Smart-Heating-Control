@@ -963,6 +963,7 @@
           "valve_exercise": "Rozruszanie zaworów",
           "window_open": "Otwarte okno",
           "other_heat": "Grzanie innym urządzeniem",
+          "device_mode": "Chłodzenie (lub wentylator) ręcznie: bez sterowania",
           "manual_override": "Ręczna zmiana",
           "vacation": "Wyjazd",
           "house_away": "Tryb nieobecności",

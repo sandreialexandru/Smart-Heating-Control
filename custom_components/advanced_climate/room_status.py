@@ -27,6 +27,7 @@ from .const import (
     CONF_TEMP_SENSORS,
     CONF_WINDOW_SENSORS,
     PRESETS,
+    RULE_DEVICE_MODE,
     RULE_PAUSE,
     SOURCE_SWITCH,
 )
@@ -56,7 +57,7 @@ class RoomStatus:
         if (
             decision is None
             or decision.target.kind == KIND_OFF
-            or decision.rule == RULE_PAUSE
+            or decision.rule in (RULE_PAUSE, RULE_DEVICE_MODE)
             or self.current_temp is None
             or self.target_temperature is None
             or self.current_temp >= self.target_temperature

@@ -61,6 +61,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | `valve_exercise` | Valve exercise |
 | `window_open` | Window open |
 | `other_heat` | Another device heats the room |
+| `device_mode` | A thermostat set to cool (dry, fan only) by hand: left alone |
 | `manual_override` | Manual change |
 | `vacation` | Vacation |
 | `house_away` | Mode away |

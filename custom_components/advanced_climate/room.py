@@ -310,6 +310,9 @@ class Room(
         # last state known of each (kept while one is unknown or unavailable).
         self.other_heat: str | None = None
         self._other_heat_known: dict[str, bool] = {}
+        # Every thermostat of the room set by hand to cool (or dry, fan only):
+        # the first one and its mode; SHC leaves the room alone meanwhile.
+        self.device_mode: tuple[str, str] | None = None
         self.temp_drop = TemperatureDrop()
         # What the thermostats held before the window took the room, and until
         # when a device may still report those values as its own: a sleepy TRV
@@ -820,8 +823,15 @@ class Room(
             # a change of a person not handled yet).
             self.seen_states[entity_id] = new
             self._note_report(entity_id, old, new)
-            self._remember_preset_temp(new)
-            if self._check_device_limit(entity_id, old, new):
+            cools = self.house.unmanaged_mode(entity_id) is not None
+            if not cools:
+                self._remember_preset_temp(new)
+            if cools:
+                # Set by hand to cool (dry, fan only): its temperature is no
+                # heating target, for this room or the others; left alone.
+                self.sent.forget(entity_id)
+                self.pending_command.pop(entity_id, None)
+            elif self._check_device_limit(entity_id, old, new):
                 pass  # its own limit, not a person
             elif self._check_auto_return(entity_id, old, new, event.context):
                 pass  # back in auto by itself after heat, not a person
@@ -910,6 +920,31 @@ class Room(
             and (v := temp_state(self.hass, entity_id, self.house.unit)) is not None
         ]
         return aggregate(values, self.config[CONF_TEMP_AGGREGATION])
+
+    @property
+    def managed_climates(self) -> list[str]:
+        """The thermostats SHC commands now: not one set by hand to cool."""
+        return [e for e in self.climates if self.house.unmanaged_mode(e) is None]
+
+    def _device_mode_now(self) -> tuple[str, str] | None:
+        """The first thermostat and its mode, when every thermostat of the room
+        that reports a state is in a mode SHC does not run (cool, dry, fan only).
+
+        One still heating (a TRV next to a split set to cool) keeps the room
+        SHC's: the split is still left alone, by ``_send``. Unknown or
+        unavailable ones do not count.
+        """
+        found: tuple[str, str] | None = None
+        for entity_id in self.climates:
+            state = self.hass.states.get(entity_id)
+            if not valid(state):
+                continue
+            mode = self.house.unmanaged_mode(entity_id)
+            if mode is None:
+                return None
+            if found is None:
+                found = (entity_id, mode)
+        return found
 
     def _other_heat_now(self) -> str | None:
         """The other device that heats the room now (the first one), or None.
@@ -1146,6 +1181,7 @@ class Room(
         """
         house = self.house
         self.other_heat = self._other_heat_now()
+        self.device_mode = self._device_mode_now()
         vacation = house.vacation_active(now)
         preheat = not vacation and house.vacation_preheating(now)
         room_users = self._room_users(now)
@@ -1211,5 +1247,6 @@ class Room(
             keep_open_temp=self._keep_open_temp(),
             top_up=self.id in house.top_up_rooms,
             other_heat=self.other_heat,
+            device_mode=self.device_mode,
             room_users=room_users,
         )

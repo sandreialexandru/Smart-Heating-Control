@@ -87,7 +87,7 @@ class RoomRelay:
             return bool(self._relay_on)
         now = dt_util.utcnow()
         found: list[bool] = []
-        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.climates:
+        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.managed_climates:
             state = self.hass.states.get(entity_id)
             if not valid(state):
                 continue
@@ -104,7 +104,7 @@ class RoomRelay:
         """The relays (or on / off thermostats) that never reported the state sent
         to them get it once more, then an alert."""
         mismatched: list[tuple[str, str]] = []
-        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.climates:
+        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.managed_climates:
             state = self.hass.states.get(entity_id)
             pending = self.pending_command.get(entity_id, {}).get("state")
             # Reported (the command, or a person's change) or there already: fine.
@@ -175,7 +175,7 @@ class RoomRelay:
                 await self._async_verify_relay(expected)
                 return
             mismatched = []
-            for eid in self.climates:
+            for eid in self.managed_climates:
                 state = self.hass.states.get(eid)
                 if not valid(state) or self._matches(state, expected):  # type: ignore[arg-type]
                     continue

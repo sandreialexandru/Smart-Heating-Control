@@ -164,6 +164,8 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
         self._last_askers: list[str] = []
         self.boiler_on: bool | None = None
         self.source_changed: dict[str, datetime] = {}
+        # Thermostats seen cooling in auto or heat_cool: {entity: (state, mode)}.
+        self._cooled_in: dict[str, tuple[str, str]] = {}
         self._source_running_since: datetime | None = None
         self._frost_started = False  # heat source started for frost protection while paused
         # Circuits turned on in a pause for frost protection: off again once it

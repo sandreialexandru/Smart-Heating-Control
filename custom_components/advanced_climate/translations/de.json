@@ -963,6 +963,7 @@
           "valve_exercise": "Ventilbewegung",
           "window_open": "Fenster offen",
           "other_heat": "Von einem anderen Gerät beheizt",
+          "device_mode": "Kühlen (oder Lüfter) von Hand: wird nicht gesteuert",
           "manual_override": "Manuelle Änderung",
           "vacation": "Urlaub",
           "house_away": "Modus abwesend",

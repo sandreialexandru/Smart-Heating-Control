@@ -231,6 +231,7 @@ class RoomAlerts:
             and target is not None
             and not self.window_open
             and self.other_heat is None
+            and self.device_mode is None
             and not house.paused
             and rule
             not in (RULE_SAFETY, RULE_WINDOW, RULE_OTHER_HEAT, RULE_PAUSE, RULE_VALVE_EXERCISE)

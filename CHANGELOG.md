@@ -23,6 +23,9 @@ GitHub releases.
 
 ### Fixed
 
+- 🏠 **Presence no longer stays on *Far* once the people are removed**: with no
+  people chosen nobody can be away, so the house counts as home (before, the last
+  presence was kept, also across restarts, and the rooms stayed on *away*).
 - 🇺🇦 Ukrainian: the *On / off* command said that the thermostat keeps the
   temperature; the integration does.
 

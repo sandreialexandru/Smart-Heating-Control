@@ -141,8 +141,11 @@ class HousePresence:
         raw = raw_house_presence(
             list(classes.values()), opts[CONF_HOME_RULE], sensors_home, self.guest
         )
-        if raw is None and self.presence.current is None:
-            raw = PRESENCE_HOME  # no information at all: assume home (safe for comfort)
+        if raw is None and (self.presence.current is None or not as_list(opts.get(CONF_PERSONS))):
+            # No information at all: assume home (safe for comfort). Also with no
+            # people chosen (removed later): nobody can be away, so the presence
+            # known before (far, kept across restarts) no longer holds.
+            raw = PRESENCE_HOME
         # A departure counts from when the house really stopped being home, so a
         # restart or a change of the settings does not start the departure delay
         # again: the last move of a person, or later a presence sensor that held

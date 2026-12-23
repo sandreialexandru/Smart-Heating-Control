@@ -440,6 +440,36 @@ CONF_WINDOW_SENSORS: Final = "window_sensors"
 # Other devices that heat the room, used by the person (climate entities): while one
 # heats, the room does not heat from its own system.
 CONF_OTHER_HEAT: Final = "other_heat"
+# A second device of the room (an AC, a heat pump, an electric heater, an infrared
+# panel...): climate entities or relays the room uses besides its own heating.
+CONF_SECOND_DEVICES: Final = "second_devices"
+# How a thermostat among them is commanded: it keeps the temperature sent, or it
+# is turned on and off by the room sensor (relays always are).
+CONF_SECOND_COMMAND: Final = "second_command"
+# Used instead of the room's own heating while its criterion is met.
+CONF_SECOND_INSTEAD: Final = "second_instead"
+# Used with the room's own heating while the room is far below its target.
+CONF_SECOND_HELP: Final = "second_help"
+CONF_SECOND_CRITERION: Final = "second_criterion"
+CONF_SECOND_PV_THRESHOLD: Final = "second_pv_threshold"  # W, with the PV sensor of the house
+CONF_SECOND_OUTDOOR: Final = "second_outdoor"  # °C, the outdoor criteria
+CONF_SECOND_ENTITY: Final = "second_criterion_entity"
+# Minutes the criterion must stay changed before the room switches.
+CONF_SECOND_SWITCH_MINUTES: Final = "second_switch_minutes"
+# Degrees added on the second device while it is used instead (heating levels only).
+CONF_SECOND_OFFSET: Final = "second_offset"
+# Helping: the room at least this far below its target (°C).
+CONF_SECOND_HELP_BELOW: Final = "second_help_below"
+# Helping also during the optimal start, and only while the criterion is met.
+CONF_SECOND_HELP_START: Final = "second_help_optimal_start"
+CONF_SECOND_HELP_CRITERION: Final = "second_help_criterion"
+# The outdoor temperature is above the threshold (an AC heats well when it is mild).
+CRITERION_MILD: Final = "mild"
+SECOND_CRITERIA: Final = ("pv_surplus", "cheap_power", "mild", "cold", "entity")
+# What the room uses now, and the choice of its select.
+SECOND_INSTEAD: Final = "instead"
+SECOND_HELPING: Final = "help"
+SECOND_CHOICES: Final = ("auto", "primary", "secondary")
 # Who uses the room: persons, or switches / helpers on while it is used (empty = everyone).
 CONF_ROOM_USERS: Final = "room_users"
 CONF_LINKED_WINDOW_SENSORS: Final = "linked_window_sensors"
@@ -559,6 +589,18 @@ ROOM_DEFAULTS: Final = {
     CONF_VALVE_DAY: "sun",
     CONF_VALVE_TIME: "10:00:00",
     CONF_DEVICE_CHANGE: DEVICE_CHANGE_DEVICE,
+    CONF_SECOND_DEVICES: [],
+    CONF_SECOND_COMMAND: "temperature",
+    CONF_SECOND_INSTEAD: False,
+    CONF_SECOND_HELP: False,
+    CONF_SECOND_CRITERION: "pv_surplus",
+    CONF_SECOND_PV_THRESHOLD: 1000.0,
+    CONF_SECOND_OUTDOOR: 5.0,
+    CONF_SECOND_SWITCH_MINUTES: 15,
+    CONF_SECOND_OFFSET: 0.0,
+    CONF_SECOND_HELP_BELOW: 1.0,
+    CONF_SECOND_HELP_START: False,
+    CONF_SECOND_HELP_CRITERION: False,
 }
 
 # Generic Thermostat option keys holding the preset temperatures.

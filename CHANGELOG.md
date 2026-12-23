@@ -7,6 +7,20 @@ GitHub releases.
 
 ## Unreleased
 
+### New
+
+- 🔁 **A second device in a room**: an air conditioner, an air-to-air heat pump,
+  an electric heater or an infrared panel next to the room's own heating, switched
+  by SHC (room options, *Windows and doors* → *Second device*). Two switches, each
+  with its explanation: *Use it instead, by a condition* (solar surplus, cheap
+  power, mild or cold outside, an entity of yours; the room's own heating steps
+  back and the boiler is not asked for that room) and *Use it as a help* (it heats
+  together with the room's heating while the room is far below its target, 1 °C by
+  default). Both can be on. A select and a row of buttons in the card choose
+  *Automatic*, the room's own heating or the second device; a chip under *Now*
+  says what heats and why; its heating time is apart. Only the fields that apply
+  are shown, and nothing changes for rooms without one. Guide: chapter 8.
+
 ### Improved
 
 - 🌡️ **A new room starts with the *Temperature* command** (before: *Preset*), which

@@ -311,6 +311,7 @@ convector, cameră mică). Cu calorifere lente sau încălzire în pardoseală, 
 | **Ferestre din alte camere** | Ferestre care răcesc și camera aceasta, de exemplu ușa de balcon din sufragerie pentru hol. |
 | **Detectează ferestrele deschise din temperatură** | O scădere rapidă a temperaturii e tratată ca fereastră deschisă 15 minute. Util pentru camere fără senzori de fereastră. |
 | **Alte dispozitive care încălzesc camera** | Dispozitive folosite de om pentru a încălzi camera, de exemplu un split (entități `climate`, nu dispozitive ale camerei). Cât unul încălzește, camera se retrage. Vezi [alt dispozitiv încălzește camera](09-ferestre-manual-siguranta.ro.md#alt-dispozitiv-încălzește-camera). |
+| **Al doilea aparat** | Alt aparat pe care SHC îl comandă singur ca să încălzească această cameră: un aer condiționat, un radiator electric, un panou cu infraroșu (un termostat `climate` sau un releu). Folosit în locul încălzirii camerei după o condiție, sau ca ajutor. Gol = niciunul și nu se mai cere nimic. Vezi [al doilea aparat al camerei](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei). |
 
 Al doilea formular, **Ferestre: întârzieri și acțiune**:
 
@@ -355,6 +356,21 @@ anticipată**:
 
 Detalii: [capitolul 4](04-program.ro.md) și
 [capitolul 7](07-anticipare-si-invatare.ro.md).
+
+## Pasul 7b: Al doilea aparat (doar cu unul)
+
+Cu un **Al doilea aparat** ales la pasul 6, după program urmează:
+
+1. **Al doilea aparat**: două comutatoare, *Folosește-l în loc, după o
+   condiție* și *Folosește-l ca ajutor* (cel puțin unul). *În loc* nu e oferit
+   pentru caloriferele simple.
+2. **Al doilea aparat: cum e folosit**: doar câmpurile comutatoarelor alese
+   (comanda unui termostat, condiția, timpul de comutare, gradele în plus,
+   pragul ajutorului, ajutorul la pornirea optimă).
+3. **Al doilea aparat: condiția**: doar când condiția cere o valoare (pragul
+   de surplus, temperatura de afară, entitatea).
+
+Toate câmpurile: [al doilea aparat al camerei](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei).
 
 ## Pasul 8: Extra
 

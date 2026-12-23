@@ -301,6 +301,158 @@ What the integration does:
   circuits. Use an automation there. A hybrid unit that chooses by itself
   (one thermostat for both) needs no secondary source.
 
+## Second device in a room
+
+Many rooms have a second way to heat besides their radiators or floor: an air
+conditioner, an air-to-air heat pump, an electric heater, an infrared panel, a
+towel rail on a smart plug. The **Second device** of a room lets SHC switch it
+itself, for that room only. The heat source of the house (and its secondary
+source) stays as it is.
+
+It is set in the room options, at **Windows and doors**: the field **Second
+device** (a `climate` thermostat, or a relay such as a `switch`). With a device
+chosen, after the schedule come the forms **Second device**. Without one,
+nothing changes and nothing more is asked.
+
+It is not one of the room's own devices, nor one of the *Other devices that
+heat the room*: those are the devices used by hand, which SHC only reads.
+
+### Two ways to use it
+
+| Switch | What the second device does |
+| --- | --- |
+| **Use it instead, by a condition** | While a condition is met, it heats the room **instead of** the room's own heating. The room's own devices step back, as when [another device heats the room](09-windows-manual-safety.md#another-device-heats-the-room), and the room asks the heat source of the house for nothing. Otherwise it stays off. |
+| **Use it as a help** | While the room is far below its target, it heats **together with** the room's own heating, and stops close to the target. |
+
+At least one is needed; both may be on. With both: while the condition is met
+only the second device heats; otherwise the room's own heating heats and the
+second device helps when the room is far below the target.
+
+*Instead* is not offered for plain radiators (no TRV, no relay): they heat
+whenever the boiler runs, so they cannot step back. There the second device can
+only help.
+
+### The forms
+
+**Second device: how it is used** shows only what applies:
+
+| Field | When | Default | What it does |
+| --- | --- | --- | --- |
+| How the thermostat is commanded | a `climate` device | Temperature | *Temperature*: it gets the target of the room and keeps it with its own sensor (most air conditioners). *On / off by the room sensor*: the room temperature turns it on and off, with the hysteresis of the room, and it heats as far as it can while on. A relay is always switched by the room temperature. |
+| Used instead while | Instead | Solar surplus | The condition: *Solar surplus*, *Cheap power*, *Mild outside*, *Cold outside*, *Your own entity*. Only the ones the house has set up are offered. |
+| Switch once the condition has held for | Instead | 15 min (0 – 240) | How long the condition must stay changed before the room switches, so a cloud does not switch it back and forth. |
+| Degrees added on the second device | Instead | 0 (0 – 3 °C) | While it heats instead, its target is this much higher, e.g. 2 makes 19 °C into 21 °C, to store the cheap energy as heat. Not on Away or frost protection, never above the maximum temperature. It **replaces** the surplus adjustment of the house for this device (they are not added). |
+| Help when the room is below its target by | Help | 1 °C (0.2 – 5) | The help starts this far below the target. It stops close to the target: at the hysteresis of the room below it, or at half this value when that is smaller. |
+| Help during the optimal start too | Help, with optimal start on | off | During an optimal start the second device helps from the beginning, so the level is reached sooner. |
+| Help only while a condition is met | Help without Instead | off | The help only while a condition is met (e.g. cheap power), chosen on the next form. With Instead on, the help uses no condition of its own. |
+
+Then, only when the condition needs a value, **Second device: the condition**:
+
+| Condition | Field | Default |
+| --- | --- | --- |
+| Solar surplus | *Solar surplus from*: the value the PV surplus sensor of the house must reach | 1000 W |
+| Mild outside / Cold outside | *Outdoor temperature*: used while it is warmer (Mild) or colder (Cold) than this | 5 °C |
+| Your own entity | *Entity*: used while it is on (`binary_sensor`, `input_boolean`, `switch`) | – |
+
+*Cheap power* needs no value: it uses the price sensor and the *Low price up to*
+(or the low price entity) of the house, as the [dynamic tariff](#dynamic-tariff).
+
+The 5 °C of *Mild outside* is only a starting value: set the outdoor
+temperature from which the device heats well enough (or cheaply enough) for
+you. Example: an air conditioner that is cheaper than gas above 3 °C gets *Mild
+outside* and 3 °C.
+
+With *Solar surplus*, mind the power of the device: a sensor of the power sent
+to the grid drops as soon as the device starts, and the room would switch back
+and forth. The production of the panels avoids that.
+
+Checks of the forms: a relay (or a thermostat turned on and off) needs a room
+temperature sensor; a condition needs what the house uses for it (PV sensor,
+price sensor and low price, outdoor sensor or weather).
+
+### What it follows
+
+Instead, the second device gets the target the room would have: the schedule,
+the levels, optimal start and stop, presence, *Used by*, vacation, Away, the
+manual changes. It stays off, and the room's own heating decides, with:
+
+- a window open, the pause, the mode *Off*, *Summer*, outside the heating
+  season, warm outside (the outdoor cutoff);
+- frost protection: the minimum is kept by the room's own heating;
+- a manual change made on the room's own devices (a TRV turned by hand): it is
+  kept as any manual change, 2 hours by default, on the room's own heating.
+
+A temperature set by hand on the second device while it heats instead becomes
+the manual change of the room, kept on the second device. A temperature set from
+the card goes to the second device too.
+
+The room's own heating takes over at once, and the card says why, when the
+second device:
+
+- is unavailable;
+- was turned off by hand (until the condition ends, or the choice changes);
+- was set to cool, dry or fan by hand (left alone);
+- cannot go as low as the target (e.g. an air conditioner whose minimum is 16 °C
+  and an Eco level of 15 °C);
+- would be switched by the room temperature, and the room has none now.
+
+While the second device heats instead, the room never keeps a valve open for the
+boiler and is not topped up; the valve exercise waits until it is over.
+
+A device switched by the room temperature (a relay, or *On / off by the room
+sensor*) keeps the *Minimum on time* and *Minimum off time* of the room, when
+the room has them.
+The *Child lock* of the room covers the second device too: a temperature set on
+it, or turning it off, is undone while SHC uses it. Unavailable longer than
+*Alert when a device is unavailable longer than*: the same alert as for the
+room's own devices.
+
+An air conditioner turned on by hand (not by SHC) counts as another device
+heating the room: the room steps back, as with the *Other devices that heat the
+room*.
+
+### The choice of the room
+
+With *Instead* on, the room gets a select **Second device** and the card a row
+of buttons under the arc: `Automatic | Own heating | <the device>`.
+
+- **Automatic**: the condition decides.
+- **Room's own heating** or **Second device**: only that one heats, whatever the
+  condition says. A choice made by hand applies at once.
+
+Under *Now* a chip says what heats and why: *Heating with AC · solar surplus ·
+23 °C*, *AC helps · far below the target*, or *AC turned off by hand: the room's
+own heating heats*. A tap opens the device.
+
+### Heating time and learning
+
+The heating time of the second device is apart: the sensor *Heating time of the
+second device* and a row under the room's own heating time in the card details.
+The heating time of the room counts only its own heating.
+
+While the second device heats, the learning of the room waits: the room warms
+faster than by its own heating, and that would spoil what it learned. The alert
+*Heating without effect* is not raised then either.
+
+### Examples
+
+- **Radiators with TRVs and an air conditioner, solar panels.** Instead, *Solar
+  surplus* from 1500 W, 2 degrees added. At noon the air conditioner heats the
+  living room to 23 °C (21 + 2), the TRVs close, the boiler stays off for that
+  room; in the evening the TRVs take over.
+- **Underfloor heating and an electric heater.** Help, 1.5 °C, with the optimal
+  start. On a cold morning the heater starts with the floor and stops near the
+  target, while the floor goes on alone.
+- **Boiler and air-to-air heat pump in the bedroom.** Instead by *Mild outside*
+  above 3 °C, and Help. In autumn the heat pump heats alone; in January the
+  radiators heat and the heat pump helps when the room is far below its target.
+- **Bathroom with plain radiators and a towel rail on a plug.** Only Help is
+  offered; the room needs its temperature sensor, which switches the plug.
+- **A room with the Generic Thermostat.** The second device works the same: the
+  Generic Thermostat steps back while it heats instead.
+- **The Whole house zone.** It may have a second device too, e.g. one air
+  conditioner in an open flat.
+
 ## When a room "heats"
 
 For the learning and the heating time, a room **heats only while its source

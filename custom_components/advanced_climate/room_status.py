@@ -64,6 +64,8 @@ class RoomStatus:
             or self.heating
             or self._exercise_until is not None
             or self.opened_for_source
+            # Its second device heats it (instead or as a help).
+            or self.second_plan.use is not None
         ):
             return None
         house = self.house
@@ -113,6 +115,7 @@ class RoomStatus:
         groups = (
             ("thermostat", self.climates),
             ("switch", self.switches),
+            ("second_device", self.second_devices),
             ("temperature", as_list(cfg.get(CONF_TEMP_SENSORS))),
             ("humidity", as_list(cfg.get(CONF_HUMIDITY_SENSOR))),
             ("window", as_list(cfg.get(CONF_WINDOW_SENSORS))),
@@ -159,6 +162,7 @@ class RoomStatus:
             "levels": {p: self.level_temp(p) for p in PRESETS},
             "thermal_model": self._model_info(),
             "runtime_hours": round(self.runtime_s / 3600, 2),
+            "second_device": self.second_info(),
             "decisions": list(self.decisions),
         }
 

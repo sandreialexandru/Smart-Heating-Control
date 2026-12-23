@@ -20,6 +20,7 @@ from .const import (
     CONF_MIN_OFF,
     CONF_MIN_ON,
     CONF_OUTDOOR_SENSOR,
+    CONF_SECOND_DEVICES,
     CONF_SECONDARY_SOURCE,
     CONF_SOURCE,
     CONF_SWITCHES,
@@ -116,7 +117,11 @@ def _entity_owners(hass: Any, skip: Skip = (None, None)) -> dict[str, tuple[str,
             if skip == (entry.entry_id, sub.subentry_id):
                 continue
             where = f"{entry.title} → {sub.title}"
-            devices = [*(sub.data.get(CONF_CLIMATES) or []), *(sub.data.get(CONF_SWITCHES) or [])]
+            devices = [
+                *(sub.data.get(CONF_CLIMATES) or []),
+                *(sub.data.get(CONF_SWITCHES) or []),
+                *(sub.data.get(CONF_SECOND_DEVICES) or []),
+            ]
             for entity_id in devices:
                 owners[entity_id] = ("room", where)
                 if (heater := heaters.get(entity_id)) is not None:

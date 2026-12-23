@@ -681,13 +681,15 @@
             "window_sensors": "Sensores de ventana",
             "linked_window_sensors": "Ventanas de otras habitaciones",
             "window_drop_detect": "Detectar ventanas abiertas por la temperatura",
-            "other_heat": "Otros aparatos que calientan la habitación"
+            "other_heat": "Otros aparatos que calientan la habitación",
+            "second_devices": "Segundo aparato"
           },
           "data_description": {
             "window_sensors": "Ventanas y puertas de esta habitación. Déjalo vacío si no hay ninguna (la detección por bajada de temperatura de abajo puede ayudar).",
             "linked_window_sensors": "Ventanas de otras habitaciones que también enfrían esta, p. ej., la puerta del balcón del salón para el recibidor.",
             "window_drop_detect": "Trata una bajada rápida de temperatura como una ventana abierta durante 15 minutos. Útil para habitaciones sin sensores de ventana.",
-            "other_heat": "Aparatos que usas tú para calentar esta habitación, p. ej. un split de aire acondicionado. Mientras uno calienta (en modo calor; en auto solo mientras indica que calienta), la habitación no calienta con sus propios aparatos, como con una ventana abierta en antiheladas, y no se aprende nada. SHC solo los lee, nunca los acciona. No un aparato de esta habitación."
+            "other_heat": "Aparatos que usas tú para calentar esta habitación, p. ej. un split de aire acondicionado. Mientras uno calienta (en modo calor; en auto solo mientras indica que calienta), la habitación no calienta con sus propios aparatos, como con una ventana abierta en antiheladas, y no se aprende nada. SHC solo los lee, nunca los acciona. No un aparato de esta habitación.",
+            "second_devices": "Otro aparato que puede calentar esta habitación además de su calefacción, p. ej. un aire acondicionado, una bomba de calor aire-aire, un radiador eléctrico o un panel infrarrojo (un termostato, o un relé como un enchufe inteligente). SHC lo enciende y apaga solo. Déjalo vacío si la habitación no tiene. Ni un aparato de la habitación ni uno de los otros dispositivos que calientan la habitación."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Cuánto tiempo debe estar alguien presente sin interrupción antes de subir la habitación. 0 = al instante. Una visita corta (alguien coge algo y se va) no la sube, y un sensor de movimiento que se apaga entre movimientos reinicia la cuenta: es mejor un sensor de presencia (mmWave). Tras un reinicio, la habitación espera una nueva presencia.",
             "occupied_end_minutes": "Cuánto tiempo debe estar vacía la habitación antes de volver a seguir su programación."
           }
+        },
+        "second": {
+          "title": "Segundo aparato",
+          "data": {
+            "second_instead": "Usarlo en su lugar, según una condición",
+            "second_help": "Usarlo como ayuda"
+          },
+          "data_description": {
+            "second_instead": "Mientras se cumple una condición (excedente solar, electricidad barata, la temperatura exterior o una entidad tuya), este aparato calienta la habitación en lugar de su calefacción, que se retira; la habitación no pide entonces nada a la fuente de calor de la casa. Si no, el aparato queda apagado. No se ofrece para radiadores sin válvula: calientan siempre que funciona la caldera.",
+            "second_help": "Mientras la habitación está muy por debajo de su objetivo, este aparato calienta junto con la calefacción de la habitación y se para cerca del objetivo. Útil con una calefacción lenta, como el suelo radiante."
+          }
+        },
+        "second_details": {
+          "title": "Segundo aparato: cómo se usa",
+          "data": {
+            "second_command": "Cómo se manda el termostato",
+            "second_criterion": "Usado en su lugar mientras",
+            "second_switch_minutes": "Cambiar cuando la condición ha durado",
+            "second_offset": "Grados de más en el segundo aparato",
+            "second_help_below": "Ayuda cuando la habitación está bajo su objetivo en",
+            "second_help_optimal_start": "Ayudar también en el arranque óptimo",
+            "second_help_criterion": "Ayudar solo mientras se cumple una condición"
+          },
+          "data_description": {
+            "second_command": "Temperatura: recibe la temperatura de la habitación y la mantiene con su propio sensor (la mayoría de los aires acondicionados). Encendido / apagado: el sensor de temperatura de la habitación lo enciende y apaga, con la histéresis de la habitación, y encendido calienta lo que puede. Un relé siempre se enciende y apaga según la temperatura de la habitación.",
+            "second_criterion": "Lo que hace calentar al segundo aparato en lugar de la calefacción de la habitación. Excedente solar y Electricidad barata usan los sensores de la casa (opciones Energía), Templado fuera y Frío fuera la temperatura exterior de la casa, Tu entidad cualquier interruptor, ayudante o sensor binario encendido. El valor se pone en el formulario siguiente.",
+            "second_switch_minutes": "Cuánto debe seguir cambiada la condición antes de que la habitación cambie, para que una nube no la cambie de un lado a otro. 0 = enseguida.",
+            "second_offset": "Mientras el segundo aparato calienta en su lugar, su objetivo es tanto más alto, p. ej. 2 convierte 19 °C en 21 °C, para guardar la energía como calor. No en Ausente ni en protección antiheladas, nunca por encima de la temperatura máxima. Para este aparato sustituye el ajuste de excedente de la casa (no se suman). 0 = el mismo objetivo.",
+            "second_help_below": "El segundo aparato arranca cuando la habitación está así de lejos de su objetivo y se para cerca de él (la histéresis de la habitación bajo el objetivo, o la mitad de este valor si es menor).",
+            "second_help_optimal_start": "En un arranque óptimo el segundo aparato ayuda desde el principio, para que la habitación llegue antes a su nivel.",
+            "second_help_criterion": "El segundo aparato ayuda solo mientras se cumple una condición (excedente solar, electricidad barata...), elegida en el formulario siguiente."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Segundo aparato: cuándo puede ayudar",
+          "data": {
+            "second_criterion": "Ayudar solo mientras",
+            "second_switch_minutes": "Cambiar cuando la condición ha durado"
+          },
+          "data_description": {
+            "second_criterion": "Excedente solar y Electricidad barata usan los sensores de la casa (opciones Energía), Templado fuera y Frío fuera la temperatura exterior de la casa, Tu entidad cualquier interruptor, ayudante o sensor binario encendido. El valor se pone en el formulario siguiente.",
+            "second_switch_minutes": "Cuánto debe seguir cambiada la condición antes de contar, para que una nube no encienda y apague la ayuda. 0 = enseguida."
+          }
+        },
+        "second_criterion": {
+          "title": "Segundo aparato: la condición",
+          "data": {
+            "second_pv_threshold": "Excedente solar desde",
+            "second_outdoor": "Temperatura exterior",
+            "second_criterion_entity": "Entidad"
+          },
+          "data_description": {
+            "second_pv_threshold": "El valor que debe alcanzar el sensor de excedente FV de la casa. Ten en cuenta la potencia del segundo aparato: un sensor de la potencia vertida a la red baja en cuanto arranca el aparato y la habitación cambiaría de un lado a otro; la producción de los paneles lo evita.",
+            "second_outdoor": "Templado fuera: usado mientras fuera hace más calor que esto. Frío fuera: mientras hace más frío. 5 °C es solo un valor de partida: pon la temperatura exterior desde la que este aparato calienta bastante bien, o bastante barato, para ti.",
+            "second_criterion_entity": "Usado mientras esta entidad está encendida: un sensor binario, un ayudante o un interruptor tuyo."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "Un termostato o relé de la habitación no puede decir quién la usa.",
         "no_relay_needs_source": "Sin relé la habitación necesita la fuente de calor de la casa: sus radiadores calientan con la caldera.",
         "picture_too_large": "La imagen ocupa {size} MB. Elige una de 1 MB como máximo: la tarjeta la carga tal cual, también en el móvil.",
-        "picture_not_usable": "Esta imagen no se puede usar. Elige un archivo JPEG, PNG, WebP, AVIF, GIF o SVG guardado en los medios de Home Assistant."
+        "picture_not_usable": "Esta imagen no se puede usar. Elige un archivo JPEG, PNG, WebP, AVIF, GIF o SVG guardado en los medios de Home Assistant.",
+        "own_second_device": "Este aparato es el segundo aparato de la habitación (formulario Segundo aparato): quítalo primero de allí.",
+        "second_own_device": "Este es uno de los aparatos de la habitación: el segundo aparato es otro.",
+        "second_other_heat": "Este aparato está entre los otros dispositivos que calientan la habitación: un aparato es o el segundo aparato (lo manda SHC) o uno que usas tú (SHC solo lo lee).",
+        "second_use_needed": "Elige cómo se usa el segundo aparato: en su lugar, como ayuda o ambos.",
+        "second_needs_sensor": "Un relé, o un termostato encendido y apagado, se manda según la temperatura de la habitación: la habitación necesita un sensor de temperatura (formulario Sensores).",
+        "second_needs_pv": "El excedente solar necesita el sensor de excedente FV de la casa (opciones de la casa, Energía).",
+        "second_needs_price": "La electricidad barata necesita el sensor de precio y el precio bajo de la casa (opciones de la casa, Energía).",
+        "second_needs_outdoor": "La temperatura exterior necesita un sensor exterior o una entidad meteorológica en la casa (opciones de la casa, Tiempo y temporada)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Velocidad de enfriamiento"
+      },
+      "second_heating_runtime": {
+        "name": "Tiempo de calefacción del segundo aparato"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Principal",
               "secondary": "Secundaria"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Segundo aparato",
+        "state": {
+          "auto": "Automático",
+          "primary": "Calefacción de la habitación",
+          "secondary": "Segundo aparato"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "En uso",
+            "state": {
+              "instead": "En su lugar",
+              "help": "Ayudando"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garaje o taller",
         "other": "Otra habitación",
         "media": "De los medios"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperatura (la mantiene)",
+        "hvac_mode": "Encendido / apagado según el sensor de la habitación"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Excedente solar",
+        "cheap_power": "Electricidad barata",
+        "mild": "Templado fuera",
+        "cold": "Frío fuera",
+        "entity": "Tu entidad"
       }
     }
   },

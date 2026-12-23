@@ -681,13 +681,15 @@
             "window_sensors": "Ablakérzékelők",
             "linked_window_sensors": "Más szobák ablakai",
             "window_drop_detect": "Nyitott ablak felismerése a hőmérsékletből",
-            "other_heat": "Más eszközök, amelyek fűtik a szobát"
+            "other_heat": "Más eszközök, amelyek fűtik a szobát",
+            "second_devices": "Második készülék"
           },
           "data_description": {
             "window_sensors": "A szoba ablakai és ajtói. Hagyd üresen, ha nincs ilyen (az alábbi hőmérsékletesés-felismerés segíthet).",
             "linked_window_sensors": "Más szobák ablakai, amelyek ezt is hűtik, pl. a nappali erkélyajtaja az előszobának.",
             "window_drop_detect": "A gyors hőmérsékletesést 15 percig nyitott ablaknak veszi. Hasznos ablakérzékelő nélküli szobákban.",
-            "other_heat": "Eszközök, amelyekkel te magad fűtöd ezt a szobát, pl. egy split klíma. Amíg valamelyik fűt (fűtés módban; automata módban csak akkor, ha azt jelzi, hogy fűt), a szoba nem fűt a saját eszközeiből, mint nyitott ablaknál fagyvédelmen, és közben nem tanul semmit. Az SHC csak olvassa őket, soha nem kapcsolja. Nem lehet a szoba saját eszköze."
+            "other_heat": "Eszközök, amelyekkel te magad fűtöd ezt a szobát, pl. egy split klíma. Amíg valamelyik fűt (fűtés módban; automata módban csak akkor, ha azt jelzi, hogy fűt), a szoba nem fűt a saját eszközeiből, mint nyitott ablaknál fagyvédelmen, és közben nem tanul semmit. Az SHC csak olvassa őket, soha nem kapcsolja. Nem lehet a szoba saját eszköze.",
+            "second_devices": "Egy másik készülék, amely a szoba saját fűtése mellett fűtheti a szobát, pl. légkondicionáló, levegő-levegő hőszivattyú, elektromos fűtőtest vagy infrapanel (termosztát vagy relé, például okos konnektor). Az SHC maga kapcsolja. Hagyd üresen, ha a szobának nincs ilyenje. Nem a szoba saját készüléke, és nem is a szobát fűtő egyéb eszközök egyike."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Mennyi ideig kell valakinek megszakítás nélkül jelen lennie, mielőtt a szoba megemelkedik. 0 = azonnal. Egy rövid látogatás (valaki elvesz valamit és kimegy) nem emeli meg, és a mozgások között kikapcsoló mozgásérzékelő újraindítja a számlálást: jobb egy jelenlét-érzékelő (mmWave). Újraindítás után a szoba új jelenlétre vár.",
             "occupied_end_minutes": "Mennyi ideig kell üresnek lennie a szobának, mielőtt újra az ütemezést követi."
           }
+        },
+        "second": {
+          "title": "Második készülék",
+          "data": {
+            "second_instead": "Helyette használva, feltétel szerint",
+            "second_help": "Segítségként használva"
+          },
+          "data_description": {
+            "second_instead": "Amíg egy feltétel teljesül (napelemes többlet, olcsó áram, a kinti hőmérséklet vagy egy saját entitás), ez a készülék fűti a szobát a saját fűtése helyett, amely visszalép; a szoba ilyenkor semmit sem kér a ház hőforrásától. Egyébként a készülék kikapcsolva marad. Szelep nélküli radiátoroknál nem érhető el: mindig fűtenek, amikor a kazán megy.",
+            "second_help": "Amíg a szoba jóval a célja alatt van, ez a készülék a szoba fűtésével együtt fűt, és a cél közelében leáll. Lassú fűtésnél hasznos, például padlófűtésnél."
+          }
+        },
+        "second_details": {
+          "title": "Második készülék: hogyan használja",
+          "data": {
+            "second_command": "Hogyan vezérli a termosztátot",
+            "second_criterion": "Helyette használva, amíg",
+            "second_switch_minutes": "Váltás, ha a feltétel ennyi ideig fennáll",
+            "second_offset": "Plusz fok a második készüléken",
+            "second_help_below": "Segít, ha a szoba ennyivel a cél alatt van",
+            "second_help_optimal_start": "Segít az optimális indításnál is",
+            "second_help_criterion": "Csak akkor segít, ha egy feltétel teljesül"
+          },
+          "data_description": {
+            "second_command": "Hőmérséklet: megkapja a szoba hőmérsékletét, és a saját érzékelőjével tartja (a legtöbb légkondicionáló). Be / ki: a szoba hőmérséklet-érzékelője kapcsolja be és ki a szoba hiszterézisével, és bekapcsolva amennyire tud, fűt. A relét mindig a szoba hőmérséklete kapcsolja.",
+            "second_criterion": "Ami miatt a második készülék fűt a szoba saját fűtése helyett. A Napelemes többlet és az Olcsó áram a ház érzékelőit használja (Energia beállítások), az Enyhe kint és a Hideg kint a ház kinti hőmérsékletét, a Saját entitás bármely bekapcsolt kapcsolót, segédet vagy bináris érzékelőt. Az értéket a következő űrlapon adod meg.",
+            "second_switch_minutes": "Mennyi ideig kell a feltételnek változva maradnia, mielőtt a szoba vált, hogy egy felhő ne kapcsolja ide-oda. 0 = azonnal.",
+            "second_offset": "Amíg a második készülék helyette fűt, a célja ennyivel magasabb, pl. a 2 a 19 °C-ból 21 °C-ot csinál, hogy az energia hőként tárolódjon. Nem Távol módban és fagyvédelemnél, soha a maximális hőmérséklet fölött. Ennél a készüléknél a ház többlet-igazítását váltja ki (a kettő nem adódik össze). 0 = ugyanaz a cél.",
+            "second_help_below": "A második készülék akkor indul, amikor a szoba ennyivel a célja alatt van, és a cél közelében áll le (a szoba hiszterézise a cél alatt, vagy ennek az értéknek a fele, ha az kisebb).",
+            "second_help_optimal_start": "Optimális indításnál a második készülék a kezdetektől segít, így a szoba hamarabb eléri a szintjét.",
+            "second_help_criterion": "A második készülék csak addig segít, amíg egy feltétel teljesül (napelemes többlet, olcsó áram...), amelyet a következő űrlapon választasz."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Második készülék: mikor segíthet",
+          "data": {
+            "second_criterion": "Csak akkor segít, amíg",
+            "second_switch_minutes": "Váltás, ha a feltétel ennyi ideig fennáll"
+          },
+          "data_description": {
+            "second_criterion": "A Napelemes többlet és az Olcsó áram a ház érzékelőit használja (Energia beállítások), az Enyhe kint és a Hideg kint a ház kinti hőmérsékletét, a Saját entitás bármely bekapcsolt kapcsolót, segédet vagy bináris érzékelőt. Az értéket a következő űrlapon adod meg.",
+            "second_switch_minutes": "Mennyi ideig kell a feltételnek változva maradnia, mielőtt számít, hogy egy felhő ne kapcsolja ki-be a segítséget. 0 = azonnal."
+          }
+        },
+        "second_criterion": {
+          "title": "Második készülék: a feltétel",
+          "data": {
+            "second_pv_threshold": "Napelemes többlet ettől",
+            "second_outdoor": "Kinti hőmérséklet",
+            "second_criterion_entity": "Entitás"
+          },
+          "data_description": {
+            "second_pv_threshold": "Az érték, amelyet a ház napelemes többlet-érzékelőjének el kell érnie. Gondolj a második készülék teljesítményére: a hálózatba betáplált teljesítmény érzékelője leesik, amint a készülék elindul, és a szoba ide-oda váltana; a panelek termelése ezt elkerüli.",
+            "second_outdoor": "Enyhe kint: akkor használja, ha kint melegebb van ennél. Hideg kint: ha hidegebb. Az 5 °C csak kezdőérték: add meg azt a kinti hőmérsékletet, amelytől ez a készülék neked elég jól vagy elég olcsón fűt.",
+            "second_criterion_entity": "Akkor használja, amíg ez az entitás be van kapcsolva: egy saját bináris érzékelő, segéd vagy kapcsoló."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "A szoba termosztátja vagy relé nem tudja megmondani, ki használja.",
         "no_relay_needs_source": "Relé nélkül a szobának szüksége van a ház hőforrására: a radiátorai a kazánnal fűtenek.",
         "picture_too_large": "A kép {size} MB méretű. Válassz legfeljebb 1 MB-osat: a kártya változtatás nélkül tölti be, telefonon is.",
-        "picture_not_usable": "Ez a kép nem használható. Válassz egy JPEG, PNG, WebP, AVIF, GIF vagy SVG fájlt a Home Assistant médiatárából."
+        "picture_not_usable": "Ez a kép nem használható. Válassz egy JPEG, PNG, WebP, AVIF, GIF vagy SVG fájlt a Home Assistant médiatárából.",
+        "own_second_device": "Ez a készülék a szoba második készüléke (Második készülék űrlap): előbb onnan vedd ki.",
+        "second_own_device": "Ez a szoba egyik saját készüléke: a második készülék egy másik.",
+        "second_other_heat": "Ez a készülék a szobát fűtő egyéb eszközök között van: egy készülék vagy a második készülék (az SHC kapcsolja), vagy olyan, amelyet te használsz (az SHC csak olvassa).",
+        "second_use_needed": "Válaszd ki, hogyan használja a második készüléket: helyette, segítségként vagy mindkettő.",
+        "second_needs_sensor": "Egy relét, vagy egy be- és kikapcsolt termosztátot a szoba hőmérséklete kapcsol: a szobának hőmérséklet-érzékelő kell (Érzékelők űrlap).",
+        "second_needs_pv": "A napelemes többlethez kell a ház napelemes többlet-érzékelője (a ház beállításai, Energia).",
+        "second_needs_price": "Az olcsó áramhoz kell a ház árérzékelője és alacsony ára (a ház beállításai, Energia).",
+        "second_needs_outdoor": "A kinti hőmérséklethez kell egy kinti érzékelő vagy időjárás-entitás a házban (a ház beállításai, Időjárás és szezon)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Hűlési sebesség"
+      },
+      "second_heating_runtime": {
+        "name": "A második készülék fűtési ideje"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Elsődleges",
               "secondary": "Másodlagos"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Második készülék",
+        "state": {
+          "auto": "Automatikus",
+          "primary": "A szoba saját fűtése",
+          "secondary": "Második készülék"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "Használatban",
+            "state": {
+              "instead": "Helyette",
+              "help": "Segít"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garázs vagy műhely",
         "other": "Másik helyiség",
         "media": "A médiatárból"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Hőmérséklet (ő tartja)",
+        "hvac_mode": "Be / ki a szoba érzékelője szerint"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Napelemes többlet",
+        "cheap_power": "Olcsó áram",
+        "mild": "Enyhe kint",
+        "cold": "Hideg kint",
+        "entity": "Saját entitás"
       }
     }
   },

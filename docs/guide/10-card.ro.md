@@ -167,6 +167,12 @@ deschisă. Sub antet:
   cameră și ce măsoară dispozitivul însuși când diferă de cameră (camerele cu
   TRV / dispozitive climate; o atingere deschide dispozitivul); la **Următor**, nivelul următor, temperatura lui și ora (de
   exemplu *Somn 18.5° la 22:00*);
+- cu un [al doilea aparat](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei),
+  o etichetă sub **Acum** spune ce încălzește și de ce (*Încălzește cu AC ·
+  surplus solar · 23 °C*, *AC ajută · mult sub țintă*, sau de ce încălzește
+  camera deși e dorit al doilea aparat); o atingere deschide aparatul. Cu *În
+  loc*, un rând de butoane sub arc: *Automat*, *Încălzirea camerei*, numele
+  aparatului. Timpul lui de încălzire e un rând în *Detalii*, sub al camerei;
 - **Azi**: profilul zilei și, pe același rând, următoarea schimbare (*Următor
   22:00 → Sleep*), peste o bară a zilei programului (de la *Ziua programului începe
   la* a casei, de exemplu 00 → 24 sau 04 → 04), cu ora de acum. O zi fără profil

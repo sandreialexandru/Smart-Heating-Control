@@ -44,6 +44,8 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | *Child lock* (switch) | The child lock. |
 | *Clear manual change* (button) | Clears the room's manual change. |
 | *Reset learning* (button) | Forgets the room's learning; the room learns again within about a day. |
+| *Second device* (select) | Only with a second device used *Instead*: *Automatic* (the condition decides), *Room's own heating* or *Second device*. Attributes: `in_use` (`instead`, `help` or empty), `criterion`, `switch_at` (when Automatic will switch) (see [chapter 8](08-heat-source-and-energy.md#second-device-in-a-room)). |
+| *Heating time of the second device* (sensor) | Only with a second device: its heating hours, apart from the room's own. |
 | *Schedule profile* (select) | The profile chosen last while it is on, else the one used today (attribute *Used today*: the profile used today); choosing one turns it on (see [chapter 4](04-schedule.md#the-profile-select)). Only for rooms with their own schedule. |
 | *Level Home* … *Level Activity*, *Nearby temperature* (numbers) | The level temperatures, only for rooms without Generic Thermostat. A level with its own name appears as *Level "name"*. In steps of 0.1 (also in the room options and the temporary target of the card): a room regulated by its sensor uses the value as it is; a thermostat rounds it to its own step (many TRVs use 0.5, so 19.8 becomes 20.0 there); one that tells its step (`target_temp_step`) holds the target within half of it, so it is neither a manual change nor sent again. |
 
@@ -100,6 +102,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | `advance`, `can_advance` | The schedule moved on early (the change it skipped and its level), and whether *Next* is offered now |
 | `alerts` | The room's alerts |
 | `window_open`, `presence`, `heat_demand`, `heating` | The current states |
+| `second_device` | Only with a second device: `entities`, `use` (`instead`, `help` or empty), `why` (`criterion`, `chosen`, `help`, `optimal_start`), `using`, `fallback` (why the room's own heating heats although the second device is wanted: `unavailable`, `off_by_hand`, `cooling`, `below_minimum`, `no_temperature`), `target`, `heating`, `instead`, `help`, `choice`, `options`, `criterion`, `criterion_on`, `switch_at`, `runtime_hours`; not kept in the history |
 
 ## Services
 

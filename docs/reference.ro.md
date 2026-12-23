@@ -218,6 +218,9 @@ runtime*, *Cerere de căldură*, *Fereastră deschisă*, *Modificare manuală*,
 *Blocare modificări* (comutator), *Anulează modificarea manuală*, *Resetează învățarea*
 (butoane) și, pentru camerele
 fără Generic Thermostat, temperaturile nivelurilor (numere).
+Cu un al doilea aparat: *Timpul de încălzire al celui de-al doilea aparat* (senzor)
+și, când e folosit în loc, *Al doilea aparat* (select: Automat, Încălzirea camerei,
+Al doilea aparat).
 
 ## Învățarea
 

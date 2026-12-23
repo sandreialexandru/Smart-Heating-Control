@@ -168,6 +168,13 @@ header:
   room, and what the device itself measures when it differs from the room
   (rooms with TRVs / climate devices; a tap opens the device); under **Next**, the next level, its temperature and when (e.g.
   *Sleep 18.5° at 22:00*);
+- with a [second device](08-heat-source-and-energy.md#second-device-in-a-room),
+  a chip under **Now** says what heats and why (*Heating with AC · solar
+  surplus · 23 °C*, *AC helps · far below the target*, or why the room's own
+  heating heats although the second device is wanted); a tap opens the device.
+  With *Instead*, a row of buttons under the arc: *Automatic*, *Own heating*,
+  the name of the device. Its heating time is a row of *Details*, under the
+  room's own;
 - **Today**: the profile of the day and, on the same line, the next change
   (*Next 22:00 → Sleep*), over a bar of the schedule day (from the house
   *Schedule day starts at*, e.g. 00 → 24 or 04 → 04), with the time now. A day

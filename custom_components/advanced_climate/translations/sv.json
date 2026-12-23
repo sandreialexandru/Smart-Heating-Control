@@ -681,13 +681,15 @@
             "window_sensors": "Fönstersensorer",
             "linked_window_sensors": "Fönster i andra rum",
             "window_drop_detect": "Identifiera öppna fönster vid temperaturfall",
-            "other_heat": "Andra enheter som värmer rummet"
+            "other_heat": "Andra enheter som värmer rummet",
+            "second_devices": "Andra apparaten"
           },
           "data_description": {
             "window_sensors": "Sensorer för fönster och dörrar i rummet. Lämna tomt om inga finns. Då kan du använda detektering av temperaturfall nedan.",
             "linked_window_sensors": "Fönster eller dörrar i andra rum som också kyler det här rummet, till exempel vardagsrummets balkongdörr om den kyler hallen.",
             "window_drop_detect": "Ett snabbt temperaturfall räknas som ett öppet fönster i 15 minuter. Det är användbart i rum utan fönstersensorer.",
-            "other_heat": "Välj andra enheter som du själv använder för att värma rummet, till exempel en fast luftkonditionering med separat ute- och innedel. När en sådan enhet värmer, i värmeläge eller i auto när den rapporterar aktiv uppvärmning, gör rummets egna enheter uppehåll. Frostskydd gäller som vid öppet fönster och inlärningen pausas. SHC läser bara de här enheternas tillstånd. Välj enheter som inte redan styrs av rummet."
+            "other_heat": "Välj andra enheter som du själv använder för att värma rummet, till exempel en fast luftkonditionering med separat ute- och innedel. När en sådan enhet värmer, i värmeläge eller i auto när den rapporterar aktiv uppvärmning, gör rummets egna enheter uppehåll. Frostskydd gäller som vid öppet fönster och inlärningen pausas. SHC läser bara de här enheternas tillstånd. Välj enheter som inte redan styrs av rummet.",
+            "second_devices": "En annan apparat som kan värma rummet utöver dess egen värme, t.ex. en luftkonditionering, en luft-luftvärmepump, ett elelement eller en infraröd panel (en termostat, eller ett relä som en smart kontakt). SHC styr den själv. Lämna tomt om rummet inte har någon. Inte en av rummets egna apparater och inte en av de andra enheterna som värmer rummet."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Hur länge någon måste vara närvarande utan avbrott innan rummet höjs. 0 = direkt. Ett kort besök (någon hämtar något och går) höjer inte, och en rörelsesensor som slocknar mellan rörelser börjar räkna om: en närvarosensor (mmWave) passar bättre. Efter en omstart väntar rummet på en ny närvaro.",
             "occupied_end_minutes": "Hur länge rummet måste vara tomt innan det följer schemat igen."
           }
+        },
+        "second": {
+          "title": "Andra apparaten",
+          "data": {
+            "second_instead": "Använd den i stället, enligt ett villkor",
+            "second_help": "Använd den som hjälp"
+          },
+          "data_description": {
+            "second_instead": "Så länge ett villkor är uppfyllt (solöverskott, billig el, utetemperaturen eller en egen entitet) värmer apparaten rummet i stället för dess egen värme, som backar; rummet begär då inget av husets värmekälla. Annars är apparaten avstängd. Inte för element utan ventil: de värmer alltid när pannan går.",
+            "second_help": "Så länge rummet är långt under sitt mål värmer apparaten tillsammans med rummets egen värme och slutar nära målet. Bra för långsam värme som golvvärme."
+          }
+        },
+        "second_details": {
+          "title": "Andra apparaten: hur den används",
+          "data": {
+            "second_command": "Hur termostaten styrs",
+            "second_criterion": "Används i stället så länge",
+            "second_switch_minutes": "Byt när villkoret har hållit i",
+            "second_offset": "Extra grader på andra apparaten",
+            "second_help_below": "Hjälp när rummet är under målet med",
+            "second_help_optimal_start": "Hjälp även vid optimal start",
+            "second_help_criterion": "Hjälp bara så länge ett villkor är uppfyllt"
+          },
+          "data_description": {
+            "second_command": "Temperatur: den får rummets temperatur och håller den med sin egen givare (de flesta luftkonditioneringar). Av / på: rummets temperaturgivare slår på och av den, med rummets hysteres, och påslagen värmer den så mycket den kan. Ett relä slås alltid på och av efter rummets temperatur.",
+            "second_criterion": "Det som får andra apparaten att värma i stället för rummets egen värme. Solöverskott och Billig el använder husets givare (alternativ Energi), Milt ute och Kallt ute husets utetemperatur, Egen entitet en strömbrytare, hjälpare eller binär givare som är på. Värdet anges i nästa formulär.",
+            "second_switch_minutes": "Hur länge villkoret måste vara ändrat innan rummet byter, så att ett moln inte byter fram och tillbaka. 0 = direkt.",
+            "second_offset": "Så länge andra apparaten värmer i stället är dess mål så mycket högre, t.ex. gör 2 av 19 °C 21 °C, för att lagra energin som värme. Inte på Borta eller frostskydd, aldrig över maxtemperaturen. För denna apparat ersätter det husets överskottsjustering (de läggs inte ihop). 0 = samma mål.",
+            "second_help_below": "Andra apparaten startar när rummet är så långt under sitt mål och slutar nära det (rummets hysteres under målet, eller hälften av detta värde om det är mindre).",
+            "second_help_optimal_start": "Vid en optimal start hjälper andra apparaten från början, så att rummet når sin nivå tidigare.",
+            "second_help_criterion": "Andra apparaten hjälper bara så länge ett villkor är uppfyllt (solöverskott, billig el...), som väljs i nästa formulär."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Andra apparaten: när den får hjälpa",
+          "data": {
+            "second_criterion": "Hjälp bara så länge",
+            "second_switch_minutes": "Byt när villkoret har hållit i"
+          },
+          "data_description": {
+            "second_criterion": "Solöverskott och Billig el använder husets givare (alternativ Energi), Milt ute och Kallt ute husets utetemperatur, Egen entitet en strömbrytare, hjälpare eller binär givare som är på. Värdet anges i nästa formulär.",
+            "second_switch_minutes": "Hur länge villkoret måste vara ändrat innan det räknas, så att ett moln inte slår på och av hjälpen. 0 = direkt."
+          }
+        },
+        "second_criterion": {
+          "title": "Andra apparaten: villkoret",
+          "data": {
+            "second_pv_threshold": "Solöverskott från",
+            "second_outdoor": "Utetemperatur",
+            "second_criterion_entity": "Entitet"
+          },
+          "data_description": {
+            "second_pv_threshold": "Värdet som husets givare för solöverskott måste nå. Tänk på andra apparatens effekt: en givare för effekten som skickas till nätet sjunker så fort apparaten startar och rummet skulle byta fram och tillbaka; panelernas produktion undviker det.",
+            "second_outdoor": "Milt ute: används så länge det är varmare ute än detta. Kallt ute: så länge det är kallare. 5 °C är bara ett startvärde: ange den utetemperatur från vilken apparaten värmer tillräckligt bra, eller billigt, för dig.",
+            "second_criterion_entity": "Används så länge denna entitet är på: en binär givare, en hjälpare eller en strömbrytare av dina."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "En termostat eller ett relä i rummet kan inte säga vem som använder det.",
         "no_relay_needs_source": "Utan relä behöver rummet husets värmekälla: dess radiatorer värms med pannan.",
         "picture_too_large": "Bilden är {size} MB. Välj en på högst 1 MB: kortet läser in den som den är, även på en telefon.",
-        "picture_not_usable": "Den här bilden kan inte användas. Välj en JPEG-, PNG-, WebP-, AVIF-, GIF- eller SVG-fil som finns i medierna i Home Assistant."
+        "picture_not_usable": "Den här bilden kan inte användas. Välj en JPEG-, PNG-, WebP-, AVIF-, GIF- eller SVG-fil som finns i medierna i Home Assistant.",
+        "own_second_device": "Den här apparaten är rummets andra apparat (formuläret Andra apparaten): ta bort den där först.",
+        "second_own_device": "Det här är en av rummets egna apparater: den andra apparaten är en annan.",
+        "second_other_heat": "Den här apparaten finns bland de andra enheterna som värmer rummet: en apparat är antingen den andra apparaten (SHC styr den) eller en som du själv använder (SHC läser den bara).",
+        "second_use_needed": "Välj hur andra apparaten används: i stället, som hjälp eller båda.",
+        "second_needs_sensor": "Ett relä, eller en termostat som slås på och av, styrs efter rummets temperatur: rummet behöver en temperaturgivare (formuläret Givare).",
+        "second_needs_pv": "Solöverskott behöver husets givare för solöverskott (husets alternativ, Energi).",
+        "second_needs_price": "Billig el behöver husets elprisgivare och låga pris (husets alternativ, Energi).",
+        "second_needs_outdoor": "Utetemperaturen behöver en utegivare eller en väderentitet i huset (husets alternativ, Väder och säsong)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Avsvalningshastighet"
+      },
+      "second_heating_runtime": {
+        "name": "Andra apparatens värmetid"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Primär",
               "secondary": "Sekundär"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Andra apparaten",
+        "state": {
+          "auto": "Automatisk",
+          "primary": "Rummets egen värme",
+          "secondary": "Andra apparaten"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "Används",
+            "state": {
+              "instead": "I stället",
+              "help": "Hjälper"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garage eller verkstad",
         "other": "Annat rum",
         "media": "Från medierna"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperatur (den håller den)",
+        "hvac_mode": "Av / på efter rummets givare"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Solöverskott",
+        "cheap_power": "Billig el",
+        "mild": "Milt ute",
+        "cold": "Kallt ute",
+        "entity": "Egen entitet"
       }
     }
   },

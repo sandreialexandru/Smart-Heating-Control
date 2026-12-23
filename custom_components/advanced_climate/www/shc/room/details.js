@@ -13,6 +13,7 @@ const DEVICE_ICONS = {
   window: "window-closed-variant",
   window_linked: "window-closed-variant",
   other_heat: "heat-wave",
+  second_device: "swap-horizontal",
   occupancy: "motion-sensor",
   user: "account",
   calibration: "tune-vertical",
@@ -61,6 +62,10 @@ export const DetailsMixin = (Base) =>
           }</dd></div>`
         : "";
       const runtimeHtml = runtime ? `<div>${this._runtimeButton(e.heating_runtime, "dt")}</div>` : "";
+      // The heating time of the second device, in the same period, apart from the room's own.
+      const secondRuntime = this._state(e.second_heating_runtime)
+        ? dl(this._t("second_runtime"), esc(this._runtimeText(e.second_heating_runtime)))
+        : "";
       const temps = `<dl class="details">
           ${dl(this._t("room_temp"), esc(this._temp(a.current_temperature)))}
           ${dl(
@@ -91,7 +96,7 @@ export const DetailsMixin = (Base) =>
             : ""
         }`;
       const program = estimate ? `<dl class="details">${estimate}</dl>` : "";
-      const heating = `<dl class="details">${this._heatingHtml(a, dl)}${runtimeHtml}</dl>`;
+      const heating = `<dl class="details">${this._heatingHtml(a, dl)}${runtimeHtml}${secondRuntime}</dl>`;
       const learning = this._learnHtml(e, a);
       const html = `${a.schedule_error ? `<p class="error">${esc(a.schedule_error)}</p>` : ""}
         <div class="dgroups">
@@ -313,7 +318,7 @@ export const DetailsMixin = (Base) =>
       } else if (st.state === "unavailable" || st.state === "unknown") {
         value = this._t(st.state === "unavailable" ? "dev_unavailable" : "dev_unknown");
         bad = true;
-      } else if (role === "thermostat") {
+      } else if (role === "thermostat" || (role === "second_device" && entityId.startsWith("climate."))) {
         const at = st.attributes || {};
         const parts = [];
         if (num(at.current_temperature) !== null) parts.push(this._temp(at.current_temperature));
@@ -329,7 +334,7 @@ export const DetailsMixin = (Base) =>
         value = this._label(st);
       } else if (role === "occupancy") {
         value = this._t(st.state === "on" ? "dev_present" : "dev_clear");
-      } else if (role === "switch") {
+      } else if (role === "switch" || role === "second_device") {
         value = this._t(st.state === "on" ? "on" : "off");
       } else {
         const unit = st.attributes?.unit_of_measurement || "";

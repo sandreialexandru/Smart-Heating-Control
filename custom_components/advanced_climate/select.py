@@ -31,6 +31,8 @@ async def async_setup_entry(
     for room in house.rooms.values():
         if room.config.get(CONF_SCHEDULE_SOURCE, SCHEDULE_INTERNAL) == SCHEDULE_INTERNAL:
             async_add_entities([ProfileSelect(room)], config_subentry_id=room.id)
+        if room.second_instead_on:
+            async_add_entities([SecondDeviceSelect(room)], config_subentry_id=room.id)
 
 
 class ModeSelect(HouseEntity, SelectEntity):
@@ -174,3 +176,42 @@ class ProfileSelect(RoomEntity, SelectEntity):
     async def async_select_option(self, option: str) -> None:
         """Turn the profile on (and those of the same days off)."""
         await self.room.async_activate_profile(option)
+
+
+class SecondDeviceSelect(RoomEntity, SelectEntity):
+    """What heats a room with a second device used instead: Automatic, its own heating or the second device.
+
+    Only for a room whose second device is used instead of its heating;
+    Automatic only with a criterion that works.
+    """
+
+    def __init__(self, room: Room) -> None:
+        """Initialize."""
+        super().__init__(room, "second_device")
+
+    @property
+    def options(self) -> list[str]:
+        """Automatic (with a criterion), the room's own heating and the second device."""
+        return self.room.second_options
+
+    @property
+    def current_option(self) -> str:
+        """The choice that applies."""
+        return self.room.second_choice
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """What is used now and when Automatic will switch."""
+        room = self.room
+        return {
+            "in_use": room.second_plan.use,
+            "criterion": room.second_criterion,
+            "switch_at": iso(room.second_switch_at()),
+        }
+
+    async def async_select_option(self, option: str) -> None:
+        """Choose what heats the room."""
+        try:
+            await self.room.async_set_second_choice(option)
+        except ValueError as err:
+            raise HomeAssistantError(str(err)) from err

@@ -84,6 +84,8 @@ class RoomHeating:
             and not self.follows_source  # it heats anyway while the source runs
             and self.uses_house_source
             and bool(self.house.options.get(CONF_BOILER_ENTITY))
+            # Heated by its second device instead: its own devices stay back.
+            and not self.second_in_use
         )
 
     def _in_top_up_band(self) -> bool:
@@ -136,8 +138,9 @@ class RoomHeating:
 
     @property
     def can_keep_open(self) -> bool:
-        """A room with TRVs that heats from the heat source of the house."""
-        return self.source == SOURCE_CLIMATE and self.uses_house_source
+        """A room with TRVs that heats from the heat source of the house (not while
+        its second device heats it instead: its TRVs stay back)."""
+        return self.source == SOURCE_CLIMATE and self.uses_house_source and not self.second_in_use
 
     @property
     def keep_open_needs_heat(self) -> bool:
@@ -187,6 +190,7 @@ class RoomHeating:
             disturbed = (
                 self._window_sensor_open()
                 or self.other_heat is not None
+                or self.second_heating
                 or len(self.managed_climates) < len(self.climates)
                 or (house.outdoor_configured and outdoor is None)
                 or self.source_unknown
@@ -231,6 +235,10 @@ class RoomHeating:
         # The end of the minimum on / off time the relay waits for.
         if self.relay_waiting and self._relay_wait_until is not None:
             wakeups.append(self._relay_wait_until)
+        # The end of the minimum on / off time a second device waits for.
+        second_wait = getattr(self, "_second_wait_until", None)
+        if second_wait is not None and second_wait > now:
+            wakeups.append(second_wait)
         # The moment the next optimal start / stop is expected to begin (worked
         # out again at every evaluation, so the wakeup moves with it).
         estimate = self.next_estimate
@@ -415,8 +423,14 @@ class RoomHeating:
                     demand = demand or verdict.heating
                 elif verdict.kind == FALLBACK:
                     # It does not take the target: the room's own temperature and
-                    # target decide, with the hysteresis (#104).
-                    current, target = self.current_temp, self.target_temperature
+                    # target decide, with the hysteresis (#104). The target of the
+                    # room's devices (stepped back while a second device heats).
+                    current = self.current_temp
+                    target = (
+                        self.primary_target_temperature
+                        if self.second_in_use
+                        else self.target_temperature
+                    )
                     if (
                         current is not None
                         and target is not None
@@ -516,9 +530,12 @@ class RoomHeating:
     @property
     def frost_demand(self) -> bool:
         """The room asks for heat to stay at the frost protection temperature."""
-        if not self.heat_demand or self.target_temperature is None:
+        # While a second device heats instead, the room's own devices ask only
+        # for frost protection: their target, not the one of that device.
+        target = self.primary_target_temperature if self.second_in_use else self.target_temperature
+        if not self.heat_demand or target is None:
             return False
-        return self.target_temperature <= self.frost_temp()
+        return target <= self.frost_temp()
 
     def _device_minimum(self) -> float | None:
         """The highest min_temp of the thermostat entities (°C), when sent temperatures."""

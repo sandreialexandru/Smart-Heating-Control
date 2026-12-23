@@ -681,13 +681,15 @@
             "window_sensors": "Capteurs de fenêtre",
             "linked_window_sensors": "Fenêtres d'autres pièces",
             "window_drop_detect": "Détecter les fenêtres ouvertes par la température",
-            "other_heat": "Autres appareils qui chauffent la pièce"
+            "other_heat": "Autres appareils qui chauffent la pièce",
+            "second_devices": "Deuxième appareil"
           },
           "data_description": {
             "window_sensors": "Fenêtres et portes de cette pièce. Laissez vide s'il n'y en a pas (la détection par chute de température ci-dessous peut aider).",
             "linked_window_sensors": "Fenêtres d'autres pièces qui refroidissent aussi celle-ci, par exemple la porte du balcon du salon pour le couloir.",
             "window_drop_detect": "Considère une chute rapide de température comme une fenêtre ouverte pendant 15 minutes. Utile pour les pièces sans capteur de fenêtre.",
-            "other_heat": "Appareils que vous utilisez vous-même pour chauffer cette pièce, p. ex. une climatisation split. Tant que l’un chauffe (en mode chauffage ; en auto seulement tant qu’il indique chauffer), la pièce ne chauffe pas avec ses propres appareils, comme avec une fenêtre ouverte en hors-gel, et rien n’est appris. SHC les lit seulement, il ne les commande jamais. Pas un appareil de cette pièce."
+            "other_heat": "Appareils que vous utilisez vous-même pour chauffer cette pièce, p. ex. une climatisation split. Tant que l’un chauffe (en mode chauffage ; en auto seulement tant qu’il indique chauffer), la pièce ne chauffe pas avec ses propres appareils, comme avec une fenêtre ouverte en hors-gel, et rien n’est appris. SHC les lit seulement, il ne les commande jamais. Pas un appareil de cette pièce.",
+            "second_devices": "Un autre appareil qui peut chauffer cette pièce en plus de son chauffage, p. ex. un climatiseur, une pompe à chaleur air-air, un radiateur électrique ou un panneau infrarouge (un thermostat, ou un relais comme une prise connectée). SHC le commande lui-même. Laisser vide si la pièce n'en a pas. Ni un appareil de la pièce, ni un des autres appareils qui chauffent la pièce."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Combien de temps quelqu'un doit être présent sans interruption avant que la pièce monte. 0 = tout de suite. Une visite courte (quelqu'un prend quelque chose et repart) ne la fait pas monter, et un détecteur de mouvement qui s'éteint entre deux mouvements relance le décompte : un capteur de présence (mmWave) convient mieux. Après un redémarrage, la pièce attend une nouvelle présence.",
             "occupied_end_minutes": "Combien de temps la pièce doit être vide avant de reprendre son planning."
           }
+        },
+        "second": {
+          "title": "Deuxième appareil",
+          "data": {
+            "second_instead": "L'utiliser à la place, selon une condition",
+            "second_help": "L'utiliser en appoint"
+          },
+          "data_description": {
+            "second_instead": "Tant qu'une condition est remplie (surplus solaire, électricité bon marché, la température extérieure ou une entité à vous), cet appareil chauffe la pièce à la place de son chauffage, qui se met en retrait ; la pièce ne demande alors rien à la source de chaleur de la maison. Sinon l'appareil reste éteint. Non proposé pour les radiateurs sans robinet : ils chauffent dès que la chaudière tourne.",
+            "second_help": "Tant que la pièce est loin sous sa consigne, cet appareil chauffe avec le chauffage de la pièce et s'arrête près de la consigne. Utile pour un chauffage lent, comme le plancher chauffant."
+          }
+        },
+        "second_details": {
+          "title": "Deuxième appareil : son utilisation",
+          "data": {
+            "second_command": "Commande du thermostat",
+            "second_criterion": "Utilisé à la place tant que",
+            "second_switch_minutes": "Basculer quand la condition a tenu",
+            "second_offset": "Degrés ajoutés sur le deuxième appareil",
+            "second_help_below": "Appoint quand la pièce est sous sa consigne de",
+            "second_help_optimal_start": "Appoint aussi pendant le démarrage optimal",
+            "second_help_criterion": "Appoint seulement tant qu'une condition est remplie"
+          },
+          "data_description": {
+            "second_command": "Température : il reçoit la température de la pièce et la tient avec son propre capteur (la plupart des climatiseurs). Marche / arrêt : le capteur de température de la pièce l'allume et l'éteint, avec l'hystérésis de la pièce, et allumé il chauffe autant qu'il peut. Un relais est toujours allumé et éteint selon la température de la pièce.",
+            "second_criterion": "Ce qui fait chauffer le deuxième appareil à la place du chauffage de la pièce. Surplus solaire et Électricité bon marché utilisent les capteurs de la maison (options Énergie), Doux dehors et Froid dehors la température extérieure de la maison, Votre entité tout interrupteur, entrée ou capteur binaire allumé. La valeur se règle dans le formulaire suivant.",
+            "second_switch_minutes": "Combien de temps la condition doit rester changée avant que la pièce bascule, pour qu'un nuage ne la fasse pas basculer dans tous les sens. 0 = tout de suite.",
+            "second_offset": "Tant que le deuxième appareil chauffe à la place, sa consigne est plus haute de cette valeur, p. ex. 2 fait de 19 °C 21 °C, pour stocker l'énergie en chaleur. Pas en Absent ni en hors-gel, jamais au-dessus de la température maximale. Pour cet appareil elle remplace l'ajustement de surplus de la maison (les deux ne s'additionnent pas). 0 = la même consigne.",
+            "second_help_below": "Le deuxième appareil démarre quand la pièce est aussi loin sous sa consigne et s'arrête près d'elle (l'hystérésis de la pièce sous la consigne, ou la moitié de cette valeur si elle est plus petite).",
+            "second_help_optimal_start": "Pendant un démarrage optimal, le deuxième appareil aide dès le début, pour que la pièce atteigne son niveau plus tôt.",
+            "second_help_criterion": "Le deuxième appareil aide seulement tant qu'une condition est remplie (surplus solaire, électricité bon marché...), choisie dans le formulaire suivant."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Deuxième appareil : quand il peut aider",
+          "data": {
+            "second_criterion": "Appoint seulement tant que",
+            "second_switch_minutes": "Basculer quand la condition a tenu"
+          },
+          "data_description": {
+            "second_criterion": "Surplus solaire et Électricité bon marché utilisent les capteurs de la maison (options Énergie), Doux dehors et Froid dehors la température extérieure de la maison, Votre entité tout interrupteur, entrée ou capteur binaire allumé. La valeur se règle dans le formulaire suivant.",
+            "second_switch_minutes": "Combien de temps la condition doit rester changée avant de compter, pour qu'un nuage n'allume et n'éteigne pas l'appoint. 0 = tout de suite."
+          }
+        },
+        "second_criterion": {
+          "title": "Deuxième appareil : la condition",
+          "data": {
+            "second_pv_threshold": "Surplus solaire à partir de",
+            "second_outdoor": "Température extérieure",
+            "second_criterion_entity": "Entité"
+          },
+          "data_description": {
+            "second_pv_threshold": "La valeur que doit atteindre le capteur de surplus PV de la maison. Tenez compte de la puissance du deuxième appareil : un capteur de la puissance injectée baisse dès que l'appareil démarre et la pièce basculerait dans tous les sens ; la production des panneaux l'évite.",
+            "second_outdoor": "Doux dehors : utilisé tant qu'il fait plus chaud dehors. Froid dehors : tant qu'il fait plus froid. 5 °C n'est qu'une valeur de départ : réglez la température extérieure à partir de laquelle cet appareil chauffe assez bien, ou assez bon marché, pour vous.",
+            "second_criterion_entity": "Utilisé tant que cette entité est allumée : un capteur binaire, une entrée ou un interrupteur à vous."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "Un thermostat ou un relais de la pièce ne peut pas dire qui l'utilise.",
         "no_relay_needs_source": "Sans relais, la pièce a besoin de la source de chaleur de la maison : ses radiateurs chauffent avec la chaudière.",
         "picture_too_large": "L'image fait {size} Mo. Choisissez-en une de 1 Mo au maximum : la carte la charge telle quelle, aussi sur un téléphone.",
-        "picture_not_usable": "Cette image ne peut pas être utilisée. Choisissez un fichier JPEG, PNG, WebP, AVIF, GIF ou SVG conservé dans les médias de Home Assistant."
+        "picture_not_usable": "Cette image ne peut pas être utilisée. Choisissez un fichier JPEG, PNG, WebP, AVIF, GIF ou SVG conservé dans les médias de Home Assistant.",
+        "own_second_device": "Cet appareil est le deuxième appareil de la pièce (formulaire Deuxième appareil) : retirez-le d'abord de là.",
+        "second_own_device": "C'est un des appareils de la pièce : le deuxième appareil en est un autre.",
+        "second_other_heat": "Cet appareil est parmi les autres appareils qui chauffent la pièce : un appareil est soit le deuxième appareil (SHC le commande), soit un que vous utilisez vous-même (SHC le lit seulement).",
+        "second_use_needed": "Choisissez comment le deuxième appareil est utilisé : à la place, en appoint ou les deux.",
+        "second_needs_sensor": "Un relais, ou un thermostat allumé et éteint, est commandé selon la température de la pièce : la pièce a besoin d'un capteur de température (formulaire Capteurs).",
+        "second_needs_pv": "Le surplus solaire a besoin du capteur de surplus PV de la maison (options de la maison, Énergie).",
+        "second_needs_price": "L'électricité bon marché a besoin du capteur de prix et du prix bas de la maison (options de la maison, Énergie).",
+        "second_needs_outdoor": "La température extérieure a besoin d'un capteur extérieur ou d'une entité météo dans la maison (options de la maison, Météo et saison)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Vitesse de refroidissement"
+      },
+      "second_heating_runtime": {
+        "name": "Durée de chauffe du deuxième appareil"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Principale",
               "secondary": "Secondaire"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Deuxième appareil",
+        "state": {
+          "auto": "Automatique",
+          "primary": "Chauffage de la pièce",
+          "secondary": "Deuxième appareil"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "Utilisé",
+            "state": {
+              "instead": "À la place",
+              "help": "En appoint"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garage ou atelier",
         "other": "Autre pièce",
         "media": "Depuis les médias"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Température (il la tient)",
+        "hvac_mode": "Marche / arrêt selon le capteur de la pièce"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Surplus solaire",
+        "cheap_power": "Électricité bon marché",
+        "mild": "Doux dehors",
+        "cold": "Froid dehors",
+        "entity": "Votre entité"
       }
     }
   },

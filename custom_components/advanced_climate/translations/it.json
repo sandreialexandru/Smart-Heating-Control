@@ -681,13 +681,15 @@
             "window_sensors": "Sensori delle finestre",
             "linked_window_sensors": "Finestre di altre stanze",
             "window_drop_detect": "Riconosci le finestre aperte dalla temperatura",
-            "other_heat": "Altri dispositivi che riscaldano la stanza"
+            "other_heat": "Altri dispositivi che riscaldano la stanza",
+            "second_devices": "Secondo apparecchio"
           },
           "data_description": {
             "window_sensors": "Finestre e porte di questa stanza. Lascia vuoto se non ce ne sono (il riconoscimento dal calo di temperatura qui sotto può aiutare).",
             "linked_window_sensors": "Finestre di altre stanze che raffreddano anche questa, per esempio la porta del balcone del soggiorno per il corridoio.",
             "window_drop_detect": "Tratta un calo rapido di temperatura come una finestra aperta per 15 minuti. Utile per le stanze senza sensori delle finestre.",
-            "other_heat": "Dispositivi che usi tu per riscaldare questa stanza, ad es. un condizionatore split. Finché uno riscalda (in modalità riscaldamento; in auto solo finché indica che riscalda), la stanza non riscalda con i propri dispositivi, come con una finestra aperta in antigelo, e non si impara nulla. SHC li legge soltanto, non li comanda mai. Non un dispositivo di questa stanza."
+            "other_heat": "Dispositivi che usi tu per riscaldare questa stanza, ad es. un condizionatore split. Finché uno riscalda (in modalità riscaldamento; in auto solo finché indica che riscalda), la stanza non riscalda con i propri dispositivi, come con una finestra aperta in antigelo, e non si impara nulla. SHC li legge soltanto, non li comanda mai. Non un dispositivo di questa stanza.",
+            "second_devices": "Un altro apparecchio che può riscaldare questa stanza oltre al suo riscaldamento, ad es. un condizionatore, una pompa di calore aria-aria, una stufa elettrica o un pannello a infrarossi (un termostato, o un relè come una presa smart). SHC lo comanda da solo. Lascia vuoto se la stanza non ne ha. Non un apparecchio della stanza, né uno degli altri dispositivi che riscaldano la stanza."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Per quanto tempo qualcuno deve essere presente senza interruzioni prima che la stanza venga alzata. 0 = subito. Una visita breve (qualcuno prende qualcosa ed esce) non la alza, e un sensore di movimento che si spegne tra un movimento e l'altro fa ripartire il conteggio: è meglio un sensore di presenza (mmWave). Dopo un riavvio la stanza attende una nuova presenza.",
             "occupied_end_minutes": "Per quanto tempo la stanza deve restare vuota prima di seguire di nuovo il programma."
           }
+        },
+        "second": {
+          "title": "Secondo apparecchio",
+          "data": {
+            "second_instead": "Usalo al posto, secondo una condizione",
+            "second_help": "Usalo come aiuto"
+          },
+          "data_description": {
+            "second_instead": "Finché una condizione è soddisfatta (surplus solare, energia economica, la temperatura esterna o una tua entità), questo apparecchio riscalda la stanza al posto del suo riscaldamento, che si fa da parte; la stanza non chiede allora nulla alla fonte di calore della casa. Altrimenti l'apparecchio resta spento. Non disponibile per i radiatori senza valvola: riscaldano sempre quando gira la caldaia.",
+            "second_help": "Finché la stanza è molto sotto il suo obiettivo, questo apparecchio riscalda insieme al riscaldamento della stanza e si ferma vicino all'obiettivo. Utile con un riscaldamento lento, come quello a pavimento."
+          }
+        },
+        "second_details": {
+          "title": "Secondo apparecchio: come viene usato",
+          "data": {
+            "second_command": "Come è comandato il termostato",
+            "second_criterion": "Usato al posto finché",
+            "second_switch_minutes": "Passa quando la condizione è durata",
+            "second_offset": "Gradi in più sul secondo apparecchio",
+            "second_help_below": "Aiuta quando la stanza è sotto l'obiettivo di",
+            "second_help_optimal_start": "Aiuta anche durante l'avvio ottimale",
+            "second_help_criterion": "Aiuta solo finché una condizione è soddisfatta"
+          },
+          "data_description": {
+            "second_command": "Temperatura: riceve la temperatura della stanza e la mantiene con il proprio sensore (la maggior parte dei condizionatori). Acceso / spento: il sensore di temperatura della stanza lo accende e lo spegne, con l'isteresi della stanza, e acceso riscalda quanto può. Un relè è sempre acceso e spento secondo la temperatura della stanza.",
+            "second_criterion": "Cosa fa riscaldare il secondo apparecchio al posto del riscaldamento della stanza. Surplus solare ed Energia economica usano i sensori della casa (opzioni Energia), Mite fuori e Freddo fuori la temperatura esterna della casa, La tua entità qualsiasi interruttore, helper o sensore binario acceso. Il valore si imposta nel modulo successivo.",
+            "second_switch_minutes": "Per quanto la condizione deve restare cambiata prima che la stanza passi, così una nuvola non la fa passare avanti e indietro. 0 = subito.",
+            "second_offset": "Finché il secondo apparecchio riscalda al posto, il suo obiettivo è più alto di tanto, ad es. 2 fa di 19 °C 21 °C, per immagazzinare l'energia come calore. Non in Assente né in antigelo, mai sopra la temperatura massima. Per questo apparecchio sostituisce la regolazione di surplus della casa (non si sommano). 0 = lo stesso obiettivo.",
+            "second_help_below": "Il secondo apparecchio parte quando la stanza è così sotto il suo obiettivo e si ferma vicino a esso (l'isteresi della stanza sotto l'obiettivo, o metà di questo valore se è minore).",
+            "second_help_optimal_start": "Durante un avvio ottimale il secondo apparecchio aiuta dall'inizio, così la stanza raggiunge prima il suo livello.",
+            "second_help_criterion": "Il secondo apparecchio aiuta solo finché una condizione è soddisfatta (surplus solare, energia economica...), scelta nel modulo successivo."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Secondo apparecchio: quando può aiutare",
+          "data": {
+            "second_criterion": "Aiuta solo finché",
+            "second_switch_minutes": "Passa quando la condizione è durata"
+          },
+          "data_description": {
+            "second_criterion": "Surplus solare ed Energia economica usano i sensori della casa (opzioni Energia), Mite fuori e Freddo fuori la temperatura esterna della casa, La tua entità qualsiasi interruttore, helper o sensore binario acceso. Il valore si imposta nel modulo successivo.",
+            "second_switch_minutes": "Per quanto la condizione deve restare cambiata prima di contare, così una nuvola non accende e spegne l'aiuto. 0 = subito."
+          }
+        },
+        "second_criterion": {
+          "title": "Secondo apparecchio: la condizione",
+          "data": {
+            "second_pv_threshold": "Surplus solare da",
+            "second_outdoor": "Temperatura esterna",
+            "second_criterion_entity": "Entità"
+          },
+          "data_description": {
+            "second_pv_threshold": "Il valore che deve raggiungere il sensore di surplus FV della casa. Tieni conto della potenza del secondo apparecchio: un sensore della potenza immessa in rete scende appena l'apparecchio parte e la stanza passerebbe avanti e indietro; la produzione dei pannelli lo evita.",
+            "second_outdoor": "Mite fuori: usato finché fuori fa più caldo di così. Freddo fuori: finché fa più freddo. 5 °C è solo un valore di partenza: imposta la temperatura esterna da cui questo apparecchio riscalda abbastanza bene, o in modo abbastanza economico, per te.",
+            "second_criterion_entity": "Usato finché questa entità è accesa: un sensore binario, un helper o un tuo interruttore."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "Un termostato o un relè della stanza non può dire chi la usa.",
         "no_relay_needs_source": "Senza relè la stanza ha bisogno della fonte di calore della casa: i suoi radiatori scaldano con la caldaia.",
         "picture_too_large": "L'immagine è di {size} MB. Scegline una di al massimo 1 MB: la scheda la carica così com'è, anche sul telefono.",
-        "picture_not_usable": "Questa immagine non può essere usata. Scegli un file JPEG, PNG, WebP, AVIF, GIF o SVG conservato nei contenuti multimediali di Home Assistant."
+        "picture_not_usable": "Questa immagine non può essere usata. Scegli un file JPEG, PNG, WebP, AVIF, GIF o SVG conservato nei contenuti multimediali di Home Assistant.",
+        "own_second_device": "Questo apparecchio è il secondo apparecchio della stanza (modulo Secondo apparecchio): toglilo prima da lì.",
+        "second_own_device": "Questo è uno degli apparecchi della stanza: il secondo apparecchio è un altro.",
+        "second_other_heat": "Questo apparecchio è tra gli altri dispositivi che riscaldano la stanza: un apparecchio è o il secondo apparecchio (lo comanda SHC) o uno che usi tu (SHC lo legge soltanto).",
+        "second_use_needed": "Scegli come usare il secondo apparecchio: al posto, come aiuto o entrambi.",
+        "second_needs_sensor": "Un relè, o un termostato acceso e spento, è comandato secondo la temperatura della stanza: la stanza ha bisogno di un sensore di temperatura (modulo Sensori).",
+        "second_needs_pv": "Il surplus solare ha bisogno del sensore di surplus FV della casa (opzioni della casa, Energia).",
+        "second_needs_price": "L'energia economica ha bisogno del sensore del prezzo e del prezzo basso della casa (opzioni della casa, Energia).",
+        "second_needs_outdoor": "La temperatura esterna ha bisogno di un sensore esterno o di un'entità meteo nella casa (opzioni della casa, Meteo e stagione)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Velocità di raffreddamento"
+      },
+      "second_heating_runtime": {
+        "name": "Tempo di riscaldamento del secondo apparecchio"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Principale",
               "secondary": "Secondaria"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Secondo apparecchio",
+        "state": {
+          "auto": "Automatico",
+          "primary": "Riscaldamento della stanza",
+          "secondary": "Secondo apparecchio"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "In uso",
+            "state": {
+              "instead": "Al posto",
+              "help": "Aiuta"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garage o officina",
         "other": "Altra stanza",
         "media": "Dai contenuti multimediali"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperatura (la mantiene)",
+        "hvac_mode": "Acceso / spento secondo il sensore della stanza"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Surplus solare",
+        "cheap_power": "Energia economica",
+        "mild": "Mite fuori",
+        "cold": "Freddo fuori",
+        "entity": "La tua entità"
       }
     }
   },

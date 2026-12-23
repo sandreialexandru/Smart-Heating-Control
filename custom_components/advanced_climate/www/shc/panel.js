@@ -650,6 +650,7 @@ class ShcPanel extends ShcBase {
           head,
           hero,
           overrideMsg,
+          this._secondChoiceHtml(a, e),
           this._noHeatHtml(a),
           this._alertsHtml(a),
           sections ? sections.buttons : "",

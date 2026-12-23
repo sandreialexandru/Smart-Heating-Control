@@ -153,6 +153,27 @@ no room of a circuit needs it, the boiler stops first and the circuit closes
 after it. If a circuit relay is removed from the house later, its rooms are
 told in *Settings → Repairs*.
 
+### J. TRVs on a boiler and an air conditioner on solar surplus
+
+**What you have:** TRVs in the living room on a gas boiler, an air conditioner
+in the same room (heat pump in heating mode), solar panels with a sensor of
+their production.
+
+1. Options → *Energy*: the *PV surplus sensor*.
+2. Living room → *Windows and doors*: *Second device* = the air conditioner.
+3. After the schedule: *Use it instead, by a condition*; *Used instead while* =
+   *Solar surplus*; *Solar surplus from* = 1500 W (the panels must cover the
+   air conditioner, about 1000 W, with some left); *Degrees added* = 1.
+
+On a sunny day, once the panels give 1500 W for 15 minutes, the air conditioner
+heats the living room to 22 °C (home 21 + 1) and the TRVs close; the boiler
+starts only for the other rooms. When the sun goes, the air conditioner stops
+and the TRVs heat again. The card shows *Heating with Living AC · solar surplus*
+and the buttons `Automatic | Own heating | Living AC` for a choice by hand.
+
+With *Use it as a help* on as well, in the evening the air conditioner also
+helps the radiators when the room is more than 1 °C below its target.
+
 ## Frequent questions
 
 **Do I have to add rooms?**
@@ -211,6 +232,13 @@ Ctrl + F5.
 **Does it work with several houses?**
 Yes, every house is a separate entry of the integration. The house services then
 need `config_entry_id`.
+
+**I have an air conditioner (or a heater) next to the radiators. Can SHC use it?**
+Yes, as the *Second device* of the room: instead of the radiators while a
+condition is met (solar surplus, cheap power, the outdoor temperature, an
+entity of yours), or as a help when the room is far below its target. See
+[second device in a room](08-heat-source-and-energy.md#second-device-in-a-room)
+and example J.
 
 **Does it work for cooling (air conditioning)?**
 No. The integration is for heating.

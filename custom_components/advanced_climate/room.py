@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import logging
 from collections import deque
 from collections.abc import Callable
@@ -94,6 +95,7 @@ from .const import (
     RULE_SCHEDULE,
     RULE_STARTING,
     SCHEDULE_HELPER,
+    SECOND_INSTEAD,
     SOURCE_CLIMATE,
     SOURCE_GT,
     SOURCE_SWITCH,
@@ -123,6 +125,7 @@ from .room_optimal import RoomOptimal
 from .room_override import RoomOverride
 from .room_presence import RoomPresence
 from .room_schedule import RoomSchedule
+from .room_second import RoomSecond
 from .room_status import RoomStatus
 from .schedule import (
     Schedule,
@@ -162,6 +165,7 @@ class Room(
     RoomPresence,
     RoomSchedule,
     RoomHeating,
+    RoomSecond,
 ):
     """Controller for one room (config subentry)."""
 
@@ -294,6 +298,9 @@ class Room(
         self.decision: Decision | None = None
         self.current_temp: float | None = None
         self.target_temperature: float | None = None
+        # The target of the room's own devices: the room's, or what they step
+        # back to while a second device heats instead of them.
+        self.primary_target_temperature: float | None = None
         self.heat_demand = False
         # Since when the room asks for heat and heats, or stopped (None: not
         # since this start of the integration).
@@ -443,6 +450,8 @@ class Room(
         self.calls_failed: set[str] = set()
         self.commands_paused_until: dict[str, datetime] = {}
         self.commands_paused_at: dict[str, datetime] = {}
+        # A second device of the room (instead of its heating, or as a help).
+        self._init_second(stored)
 
     # ------------------------------------------------------------------
     # Setup
@@ -518,6 +527,7 @@ class Room(
         tracked |= set(as_list(cfg.get(CONF_WINDOW_SENSORS)))
         tracked |= set(as_list(cfg.get(CONF_LINKED_WINDOW_SENSORS)))
         tracked |= set(as_list(cfg.get(CONF_OTHER_HEAT)))
+        tracked |= set(self.second_devices)
         tracked |= set(as_list(cfg.get(CONF_OCCUPANCY_SENSORS)))
         tracked |= set(as_list(cfg.get(CONF_ROOM_USERS)))
         if cfg.get(CONF_SCHEDULE_SOURCE) == SCHEDULE_HELPER and cfg.get(CONF_SCHEDULE_HELPER):
@@ -581,6 +591,8 @@ class Room(
             "users_presence": self.users_presence.as_dict(),
             "relay_changed": iso(self._relay_changed),
             "last_occupied": iso(self._last_occupied),
+            "second": self.second_as_dict(),
+            "second_runtime_s": round(self.second_runtime_s, 1),
         }
 
     # ------------------------------------------------------------------
@@ -855,6 +867,8 @@ class Room(
             ):
                 self._device_changed(entity_id, new, old)
                 self.max_sent.discard(entity_id)
+        if entity_id in self.second_devices:
+            self._second_changed(entity_id, old, new, event.context)
         if entity_id in as_list(self.config.get(CONF_TEMP_SENSORS)) or entity_id in self.climates:
             self._update_temperature(now)
         self._update_window(now)
@@ -969,7 +983,8 @@ class Room(
                 self._other_heat_known[entity_id] = heats
             if heats and found is None:
                 found = entity_id
-        return found
+        # A second device turned on by a person (not SHC) heats the room too.
+        return found or self._second_heats_by_hand()
 
     def _window_sensor_open(self) -> bool:
         """A window or door sensor of the room (or a linked one) is open right now."""
@@ -1076,6 +1091,21 @@ class Room(
             if self.opened_for_source
             else self._resolve_temperature(decision.target)
         )
+        # A second device: used instead of the room's own devices (they step
+        # back, as for another device heating the room), as a help, or not.
+        plan = self._second_plan_for(now, decision)
+        self.second_plan = plan
+        primary = decision.target
+        self.primary_target_temperature = self.target_temperature
+        if plan.use == SECOND_INSTEAD:
+            back = decide(
+                dataclasses.replace(
+                    inputs, other_heat=plan.devices[0], keep_open=False, top_up=False
+                )
+            )
+            primary = back.target
+            self.primary_target_temperature = self._resolve_temperature(primary)
+            self.target_temperature = plan.target
 
         self.preheats.observe(
             now,
@@ -1087,7 +1117,9 @@ class Room(
             state.preset if state and decision.rule == RULE_SCHEDULE else None,
         )
         force, self._force_apply = self._force_apply, False
-        await self._async_apply(decision.target, force=force)
+        await self._async_apply(primary, force=force)
+        await self._async_apply_second(plan)
+        self._account_second(now)
         await self._async_calibrate(now)
         self._update_demand()
         self._learn(now)

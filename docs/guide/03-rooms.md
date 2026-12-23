@@ -311,6 +311,7 @@ warm.
 | **Windows of other rooms** | Windows that also cool this room, e.g. the living room balcony door for the hall. |
 | **Detect open windows from the temperature** | A quick temperature drop counts as an open window for 15 minutes. Useful for rooms without window sensors. |
 | **Other devices that heat the room** | Devices you use yourself to heat this room, e.g. a split A/C (`climate` entities, not one of the room's own devices). While one heats, the room steps back. See [another device heats the room](09-windows-manual-safety.md#another-device-heats-the-room). |
+| **Second device** | Another device that SHC switches itself to heat this room: an air conditioner, an electric heater, an infrared panel (a `climate` thermostat or a relay). Used instead of the room's heating by a condition, or as a help. Empty = none, and nothing more is asked. See [second device in a room](08-heat-source-and-energy.md#second-device-in-a-room). |
 
 The second form, **Windows: delays and action**:
 
@@ -354,6 +355,20 @@ With optimal start or stop on, **Optimal start / stop** appears:
 
 Details: [chapter 4](04-schedule.md) and
 [chapter 7](07-optimal-start-stop-and-learning.md).
+
+## Step 7b: Second device (only with one)
+
+With a **Second device** chosen at step 6, after the schedule come:
+
+1. **Second device**: two switches, *Use it instead, by a condition* and *Use it
+   as a help* (at least one). *Instead* is not offered for plain radiators.
+2. **Second device: how it is used**: only the fields of the switches chosen
+   (the command of a thermostat, the condition, the switching time, the degrees
+   added, the help threshold, the help during the optimal start).
+3. **Second device: the condition**: only when the condition needs a value
+   (surplus threshold, outdoor temperature, entity).
+
+Every field: [second device in a room](08-heat-source-and-energy.md#second-device-in-a-room).
 
 ## Step 8: Extras
 

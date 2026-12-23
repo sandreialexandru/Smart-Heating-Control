@@ -60,12 +60,29 @@ from .const import (
     CONF_OUTDOOR_SENSOR,
     CONF_PRESET_MAP,
     CONF_PRESET_NAMES,
+    CONF_PRICE_LOW,
+    CONF_PRICE_LOW_ENTITY,
+    CONF_PRICE_SENSOR,
+    CONF_PV_SENSOR,
     CONF_ROOM_PICTURE,
     CONF_ROOM_PICTURE_MEDIA,
     CONF_ROOM_USERS,
     CONF_SCHEDULE,
     CONF_SCHEDULE_HELPER,
     CONF_SCHEDULE_SOURCE,
+    CONF_SECOND_COMMAND,
+    CONF_SECOND_CRITERION,
+    CONF_SECOND_DEVICES,
+    CONF_SECOND_ENTITY,
+    CONF_SECOND_HELP,
+    CONF_SECOND_HELP_BELOW,
+    CONF_SECOND_HELP_CRITERION,
+    CONF_SECOND_HELP_START,
+    CONF_SECOND_INSTEAD,
+    CONF_SECOND_OFFSET,
+    CONF_SECOND_OUTDOOR,
+    CONF_SECOND_PV_THRESHOLD,
+    CONF_SECOND_SWITCH_MINUTES,
     CONF_SOLAR_OFFSET,
     CONF_SOURCE,
     CONF_STARTS_HOUSE_SOURCE,
@@ -88,6 +105,11 @@ from .const import (
     CONF_WINDOW_DROP_MINUTES,
     CONF_WINDOW_OPEN_DELAY,
     CONF_WINDOW_SENSORS,
+    CRITERION_CHEAP,
+    CRITERION_COLD,
+    CRITERION_ENTITY,
+    CRITERION_MILD,
+    CRITERION_PV,
     DEFAULT_LEVEL_TEMPS,
     DEVICE_CHANGE_DEVICE,
     DEVICE_CHANGE_ROOM,
@@ -108,6 +130,7 @@ from .const import (
     ROOM_PICTURES,
     SCHEDULE_HELPER,
     SCHEDULE_INTERNAL,
+    SECOND_CRITERIA,
     SOURCE_CLIMATE,
     SOURCE_GT,
     SOURCE_SWITCH,
@@ -184,6 +207,14 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
             return True
         d = self._shown()
         several, solar, valves = self._extras_shown()
+        if as_list(d.get(CONF_SECOND_DEVICES)) and step_id in (
+            "schedule_optimal",
+            "schedule_internal",
+            "schedule_helper",
+        ):
+            return False  # the forms of the second device follow
+        if step_id in ("second", "second_details", "second_help_criterion", "second_criterion"):
+            return self._second_last(step_id, d, several or solar or valves)
         exercise = valves and d.get(CONF_VALVE_EXERCISE, ROOM_DEFAULTS[CONF_VALVE_EXERCISE])
         if step_id == "extras":
             return not exercise
@@ -195,6 +226,18 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         if step_id in ("schedule_internal", "schedule_helper"):
             return not extras and not self._optimal_shown()
         return False
+
+    def _second_last(self, step_id: str, d: dict[str, Any], extras: bool) -> bool:
+        """The last form of the second device is the last of all when the extras
+        have nothing to ask (the current choices)."""
+        if extras or step_id in ("second", "second_help_criterion"):
+            return False
+        criterion = d.get(CONF_SECOND_CRITERION)
+        condition = bool(d.get(CONF_SECOND_INSTEAD) or d.get(CONF_SECOND_HELP_CRITERION))
+        has_value = criterion in (CRITERION_PV, CRITERION_MILD, CRITERION_COLD, CRITERION_ENTITY)
+        if step_id == "second_details":
+            return not (condition and has_value)
+        return True
 
     def __init__(self) -> None:
         """Initialize."""
@@ -329,6 +372,11 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
                 )
             ):
                 errors = {key: error}
+            elif not errors and set(user_input.get(key) or []) & set(
+                as_list(d.get(CONF_SECOND_DEVICES))
+            ):
+                # The second device of the room cannot also be one of its own devices.
+                errors = {key: "own_second_device"}
             if not errors:
                 if with_source and d.get(CONF_USE_HOUSE_SOURCE, True) and not self._is_house_zone():
                     return await self.async_step_house_source()
@@ -883,9 +931,18 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
                 ),
                 _req(CONF_WINDOW_DROP_DETECT, d, ROOM_DEFAULTS): _bool(),
                 _req(CONF_OTHER_HEAT, d, ROOM_DEFAULTS): _entity("climate", multiple=True),
+                _req(CONF_SECOND_DEVICES, d, ROOM_DEFAULTS): _entity(
+                    ["climate", "switch", "input_boolean"], multiple=True
+                ),
             }
         )
         errors: dict[str, str] = {}
+        placeholders: dict[str, str] = {"entity": "", "owner": ""}
+        if user_input is not None and (
+            error := self._second_devices_error(user_input, placeholders)
+        ):
+            errors[CONF_SECOND_DEVICES] = error
+            user_input = None
         if user_input is not None:
             # A device of the room cannot be the other heat of the same room.
             own = set(as_list(self._data.get(CONF_CLIMATES)))
@@ -894,7 +951,12 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
             else:
                 self._data = _merge(self._data, schema, self._kept(user_input))
                 return await self.async_step_windows_details()
-        return self.async_show_form(step_id="windows", data_schema=schema, errors=errors)
+        return self.async_show_form(
+            step_id="windows",
+            data_schema=schema,
+            errors=errors,
+            description_placeholders=placeholders,
+        )
 
     async def async_step_windows_details(
         self, user_input: dict[str, Any] | None = None
@@ -915,11 +977,225 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
             fields[_req(CONF_WINDOW_DROP_MINUTES, d, ROOM_DEFAULTS)] = _number(1, 30, 1, "min")
         schema = vol.Schema(fields)
         if not fields:
-            return await self.async_step_schedule()
+            return await self._after_windows()
         if user_input is not None:
             self._data = _merge(self._data, schema, self._kept(user_input))
-            return await self.async_step_schedule()
+            return await self._after_windows()
         return self.async_show_form(step_id="windows_details", data_schema=schema)
+
+    async def _after_windows(self) -> SubentryFlowResult:
+        """The schedule (the forms of a second device come after it)."""
+        if as_list(self._data.get(CONF_SECOND_DEVICES)):
+            return await self.async_step_schedule()
+        # No second device: nothing of it is kept.
+        for key in (
+            CONF_SECOND_DEVICES,
+            CONF_SECOND_INSTEAD,
+            CONF_SECOND_HELP,
+            CONF_SECOND_COMMAND,
+            CONF_SECOND_CRITERION,
+            CONF_SECOND_PV_THRESHOLD,
+            CONF_SECOND_OUTDOOR,
+            CONF_SECOND_ENTITY,
+            CONF_SECOND_SWITCH_MINUTES,
+            CONF_SECOND_OFFSET,
+            CONF_SECOND_HELP_BELOW,
+            CONF_SECOND_HELP_START,
+            CONF_SECOND_HELP_CRITERION,
+        ):
+            self._data.pop(key, None)
+        return await self.async_step_schedule()
+
+    def _second_devices_error(
+        self, user_input: dict[str, Any], placeholders: dict[str, str]
+    ) -> str | None:
+        """Why the second devices chosen cannot be used (None: they can)."""
+        devices = list(user_input.get(CONF_SECOND_DEVICES) or [])
+        if not devices:
+            return None
+        own = set(as_list(self._data.get(CONF_CLIMATES))) | set(
+            as_list(self._data.get(CONF_SWITCHES))
+        )
+        if own & set(devices):
+            return "second_own_device"
+        if set(devices) & set(as_list(user_input.get(CONF_OTHER_HEAT))):
+            return "second_other_heat"
+        skip = (self._get_entry().entry_id, self._subentry_id)
+        if error := _in_use_error(self.hass, devices, skip, placeholders):
+            return error
+        if not self._has_room_temperature() and self._second_needs_sensor(devices):
+            return "second_needs_sensor"
+        return None
+
+    # ------------------------------------------------------------------
+    # A second device of the room
+    # ------------------------------------------------------------------
+    def _plain_radiators(self) -> bool:
+        """Plain radiators on the heat source of the house (no TRV, no relay): they
+        heat whenever it runs, so nothing can be used instead of them."""
+        d = self._data
+        with_source = bool(self._get_entry().options.get(CONF_BOILER_ENTITY))
+        return (
+            d.get(CONF_SOURCE) == SOURCE_SWITCH
+            and not as_list(d.get(CONF_SWITCHES))
+            and with_source
+            and bool(d.get(CONF_USE_HOUSE_SOURCE, True))
+        )
+
+    async def async_step_second(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """How the second device is used: instead of the room's heating, as a help, or both."""
+        d = self._shown()
+        instead = not self._plain_radiators()
+        fields: dict[Any, Any] = {}
+        if instead:
+            fields[_req(CONF_SECOND_INSTEAD, d, ROOM_DEFAULTS)] = _bool()
+        fields[_req(CONF_SECOND_HELP, d, ROOM_DEFAULTS)] = _bool()
+        schema = vol.Schema(fields)
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            use_instead = instead and bool(user_input.get(CONF_SECOND_INSTEAD))
+            if not (use_instead or user_input.get(CONF_SECOND_HELP)):
+                errors["base"] = "second_use_needed"
+            else:
+                self._data = _merge(self._data, schema, self._kept(user_input))
+                self._data[CONF_SECOND_INSTEAD] = use_instead
+                return await self.async_step_second_details()
+        return self.async_show_form(step_id="second", data_schema=schema, errors=errors)
+
+    def _has_room_temperature(self) -> bool:
+        """The room has a temperature of its own: its sensors, or a Generic Thermostat."""
+        d = self._data
+        return d.get(CONF_SOURCE) == SOURCE_GT or bool(as_list(d.get(CONF_TEMP_SENSORS)))
+
+    def _second_needs_sensor(self, devices: list[str]) -> bool:
+        """A relay is turned on and off by the room temperature (a thermostat may be too)."""
+        return any(not e.startswith("climate.") for e in devices)
+
+    async def async_step_second_details(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """How the second device is commanded, when it is used instead and how it helps."""
+        d = self._shown()
+        devices = as_list(self._data.get(CONF_SECOND_DEVICES))
+        instead = bool(self._data.get(CONF_SECOND_INSTEAD))
+        helps = bool(self._data.get(CONF_SECOND_HELP))
+        fields: dict[Any, Any] = {}
+        if any(e.startswith("climate.") for e in devices):
+            fields[_req(CONF_SECOND_COMMAND, d, ROOM_DEFAULTS)] = _select(
+                [COMMAND_TEMPERATURE, COMMAND_HVAC], "second_command"
+            )
+        if instead:
+            fields[self._criterion_key(d)] = _select(self._second_criteria(), "second_criterion")
+            fields[_req(CONF_SECOND_SWITCH_MINUTES, d, ROOM_DEFAULTS)] = _number(0, 240, 1, "min")
+            fields[_req(CONF_SECOND_OFFSET, d, ROOM_DEFAULTS)] = _number(0, 3, 0.1, "°C")
+        if helps:
+            fields[_req(CONF_SECOND_HELP_BELOW, d, ROOM_DEFAULTS)] = _number(0.2, 5, 0.1, "°C")
+            # Helping during the optimal start: only when the room has one.
+            if d.get(CONF_OPTIMAL_START):
+                fields[_req(CONF_SECOND_HELP_START, d, ROOM_DEFAULTS)] = _bool()
+            if not instead:
+                fields[_req(CONF_SECOND_HELP_CRITERION, d, ROOM_DEFAULTS)] = _bool()
+        schema = vol.Schema(fields)
+        errors: dict[str, str] = {}
+        if user_input is not None:
+            values = self._kept(user_input)
+            command = values.get(CONF_SECOND_COMMAND, self._data.get(CONF_SECOND_COMMAND))
+            if (
+                command == COMMAND_HVAC
+                and any(e.startswith("climate.") for e in devices)
+                and not self._has_room_temperature()
+            ):
+                errors[CONF_SECOND_COMMAND] = "second_needs_sensor"
+            else:
+                self._data = _merge(self._data, schema, values)
+                if instead:
+                    self._data.pop(CONF_SECOND_HELP_CRITERION, None)
+                if not self._data.get(CONF_OPTIMAL_START):
+                    self._data.pop(CONF_SECOND_HELP_START, None)
+                if instead or self._data.get(CONF_SECOND_HELP_CRITERION):
+                    if not instead:
+                        # The criterion of the help is chosen on the next form.
+                        return await self.async_step_second_help_criterion()
+                    return await self.async_step_second_criterion()
+                return await self.async_step_extras()
+        return self.async_show_form(step_id="second_details", data_schema=schema, errors=errors)
+
+    async def async_step_second_help_criterion(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """The criterion the help waits for (only with *Help only when the criterion is met*)."""
+        d = self._shown()
+        schema = vol.Schema(
+            {
+                self._criterion_key(d): _select(self._second_criteria(), "second_criterion"),
+                _req(CONF_SECOND_SWITCH_MINUTES, d, ROOM_DEFAULTS): _number(0, 240, 1, "min"),
+            }
+        )
+        if user_input is not None:
+            self._data = _merge(self._data, schema, self._kept(user_input))
+            return await self.async_step_second_criterion()
+        return self.async_show_form(step_id="second_help_criterion", data_schema=schema)
+
+    def _second_criteria(self) -> list[str]:
+        """The conditions the house can tell: each needs what it reads."""
+        return [c for c in SECOND_CRITERIA if self._second_criterion_error(c) is None]
+
+    def _criterion_key(self, d: dict[str, Any]) -> vol.Required:
+        """The condition field, with the current one when it can still be told."""
+        options = self._second_criteria()
+        current = d.get(CONF_SECOND_CRITERION)
+        return vol.Required(
+            CONF_SECOND_CRITERION, default=current if current in options else options[0]
+        )
+
+    def _second_criterion_error(self, criterion: str) -> str | None:
+        """What the criterion reads is missing in the house (its error key)."""
+        entry = self._get_entry()
+        house = {**entry.data, **entry.options}
+        if criterion == CRITERION_PV and not house.get(CONF_PV_SENSOR):
+            return "second_needs_pv"
+        if criterion == CRITERION_CHEAP and not (
+            house.get(CONF_PRICE_SENSOR)
+            and (house.get(CONF_PRICE_LOW) not in (None, "") or house.get(CONF_PRICE_LOW_ENTITY))
+        ):
+            return "second_needs_price"
+        if criterion in (CRITERION_MILD, CRITERION_COLD) and not (
+            house.get(CONF_OUTDOOR_SENSOR) or house.get(CONF_WEATHER)
+        ):
+            return "second_needs_outdoor"
+        return None
+
+    async def async_step_second_criterion(
+        self, user_input: dict[str, Any] | None = None
+    ) -> SubentryFlowResult:
+        """The value of the criterion: the surplus, the outdoor temperature or the entity."""
+        d = self._shown()
+        criterion = self._data.get(CONF_SECOND_CRITERION, ROOM_DEFAULTS[CONF_SECOND_CRITERION])
+        fields: dict[Any, Any] = {}
+        if criterion == CRITERION_PV:
+            fields[_req(CONF_SECOND_PV_THRESHOLD, d, ROOM_DEFAULTS)] = _number(0, 100000, 50, "W")
+        elif criterion in (CRITERION_MILD, CRITERION_COLD):
+            fields[_req(CONF_SECOND_OUTDOOR, d, ROOM_DEFAULTS)] = _number(-30, 30, 0.5, "°C")
+        elif criterion == CRITERION_ENTITY:
+            fields[
+                vol.Required(CONF_SECOND_ENTITY, default=d.get(CONF_SECOND_ENTITY) or vol.UNDEFINED)
+            ] = _entity(["binary_sensor", "input_boolean", "switch"])
+        schema = vol.Schema(fields)
+        errors: dict[str, str] = {}
+        error = self._second_criterion_error(criterion)
+        if user_input is None and not fields and error is None:
+            user_input = {}
+        if user_input is not None:
+            if error is not None:
+                errors["base"] = error
+            else:
+                self._data = _merge(self._data, schema, self._kept(user_input))
+                if criterion != CRITERION_ENTITY:
+                    self._data.pop(CONF_SECOND_ENTITY, None)
+                return await self.async_step_extras()
+        return self.async_show_form(step_id="second_criterion", data_schema=schema, errors=errors)
 
     async def async_step_schedule(
         self, user_input: dict[str, Any] | None = None
@@ -1019,11 +1295,18 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
                 fields[_req(CONF_STOP_TOLERANCE, d, ROOM_DEFAULTS)] = _number(0, 2, 0.1, "°C")
         schema = vol.Schema(fields)
         if not fields:
-            return await self.async_step_extras()
+            return await self._after_schedule()
         if user_input is not None:
             self._data = _merge(self._data, schema, self._kept(user_input))
-            return await self.async_step_extras()
+            return await self._after_schedule()
         return self.async_show_form(step_id="schedule_optimal", data_schema=schema)
+
+    async def _after_schedule(self) -> SubentryFlowResult:
+        """How the second device is used (only with one; after the schedule, so its
+        optimal start is known), then the extras."""
+        if as_list(self._data.get(CONF_SECOND_DEVICES)):
+            return await self.async_step_second()
+        return await self.async_step_extras()
 
     def _extras_shown(self) -> tuple[bool, bool, bool]:
         """What the extras ask: several thermostats, solar gain, valve exercise."""

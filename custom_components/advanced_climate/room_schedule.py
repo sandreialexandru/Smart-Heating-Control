@@ -218,6 +218,7 @@ class RoomSchedule:
             self.house.paused
             or self.window_open
             or self.other_heat
+            or self.second_in_use
             or self.override_active
             or self.device_mode is not None
         ):

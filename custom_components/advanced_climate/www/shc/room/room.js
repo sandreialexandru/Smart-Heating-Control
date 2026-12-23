@@ -36,6 +36,10 @@ export const RoomMixin = (Base) =>
           )}<span>${esc(parts.join(" · "))}</span></span>`
         );
       }
+      // A second device: what heats now (instead, or helping) and why; or why it is not
+      // used while it is wanted (turned off by hand, unavailable...). A tap opens it.
+      const second = this._secondHtml(a);
+      if (second) chips.push(second);
       // Next: the next change of level and when.
       if (a.next_change) {
         const level = a.next_preset ? num(a.levels?.[a.next_preset]) : null;
@@ -75,6 +79,61 @@ export const RoomMixin = (Base) =>
         }
       }
       return chips.join("");
+    }
+
+    /** The second device of the room: a chip when it heats or helps, or why it does not. */
+    _secondHtml(a) {
+      const sd = a.second_device;
+      if (!sd) return "";
+      const first = (sd.using && sd.using[0]) || (sd.entities && sd.entities[0]);
+      const st = this._state(first);
+      const name = st?.attributes?.friendly_name || first || "";
+      if (sd.use) {
+        const why =
+          sd.why === "criterion"
+            ? this._t(`second_why_${sd.criterion}`)
+            : this._t(`second_why_${sd.why}`);
+        const head = this._t(sd.use === "help" ? "second_helps" : "second_with").replace("{name}", name);
+        const parts = [head];
+        if (why && !why.startsWith("second_why_")) parts.push(why);
+        if (sd.use === "instead" && num(sd.target) !== null) parts.push(this._temp(sd.target));
+        return `<span class="chip soft heat link" ${this._more(first)}>${this._icon(
+          sd.use === "help" ? "plus-circle-outline" : "swap-horizontal"
+        )}<span>${esc(parts.join(" · "))}</span></span>`;
+      }
+      if (sd.fallback) {
+        return `<span class="chip soft neutral link" ${this._more(first)}>${this._icon("swap-horizontal")}<span>${esc(
+          this._t(`second_fb_${sd.fallback}`).replace("{name}", name)
+        )}</span></span>`;
+      }
+      return "";
+    }
+
+    /** The choice of what heats a room with a second device used instead: Automatic, its own heating, the device. */
+    _secondChoiceHtml(a, e) {
+      const sd = a.second_device;
+      const entity = e?.second_device;
+      if (!sd || !sd.instead || !entity || !Array.isArray(sd.options)) return "";
+      const first = sd.entities?.[0];
+      const name = this._state(first)?.attributes?.friendly_name || this._t("second_label");
+      const label = (opt) =>
+        opt === "auto" ? this._t("second_auto") : opt === "primary" ? this._t("second_own") : name;
+      let info = this._t("second_label");
+      if (sd.switch_at) {
+        const time = this._fmt(sd.switch_at, { hour: "2-digit", minute: "2-digit" });
+        const next = sd.use === "instead" ? this._t("second_own") : name;
+        info += ` · ${this._t("source_switch").replace("{name}", next).replace("{time}", time)}`;
+      }
+      const buttons = sd.options
+        .map(
+          (opt) => `<button class="seg ${sd.choice === opt ? "active" : ""}" data-action="mode" title="${esc(label(opt))}"
+            aria-pressed="${sd.choice === opt}" data-entity="${esc(entity)}" data-option="${esc(opt)}">${esc(label(opt))}</button>`
+        )
+        .join("");
+      return `<div class="scenarios sources">
+          <span class="sclabel">${this._icon("swap-horizontal")}<span>${esc(info)}</span></span>
+          <div class="segmented" style="--n:${sd.options.length}" role="group" aria-label="${esc(this._t("second_label"))}">${buttons}</div>
+        </div>`;
     }
 
     /** Today's profile as a bar from 00 to 24, with the time now. */
@@ -243,6 +302,7 @@ export const RoomMixin = (Base) =>
         head,
         hero,
         overrideMsg,
+        this._secondChoiceHtml(a, e),
         this._noHeatHtml(a),
         this._alertsHtml(a),
         this._sectionsHtml(a, e, stateObj),

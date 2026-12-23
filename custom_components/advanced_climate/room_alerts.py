@@ -231,6 +231,7 @@ class RoomAlerts:
             and target is not None
             and not self.window_open
             and self.other_heat is None
+            and not self.second_heating
             and self.device_mode is None
             and not house.paused
             and rule
@@ -348,7 +349,7 @@ class RoomAlerts:
         # Unavailable devices.
         limit = timedelta(minutes=house.alert_unavailable_minutes)
         self._check_stale_heating(now, limit)
-        for entity_id in self.climates + self.switches:
+        for entity_id in [*self.climates, *self.switches, *self.second_devices]:
             state = self.hass.states.get(entity_id)
             if valid(state):
                 if self._unavailable_since.pop(entity_id, None) is not None:

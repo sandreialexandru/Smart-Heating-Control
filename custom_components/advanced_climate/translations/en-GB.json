@@ -681,13 +681,15 @@
             "window_sensors": "Window sensors",
             "linked_window_sensors": "Windows of other rooms",
             "window_drop_detect": "Detect open windows from the temperature",
-            "other_heat": "Other devices that heat the room"
+            "other_heat": "Other devices that heat the room",
+            "second_devices": "Second device"
           },
           "data_description": {
             "window_sensors": "Windows and doors of this room. Leave empty if there are none (the temperature drop detection below can help).",
             "linked_window_sensors": "Windows of other rooms that also cool this one, e.g. the living room balcony door for the hall.",
             "window_drop_detect": "Treats a quick temperature drop as an open window for 15 minutes. Useful for rooms without window sensors.",
-            "other_heat": "Devices you use yourself to heat this room, e.g. a split A/C. While one heats (in heat mode; in auto only while it says it heats), the room does not heat from its own devices, as with a window open on frost protection, and nothing is learned meanwhile. SHC only reads them, it never switches them. Not a device of this room."
+            "other_heat": "Devices you use yourself to heat this room, e.g. a split A/C. While one heats (in heat mode; in auto only while it says it heats), the room does not heat from its own devices, as with a window open on frost protection, and nothing is learned meanwhile. SHC only reads them, it never switches them. Not a device of this room.",
+            "second_devices": "Another device that can heat this room besides its own heating, e.g. an air conditioner, an air-to-air heat pump, an electric heater or an infrared panel (a thermostat, or a relay such as a smart plug). SHC switches it itself. Leave empty if the room has none. Not one of the room's own devices, nor one of the other devices that heat the room."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "How long someone must be present without a break before the room is raised. 0 = at once. A short visit (someone takes something and leaves) does not raise it, and a motion sensor that turns off between movements starts the count again: a presence sensor (mmWave) suits better. After a restart the room waits for a new presence.",
             "occupied_end_minutes": "How long the room must be empty before it follows its schedule again."
           }
+        },
+        "second": {
+          "title": "Second device",
+          "data": {
+            "second_instead": "Use it instead, by a condition",
+            "second_help": "Use it as a help"
+          },
+          "data_description": {
+            "second_instead": "While a condition is met (solar surplus, cheap power, the outdoor temperature or an entity of yours), this device heats the room instead of its own heating, which steps back; the room then asks the heat source of the house for nothing. Otherwise this device stays off. Not offered for plain radiators without valves: they heat whenever the boiler runs.",
+            "second_help": "While the room is far below its target, this device heats together with the room's own heating, and stops when the room is close to its target. Useful for slow heating, such as underfloor heating."
+          }
+        },
+        "second_details": {
+          "title": "Second device: how it is used",
+          "data": {
+            "second_command": "How the thermostat is commanded",
+            "second_criterion": "Used instead while",
+            "second_switch_minutes": "Switch once the condition has held for",
+            "second_offset": "Degrees added on the second device",
+            "second_help_below": "Help when the room is below its target by",
+            "second_help_optimal_start": "Help during the optimal start too",
+            "second_help_criterion": "Help only while a condition is met"
+          },
+          "data_description": {
+            "second_command": "Temperature: it gets the temperature of the room and keeps it with its own sensor (most air conditioners). On / off: the room temperature sensor turns it on and off, with the hysteresis of the room, and it heats as far as it can while on. A relay is always turned on and off by the room temperature.",
+            "second_criterion": "What makes the second device heat instead of the room's own heating. Solar surplus and Cheap power use the sensors of the house (Energy options), Mild outside and Cold outside the outdoor temperature of the house, Your own entity any switch, helper or binary sensor that is on. Its value is set on the next form.",
+            "second_switch_minutes": "How long the condition must stay changed before the room switches, so a passing cloud does not switch it back and forth. 0 = at once.",
+            "second_offset": "While the second device heats instead, its target is this much higher, e.g. 2 makes 19 °C into 21 °C, to store the energy as heat. Not on Away or frost protection, never above the maximum temperature. For this device it replaces the surplus adjustment of the house (the two are not added). 0 = the same target.",
+            "second_help_below": "The second device starts when the room is this far below its target, and stops close to it (the hysteresis of the room below the target, or half this value when that is smaller).",
+            "second_help_optimal_start": "During an optimal start the second device helps from the beginning, so the room reaches its level sooner.",
+            "second_help_criterion": "The second device helps only while a condition is met (solar surplus, cheap power...), chosen on the next form."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Second device: when it may help",
+          "data": {
+            "second_criterion": "Help only while",
+            "second_switch_minutes": "Switch once the condition has held for"
+          },
+          "data_description": {
+            "second_criterion": "Solar surplus and Cheap power use the sensors of the house (Energy options), Mild outside and Cold outside the outdoor temperature of the house, Your own entity any switch, helper or binary sensor that is on. Its value is set on the next form.",
+            "second_switch_minutes": "How long the condition must stay changed before it counts, so a passing cloud does not switch the help on and off. 0 = at once."
+          }
+        },
+        "second_criterion": {
+          "title": "Second device: the condition",
+          "data": {
+            "second_pv_threshold": "Solar surplus from",
+            "second_outdoor": "Outdoor temperature",
+            "second_criterion_entity": "Entity"
+          },
+          "data_description": {
+            "second_pv_threshold": "The value the PV surplus sensor of the house must reach. Mind the power of the second device: a sensor of the power sent to the grid drops as soon as the device starts, and the room would switch back and forth; the production of the panels avoids that.",
+            "second_outdoor": "Mild outside: used while it is warmer outside than this. Cold outside: while it is colder. 5 °C is only a starting value: set the outdoor temperature from which this device heats well enough, or cheaply enough, for you.",
+            "second_criterion_entity": "Used while this entity is on: a binary sensor, a helper or a switch of yours."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "A thermostat or relay of the room cannot say who uses it.",
         "no_relay_needs_source": "Without a relay the room needs the heat source of the house: its radiators heat with the boiler.",
         "picture_too_large": "The image has {size} MB. Choose one of at most 1 MB: the card loads it as it is, also on a phone.",
-        "picture_not_usable": "This image cannot be used. Choose a JPEG, PNG, WebP, AVIF, GIF or SVG file kept in the media of Home Assistant."
+        "picture_not_usable": "This image cannot be used. Choose a JPEG, PNG, WebP, AVIF, GIF or SVG file kept in the media of Home Assistant.",
+        "own_second_device": "This device is the second device of the room (form Second device): remove it there first.",
+        "second_own_device": "This is one of the room's own devices: the second device is another one.",
+        "second_other_heat": "This device is among the other devices that heat the room: a device is either the second device (SHC switches it) or one you use yourself (SHC only reads it).",
+        "second_use_needed": "Choose how the second device is used: instead, as a help, or both.",
+        "second_needs_sensor": "A relay, or a thermostat turned on and off, is switched by the room temperature: the room needs a temperature sensor (form Sensors).",
+        "second_needs_pv": "Solar surplus needs the PV surplus sensor of the house (house options, Energy).",
+        "second_needs_price": "Cheap power needs the energy price sensor and the low price of the house (house options, Energy).",
+        "second_needs_outdoor": "The outdoor temperature needs an outdoor sensor or a weather entity in the house (house options, Weather and season)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Cooling rate"
+      },
+      "second_heating_runtime": {
+        "name": "Heating time of the second device"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Primary",
               "secondary": "Secondary"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Second device",
+        "state": {
+          "auto": "Automatic",
+          "primary": "Room's own heating",
+          "secondary": "Second device"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "In use",
+            "state": {
+              "instead": "Instead",
+              "help": "Helping"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garage or workshop",
         "other": "Another room",
         "media": "From the media"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperature (it keeps it)",
+        "hvac_mode": "On / off by the room sensor"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Solar surplus",
+        "cheap_power": "Cheap power",
+        "mild": "Mild outside",
+        "cold": "Cold outside",
+        "entity": "Your own entity"
       }
     }
   },

@@ -595,7 +595,13 @@ class HouseSource:
             return previous is not None
         held = self.rooms.get(previous) if previous else None
         if previous is not None:
-            if held is None or asking or not held.kept_open or held.keep_open_needs_heat:
+            if (
+                held is None
+                or asking
+                or not held.kept_open
+                or held.keep_open_needs_heat
+                or not held.can_keep_open
+            ):
                 self.keep_open_room = None
                 self._last_askers = askers
                 return True
@@ -603,7 +609,12 @@ class HouseSource:
         if asking:
             self._last_askers = askers
             return False
-        candidates = [self.rooms[rid] for rid in self._last_askers if rid in self.rooms]
+        # Not a room its second device heats now (its TRVs stay back).
+        candidates = [
+            self.rooms[rid]
+            for rid in self._last_askers
+            if rid in self.rooms and self.rooms[rid].can_keep_open
+        ]
         self._last_askers = []
         if not candidates:
             return False

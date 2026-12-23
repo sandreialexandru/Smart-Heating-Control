@@ -681,13 +681,15 @@
             "window_sensors": "Senzori de fereastră",
             "linked_window_sensors": "Ferestre din alte camere",
             "window_drop_detect": "Detectează ferestrele deschise din temperatură",
-            "other_heat": "Alte dispozitive care încălzesc camera"
+            "other_heat": "Alte dispozitive care încălzesc camera",
+            "second_devices": "Al doilea aparat"
           },
           "data_description": {
             "window_sensors": "Ferestrele și ușile camerei. Lasă gol dacă nu ai senzori (te poate ajuta detecția din temperatură de mai jos).",
             "linked_window_sensors": "Ferestre din alte camere care răcesc și camera asta, de ex. ușa de balcon din living pentru hol.",
             "window_drop_detect": "O scădere bruscă a temperaturii contează ca fereastră deschisă timp de 15 minute. Util pentru camere fără senzori de fereastră.",
-            "other_heat": "Dispozitive folosite de om pentru a încălzi camera, de exemplu un split. Cât unul încălzește (în modul încălzire; în auto doar cât spune că încălzește), camera nu încălzește din dispozitivele ei, ca la o fereastră deschisă pe antiîngheț, și nu se învață nimic între timp. SHC doar le citește, nu le comandă. Nu un dispozitiv al camerei."
+            "other_heat": "Dispozitive folosite de om pentru a încălzi camera, de exemplu un split. Cât unul încălzește (în modul încălzire; în auto doar cât spune că încălzește), camera nu încălzește din dispozitivele ei, ca la o fereastră deschisă pe antiîngheț, și nu se învață nimic între timp. SHC doar le citește, nu le comandă. Nu un dispozitiv al camerei.",
+            "second_devices": "Alt aparat care poate încălzi camera pe lângă încălzirea ei, de ex. un aer condiționat, o pompă de căldură aer-aer, un calorifer electric sau un panou cu infraroșu (un termostat sau un releu, de ex. o priză inteligentă). SHC îl pornește și îl oprește singur. Lasă gol dacă nu ai. Nu un aparat al camerei și nici unul dintre celelalte dispozitive care încălzesc camera."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Cât timp trebuie să fie cineva prezent fără întrerupere până la urcare. 0 = imediat. O vizită scurtă (cineva ia ceva și pleacă) nu urcă camera, iar un senzor de mișcare care se stinge între mișcări reia numărătoarea: se potrivește mai bine un senzor de prezență (mmWave). După o repornire, camera așteaptă o prezență nouă.",
             "occupied_end_minutes": "Cât timp trebuie să fie camera goală până revine la program."
           }
+        },
+        "second": {
+          "title": "Al doilea aparat",
+          "data": {
+            "second_instead": "Folosește-l în loc, după o condiție",
+            "second_help": "Folosește-l ca ajutor"
+          },
+          "data_description": {
+            "second_instead": "Cât timp o condiție e îndeplinită (surplus solar, curent ieftin, temperatura de afară sau o entitate a ta), aparatul încălzește camera în locul încălzirii ei, care se retrage; camera nu mai cere nimic sursei de căldură a casei. Altfel aparatul rămâne oprit. Nu apare la caloriferele fără robinet: ele încălzesc mereu cât merge centrala.",
+            "second_help": "Cât camera e mult sub țintă, aparatul încălzește împreună cu încălzirea camerei și se oprește când camera ajunge aproape de țintă. Util pentru încălzirea lentă, de ex. în pardoseală."
+          }
+        },
+        "second_details": {
+          "title": "Al doilea aparat: cum e folosit",
+          "data": {
+            "second_command": "Cum e comandat termostatul",
+            "second_criterion": "Folosit în loc cât timp",
+            "second_switch_minutes": "Comută după ce condiția a ținut",
+            "second_offset": "Grade în plus pe al doilea aparat",
+            "second_help_below": "Ajută când camera e sub țintă cu",
+            "second_help_optimal_start": "Ajută și la pornirea optimă",
+            "second_help_criterion": "Ajută doar cât timp o condiție e îndeplinită"
+          },
+          "data_description": {
+            "second_command": "Temperatură: primește temperatura camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). Pornit / oprit: senzorul de temperatură al camerei îl pornește și îl oprește, cu histerezisul camerei, iar cât e pornit încălzește cât poate. Un releu e mereu pornit și oprit după temperatura camerei.",
+            "second_criterion": "Ce face ca al doilea aparat să încălzească în locul încălzirii camerei. Surplus solar și Curent ieftin folosesc senzorii casei (opțiunile Energie), Blând afară și Frig afară temperatura de afară a casei, Entitatea ta orice comutator, helper sau senzor binar pornit. Valoarea se alege în formularul următor.",
+            "second_switch_minutes": "Cât timp trebuie să rămână schimbată condiția până comută camera, ca un nor să nu o comute încoace și încolo. 0 = imediat.",
+            "second_offset": "Cât al doilea aparat încălzește în loc, ținta lui e mai mare cu atât, de ex. 2 face din 19 °C 21 °C, ca energia să fie stocată sub formă de căldură. Nu pe Away și nici la protecția la îngheț, niciodată peste temperatura maximă. Pentru acest aparat înlocuiește reglajul de surplus al casei (nu se adună). 0 = aceeași țintă.",
+            "second_help_below": "Al doilea aparat pornește când camera e atât de departe sub țintă și se oprește aproape de ea (histerezisul camerei sub țintă, sau jumătate din această valoare când e mai mică).",
+            "second_help_optimal_start": "La o pornire optimă al doilea aparat ajută de la început, ca să ajungă camera mai repede la nivel.",
+            "second_help_criterion": "Al doilea aparat ajută doar cât timp o condiție e îndeplinită (surplus solar, curent ieftin...), aleasă în formularul următor."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Al doilea aparat: când poate ajuta",
+          "data": {
+            "second_criterion": "Ajută doar cât timp",
+            "second_switch_minutes": "Comută după ce condiția a ținut"
+          },
+          "data_description": {
+            "second_criterion": "Surplus solar și Curent ieftin folosesc senzorii casei (opțiunile Energie), Blând afară și Frig afară temperatura de afară a casei, Entitatea ta orice comutator, helper sau senzor binar pornit. Valoarea se alege în formularul următor.",
+            "second_switch_minutes": "Cât timp trebuie să rămână schimbată condiția până contează, ca un nor să nu pornească și să oprească ajutorul. 0 = imediat."
+          }
+        },
+        "second_criterion": {
+          "title": "Al doilea aparat: condiția",
+          "data": {
+            "second_pv_threshold": "Surplus solar de la",
+            "second_outdoor": "Temperatura de afară",
+            "second_criterion_entity": "Entitate"
+          },
+          "data_description": {
+            "second_pv_threshold": "Valoarea pe care trebuie s-o atingă senzorul de surplus PV al casei. Ține cont de puterea celui de-al doilea aparat: un senzor al puterii trimise în rețea scade imediat ce pornește aparatul și camera ar comuta încoace și încolo; producția panourilor evită asta.",
+            "second_outdoor": "Blând afară: folosit cât e mai cald afară decât atât. Frig afară: cât e mai frig. 5 °C e doar o valoare de pornire: pune temperatura de afară de la care aparatul încălzește destul de bine sau destul de ieftin pentru tine.",
+            "second_criterion_entity": "Folosit cât timp această entitate e pornită: un senzor binar, un helper sau un comutator al tău."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "Un termostat sau un releu al camerei nu poate spune cine o folosește.",
         "no_relay_needs_source": "Fără releu, camera are nevoie de sursa de căldură a casei: caloriferele ei încălzesc odată cu cazanul.",
         "picture_too_large": "Imaginea are {size} MB. Alege una de cel mult 1 MB: cardul o încarcă așa cum este, și pe telefon.",
-        "picture_not_usable": "Imaginea aceasta nu poate fi folosită. Alege un fișier JPEG, PNG, WebP, AVIF, GIF sau SVG păstrat în Media din Home Assistant."
+        "picture_not_usable": "Imaginea aceasta nu poate fi folosită. Alege un fișier JPEG, PNG, WebP, AVIF, GIF sau SVG păstrat în Media din Home Assistant.",
+        "own_second_device": "Acest aparat e al doilea aparat al camerei (formularul Al doilea aparat): scoate-l întâi de acolo.",
+        "second_own_device": "Acesta e unul dintre aparatele camerei: al doilea aparat e altul.",
+        "second_other_heat": "Acest aparat e printre celelalte dispozitive care încălzesc camera: un aparat e fie al doilea aparat (îl comandă SHC), fie unul folosit de tine (SHC doar îl citește).",
+        "second_use_needed": "Alege cum e folosit al doilea aparat: în loc, ca ajutor sau amândouă.",
+        "second_needs_sensor": "Un releu, sau un termostat pornit și oprit, e comandat după temperatura camerei: camera are nevoie de un senzor de temperatură (formularul Senzori).",
+        "second_needs_pv": "Surplusul solar are nevoie de senzorul de surplus PV al casei (opțiunile casei, Energie).",
+        "second_needs_price": "Curentul ieftin are nevoie de senzorul de preț și de prețul mic al casei (opțiunile casei, Energie).",
+        "second_needs_outdoor": "Temperatura de afară are nevoie de un senzor de afară sau de o entitate meteo în casă (opțiunile casei, Vreme și sezon)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Viteză de răcire"
+      },
+      "second_heating_runtime": {
+        "name": "Timpul de încălzire al celui de-al doilea aparat"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Principală",
               "secondary": "Secundară"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Al doilea aparat",
+        "state": {
+          "auto": "Automat",
+          "primary": "Încălzirea camerei",
+          "secondary": "Al doilea aparat"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "Folosit",
+            "state": {
+              "instead": "În loc",
+              "help": "Ajută"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garaj sau atelier",
         "other": "Altă cameră",
         "media": "Din Media"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperatură (o ține el)",
+        "hvac_mode": "Pornit / oprit după senzorul camerei"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Surplus solar",
+        "cheap_power": "Curent ieftin",
+        "mild": "Blând afară",
+        "cold": "Frig afară",
+        "entity": "Entitatea ta"
       }
     }
   },

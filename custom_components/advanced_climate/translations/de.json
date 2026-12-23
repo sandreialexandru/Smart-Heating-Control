@@ -681,13 +681,15 @@
             "window_sensors": "Fenstersensoren",
             "linked_window_sensors": "Fenster anderer Räume",
             "window_drop_detect": "Offene Fenster an der Temperatur erkennen",
-            "other_heat": "Andere Geräte, die den Raum heizen"
+            "other_heat": "Andere Geräte, die den Raum heizen",
+            "second_devices": "Zweites Gerät"
           },
           "data_description": {
             "window_sensors": "Fenster und Türen dieses Raums. Leer lassen, wenn es keine gibt (die Erkennung am Temperaturabfall unten kann helfen).",
             "linked_window_sensors": "Fenster anderer Räume, die diesen Raum mit abkühlen, z. B. die Balkontür im Wohnzimmer für den Flur.",
             "window_drop_detect": "Behandelt einen schnellen Temperaturabfall 15 Minuten lang als offenes Fenster. Nützlich für Räume ohne Fenstersensoren.",
-            "other_heat": "Geräte, mit denen du diesen Raum selbst heizt, z. B. ein Split-Klimagerät. Solange eines heizt (im Heizmodus; in Auto nur, solange es heizen meldet), heizt der Raum nicht mit seinen eigenen Geräten, wie bei einem offenen Fenster mit Frostschutz, und es wird nichts gelernt. SHC liest sie nur, es schaltet sie nie. Kein Gerät dieses Raums."
+            "other_heat": "Geräte, mit denen du diesen Raum selbst heizt, z. B. ein Split-Klimagerät. Solange eines heizt (im Heizmodus; in Auto nur, solange es heizen meldet), heizt der Raum nicht mit seinen eigenen Geräten, wie bei einem offenen Fenster mit Frostschutz, und es wird nichts gelernt. SHC liest sie nur, es schaltet sie nie. Kein Gerät dieses Raums.",
+            "second_devices": "Ein weiteres Gerät, das diesen Raum neben seiner eigenen Heizung heizen kann, z. B. ein Klimagerät, eine Luft-Luft-Wärmepumpe, ein Elektroheizer oder eine Infrarotheizung (ein Thermostat oder ein Relais, etwa eine smarte Steckdose). SHC schaltet es selbst. Leer lassen, wenn der Raum keins hat. Kein eigenes Gerät des Raums und keins der anderen Geräte, die den Raum heizen."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Wie lange jemand ohne Unterbrechung anwesend sein muss, bevor der Raum angehoben wird. 0 = sofort. Ein kurzer Besuch (jemand holt etwas und geht) hebt ihn nicht an, und ein Bewegungsmelder, der zwischen Bewegungen ausgeht, startet die Zählung neu: ein Präsenzsensor (mmWave) passt besser. Nach einem Neustart wartet der Raum auf eine neue Anwesenheit.",
             "occupied_end_minutes": "Wie lange der Raum leer sein muss, bevor er wieder seinem Zeitplan folgt."
           }
+        },
+        "second": {
+          "title": "Zweites Gerät",
+          "data": {
+            "second_instead": "Stattdessen nutzen, nach einer Bedingung",
+            "second_help": "Als Hilfe nutzen"
+          },
+          "data_description": {
+            "second_instead": "Solange eine Bedingung erfüllt ist (PV-Überschuss, günstiger Strom, die Außentemperatur oder eine eigene Entität), heizt dieses Gerät den Raum statt seiner eigenen Heizung, die zurücktritt; der Raum fordert dann nichts von der Wärmequelle des Hauses an. Sonst bleibt das Gerät aus. Nicht bei Heizkörpern ohne Ventil: sie heizen immer, wenn der Kessel läuft.",
+            "second_help": "Solange der Raum weit unter seinem Ziel ist, heizt dieses Gerät zusammen mit der eigenen Heizung und hört nahe am Ziel auf. Nützlich bei träger Heizung wie einer Fußbodenheizung."
+          }
+        },
+        "second_details": {
+          "title": "Zweites Gerät: wie es genutzt wird",
+          "data": {
+            "second_command": "Wie das Thermostat angesteuert wird",
+            "second_criterion": "Stattdessen genutzt, solange",
+            "second_switch_minutes": "Umschalten, wenn die Bedingung so lange gilt",
+            "second_offset": "Zusätzliche Grad am zweiten Gerät",
+            "second_help_below": "Hilft, wenn der Raum so weit unter dem Ziel ist",
+            "second_help_optimal_start": "Auch beim optimalen Start helfen",
+            "second_help_criterion": "Nur helfen, solange eine Bedingung erfüllt ist"
+          },
+          "data_description": {
+            "second_command": "Temperatur: es bekommt die Temperatur des Raums und hält sie mit seinem eigenen Sensor (die meisten Klimageräte). Ein / aus: der Temperatursensor des Raums schaltet es ein und aus, mit der Hysterese des Raums, und eingeschaltet heizt es so stark es kann. Ein Relais wird immer nach der Raumtemperatur ein- und ausgeschaltet.",
+            "second_criterion": "Was das zweite Gerät statt der eigenen Heizung heizen lässt. PV-Überschuss und Günstiger Strom nutzen die Sensoren des Hauses (Optionen Energie), Mild draußen und Kalt draußen die Außentemperatur des Hauses, Eigene Entität jeden Schalter, Helfer oder Binärsensor, der an ist. Der Wert wird im nächsten Formular gesetzt.",
+            "second_switch_minutes": "Wie lange die Bedingung geändert bleiben muss, bevor der Raum umschaltet, damit eine Wolke ihn nicht hin und her schaltet. 0 = sofort.",
+            "second_offset": "Solange das zweite Gerät stattdessen heizt, liegt sein Ziel so viel höher, z. B. macht 2 aus 19 °C 21 °C, um die Energie als Wärme zu speichern. Nicht bei Abwesend oder Frostschutz, nie über der Höchsttemperatur. Für dieses Gerät ersetzt es die Überschuss-Anpassung des Hauses (beide werden nicht addiert). 0 = gleiches Ziel.",
+            "second_help_below": "Das zweite Gerät startet, wenn der Raum so weit unter seinem Ziel ist, und hört nahe am Ziel auf (die Hysterese des Raums unter dem Ziel, oder die Hälfte dieses Werts, wenn das weniger ist).",
+            "second_help_optimal_start": "Bei einem optimalen Start hilft das zweite Gerät von Anfang an, damit der Raum sein Niveau früher erreicht.",
+            "second_help_criterion": "Das zweite Gerät hilft nur, solange eine Bedingung erfüllt ist (PV-Überschuss, günstiger Strom...), die im nächsten Formular gewählt wird."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Zweites Gerät: wann es helfen darf",
+          "data": {
+            "second_criterion": "Nur helfen, solange",
+            "second_switch_minutes": "Umschalten, wenn die Bedingung so lange gilt"
+          },
+          "data_description": {
+            "second_criterion": "PV-Überschuss und Günstiger Strom nutzen die Sensoren des Hauses (Optionen Energie), Mild draußen und Kalt draußen die Außentemperatur des Hauses, Eigene Entität jeden Schalter, Helfer oder Binärsensor, der an ist. Der Wert wird im nächsten Formular gesetzt.",
+            "second_switch_minutes": "Wie lange die Bedingung geändert bleiben muss, bevor sie zählt, damit eine Wolke die Hilfe nicht ein- und ausschaltet. 0 = sofort."
+          }
+        },
+        "second_criterion": {
+          "title": "Zweites Gerät: die Bedingung",
+          "data": {
+            "second_pv_threshold": "PV-Überschuss ab",
+            "second_outdoor": "Außentemperatur",
+            "second_criterion_entity": "Entität"
+          },
+          "data_description": {
+            "second_pv_threshold": "Der Wert, den der PV-Überschuss-Sensor des Hauses erreichen muss. Denk an die Leistung des zweiten Geräts: ein Sensor der Einspeisung fällt, sobald das Gerät startet, und der Raum würde hin und her schalten; die Erzeugung der Module vermeidet das.",
+            "second_outdoor": "Mild draußen: genutzt, solange es draußen wärmer ist. Kalt draußen: solange es kälter ist. 5 °C ist nur ein Startwert: stell die Außentemperatur ein, ab der dieses Gerät für dich gut oder günstig genug heizt.",
+            "second_criterion_entity": "Genutzt, solange diese Entität an ist: ein Binärsensor, ein Helfer oder ein Schalter von dir."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "Ein Thermostat oder Relais des Raums kann nicht sagen, wer ihn nutzt.",
         "no_relay_needs_source": "Ohne Relais braucht der Raum die Wärmequelle des Hauses: seine Heizkörper heizen mit dem Kessel.",
         "picture_too_large": "Das Bild hat {size} MB. Wähle eines mit höchstens 1 MB: Die Karte lädt es unverändert, auch auf dem Handy.",
-        "picture_not_usable": "Dieses Bild kann nicht verwendet werden. Wähle eine JPEG-, PNG-, WebP-, AVIF-, GIF- oder SVG-Datei, die in den Medien von Home Assistant liegt."
+        "picture_not_usable": "Dieses Bild kann nicht verwendet werden. Wähle eine JPEG-, PNG-, WebP-, AVIF-, GIF- oder SVG-Datei, die in den Medien von Home Assistant liegt.",
+        "own_second_device": "Dieses Gerät ist das zweite Gerät des Raums (Formular Zweites Gerät): entferne es zuerst dort.",
+        "second_own_device": "Das ist eines der eigenen Geräte des Raums: das zweite Gerät ist ein anderes.",
+        "second_other_heat": "Dieses Gerät ist unter den anderen Geräten, die den Raum heizen: ein Gerät ist entweder das zweite Gerät (SHC schaltet es) oder eines, das du selbst nutzt (SHC liest es nur).",
+        "second_use_needed": "Wähle, wie das zweite Gerät genutzt wird: stattdessen, als Hilfe oder beides.",
+        "second_needs_sensor": "Ein Relais, oder ein ein- und ausgeschaltetes Thermostat, wird nach der Raumtemperatur geschaltet: der Raum braucht einen Temperatursensor (Formular Sensoren).",
+        "second_needs_pv": "PV-Überschuss braucht den PV-Überschuss-Sensor des Hauses (Optionen des Hauses, Energie).",
+        "second_needs_price": "Günstiger Strom braucht den Strompreissensor und den niedrigen Preis des Hauses (Optionen des Hauses, Energie).",
+        "second_needs_outdoor": "Die Außentemperatur braucht einen Außensensor oder eine Wetter-Entität im Haus (Optionen des Hauses, Wetter und Saison)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Abkühlrate"
+      },
+      "second_heating_runtime": {
+        "name": "Heizzeit des zweiten Geräts"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Erste Quelle",
               "secondary": "Zweite Quelle"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Zweites Gerät",
+        "state": {
+          "auto": "Automatisch",
+          "primary": "Eigene Heizung des Raums",
+          "secondary": "Zweites Gerät"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "In Nutzung",
+            "state": {
+              "instead": "Stattdessen",
+              "help": "Hilft"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garage oder Werkstatt",
         "other": "Anderer Raum",
         "media": "Aus den Medien"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperatur (es hält sie)",
+        "hvac_mode": "Ein / aus nach dem Raumsensor"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "PV-Überschuss",
+        "cheap_power": "Günstiger Strom",
+        "mild": "Mild draußen",
+        "cold": "Kalt draußen",
+        "entity": "Eigene Entität"
       }
     }
   },

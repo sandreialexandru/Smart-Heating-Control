@@ -681,13 +681,15 @@
             "window_sensors": "Okenní čidla",
             "linked_window_sensors": "Okna jiných místností",
             "window_drop_detect": "Rozpoznat otevřené okno z teploty",
-            "other_heat": "Jiná zařízení, která místnost vytápějí"
+            "other_heat": "Jiná zařízení, která místnost vytápějí",
+            "second_devices": "Druhé zařízení"
           },
           "data_description": {
             "window_sensors": "Okna a dveře této místnosti. Pokud žádná nejsou, nechte prázdné (může pomoci rozpoznání poklesu teploty níže).",
             "linked_window_sensors": "Okna jiných místností, která ochlazují i tuto, např. balkonové dveře v obýváku pro chodbu.",
             "window_drop_detect": "Rychlý pokles teploty považuje po dobu 15 minut za otevřené okno. Užitečné v místnostech bez okenních čidel.",
-            "other_heat": "Zařízení, kterými místnost vytápíte sami, např. klimatizace typu split. Dokud některé topí (v režimu topení; v režimu auto jen když hlásí, že topí), místnost netopí vlastními zařízeními, stejně jako při otevřeném okně na protimrazové ochraně, a nic se přitom neučí. SHC je pouze čte, nikdy je nepřepíná. Nesmí to být zařízení této místnosti."
+            "other_heat": "Zařízení, kterými místnost vytápíte sami, např. klimatizace typu split. Dokud některé topí (v režimu topení; v režimu auto jen když hlásí, že topí), místnost netopí vlastními zařízeními, stejně jako při otevřeném okně na protimrazové ochraně, a nic se přitom neučí. SHC je pouze čte, nikdy je nepřepíná. Nesmí to být zařízení této místnosti.",
+            "second_devices": "Jiné zařízení, které může vytápět místnost vedle jejího vlastního topení, např. klimatizace, tepelné čerpadlo vzduch-vzduch, elektrický přímotop nebo infrapanel (termostat nebo relé, třeba chytrá zásuvka). SHC ho spíná samo. Nechte prázdné, pokud místnost žádné nemá. Ne vlastní zařízení místnosti ani jedno z ostatních zařízení, která místnost vytápějí."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Jak dlouho musí být někdo přítomen bez přerušení, než se místnost zvýší. 0 = hned. Krátká návštěva (někdo si něco vezme a odejde) ji nezvýší a pohybový senzor, který mezi pohyby zhasne, začne počítat znovu: lépe se hodí senzor přítomnosti (mmWave). Po restartu místnost čeká na novou přítomnost.",
             "occupied_end_minutes": "Jak dlouho musí být místnost prázdná, než se znovu řídí rozvrhem."
           }
+        },
+        "second": {
+          "title": "Druhé zařízení",
+          "data": {
+            "second_instead": "Použít místo, podle podmínky",
+            "second_help": "Použít jako pomoc"
+          },
+          "data_description": {
+            "second_instead": "Dokud je splněna podmínka (solární přebytek, levná elektřina, venkovní teplota nebo vaše entita), toto zařízení vytápí místnost místo jejího topení, které ustoupí; místnost pak nic nežádá od zdroje tepla domu. Jinak zůstává zařízení vypnuté. Nenabízí se u radiátorů bez ventilu: topí vždy, když běží kotel.",
+            "second_help": "Dokud je místnost hodně pod cílem, toto zařízení topí spolu s topením místnosti a zastaví se blízko cíle. Užitečné u pomalého topení, jako je podlahové."
+          }
+        },
+        "second_details": {
+          "title": "Druhé zařízení: jak se používá",
+          "data": {
+            "second_command": "Jak se ovládá termostat",
+            "second_criterion": "Použito místo, dokud",
+            "second_switch_minutes": "Přepnout, když podmínka trvá",
+            "second_offset": "Stupně navíc na druhém zařízení",
+            "second_help_below": "Pomáhat, když je místnost pod cílem o",
+            "second_help_optimal_start": "Pomáhat i při optimálním startu",
+            "second_help_criterion": "Pomáhat jen, dokud je splněna podmínka"
+          },
+          "data_description": {
+            "second_command": "Teplota: dostane teplotu místnosti a drží ji vlastním čidlem (většina klimatizací). Zap / vyp: teplotní čidlo místnosti ho zapíná a vypíná s hysterezí místnosti a zapnuté topí naplno. Relé se vždy spíná podle teploty místnosti.",
+            "second_criterion": "Co způsobí, že druhé zařízení topí místo topení místnosti. Solární přebytek a Levná elektřina používají čidla domu (nastavení Energie), Mírně venku a Chladno venku venkovní teplotu domu, Vaše entita jakýkoli zapnutý vypínač, pomocníka nebo binární senzor. Hodnota se nastaví v dalším formuláři.",
+            "second_switch_minutes": "Jak dlouho musí podmínka zůstat změněná, než místnost přepne, aby ji mrak nepřepínal sem a tam. 0 = hned.",
+            "second_offset": "Dokud druhé zařízení topí místo topení místnosti, je jeho cíl o tolik vyšší, např. 2 udělá z 19 °C 21 °C, aby se energie uložila jako teplo. Ne v režimu Pryč ani při ochraně proti mrazu, nikdy nad maximální teplotou. Pro toto zařízení nahrazuje úpravu přebytku domu (nesčítají se). 0 = stejný cíl.",
+            "second_help_below": "Druhé zařízení se zapne, když je místnost takto daleko pod cílem, a zastaví se blízko něj (hystereze místnosti pod cílem, nebo polovina této hodnoty, je-li menší).",
+            "second_help_optimal_start": "Při optimálním startu druhé zařízení pomáhá od začátku, aby místnost dosáhla úrovně dříve.",
+            "second_help_criterion": "Druhé zařízení pomáhá jen, dokud je splněna podmínka (solární přebytek, levná elektřina...), zvolená v dalším formuláři."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Druhé zařízení: kdy smí pomáhat",
+          "data": {
+            "second_criterion": "Pomáhat jen, dokud",
+            "second_switch_minutes": "Přepnout, když podmínka trvá"
+          },
+          "data_description": {
+            "second_criterion": "Solární přebytek a Levná elektřina používají čidla domu (nastavení Energie), Mírně venku a Chladno venku venkovní teplotu domu, Vaše entita jakýkoli zapnutý vypínač, pomocníka nebo binární senzor. Hodnota se nastaví v dalším formuláři.",
+            "second_switch_minutes": "Jak dlouho musí podmínka zůstat změněná, než se počítá, aby mrak pomoc nezapínal a nevypínal. 0 = hned."
+          }
+        },
+        "second_criterion": {
+          "title": "Druhé zařízení: podmínka",
+          "data": {
+            "second_pv_threshold": "Solární přebytek od",
+            "second_outdoor": "Venkovní teplota",
+            "second_criterion_entity": "Entita"
+          },
+          "data_description": {
+            "second_pv_threshold": "Hodnota, které musí dosáhnout čidlo solárního přebytku domu. Myslete na příkon druhého zařízení: čidlo výkonu dodávaného do sítě klesne, jakmile se zařízení zapne, a místnost by přepínala sem a tam; výroba panelů tomu zabrání.",
+            "second_outdoor": "Mírně venku: použito, dokud je venku tepleji než toto. Chladno venku: dokud je chladněji. 5 °C je jen výchozí hodnota: nastavte venkovní teplotu, od které vám toto zařízení topí dost dobře nebo dost levně.",
+            "second_criterion_entity": "Použito, dokud je tato entita zapnutá: váš binární senzor, pomocník nebo vypínač."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "Termostat nebo relé místnosti nemůže určovat, kdo ji používá.",
         "no_relay_needs_source": "Bez relé potřebuje místnost zdroj tepla domu: její radiátory topí s kotlem.",
         "picture_too_large": "Obrázek má {size} MB. Vyberte obrázek do 1 MB: karta ho načítá tak, jak je, i na telefonu.",
-        "picture_not_usable": "Tento obrázek nelze použít. Vyberte soubor JPEG, PNG, WebP, AVIF, GIF nebo SVG uložený v médiích Home Assistantu."
+        "picture_not_usable": "Tento obrázek nelze použít. Vyberte soubor JPEG, PNG, WebP, AVIF, GIF nebo SVG uložený v médiích Home Assistantu.",
+        "own_second_device": "Toto zařízení je druhé zařízení místnosti (formulář Druhé zařízení): nejdřív ho odeberte tam.",
+        "second_own_device": "Toto je jedno z vlastních zařízení místnosti: druhé zařízení je jiné.",
+        "second_other_heat": "Toto zařízení je mezi ostatními zařízeními, která místnost vytápějí: zařízení je buď druhé zařízení (spíná ho SHC), nebo takové, které používáte sami (SHC ho jen čte).",
+        "second_use_needed": "Zvolte, jak se druhé zařízení použije: místo, jako pomoc, nebo obojí.",
+        "second_needs_sensor": "Relé, nebo termostat, který se zapíná a vypíná, se spíná podle teploty místnosti: místnost potřebuje teplotní čidlo (formulář Čidla).",
+        "second_needs_pv": "Solární přebytek potřebuje čidlo solárního přebytku domu (nastavení domu, Energie).",
+        "second_needs_price": "Levná elektřina potřebuje čidlo ceny a nízkou cenu domu (nastavení domu, Energie).",
+        "second_needs_outdoor": "Venkovní teplota potřebuje venkovní čidlo nebo entitu počasí v domě (nastavení domu, Počasí a sezóna)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Rychlost chladnutí"
+      },
+      "second_heating_runtime": {
+        "name": "Doba topení druhého zařízení"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Primární",
               "secondary": "Sekundární"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Druhé zařízení",
+        "state": {
+          "auto": "Automaticky",
+          "primary": "Vlastní topení místnosti",
+          "secondary": "Druhé zařízení"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "Používá se",
+            "state": {
+              "instead": "Místo",
+              "help": "Pomáhá"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garáž nebo dílna",
         "other": "Jiná místnost",
         "media": "Z médií"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Teplota (drží ji samo)",
+        "hvac_mode": "Zap / vyp podle čidla místnosti"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Solární přebytek",
+        "cheap_power": "Levná elektřina",
+        "mild": "Mírně venku",
+        "cold": "Chladno venku",
+        "entity": "Vaše entita"
       }
     }
   },

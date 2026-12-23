@@ -157,6 +157,29 @@ centrala; când nicio cameră a unui circuit nu mai are nevoie, întâi se
 oprește centrala, apoi se închide circuitul. Dacă un releu de circuit e scos
 mai târziu din casă, camerele lui sunt semnalate în *Setări → Reparații*.
 
+### J. TRV-uri pe centrală și un aer condiționat pe surplus solar
+
+**Ce există:** TRV-uri în sufragerie pe o centrală pe gaz, un aer condiționat
+în aceeași cameră (pompă de căldură pe încălzire), panouri solare cu un senzor
+al producției.
+
+1. Opțiuni → *Energie*: *Senzor surplus fotovoltaic*.
+2. Sufragerie → *Ferestre și uși*: *Al doilea aparat* = aerul condiționat.
+3. După program: *Folosește-l în loc, după o condiție*; *Folosit în loc cât
+   timp* = *Surplus solar*; *Surplus solar de la* = 1500 W (panourile trebuie
+   să acopere aerul condiționat, cam 1000 W, și să mai rămână); *Grade în plus*
+   = 1.
+
+Într-o zi însorită, după ce panourile dau 1500 W timp de 15 minute, aerul
+condiționat încălzește sufrageria la 22 °C (acasă 21 + 1), iar TRV-urile se
+închid; centrala pornește doar pentru celelalte camere. Când pleacă soarele,
+aerul condiționat se oprește și încălzesc din nou TRV-urile. Cardul arată
+*Încălzește cu AC sufragerie · surplus solar* și butoanele `Automat |
+Încălzirea camerei | AC sufragerie` pentru o alegere de mână.
+
+Cu *Folosește-l ca ajutor* pornit și el, seara aerul condiționat ajută și
+caloriferele când camera e cu peste 1 °C sub țintă.
+
 ## Întrebări frecvente
 
 **Trebuie adăugate camere?**
@@ -213,6 +236,12 @@ reîncarcă cu Ctrl + F5.
 **Merge cu mai multe case?**
 Da, fiecare casă e o intrare separată a integrării. Serviciile casei cer atunci
 `config_entry_id`.
+
+**Există un aer condiționat (sau un radiator) lângă calorifere. Îl poate folosi SHC?**
+Da, ca *Al doilea aparat* al camerei: în locul caloriferelor cât timp o condiție
+e îndeplinită (surplus solar, curent ieftin, temperatura de afară, o entitate
+proprie), sau ca ajutor când camera e mult sub țintă. Vezi [al doilea aparat al
+camerei](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei) și exemplul J.
 
 **Merge pentru răcire (aer condiționat)?**
 Nu. Integrarea e pentru încălzire.

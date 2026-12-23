@@ -44,6 +44,8 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 | *Blocare modificări* (comutator) | Blocarea pentru copii. |
 | *Anulează modificarea manuală* (buton) | Anulează modificarea manuală a camerei. |
 | *Resetează învățarea* (buton) | Uită învățarea camerei; camera învață din nou în circa o zi. |
+| *Al doilea aparat* (select) | Doar cu un al doilea aparat folosit *În loc*: *Automat* (decide condiția), *Încălzirea camerei* sau *Al doilea aparat*. Atribute: `in_use` (`instead`, `help` sau gol), `criterion`, `switch_at` (când comută Automat) (vezi [capitolul 8](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei)). |
+| *Timpul de încălzire al celui de-al doilea aparat* (senzor) | Doar cu un al doilea aparat: orele lui de încălzire, separat de ale camerei. |
 | *Profil de program* (select) | Ultimul profil ales cât timp e pornit, altfel cel folosit azi (atributul *Folosit azi*: profilul folosit azi); alegerea unuia îl pornește (vezi [capitolul 4](04-program.ro.md#selectul-de-profil)). Doar pentru camerele cu programul lor. |
 | *Nivel Home* … *Nivel Activity*, *Temperatură „aproape”* (numere) | Temperaturile nivelurilor, doar la camerele fără Generic Thermostat. Un nivel cu nume propriu apare ca *Level „nume”*. Din 0,1 în 0,1 (și în opțiunile camerei și la ținta temporară din card): o cameră reglată după senzorul ei folosește valoarea așa cum e; un termostat o rotunjește la pasul lui (multe TRV-uri au 0,5, deci 19,8 devine acolo 20,0); unul care își spune pasul (`target_temp_step`) ține ținta în limita a jumătate din pas, așa că nu e nici modificare manuală, nici nu i se trimite din nou. |
 
@@ -100,6 +102,7 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 | `advance`, `can_advance` | Programul mutat mai devreme (schimbarea sărită și nivelul ei) și dacă *Următorul* se oferă acum |
 | `alerts` | Alertele camerei |
 | `window_open`, `presence`, `heat_demand`, `heating` | Stările de acum |
+| `second_device` | Doar cu un al doilea aparat: `entities`, `use` (`instead`, `help` sau gol), `why` (`criterion`, `chosen`, `help`, `optimal_start`), `using`, `fallback` (de ce încălzește camera deși e dorit al doilea aparat: `unavailable`, `off_by_hand`, `cooling`, `below_minimum`, `no_temperature`), `target`, `heating`, `instead`, `help`, `choice`, `options`, `criterion`, `criterion_on`, `switch_at`, `runtime_hours`; nu e păstrat în istoric |
 
 ## Servicii
 

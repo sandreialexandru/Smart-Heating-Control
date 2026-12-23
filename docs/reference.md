@@ -204,6 +204,8 @@ Room: *Decision* (enum with the reason in the attributes), *Target temperature*,
 demand*, *Window open*, *Manual change*, *Child lock*
 (switch), *Clear manual change*, *Reset learning* (buttons) and, for rooms without Generic
 Thermostat, the level temperatures (numbers).
+With a second device: *Heating time of the second device* (sensor) and, when it is
+used instead, *Second device* (select: Automatic, Room's own heating, Second device).
 
 ## Learning
 

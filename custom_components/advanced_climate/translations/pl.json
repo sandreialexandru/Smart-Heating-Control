@@ -681,13 +681,15 @@
             "window_sensors": "Czujniki okien",
             "linked_window_sensors": "Okna innych pokojów",
             "window_drop_detect": "Wykrywaj otwarte okna na podstawie spadku temperatury",
-            "other_heat": "Inne urządzenia ogrzewające pokój"
+            "other_heat": "Inne urządzenia ogrzewające pokój",
+            "second_devices": "Drugie urządzenie"
           },
           "data_description": {
             "window_sensors": "Okna i drzwi tego pokoju. Pozostaw puste, jeśli ich nie ma (pomóc może wykrywanie spadku temperatury poniżej).",
             "linked_window_sensors": "Okna innych pokojów, które również wychładzają ten pokój, np. drzwi balkonowe w salonie dla przedpokoju.",
             "window_drop_detect": "Traktuje gwałtowny spadek temperatury jako otwarte okno przez 15 minut. Przydatne w pokojach bez czujników okien.",
-            "other_heat": "Urządzenia używane przez Ciebie do dogrzewania tego pokoju, np. klimatyzator split. Gdy takie urządzenie grzeje (w trybie heat; w trybie auto tylko gdy raportuje grzanie), pokój nie grzeje z własnych urządzeń — jak przy otwartym oknie z ochroną przed zamarzaniem — a uczenie jest w tym czasie wstrzymane. SHC tylko je odczytuje i nigdy nimi nie steruje. Nie może to być urządzenie tego pokoju."
+            "other_heat": "Urządzenia używane przez Ciebie do dogrzewania tego pokoju, np. klimatyzator split. Gdy takie urządzenie grzeje (w trybie heat; w trybie auto tylko gdy raportuje grzanie), pokój nie grzeje z własnych urządzeń — jak przy otwartym oknie z ochroną przed zamarzaniem — a uczenie jest w tym czasie wstrzymane. SHC tylko je odczytuje i nigdy nimi nie steruje. Nie może to być urządzenie tego pokoju.",
+            "second_devices": "Inne urządzenie, które może ogrzewać pokój obok jego własnego ogrzewania, np. klimatyzator, pompa ciepła powietrze-powietrze, grzejnik elektryczny lub panel na podczerwień (termostat albo przekaźnik, np. inteligentne gniazdko). SHC sam je włącza i wyłącza. Zostaw puste, jeśli pokój go nie ma. Nie własne urządzenie pokoju ani żadne z innych urządzeń, które go ogrzewają."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Jak długo ktoś musi być obecny bez przerwy, zanim pokój zostanie podniesiony. 0 = od razu. Krótka wizyta (ktoś coś bierze i wychodzi) go nie podnosi, a czujnik ruchu, który gaśnie między ruchami, zaczyna liczyć od nowa: lepiej pasuje czujnik obecności (mmWave). Po restarcie pokój czeka na nową obecność.",
             "occupied_end_minutes": "Jak długo pokój musi być pusty, zanim znów będzie podążał za harmonogramem."
           }
+        },
+        "second": {
+          "title": "Drugie urządzenie",
+          "data": {
+            "second_instead": "Używaj zamiast, według warunku",
+            "second_help": "Używaj jako pomocy"
+          },
+          "data_description": {
+            "second_instead": "Dopóki warunek jest spełniony (nadwyżka z fotowoltaiki, tani prąd, temperatura na zewnątrz lub twoja encja), to urządzenie ogrzewa pokój zamiast jego ogrzewania, które się wycofuje; pokój nie prosi wtedy o nic źródła ciepła domu. W przeciwnym razie urządzenie pozostaje wyłączone. Niedostępne dla grzejników bez zaworu: grzeją zawsze, gdy pracuje kocioł.",
+            "second_help": "Dopóki pokój jest znacznie poniżej celu, to urządzenie grzeje razem z ogrzewaniem pokoju i zatrzymuje się blisko celu. Przydatne przy wolnym ogrzewaniu, np. podłogowym."
+          }
+        },
+        "second_details": {
+          "title": "Drugie urządzenie: jak jest używane",
+          "data": {
+            "second_command": "Jak sterowany jest termostat",
+            "second_criterion": "Używane zamiast, dopóki",
+            "second_switch_minutes": "Przełącz, gdy warunek trwa",
+            "second_offset": "Stopnie więcej na drugim urządzeniu",
+            "second_help_below": "Pomagaj, gdy pokój jest poniżej celu o",
+            "second_help_optimal_start": "Pomagaj także przy optymalnym starcie",
+            "second_help_criterion": "Pomagaj tylko, dopóki warunek jest spełniony"
+          },
+          "data_description": {
+            "second_command": "Temperatura: dostaje temperaturę pokoju i utrzymuje ją własnym czujnikiem (większość klimatyzatorów). Wł. / wył.: czujnik temperatury pokoju włącza je i wyłącza z histerezą pokoju, a włączone grzeje, ile może. Przekaźnik jest zawsze włączany i wyłączany według temperatury pokoju.",
+            "second_criterion": "Co sprawia, że drugie urządzenie grzeje zamiast ogrzewania pokoju. Nadwyżka PV i Tani prąd używają czujników domu (opcje Energia), Łagodnie na zewnątrz i Zimno na zewnątrz temperatury zewnętrznej domu, Twoja encja dowolnego włączonego przełącznika, pomocnika lub czujnika binarnego. Wartość ustawia się w następnym formularzu.",
+            "second_switch_minutes": "Jak długo warunek musi pozostać zmieniony, zanim pokój się przełączy, żeby chmura nie przełączała go tam i z powrotem. 0 = od razu.",
+            "second_offset": "Dopóki drugie urządzenie grzeje zamiast, jego cel jest o tyle wyższy, np. 2 robi z 19 °C 21 °C, aby zmagazynować energię jako ciepło. Nie w trybie Poza domem ani przy ochronie przed mrozem, nigdy powyżej temperatury maksymalnej. Dla tego urządzenia zastępuje korektę nadwyżki domu (nie sumują się). 0 = ten sam cel.",
+            "second_help_below": "Drugie urządzenie startuje, gdy pokój jest tak daleko poniżej celu, i zatrzymuje się blisko niego (histereza pokoju poniżej celu albo połowa tej wartości, jeśli jest mniejsza).",
+            "second_help_optimal_start": "Przy optymalnym starcie drugie urządzenie pomaga od początku, żeby pokój szybciej osiągnął poziom.",
+            "second_help_criterion": "Drugie urządzenie pomaga tylko, dopóki warunek jest spełniony (nadwyżka PV, tani prąd...), wybrany w następnym formularzu."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Drugie urządzenie: kiedy może pomagać",
+          "data": {
+            "second_criterion": "Pomagaj tylko, dopóki",
+            "second_switch_minutes": "Przełącz, gdy warunek trwa"
+          },
+          "data_description": {
+            "second_criterion": "Nadwyżka PV i Tani prąd używają czujników domu (opcje Energia), Łagodnie na zewnątrz i Zimno na zewnątrz temperatury zewnętrznej domu, Twoja encja dowolnego włączonego przełącznika, pomocnika lub czujnika binarnego. Wartość ustawia się w następnym formularzu.",
+            "second_switch_minutes": "Jak długo warunek musi pozostać zmieniony, zanim się liczy, żeby chmura nie włączała i nie wyłączała pomocy. 0 = od razu."
+          }
+        },
+        "second_criterion": {
+          "title": "Drugie urządzenie: warunek",
+          "data": {
+            "second_pv_threshold": "Nadwyżka PV od",
+            "second_outdoor": "Temperatura na zewnątrz",
+            "second_criterion_entity": "Encja"
+          },
+          "data_description": {
+            "second_pv_threshold": "Wartość, którą musi osiągnąć czujnik nadwyżki PV domu. Pamiętaj o mocy drugiego urządzenia: czujnik mocy oddawanej do sieci spada, gdy tylko urządzenie się włączy, i pokój przełączałby się tam i z powrotem; produkcja paneli tego unika.",
+            "second_outdoor": "Łagodnie na zewnątrz: używane, dopóki na zewnątrz jest cieplej niż to. Zimno na zewnątrz: dopóki jest zimniej. 5 °C to tylko wartość początkowa: ustaw temperaturę zewnętrzną, od której to urządzenie grzeje dla ciebie wystarczająco dobrze lub tanio.",
+            "second_criterion_entity": "Używane, dopóki ta encja jest włączona: twój czujnik binarny, pomocnik lub przełącznik."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "Termostat lub przekaźnik pokoju nie może określać, kto z niego korzysta.",
         "no_relay_needs_source": "Bez przekaźnika pokój wymaga źródła ciepła domu: jego grzejniki grzeją razem z kotłem.",
         "picture_too_large": "Obraz ma {size} MB. Wybierz obraz do 1 MB: karta wczytuje go bez zmian, także na telefonie.",
-        "picture_not_usable": "Tego obrazu nie można użyć. Wybierz plik JPEG, PNG, WebP, AVIF, GIF lub SVG zapisany w mediach Home Assistant."
+        "picture_not_usable": "Tego obrazu nie można użyć. Wybierz plik JPEG, PNG, WebP, AVIF, GIF lub SVG zapisany w mediach Home Assistant.",
+        "own_second_device": "To urządzenie jest drugim urządzeniem pokoju (formularz Drugie urządzenie): najpierw usuń je stamtąd.",
+        "second_own_device": "To jest jedno z własnych urządzeń pokoju: drugie urządzenie to inne.",
+        "second_other_heat": "To urządzenie jest wśród innych urządzeń, które ogrzewają pokój: urządzenie jest albo drugim urządzeniem (steruje nim SHC), albo takim, którego używasz sam (SHC tylko je odczytuje).",
+        "second_use_needed": "Wybierz, jak używać drugiego urządzenia: zamiast, jako pomocy czy oba.",
+        "second_needs_sensor": "Przekaźnik, albo termostat włączany i wyłączany, jest sterowany temperaturą pokoju: pokój potrzebuje czujnika temperatury (formularz Czujniki).",
+        "second_needs_pv": "Nadwyżka PV wymaga czujnika nadwyżki PV domu (opcje domu, Energia).",
+        "second_needs_price": "Tani prąd wymaga czujnika ceny i niskiej ceny domu (opcje domu, Energia).",
+        "second_needs_outdoor": "Temperatura na zewnątrz wymaga czujnika zewnętrznego lub encji pogody w domu (opcje domu, Pogoda i sezon)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Tempo wychładzania"
+      },
+      "second_heating_runtime": {
+        "name": "Czas grzania drugiego urządzenia"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Główne",
               "secondary": "Drugie"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Drugie urządzenie",
+        "state": {
+          "auto": "Automatycznie",
+          "primary": "Własne ogrzewanie pokoju",
+          "secondary": "Drugie urządzenie"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "W użyciu",
+            "state": {
+              "instead": "Zamiast",
+              "help": "Pomaga"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garaż lub warsztat",
         "other": "Inny pokój",
         "media": "Z mediów"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperatura (utrzymuje ją)",
+        "hvac_mode": "Wł. / wył. według czujnika pokoju"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Nadwyżka PV",
+        "cheap_power": "Tani prąd",
+        "mild": "Łagodnie na zewnątrz",
+        "cold": "Zimno na zewnątrz",
+        "entity": "Twoja encja"
       }
     }
   },

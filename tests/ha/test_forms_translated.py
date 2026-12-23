@@ -78,6 +78,12 @@ NUMBER_LIMITS: dict[tuple[str, str], tuple[Any, ...]] = {
     ("presence", "guest_expire_hours"): (0.0, 720.0, 1.0, "h"),
     ("presence_details", "arrival_distance"): (0.0, 500.0, 0.5, "km"),
     ("presence_details", "arrival_minutes"): (0.0, 240.0, 1.0, "min"),
+    ("second_criterion", "second_outdoor"): (-30.0, 30.0, 0.5, "°C"),
+    ("second_criterion", "second_pv_threshold"): (0.0, 100000.0, 50.0, "W"),
+    ("second_details", "second_help_below"): (0.2, 5.0, 0.1, "°C"),
+    ("second_details", "second_offset"): (0.0, 3.0, 0.1, "°C"),
+    ("second_details", "second_switch_minutes"): (0.0, 240.0, 1.0, "min"),
+    ("second_help_criterion", "second_switch_minutes"): (0.0, 240.0, 1.0, "min"),
     ("schedule_optimal", "optimal_start_max_minutes"): (10.0, 1440.0, 5.0, "min"),
     ("schedule_optimal", "optimal_stop_minutes"): (5.0, 1440.0, 5.0, "min"),
     ("schedule_optimal", "stop_tolerance"): (0.0, 2.0, 0.1, "°C"),
@@ -502,3 +508,61 @@ async def test_the_circuit_forms_without_a_heat_source(hass: HomeAssistant) -> N
     assert "house_source" not in seen
     room = next(iter(entry.subentries.values()))
     assert room.data["circuit"] == "switch.upstairs"
+
+
+async def test_the_second_device_forms(hass: HomeAssistant) -> None:
+    """An A/C used instead and as a help; a heater helping on a condition."""
+    hass.states.async_set("climate.ac", "off", {"hvac_modes": ["off", "heat", "cool"]})
+    entry = _house(hass, HOUSE)
+    flow = hass.config_entries.subentries
+    seen: set[str] = set()
+    base = {
+        "sensors": {"temperature_sensors": ["sensor.a"]},
+        "schedule": {"schedule_source": "internal", "optimal_start": True},
+    }
+    for n, second, details, criterion in (
+        (
+            "climate.ac",
+            {"second_instead": True, "second_help": True},
+            {"second_criterion": "mild"},
+            {},
+        ),
+        (
+            "input_boolean.heater",
+            {"second_help": True},
+            {"second_help_criterion": True},
+            {"second_criterion": "pv_surplus"},
+        ),
+    ):
+        result = await flow.async_init(
+            (entry.entry_id, SUBENTRY_ROOM), context={"source": SOURCE_USER}
+        )
+        await _walk(
+            hass,
+            flow,
+            result,
+            ("config_subentries", "room"),
+            {
+                **base,
+                "basics": {"name": f"Room {n}", "source": "climate"},
+                "devices": {
+                    "climates": [f"climate.trv_{len(seen)}"],
+                    "command_mode": "temperature",
+                },
+                "windows": {"second_devices": [n]},
+                "second": second,
+                "second_details": details,
+                "second_help_criterion": criterion,
+            },
+            seen,
+            limit=40,
+        )
+    assert {"second", "second_details", "second_help_criterion", "second_criterion"} <= seen, seen
+    for key in (
+        ("second_details", "second_offset"),
+        ("second_details", "second_help_below"),
+        ("second_criterion", "second_outdoor"),
+        ("second_criterion", "second_pv_threshold"),
+        ("second_help_criterion", "second_switch_minutes"),
+    ):
+        assert key in SEEN_NUMBERS, key

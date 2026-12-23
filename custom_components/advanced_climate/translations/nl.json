@@ -681,13 +681,15 @@
             "window_sensors": "Raamsensoren",
             "linked_window_sensors": "Ramen van andere kamers",
             "window_drop_detect": "Open ramen herkennen aan de temperatuur",
-            "other_heat": "Andere apparaten die de kamer verwarmen"
+            "other_heat": "Andere apparaten die de kamer verwarmen",
+            "second_devices": "Tweede apparaat"
           },
           "data_description": {
             "window_sensors": "Ramen en deuren van deze kamer. Laat leeg als die er niet zijn (de herkenning aan een temperatuurdaling hieronder kan helpen).",
             "linked_window_sensors": "Ramen van andere kamers die deze kamer ook afkoelen, bijvoorbeeld de balkondeur van de woonkamer voor de gang.",
             "window_drop_detect": "Ziet een snelle temperatuurdaling 15 minuten lang als een open raam. Handig voor kamers zonder raamsensoren.",
-            "other_heat": "Apparaten die je zelf gebruikt om deze kamer te verwarmen, bv. een split-airco. Zolang er een verwarmt (in verwarmingsmodus; in auto alleen zolang het meldt dat het verwarmt), verwarmt de kamer niet met haar eigen apparaten, zoals bij een open raam op vorstbeveiliging, en wordt er niets geleerd. SHC leest ze alleen, het schakelt ze nooit. Geen apparaat van deze kamer."
+            "other_heat": "Apparaten die je zelf gebruikt om deze kamer te verwarmen, bv. een split-airco. Zolang er een verwarmt (in verwarmingsmodus; in auto alleen zolang het meldt dat het verwarmt), verwarmt de kamer niet met haar eigen apparaten, zoals bij een open raam op vorstbeveiliging, en wordt er niets geleerd. SHC leest ze alleen, het schakelt ze nooit. Geen apparaat van deze kamer.",
+            "second_devices": "Een ander apparaat dat deze kamer naast de eigen verwarming kan verwarmen, bv. een airco, een lucht-luchtwarmtepomp, een elektrische kachel of een infraroodpaneel (een thermostaat, of een relais zoals een slimme stekker). SHC schakelt het zelf. Leeg laten als de kamer er geen heeft. Geen eigen apparaat van de kamer en geen van de andere apparaten die de kamer verwarmen."
           }
         },
         "schedule": {
@@ -851,6 +853,62 @@
             "occupied_minutes": "Hoe lang iemand zonder onderbreking aanwezig moet zijn voordat de kamer wordt verhoogd. 0 = meteen. Een kort bezoek (iemand pakt iets en gaat weg) verhoogt niet, en een bewegingssensor die tussen bewegingen uitgaat start de telling opnieuw: een aanwezigheidssensor (mmWave) past beter. Na een herstart wacht de kamer op een nieuwe aanwezigheid.",
             "occupied_end_minutes": "Hoe lang de kamer leeg moet zijn voordat die weer het schema volgt."
           }
+        },
+        "second": {
+          "title": "Tweede apparaat",
+          "data": {
+            "second_instead": "In plaats daarvan gebruiken, volgens een voorwaarde",
+            "second_help": "Als hulp gebruiken"
+          },
+          "data_description": {
+            "second_instead": "Zolang aan een voorwaarde wordt voldaan (zonne-overschot, goedkope stroom, de buitentemperatuur of een eigen entiteit), verwarmt dit apparaat de kamer in plaats van de eigen verwarming, die terugtreedt; de kamer vraagt dan niets van de warmtebron van het huis. Anders blijft het apparaat uit. Niet bij radiatoren zonder kraan: die verwarmen altijd als de ketel draait.",
+            "second_help": "Zolang de kamer ver onder haar doel is, verwarmt dit apparaat samen met de eigen verwarming en stopt het dicht bij het doel. Handig bij trage verwarming zoals vloerverwarming."
+          }
+        },
+        "second_details": {
+          "title": "Tweede apparaat: hoe het wordt gebruikt",
+          "data": {
+            "second_command": "Hoe de thermostaat wordt aangestuurd",
+            "second_criterion": "In plaats daarvan gebruikt zolang",
+            "second_switch_minutes": "Omschakelen als de voorwaarde zo lang geldt",
+            "second_offset": "Extra graden op het tweede apparaat",
+            "second_help_below": "Helpen als de kamer zoveel onder het doel is",
+            "second_help_optimal_start": "Ook helpen bij de optimale start",
+            "second_help_criterion": "Alleen helpen zolang aan een voorwaarde wordt voldaan"
+          },
+          "data_description": {
+            "second_command": "Temperatuur: het krijgt de temperatuur van de kamer en houdt die met zijn eigen sensor (de meeste airco's). Aan / uit: de temperatuursensor van de kamer zet het aan en uit, met de hysterese van de kamer, en aan verwarmt het zoveel het kan. Een relais wordt altijd op de kamertemperatuur aan- en uitgezet.",
+            "second_criterion": "Wat het tweede apparaat laat verwarmen in plaats van de eigen verwarming. Zonne-overschot en Goedkope stroom gebruiken de sensoren van het huis (opties Energie), Zacht buiten en Koud buiten de buitentemperatuur van het huis, Eigen entiteit elke schakelaar, helper of binaire sensor die aan is. De waarde wordt in het volgende formulier ingesteld.",
+            "second_switch_minutes": "Hoe lang de voorwaarde veranderd moet blijven voordat de kamer omschakelt, zodat een wolk haar niet heen en weer schakelt. 0 = meteen.",
+            "second_offset": "Zolang het tweede apparaat in plaats daarvan verwarmt, ligt zijn doel zoveel hoger, bv. 2 maakt van 19 °C 21 °C, om de energie als warmte op te slaan. Niet op Afwezig of vorstbeveiliging, nooit boven de maximumtemperatuur. Voor dit apparaat vervangt het de overschotaanpassing van het huis (ze worden niet opgeteld). 0 = hetzelfde doel.",
+            "second_help_below": "Het tweede apparaat start als de kamer zo ver onder haar doel is en stopt dichtbij (de hysterese van de kamer onder het doel, of de helft van deze waarde als die kleiner is).",
+            "second_help_optimal_start": "Bij een optimale start helpt het tweede apparaat vanaf het begin, zodat de kamer haar niveau eerder bereikt.",
+            "second_help_criterion": "Het tweede apparaat helpt alleen zolang aan een voorwaarde wordt voldaan (zonne-overschot, goedkope stroom...), te kiezen in het volgende formulier."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Tweede apparaat: wanneer het mag helpen",
+          "data": {
+            "second_criterion": "Alleen helpen zolang",
+            "second_switch_minutes": "Omschakelen als de voorwaarde zo lang geldt"
+          },
+          "data_description": {
+            "second_criterion": "Zonne-overschot en Goedkope stroom gebruiken de sensoren van het huis (opties Energie), Zacht buiten en Koud buiten de buitentemperatuur van het huis, Eigen entiteit elke schakelaar, helper of binaire sensor die aan is. De waarde wordt in het volgende formulier ingesteld.",
+            "second_switch_minutes": "Hoe lang de voorwaarde veranderd moet blijven voordat die telt, zodat een wolk de hulp niet aan en uit zet. 0 = meteen."
+          }
+        },
+        "second_criterion": {
+          "title": "Tweede apparaat: de voorwaarde",
+          "data": {
+            "second_pv_threshold": "Zonne-overschot vanaf",
+            "second_outdoor": "Buitentemperatuur",
+            "second_criterion_entity": "Entiteit"
+          },
+          "data_description": {
+            "second_pv_threshold": "De waarde die de PV-overschotsensor van het huis moet halen. Let op het vermogen van het tweede apparaat: een sensor van het teruggeleverde vermogen daalt zodra het apparaat start en de kamer zou heen en weer schakelen; de productie van de panelen voorkomt dat.",
+            "second_outdoor": "Zacht buiten: gebruikt zolang het buiten warmer is dan dit. Koud buiten: zolang het kouder is. 5 °C is alleen een beginwaarde: stel de buitentemperatuur in vanaf waar dit apparaat voor jou goed of goedkoop genoeg verwarmt.",
+            "second_criterion_entity": "Gebruikt zolang deze entiteit aan is: een binaire sensor, een helper of een schakelaar van jou."
+          }
         }
       },
       "abort": {
@@ -878,7 +936,15 @@
         "room_users_own_device": "Een thermostaat of relais van de ruimte kan niet zeggen wie haar gebruikt.",
         "no_relay_needs_source": "Zonder relais heeft de ruimte de warmtebron van het huis nodig: haar radiatoren verwarmen met de ketel.",
         "picture_too_large": "De afbeelding is {size} MB. Kies er een van hoogstens 1 MB: de kaart laadt hem ongewijzigd, ook op een telefoon.",
-        "picture_not_usable": "Deze afbeelding kan niet worden gebruikt. Kies een JPEG-, PNG-, WebP-, AVIF-, GIF- of SVG-bestand uit de media van Home Assistant."
+        "picture_not_usable": "Deze afbeelding kan niet worden gebruikt. Kies een JPEG-, PNG-, WebP-, AVIF-, GIF- of SVG-bestand uit de media van Home Assistant.",
+        "own_second_device": "Dit apparaat is het tweede apparaat van de kamer (formulier Tweede apparaat): verwijder het daar eerst.",
+        "second_own_device": "Dit is een van de eigen apparaten van de kamer: het tweede apparaat is een ander.",
+        "second_other_heat": "Dit apparaat staat bij de andere apparaten die de kamer verwarmen: een apparaat is ofwel het tweede apparaat (SHC schakelt het) ofwel een dat je zelf gebruikt (SHC leest het alleen).",
+        "second_use_needed": "Kies hoe het tweede apparaat wordt gebruikt: in plaats daarvan, als hulp of beide.",
+        "second_needs_sensor": "Een relais, of een thermostaat die aan en uit wordt gezet, schakelt op de kamertemperatuur: de kamer heeft een temperatuursensor nodig (formulier Sensoren).",
+        "second_needs_pv": "Zonne-overschot heeft de PV-overschotsensor van het huis nodig (opties van het huis, Energie).",
+        "second_needs_price": "Goedkope stroom heeft de energieprijssensor en de lage prijs van het huis nodig (opties van het huis, Energie).",
+        "second_needs_outdoor": "De buitentemperatuur heeft een buitensensor of een weerentiteit in het huis nodig (opties van het huis, Weer en seizoen)."
       }
     },
     "scenario": {
@@ -993,6 +1059,9 @@
       },
       "cooling_rate": {
         "name": "Afkoelsnelheid"
+      },
+      "second_heating_runtime": {
+        "name": "Verwarmingstijd van het tweede apparaat"
       }
     },
     "binary_sensor": {
@@ -1047,6 +1116,23 @@
             "state": {
               "primary": "Eerste bron",
               "secondary": "Tweede bron"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Tweede apparaat",
+        "state": {
+          "auto": "Automatisch",
+          "primary": "Eigen verwarming van de kamer",
+          "secondary": "Tweede apparaat"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "In gebruik",
+            "state": {
+              "instead": "In plaats daarvan",
+              "help": "Helpt"
             }
           }
         }
@@ -1275,6 +1361,21 @@
         "garage": "Garage of werkplaats",
         "other": "Andere kamer",
         "media": "Uit de media"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperatuur (het houdt die vast)",
+        "hvac_mode": "Aan / uit op de kamersensor"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Zonne-overschot",
+        "cheap_power": "Goedkope stroom",
+        "mild": "Zacht buiten",
+        "cold": "Koud buiten",
+        "entity": "Eigen entiteit"
       }
     }
   },

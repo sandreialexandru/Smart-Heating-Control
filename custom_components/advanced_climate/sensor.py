@@ -74,6 +74,8 @@ async def async_setup_entry(
             ],
             config_subentry_id=room.id,
         )
+        if room.second_devices:
+            async_add_entities([RoomSecondRuntimeSensor(room)], config_subentry_id=room.id)
 
 
 class PresenceSensor(HouseEntity, SensorEntity):
@@ -286,6 +288,7 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "demand_since",
             "heating_since",
             "energy",
+            "second_device",
         }
     )
 
@@ -385,6 +388,8 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "circuit": room.circuit,
             # The entities of the room with their role, for the Details of the card.
             "devices": room.devices(),
+            # The second device: used instead, as a help or not, and why (None: none).
+            "second_device": room.second_info(),
             # What the room made of each thermostat's own report (device_trust):
             # believed, off, did not take the target, an old report...
             "device_trust": {
@@ -740,3 +745,21 @@ class RoomRuntimeSensor(RoomEntity, SensorEntity):
     def native_value(self) -> float:
         """Hours."""
         return round(self.room.runtime_s / 3600, 3)
+
+
+class RoomSecondRuntimeSensor(RoomEntity, SensorEntity):
+    """Total time the second device of the room heated (by SHC or by hand)."""
+
+    _attr_device_class = SensorDeviceClass.DURATION
+    _attr_native_unit_of_measurement = UnitOfTime.HOURS
+    _attr_state_class = SensorStateClass.TOTAL_INCREASING
+    _attr_suggested_display_precision = 2
+
+    def __init__(self, room: Room) -> None:
+        """Initialize."""
+        super().__init__(room, "second_heating_runtime")
+
+    @property
+    def native_value(self) -> float:
+        """Hours."""
+        return round(self.room.second_runtime_s / 3600, 3)

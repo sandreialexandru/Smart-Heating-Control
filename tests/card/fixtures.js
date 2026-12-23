@@ -54,6 +54,7 @@
       e.manual_override = `binary_sensor.${p}_manual_override`; e.child_lock = `switch.${p}_child_lock`;
       e.clear_override = `button.${p}_clear_override`; e.reset_learning = `button.${p}_reset_learning`;
       for (const lv of ["home", "eco", "away", "sleep", "comfort", "activity", "nearby"]) e[`level_${lv}`] = `number.${p}_level_${lv}`;
+      Object.assign(e, r.entities || {});
       const cur = r.current === undefined ? 20.2 : r.current;
       const plan = [{ at: iso(now), preset: r.preset || "home" }, { at: iso(now + 3 * HOUR), preset: "sleep" }, { at: iso(now + 10 * HOUR), preset: "home" }];
       const learned = r.learned !== false;

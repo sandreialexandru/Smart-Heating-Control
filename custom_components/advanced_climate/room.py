@@ -593,6 +593,7 @@ class Room(
             "last_occupied": iso(self._last_occupied),
             "second": self.second_as_dict(),
             "second_runtime_s": round(self.second_runtime_s, 1),
+            "second_log": list(self.second_log),
         }
 
     # ------------------------------------------------------------------

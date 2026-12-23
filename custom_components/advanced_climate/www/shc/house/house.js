@@ -471,13 +471,13 @@ export const HouseMixin = (Base) =>
     }
 
     /** "Heating time · today" that changes the period when tapped. */
-    _runtimeButton(entityId, kind) {
+    _runtimeButton(entityId, kind, labelKey = "runtime") {
       // Every period label takes the same place, so the text does not move when it changes.
       const current = this._period();
       const label = RUNTIME_PERIODS.map(
         (p) =>
           `<span class="${p === current ? "on" : ""}" ${p === current ? "" : 'aria-hidden="true"'}>${esc(
-            `${this._t("runtime")} · ${this._t(`period_${p}`)}`
+            `${this._t(labelKey)} · ${this._t(`period_${p}`)}`
           )}</span>`
       ).join("");
       const value = esc(this._runtimeText(entityId));

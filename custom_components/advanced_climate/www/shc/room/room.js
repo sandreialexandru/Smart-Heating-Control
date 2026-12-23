@@ -84,29 +84,40 @@ export const RoomMixin = (Base) =>
     /** The second device of the room: a chip when it heats or helps, or why it does not. */
     _secondHtml(a) {
       const sd = a.second_device;
-      if (!sd) return "";
+      if (!sd || (!sd.use && !sd.fallback)) return "";
       const first = (sd.using && sd.using[0]) || (sd.entities && sd.entities[0]);
-      const st = this._state(first);
-      const name = st?.attributes?.friendly_name || first || "";
+      const text = this._secondText(sd, first, sd.use === "instead" ? sd.target : null);
+      return `<span class="chip soft ${sd.use ? "heat" : "neutral"} link" ${this._more(first)}>${this._icon(
+        sd.use === "help" ? "plus-circle-outline" : "swap-horizontal"
+      )}<span>${esc(text)}</span></span>`;
+    }
+
+    /**
+     * What the second device does, in words: "Heating with AC · cheap power · 22°",
+     * "AC helps · far below the target", why it is not used, or that it stopped.
+     * The same for the chip of the room and a line of the history.
+     */
+    _secondText(sd, entity, target = null) {
+      const name = this._state(entity)?.attributes?.friendly_name || entity || "";
       if (sd.use) {
-        const why =
-          sd.why === "criterion"
-            ? this._t(`second_why_${sd.criterion}`)
-            : this._t(`second_why_${sd.why}`);
-        const head = this._t(sd.use === "help" ? "second_helps" : "second_with").replace("{name}", name);
-        const parts = [head];
+        const why = this._t(sd.why === "criterion" ? `second_why_${sd.criterion}` : `second_why_${sd.why}`);
+        const parts = [this._t(sd.use === "help" ? "second_helps" : "second_with").replace("{name}", name)];
         if (why && !why.startsWith("second_why_")) parts.push(why);
-        if (sd.use === "instead" && num(sd.target) !== null) parts.push(this._temp(sd.target));
-        return `<span class="chip soft heat link" ${this._more(first)}>${this._icon(
-          sd.use === "help" ? "plus-circle-outline" : "swap-horizontal"
-        )}<span>${esc(parts.join(" · "))}</span></span>`;
+        if (num(target) !== null) parts.push(this._temp(target));
+        return parts.join(" · ");
       }
-      if (sd.fallback) {
-        return `<span class="chip soft neutral link" ${this._more(first)}>${this._icon("swap-horizontal")}<span>${esc(
-          this._t(`second_fb_${sd.fallback}`).replace("{name}", name)
-        )}</span></span>`;
-      }
-      return "";
+      if (sd.fallback) return this._t(`second_fb_${sd.fallback}`).replace("{name}", name);
+      return this._t("second_stopped").replace("{name}", name);
+    }
+
+    /** A small icon of a folded room, a tile or the list of the panel while the second device heats or helps. */
+    _secondStat(a, cls) {
+      const sd = a.second_device;
+      if (!sd?.use) return "";
+      const first = (sd.using && sd.using[0]) || sd.entities?.[0];
+      return `<span class="${cls} hot" title="${esc(this._secondText(sd, first))}">${this._icon(
+        sd.use === "help" ? "plus-circle-outline" : "swap-horizontal"
+      )}</span>`;
     }
 
     /** The choice of what heats a room with a second device used instead: Automatic, its own heating, the device. */
@@ -116,8 +127,10 @@ export const RoomMixin = (Base) =>
       if (!sd || !sd.instead || !entity || !Array.isArray(sd.options)) return "";
       const first = sd.entities?.[0];
       const name = this._state(first)?.attributes?.friendly_name || this._t("second_label");
+      // Short, so the three fit a phone; the name of the device in its title (and in the chip).
       const label = (opt) =>
-        opt === "auto" ? this._t("second_auto") : opt === "primary" ? this._t("second_own") : name;
+        opt === "auto" ? this._t("second_auto") : opt === "primary" ? this._t("second_own") : this._t("second_short");
+      const title = (opt) => (opt === "secondary" ? name : label(opt));
       let info = this._t("second_label");
       if (sd.switch_at) {
         const time = this._fmt(sd.switch_at, { hour: "2-digit", minute: "2-digit" });
@@ -126,7 +139,7 @@ export const RoomMixin = (Base) =>
       }
       const buttons = sd.options
         .map(
-          (opt) => `<button class="seg ${sd.choice === opt ? "active" : ""}" data-action="mode" title="${esc(label(opt))}"
+          (opt) => `<button class="seg ${sd.choice === opt ? "active" : ""}" data-action="mode" title="${esc(title(opt))}"
             aria-pressed="${sd.choice === opt}" data-entity="${esc(entity)}" data-option="${esc(opt)}">${esc(label(opt))}</button>`
         )
         .join("");
@@ -405,6 +418,7 @@ export const RoomMixin = (Base) =>
       icons.push(this._alertIcon(a, true));
       if (a.window_open) icons.push(`<span class="cicon warn" title="${esc(this._t("window"))}">${this._icon("window-open-variant")}</span>`);
       icons.push(this._otherHeatStat(a, "cicon"));
+      icons.push(this._secondStat(a, "cicon"));
       icons.push(this._moldIcon(a, "cicon"));
       if (a.override) icons.push(`<span class="cicon" title="${esc(`${this._t("override")} ${this._overrideUntil(a)}`)}">${this._icon("hand-back-right-outline")}</span>`);
       if (this._guestOn(a)) icons.push(`<span class="cicon teal" title="${esc(this._t("guests_banner"))}">${this._icon("account-group-outline")}</span>`);

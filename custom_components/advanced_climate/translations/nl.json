@@ -1124,7 +1124,7 @@
         "name": "Tweede apparaat",
         "state": {
           "auto": "Automatisch",
-          "primary": "Eigen verwarming van de kamer",
+          "primary": "Hoofdverwarming",
           "secondary": "Tweede apparaat"
         },
         "state_attributes": {

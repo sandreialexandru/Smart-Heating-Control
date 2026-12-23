@@ -1066,3 +1066,37 @@ test("the gear of the top bar opens the page of the integration, for administrat
   await p.waitForTimeout(250);
   eq(await shown(p, ".psettings"), false, "hidden for the others");
 });
+
+test("statistics and history: the second device of a room apart, its starts and stops", async (p) => {
+  const second = { entities: ["climate.ac"], use: "instead", why: "criterion", using: ["climate.ac"], target: 22, instead: true, help: false, choice: "auto", options: ["auto", "primary", "secondary"], criterion: "cheap_power" };
+  const rooms = [
+    { id: "r1", name: "Living", devices: [["climate.ac", "second_device"]], entities: { second_device: "select.living_second_device", second_heating_runtime: "sensor.living_second_heating_runtime" }, attrs: { second_device: second },
+      secondLog: [
+        { h: 4, use: "instead", why: "criterion", criterion: "cheap_power", devices: ["climate.ac"], fallback: null },
+        { h: 2, use: null, why: null, criterion: null, devices: ["climate.ac"], fallback: null },
+        { h: 1.5, use: null, why: null, criterion: null, devices: ["climate.ac"], fallback: "off_by_hand" },
+      ] },
+    { id: "r2", name: "Kitchen" },
+  ];
+  const extra = [["climate.ac", "heat", { friendly_name: "Living AC" }], ["sensor.living_second_heating_runtime", "1.5", { unit_of_measurement: "h" }]];
+  await openPanel(p, { rooms, extra });
+  await tab(p, "stats");
+  const r = await inPanel(p, (sr) => ({
+    rows: [...sr.querySelectorAll(".ps-row")].map((n) => [n.classList.contains("ps-second"), n.querySelector(".ps-name").innerText.trim(), n.querySelector(".ps-pct").innerText]),
+  }));
+  const i = r.rows.findIndex(([, n]) => n === "Living");
+  eq(r.rows[i + 1].slice(0, 2), [true, "Living AC"], "under its room");
+  eq(r.rows[i + 1][2], "", "no share of the rooms' heat");
+  eq(r.rows.filter(([s]) => s).length, 1, "only the room with one");
+  const ask = await p.evaluate(() => calls.ws.filter((m) => m.type === "recorder/statistics_during_period").at(-1));
+  ok(ask.statistic_ids.includes("sensor.living_second_heating_runtime"), "its statistic asked");
+  await tab(p, "history");
+  const lines = await inPanel(p, (sr) => [...sr.querySelectorAll(".ph-list li")].map((li) => li.innerText.replace(/\s+/g, " ")));
+  ok(lines.some((l) => l.includes("Living Heating with Living AC · cheap power")), "started: " + lines.join(" | "));
+  ok(lines.some((l) => l.includes("Living AC stopped: the room's own heating heats")), "stopped");
+  ok(lines.some((l) => l.includes("Living AC turned off by hand")), "turned off by hand");
+  await tab(p, "devices");
+  const dev = await inPanel(p, (sr) => [...sr.querySelectorAll(".pd-row")].map((li) => li.innerText.replace(/\s+/g, " ")).find((t) => t.includes("Living AC")));
+  ok(dev && dev.includes("Second device"), "listed with its role: " + dev);
+  await p.evaluate(() => localStorage.removeItem("shc-panel-tab"));
+});

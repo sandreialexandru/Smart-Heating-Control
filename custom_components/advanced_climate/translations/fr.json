@@ -1124,7 +1124,7 @@
         "name": "Deuxième appareil",
         "state": {
           "auto": "Automatique",
-          "primary": "Chauffage de la pièce",
+          "primary": "Chauffage principal",
           "secondary": "Deuxième appareil"
         },
         "state_attributes": {

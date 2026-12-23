@@ -1124,7 +1124,7 @@
         "name": "Andet apparat",
         "state": {
           "auto": "Automatisk",
-          "primary": "Rummets egen varme",
+          "primary": "Hovedvarme",
           "secondary": "Andet apparat"
         },
         "state_attributes": {

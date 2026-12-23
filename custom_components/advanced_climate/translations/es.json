@@ -1124,7 +1124,7 @@
         "name": "Segundo aparato",
         "state": {
           "auto": "Automático",
-          "primary": "Calefacción de la habitación",
+          "primary": "Calefacción principal",
           "secondary": "Segundo aparato"
         },
         "state_attributes": {

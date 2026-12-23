@@ -414,21 +414,28 @@ room*.
 ### The choice of the room
 
 With *Instead* on, the room gets a select **Second device** and the card a row
-of buttons under the arc: `Automatic | Own heating | <the device>`.
+of buttons under the arc: `Automatic | Main | Second` (the name of the device
+shows when the pointer rests on *Second*, and in the chip).
 
 - **Automatic**: the condition decides.
-- **Room's own heating** or **Second device**: only that one heats, whatever the
-  condition says. A choice made by hand applies at once.
+- **Main** (*Main heating* in the select) or **Second** (*Second device*): only
+  that one heats, whatever the condition says. A choice made by hand applies at
+  once.
 
 Under *Now* a chip says what heats and why: *Heating with AC · solar surplus ·
 23 °C*, *AC helps · far below the target*, or *AC turned off by hand: the room's
-own heating heats*. A tap opens the device.
+own heating heats*. A tap opens the device. A folded room, a tile and the list of
+rooms of the panel show a small icon while the second device heats or helps.
 
 ### Heating time and learning
 
 The heating time of the second device is apart: the sensor *Heating time of the
-second device* and a row under the room's own heating time in the card details.
-The heating time of the room counts only its own heating.
+second device*, a row *Second device · today* under the room's own heating time
+in the card details (a tap changes the period, as for the room's), and a row
+under its room in the panel's *Statistics*, on the same scale, without a share
+(the shares are those of the rooms' own heating). The heating time of the room
+counts only its own heating. The panel's *History* tells when the second device
+started (instead or helping, and why), stopped, or could not be used.
 
 While the second device heats, the learning of the room waits: the room warms
 faster than by its own heating, and that would spoil what it learned. The alert

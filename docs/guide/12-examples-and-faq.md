@@ -169,7 +169,7 @@ On a sunny day, once the panels give 1500 W for 15 minutes, the air conditioner
 heats the living room to 22 °C (home 21 + 1) and the TRVs close; the boiler
 starts only for the other rooms. When the sun goes, the air conditioner stops
 and the TRVs heat again. The card shows *Heating with Living AC · solar surplus*
-and the buttons `Automatic | Own heating | Living AC` for a choice by hand.
+and the buttons `Automatic | Main | Second` for a choice by hand.
 
 With *Use it as a help* on as well, in the evening the air conditioner also
 helps the radiators when the room is more than 1 °C below its target.

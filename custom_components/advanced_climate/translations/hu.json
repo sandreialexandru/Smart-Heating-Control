@@ -1124,7 +1124,7 @@
         "name": "Második készülék",
         "state": {
           "auto": "Automatikus",
-          "primary": "A szoba saját fűtése",
+          "primary": "Fő fűtés",
           "secondary": "Második készülék"
         },
         "state_attributes": {

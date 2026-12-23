@@ -1124,7 +1124,7 @@
         "name": "Second device",
         "state": {
           "auto": "Automatic",
-          "primary": "Room's own heating",
+          "primary": "Main heating",
           "secondary": "Second device"
         },
         "state_attributes": {

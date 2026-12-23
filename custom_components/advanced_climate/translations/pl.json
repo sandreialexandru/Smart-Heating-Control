@@ -1124,7 +1124,7 @@
         "name": "Drugie urządzenie",
         "state": {
           "auto": "Automatycznie",
-          "primary": "Własne ogrzewanie pokoju",
+          "primary": "Główne ogrzewanie",
           "secondary": "Drugie urządzenie"
         },
         "state_attributes": {

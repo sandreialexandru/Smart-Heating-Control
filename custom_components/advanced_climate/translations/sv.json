@@ -1124,7 +1124,7 @@
         "name": "Andra apparaten",
         "state": {
           "auto": "Automatisk",
-          "primary": "Rummets egen värme",
+          "primary": "Huvudvärme",
           "secondary": "Andra apparaten"
         },
         "state_attributes": {

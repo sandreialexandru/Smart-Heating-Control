@@ -63,6 +63,20 @@ export const HistoryMixin = (Base) =>
             });
           }
         }
+        // The second device of a room: when it started (instead, helping) and stopped, and why.
+        for (const r of h.rooms || []) {
+          for (const s of r.second || []) {
+            const entity = (s.devices || [])[0];
+            items.push({
+              t: Date.parse(s.time),
+              room: r.room_id,
+              kind: "decision",
+              html: `<span class="ph-ico">${this._icon(s.use === "help" ? "plus-circle-outline" : "swap-horizontal")}</span><span class="ph-text ${
+                entity ? "link" : ""
+              }" ${this._more(entity)}><b>${esc(names[r.room_id])}</b> ${esc(this._secondText(s, entity))}</span>`,
+            });
+          }
+        }
         for (const al of h.alerts || []) {
           const named = this._t(`at_${al.code}`);
           const title = named === `at_${al.code}` ? this._t("at_other") : named;

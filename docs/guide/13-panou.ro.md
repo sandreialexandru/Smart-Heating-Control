@@ -147,7 +147,10 @@ perioadă (nu și cu *mișcare redusă*).
   numărați de la versiunea 2.7.1.
 - **Camerele**: fiecare cameră cu timpul ei de încălzire, partea ei din timpul
   tuturor camerelor, temperatura medie și ținta medie (minimul și maximul la
-  trecerea cu mouse-ul), în ordinea timpului.
+  trecerea cu mouse-ul), în ordinea timpului. O cameră cu [al doilea
+  aparat](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei) are sub ea un
+  rând mai subțire cu timpul acelui aparat, pe aceeași scară și fără procent
+  (procentele sunt ale încălzirii camerelor).
 - **De câte ori a fost cerută pornirea sursei de căldură**, pe zile. Acestea
   vin din istoricul Home Assistant, păstrat implicit 10 zile: zilele mai vechi
   nu au bară.
@@ -181,7 +184,10 @@ Cât timp tabul este deschis, statisticile se cer din nou la fiecare 5 minute.
 - Dedesubt, **istoricul**: deciziile fiecărei camere și alertele, cu începutul
   și sfârșitul lor, cele mai noi primele, pe zile. Se pot arăta doar deciziile
   sau doar alertele, și o cameră sau toate (o cameră arată alertele ei și pe
-  cele ale întregii case).
+  cele ale întregii case). Cu un al doilea aparat, pornirile lui sunt printre
+  decizii: când încălzește în loc sau ajută (și de ce), când se oprește și când
+  nu poate fi folosit (oprit de mână, indisponibil…); o atingere deschide
+  aparatul.
 
 Integrarea păstrează ultimele 100 de decizii ale fiecărei camere și ultimele
 100 de alerte ale fiecărei case, și după reporniri. O alertă încă activă când
@@ -203,7 +209,7 @@ Detaliile ei. Numărul camerelor cu risc apare în titlu; o atingere pe o camer�
 
 Toate entitățile folosite de camere, din toate casele, într-o singură listă:
 termostate, TRV-uri, relee, senzori de temperatură și umiditate, ferestre,
-senzori de prezență și entități de calibrare. O entitate folosită de mai multe
+senzori de prezență, entități de calibrare și al doilea aparat. O entitate folosită de mai multe
 camere (o fereastră comună a două camere) apare o singură dată, cu toate
 camerele ei.
 

@@ -64,7 +64,7 @@ export const DetailsMixin = (Base) =>
       const runtimeHtml = runtime ? `<div>${this._runtimeButton(e.heating_runtime, "dt")}</div>` : "";
       // The heating time of the second device, in the same period, apart from the room's own.
       const secondRuntime = this._state(e.second_heating_runtime)
-        ? dl(this._t("second_runtime"), esc(this._runtimeText(e.second_heating_runtime)))
+        ? `<div>${this._runtimeButton(e.second_heating_runtime, "dt", "second_label")}</div>`
         : "";
       const temps = `<dl class="details">
           ${dl(this._t("room_temp"), esc(this._temp(a.current_temperature)))}

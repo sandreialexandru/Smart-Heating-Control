@@ -171,8 +171,10 @@ deschisă. Sub antet:
   o etichetă sub **Acum** spune ce încălzește și de ce (*Încălzește cu AC ·
   surplus solar · 23 °C*, *AC ajută · mult sub țintă*, sau de ce încălzește
   camera deși e dorit al doilea aparat); o atingere deschide aparatul. Cu *În
-  loc*, un rând de butoane sub arc: *Automat*, *Încălzirea camerei*, numele
-  aparatului. Timpul lui de încălzire e un rând în *Detalii*, sub al camerei;
+  loc*, un rând de butoane sub arc: *Automat*, *Principal*, *Al doilea*.
+  Timpul lui de încălzire e un rând în *Detalii*, sub al camerei, cu aceeași
+  perioadă. O cameră strânsă și o dală arată o iconiță mică cât încălzește sau
+  ajută;
 - **Azi**: profilul zilei și, pe același rând, următoarea schimbare (*Următor
   22:00 → Sleep*), peste o bară a zilei programului (de la *Ziua programului începe
   la* a casei, de exemplu 00 → 24 sau 04 → 04), cu ora de acum. O zi fără profil

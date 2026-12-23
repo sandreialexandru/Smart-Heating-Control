@@ -17,8 +17,9 @@ GitHub releases.
   back and the boiler is not asked for that room) and *Use it as a help* (it heats
   together with the room's heating while the room is far below its target, 1 °C by
   default). Both can be on. A select and a row of buttons in the card choose
-  *Automatic*, the room's own heating or the second device; a chip under *Now*
-  says what heats and why; its heating time is apart. Only the fields that apply
+  *Automatic*, *Main* or *Second*; a chip under *Now* says what heats and why;
+  its heating time is apart (card details, panel Statistics) and the panel
+  History tells when it started and stopped. Only the fields that apply
   are shown, and nothing changes for rooms without one. Guide: chapter 8.
 
 ### Improved

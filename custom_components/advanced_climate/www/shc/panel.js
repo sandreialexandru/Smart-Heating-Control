@@ -132,6 +132,11 @@ const PANEL_STYLE = `
   .ps-temp { font-size: 0.85em; color: var(--ac-muted); white-space: nowrap; text-align: right; }
   .ps-out { font-size: 0.68em; color: var(--ac-out); white-space: nowrap; min-height: 1.2em; }
   .ps-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The second device of a room, under it, a little in. */
+  .ps-second { margin-top: -4px; font-size: 0.9em; color: var(--ac-muted); }
+  .ps-second .ps-name { padding-left: 12px; }
+  .ps-second .ps-name ha-icon { --mdc-icon-size: 14px; margin-right: 4px; }
+  .ps-second .ps-track { height: 6px; }
   .ps-track { height: 10px; border-radius: 5px; background: var(--ac-surface-2); overflow: hidden; }
   .ps-fill { display: block; height: 100%; background: var(--c); border-radius: 5px; }
   .ps-h, .ps-pct { font-size: 0.9em; text-align: right; white-space: nowrap; }

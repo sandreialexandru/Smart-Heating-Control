@@ -1124,7 +1124,7 @@
         "name": "Secondo apparecchio",
         "state": {
           "auto": "Automatico",
-          "primary": "Riscaldamento della stanza",
+          "primary": "Riscaldamento principale",
           "secondary": "Secondo apparecchio"
         },
         "state_attributes": {

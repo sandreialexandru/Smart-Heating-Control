@@ -219,7 +219,7 @@ runtime*, *Cerere de căldură*, *Fereastră deschisă*, *Modificare manuală*,
 (butoane) și, pentru camerele
 fără Generic Thermostat, temperaturile nivelurilor (numere).
 Cu un al doilea aparat: *Timpul de încălzire al celui de-al doilea aparat* (senzor)
-și, când e folosit în loc, *Al doilea aparat* (select: Automat, Încălzirea camerei,
+și, când e folosit în loc, *Al doilea aparat* (select: Automat, Încălzirea principală,
 Al doilea aparat).
 
 ## Învățarea

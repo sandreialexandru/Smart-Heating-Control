@@ -21,6 +21,7 @@ while it lasts. Part of :class:`~.room.Room` (a mixin).
 from __future__ import annotations
 
 import logging
+from collections import deque
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta
 from typing import TYPE_CHECKING, Any
@@ -69,6 +70,7 @@ from .const import (
     HEAT_SOURCE_AUTO,
     HEAT_SOURCE_PRIMARY,
     HEAT_SOURCE_SECONDARY,
+    MAX_DECISION_LOG,
     PRESET_AWAY,
     PRESET_FROST,
     RULE_FAR,
@@ -189,6 +191,12 @@ class RoomSecond:
         self.second_heating = False
         # Helping now (the band: from the help threshold up to near the target).
         self._second_helping = False
+        # When the second device started and stopped, and why (the history of the panel).
+        self.second_log: deque[dict[str, Any]] = deque(
+            stored.get("second_log") or [], maxlen=MAX_DECISION_LOG
+        )
+        last = self.second_log[-1] if self.second_log else {}
+        self._second_logged: tuple[Any, ...] = (last.get("use"), last.get("fallback"))
 
     def second_as_dict(self) -> dict[str, Any]:
         """What is kept over a restart."""
@@ -485,6 +493,7 @@ class RoomSecond:
                 await self._second_device_on(entity_id, plan)
             elif entity_id in self._second_on:
                 await self._second_device_off(entity_id)
+        self._log_second(plan)
         if plan.use is None and plan.fallback is None and self._second_off_by_hand:
             # Not wanted any more (not merely unusable): one turned off by hand
             # may be used the next time.
@@ -527,6 +536,24 @@ class RoomSecond:
                 self._second_switched[entity_id] = dt_util.utcnow()
             return
         await self._second_climate(entity_id, state, plan.target)
+
+    def _log_second(self, plan: SecondPlan) -> None:
+        """Note when the second device starts, stops or cannot be used (and why)."""
+        key = (plan.use, plan.fallback)
+        if key == self._second_logged:
+            return
+        self._second_logged = key
+        self.second_log.append(
+            {
+                "time": dt_util.utcnow().isoformat(),
+                "use": plan.use,
+                "why": plan.why,
+                "criterion": self.second_criterion if plan.why == "criterion" else None,
+                "devices": list(plan.devices) or list(self.second_devices[:1]),
+                "fallback": plan.fallback,
+            }
+        )
+        self.house.async_save()
 
     def _second_must_wait(self, entity_id: str, on_now: bool) -> bool:
         """True while the minimum on / off time of the room runs for a device

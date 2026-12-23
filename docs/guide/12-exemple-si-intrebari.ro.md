@@ -175,7 +175,7 @@ condiționat încălzește sufrageria la 22 °C (acasă 21 + 1), iar TRV-urile s
 închid; centrala pornește doar pentru celelalte camere. Când pleacă soarele,
 aerul condiționat se oprește și încălzesc din nou TRV-urile. Cardul arată
 *Încălzește cu AC sufragerie · surplus solar* și butoanele `Automat |
-Încălzirea camerei | AC sufragerie` pentru o alegere de mână.
+Principal | Al doilea` pentru o alegere de mână.
 
 Cu *Folosește-l ca ajutor* pornit și el, seara aerul condiționat ajută și
 caloriferele când camera e cu peste 1 °C sub țintă.

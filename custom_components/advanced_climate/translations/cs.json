@@ -1124,7 +1124,7 @@
         "name": "Druhé zařízení",
         "state": {
           "auto": "Automaticky",
-          "primary": "Vlastní topení místnosti",
+          "primary": "Hlavní topení",
           "secondary": "Druhé zařízení"
         },
         "state_attributes": {

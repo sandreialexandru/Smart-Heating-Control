@@ -952,3 +952,31 @@ async def test_a_heater_switched_by_the_room_keeps_the_minimum_times(
     await _tick(hass, freezer, 4 * 60 + 10)
     assert _state(hass, "input_boolean.heater").state == "on"
     await _unload(hass, entry)
+
+
+async def test_the_history_tells_when_the_ac_started_and_stopped(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Each start, stop and fallback once (not at every evaluation), kept over a restart."""
+    from custom_components.advanced_climate.websocket import history
+
+    entry, climates = await _home(hass, freezer, [("Living", _trv_room())])
+    room = _room(entry, "Living")
+    assert list(room.second_log) == []  # nothing happened yet
+    await _surplus(hass, freezer, 1500)
+    await _tick(hass, freezer, 300)  # evaluated again: no new line
+    climates.by_hand("climate.ac", state="off")
+    await _tick(hass, freezer, 5)
+    await _surplus(hass, freezer, 0)
+    log = [(s["use"], s["why"], s["criterion"], s["fallback"]) for s in room.second_log]
+    assert log == [
+        ("instead", "criterion", "pv_surplus", None),
+        (None, None, None, "off_by_hand"),
+        (None, None, None, None),
+    ]
+    assert all(s["devices"] == ["climate.ac"] for s in room.second_log)
+    sent = history(entry.runtime_data)
+    living = next(r for r in sent["rooms"] if r["name"] == "Living")
+    assert [s["use"] for s in living["second"]] == ["instead", None, None]
+    assert room.as_dict()["second_log"] == list(room.second_log)
+    await _unload(hass, entry)

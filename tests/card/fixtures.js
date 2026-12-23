@@ -166,7 +166,7 @@
           // Each room: three decisions; the house: an alert that ended and one that still applies.
           const at = (h) => iso(now - h * HOUR);
           return { houses: [{ entry_id: entry, name: house, temperature_unit: unit,
-            rooms: rooms.map((r) => ({ room_id: r.id, name: r.name, decisions: [
+            rooms: rooms.map((r) => ({ room_id: r.id, name: r.name, ...(r.secondLog ? { second: r.secondLog.map((s) => ({ ...s, time: at(s.h) })) } : {}), decisions: [
               { time: at(26), rule: "schedule", target: { kind: "preset", preset: "sleep", temperature: null }, description: "Schedule: sleep", reason_key: "schedule", reason_params: { preset: "sleep" } },
               { time: at(5), rule: "window_open", target: { kind: "off" }, description: "Window open", reason_key: "window_open", reason_params: {} },
               { time: at(1), rule: "schedule", target: { kind: "preset", preset: "home", temperature: null }, description: "Schedule: home", reason_key: "schedule", reason_params: { preset: "home" } },

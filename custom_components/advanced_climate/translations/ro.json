@@ -1124,7 +1124,7 @@
         "name": "Al doilea aparat",
         "state": {
           "auto": "Automat",
-          "primary": "Încălzirea camerei",
+          "primary": "Încălzirea principală",
           "secondary": "Al doilea aparat"
         },
         "state_attributes": {

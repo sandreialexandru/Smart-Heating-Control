@@ -145,7 +145,10 @@ foot when a period is shown (not with *reduce motion*).
   version 2.7.1.
 - **The rooms**: each room with its heating time, its share of the time of
   all rooms, its mean temperature and mean target (the lowest and highest when
-  hovered), sorted by time.
+  hovered), sorted by time. A room with a [second
+  device](08-heat-source-and-energy.md#second-device-in-a-room) has a thinner row
+  under it with the time of that device, on the same scale and without a share
+  (the shares are those of the rooms' own heating).
 - **Times the heat source was asked to start**, by day. These come from the
   history of Home Assistant, which is kept for 10 days by default: older days
   have no bar.
@@ -177,7 +180,9 @@ The statistics are asked for again every 5 minutes while the tab is open.
 - Below, **the history**: the decisions of every room and the alerts with
   their start and end, newest first, by day. It can show only the decisions or
   only the alerts, and one room or all (a room shows its alerts and those of
-  the whole house).
+  the whole house). With a second device, its starts are among the decisions:
+  when it heats instead or helps (and why), when it stops, and when it cannot
+  be used (turned off by hand, unavailable…); a tap opens the device.
 
 The integration keeps the last 100 decisions of each room and the last 100
 alerts of each house, also across restarts. An alert still on when Home
@@ -198,8 +203,8 @@ Details.
 ### The devices
 
 Every entity the rooms use, of every house, in one list: thermostats, TRVs,
-switches, temperature and humidity sensors, windows, occupancy sensors and
-calibration entities. An entity used by several rooms (a window shared by two
+switches, temperature and humidity sensors, windows, occupancy sensors,
+calibration entities and second devices. An entity used by several rooms (a window shared by two
 rooms) is listed once, with all its rooms.
 
 - The **unavailable** ones come first (their number is in the title), then

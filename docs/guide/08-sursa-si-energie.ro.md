@@ -419,22 +419,30 @@ camera*.
 ### Alegerea camerei
 
 Cu *În loc* pornit, camera primește selectul **Al doilea aparat**, iar cardul
-un rând de butoane sub arc: `Automat | Încălzirea camerei | <aparatul>`.
+un rând de butoane sub arc: `Automat | Principal | Al doilea` (numele aparatului
+apare când cursorul stă pe *Al doilea* și în etichetă).
 
 - **Automat**: decide condiția.
-- **Încălzirea camerei** sau **Al doilea aparat**: încălzește doar acela, orice
-  ar zice condiția. O alegere de mână se aplică imediat.
+- **Principal** (*Încălzirea principală* în select) sau **Al doilea** (*Al
+  doilea aparat*): încălzește doar acela, orice ar zice condiția. O alegere de
+  mână se aplică imediat.
 
 Sub *Acum* o etichetă spune ce încălzește și de ce: *Încălzește cu AC · surplus
 solar · 23 °C*, *AC ajută · mult sub țintă* sau *AC oprit de mână: încălzește
-încălzirea camerei*. O atingere deschide aparatul.
+încălzirea camerei*. O atingere deschide aparatul. O cameră strânsă, o
+dală și lista de camere a panoului arată o iconiță mică cât al doilea aparat
+încălzește sau ajută.
 
 ### Timpul de încălzire și învățarea
 
 Timpul de încălzire al celui de-al doilea aparat e separat: senzorul *Timpul de
-încălzire al celui de-al doilea aparat* și un rând sub timpul de încălzire al
-camerei, în detaliile cardului. Timpul de încălzire al camerei numără doar
-încălzirea ei.
+încălzire al celui de-al doilea aparat*, un rând *Al doilea aparat · azi* sub
+timpul de încălzire al camerei, în detaliile cardului (o atingere schimbă
+perioada, ca la al camerei), și un rând sub camera lui în *Statistici* din panou,
+pe aceeași scară, fără procent (procentele sunt ale încălzirii camerelor).
+Timpul de încălzire al camerei numără doar încălzirea ei. *Istoricul* din panou
+arată când a pornit al doilea aparat (în loc sau ca ajutor, și de ce), când s-a
+oprit sau când nu a putut fi folosit.
 
 Cât încălzește al doilea aparat, învățarea camerei așteaptă: camera se
 încălzește mai repede decât prin încălzirea ei și ar strica ce a învățat. Nici

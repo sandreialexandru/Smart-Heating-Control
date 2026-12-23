@@ -47,7 +47,11 @@ export const StatsMixin = (Base) =>
         const a = r.attributes;
         const e = a.entities || {};
         if (e.heating_runtime) {
-          out.push({ id: e.heating_runtime, room: a.room_id, name: a.room_name, temp: e.room_temperature, target: e.target_temperature });
+          // The heating time of its second device apart (not added to the room's).
+          const second = e.second_heating_runtime
+            ? { id: e.second_heating_runtime, entity: a.second_device?.entities?.[0] || null }
+            : null;
+          out.push({ id: e.heating_runtime, room: a.room_id, name: a.room_name, temp: e.room_temperature, target: e.target_temperature, second });
         }
       }
       return out;
@@ -56,7 +60,9 @@ export const StatsMixin = (Base) =>
     /** Every statistic asked for: the heating times and the temperatures. */
     _statsIds(houses) {
       return houses
-        .flatMap((h) => this._statsSeries(h).flatMap((s) => [s.id, s.outdoor, s.temp, s.target, ...(s.rules || []).map(([, id]) => id)]))
+        .flatMap((h) =>
+          this._statsSeries(h).flatMap((s) => [s.id, s.outdoor, s.temp, s.target, s.second?.id, ...(s.rules || []).map(([, id]) => id)])
+        )
         .filter(Boolean);
     }
 
@@ -103,7 +109,9 @@ export const StatsMixin = (Base) =>
      * it when the period now has no row yet (its first hour).
      */
     async _fetchNow(data, period, houses) {
-      const ids = houses.flatMap((h) => this._statsSeries(h).flatMap((x) => [x.id, ...(x.rules || []).map(([, id]) => id)]));
+      const ids = houses.flatMap((h) =>
+        this._statsSeries(h).flatMap((x) => [x.id, ...(x.second ? [x.second.id] : []), ...(x.rules || []).map(([, id]) => id)])
+      );
       const ms = (v) => (typeof v === "number" ? v : Date.parse(v));
       const now = Date.now();
       await Promise.all(
@@ -423,6 +431,24 @@ export const StatsMixin = (Base) =>
       return `<p class="ps-weather ${pct < 0 ? "less" : ""}" title="${esc(tip)}">${esc(text)}</p>`;
     }
 
+    /**
+     * The row of the second device of a room, under it: its name, its time on the
+     * scale of the rooms, in its own colour (it is not part of the room's time nor
+     * of the shares, which are those of the heat of the rooms).
+     */
+    _statsSecondRow(r, max) {
+      if (!r.second || r.secondHours === null) return "";
+      const name = this._state(r.second.entity)?.attributes?.friendly_name || this._t("second_label");
+      const title = `${this._t("second_runtime")}: ${this._hours(r.secondHours)}`;
+      return `<div class="ps-row ps-second" title="${esc(title)}"><span class="ps-name">${this._icon("swap-horizontal")}${esc(
+        name
+      )}</span><span class="ps-track"><span class="ps-fill" style="width:${
+        max > 0 ? ((r.secondHours / max) * 100).toFixed(1) : 0
+      }%;--c:var(--ac-accent)"></span></span><span class="ps-temp"></span><span class="ps-h">${esc(
+        this._hours(r.secondHours)
+      )}</span><span class="ps-pct"></span></div>`;
+    }
+
     /** The statistics of every house. */
     _statsHtml(houses) {
       const period = this._statsPeriod();
@@ -456,9 +482,11 @@ export const StatsMixin = (Base) =>
             hours: inPick(this._statsValues(stats.data, r.id, period)),
             tempOver: r.temp ? this._statsTempOver(this._statsTemps(stats.data, r.temp), span) : null,
             targetOver: r.target ? this._statsTempOver(this._statsTemps(stats.data, r.target), span) : null,
+            secondHours: r.second ? inPick(this._statsValues(stats.data, r.second.id, period)) : null,
           }))
           .sort((a, b) => b.hours - a.hours);
-        const roomMax = Math.max(0, ...roomTotals.map((r) => r.hours));
+        // One scale for the rooms and their second devices.
+        const roomMax = Math.max(0, ...roomTotals.map((r) => Math.max(r.hours, r.secondHours ?? 0)));
         const roomSum = sum(roomTotals.map((r) => [0, r.hours]));
         const roomRows = roomTotals
           .map(
@@ -476,7 +504,7 @@ export const StatsMixin = (Base) =>
                 : ""
             }</span><span class="ps-h">${esc(this._hours(r.hours))}</span><span class="ps-pct">${
               roomSum > 0 ? Math.round((r.hours / roomSum) * 100) : 0
-            }%</span></div>`
+            }%</span></div>${this._statsSecondRow(r, roomMax)}`
           )
           .join("");
         // The time of the house, the outdoor temperature over it (its scale on the right).

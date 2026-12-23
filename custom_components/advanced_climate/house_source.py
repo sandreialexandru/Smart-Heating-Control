@@ -862,6 +862,8 @@ class HouseSource:
         One that cooled in auto or heat_cool counts until it leaves that mode or
         heats: at its temperature it only idles, and is still cooling the room.
         """
+        if not entity_id.startswith("climate."):
+            return None  # a relay as the heat source has no modes
         state = self.hass.states.get(entity_id)
         if state is None or not valid(state):
             return None

@@ -9,6 +9,8 @@ GitHub releases.
 
 ### Improved
 
+- ⚙️ **Settings from the panel**: a gear in the top bar opens the page of the integration
+  (administrators only).
 - 💬 **The room settings say who decides when to heat**: with the *Temperature* or
   *Preset* command the thermostat does, by its own sensor; with relays and *On / off*
   the room sensor does. *Heat by the room sensor* is named where the sensors are picked.

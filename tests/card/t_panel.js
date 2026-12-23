@@ -1043,3 +1043,26 @@ test("the panel shows why a thermostat is not believed, as the card (device_trus
   const note = await inPanel(p, (sr) => [...sr.querySelectorAll(".pmain .details.devices small.trust")].map((el) => el.innerText.trim()));
   eq(note, ["Not believed: says it heats above its own target (an old report)"], "the line in the panel");
 });
+
+test("the gear of the top bar opens the page of the integration, for administrators only", async (p) => {
+  const url = "/config/integrations/integration/advanced_climate";
+  for (const narrow of [false, true]) {
+    await openPanel(p, { rooms: ROOMS, lang: "ro" }, { narrow });
+    ok(await shown(p, ".psettings"), "shown to an administrator");
+    eq(await inPanel(p, (sr) => sr.querySelector(".psettings").getAttribute("aria-label")), "Setări", "its name");
+  }
+  const got = await p.evaluate(() => {
+    const at = location.pathname + location.search + location.hash;
+    let event = null;
+    window.addEventListener("location-changed", (ev) => { event = ev.detail; }, { once: true });
+    const link = panel.shadowRoot.querySelector(".psettings");
+    link.click();
+    const res = { path: location.pathname, event, href: link.getAttribute("href") };
+    history.replaceState(null, "", at);
+    return res;
+  });
+  eq(got, { path: url, event: { replace: false }, href: url }, "opened inside Home Assistant");
+  await p.evaluate((rooms) => { panel.hass = { ...makeHass({ rooms }), user: { name: "Ioana", is_admin: false } }; }, ROOMS);
+  await p.waitForTimeout(250);
+  eq(await shown(p, ".psettings"), false, "hidden for the others");
+});

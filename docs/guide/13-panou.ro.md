@@ -18,7 +18,8 @@ Panoul are cinci taburi: **Camere**, **Program**, **Statistici**,
 păstrează în browser, iar tabul arătat este în adresă (`#week`, `#stats`,
 `#history`, `#devices`), așa că un link (într-un dashboard, pe o tabletă)
 deschide panoul direct pe el. Bara de sus arată numele casei (cu mai multe case,
-numele integrării).
+numele integrării). Pentru administratori, rotița din capătul din dreapta deschide
+pagina integrării, unde se setează casa și camerele.
 
 De la tastatură, săgețile trec de la o cameră la alta în listă (Home și End:
 prima și ultima) și de la un tab la altul; locul pe care este tastatura este

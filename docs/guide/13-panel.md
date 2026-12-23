@@ -17,7 +17,8 @@ The panel has five tabs: **Rooms**, **Schedule**, **Statistics**,
 **History** and **Devices**. The tab last used is kept in the
 browser, and the tab shown is in the address (`#week`, `#stats`, `#history`,
 `#devices`), so a link (on a dashboard, a tablet) opens the panel on it. The top bar shows the name of the house (with several houses, the
-name of the integration).
+name of the integration). For administrators, the gear at its right end opens the
+page of the integration, where the house and the rooms are set.
 
 On a keyboard, the arrow keys go from room to room in the list (Home and End:
 the first and the last) and from tab to tab; the place the keyboard is on is

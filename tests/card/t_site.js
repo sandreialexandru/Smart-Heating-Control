@@ -35,3 +35,8 @@ test("site demo: the panel", async (p) => {
   const rooms = await p.evaluate(() => demo.shadowRoot.textContent);
   ok(rooms.includes("Kids") && rooms.includes("Office"), "rooms");
 }, { viewport: { width: 1400, height: 900 } });
+
+test("site demo: no gear in the panel (there is no settings page to open)", async (p) => {
+  await open(p, "panel");
+  eq(await p.evaluate(() => demo.shadowRoot.querySelector(".psettings").hidden), true, "hidden");
+});

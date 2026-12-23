@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Seleziona almeno un dispositivo.",
       "sensor_required": "I relè hanno bisogno di un sensore di temperatura nella stanza.",
-      "entity_in_room": "{entity} è già comandato da {owner}. Un dispositivo può essere comandato da una sola stanza.",
-      "entity_is_source": "{entity} è la fonte di calore di {owner}. Non può essere anche un dispositivo di una stanza.",
+      "entity_in_room": "{entity} è già comandato da {owner}. Un dispositivo può essere comandato da una sola stanza. Se scalda più stanze, tieni una sola stanza e aggiungile i sensori di temperatura di tutte. Per usarlo qui, toglilo prima da lì.",
+      "entity_is_source": "{entity} è la fonte di calore di {owner}. Non può essere anche un dispositivo di una stanza. Se scalda anche radiatori senza valvola, aggiungi per loro una stanza scaldata da «Interruttore (relè)» senza relè scelto, oppure, per un termostato, imposta «Temperatura di riposo della fonte» nella casa.",
       "entity_is_gt_heater": "{entity} è il relè di un Generic Thermostat usato da {owner}. Non può essere comandato anche qui.",
       "room_sensor_is_outdoor": "{entity} è il sensore esterno di {owner}. Scegli un sensore nella stanza.",
       "boost_sensor_required": "Il riscaldamento in base ai sensori della stanza ha bisogno di un sensore di temperatura.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Serve un sensore di temperatura esterna o un'entità meteo (sopra).",
       "weather_required": "Le previsioni richiedono un'entità meteo (sopra).",
       "cutoff_required": "Le previsioni funzionano con lo spegnimento: attiva 'Spegni il riscaldamento quando fuori fa caldo'.",
-      "entity_in_room": "{entity} è già comandato da {owner}. Un dispositivo può essere comandato da una sola stanza.",
-      "entity_is_source": "{entity} è la fonte di calore di {owner}. Non può essere anche un dispositivo di una stanza.",
+      "entity_in_room": "{entity} è già comandato da {owner}. Un dispositivo può essere comandato da una sola stanza. Se scalda più stanze, tieni una sola stanza e aggiungile i sensori di temperatura di tutte. Per usarlo qui, toglilo prima da lì.",
+      "entity_is_source": "{entity} è la fonte di calore di {owner}. Non può essere anche un dispositivo di una stanza. Se scalda anche radiatori senza valvola, aggiungi per loro una stanza scaldata da «Interruttore (relè)» senza relè scelto, oppure, per un termostato, imposta «Temperatura di riposo della fonte» nella casa.",
       "entity_is_gt_heater": "{entity} è il relè di un Generic Thermostat usato da {owner}. Non può essere comandato anche qui.",
       "outdoor_is_room_sensor": "{entity} è un sensore di temperatura di {owner}. Il sensore esterno deve essere un altro sensore.",
       "room_sensor_is_outdoor": "{entity} è il sensore esterno di {owner}. Scegli un sensore nella stanza.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "I termostati di questa stanza. Più termostati nella stessa stanza ricevono tutti lo stesso comando.",
             "switches": "I relè che scaldano questa stanza. Vuoto, con Si scalda con la fonte di calore della casa attivo: radiatori semplici senza valvole, che scaldano ogni volta che la caldaia funziona; la stanza avvia la caldaia dal suo sensore di temperatura.",
-            "command_mode": "Temperatura: l'integrazione invia la temperatura di ogni livello (quasi tutte le valvole termostatiche); una valvola in automatico (con il suo programma) viene messa in riscaldamento. Preset: ogni livello usa un preset del termostato, con la temperatura del termostato. Acceso / spento: il termostato viene solo acceso e spento, la temperatura la tiene l'integrazione.",
+            "command_mode": "Temperatura: l'integrazione invia la temperatura di ogni livello (quasi tutte le valvole termostatiche); una valvola in automatico (con il suo programma) viene messa in riscaldamento. Preset: ogni livello usa un preset del termostato, con la temperatura del termostato. Acceso / spento: il termostato viene solo acceso e spento, la temperatura la tiene l'integrazione. Chi decide quando scaldare: con Temperatura e Preset il termostato, in base al proprio sensore; con Acceso / spento l'integrazione, in base al sensore della stanza. Per far decidere il sensore della stanza con Temperatura, attiva «Scaldare in base al sensore della stanza» qui sotto.",
             "trv_boost": "Finché la stanza chiede calore, le valvole termostatiche ricevono la Temperatura durante il riscaldamento (per impostazione predefinita la temperatura massima della casa) e restano aperte finché la stanza è calda; il resto del tempo ricevono l'obiettivo. La richiesta di calore viene allora dal sensore della stanza, con l'isteresi. Serve un sensore di temperatura nella stanza. Solo con il comando Temperatura.",
             "use_house_source": "Acceso: il calore della stanza viene dalla fonte di calore della casa (termosifoni sulla caldaia). Accende la caldaia quando chiede calore (a meno che non diventi una stanza secondaria nel passo successivo) e scalda solo mentre la caldaia è accesa. Spento: la stanza ha il suo calore (stufetta elettrica, pompa di calore, condizionatore). Non accende la caldaia e scalda mentre il suo dispositivo è acceso."
           }
@@ -654,7 +654,7 @@
             "room_users": "Usata da"
           },
           "data_description": {
-            "temperature_sensors": "Sensori nella stanza, usati al posto del sensore del termostato (più precisi se il termostato è vicino a una fonte di calore). Lascia vuoto per usare il sensore del termostato; obbligatori per i relè, che non hanno un sensore.",
+            "temperature_sensors": "Sensori nella stanza: danno la temperatura della stanza. I relè non hanno un sensore e ne hanno bisogno; per un termostato, lascia vuoto per usare il suo. Decidono quando scaldare con i relè e con il comando Acceso / spento. Con il comando Temperatura o Preset decide il termostato, in base al proprio sensore; per far decidere questi sensori, attiva «Scaldare in base al sensore della stanza» in Dispositivi (solo con il comando Temperatura).",
             "calibration_mode": "Serve un sensore di temperatura della stanza qui sopra. Offset: corregge il sensore della valvola. Temperatura da sensore remoto: scrive la temperatura della stanza nella valvola (se lo supporta). Altrimenti spento.",
             "occupancy_sensors": "Sensori di movimento / presenza della stanza: quando la stanza resta vuota per un po' passa a eco anche se qualcuno è a casa. Lascia vuoto per le stanze che devono seguire solo il programma.",
             "humidity_sensor": "Solo per l'avviso di rischio muffa: l'umidità della stanza, insieme alla temperatura esterna della casa, dà l'umidità sulla parete più fredda. Senza (o senza una temperatura esterna) non arriva nessun avviso di muffa.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Con più sensori: media, il più freddo o la mediana.",
-            "calibration_entities": "Le entità number della valvola termostatica (offset o temperatura da sensore remoto).",
+            "calibration_entities": "Le entità number della valvola termostatica (offset o temperatura da sensore remoto). Per esempio number.bedroom_trv_local_temperature_calibration per l'offset, number.bedroom_trv_external_temperature_input per la temperatura da sensore remoto. Con la temperatura da sensore remoto, anche la valvola stessa deve essere impostata per usarla.",
             "hysteresis": "Con un sensore della stanza decide l'antigelo: sotto questo valore le valvole termostatiche vengono forzate ad aprirsi, fino ad antigelo più questo valore. Con 'Approfittare della caldaia già accesa': mentre la caldaia è accesa per altre stanze, la stanza ne approfitta quando è sotto il suo obiettivo di meno di questo valore (non chiede ancora calore)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Programma non valido.",
         "helper_required": "Seleziona l'aiutante Calendarizzazione.",
         "sensor_required": "I relè hanno bisogno di un sensore di temperatura nella stanza.",
-        "entity_in_room": "{entity} è già comandato da {owner}. Un dispositivo può essere comandato da una sola stanza.",
-        "entity_is_source": "{entity} è la fonte di calore di {owner}. Non può essere anche un dispositivo di una stanza.",
+        "entity_in_room": "{entity} è già comandato da {owner}. Un dispositivo può essere comandato da una sola stanza. Se scalda più stanze, tieni una sola stanza e aggiungile i sensori di temperatura di tutte. Per usarlo qui, toglilo prima da lì.",
+        "entity_is_source": "{entity} è la fonte di calore di {owner}. Non può essere anche un dispositivo di una stanza. Se scalda anche radiatori senza valvola, aggiungi per loro una stanza scaldata da «Interruttore (relè)» senza relè scelto, oppure, per un termostato, imposta «Temperatura di riposo della fonte» nella casa.",
         "entity_is_gt_heater": "{entity} è il relè di un Generic Thermostat usato da {owner}. Non può essere comandato anche qui.",
         "room_sensor_is_outdoor": "{entity} è il sensore esterno di {owner}. Scegli un sensore nella stanza.",
         "humidity_sensor_is_outdoor": "{entity} è sul dispositivo del sensore esterno o dell'entità meteo di {owner}: misura all'aperto. Scegli un sensore di umidità nella stanza.",

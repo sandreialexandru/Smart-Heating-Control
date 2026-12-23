@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from datetime import datetime, timedelta
 
 from homeassistant.const import (
@@ -48,6 +49,9 @@ from .util import (
     climate_temp,
     valid,
 )
+
+# The same logger as the rest of the room, so the log lines keep their name.
+_LOGGER = logging.getLogger(__name__.rsplit(".", 1)[0] + ".room")
 
 
 class RoomHeating:
@@ -327,6 +331,13 @@ class RoomHeating:
             "params": dict(decision.params),
         }
         self.decisions.append(entry)
+        _LOGGER.debug(
+            "Room %s: decides %s (rule: %s, target: %s)",
+            self.name,
+            decision.description,
+            decision.rule,
+            entry["target"],
+        )
         self.hass.bus.async_fire(
             EVENT_DECISION_CHANGED,
             {
@@ -421,6 +432,14 @@ class RoomHeating:
             demand = demand or self._boost_demand
         if demand != self.heat_demand:
             self.demand_since = dt_util.utcnow()
+            _LOGGER.debug(
+                "Room %s: %s heat (room at %s °C, target %s °C%s)",
+                self.name,
+                "asks for" if demand else "no longer asks for",
+                self.current_temp,
+                self.target_temperature,
+                "".join(f", {e}: {v.kind}" for e, v in self.device_verdicts.items()),
+            )
         self.heat_demand = demand
         self._update_heating()
 

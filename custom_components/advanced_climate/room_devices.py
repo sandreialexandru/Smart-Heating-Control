@@ -24,7 +24,7 @@ from homeassistant.const import (
     STATE_OFF,
     STATE_ON,
 )
-from homeassistant.core import Context, State
+from homeassistant.core import Context, Event, EventStateChangedData, State
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.util import dt as dt_util
 
@@ -59,6 +59,7 @@ from .engine import (
 from .room_calibration import RoomCalibration
 from .room_common import (
     SENT_RECENT,
+    reported_values,
 )
 from .room_relay import RoomRelay
 from .util import (
@@ -149,6 +150,14 @@ class RoomDevices(RoomRelay, RoomCalibration):
         if isinstance(entity_id, str) and not self._command_allowed(entity_id):
             return False
         key = f"{entity_id}:{domain}.{service}"
+        _LOGGER.debug(
+            "Room %s: sends %s.%s %s (rule: %s)",
+            self.name,
+            domain,
+            service,
+            data,
+            _APPLYING.get() or (self.decision.rule if self.decision is not None else None),
+        )
         try:
             await call_service(self.hass, domain, service, data, context=self.house.new_context())
         except (HomeAssistantError, ValueError) as err:
@@ -965,6 +974,30 @@ class RoomDevices(RoomRelay, RoomCalibration):
         else:
             self.preset_stale[entity_id] = stale
         return ok
+
+    def _log_report(self, event: Event[EventStateChangedData]) -> None:
+        """The answer of a thermostat or relay of the room, in the debug log.
+
+        Only when what it was set to or its heating changed: its temperature alone
+        changes too often.
+        """
+        entity_id = event.data["entity_id"]
+        if (
+            entity_id not in self.climates and entity_id not in self.switches
+        ) or not _LOGGER.isEnabledFor(logging.DEBUG):
+            return
+        before, after = (reported_values(event.data[key]) for key in ("old_state", "new_state"))
+        if before != after:
+            _LOGGER.debug(
+                "Room %s: %s reports %s, before %s (%s)",
+                self.name,
+                entity_id,
+                after,
+                before,
+                "after a command of SHC"
+                if self.house.is_own_context(event.context)
+                else "by itself, by hand or late",
+            )
 
     def _note_report(self, entity_id: str, old: State | None, new: State | None) -> None:
         """A device reported a change of what was sent to it: no longer pending."""

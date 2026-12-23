@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Wybierz co najmniej jedno urządzenie.",
       "sensor_required": "Przekaźniki wymagają czujnika temperatury pokoju.",
-      "entity_in_room": "Encja {entity} jest już sterowana przez {owner}. Jedno urządzenie może należeć tylko do jednego pokoju.",
-      "entity_is_source": "Encja {entity} jest źródłem ciepła dla {owner}. Nie może być jednocześnie urządzeniem pokoju.",
+      "entity_in_room": "Encja {entity} jest już sterowana przez {owner}. Jedno urządzenie może należeć tylko do jednego pokoju. Jeśli ogrzewa kilka pokoi, zostaw jeden pokój i dodaj do niego czujniki temperatury ze wszystkich. Aby użyć jej tutaj, najpierw usuń ją stamtąd.",
+      "entity_is_source": "Encja {entity} jest źródłem ciepła dla {owner}. Nie może być jednocześnie urządzeniem pokoju. Jeśli ogrzewa też grzejniki bez głowic, dodaj dla nich pokój ogrzewany przez „Przełącznik (przekaźnik)” bez wybranego przekaźnika albo, w przypadku termostatu, ustaw w domu „Temperatura spoczynkowa źródła ciepła”.",
       "entity_is_gt_heater": "Encja {entity} jest przekaźnikiem Generic Thermostat używanego przez {owner}. Nie może być sterowana również tutaj.",
       "room_sensor_is_outdoor": "Encja {entity} jest czujnikiem zewnętrznym dla {owner}. Wybierz czujnik w pokoju.",
       "boost_sensor_required": "Grzanie według czujników pokojowych wymaga czujnika temperatury.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Wymaga czujnika temperatury zewnętrznej lub encji pogody (powyżej).",
       "weather_required": "Prognoza wymaga encji pogody (powyżej).",
       "cutoff_required": "Prognoza działa z odcięciem pogodowym: włącz „Wyłącz grzanie, gdy jest ciepło na zewnątrz”.",
-      "entity_in_room": "Encja {entity} jest już sterowana przez {owner}. Jedno urządzenie może należeć tylko do jednego pokoju.",
-      "entity_is_source": "Encja {entity} jest źródłem ciepła dla {owner}. Nie może być jednocześnie urządzeniem pokoju.",
+      "entity_in_room": "Encja {entity} jest już sterowana przez {owner}. Jedno urządzenie może należeć tylko do jednego pokoju. Jeśli ogrzewa kilka pokoi, zostaw jeden pokój i dodaj do niego czujniki temperatury ze wszystkich. Aby użyć jej tutaj, najpierw usuń ją stamtąd.",
+      "entity_is_source": "Encja {entity} jest źródłem ciepła dla {owner}. Nie może być jednocześnie urządzeniem pokoju. Jeśli ogrzewa też grzejniki bez głowic, dodaj dla nich pokój ogrzewany przez „Przełącznik (przekaźnik)” bez wybranego przekaźnika albo, w przypadku termostatu, ustaw w domu „Temperatura spoczynkowa źródła ciepła”.",
       "entity_is_gt_heater": "Encja {entity} jest przekaźnikiem Generic Thermostat używanego przez {owner}. Nie może być sterowana również tutaj.",
       "outdoor_is_room_sensor": "Encja {entity} jest czujnikiem temperatury dla {owner}. Czujnik zewnętrzny musi być innym czujnikiem.",
       "room_sensor_is_outdoor": "Encja {entity} jest czujnikiem zewnętrznym dla {owner}. Wybierz czujnik w pokoju.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "Termostaty tego pokoju. Kilka termostatów w jednym pokoju otrzymuje to samo polecenie.",
             "switches": "Przekaźniki ogrzewające ten pokój. Puste przy włączonej opcji „Grzeje ze źródła ciepła domu”: zwykłe grzejniki bez zaworów grzejące zawsze podczas pracy kotła; pokój uruchamia kocioł na podstawie swojego czujnika temperatury.",
-            "command_mode": "Temperatura: integracja wysyła temperaturę każdego poziomu (większość głowic TRV); głowica w trybie auto (własny harmonogram) jest przełączana na heat. Preset: każdy poziom używa presetu termostatu z jego temperaturą. Włącz / wyłącz: termostat jest tylko włączany i wyłączany, temperaturę reguluje integracja.",
+            "command_mode": "Temperatura: integracja wysyła temperaturę każdego poziomu (większość głowic TRV); głowica w trybie auto (własny harmonogram) jest przełączana na heat. Preset: każdy poziom używa presetu termostatu z jego temperaturą. Włącz / wyłącz: termostat jest tylko włączany i wyłączany, temperaturę reguluje integracja. Kto decyduje, kiedy grzać: przy Temperaturze i Presecie termostat, według własnego czujnika; przy Włącz / wyłącz integracja, według czujnika pokoju. Aby przy Temperaturze decydował czujnik pokoju, włącz poniżej „Grzanie według czujnika pokoju”.",
             "trv_boost": "Gdy pokój zgłasza zapotrzebowanie na ciepło, głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu pozostają otwarte aż do nagrzania pokoju; poza tym otrzymują cel. Zapotrzebowanie na ciepło wynika wtedy z czujnika pokoju i histerezy. Wymaga czujnika temperatury w pokoju. Działa tylko ze sterowaniem Temperaturą.",
             "use_house_source": "Włączone: ciepło pochodzi ze źródła ciepła domu (grzejniki na kotle) — pokój uruchamia kocioł przy zapotrzebowaniu (chyba że w kolejnym kroku ustawisz go jako pokój dodatkowy) i grzeje tylko podczas pracy kotła. Wyłączone: pokój ma własne źródło ciepła (grzejnik elektryczny, pompa ciepła, klimatyzator) — nie uruchamia kotła i grzeje, gdy działa jego własne urządzenie."
           }
@@ -654,7 +654,7 @@
             "room_users": "Użytkownicy pokoju"
           },
           "data_description": {
-            "temperature_sensors": "Czujniki w pokoju używane zamiast czujnika termostatu (dokładniejsze, gdy termostat jest blisko źródła ciepła). Pozostaw puste, aby użyć czujnika termostatu; wymagane dla przekaźników, które nie mają własnego czujnika.",
+            "temperature_sensors": "Czujniki w pokoju: podają temperaturę pokoju. Przekaźniki nie mają czujnika, więc go wymagają; przy termostacie pozostaw puste, aby użyć jego własnego. Decydują, kiedy grzać, przy przekaźnikach i przy sterowaniu Włącz / wyłącz. Przy sterowaniu Temperatura lub Preset decyduje termostat według własnego czujnika; aby decydowały te czujniki, włącz „Grzanie według czujnika pokoju” w kroku Urządzenia (tylko ze sterowaniem Temperatura).",
             "calibration_mode": "Wymaga czujnika temperatury pokoju powyżej. Offset: koryguje czujnik głowicy TRV. Zewnętrzna temperatura: zapisuje temperaturę pokoju w głowicy TRV (jeśli to obsługuje). W przeciwnym razie Wyłączona.",
             "occupancy_sensors": "Czujniki ruchu / obecności w pokoju: gdy pokój pozostaje pusty przez pewien czas, przechodzi na eco nawet przy obecności domowników. Pozostaw puste dla pokojów działających wyłącznie według harmonogramu.",
             "humidity_sensor": "Wyłącznie do alertu ryzyka pleśni: wilgotność pokoju razem z temperaturą zewnętrzną domu pozwala oszacować wilgotność przy najchłodniejszej ścianie. Bez niego (lub bez temperatury zewnętrznej) alert pleśni nie działa.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Przy kilku czujnikach: średnia, najniższy odczyt lub mediana.",
-            "calibration_entities": "Encje liczbowe głowic TRV (offset lub temperatura zewnętrzna).",
+            "calibration_entities": "Encje liczbowe głowic TRV (offset lub temperatura zewnętrzna). Na przykład number.bedroom_trv_local_temperature_calibration dla offsetu, number.bedroom_trv_external_temperature_input dla temperatury zewnętrznej. Przy temperaturze zewnętrznej także sama głowica musi być ustawiona tak, aby jej używała.",
             "hysteresis": "Z czujnikiem pokoju decyduje o ochronie przed zamarzaniem: poniżej progu głowice TRV są otwierane aż do progu plus ta wartość. Z opcją „Dogrzewaj podczas pracy kotła”: gdy kocioł pracuje dla innych pokojów, pokój jest dogrzewany, gdy znajduje się poniżej celu o mniej niż ta wartość (jeszcze nie zgłasza zapotrzebowania)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Nieprawidłowy harmonogram.",
         "helper_required": "Wybierz pomocnik Harmonogram.",
         "sensor_required": "Przekaźniki wymagają czujnika temperatury pokoju.",
-        "entity_in_room": "Encja {entity} jest już sterowana przez {owner}. Jedno urządzenie może należeć tylko do jednego pokoju.",
-        "entity_is_source": "Encja {entity} jest źródłem ciepła dla {owner}. Nie może być jednocześnie urządzeniem pokoju.",
+        "entity_in_room": "Encja {entity} jest już sterowana przez {owner}. Jedno urządzenie może należeć tylko do jednego pokoju. Jeśli ogrzewa kilka pokoi, zostaw jeden pokój i dodaj do niego czujniki temperatury ze wszystkich. Aby użyć jej tutaj, najpierw usuń ją stamtąd.",
+        "entity_is_source": "Encja {entity} jest źródłem ciepła dla {owner}. Nie może być jednocześnie urządzeniem pokoju. Jeśli ogrzewa też grzejniki bez głowic, dodaj dla nich pokój ogrzewany przez „Przełącznik (przekaźnik)” bez wybranego przekaźnika albo, w przypadku termostatu, ustaw w domu „Temperatura spoczynkowa źródła ciepła”.",
         "entity_is_gt_heater": "Encja {entity} jest przekaźnikiem Generic Thermostat używanego przez {owner}. Nie może być sterowana również tutaj.",
         "room_sensor_is_outdoor": "Encja {entity} jest czujnikiem zewnętrznym dla {owner}. Wybierz czujnik w pokoju.",
         "humidity_sensor_is_outdoor": "Encja {entity} należy do urządzenia czujnika zewnętrznego lub encji pogody dla {owner}: mierzy warunki na zewnątrz. Wybierz czujnik wilgotności w pokoju.",

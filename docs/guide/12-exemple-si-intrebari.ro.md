@@ -204,6 +204,12 @@ scăderea temperaturii.
 Aproape totul se păstrează; nu se păstrează doar limitele TRV învățate de pe
 dispozitiv ([capitolul 9](09-ferestre-manual-siguranta.ro.md#repornirea-home-assistant)).
 
+**Cardul lipsește pe telefon („Custom element doesn't exist”), dar pe calculator merge.**
+Aplicația păstrează o copie veche a paginii. În aplicația Home Assistant:
+*Settings → Companion app → Troubleshooting → Reset frontend cache*, apoi
+aplicația se închide complet și se deschide din nou. În browser: pagina se
+reîncarcă cu Ctrl + F5.
+
 **Merge cu mai multe case?**
 Da, fiecare casă e o intrare separată a integrării. Serviciile casei cer atunci
 `config_entry_id`.
@@ -220,3 +226,7 @@ Nu. Integrarea e pentru încălzire.
 4. **Butonul *Reevaluează*** (casa), ca decizia să fie recalculată imediat.
 5. **Diagnosticul** (pagina integrării, ⋮), atașat la raportarea unei probleme
    pe GitHub: are configurația și ultimele 100 de decizii.
+6. **Jurnalul de depanare**, când un dispozitiv nu face ce trebuie (pagina
+   integrării, ⋮ → *Enable debug logging*): se așteaptă până
+   apare problema, apoi se oprește, iar Home Assistant descarcă jurnalul. Vezi
+   [capitolul 11](11-entitati-si-servicii.ro.md#jurnalul-de-depanare).

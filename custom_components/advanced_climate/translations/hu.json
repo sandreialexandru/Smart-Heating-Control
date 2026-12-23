@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Válassz ki legalább egy eszközt.",
       "sensor_required": "A reléknek szükségük van a szoba hőmérséklet-érzékelőjére.",
-      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet.",
-      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is.",
+      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet. Ha több szobát fűt, tarts meg egyetlen szobát, és add hozzá mindegyik hőmérséklet-érzékelőjét. Ha itt szeretnéd használni, előbb távolítsd el onnan.",
+      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is. Ha szelep nélküli radiátorokat is fűt, vegyél fel nekik egy szobát „Kapcsoló (relé)” fűtéssel, kiválasztott relé nélkül, vagy termosztátnál állítsd be a háznál ezt: „A hőforrás készenléti hőmérséklete”.",
       "entity_is_gt_heater": "A(z) {entity} egy Generic Thermostat relé, amelyet a(z) {owner} használ. Itt nem vezérelhető.",
       "room_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelője. Válassz egy szobán belüli érzékelőt.",
       "boost_sensor_required": "A szobaérzékelők alapján történő fűtéshez hőmérséklet-érzékelő kell.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Kültéri hőmérséklet-érzékelő vagy időjárás entitás szükséges (fent).",
       "weather_required": "Az előrejelzéshez időjárás entitás szükséges (fent).",
       "cutoff_required": "Az előrejelzés a lekapcsolással működik: kapcsold be a „A fűtés kikapcsolása, ha kint meleg van” opciót.",
-      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet.",
-      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is.",
+      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet. Ha több szobát fűt, tarts meg egyetlen szobát, és add hozzá mindegyik hőmérséklet-érzékelőjét. Ha itt szeretnéd használni, előbb távolítsd el onnan.",
+      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is. Ha szelep nélküli radiátorokat is fűt, vegyél fel nekik egy szobát „Kapcsoló (relé)” fűtéssel, kiválasztott relé nélkül, vagy termosztátnál állítsd be a háznál ezt: „A hőforrás készenléti hőmérséklete”.",
       "entity_is_gt_heater": "A(z) {entity} egy Generic Thermostat relé, amelyet a(z) {owner} használ. Itt nem vezérelhető.",
       "outdoor_is_room_sensor": "A(z) {entity} a(z) {owner} hőmérséklet-érzékelője. A kültéri érzékelőnek másik érzékelőnek kell lennie.",
       "room_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelője. Válassz egy szobán belüli érzékelőt.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "A szoba termosztátjai. Ha egy szobában több termosztát van, mind ugyanazt a parancsot kapja.",
             "switches": "A szobát fűtő relék. Üresen, bekapcsolt „A ház hőforrásából fűt” mellett: szelep nélküli egyszerű radiátorok, amelyek akkor fűtenek, amikor a kazán megy; a szoba a hőmérséklet-érzékelője alapján indítja a kazánt.",
-            "command_mode": "Hőmérséklet: az integráció elküldi az egyes szintek hőmérsékletét (a legtöbb termosztátfej); az automata (saját ütemezésű) termosztátfejet fűtés módba teszi. Előbeállítás: minden szint a termosztát egy előbeállítását használja, a termosztát hőmérsékletével. Be / ki: a termosztátot csak be- és kikapcsolja, a hőmérsékletet az integráció tartja.",
+            "command_mode": "Hőmérséklet: az integráció elküldi az egyes szintek hőmérsékletét (a legtöbb termosztátfej); az automata (saját ütemezésű) termosztátfejet fűtés módba teszi. Előbeállítás: minden szint a termosztát egy előbeállítását használja, a termosztát hőmérsékletével. Be / ki: a termosztátot csak be- és kikapcsolja, a hőmérsékletet az integráció tartja. Ki dönti el, mikor kell fűteni: Hőmérsékletnél és Előbeállításnál a termosztát, a saját érzékelője alapján; Be / ki esetén az integráció, a szobaérzékelő alapján. Ha Hőmérsékletnél a szobaérzékelő döntsön, kapcsold be lent ezt: „Fűtés a szobaérzékelő alapján”.",
             "trv_boost": "Amíg a szoba hőt kér, a termosztátfejek a Fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így nyitva maradnak, amíg a szoba fel nem melegszik; máskor a célértéket kapják. A hőigény ilyenkor a szobaérzékelőből jön, a hiszterézissel. Hőmérséklet-érzékelő kell a szobában. Csak a Hőmérséklet paranccsal.",
             "use_house_source": "Be: a szoba hője a ház hőforrásából jön (kazánra kötött radiátorok): amikor hőt kér, elindítja a kazánt (hacsak a következő lépésben nem másodlagos szoba), és csak akkor fűt, amikor a kazán megy. Ki: a szobának saját hője van (elektromos fűtő, hőszivattyú, légkondicionáló): nem indítja a kazánt, és akkor fűt, amikor a saját eszköze megy."
           }
@@ -654,7 +654,7 @@
             "room_users": "Használja"
           },
           "data_description": {
-            "temperature_sensors": "A szobában lévő érzékelők, a termosztát érzékelője helyett (pontosabb, ha a termosztát hőforrás mellett van). Hagyd üresen, ha a termosztát érzékelőjét szeretnéd használni; relék esetén kötelező, mert azoknak nincs érzékelőjük.",
+            "temperature_sensors": "A szobában lévő érzékelők: ezek adják a szoba hőmérsékletét. A reléknek nincs érzékelőjük, ezért náluk kötelező; termosztátnál hagyd üresen, ha a sajátját szeretnéd használni. Reléknél és a Be / ki parancsnál ezek döntik el, mikor kell fűteni. A Hőmérséklet vagy az Előbeállítás parancsnál a termosztát dönt a saját érzékelője alapján; ha ezek az érzékelők döntsenek, kapcsold be ezt: „Fűtés a szobaérzékelő alapján” (Eszközök, csak a Hőmérséklet paranccsal).",
             "calibration_mode": "A fenti szobai hőmérséklet-érzékelő kell hozzá. Eltolás: a termosztátfej érzékelőjét korrigálja. Külső hőmérséklet: a szoba hőmérsékletét beírja a termosztátfejbe (ha támogatja). Egyébként ki.",
             "occupancy_sensors": "A szoba mozgás- / jelenlétérzékelői: ha a szoba egy ideig üres, eco szintre áll akkor is, ha valaki otthon van. Hagyd üresen azoknál a szobáknál, amelyek csak az ütemezést kövessék.",
             "humidity_sensor": "Csak a penészkockázat riasztáshoz: a szoba páratartalma a ház kültéri hőmérsékletével megadja a páratartalmat a leghidegebb falnál. Enélkül (vagy kültéri hőmérséklet nélkül) nem megy penészriasztás.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Több érzékelő esetén: átlag, a leghidegebb vagy a medián.",
-            "calibration_entities": "A termosztátfejek szám entitásai (eltolás vagy külső hőmérséklet).",
+            "calibration_entities": "A termosztátfejek szám entitásai (eltolás vagy külső hőmérséklet). Például number.bedroom_trv_local_temperature_calibration az eltoláshoz, number.bedroom_trv_external_temperature_input a külső hőmérséklethez. Külső hőmérsékletnél magát a termosztátfejet is be kell állítani, hogy azt használja.",
             "hysteresis": "Szobaérzékelővel ez dönt a fagyvédelemről: ez alatt a termosztátfejek nyitásra kényszerülnek, a fagyvédelem plusz ez az érték eléréséig. Az „Utántöltés, amíg a kazán megy” opcióval: amíg a kazán más szobákért megy, a szoba utántöltést kap, ha a célértéke alatt ennél kisebb mértékben van (még nem kér hőt)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Érvénytelen ütemezés.",
         "helper_required": "Válaszd ki az ütemezés segédet.",
         "sensor_required": "A reléknek szükségük van a szoba hőmérséklet-érzékelőjére.",
-        "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet.",
-        "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is.",
+        "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet. Ha több szobát fűt, tarts meg egyetlen szobát, és add hozzá mindegyik hőmérséklet-érzékelőjét. Ha itt szeretnéd használni, előbb távolítsd el onnan.",
+        "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is. Ha szelep nélküli radiátorokat is fűt, vegyél fel nekik egy szobát „Kapcsoló (relé)” fűtéssel, kiválasztott relé nélkül, vagy termosztátnál állítsd be a háznál ezt: „A hőforrás készenléti hőmérséklete”.",
         "entity_is_gt_heater": "A(z) {entity} egy Generic Thermostat relé, amelyet a(z) {owner} használ. Itt nem vezérelhető.",
         "room_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelője. Válassz egy szobán belüli érzékelőt.",
         "humidity_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelőjének vagy időjárás entitásának eszközén van: kint mér. Válassz páratartalom-érzékelőt a szobában.",

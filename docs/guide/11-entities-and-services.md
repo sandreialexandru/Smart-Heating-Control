@@ -312,3 +312,19 @@ inertia candidates with their errors) and the last 100 decisions of every room. 
 when you report a problem. Personal data is left out (shown as `**REDACTED**`):
 the alert recipients, the people and where they are, the nearby zones, the
 distance and travel-time sensors and the text of the calendar event.
+
+## Debug log
+
+The diagnostics show what SHC decided; the debug log also shows what it sent and
+what the devices answered. On the integration page: **⋮ → Enable debug logging**,
+wait until the problem happens, then **⋮ → Disable debug logging**: Home Assistant
+downloads the log. The lines of SHC start with
+`custom_components.advanced_climate` and tell:
+
+- what each room decides and when it asks for heat, with the temperatures;
+- every command sent to a thermostat, TRV, relay, calibration entity, circuit or
+  heat source, before it is sent (one that fails is told apart);
+- what the device reports afterwards (mode, preset, target, whether it heats),
+  and whether the change was taken as a manual one.
+
+The log is of the whole Home Assistant: look through it before you post it.

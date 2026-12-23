@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Välj minst en enhet.",
       "sensor_required": "Reläer behöver en temperaturgivare i rummet.",
-      "entity_in_room": "{entity} styrs redan av {owner}. Varje enhet kan bara styras av ett rum.",
-      "entity_is_source": "{entity} är värmekällan för {owner}. Det kan inte också vara en enhet i ett rum.",
+      "entity_in_room": "{entity} styrs redan av {owner}. Varje enhet kan bara styras av ett rum. Om den värmer flera rum, behåll ett enda rum och lägg till temperaturgivarna från alla rummen där. För att använda den här, ta först bort den där.",
+      "entity_is_source": "{entity} är värmekällan för {owner}. Det kan inte också vara en enhet i ett rum. Om den även värmer radiatorer utan ventil, lägg till ett rum för dem som värms med ”Strömbrytare (relä)” utan valt relä, eller, för en termostat, ställ in ”Värmekällans temperatur i viloläge” för huset.",
       "entity_is_gt_heater": "{entity} är reläet till en Generic Thermostat som används av {owner}. Det går inte heller att kontrollera här.",
       "room_sensor_is_outdoor": "{entity} är utetemperaturgivare för {owner}. Välj en givare i rummet.",
       "boost_sensor_required": "Forcerad värmestyrning via rumsgivare behöver en temperaturgivare.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Behöver en utomhustemperatursensor eller en väderenhet (ovan).",
       "weather_required": "Prognosen behöver en väderenhet (ovan).",
       "cutoff_required": "Aktivera ”Stäng av värmen när det är varmt ute” för att använda väderprognosen.",
-      "entity_in_room": "{entity} styrs redan av {owner}. Varje enhet kan bara styras av ett rum.",
-      "entity_is_source": "{entity} är värmekällan för {owner}. Det kan inte också vara en enhet i ett rum.",
+      "entity_in_room": "{entity} styrs redan av {owner}. Varje enhet kan bara styras av ett rum. Om den värmer flera rum, behåll ett enda rum och lägg till temperaturgivarna från alla rummen där. För att använda den här, ta först bort den där.",
+      "entity_is_source": "{entity} är värmekällan för {owner}. Det kan inte också vara en enhet i ett rum. Om den även värmer radiatorer utan ventil, lägg till ett rum för dem som värms med ”Strömbrytare (relä)” utan valt relä, eller, för en termostat, ställ in ”Värmekällans temperatur i viloläge” för huset.",
       "entity_is_gt_heater": "{entity} är reläet till en Generic Thermostat som används av {owner}. Det går inte heller att kontrollera här.",
       "outdoor_is_room_sensor": "{entity} är temperaturgivare för {owner}. Välj en annan givare för utetemperaturen.",
       "room_sensor_is_outdoor": "{entity} är utetemperaturgivare för {owner}. Välj en givare i rummet.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "Termostaterna i rummet. Om du väljer flera får alla samma kommando.",
             "switches": "Reläerna som värmer detta rum. Tomt, med Använder husets värmekälla på: vanliga radiatorer utan ventiler, som värmer när pannan går; rummet startar pannan via sin temperaturgivare.",
-            "command_mode": "Temperatur: integrationen skickar temperaturnivåns börvärde, vilket passar de flesta radiatortermostater. En radiatortermostat i auto (eget schema) växlas till värmeläge. Förinställning: varje temperaturnivå använder en förinställning och dess temperatur i termostaten. På/av: integrationen reglerar temperaturen genom att slå på och av termostaten.",
+            "command_mode": "Temperatur: integrationen skickar temperaturnivåns börvärde, vilket passar de flesta radiatortermostater. En radiatortermostat i auto (eget schema) växlas till värmeläge. Förinställning: varje temperaturnivå använder en förinställning och dess temperatur i termostaten. På/av: integrationen reglerar temperaturen genom att slå på och av termostaten. Vem som avgör när det värms: med Temperatur och Förinställning termostaten, med sin egen givare; med På/av integrationen, med rumsgivaren. Slå på ”Forcerad värmestyrning via rumsgivare” nedan om rumsgivaren ska avgöra med Temperatur.",
             "trv_boost": "När rummet har värmebehov får radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur), så att de förblir öppna tills rummet är varmt. Annars får de börvärdet. Värmebehovet avgörs av rumsgivaren med hänsyn till hysteresen. Funktionen kräver en rumsgivare och kommandot Temperatur.",
             "use_house_source": "På: rummet värms av husets värmekälla, till exempel via radiatorer kopplade till pannan. Vid värmebehov startar rummet pannan, om du inte gör rummet sekundärt i nästa steg. Rummet värms bara medan pannan är igång. Av: rummet använder sin egen värmekälla, till exempel elelement, värmepump eller luftkonditionering, och startar inte pannan."
           }
@@ -654,7 +654,7 @@
             "room_users": "Används av"
           },
           "data_description": {
-            "temperature_sensors": "Rumsgivare ersätter termostatens givare, vilket ger bättre mätning om termostaten sitter nära en värmekälla. Lämna tomt för att använda termostatens givare. Reläer kräver en separat givare.",
+            "temperature_sensors": "Rumsgivare ger rummets temperatur. Reläer saknar givare och kräver en; för en termostat, lämna tomt för att använda dess egen givare. De avgör när det värms med reläer och med kommandot På/av. Med kommandot Temperatur eller Förinställning avgör termostaten, med sin egen givare. Slå på ”Forcerad värmestyrning via rumsgivare” under Enheter om rumsgivarna ska avgöra (endast med kommandot Temperatur).",
             "calibration_mode": "Kräver en rumstemperaturgivare ovan. Med Korrigeringsvärde justeras radiatortermostatens givare. Med Extern temperatur skickas rumstemperaturen till radiatortermostaten om den stöder det. Välj annars Av.",
             "occupancy_sensors": "Rörelse- eller närvarosensorer i rummet. Om rummet står tomt en tid används eco även när någon är hemma. Lämna tomt om rummet bara ska följa schemat.",
             "humidity_sensor": "Används för att bedöma mögelrisk. Luftfuktigheten i rummet och utetemperaturen används för att beräkna luftfuktigheten vid den kallaste väggen. Båda mätvärdena krävs för att en varning ska kunna skickas.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Välj medelvärdet, det lägsta värdet eller medianen när det finns flera givare.",
-            "calibration_entities": "Radiatortermostatens numeriska entiteter för korrigeringsvärde eller extern temperatur.",
+            "calibration_entities": "Radiatortermostatens numeriska entiteter för korrigeringsvärde eller extern temperatur. Till exempel number.bedroom_trv_local_temperature_calibration för korrigeringsvärde och number.bedroom_trv_external_temperature_input för extern temperatur. Med extern temperatur måste även radiatortermostaten vara inställd på att använda den.",
             "hysteresis": "Med en rumsgivare styr värdet frostskyddets hysteres. Under frostskyddstemperaturen får radiatortermostaterna ett högre börvärde för att öppna, tills temperaturen når frostskydd plus det här värdet. Med ”Stödvärme vid panndrift” får rummet extra värme medan pannan går för andra rum när det ligger mindre än det här värdet under sitt börvärde och ännu inte har eget värmebehov."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Ogiltigt schema.",
         "helper_required": "Välj en hjälpare av typen Schema.",
         "sensor_required": "Reläer behöver en temperaturgivare i rummet.",
-        "entity_in_room": "{entity} styrs redan av {owner}. Varje enhet kan bara styras av ett rum.",
-        "entity_is_source": "{entity} är värmekällan för {owner}. Det kan inte också vara en enhet i ett rum.",
+        "entity_in_room": "{entity} styrs redan av {owner}. Varje enhet kan bara styras av ett rum. Om den värmer flera rum, behåll ett enda rum och lägg till temperaturgivarna från alla rummen där. För att använda den här, ta först bort den där.",
+        "entity_is_source": "{entity} är värmekällan för {owner}. Det kan inte också vara en enhet i ett rum. Om den även värmer radiatorer utan ventil, lägg till ett rum för dem som värms med ”Strömbrytare (relä)” utan valt relä, eller, för en termostat, ställ in ”Värmekällans temperatur i viloläge” för huset.",
         "entity_is_gt_heater": "{entity} är reläet till en Generic Thermostat som används av {owner}. Det går inte heller att kontrollera här.",
         "room_sensor_is_outdoor": "{entity} är utetemperaturgivare för {owner}. Välj en givare i rummet.",
         "humidity_sensor_is_outdoor": "{entity} finns på enheten för utomhussensorn eller väderenheten för {owner}: den mäter utomhus. Välj en fuktgivare i rummet.",

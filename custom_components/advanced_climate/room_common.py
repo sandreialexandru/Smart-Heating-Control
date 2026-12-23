@@ -17,6 +17,16 @@ SENT_STABLE = timedelta(seconds=SENT_STABLE_SECONDS)
 DEVICE_LIMIT_KEEP = timedelta(hours=DEVICE_LIMIT_HOURS)
 
 
+def reported_values(state: State | None) -> dict[str, Any] | None:
+    """What a device shows, for the debug log: what it is set to and whether it heats."""
+    if state is None:
+        return None
+    values = device_values(state)
+    if state.domain == "climate":
+        values["hvac_action"] = state.attributes.get("hvac_action")
+    return values
+
+
 def device_values(state: State) -> dict[str, Any]:
     """What a person set on a device: mode (or on / off), preset and temperature."""
     values: dict[str, Any] = {"state": state.state}

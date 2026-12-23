@@ -314,3 +314,19 @@ raportarea unei probleme. Datele personale sunt lăsate deoparte (apar ca
 `**REDACTED**`): destinatarii alertelor, persoanele și unde sunt, zonele
 apropiate, senzorii de distanță și de timp de drum și textul evenimentului din
 calendar.
+
+## Jurnalul de depanare
+
+Diagnosticul arată ce a decis SHC; jurnalul de depanare arată și ce a trimis și ce
+au răspuns dispozitivele. Pe pagina integrării: **⋮ → Enable debug logging**, se
+așteaptă până apare problema, apoi **⋮ → Disable debug logging**: Home Assistant
+descarcă jurnalul. Liniile SHC încep cu `custom_components.advanced_climate` și spun:
+
+- ce decide fiecare cameră și când cere căldură, cu temperaturile;
+- fiecare comandă către un termostat, TRV, releu, entitate de calibrare, circuit
+  sau sursă de căldură, înainte să fie trimisă (una care eșuează e scrisă separat);
+- ce raportează apoi dispozitivul (mod, preset, țintă, dacă încălzește) și dacă
+  schimbarea a fost luată drept una manuală.
+
+Jurnalul e al întregului Home Assistant: e bine să fie verificat înainte să fie
+publicat.

@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Select at least one device.",
       "sensor_required": "Relays need a temperature sensor of the room.",
-      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only.",
-      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room.",
+      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only. If it heats several rooms, keep a single room and add the temperature sensors of all of them to it. To use it here, remove it there first.",
+      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room. If it also heats radiators without valves, add a room for them, heated by 'Switch (relay)' with no relay chosen, or, for a thermostat, set the 'Heat source idle temperature' of the house.",
       "entity_is_gt_heater": "{entity} is the relay of a Generic Thermostat used by {owner}. It cannot also be controlled here.",
       "room_sensor_is_outdoor": "{entity} is the outdoor sensor of {owner}. Choose a sensor in the room.",
       "boost_sensor_required": "Heating by the room sensors needs a temperature sensor.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Needs an outdoor temperature sensor or a weather entity (above).",
       "weather_required": "The forecast needs a weather entity (above).",
       "cutoff_required": "The forecast works with the cutoff: turn on Turn heating off when it is warm outside.",
-      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only.",
-      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room.",
+      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only. If it heats several rooms, keep a single room and add the temperature sensors of all of them to it. To use it here, remove it there first.",
+      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room. If it also heats radiators without valves, add a room for them, heated by 'Switch (relay)' with no relay chosen, or, for a thermostat, set the 'Heat source idle temperature' of the house.",
       "entity_is_gt_heater": "{entity} is the relay of a Generic Thermostat used by {owner}. It cannot also be controlled here.",
       "outdoor_is_room_sensor": "{entity} is a temperature sensor of {owner}. The outdoor sensor must be a different sensor.",
       "room_sensor_is_outdoor": "{entity} is the outdoor sensor of {owner}. Choose a sensor in the room.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "The thermostats of this room. Several thermostats in one room all get the same command.",
             "switches": "The relays that heat this room. Empty, with Heats from the heat source of the house on: plain radiators without valves, which heat whenever the boiler runs; the room starts the boiler by its temperature sensor.",
-            "command_mode": "Temperature: the integration sends the temperature of each level (most TRVs); a TRV in auto (its own schedule) is put in heat. Preset: each level uses a preset of the thermostat, with the thermostat's temperature. On / off: the thermostat is only switched on and off, the integration keeps the temperature.",
+            "command_mode": "Temperature: the integration sends the temperature of each level (most TRVs); a TRV in auto (its own schedule) is put in heat. Preset: each level uses a preset of the thermostat, with the thermostat's temperature. On / off: the thermostat is only switched on and off, the integration keeps the temperature. Who decides when to heat: with Temperature and Preset, the thermostat, by its own sensor; with On / off, the integration, by the room sensor. To have the room sensor decide with Temperature, turn on 'Heat by the room sensor' below.",
             "trv_boost": "While the room asks for heat, the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they stay open until the room is warm; the rest of the time they get the target. The heat demand then comes from the room sensor, with the hysteresis. Needs a temperature sensor in the room. Only with the Temperature command.",
             "use_house_source": "On: the room's heat comes from the heat source of the house (radiators on the boiler): it starts the boiler when it asks for heat (unless it is made a secondary room on the next step), and it heats only while the boiler runs. Off: the room has its own heat (electric heater, heat pump, air conditioner): it does not start the boiler, and it heats while its own device runs."
           }
@@ -654,7 +654,7 @@
             "room_users": "Used by"
           },
           "data_description": {
-            "temperature_sensors": "Sensors in the room, used instead of the thermostat sensor (more accurate when the thermostat sits next to a heat source). Leave empty to use the thermostat sensor; needed for relays, which have no sensor.",
+            "temperature_sensors": "Sensors in the room: they give the room temperature. Relays have no sensor and need one; for a thermostat, leave empty to use its own. They decide when to heat with relays and with the On / off command. With the Temperature or Preset command the thermostat decides, by its own sensor; to have these sensors decide, turn on 'Heat by the room sensor' at Devices (only with the Temperature command).",
             "calibration_mode": "Needs a room temperature sensor above. Offset: corrects the TRV sensor. External temperature: writes the room temperature into the TRV (if it supports it). Off otherwise.",
             "occupancy_sensors": "Motion / presence sensors of the room: when the room is empty for a while it goes to eco even if someone is home. Leave empty for rooms that should follow only the schedule.",
             "humidity_sensor": "Only for the mold risk alert: the humidity of the room, with the outdoor temperature of the house, gives the humidity at the coldest wall. Without it (or without an outdoor temperature) no mold alert is sent.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "With several sensors: average, the coldest or the median.",
-            "calibration_entities": "The TRV number entities (offset or external temperature).",
+            "calibration_entities": "The TRV number entities (offset or external temperature). For example number.bedroom_trv_local_temperature_calibration for the offset, number.bedroom_trv_external_temperature_input for the external temperature. With the external temperature, the TRV itself must also be set to use it.",
             "hysteresis": "With a room sensor, it decides the frost protection: below it the TRVs are boosted to open, until frost protection plus this value. With Top up while the boiler runs: while the boiler runs for other rooms, the room is topped up when it is below its target by less than this value (it does not ask for heat yet)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Invalid schedule.",
         "helper_required": "Select the schedule helper.",
         "sensor_required": "Relays need a temperature sensor of the room.",
-        "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only.",
-        "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room.",
+        "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only. If it heats several rooms, keep a single room and add the temperature sensors of all of them to it. To use it here, remove it there first.",
+        "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room. If it also heats radiators without valves, add a room for them, heated by 'Switch (relay)' with no relay chosen, or, for a thermostat, set the 'Heat source idle temperature' of the house.",
         "entity_is_gt_heater": "{entity} is the relay of a Generic Thermostat used by {owner}. It cannot also be controlled here.",
         "room_sensor_is_outdoor": "{entity} is the outdoor sensor of {owner}. Choose a sensor in the room.",
         "humidity_sensor_is_outdoor": "{entity} is on the device of the outdoor sensor or of the weather entity of {owner}: it measures outdoors. Choose a humidity sensor in the room.",

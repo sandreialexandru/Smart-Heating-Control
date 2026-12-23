@@ -155,6 +155,7 @@ class RoomOverride:
         self, entity_id: str, new: State | None, old: State | None = None
     ) -> None:
         """Respect a manual change (or revert it with the child lock)."""
+        _LOGGER.debug("Room %s: the change of %s is taken as a manual change", self.name, entity_id)
         # From now on the device shows a person's values, not ours: if the person
         # later sets the value we sent before, that is a manual change too.
         self.sent.forget(entity_id)

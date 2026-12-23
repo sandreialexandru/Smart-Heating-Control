@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Alege cel puțin un dispozitiv.",
       "sensor_required": "Releele au nevoie de un senzor de temperatură al camerei.",
-      "entity_in_room": "{entity} e deja comandat de {owner}. Un dispozitiv poate fi comandat de o singură cameră.",
-      "entity_is_source": "{entity} e sursa de căldură a casei {owner}. Nu poate fi și dispozitivul unei camere.",
+      "entity_in_room": "{entity} e deja comandat de {owner}. Un dispozitiv poate fi comandat de o singură cameră. Dacă încălzește mai multe camere, păstrează o singură cameră și adaugă la ea senzorii de temperatură ai tuturor. Ca să-l folosești aici, scoate-l întâi de acolo.",
+      "entity_is_source": "{entity} e sursa de căldură a casei {owner}. Nu poate fi și dispozitivul unei camere. Dacă încălzește și calorifere fără robinet, adaugă o cameră pentru ele, încălzită prin „Comutator (releu)”, fără niciun releu ales, sau, la un termostat, setează „Temperatura sursei în repaus” la casă.",
       "entity_is_gt_heater": "{entity} e releul unui Generic Thermostat folosit de {owner}. Nu poate fi comandat și aici.",
       "room_sensor_is_outdoor": "{entity} e senzorul exterior al casei {owner}. Alege un senzor din cameră.",
       "boost_sensor_required": "Încălzirea după senzorii camerelor are nevoie de un senzor de temperatură.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Are nevoie de un senzor de temperatură exterioară sau de o entitate meteo (mai sus).",
       "weather_required": "Prognoza are nevoie de o entitate meteo (mai sus).",
       "cutoff_required": "Prognoza lucrează cu oprirea: pornește Oprește încălzirea când e cald afară.",
-      "entity_in_room": "{entity} e deja comandat de {owner}. Un dispozitiv poate fi comandat de o singură cameră.",
-      "entity_is_source": "{entity} e sursa de căldură a casei {owner}. Nu poate fi și dispozitivul unei camere.",
+      "entity_in_room": "{entity} e deja comandat de {owner}. Un dispozitiv poate fi comandat de o singură cameră. Dacă încălzește mai multe camere, păstrează o singură cameră și adaugă la ea senzorii de temperatură ai tuturor. Ca să-l folosești aici, scoate-l întâi de acolo.",
+      "entity_is_source": "{entity} e sursa de căldură a casei {owner}. Nu poate fi și dispozitivul unei camere. Dacă încălzește și calorifere fără robinet, adaugă o cameră pentru ele, încălzită prin „Comutator (releu)”, fără niciun releu ales, sau, la un termostat, setează „Temperatura sursei în repaus” la casă.",
       "entity_is_gt_heater": "{entity} e releul unui Generic Thermostat folosit de {owner}. Nu poate fi comandat și aici.",
       "outdoor_is_room_sensor": "{entity} e senzor de temperatură al {owner}. Senzorul exterior trebuie să fie alt senzor.",
       "room_sensor_is_outdoor": "{entity} e senzorul exterior al casei {owner}. Alege un senzor din cameră.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "Termostatele camerei. Dacă sunt mai multe în aceeași cameră, primesc toate aceeași comandă.",
             "switches": "Releele care încălzesc camera. Gol, cu Se încălzește de la sursa de căldură a casei pornit: calorifere simple, fără robinete, care încălzesc ori de câte ori merge cazanul; camera pornește cazanul după senzorul ei de temperatură.",
-            "command_mode": "Temperatură: integrarea trimite temperatura fiecărui nivel (majoritatea TRV-urilor); un TRV pe auto (programul lui) e trecut pe heat. Preset: fiecare nivel folosește un preset al termostatului, cu temperatura din termostat. Pornit / oprit: termostatul doar e pornit și oprit, integrarea ține temperatura.",
+            "command_mode": "Temperatură: integrarea trimite temperatura fiecărui nivel (majoritatea TRV-urilor); un TRV pe auto (programul lui) e trecut pe heat. Preset: fiecare nivel folosește un preset al termostatului, cu temperatura din termostat. Pornit / oprit: termostatul doar e pornit și oprit, integrarea ține temperatura. Cine decide când se încălzește: la Temperatură și Preset, termostatul, după senzorul lui; la Pornit / oprit, integrarea, după senzorul camerei. Ca să decidă senzorul camerei la Temperatură, pornește „Încălzește după senzorul camerei” mai jos.",
             "trv_boost": "Cât camera cere căldură, TRV-urile primesc Temperatura cât încălzește (implicit temperatura maximă a casei), ca să rămână deschise până se încălzește camera; în rest primesc ținta. Cererea de căldură vine atunci de la senzorul camerei, cu histerezisul. Are nevoie de un senzor de temperatură în cameră. Doar cu comanda Temperatură.",
             "use_house_source": "Pornit: căldura camerei vine de la sursa de căldură a casei (calorifere pe centrală): pornește centrala când cere căldură (doar dacă nu e făcută cameră secundară la pasul următor) și încălzește doar cât merge centrala. Oprit: camera are încălzirea ei (radiator electric, pompă de căldură, aer condiționat): nu pornește centrala și încălzește cât merge propriul dispozitiv."
           }
@@ -654,7 +654,7 @@
             "room_users": "Folosită de"
           },
           "data_description": {
-            "temperature_sensors": "Senzori din cameră, folosiți în locul senzorului termostatului (mai exacți când termostatul e lângă o sursă de căldură). Lasă gol ca să folosești senzorul termostatului; la relee sunt necesari, releul nu are senzor.",
+            "temperature_sensors": "Senzorii din cameră: ei dau temperatura camerei. Releele nu au senzor, deci au nevoie de unul; la un termostat, lasă gol ca să folosești senzorul lui. Ei decid când se încălzește la relee și la comanda Pornit / oprit. La comanda Temperatură sau Preset decide termostatul, după senzorul lui; ca să decidă senzorii de aici, pornește „Încălzește după senzorul camerei” la Dispozitive (doar cu comanda Temperatură).",
             "calibration_mode": "Are nevoie de un senzor de temperatură al camerei, setat mai sus. Offset: corectează senzorul TRV-ului. Temperatură externă: scrie temperatura camerei în TRV (dacă știe). Altfel oprit.",
             "occupancy_sensors": "Senzori de mișcare / prezență din cameră: când camera e goală o vreme trece pe eco chiar dacă e cineva acasă. Rămâne gol pentru camerele care urmează doar programul.",
             "humidity_sensor": "Doar pentru alerta de risc de mucegai: umiditatea camerei, cu temperatura de afară a casei, dă umiditatea la peretele cel mai rece. Fără el (sau fără o temperatură de afară) nu se trimite nicio alertă de mucegai.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Cu mai mulți senzori: media, cel mai rece sau mediana.",
-            "calibration_entities": "Entitățile number ale TRV-urilor (offset sau temperatură externă).",
+            "calibration_entities": "Entitățile number ale TRV-urilor (offset sau temperatură externă). De exemplu number.bedroom_trv_local_temperature_calibration pentru offset, number.bedroom_trv_external_temperature_input pentru temperatura externă. La temperatura externă, și TRV-ul trebuie setat s-o folosească.",
             "hysteresis": "Cu un senzor de cameră, decide antiînghețul: sub el TRV-urile sunt forțate să se deschidă, până la antiîngheț plus această valoare. Cu Se încălzește la ocazie: cât centrala merge pentru alte camere, camera se încălzește la ocazie când e sub țintă cu mai puțin de această valoare (încă nu cere căldură)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Program invalid.",
         "helper_required": "Alege helperul de program.",
         "sensor_required": "Releele au nevoie de un senzor de temperatură al camerei.",
-        "entity_in_room": "{entity} e deja comandat de {owner}. Un dispozitiv poate fi comandat de o singură cameră.",
-        "entity_is_source": "{entity} e sursa de căldură a casei {owner}. Nu poate fi și dispozitivul unei camere.",
+        "entity_in_room": "{entity} e deja comandat de {owner}. Un dispozitiv poate fi comandat de o singură cameră. Dacă încălzește mai multe camere, păstrează o singură cameră și adaugă la ea senzorii de temperatură ai tuturor. Ca să-l folosești aici, scoate-l întâi de acolo.",
+        "entity_is_source": "{entity} e sursa de căldură a casei {owner}. Nu poate fi și dispozitivul unei camere. Dacă încălzește și calorifere fără robinet, adaugă o cameră pentru ele, încălzită prin „Comutator (releu)”, fără niciun releu ales, sau, la un termostat, setează „Temperatura sursei în repaus” la casă.",
         "entity_is_gt_heater": "{entity} e releul unui Generic Thermostat folosit de {owner}. Nu poate fi comandat și aici.",
         "room_sensor_is_outdoor": "{entity} e senzorul exterior al casei {owner}. Alege un senzor din cameră.",
         "humidity_sensor_is_outdoor": "{entity} e pe dispozitivul senzorului exterior sau al entității meteo a casei {owner}: măsoară afară. Alege un senzor de umiditate din cameră.",

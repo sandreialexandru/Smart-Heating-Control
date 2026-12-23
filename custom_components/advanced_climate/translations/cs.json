@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Vyberte alespoň jedno zařízení.",
       "sensor_required": "Relé vyžadují teplotní čidlo místnosti.",
-      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost.",
-      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti.",
+      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost. Pokud vytápí více místností, ponechte jednu místnost a přidejte do ní teplotní čidla ze všech. Chcete-li jej použít zde, nejdříve jej odeberte tam.",
+      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti. Pokud vytápí i radiátory bez hlavic, přidejte pro ně místnost vytápěnou přes „Spínač (relé)“ bez vybraného relé, nebo u termostatu nastavte v domě „Klidová teplota zdroje tepla“.",
       "entity_is_gt_heater": "{entity} je relé termostatu Generic Thermostat, který používá {owner}. Nelze ho ovládat i zde.",
       "room_sensor_is_outdoor": "{entity} je venkovní čidlo pro {owner}. Vyberte čidlo v místnosti.",
       "boost_sensor_required": "Topení podle čidel v místnostech vyžaduje teplotní čidlo.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Vyžaduje čidlo venkovní teploty nebo entitu počasí (výše).",
       "weather_required": "Předpověď vyžaduje entitu počasí (výše).",
       "cutoff_required": "Předpověď funguje s vypínací mezí: zapněte Vypnout topení, když je venku teplo.",
-      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost.",
-      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti.",
+      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost. Pokud vytápí více místností, ponechte jednu místnost a přidejte do ní teplotní čidla ze všech. Chcete-li jej použít zde, nejdříve jej odeberte tam.",
+      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti. Pokud vytápí i radiátory bez hlavic, přidejte pro ně místnost vytápěnou přes „Spínač (relé)“ bez vybraného relé, nebo u termostatu nastavte v domě „Klidová teplota zdroje tepla“.",
       "entity_is_gt_heater": "{entity} je relé termostatu Generic Thermostat, který používá {owner}. Nelze ho ovládat i zde.",
       "outdoor_is_room_sensor": "{entity} je teplotní čidlo, které používá {owner}. Venkovní čidlo musí být jiné.",
       "room_sensor_is_outdoor": "{entity} je venkovní čidlo pro {owner}. Vyberte čidlo v místnosti.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "Termostaty této místnosti. Více termostatů v jedné místnosti dostává stejný příkaz.",
             "switches": "Relé, která tuto místnost vytápějí. Prázdné při zapnuté volbě Topí ze zdroje tepla domu: obyčejné radiátory bez ventilů, které topí, kdykoli běží kotel; místnost spouští kotel podle svého teplotního čidla.",
-            "command_mode": "Teplota: integrace posílá teplotu každé úrovně (většina TRV hlavic); hlavice v režimu auto (vlastní rozvrh) se přepne na topení. Předvolba: každá úroveň používá předvolbu termostatu s jeho teplotou. Zapnuto / vypnuto: termostat se jen zapíná a vypíná, teplotu udržuje integrace.",
+            "command_mode": "Teplota: integrace posílá teplotu každé úrovně (většina TRV hlavic); hlavice v režimu auto (vlastní rozvrh) se přepne na topení. Předvolba: každá úroveň používá předvolbu termostatu s jeho teplotou. Zapnuto / vypnuto: termostat se jen zapíná a vypíná, teplotu udržuje integrace. Kdo rozhoduje, kdy se topí: u Teploty a Předvolby termostat podle vlastního čidla, u Zapnuto / vypnuto integrace podle čidla v místnosti. Aby u Teploty rozhodovalo čidlo v místnosti, zapněte níže „Topit podle čidla v místnosti“.",
             "trv_boost": "Dokud místnost požaduje teplo, dostávají TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže zůstanou otevřené, dokud se místnost nevyhřeje; po zbytek času dostávají cílovou teplotu. Požadavek na teplo se pak určuje z čidla v místnosti, s hysterezí. Vyžaduje teplotní čidlo v místnosti. Pouze se způsobem ovládání Teplota.",
             "use_house_source": "Zapnuto: místnost bere teplo ze zdroje tepla domu (radiátory na kotli): při požadavku na teplo ho spouští (pokud z ní v dalším kroku neuděláte vedlejší místnost) a topí jen během chodu kotle. Vypnuto: místnost má vlastní zdroj tepla (elektrické topidlo, tepelné čerpadlo, klimatizace): kotel nespouští a topí, když běží její vlastní zařízení."
           }
@@ -654,7 +654,7 @@
             "room_users": "Kdo místnost používá"
           },
           "data_description": {
-            "temperature_sensors": "Čidla v místnosti, která se použijí místo čidla termostatu (přesnější, když je termostat blízko zdroje tepla). Nechte prázdné pro použití čidla termostatu; u relé, která čidlo nemají, je nutné je vyplnit.",
+            "temperature_sensors": "Čidla v místnosti: udávají teplotu místnosti. Relé čidlo nemají, proto je u nich nutné; u termostatu nechte prázdné pro použití jeho vlastního. O tom, kdy se topí, rozhodují u relé a u způsobu ovládání Zapnuto / vypnuto. U způsobu ovládání Teplota nebo Předvolba rozhoduje termostat podle vlastního čidla; aby rozhodovala tato čidla, zapněte „Topit podle čidla v místnosti“ v kroku Zařízení (pouze se způsobem ovládání Teplota).",
             "calibration_mode": "Vyžaduje výše uvedené teplotní čidlo v místnosti. Offset: koriguje čidlo TRV hlavice. Externí teplota: zapisuje teplotu místnosti do hlavice (pokud to podporuje). Jinak Vypnuto.",
             "occupancy_sensors": "Pohybová čidla / čidla přítomnosti v místnosti: když je místnost nějakou dobu prázdná, přejde na eco, i když je někdo doma. U místností, které se mají řídit jen rozvrhem, nechte prázdné.",
             "humidity_sensor": "Pouze pro upozornění na riziko plísní: vlhkost v místnosti spolu s venkovní teplotou domu udává vlhkost na nejchladnější stěně. Bez ní (nebo bez venkovní teploty) se upozornění na plíseň neposílá.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Při více čidlech: průměr, nejnižší hodnota nebo medián.",
-            "calibration_entities": "Číselné (number) entity TRV hlavic (offset nebo externí teplota).",
+            "calibration_entities": "Číselné (number) entity TRV hlavic (offset nebo externí teplota). Například number.bedroom_trv_local_temperature_calibration pro offset, number.bedroom_trv_external_temperature_input pro externí teplotu. U externí teploty musí být i samotná hlavice nastavena tak, aby ji používala.",
             "hysteresis": "S čidlem v místnosti rozhoduje o protimrazové ochraně: pod ní se TRV hlavice naplno otevřou, až do teploty protimrazové ochrany plus tato hodnota. S volbou Dotápět, když běží kotel: když kotel běží pro jiné místnosti, místnost se dotopí, pokud je pod cílem o méně než tuto hodnotu (zatím teplo nepožaduje)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Neplatný rozvrh.",
         "helper_required": "Vyberte pomocníka Rozvrh.",
         "sensor_required": "Relé vyžadují teplotní čidlo místnosti.",
-        "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost.",
-        "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti.",
+        "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost. Pokud vytápí více místností, ponechte jednu místnost a přidejte do ní teplotní čidla ze všech. Chcete-li jej použít zde, nejdříve jej odeberte tam.",
+        "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti. Pokud vytápí i radiátory bez hlavic, přidejte pro ně místnost vytápěnou přes „Spínač (relé)“ bez vybraného relé, nebo u termostatu nastavte v domě „Klidová teplota zdroje tepla“.",
         "entity_is_gt_heater": "{entity} je relé termostatu Generic Thermostat, který používá {owner}. Nelze ho ovládat i zde.",
         "room_sensor_is_outdoor": "{entity} je venkovní čidlo pro {owner}. Vyberte čidlo v místnosti.",
         "humidity_sensor_is_outdoor": "{entity} patří k zařízení venkovního čidla nebo entity počasí, kterou používá {owner}: měří venku. Vyberte čidlo vlhkosti v místnosti.",

@@ -244,6 +244,9 @@ class HouseSource:
             state = self.circuit_on(entity_id)
             if state is None or state == on:
                 continue
+            _LOGGER.debug(
+                "%s: turns %s the circuit %s", self.entry.title, "on" if on else "off", entity_id
+            )
             try:
                 await call_service(
                     self.hass,
@@ -476,6 +479,13 @@ class HouseSource:
         """Start or stop one heat source; False when the command failed."""
         context = self.new_context()
         domain = boiler.split(".", 1)[0]
+        _LOGGER.debug(
+            "%s: %s the heat source %s%s",
+            self.entry.title,
+            "starts" if want else "stops",
+            boiler,
+            "" if boost is None else f" (sends {boost[0] if want else boost[1]})",
+        )
         try:
             if domain == "climate" and boost is not None:
                 # Boosted: always in its heat mode, at the maximum of the house

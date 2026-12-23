@@ -7,7 +7,22 @@ GitHub releases.
 
 ## Unreleased
 
+### Improved
+
+- 💬 **The room settings say who decides when to heat**: with the *Temperature* or
+  *Preset* command the thermostat does, by its own sensor; with relays and *On / off*
+  the room sensor does. *Heat by the room sensor* is named where the sensors are picked.
+- 💬 **Errors that say what to do**: a thermostat already used by another room, or by
+  the house as its heat source, now comes with the way out.
+- 💬 **TRV calibration**: the field shows an example of the entity to pick.
+- 📝 **A debug log worth reading**: with debug logging on, SHC writes what every room
+  decides, each command it sends and what the device answers.
+- 📖 Guide: the card missing on the phone, and the debug log.
+
 ### Fixed
+
+- 🇺🇦 Ukrainian: the *On / off* command said that the thermostat keeps the
+  temperature; the integration does.
 
 - 🔁 **A criterion that drops out for a few seconds no longer holds the heat
   source back**: in *Automatic*, each short gap of the criterion (a price or PV

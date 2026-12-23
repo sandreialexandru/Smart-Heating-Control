@@ -811,6 +811,7 @@ class Room(
         old: State | None = event.data["old_state"]
         new: State | None = event.data["new_state"]
         now = dt_util.utcnow()
+        self._log_report(event)
         if entity_id in self.switches:
             # The state sent to it reported: no longer waited for.
             self._note_report(entity_id, old, new)

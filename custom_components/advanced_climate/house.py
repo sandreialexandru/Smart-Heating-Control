@@ -74,6 +74,7 @@ from .presence import (
     PresenceDebouncer,
 )
 from .room import Room
+from .room_common import reported_values
 from .source_choice import SourceChooser
 from .util import (
     as_list,
@@ -382,6 +383,16 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
         The learning and the heating time follow the real state of the heat
         source, so they start and stop when it changes.
         """
+        if _LOGGER.isEnabledFor(logging.DEBUG):
+            before, after = (reported_values(event.data[key]) for key in ("old_state", "new_state"))
+            if before != after:
+                _LOGGER.debug(
+                    "%s: %s reports %s, before %s",
+                    self.entry.title,
+                    event.data["entity_id"],
+                    after,
+                    before,
+                )
         self.async_request_evaluate()
 
     # ------------------------------------------------------------------

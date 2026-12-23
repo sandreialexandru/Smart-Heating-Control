@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Wähle mindestens ein Gerät aus.",
       "sensor_required": "Relais brauchen einen Temperatursensor im Raum.",
-      "entity_in_room": "{entity} wird bereits von {owner} gesteuert. Ein Gerät kann nur von einem Raum gesteuert werden.",
-      "entity_is_source": "{entity} ist die Wärmequelle von {owner}. Es kann nicht zusätzlich Gerät eines Raums sein.",
+      "entity_in_room": "{entity} wird bereits von {owner} gesteuert. Ein Gerät kann nur von einem Raum gesteuert werden. Heizt es mehrere Räume, nur einen Raum behalten und ihm die Temperatursensoren aller Räume geben. Um es hier zu nutzen, es zuerst dort entfernen.",
+      "entity_is_source": "{entity} ist die Wärmequelle von {owner}. Es kann nicht zusätzlich Gerät eines Raums sein. Wenn es auch Heizkörper ohne Ventil heizt, für sie einen Raum mit „Schalter (Relais)“ ohne ausgewähltes Relais anlegen oder bei einem Thermostat beim Haus „Ruhetemperatur der Wärmequelle“ einstellen.",
       "entity_is_gt_heater": "{entity} ist das Relais eines Generic Thermostats von {owner}. Es kann hier nicht zusätzlich gesteuert werden.",
       "room_sensor_is_outdoor": "{entity} ist der Außensensor von {owner}. Wähle einen Sensor im Raum.",
       "boost_sensor_required": "Heizen nach den Raumsensoren braucht einen Temperatursensor.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Braucht einen Außentemperatursensor oder eine Wetter-Entität (oben).",
       "weather_required": "Die Vorhersage braucht eine Wetter-Entität (oben).",
       "cutoff_required": "Die Vorhersage funktioniert mit der Abschaltung: Schalte „Heizung aus, wenn es draußen warm ist“ ein.",
-      "entity_in_room": "{entity} wird bereits von {owner} gesteuert. Ein Gerät kann nur von einem Raum gesteuert werden.",
-      "entity_is_source": "{entity} ist die Wärmequelle von {owner}. Es kann nicht zusätzlich Gerät eines Raums sein.",
+      "entity_in_room": "{entity} wird bereits von {owner} gesteuert. Ein Gerät kann nur von einem Raum gesteuert werden. Heizt es mehrere Räume, nur einen Raum behalten und ihm die Temperatursensoren aller Räume geben. Um es hier zu nutzen, es zuerst dort entfernen.",
+      "entity_is_source": "{entity} ist die Wärmequelle von {owner}. Es kann nicht zusätzlich Gerät eines Raums sein. Wenn es auch Heizkörper ohne Ventil heizt, für sie einen Raum mit „Schalter (Relais)“ ohne ausgewähltes Relais anlegen oder bei einem Thermostat beim Haus „Ruhetemperatur der Wärmequelle“ einstellen.",
       "entity_is_gt_heater": "{entity} ist das Relais eines Generic Thermostats von {owner}. Es kann hier nicht zusätzlich gesteuert werden.",
       "outdoor_is_room_sensor": "{entity} ist ein Temperatursensor von {owner}. Der Außensensor muss ein anderer Sensor sein.",
       "room_sensor_is_outdoor": "{entity} ist der Außensensor von {owner}. Wähle einen Sensor im Raum.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "Die Thermostate dieses Raums. Mehrere Thermostate in einem Raum bekommen alle denselben Befehl.",
             "switches": "Die Relais, die diesen Raum heizen. Leer, mit Heizt mit der Wärmequelle des Hauses an: einfache Heizkörper ohne Ventile, die heizen, sobald der Kessel läuft; der Raum startet den Kessel über seinen Temperatursensor.",
-            "command_mode": "Temperatur: Die Integration schickt die Temperatur jeder Stufe (die meisten Heizkörperthermostate); ein Heizkörperthermostat im Automatikbetrieb (eigener Zeitplan) wird auf Heizen gestellt. Preset: Jede Stufe nutzt ein Preset des Thermostats, mit dessen Temperatur. Ein / Aus: Das Thermostat wird nur ein- und ausgeschaltet, die Integration hält die Temperatur.",
+            "command_mode": "Temperatur: Die Integration schickt die Temperatur jeder Stufe (die meisten Heizkörperthermostate); ein Heizkörperthermostat im Automatikbetrieb (eigener Zeitplan) wird auf Heizen gestellt. Preset: Jede Stufe nutzt ein Preset des Thermostats, mit dessen Temperatur. Ein / Aus: Das Thermostat wird nur ein- und ausgeschaltet, die Integration hält die Temperatur. Wer entscheidet, wann geheizt wird: bei Temperatur und Preset das Thermostat nach seinem eigenen Sensor, bei Ein / Aus die Integration nach dem Raumsensor. Damit bei Temperatur der Raumsensor entscheidet, unten „Nach dem Raumsensor heizen“ einschalten.",
             "trv_boost": "Solange der Raum Wärme anfordert, bekommen die Heizkörperthermostate die Temperatur beim Heizen (standardmäßig die Höchsttemperatur des Hauses) und bleiben offen, bis der Raum warm ist; sonst bekommen sie die Zieltemperatur. Der Wärmebedarf kommt dann vom Raumsensor, mit der Hysterese. Braucht einen Temperatursensor im Raum. Nur mit dem Befehl Temperatur.",
             "use_house_source": "An: Die Wärme des Raums kommt von der Wärmequelle des Hauses (Heizkörper am Kessel). Er startet den Kessel, wenn er Wärme anfordert (außer er wird im nächsten Schritt zum Nebenraum), und heizt nur, solange der Kessel läuft. Aus: Der Raum hat seine eigene Wärme (Elektroheizung, Wärmepumpe, Klimaanlage). Er startet den Kessel nicht und heizt, solange sein eigenes Gerät läuft."
           }
@@ -654,7 +654,7 @@
             "room_users": "Genutzt von"
           },
           "data_description": {
-            "temperature_sensors": "Sensoren im Raum, die statt des Thermostatsensors genutzt werden (genauer, wenn das Thermostat neben einer Wärmequelle sitzt). Leer lassen, um den Thermostatsensor zu nutzen; für Relais nötig, da sie keinen Sensor haben.",
+            "temperature_sensors": "Sensoren im Raum: Sie liefern die Raumtemperatur. Relais haben keinen Sensor und brauchen einen; bei einem Thermostat leer lassen, um dessen eigenen zu nutzen. Bei Relais und beim Befehl Ein / Aus entscheiden sie, wann geheizt wird. Beim Befehl Temperatur oder Preset entscheidet das Thermostat nach seinem eigenen Sensor; damit diese Sensoren entscheiden, bei Geräte „Nach dem Raumsensor heizen“ einschalten (nur mit dem Befehl Temperatur).",
             "calibration_mode": "Braucht oben einen Raumtemperatursensor. Offset: korrigiert den Sensor des Heizkörperthermostats. Externe Temperatur: schreibt die Raumtemperatur ins Heizkörperthermostat (wenn es das unterstützt). Sonst aus.",
             "occupancy_sensors": "Bewegungs- / Präsenzsensoren des Raums: Ist der Raum eine Weile leer, geht er auf Eco, auch wenn jemand zu Hause ist. Leer lassen für Räume, die nur dem Zeitplan folgen sollen.",
             "humidity_sensor": "Nur für die Schimmelwarnung: Die Feuchtigkeit im Raum ergibt zusammen mit der Außentemperatur des Hauses die Feuchtigkeit an der kältesten Wand. Ohne ihn (oder ohne Außentemperatur) gibt es keine Schimmelwarnung.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Bei mehreren Sensoren: Mittelwert, der kälteste oder der Median.",
-            "calibration_entities": "Die number-Entitäten des Heizkörperthermostats (Offset oder externe Temperatur).",
+            "calibration_entities": "Die number-Entitäten des Heizkörperthermostats (Offset oder externe Temperatur). Zum Beispiel number.bedroom_trv_local_temperature_calibration für den Offset, number.bedroom_trv_external_temperature_input für die externe Temperatur. Bei der externen Temperatur muss auch das Heizkörperthermostat selbst so eingestellt sein, dass es sie nutzt.",
             "hysteresis": "Mit einem Raumsensor entscheidet sie über den Frostschutz: Darunter werden die Heizkörperthermostate zum Öffnen hochgesetzt, bis Frostschutz plus diesem Wert. Mit „Mitheizen, solange der Kessel läuft“: Solange der Kessel für andere Räume läuft, heizt der Raum mit, wenn er weniger als diesen Wert unter seiner Zieltemperatur liegt (er fordert noch keine Wärme an)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Ungültiger Zeitplan.",
         "helper_required": "Wähle den Zeitplan-Helfer aus.",
         "sensor_required": "Relais brauchen einen Temperatursensor im Raum.",
-        "entity_in_room": "{entity} wird bereits von {owner} gesteuert. Ein Gerät kann nur von einem Raum gesteuert werden.",
-        "entity_is_source": "{entity} ist die Wärmequelle von {owner}. Es kann nicht zusätzlich Gerät eines Raums sein.",
+        "entity_in_room": "{entity} wird bereits von {owner} gesteuert. Ein Gerät kann nur von einem Raum gesteuert werden. Heizt es mehrere Räume, nur einen Raum behalten und ihm die Temperatursensoren aller Räume geben. Um es hier zu nutzen, es zuerst dort entfernen.",
+        "entity_is_source": "{entity} ist die Wärmequelle von {owner}. Es kann nicht zusätzlich Gerät eines Raums sein. Wenn es auch Heizkörper ohne Ventil heizt, für sie einen Raum mit „Schalter (Relais)“ ohne ausgewähltes Relais anlegen oder bei einem Thermostat beim Haus „Ruhetemperatur der Wärmequelle“ einstellen.",
         "entity_is_gt_heater": "{entity} ist das Relais eines Generic Thermostats von {owner}. Es kann hier nicht zusätzlich gesteuert werden.",
         "room_sensor_is_outdoor": "{entity} ist der Außensensor von {owner}. Wähle einen Sensor im Raum.",
         "humidity_sensor_is_outdoor": "{entity} gehört zum Gerät des Außensensors oder der Wetter-Entität von {owner}: Es misst draußen. Wähle einen Feuchtigkeitssensor im Raum.",

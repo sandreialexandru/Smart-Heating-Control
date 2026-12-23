@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Vælg mindst én enhed.",
       "sensor_required": "Relæer kræver en temperatursensor i rummet.",
-      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum.",
-      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum.",
+      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum. Hvis den varmer flere rum, så behold ét rum og tilføj temperatursensorerne fra dem alle til det. For at bruge den her skal den først fjernes dér.",
+      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum. Hvis den også varmer radiatorer uden ventil, så tilføj et rum til dem, der opvarmes med \"Kontakt (relæ)\" uden valgt relæ, eller indstil, for en termostat, \"Varmekildens hviletemperatur\" for boligen.",
       "entity_is_gt_heater": "{entity} er relæet for en Generic Thermostat, der bruges af {owner}. Den kan ikke også styres her.",
       "room_sensor_is_outdoor": "{entity} er udendørssensoren for {owner}. Vælg en sensor i rummet.",
       "boost_sensor_required": "Opvarmning efter rumsensorerne kræver en temperatursensor.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Kræver en udendørs temperatursensor eller en vejrentitet (ovenfor).",
       "weather_required": "Vejrudsigten kræver en vejrentitet (ovenfor).",
       "cutoff_required": "Vejrudsigten fungerer sammen med afbrydelsen: slå 'Sluk varmen, når det er varmt udenfor' til.",
-      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum.",
-      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum.",
+      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum. Hvis den varmer flere rum, så behold ét rum og tilføj temperatursensorerne fra dem alle til det. For at bruge den her skal den først fjernes dér.",
+      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum. Hvis den også varmer radiatorer uden ventil, så tilføj et rum til dem, der opvarmes med \"Kontakt (relæ)\" uden valgt relæ, eller indstil, for en termostat, \"Varmekildens hviletemperatur\" for boligen.",
       "entity_is_gt_heater": "{entity} er relæet for en Generic Thermostat, der bruges af {owner}. Den kan ikke også styres her.",
       "outdoor_is_room_sensor": "{entity} er en temperatursensor for {owner}. Udendørssensoren skal være en anden sensor.",
       "room_sensor_is_outdoor": "{entity} er udendørssensoren for {owner}. Vælg en sensor i rummet.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "Termostaterne i dette rum. Flere termostater i ét rum får alle den samme kommando.",
             "switches": "De relæer, der opvarmer dette rum. Tom, med Opvarmes fra boligens varmekilde slået til: almindelige radiatorer uden ventiler, som varmer, når fyret kører; rummet starter fyret ud fra sin temperatursensor.",
-            "command_mode": "Temperatur: integrationen sender temperaturen for hvert niveau (de fleste radiatortermostater); en radiatortermostat i auto (egen tidsplan) sættes i varmetilstand. Forudindstilling: hvert niveau bruger en forudindstilling på termostaten med termostatens temperatur. Tænd / sluk: termostaten tændes og slukkes kun, integrationen holder temperaturen.",
+            "command_mode": "Temperatur: integrationen sender temperaturen for hvert niveau (de fleste radiatortermostater); en radiatortermostat i auto (egen tidsplan) sættes i varmetilstand. Forudindstilling: hvert niveau bruger en forudindstilling på termostaten med termostatens temperatur. Tænd / sluk: termostaten tændes og slukkes kun, integrationen holder temperaturen. Hvem afgør, hvornår der varmes: med Temperatur og Forudindstilling termostaten efter sin egen sensor; med Tænd / sluk integrationen efter rumsensoren. Slå \"Opvarm efter rumsensoren\" til nedenfor, hvis rumsensoren skal afgøre det med Temperatur.",
             "trv_boost": "Mens rummet beder om varme, får radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de forbliver åbne, indtil rummet er varmt; resten af tiden får de måltemperaturen. Varmebehovet kommer derefter fra rumsensoren med hysterese. Kræver en temperatursensor i rummet. Kun med kommandoen Temperatur.",
             "use_house_source": "Til: rummets varme kommer fra boligens varmekilde (radiatorer på fyret): det starter fyret, når det beder om varme (medmindre det gøres til et sekundært rum i næste trin), og det varmer kun, mens fyret kører. Fra: rummet har sin egen varmekilde (elradiator, varmepumpe, klimaanlæg): det starter ikke fyret og varmer, mens dets egen enhed kører."
           }
@@ -654,7 +654,7 @@
             "room_users": "Bruges af"
           },
           "data_description": {
-            "temperature_sensors": "Sensorer i rummet, som bruges i stedet for termostatens sensor (mere nøjagtigt, når termostaten sidder tæt på en varmekilde). Lad feltet stå tomt for at bruge termostatens sensor; påkrævet for relæer, som ikke har nogen sensor.",
+            "temperature_sensors": "Sensorer i rummet: de giver rummets temperatur. Relæer har ingen sensor og kræver en; ved en termostat kan feltet stå tomt for at bruge dens egen. De afgør, hvornår der varmes, med relæer og med kommandoen Tænd / sluk. Med kommandoen Temperatur eller Forudindstilling afgør termostaten det efter sin egen sensor; slå \"Opvarm efter rumsensoren\" til under Enheder, hvis disse sensorer skal afgøre det (kun med kommandoen Temperatur).",
             "calibration_mode": "Kræver en rumtemperatursensor ovenfor. Forskydning (offset): korrigerer radiatortermostatens sensor. Ekstern temperatur: skriver rumtemperaturen ind i radiatortermostaten (hvis den understøtter det). Ellers fra.",
             "occupancy_sensors": "Bevægelses-/tilstedeværelsessensorer i rummet: når rummet har været tomt et stykke tid, skifter det til eco, selvom nogen er hjemme. Lad feltet stå tomt for rum, der kun skal følge tidsplanen.",
             "humidity_sensor": "Kun til advarsel om skimmelrisiko: rummets luftfugtighed giver sammen med boligens udendørstemperatur luftfugtigheden ved den koldeste væg. Uden denne (eller uden udendørstemperatur) sendes ingen skimmeladvarsel.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Ved flere sensorer: gennemsnit, den koldeste eller medianen.",
-            "calibration_entities": "Radiatortermostatens nummerentiteter (forskydning eller ekstern temperatur).",
+            "calibration_entities": "Radiatortermostatens nummerentiteter (forskydning eller ekstern temperatur). For eksempel number.bedroom_trv_local_temperature_calibration for forskydningen og number.bedroom_trv_external_temperature_input for den eksterne temperatur. Med den eksterne temperatur skal radiatortermostaten selv også være indstillet til at bruge den.",
             "hysteresis": "Med en rumsensor afgør den frostsikringen: under denne værdi åbnes radiatortermostaterne helt indtil frostsikring plus denne værdi. Med 'Eftervarm, mens fyret kører': mens fyret kører for andre rum, eftervarmes rummet, når det er under måltemperaturen med mindre end denne værdi (det beder endnu ikke om varme)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Ugyldig tidsplan.",
         "helper_required": "Vælg tidsplan-hjælperen.",
         "sensor_required": "Relæer kræver en temperatursensor i rummet.",
-        "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum.",
-        "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum.",
+        "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum. Hvis den varmer flere rum, så behold ét rum og tilføj temperatursensorerne fra dem alle til det. For at bruge den her skal den først fjernes dér.",
+        "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum. Hvis den også varmer radiatorer uden ventil, så tilføj et rum til dem, der opvarmes med \"Kontakt (relæ)\" uden valgt relæ, eller indstil, for en termostat, \"Varmekildens hviletemperatur\" for boligen.",
         "entity_is_gt_heater": "{entity} er relæet for en Generic Thermostat, der bruges af {owner}. Den kan ikke også styres her.",
         "room_sensor_is_outdoor": "{entity} er udendørssensoren for {owner}. Vælg en sensor i rummet.",
         "humidity_sensor_is_outdoor": "{entity} sidder på enheden til udendørssensoren eller vejrentiteten for {owner}: den måler udendørs. Vælg en luftfugtighedssensor i rummet.",

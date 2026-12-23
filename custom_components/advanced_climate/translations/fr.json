@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Sélectionnez au moins un appareil.",
       "sensor_required": "Les relais ont besoin d'un capteur de température dans la pièce.",
-      "entity_in_room": "{entity} est déjà commandé par {owner}. Un appareil ne peut être commandé que par une seule pièce.",
-      "entity_is_source": "{entity} est la source de chaleur de {owner}. Il ne peut pas aussi être un appareil d'une pièce.",
+      "entity_in_room": "{entity} est déjà commandé par {owner}. Un appareil ne peut être commandé que par une seule pièce. S'il chauffe plusieurs pièces, gardez une seule pièce et ajoutez-y les capteurs de température de toutes. Pour l'utiliser ici, retirez-le d'abord de là-bas.",
+      "entity_is_source": "{entity} est la source de chaleur de {owner}. Il ne peut pas aussi être un appareil d'une pièce. S'il chauffe aussi des radiateurs sans vanne, ajoutez pour eux une pièce chauffée par « Interrupteur (relais) » sans relais choisi, ou, pour un thermostat, réglez « Température de veille de la source » dans la maison.",
       "entity_is_gt_heater": "{entity} est le relais d'un Generic Thermostat utilisé par {owner}. Il ne peut pas aussi être commandé ici.",
       "room_sensor_is_outdoor": "{entity} est le capteur extérieur de {owner}. Choisissez un capteur dans la pièce.",
       "boost_sensor_required": "Le chauffage selon les capteurs de la pièce nécessite un capteur de température.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Nécessite un capteur de température extérieure ou une entité météo (ci-dessus).",
       "weather_required": "Les prévisions nécessitent une entité météo (ci-dessus).",
       "cutoff_required": "Les prévisions fonctionnent avec la coupure : activez « Couper le chauffage quand il fait doux dehors ».",
-      "entity_in_room": "{entity} est déjà commandé par {owner}. Un appareil ne peut être commandé que par une seule pièce.",
-      "entity_is_source": "{entity} est la source de chaleur de {owner}. Il ne peut pas aussi être un appareil d'une pièce.",
+      "entity_in_room": "{entity} est déjà commandé par {owner}. Un appareil ne peut être commandé que par une seule pièce. S'il chauffe plusieurs pièces, gardez une seule pièce et ajoutez-y les capteurs de température de toutes. Pour l'utiliser ici, retirez-le d'abord de là-bas.",
+      "entity_is_source": "{entity} est la source de chaleur de {owner}. Il ne peut pas aussi être un appareil d'une pièce. S'il chauffe aussi des radiateurs sans vanne, ajoutez pour eux une pièce chauffée par « Interrupteur (relais) » sans relais choisi, ou, pour un thermostat, réglez « Température de veille de la source » dans la maison.",
       "entity_is_gt_heater": "{entity} est le relais d'un Generic Thermostat utilisé par {owner}. Il ne peut pas aussi être commandé ici.",
       "outdoor_is_room_sensor": "{entity} est un capteur de température de {owner}. Le capteur extérieur doit être un autre capteur.",
       "room_sensor_is_outdoor": "{entity} est le capteur extérieur de {owner}. Choisissez un capteur dans la pièce.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "Les thermostats de cette pièce. Plusieurs thermostats dans une pièce reçoivent tous la même commande.",
             "switches": "Les relais qui chauffent cette pièce. Vide, avec Chauffe avec la source de chaleur de la maison activé : des radiateurs simples sans robinets, qui chauffent dès que la chaudière tourne ; la pièce démarre la chaudière par son capteur de température.",
-            "command_mode": "Température : l'intégration envoie la température de chaque niveau (la plupart des têtes thermostatiques) ; une tête en mode auto (son propre programme) est passée en chauffage. Préréglage : chaque niveau utilise un préréglage du thermostat, avec la température du thermostat. Marche / arrêt : le thermostat est seulement allumé et éteint, l'intégration tient la température.",
+            "command_mode": "Température : l'intégration envoie la température de chaque niveau (la plupart des têtes thermostatiques) ; une tête en mode auto (son propre programme) est passée en chauffage. Préréglage : chaque niveau utilise un préréglage du thermostat, avec la température du thermostat. Marche / arrêt : le thermostat est seulement allumé et éteint, l'intégration tient la température. Qui décide quand chauffer : avec Température et Préréglage, le thermostat, selon son propre capteur ; avec Marche / arrêt, l'intégration, selon le capteur de la pièce. Pour que le capteur de la pièce décide avec Température, activez « Chauffer selon le capteur de la pièce » ci-dessous.",
             "trv_boost": "Tant que la pièce demande de la chaleur, les têtes thermostatiques reçoivent la Température pendant la chauffe (par défaut la température maximale de la maison) et restent ouvertes jusqu'à ce que la pièce soit chaude ; le reste du temps, elles reçoivent la consigne. La demande de chaleur vient alors du capteur de la pièce, avec l'hystérésis. Nécessite un capteur de température dans la pièce. Seulement avec la commande Température.",
             "use_house_source": "Activé : la chaleur de la pièce vient de la source de chaleur de la maison (radiateurs sur la chaudière). Elle démarre la chaudière quand elle demande de la chaleur (sauf si elle devient une pièce secondaire à l'étape suivante) et ne chauffe que pendant que la chaudière tourne. Désactivé : la pièce a son propre chauffage (radiateur électrique, pompe à chaleur, climatiseur). Elle ne démarre pas la chaudière et chauffe pendant que son propre appareil fonctionne."
           }
@@ -654,7 +654,7 @@
             "room_users": "Utilisée par"
           },
           "data_description": {
-            "temperature_sensors": "Capteurs dans la pièce, utilisés à la place du capteur du thermostat (plus précis quand le thermostat est près d'une source de chaleur). Laissez vide pour utiliser le capteur du thermostat ; obligatoire pour les relais, qui n'ont pas de capteur.",
+            "temperature_sensors": "Capteurs dans la pièce : ils donnent la température de la pièce. Les relais n'ont pas de capteur et en ont besoin ; pour un thermostat, laissez vide pour utiliser le sien. Ils décident quand chauffer avec les relais et avec la commande Marche / arrêt. Avec la commande Température ou Préréglage, c'est le thermostat qui décide, selon son propre capteur ; pour que ces capteurs décident, activez « Chauffer selon le capteur de la pièce » dans Appareils (seulement avec la commande Température).",
             "calibration_mode": "Nécessite un capteur de température de la pièce ci-dessus. Décalage : corrige le capteur de la tête. Température externe : écrit la température de la pièce dans la tête (si elle le permet). Sinon désactivé.",
             "occupancy_sensors": "Capteurs de mouvement / présence de la pièce : quand la pièce reste vide un moment, elle passe en éco même si quelqu'un est à la maison. Laissez vide pour les pièces qui doivent suivre seulement le planning.",
             "humidity_sensor": "Seulement pour l'alerte de risque de moisissure : l'humidité de la pièce, avec la température extérieure de la maison, donne l'humidité au mur le plus froid. Sans lui (ou sans température extérieure), pas d'alerte de moisissure.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Avec plusieurs capteurs : moyenne, le plus froid ou la médiane.",
-            "calibration_entities": "Les entités number de la tête thermostatique (décalage ou température externe).",
+            "calibration_entities": "Les entités number de la tête thermostatique (décalage ou température externe). Par exemple number.bedroom_trv_local_temperature_calibration pour le décalage, number.bedroom_trv_external_temperature_input pour la température externe. Avec la température externe, la tête thermostatique elle-même doit aussi être réglée pour l'utiliser.",
             "hysteresis": "Avec un capteur de pièce, elle décide du hors-gel : en dessous, les têtes thermostatiques sont forcées à s'ouvrir, jusqu'au hors-gel plus cette valeur. Avec « Profiter de la chaudière déjà en marche » : tant que la chaudière tourne pour d'autres pièces, la pièce en profite quand elle est sous sa consigne de moins que cette valeur (elle ne demande pas encore de chaleur)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Planning invalide.",
         "helper_required": "Sélectionnez l'assistant Programmation.",
         "sensor_required": "Les relais ont besoin d'un capteur de température dans la pièce.",
-        "entity_in_room": "{entity} est déjà commandé par {owner}. Un appareil ne peut être commandé que par une seule pièce.",
-        "entity_is_source": "{entity} est la source de chaleur de {owner}. Il ne peut pas aussi être un appareil d'une pièce.",
+        "entity_in_room": "{entity} est déjà commandé par {owner}. Un appareil ne peut être commandé que par une seule pièce. S'il chauffe plusieurs pièces, gardez une seule pièce et ajoutez-y les capteurs de température de toutes. Pour l'utiliser ici, retirez-le d'abord de là-bas.",
+        "entity_is_source": "{entity} est la source de chaleur de {owner}. Il ne peut pas aussi être un appareil d'une pièce. S'il chauffe aussi des radiateurs sans vanne, ajoutez pour eux une pièce chauffée par « Interrupteur (relais) » sans relais choisi, ou, pour un thermostat, réglez « Température de veille de la source » dans la maison.",
         "entity_is_gt_heater": "{entity} est le relais d'un Generic Thermostat utilisé par {owner}. Il ne peut pas aussi être commandé ici.",
         "room_sensor_is_outdoor": "{entity} est le capteur extérieur de {owner}. Choisissez un capteur dans la pièce.",
         "humidity_sensor_is_outdoor": "{entity} appartient à l'appareil du capteur extérieur ou de l'entité météo de {owner} : il mesure dehors. Choisissez un capteur d'humidité dans la pièce.",

@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Selecciona al menos un dispositivo.",
       "sensor_required": "Los relés necesitan un sensor de temperatura de la habitación.",
-      "entity_in_room": "{entity} ya está controlado por {owner}. Un dispositivo solo puede estar controlado por una habitación.",
-      "entity_is_source": "{entity} es la fuente de calor de {owner}. No puede ser también un dispositivo de una habitación.",
+      "entity_in_room": "{entity} ya está controlado por {owner}. Un dispositivo solo puede estar controlado por una habitación. Si calienta varias habitaciones, deja una sola habitación y añádele los sensores de temperatura de todas. Para usarlo aquí, quítalo primero de allí.",
+      "entity_is_source": "{entity} es la fuente de calor de {owner}. No puede ser también un dispositivo de una habitación. Si también calienta radiadores sin válvula, añade para ellos una habitación calentada por «Interruptor (relé)» sin ningún relé elegido, o, si es un termostato, ajusta «Temperatura de reposo de la fuente de calor» en la casa.",
       "entity_is_gt_heater": "{entity} es el relé de un Generic Thermostat usado por {owner}. No puede controlarse también aquí.",
       "room_sensor_is_outdoor": "{entity} es el sensor exterior de {owner}. Elige un sensor de la habitación.",
       "boost_sensor_required": "La calefacción según los sensores de la habitación necesita un sensor de temperatura.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Necesita un sensor de temperatura exterior o una entidad meteorológica (arriba).",
       "weather_required": "La previsión necesita una entidad meteorológica (arriba).",
       "cutoff_required": "La previsión funciona con el corte: activa Apagar la calefacción cuando hace calor fuera.",
-      "entity_in_room": "{entity} ya está controlado por {owner}. Un dispositivo solo puede estar controlado por una habitación.",
-      "entity_is_source": "{entity} es la fuente de calor de {owner}. No puede ser también un dispositivo de una habitación.",
+      "entity_in_room": "{entity} ya está controlado por {owner}. Un dispositivo solo puede estar controlado por una habitación. Si calienta varias habitaciones, deja una sola habitación y añádele los sensores de temperatura de todas. Para usarlo aquí, quítalo primero de allí.",
+      "entity_is_source": "{entity} es la fuente de calor de {owner}. No puede ser también un dispositivo de una habitación. Si también calienta radiadores sin válvula, añade para ellos una habitación calentada por «Interruptor (relé)» sin ningún relé elegido, o, si es un termostato, ajusta «Temperatura de reposo de la fuente de calor» en la casa.",
       "entity_is_gt_heater": "{entity} es el relé de un Generic Thermostat usado por {owner}. No puede controlarse también aquí.",
       "outdoor_is_room_sensor": "{entity} es un sensor de temperatura de {owner}. El sensor exterior debe ser otro sensor.",
       "room_sensor_is_outdoor": "{entity} es el sensor exterior de {owner}. Elige un sensor de la habitación.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "Los termostatos de esta habitación. Si hay varios termostatos en una habitación, todos reciben el mismo comando.",
             "switches": "Los relés que calientan esta habitación. Vacío, con Se calienta con la fuente de calor de la casa activado: radiadores simples sin válvulas, que calientan siempre que funciona la caldera; la habitación arranca la caldera por su sensor de temperatura.",
-            "command_mode": "Temperatura: la integración envía la temperatura de cada nivel (la mayoría de las válvulas termostáticas); una válvula termostática en auto (su propia programación) se pone en modo calor. Preajuste: cada nivel usa un preajuste del termostato, con la temperatura del termostato. Encendido / apagado: el termostato solo se enciende y se apaga, y la integración mantiene la temperatura.",
+            "command_mode": "Temperatura: la integración envía la temperatura de cada nivel (la mayoría de las válvulas termostáticas); una válvula termostática en auto (su propia programación) se pone en modo calor. Preajuste: cada nivel usa un preajuste del termostato, con la temperatura del termostato. Encendido / apagado: el termostato solo se enciende y se apaga, y la integración mantiene la temperatura. Quién decide cuándo calentar: con Temperatura y Preajuste, el termostato, según su propio sensor; con Encendido / apagado, la integración, según el sensor de la habitación. Para que decida el sensor de la habitación con Temperatura, activa «Calentar según el sensor de la habitación» más abajo.",
             "trv_boost": "Mientras la habitación pide calor, las válvulas termostáticas reciben la Temperatura durante la calefacción (por defecto, la temperatura máxima de la casa), así que siguen abiertas hasta que la habitación está caliente; el resto del tiempo reciben el objetivo. La demanda de calor viene entonces del sensor de la habitación, con la histéresis. Necesita un sensor de temperatura en la habitación. Solo con el comando Temperatura.",
             "use_house_source": "Activado: el calor de la habitación viene de la fuente de calor de la casa (radiadores conectados a la caldera): enciende la caldera cuando pide calor (salvo que se convierta en habitación secundaria en el paso siguiente) y solo calienta mientras funciona la caldera. Desactivado: la habitación tiene su propio calor (calefactor eléctrico, bomba de calor, aire acondicionado): no enciende la caldera y calienta mientras funciona su propio dispositivo."
           }
@@ -654,7 +654,7 @@
             "room_users": "Usada por"
           },
           "data_description": {
-            "temperature_sensors": "Sensores en la habitación, usados en lugar del sensor del termostato (más precisos cuando el termostato está junto a una fuente de calor). Déjalo vacío para usar el sensor del termostato; son necesarios para los relés, que no tienen sensor.",
+            "temperature_sensors": "Sensores en la habitación: dan la temperatura de la habitación. Los relés no tienen sensor y necesitan uno; con un termostato, déjalo vacío para usar el suyo. Deciden cuándo calentar con los relés y con el comando Encendido / apagado. Con el comando Temperatura o Preajuste decide el termostato, según su propio sensor; para que decidan estos sensores, activa «Calentar según el sensor de la habitación» en Dispositivos (solo con el comando Temperatura).",
             "calibration_mode": "Necesita un sensor de temperatura de la habitación arriba. Desfase: corrige el sensor de la válvula termostática. Temperatura externa: escribe la temperatura de la habitación en la válvula termostática (si lo admite). Desactivada en otro caso.",
             "occupancy_sensors": "Sensores de movimiento / presencia de la habitación: cuando la habitación está vacía durante un rato, pasa a eco aunque haya alguien en casa. Déjalo vacío para habitaciones que solo deben seguir la programación.",
             "humidity_sensor": "Solo para la alerta de riesgo de moho: la humedad de la habitación, junto con la temperatura exterior de la casa, da la humedad en la pared más fría. Sin él (o sin temperatura exterior) no se envía ninguna alerta de moho.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Con varios sensores: la media, el más frío o la mediana.",
-            "calibration_entities": "Las entidades numéricas de la válvula termostática (desfase o temperatura externa).",
+            "calibration_entities": "Las entidades numéricas de la válvula termostática (desfase o temperatura externa). Por ejemplo, number.bedroom_trv_local_temperature_calibration para el desfase y number.bedroom_trv_external_temperature_input para la temperatura externa. Con la temperatura externa, la propia válvula termostática también debe estar configurada para usarla.",
             "hysteresis": "Con un sensor de habitación, decide la protección antiheladas: por debajo, las válvulas termostáticas se fuerzan a abrirse hasta la protección antiheladas más este valor. Con Aprovechar la caldera en marcha: mientras la caldera funciona para otras habitaciones, la habitación aprovecha para calentarse cuando está por debajo de su objetivo en menos de este valor (aún no pide calor)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Programación no válida.",
         "helper_required": "Selecciona el ayudante de horario.",
         "sensor_required": "Los relés necesitan un sensor de temperatura de la habitación.",
-        "entity_in_room": "{entity} ya está controlado por {owner}. Un dispositivo solo puede estar controlado por una habitación.",
-        "entity_is_source": "{entity} es la fuente de calor de {owner}. No puede ser también un dispositivo de una habitación.",
+        "entity_in_room": "{entity} ya está controlado por {owner}. Un dispositivo solo puede estar controlado por una habitación. Si calienta varias habitaciones, deja una sola habitación y añádele los sensores de temperatura de todas. Para usarlo aquí, quítalo primero de allí.",
+        "entity_is_source": "{entity} es la fuente de calor de {owner}. No puede ser también un dispositivo de una habitación. Si también calienta radiadores sin válvula, añade para ellos una habitación calentada por «Interruptor (relé)» sin ningún relé elegido, o, si es un termostato, ajusta «Temperatura de reposo de la fuente de calor» en la casa.",
         "entity_is_gt_heater": "{entity} es el relé de un Generic Thermostat usado por {owner}. No puede controlarse también aquí.",
         "room_sensor_is_outdoor": "{entity} es el sensor exterior de {owner}. Elige un sensor de la habitación.",
         "humidity_sensor_is_outdoor": "{entity} está en el dispositivo del sensor exterior o de la entidad meteorológica de {owner}: mide en el exterior. Elige un sensor de humedad de la habitación.",

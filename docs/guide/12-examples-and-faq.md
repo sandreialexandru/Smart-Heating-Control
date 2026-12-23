@@ -202,6 +202,12 @@ detected from a temperature drop.
 Almost everything is kept; only the TRV limits learned from the device are not
 (see [chapter 9](09-windows-manual-safety.md#restart-of-home-assistant)).
 
+**The card is missing on the phone ("Custom element doesn't exist"), but works on the computer.**
+The app still holds an old copy of the page. In the Home Assistant app:
+*Settings → Companion app → Troubleshooting → Reset frontend cache*, then close
+the app completely and open it again. In a browser: reload the page with
+Ctrl + F5.
+
 **Does it work with several houses?**
 Yes, every house is a separate entry of the integration. The house services then
 need `config_entry_id`.
@@ -219,3 +225,7 @@ No. The integration is for heating.
 5. **Download the diagnostics** (integration page, ⋮) and attach them when you
    report a problem on GitHub: they hold the configuration and the last 100
    decisions.
+6. **Turn on the debug log** when a device does not do what it should
+   (integration page, ⋮ → *Enable debug logging*), wait until it happens, then
+   turn it off: Home Assistant downloads the log. See
+   [chapter 11](11-entities-and-services.md#debug-log).

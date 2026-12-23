@@ -102,8 +102,8 @@
     "error": {
       "no_devices": "Kies minstens één apparaat.",
       "sensor_required": "Relais hebben een temperatuursensor in de kamer nodig.",
-      "entity_in_room": "{entity} wordt al aangestuurd door {owner}. Een apparaat kan maar door één kamer worden aangestuurd.",
-      "entity_is_source": "{entity} is de warmtebron van {owner}. Het kan niet ook een apparaat van een kamer zijn.",
+      "entity_in_room": "{entity} wordt al aangestuurd door {owner}. Een apparaat kan maar door één kamer worden aangestuurd. Verwarmt het meerdere kamers, houd dan één kamer en voeg daar de temperatuursensoren van al die kamers aan toe. Om het hier te gebruiken, verwijder het eerst daar.",
+      "entity_is_source": "{entity} is de warmtebron van {owner}. Het kan niet ook een apparaat van een kamer zijn. Verwarmt het ook radiatoren zonder kraan, voeg daarvoor dan een kamer toe met 'Schakelaar (relais)' zonder gekozen relais, of stel bij een thermostaat in het huis 'Ruststand-temperatuur van de warmtebron' in.",
       "entity_is_gt_heater": "{entity} is het relais van een Generic Thermostat van {owner}. Het kan hier niet ook worden aangestuurd.",
       "room_sensor_is_outdoor": "{entity} is de buitensensor van {owner}. Kies een sensor in de kamer.",
       "boost_sensor_required": "Verwarmen op de kamersensoren heeft een temperatuursensor nodig.",
@@ -483,8 +483,8 @@
       "outdoor_required": "Heeft een buitentemperatuursensor of een weerentiteit nodig (hierboven).",
       "weather_required": "De voorspelling heeft een weerentiteit nodig (hierboven).",
       "cutoff_required": "De voorspelling werkt samen met de afschakeling: zet 'Verwarming uit als het buiten warm is' aan.",
-      "entity_in_room": "{entity} wordt al aangestuurd door {owner}. Een apparaat kan maar door één kamer worden aangestuurd.",
-      "entity_is_source": "{entity} is de warmtebron van {owner}. Het kan niet ook een apparaat van een kamer zijn.",
+      "entity_in_room": "{entity} wordt al aangestuurd door {owner}. Een apparaat kan maar door één kamer worden aangestuurd. Verwarmt het meerdere kamers, houd dan één kamer en voeg daar de temperatuursensoren van al die kamers aan toe. Om het hier te gebruiken, verwijder het eerst daar.",
+      "entity_is_source": "{entity} is de warmtebron van {owner}. Het kan niet ook een apparaat van een kamer zijn. Verwarmt het ook radiatoren zonder kraan, voeg daarvoor dan een kamer toe met 'Schakelaar (relais)' zonder gekozen relais, of stel bij een thermostaat in het huis 'Ruststand-temperatuur van de warmtebron' in.",
       "entity_is_gt_heater": "{entity} is het relais van een Generic Thermostat van {owner}. Het kan hier niet ook worden aangestuurd.",
       "outdoor_is_room_sensor": "{entity} is een temperatuursensor van {owner}. De buitensensor moet een andere sensor zijn.",
       "room_sensor_is_outdoor": "{entity} is de buitensensor van {owner}. Kies een sensor in de kamer.",
@@ -543,7 +543,7 @@
           "data_description": {
             "climates": "De thermostaten van deze kamer. Meerdere thermostaten in één kamer krijgen allemaal dezelfde opdracht.",
             "switches": "De relais die deze kamer verwarmen. Leeg, met Verwarmt via de warmtebron van het huis aan: gewone radiatoren zonder kranen, die verwarmen zodra de ketel draait; de ruimte start de ketel via haar temperatuursensor.",
-            "command_mode": "Temperatuur: de integratie stuurt de temperatuur van elk niveau (de meeste radiatorkranen); een radiatorkraan in automatisch (eigen schema) wordt op verwarmen gezet. Preset: elk niveau gebruikt een preset van de thermostaat, met de temperatuur van de thermostaat. Aan / uit: de thermostaat wordt alleen aan- en uitgezet, de integratie bewaakt de temperatuur.",
+            "command_mode": "Temperatuur: de integratie stuurt de temperatuur van elk niveau (de meeste radiatorkranen); een radiatorkraan in automatisch (eigen schema) wordt op verwarmen gezet. Preset: elk niveau gebruikt een preset van de thermostaat, met de temperatuur van de thermostaat. Aan / uit: de thermostaat wordt alleen aan- en uitgezet, de integratie bewaakt de temperatuur. Wie bepaalt wanneer er verwarmd wordt: bij Temperatuur en Preset de thermostaat, op zijn eigen sensor; bij Aan / uit de integratie, op de kamersensor. Zet hieronder 'Verwarmen op de kamersensor' aan om bij Temperatuur de kamersensor te laten bepalen.",
             "trv_boost": "Zolang de kamer om warmte vraagt, krijgen de radiatorkranen de Temperatuur tijdens verwarmen (standaard de maximumtemperatuur van het huis) en blijven ze open tot de kamer warm is; de rest van de tijd krijgen ze de doeltemperatuur. De warmtevraag komt dan van de kamersensor, met de hysterese. Heeft een temperatuursensor in de kamer nodig. Alleen met de aansturing Temperatuur.",
             "use_house_source": "Aan: de warmte van de kamer komt van de warmtebron van het huis (radiatoren op de ketel). Hij start de ketel als hij om warmte vraagt (tenzij hij in de volgende stap een bijkamer wordt) en verwarmt alleen zolang de ketel draait. Uit: de kamer heeft zijn eigen warmte (elektrische kachel, warmtepomp, airco). Hij start de ketel niet en verwarmt zolang zijn eigen apparaat draait."
           }
@@ -654,7 +654,7 @@
             "room_users": "Gebruikt door"
           },
           "data_description": {
-            "temperature_sensors": "Sensoren in de kamer, gebruikt in plaats van de sensor van de thermostaat (nauwkeuriger als de thermostaat naast een warmtebron zit). Laat leeg om de sensor van de thermostaat te gebruiken; nodig voor relais, want die hebben geen sensor.",
+            "temperature_sensors": "Sensoren in de kamer: zij geven de kamertemperatuur. Relais hebben geen sensor en hebben er een nodig; laat bij een thermostaat leeg om zijn eigen sensor te gebruiken. Bij relais en bij de aansturing Aan / uit bepalen zij wanneer er verwarmd wordt. Bij de aansturing Temperatuur of Preset bepaalt de thermostaat dat, op zijn eigen sensor; zet 'Verwarmen op de kamersensor' aan bij Apparaten om deze sensoren te laten bepalen (alleen met de aansturing Temperatuur).",
             "calibration_mode": "Heeft hierboven een temperatuursensor van de kamer nodig. Offset: corrigeert de sensor van de radiatorkraan. Externe temperatuur: schrijft de kamertemperatuur in de radiatorkraan (als die dat ondersteunt). Anders uit.",
             "occupancy_sensors": "Bewegings- / aanwezigheidssensoren van de kamer: is de kamer een tijdje leeg, dan gaat hij naar eco, ook als er iemand thuis is. Laat leeg voor kamers die alleen het schema moeten volgen.",
             "humidity_sensor": "Alleen voor de schimmelmelding: de vochtigheid van de kamer geeft samen met de buitentemperatuur van het huis de vochtigheid bij de koudste muur. Zonder deze sensor (of zonder buitentemperatuur) komt er geen schimmelmelding.",
@@ -734,7 +734,7 @@
           },
           "data_description": {
             "temperature_aggregation": "Met meerdere sensoren: gemiddelde, de koudste of de mediaan.",
-            "calibration_entities": "De number-entiteiten van de radiatorkraan (offset of externe temperatuur).",
+            "calibration_entities": "De number-entiteiten van de radiatorkraan (offset of externe temperatuur). Bijvoorbeeld number.bedroom_trv_local_temperature_calibration voor de offset, number.bedroom_trv_external_temperature_input voor de externe temperatuur. Bij de externe temperatuur moet de radiatorkraan zelf ook ingesteld zijn om die te gebruiken.",
             "hysteresis": "Met een kamersensor bepaalt deze de vorstbeveiliging: daaronder worden de radiatorkranen opengezet, tot vorstbeveiliging plus deze waarde. Met 'Meeverwarmen als de ketel toch draait': zolang de ketel voor andere kamers draait, verwarmt de kamer mee als hij minder dan deze waarde onder zijn doeltemperatuur zit (hij vraagt nog niet om warmte)."
           }
         },
@@ -862,8 +862,8 @@
         "invalid_schedule": "Ongeldig schema.",
         "helper_required": "Kies de schemahulp.",
         "sensor_required": "Relais hebben een temperatuursensor in de kamer nodig.",
-        "entity_in_room": "{entity} wordt al aangestuurd door {owner}. Een apparaat kan maar door één kamer worden aangestuurd.",
-        "entity_is_source": "{entity} is de warmtebron van {owner}. Het kan niet ook een apparaat van een kamer zijn.",
+        "entity_in_room": "{entity} wordt al aangestuurd door {owner}. Een apparaat kan maar door één kamer worden aangestuurd. Verwarmt het meerdere kamers, houd dan één kamer en voeg daar de temperatuursensoren van al die kamers aan toe. Om het hier te gebruiken, verwijder het eerst daar.",
+        "entity_is_source": "{entity} is de warmtebron van {owner}. Het kan niet ook een apparaat van een kamer zijn. Verwarmt het ook radiatoren zonder kraan, voeg daarvoor dan een kamer toe met 'Schakelaar (relais)' zonder gekozen relais, of stel bij een thermostaat in het huis 'Ruststand-temperatuur van de warmtebron' in.",
         "entity_is_gt_heater": "{entity} is het relais van een Generic Thermostat van {owner}. Het kan hier niet ook worden aangestuurd.",
         "room_sensor_is_outdoor": "{entity} is de buitensensor van {owner}. Kies een sensor in de kamer.",
         "humidity_sensor_is_outdoor": "{entity} hoort bij het apparaat van de buitensensor of de weerentiteit van {owner}: het meet buiten. Kies een vochtigheidssensor in de kamer.",

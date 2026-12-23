@@ -57,3 +57,11 @@ Analiză a proiectelor de încălzire asemănătoare, a ghidului de design Home 
 | Slider confort / eficiență | — | nu facem | Histerezisul, inerția și oprirea anticipată fac deja asta, cu sens clar. |
 | Comparația cu alte case | — | nu facem | SHC nu are și nu trebuie să aibă date din afara casei. |
 
+## Din discuția de interfață (2026-12-23)
+
+Macheta *shc-mockup.png* (2026-12-23), în stilul panoului, cu cifre de exemplu.
+
+| Idee | Stare | Note |
+|---|---|---|
+| Rezumatul ultimelor 7 zile, în ore | de decis | În cardul casei un rând: „Last 7 days · 32 h, 4 h less than the week before”. În panou (Statistics): același total, o bară pe zi (ziua cu cea mai multă încălzire iese în evidență), orele cu casa ținută jos cât nu e nimeni acasă și orele de oprire optimă. Doar ore, fără bani (SHC nu știe prețul). Din ce înregistrează deja SHC (timpul de încălzire, timpul plecat, timpul în oprirea optimă); nou e doar calculul față de săptămâna dinainte. Mai puțin = verde, mai mult = neutru (o săptămână mai rece cere mai multă căldură). De decis: ultimele 7 zile sau săptămâna întreagă luni–duminică; barele și în card sau doar în panou (în card îl fac vizibil mai înalt pe telefon). Înrudit cu *Rezumat săptămânal opțional, prin notificare* de mai sus. Pornit de la cererea de pe Reddit (Maxiride): nu știa dacă încălzirea automată îl costă mai puțin. |
+| „Gata la 07:00” în lista camerelor | de decis | Camera care se încălzește dinainte (pornirea optimă) arată în rândul ei „Warming up · ready at 07:00” și o bară subțire cu cât mai e până la țintă; camera care încă așteaptă: „Eco 17.0° · starts 08:10, ready 09:00”; camera care doar își ține temperatura rămâne ca azi. Pornirea optimă e una dintre funcțiile principale, dar azi aproape nu se vede. |

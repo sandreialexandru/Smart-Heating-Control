@@ -23,6 +23,7 @@ from .const import (
     CALIBRATION_OFFSET,
     COMMAND_HVAC,
     COMMAND_PRESET,
+    COMMAND_TEMPERATURE,
     CONF_AREA,
     CONF_BOILER_ENTITY,
     CONF_CALIBRATION_ENTITIES,
@@ -214,8 +215,13 @@ class RoomSubentryFlow(_UnitForms, ConfigSubentryFlow):
         return _kept(user_input, self._unit())
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None) -> SubentryFlowResult:
-        """Start a new room."""
-        self._data = dict(ROOM_DEFAULTS)
+        """Start a new room.
+
+        Its command starts at Temperature, not at the default of a saved room
+        without one (that stays as it was): some presets are not the room's
+        (Tado: of the whole home, following its own schedule).
+        """
+        self._data = {**ROOM_DEFAULTS, CONF_COMMAND_MODE: COMMAND_TEMPERATURE}
         return await self.async_step_basics(user_input)
 
     async def async_step_reconfigure(

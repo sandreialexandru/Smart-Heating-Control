@@ -9,6 +9,9 @@ GitHub releases.
 
 ### Improved
 
+- 🌡️ **A new room starts with the *Temperature* command** (before: *Preset*), which
+  suits most thermostats. The form and the guide say when *Preset* does not fit: with
+  Tado the presets are for the whole home. Saved rooms keep their command.
 - ⚙️ **Settings from the panel**: a gear in the top bar opens the page of the integration
   (administrators only).
 - 💬 **The room settings say who decides when to heat**: with the *Temperature* or

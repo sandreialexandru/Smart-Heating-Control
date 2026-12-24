@@ -58,28 +58,32 @@
         "title": "Tænd/sluk-styring",
         "data": {
           "temperature_sensors": "Temperatursensorer",
-          "hysteresis": "Hysterese",
+          "hysteresis": "Kuldetolerance",
           "min_on_minutes": "Minimum tændt tid",
           "min_off_minutes": "Minimum slukket tid",
-          "inertia_control": "Brug den indlærte træghed"
+          "inertia_control": "Brug den indlærte træghed",
+          "tolerance_hot": "Varmetolerance"
         },
         "description": "Integrationen tænder og slukker for varmen omkring måltemperaturen.",
         "data_description": {
           "temperature_sensors": "Sensorer i rummet, som bruges i stedet for termostatens sensor (mere nøjagtigt, når termostaten sidder tæt på en varmekilde). Lad feltet stå tomt for at bruge termostatens sensor; påkrævet for relæer, som ikke har nogen sensor.",
-          "hysteresis": "Opvarmningen starter under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi.",
+          "hysteresis": "Varmen starter, når rummet falder så langt under målet: 0,5 med målet 22 starter den ved 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
           "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
           "min_off_minutes": "Minimum tid slukket mellem to starter.",
-          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør."
+          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør.",
+          "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Hysterese"
+          "hysteresis": "Kuldetolerance",
+          "tolerance_hot": "Varmetolerance"
         },
         "description": "Termostaten holder temperaturen; integrationen sender kun niveauet eller temperaturen.",
         "data_description": {
-          "hysteresis": "Denne termostat rapporterer ikke, hvornår den varmer (ingen hvac_action): den regnes som varmende fra så langt under sin indstillede temperatur til så langt over den, ligesom et relæ. Bruges til varmebehov, fyr, opvarmningstid, indlæring og som komfortgrænse for optimalt stop."
+          "hysteresis": "Denne termostat fortæller ikke, hvornår den varmer (ingen hvac_action): den tæller som varmende fra så langt under sin indstillede temperatur op til varmetolerancen over den, som et relæ. Bruges til varmebehovet, kedlen, varmetiden, indlæringen og som komfort for det optimale stop.",
+          "tolerance_hot": "Hvor langt over sin indstillede temperatur denne termostat stadig tæller som varmende: 0 stopper ved den indstillede temperatur. Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "heating_boost": {
@@ -88,14 +92,16 @@
         "data": {
           "temperature_sensors": "Temperatursensorer",
           "trv_boost_temperature": "Temperatur under opvarmning",
-          "hysteresis": "Hysterese",
-          "inertia_control": "Brug den indlærte træghed"
+          "hysteresis": "Kuldetolerance",
+          "inertia_control": "Brug den indlærte træghed",
+          "tolerance_hot": "Varmetolerance"
         },
         "data_description": {
           "temperature_sensors": "Sensorer i boligens rum: varmebehovet afgøres ud fra dem og ikke ud fra sensoren i termostaten eller radiatortermostaterne.",
           "trv_boost_temperature": "Sendes til termostaten (eller radiatortermostaterne), mens boligen beder om varme, aldrig under måltemperaturen og aldrig over boligens eller enhedens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
-          "hysteresis": "Boligen beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af dens sensorer.",
-          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af hysteresebåndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
+          "hysteresis": "Rummet beder om varme, når dets følere måler så langt under målet: 0,5 med målet 22 fra 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
+          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af hysteresebåndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør.",
+          "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       }
     },
@@ -301,28 +307,32 @@
         "title": "Tænd/sluk-styring",
         "data": {
           "temperature_sensors": "Temperatursensorer",
-          "hysteresis": "Hysterese",
+          "hysteresis": "Kuldetolerance",
           "min_on_minutes": "Minimum tændt tid",
           "min_off_minutes": "Minimum slukket tid",
-          "inertia_control": "Brug den indlærte træghed"
+          "inertia_control": "Brug den indlærte træghed",
+          "tolerance_hot": "Varmetolerance"
         },
         "description": "Integrationen tænder og slukker for varmen omkring måltemperaturen.",
         "data_description": {
           "temperature_sensors": "Sensorer i rummet, som bruges i stedet for termostatens sensor (mere nøjagtigt, når termostaten sidder tæt på en varmekilde). Lad feltet stå tomt for at bruge termostatens sensor; påkrævet for relæer, som ikke har nogen sensor.",
-          "hysteresis": "Opvarmningen starter under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi.",
+          "hysteresis": "Varmen starter, når rummet falder så langt under målet: 0,5 med målet 22 starter den ved 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
           "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
           "min_off_minutes": "Minimum tid slukket mellem to starter.",
-          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør."
+          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør.",
+          "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Hysterese"
+          "hysteresis": "Kuldetolerance",
+          "tolerance_hot": "Varmetolerance"
         },
         "description": "Termostaten holder temperaturen; integrationen sender kun niveauet eller temperaturen.",
         "data_description": {
-          "hysteresis": "Denne termostat rapporterer ikke, hvornår den varmer (ingen hvac_action): den regnes som varmende fra så langt under sin indstillede temperatur til så langt over den, ligesom et relæ. Bruges til varmebehov, fyr, opvarmningstid, indlæring og som komfortgrænse for optimalt stop."
+          "hysteresis": "Denne termostat fortæller ikke, hvornår den varmer (ingen hvac_action): den tæller som varmende fra så langt under sin indstillede temperatur op til varmetolerancen over den, som et relæ. Bruges til varmebehovet, kedlen, varmetiden, indlæringen og som komfort for det optimale stop.",
+          "tolerance_hot": "Hvor langt over sin indstillede temperatur denne termostat stadig tæller som varmende: 0 stopper ved den indstillede temperatur. Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "presence_details": {
@@ -434,14 +444,16 @@
         "data": {
           "temperature_sensors": "Temperatursensorer",
           "trv_boost_temperature": "Temperatur under opvarmning",
-          "hysteresis": "Hysterese",
-          "inertia_control": "Brug den indlærte træghed"
+          "hysteresis": "Kuldetolerance",
+          "inertia_control": "Brug den indlærte træghed",
+          "tolerance_hot": "Varmetolerance"
         },
         "data_description": {
           "temperature_sensors": "Sensorer i boligens rum: varmebehovet afgøres ud fra dem og ikke ud fra sensoren i termostaten eller radiatortermostaterne.",
           "trv_boost_temperature": "Sendes til termostaten (eller radiatortermostaterne), mens boligen beder om varme, aldrig under måltemperaturen og aldrig over boligens eller enhedens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
-          "hysteresis": "Boligen beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af dens sensorer.",
-          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af hysteresebåndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
+          "hysteresis": "Rummet beder om varme, når dets følere måler så langt under målet: 0,5 med målet 22 fra 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
+          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af hysteresebåndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør.",
+          "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "boiler_source": {
@@ -574,26 +586,30 @@
           "title": "Tænd/sluk-styring",
           "description": "Integrationen tænder og slukker for varmen omkring måltemperaturen.",
           "data": {
-            "hysteresis": "Hysterese",
+            "hysteresis": "Kuldetolerance",
             "min_on_minutes": "Minimum tændt tid",
             "min_off_minutes": "Minimum slukket tid",
-            "inertia_control": "Brug den indlærte træghed"
+            "inertia_control": "Brug den indlærte træghed",
+            "tolerance_hot": "Varmetolerance"
           },
           "data_description": {
-            "hysteresis": "Opvarmningen starter under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi.",
+            "hysteresis": "Varmen starter, når rummet falder så langt under målet: 0,5 med målet 22 starter den ved 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
             "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
             "min_off_minutes": "Minimum tid slukket mellem to starter.",
-            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør."
+            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør.",
+            "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
           }
         },
         "control_thermostat": {
           "title": "Termostat",
           "description": "Termostaten holder temperaturen; integrationen sender kun niveauet eller temperaturen.",
           "data": {
-            "hysteresis": "Hysterese"
+            "hysteresis": "Kuldetolerance",
+            "tolerance_hot": "Varmetolerance"
           },
           "data_description": {
-            "hysteresis": "Denne termostat rapporterer ikke, hvornår den varmer (ingen hvac_action): den regnes som varmende fra så langt under sin indstillede temperatur til så langt over den, ligesom et relæ. Bruges til varmebehov, fyr, opvarmningstid, indlæring og som komfortgrænse for optimalt stop."
+            "hysteresis": "Denne termostat fortæller ikke, hvornår den varmer (ingen hvac_action): den tæller som varmende fra så langt under sin indstillede temperatur op til varmetolerancen over den, som et relæ. Bruges til varmebehovet, kedlen, varmetiden, indlæringen og som komfort for det optimale stop.",
+            "tolerance_hot": "Hvor langt over sin indstillede temperatur denne termostat stadig tæller som varmende: 0 stopper ved den indstillede temperatur. Indtil den er sat, den samme som kuldetolerancen."
           }
         },
         "levels": {
@@ -732,7 +748,7 @@
           "data": {
             "temperature_aggregation": "Flere sensorer",
             "calibration_entities": "Kalibreringsentiteter",
-            "hysteresis": "Hysterese"
+            "hysteresis": "Kuldetolerance"
           },
           "data_description": {
             "temperature_aggregation": "Ved flere sensorer: gennemsnit, den koldeste eller medianen.",
@@ -809,13 +825,15 @@
           "description": "Mens rummet beder om varme, får radiatortermostaterne temperaturen under opvarmning, og resten af tiden måltemperaturen. Rummet beder om varme fra måltemperaturen minus hysteresen til måltemperaturen plus hysteresen, målt af rumsensoren.",
           "data": {
             "trv_boost_temperature": "Temperatur under opvarmning",
-            "hysteresis": "Hysterese",
-            "inertia_control": "Brug den indlærte træghed"
+            "hysteresis": "Kuldetolerance",
+            "inertia_control": "Brug den indlærte træghed",
+            "tolerance_hot": "Varmetolerance"
           },
           "data_description": {
             "trv_boost_temperature": "Sendes til radiatortermostaterne, mens rummet beder om varme, aldrig under måltemperaturen og aldrig over boligens eller radiatortermostatens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
-            "hysteresis": "Rummet beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af rumsensoren.",
-            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
+            "hysteresis": "Rummet beder om varme, når dets følere måler så langt under målet: 0,5 med målet 22 fra 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
+            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør.",
+            "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
           }
         },
         "occupancy": {

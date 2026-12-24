@@ -58,28 +58,32 @@
         "title": "Ein / Aus-Steuerung",
         "data": {
           "temperature_sensors": "Temperatursensoren",
-          "hysteresis": "Hysterese",
+          "hysteresis": "Kältetoleranz",
           "min_on_minutes": "Mindestlaufzeit",
           "min_off_minutes": "Mindestpause",
-          "inertia_control": "Gelernte Trägheit nutzen"
+          "inertia_control": "Gelernte Trägheit nutzen",
+          "tolerance_hot": "Wärmetoleranz"
         },
         "description": "Die Integration schaltet die Heizung rund um die Zieltemperatur ein und aus.",
         "data_description": {
           "temperature_sensors": "Sensoren im Raum, die statt des Thermostatsensors genutzt werden sollen, z. B. wenn das Thermostat wegen seiner Lage neben der Wärmequelle eine zu hohe Temperatur misst. Leer lassen, wenn kein separater Sensor genutzt werden soll. Für Relais erforderlich, da sie keinen eigenen Sensor haben.",
-          "hysteresis": "Die Heizung startet unterhalb der Zieltemperatur minus diesem Wert und stoppt oberhalb der Zieltemperatur plus diesem Wert.",
+          "hysteresis": "Die Heizung startet, wenn der Raum so weit unter das Ziel fällt: 0,5 bei einem Ziel von 22 startet sie bei 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
           "min_on_minutes": "Wie lange mindestens geheizt wird. 0 für Heizgeräte, denen kurze Takte nichts ausmachen.",
           "min_off_minutes": "Wie lange mindestens zwischen zwei Starts pausiert wird.",
-          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, wird diese etwas früher gestoppt, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze der Hysterese bringen wird. Hingegen startet die Heizung etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Hysterese entscheidet."
+          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, wird diese etwas früher gestoppt, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze der Hysterese bringen wird. Hingegen startet die Heizung etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Hysterese entscheidet.",
+          "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
       "heating_thermostat": {
         "title": "Thermostat",
         "data": {
-          "hysteresis": "Hysterese"
+          "hysteresis": "Kältetoleranz",
+          "tolerance_hot": "Wärmetoleranz"
         },
         "description": "Das Thermostat hält die Temperatur selbstständig. Die Integration schickt nur die Stufe oder die Temperatur an das Thermostat.",
         "data_description": {
-          "hysteresis": "Dieses Thermostat meldet nicht, wann es heizt (kein hvac_action): Es gilt als heizend von diesem Abstand unter seiner Solltemperatur bis zu diesem Abstand darüber, wie ein Relais. Wird für den Wärmebedarf, den Kessel, die Heizzeit, das Lernen und als Komfortgrenze für den optimalen Stopp genutzt."
+          "hysteresis": "Dieses Thermostat meldet nicht, wann es heizt (kein hvac_action): es gilt als heizend von so weit unter seiner eingestellten Temperatur bis zur Wärmetoleranz darüber, wie ein Relais. Genutzt für den Wärmebedarf, den Kessel, die Heizzeit, das Lernen und als Komfort des optimalen Stopps.",
+          "tolerance_hot": "Wie weit über seiner eingestellten Temperatur dieses Thermostat noch als heizend gilt: 0 stoppt an der eingestellten Temperatur. Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
       "heating_boost": {
@@ -88,14 +92,16 @@
         "data": {
           "temperature_sensors": "Temperatursensoren",
           "trv_boost_temperature": "Temperatur beim Heizen",
-          "hysteresis": "Hysterese",
-          "inertia_control": "Gelernte Trägheit nutzen"
+          "hysteresis": "Kältetoleranz",
+          "inertia_control": "Gelernte Trägheit nutzen",
+          "tolerance_hot": "Wärmetoleranz"
         },
         "data_description": {
           "temperature_sensors": "Sensoren in den Räumen des Hauses: Nach ihnen wird der Wärmebedarf entschieden, nicht nach dem Sensor des Thermostats oder der Heizkörperthermostate.",
           "trv_boost_temperature": "Wird an das Thermostat (oder die Heizkörperthermostate) geschickt, solange das Haus Wärme anfordert – nie unter der Zieltemperatur und nie über der Höchsttemperatur des Hauses oder des Geräts. Leer = Höchsttemperatur des Hauses.",
-          "hysteresis": "Das Haus fordert Wärme unter Zieltemperatur minus diesem Wert an und hört über Zieltemperatur plus diesem Wert auf, gemessen von seinen Sensoren.",
-          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet."
+          "hysteresis": "Der Raum fordert Wärme an, wenn seine Sensoren so weit unter dem Ziel messen: 0,5 bei einem Ziel von 22 ab 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
+          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet.",
+          "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       }
     },
@@ -301,28 +307,32 @@
         "title": "Ein / Aus-Steuerung",
         "data": {
           "temperature_sensors": "Temperatursensoren",
-          "hysteresis": "Hysterese",
+          "hysteresis": "Kältetoleranz",
           "min_on_minutes": "Mindestlaufzeit",
           "min_off_minutes": "Mindestpause",
-          "inertia_control": "Gelernte Trägheit nutzen"
+          "inertia_control": "Gelernte Trägheit nutzen",
+          "tolerance_hot": "Wärmetoleranz"
         },
         "description": "Die Integration schaltet die Heizung rund um die Zieltemperatur ein und aus.",
         "data_description": {
           "temperature_sensors": "Sensoren im Raum, die statt des Thermostatsensors genutzt werden (genauer, wenn das Thermostat neben einer Wärmequelle sitzt). Leer lassen, um den Thermostatsensor zu nutzen; für Relais nötig, da sie keinen Sensor haben.",
-          "hysteresis": "Die Heizung startet unter Zieltemperatur minus diesem Wert und stoppt über Zieltemperatur plus diesem Wert.",
+          "hysteresis": "Die Heizung startet, wenn der Raum so weit unter das Ziel fällt: 0,5 bei einem Ziel von 22 startet sie bei 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
           "min_on_minutes": "Wie lange mindestens geheizt wird. 0 für Heizgeräte, denen kurze Takte nichts ausmachen.",
           "min_off_minutes": "Wie lange mindestens zwischen zwei Starts pausiert wird.",
-          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze der Hysterese bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Hysterese entscheidet."
+          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze der Hysterese bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Hysterese entscheidet.",
+          "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
       "heating_thermostat": {
         "title": "Thermostat",
         "data": {
-          "hysteresis": "Hysterese"
+          "hysteresis": "Kältetoleranz",
+          "tolerance_hot": "Wärmetoleranz"
         },
         "description": "Das Thermostat hält die Temperatur selbst; die Integration schickt nur die Stufe oder die Temperatur.",
         "data_description": {
-          "hysteresis": "Dieses Thermostat meldet nicht, wann es heizt (kein hvac_action): Es gilt als heizend von diesem Abstand unter seiner Solltemperatur bis zu diesem Abstand darüber, wie ein Relais. Wird für den Wärmebedarf, den Kessel, die Heizzeit, das Lernen und als Komfortgrenze für den optimalen Stopp genutzt."
+          "hysteresis": "Dieses Thermostat meldet nicht, wann es heizt (kein hvac_action): es gilt als heizend von so weit unter seiner eingestellten Temperatur bis zur Wärmetoleranz darüber, wie ein Relais. Genutzt für den Wärmebedarf, den Kessel, die Heizzeit, das Lernen und als Komfort des optimalen Stopps.",
+          "tolerance_hot": "Wie weit über seiner eingestellten Temperatur dieses Thermostat noch als heizend gilt: 0 stoppt an der eingestellten Temperatur. Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
       "presence_details": {
@@ -434,14 +444,16 @@
         "data": {
           "temperature_sensors": "Temperatursensoren",
           "trv_boost_temperature": "Temperatur beim Heizen",
-          "hysteresis": "Hysterese",
-          "inertia_control": "Gelernte Trägheit nutzen"
+          "hysteresis": "Kältetoleranz",
+          "inertia_control": "Gelernte Trägheit nutzen",
+          "tolerance_hot": "Wärmetoleranz"
         },
         "data_description": {
           "temperature_sensors": "Sensoren in den Räumen des Hauses: Nach ihnen wird der Wärmebedarf entschieden, nicht nach dem Sensor des Thermostats oder der Heizkörperthermostate.",
           "trv_boost_temperature": "Wird an das Thermostat (oder die Heizkörperthermostate) geschickt, solange das Haus Wärme anfordert – nie unter der Zieltemperatur und nie über der Höchsttemperatur des Hauses oder des Geräts. Leer = Höchsttemperatur des Hauses.",
-          "hysteresis": "Das Haus fordert Wärme unter Zieltemperatur minus diesem Wert an und hört über Zieltemperatur plus diesem Wert auf, gemessen von seinen Sensoren.",
-          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet."
+          "hysteresis": "Der Raum fordert Wärme an, wenn seine Sensoren so weit unter dem Ziel messen: 0,5 bei einem Ziel von 22 ab 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
+          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet.",
+          "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
       "boiler_source": {
@@ -574,26 +586,30 @@
           "title": "Ein / Aus-Steuerung",
           "description": "Die Integration schaltet die Heizung rund um die Zieltemperatur ein und aus.",
           "data": {
-            "hysteresis": "Hysterese",
+            "hysteresis": "Kältetoleranz",
             "min_on_minutes": "Mindestlaufzeit",
             "min_off_minutes": "Mindestpause",
-            "inertia_control": "Gelernte Trägheit nutzen"
+            "inertia_control": "Gelernte Trägheit nutzen",
+            "tolerance_hot": "Wärmetoleranz"
           },
           "data_description": {
-            "hysteresis": "Die Heizung startet unter Zieltemperatur minus diesem Wert und stoppt über Zieltemperatur plus diesem Wert.",
+            "hysteresis": "Die Heizung startet, wenn der Raum so weit unter das Ziel fällt: 0,5 bei einem Ziel von 22 startet sie bei 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
             "min_on_minutes": "Wie lange mindestens geheizt wird. 0 für Heizgeräte, denen kurze Takte nichts ausmachen.",
             "min_off_minutes": "Wie lange mindestens zwischen zwei Starts pausiert wird.",
-            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze der Hysterese bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Hysterese entscheidet."
+            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze der Hysterese bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Hysterese entscheidet.",
+            "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
           }
         },
         "control_thermostat": {
           "title": "Thermostat",
           "description": "Das Thermostat hält die Temperatur selbst; die Integration schickt nur die Stufe oder die Temperatur.",
           "data": {
-            "hysteresis": "Hysterese"
+            "hysteresis": "Kältetoleranz",
+            "tolerance_hot": "Wärmetoleranz"
           },
           "data_description": {
-            "hysteresis": "Dieses Thermostat meldet nicht, wann es heizt (kein hvac_action): Es gilt als heizend von diesem Abstand unter seiner Solltemperatur bis zu diesem Abstand darüber, wie ein Relais. Wird für den Wärmebedarf, den Kessel, die Heizzeit, das Lernen und als Komfortgrenze für den optimalen Stopp genutzt."
+            "hysteresis": "Dieses Thermostat meldet nicht, wann es heizt (kein hvac_action): es gilt als heizend von so weit unter seiner eingestellten Temperatur bis zur Wärmetoleranz darüber, wie ein Relais. Genutzt für den Wärmebedarf, den Kessel, die Heizzeit, das Lernen und als Komfort des optimalen Stopps.",
+            "tolerance_hot": "Wie weit über seiner eingestellten Temperatur dieses Thermostat noch als heizend gilt: 0 stoppt an der eingestellten Temperatur. Bis sie gesetzt ist, gleich der Kältetoleranz."
           }
         },
         "levels": {
@@ -732,7 +748,7 @@
           "data": {
             "temperature_aggregation": "Mehrere Sensoren",
             "calibration_entities": "Kalibrierungs-Entitäten",
-            "hysteresis": "Hysterese"
+            "hysteresis": "Kältetoleranz"
           },
           "data_description": {
             "temperature_aggregation": "Bei mehreren Sensoren: Mittelwert, der kälteste oder der Median.",
@@ -809,13 +825,15 @@
           "description": "Solange der Raum Wärme anfordert, bekommen die Heizkörperthermostate die Temperatur beim Heizen, sonst die Zieltemperatur. Der Raum fordert Wärme von Zieltemperatur minus Hysterese bis Zieltemperatur plus Hysterese an, gemessen vom Raumsensor.",
           "data": {
             "trv_boost_temperature": "Temperatur beim Heizen",
-            "hysteresis": "Hysterese",
-            "inertia_control": "Gelernte Trägheit nutzen"
+            "hysteresis": "Kältetoleranz",
+            "inertia_control": "Gelernte Trägheit nutzen",
+            "tolerance_hot": "Wärmetoleranz"
           },
           "data_description": {
             "trv_boost_temperature": "Wird an die Heizkörperthermostate geschickt, solange der Raum Wärme anfordert – nie unter der Zieltemperatur und nie über der Höchsttemperatur des Hauses oder der Heizkörperthermostate. Leer = Höchsttemperatur des Hauses.",
-            "hysteresis": "Der Raum fordert Wärme unter Zieltemperatur minus diesem Wert an und hört über Zieltemperatur plus diesem Wert auf, gemessen vom Raumsensor.",
-            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, endet das Heizen etwas früher, wenn die bereits abgegebene Wärme den Raum von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet."
+            "hysteresis": "Der Raum fordert Wärme an, wenn seine Sensoren so weit unter dem Ziel messen: 0,5 bei einem Ziel von 22 ab 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
+            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, endet das Heizen etwas früher, wenn die bereits abgegebene Wärme den Raum von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet.",
+            "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
           }
         },
         "occupancy": {

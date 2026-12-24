@@ -212,8 +212,8 @@ and opens on the last 24 hours and the next 12:
   simulated minute by minute along the planned target, with the hourly
   forecast. The heating is switched as the device does it: Generic Thermostat
   by its *cold* and *hot tolerance*, relays, on / off control and heating
-  by the room sensor by the hysteresis (and the learned inertia when it is on), thermostats
-  without `hvac_action` by the hysteresis. So the line goes up and down around
+  by the room sensor by the cold and hot tolerance (and the learned inertia when it is on),
+  thermostats without `hvac_action` by the tolerances. So the line goes up and down around
   the target as the room really does. Thermostats and TRVs commanded by
   temperature or preset that report `hvac_action` regulate by themselves: for
   them, and for a Generic Thermostat set up in YAML (its tolerances cannot be

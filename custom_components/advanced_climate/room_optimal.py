@@ -16,7 +16,6 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     COMMAND_HVAC,
-    CONF_HYSTERESIS,
     CONF_INERTIA_CONTROL,
     CONF_OPTIMAL_START,
     CONF_OPTIMAL_START_MAX,
@@ -86,11 +85,11 @@ class RoomOptimal:
             cold = self._gt_tolerance("cold_tolerance")
             hot = self._gt_tolerance("hot_tolerance")
             return None if cold is None or hot is None else (cold, hot, False)
-        hysteresis = float(self.config[CONF_HYSTERESIS])
+        cold, hot = self.tolerance_cold, self.tolerance_hot
         if self.source == SOURCE_SWITCH or self.command_mode == COMMAND_HVAC or self.boost:
-            return hysteresis, hysteresis, bool(self.config.get(CONF_INERTIA_CONTROL, True))
+            return cold, hot, bool(self.config.get(CONF_INERTIA_CONTROL, True))
         if self.lacks_hvac_action():
-            return hysteresis, hysteresis, False
+            return cold, hot, False
         return None
 
     def stop_tolerance(self) -> float:
@@ -103,7 +102,7 @@ class RoomOptimal:
             or self.boost
             or self.lacks_hvac_action()
         ):
-            return float(self.config[CONF_HYSTERESIS])
+            return self.tolerance_cold
         return float(self.config.get(CONF_STOP_TOLERANCE, 0.0))
 
     def lacks_hvac_action(self) -> bool:

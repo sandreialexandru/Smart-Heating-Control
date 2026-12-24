@@ -17,6 +17,7 @@ from .const import (
     CONF_CIRCUIT,
     CONF_HYSTERESIS,
     CONF_STARTS_HOUSE_SOURCE,
+    CONF_TOLERANCE_HOT,
     CONF_TOP_UP,
     CONF_USE_HOUSE_SOURCE,
     DOMAIN,
@@ -88,12 +89,42 @@ class RoomHeating:
             and not self.second_in_use
         )
 
+    @property
+    def tolerance_cold(self) -> float:
+        """How far below the target the heating starts (°C): the field once named hysteresis."""
+        return float(self.config[CONF_HYSTERESIS])
+
+    @property
+    def tolerance_hot(self) -> float:
+        """How far above the target the heating stops (°C); the cold one when not set."""
+        value = self.config.get(CONF_TOLERANCE_HOT)
+        return float(self.config[CONF_HYSTERESIS] if value is None else value)
+
+    def heat_band(self, temperature: float) -> tuple[float, float]:
+        """(below, above) the temperature where the heating starts and stops.
+
+        The cold and hot tolerance of the room. At the frost protection the cold
+        tolerance on both sides, as the hysteresis was before: a hot tolerance of
+        0 does not make a band of 0 there (on and off at each reading).
+        """
+        if abs(temperature - self.frost_temp()) < 0.005:
+            return self.tolerance_cold, self.tolerance_cold
+        return self.tolerance_cold, self.tolerance_hot
+
+    def _in_band_demand(self, current: float, target: float) -> bool:
+        """Asks for heat by the band: at or below its bottom, or inside it while heating."""
+        below, above = self.heat_band(target)
+        current = round(current, 2)
+        return current <= round(target - below, 2) or (
+            current < round(target + above, 2) and self.heat_demand
+        )
+
     def _in_top_up_band(self) -> bool:
         """A little below the target: inside the hysteresis, not asking yet."""
         current, target = self.current_temp, self.target_temperature
         if current is None or target is None:
             return False
-        return target - float(self.config[CONF_HYSTERESIS]) < current < target
+        return round(target - self.tolerance_cold, 2) < round(current, 2) < target
 
     def top_up_wanted(self, active: bool) -> bool:
         """While the heat source runs: a little below the target (inside the
@@ -126,7 +157,7 @@ class RoomHeating:
         self._top_up_target = target
         if active and current >= target:
             self._top_up_reached = True
-        elif current <= target - float(self.config[CONF_HYSTERESIS]):
+        elif round(current, 2) <= round(target - self.tolerance_cold, 2):
             self._top_up_reached = False
 
     @property
@@ -148,7 +179,8 @@ class RoomHeating:
         return (
             self.current_temp is not None
             and self.target_temperature is not None
-            and self.current_temp <= self.target_temperature - float(self.config[CONF_HYSTERESIS])
+            and round(self.current_temp, 2)
+            <= round(self.target_temperature - self.tolerance_cold, 2)
         )
 
     def _keep_open_temp(self) -> float:
@@ -387,7 +419,6 @@ class RoomHeating:
         elif self.boost:
             demand = self._boost_demand  # from the room sensor, with the hysteresis
         else:
-            hysteresis = float(self.config[CONF_HYSTERESIS])
             verdicts: dict[str, Verdict] = {}
             # Not a split set to cool next to TRVs that heat: it asks for no heat.
             for entity_id in self.managed_climates:
@@ -434,18 +465,13 @@ class RoomHeating:
                     if (
                         current is not None
                         and target is not None
-                        and (
-                            current <= target - hysteresis
-                            or (current < target + hysteresis and self.heat_demand)
-                        )
+                        and self._in_band_demand(current, target)
                     ):
                         demand = True  # below the band, or inside it while heating
                 elif verdict.kind == OWN:
                     # No hvac_action: heating is decided with the hysteresis, like a relay.
                     current, target = verdict.current, verdict.target
-                    if current <= target - hysteresis or (  # type: ignore[operator]
-                        current < target + hysteresis and self.heat_demand  # type: ignore[operator]
-                    ):
+                    if self._in_band_demand(current, target):  # type: ignore[arg-type]
                         demand = True
             self.device_verdicts = verdicts
             if self._top_up_settle:

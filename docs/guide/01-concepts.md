@@ -134,7 +134,7 @@ the values are converted.
 | TRV | Thermostatic radiator valve, controlled over Zigbee, Z-Wave or Wi-Fi |
 | Relay | A switch (`switch` or `input_boolean`) that turns the heating on directly |
 | Heat source | The boiler or the relay that starts it |
-| Hysteresis | How far the temperature may fall or rise around the target before a relay starts or stops; avoids frequent switching |
+| Cold and hot tolerance | How far the temperature may fall below the target before a relay starts (cold) and rise above it before it stops (hot); the band avoids frequent switching. A hot tolerance of 0 stops the heating at the target |
 | Tolerance | How far below the target a thermostat lets the room fall before heating |
 | `hvac_action` | What a thermostat reports: heating now or not |
 | Reevaluation | Working out the decision again |

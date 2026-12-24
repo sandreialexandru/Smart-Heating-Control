@@ -58,28 +58,32 @@
         "title": "Sterowanie włącz / wyłącz",
         "data": {
           "temperature_sensors": "Czujniki temperatury",
-          "hysteresis": "Histereza",
+          "hysteresis": "Tolerancja zimna",
           "min_on_minutes": "Minimalny czas pracy",
           "min_off_minutes": "Minimalny czas przerwy",
-          "inertia_control": "Korzystaj z nauczonej bezwładności"
+          "inertia_control": "Korzystaj z nauczonej bezwładności",
+          "tolerance_hot": "Tolerancja ciepła"
         },
         "description": "Integracja włącza i wyłącza ogrzewanie wokół temperatury docelowej.",
         "data_description": {
           "temperature_sensors": "Czujniki w pomieszczeniu używane zamiast czujnika termostatu (dokładniejsze, gdy termostat jest blisko źródła ciepła). Pozostaw puste, aby użyć czujnika termostatu; wymagane dla przekaźników, które nie mają własnego czujnika.",
-          "hysteresis": "Grzanie włącza się poniżej celu minus ta wartość i wyłącza powyżej celu plus ta wartość.",
+          "hysteresis": "Grzanie włącza się, gdy pokój spadnie o tyle poniżej celu: 0,5 przy celu 22 włącza je przy 21,5. Przy ochronie przed mrozem działa po obu stronach.",
           "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
           "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
-          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza."
+          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza.",
+          "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Histereza"
+          "hysteresis": "Tolerancja zimna",
+          "tolerance_hot": "Tolerancja ciepła"
         },
         "description": "Termostat sam utrzymuje temperaturę; integracja wysyła tylko poziom lub temperaturę.",
         "data_description": {
-          "hysteresis": "Ten termostat nie raportuje stanu grzania (brak hvac_action): przyjmuje się, że grzeje od tej wartości poniżej nastawy do tej wartości powyżej niej, jak przekaźnik. Używane dla zapotrzebowania na ciepło, kotła, czasu grzania, uczenia oraz jako komfort dla optymalnego stopu."
+          "hysteresis": "Ten termostat nie zgłasza, kiedy grzeje (brak hvac_action): liczy się jako grzejący od tyle poniżej ustawionej temperatury aż do tolerancji ciepłej powyżej, jak przekaźnik. Używana do zapotrzebowania na ciepło, kotła, czasu grzania, uczenia i jako komfort optymalnego zatrzymania.",
+          "tolerance_hot": "Jak wysoko ponad ustawioną temperaturą ten termostat nadal liczy się jako grzejący: 0 zatrzymuje się na ustawionej temperaturze. Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
       "heating_boost": {
@@ -88,14 +92,16 @@
         "data": {
           "temperature_sensors": "Czujniki temperatury",
           "trv_boost_temperature": "Temperatura podczas grzania",
-          "hysteresis": "Histereza",
-          "inertia_control": "Korzystaj z nauczonej bezwładności"
+          "hysteresis": "Tolerancja zimna",
+          "inertia_control": "Korzystaj z nauczonej bezwładności",
+          "tolerance_hot": "Tolerancja ciepła"
         },
         "data_description": {
           "temperature_sensors": "Czujniki w pokojach domu: zapotrzebowanie na ciepło jest wyznaczane na ich podstawie, a nie z czujnika termostatu lub głowic TRV.",
           "trv_boost_temperature": "Wysyłana do termostatu (lub głowic TRV), gdy dom zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub urządzenia. Puste = maksymalna temperatura domu.",
-          "hysteresis": "Dom zgłasza zapotrzebowanie na ciepło poniżej celu minus ta wartość i kończy powyżej celu plus ta wartość, według swoich czujników.",
-          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza."
+          "hysteresis": "Pokój prosi o ciepło, gdy jego czujniki mierzą o tyle poniżej celu: 0,5 przy celu 22 od 21,5. Przy ochronie przed mrozem działa po obu stronach.",
+          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza.",
+          "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       }
     },
@@ -301,28 +307,32 @@
         "title": "Sterowanie włącz / wyłącz",
         "data": {
           "temperature_sensors": "Czujniki temperatury",
-          "hysteresis": "Histereza",
+          "hysteresis": "Tolerancja zimna",
           "min_on_minutes": "Minimalny czas pracy",
           "min_off_minutes": "Minimalny czas przerwy",
-          "inertia_control": "Korzystaj z nauczonej bezwładności"
+          "inertia_control": "Korzystaj z nauczonej bezwładności",
+          "tolerance_hot": "Tolerancja ciepła"
         },
         "description": "Integracja włącza i wyłącza ogrzewanie wokół temperatury docelowej.",
         "data_description": {
           "temperature_sensors": "Czujniki w pomieszczeniu używane zamiast czujnika termostatu (dokładniejsze, gdy termostat jest blisko źródła ciepła). Pozostaw puste, aby użyć czujnika termostatu; wymagane dla przekaźników, które nie mają własnego czujnika.",
-          "hysteresis": "Grzanie włącza się poniżej celu minus ta wartość i wyłącza powyżej celu plus ta wartość.",
+          "hysteresis": "Grzanie włącza się, gdy pokój spadnie o tyle poniżej celu: 0,5 przy celu 22 włącza je przy 21,5. Przy ochronie przed mrozem działa po obu stronach.",
           "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
           "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
-          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza."
+          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza.",
+          "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Histereza"
+          "hysteresis": "Tolerancja zimna",
+          "tolerance_hot": "Tolerancja ciepła"
         },
         "description": "Termostat sam utrzymuje temperaturę; integracja wysyła tylko poziom lub temperaturę.",
         "data_description": {
-          "hysteresis": "Ten termostat nie raportuje stanu grzania (brak hvac_action): przyjmuje się, że grzeje od tej wartości poniżej nastawy do tej wartości powyżej niej, jak przekaźnik. Używane dla zapotrzebowania na ciepło, kotła, czasu grzania, uczenia oraz jako komfort dla optymalnego stopu."
+          "hysteresis": "Ten termostat nie zgłasza, kiedy grzeje (brak hvac_action): liczy się jako grzejący od tyle poniżej ustawionej temperatury aż do tolerancji ciepłej powyżej, jak przekaźnik. Używana do zapotrzebowania na ciepło, kotła, czasu grzania, uczenia i jako komfort optymalnego zatrzymania.",
+          "tolerance_hot": "Jak wysoko ponad ustawioną temperaturą ten termostat nadal liczy się jako grzejący: 0 zatrzymuje się na ustawionej temperaturze. Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
       "presence_details": {
@@ -434,14 +444,16 @@
         "data": {
           "temperature_sensors": "Czujniki temperatury",
           "trv_boost_temperature": "Temperatura podczas grzania",
-          "hysteresis": "Histereza",
-          "inertia_control": "Korzystaj z nauczonej bezwładności"
+          "hysteresis": "Tolerancja zimna",
+          "inertia_control": "Korzystaj z nauczonej bezwładności",
+          "tolerance_hot": "Tolerancja ciepła"
         },
         "data_description": {
           "temperature_sensors": "Czujniki w pokojach domu: zapotrzebowanie na ciepło jest wyznaczane na ich podstawie, a nie z czujnika termostatu lub głowic TRV.",
           "trv_boost_temperature": "Wysyłana do termostatu (lub głowic TRV), gdy dom zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub urządzenia. Puste = maksymalna temperatura domu.",
-          "hysteresis": "Dom zgłasza zapotrzebowanie na ciepło poniżej celu minus ta wartość i kończy powyżej celu plus ta wartość, według swoich czujników.",
-          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza."
+          "hysteresis": "Pokój prosi o ciepło, gdy jego czujniki mierzą o tyle poniżej celu: 0,5 przy celu 22 od 21,5. Przy ochronie przed mrozem działa po obu stronach.",
+          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza.",
+          "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
       "boiler_source": {
@@ -574,26 +586,30 @@
           "title": "Sterowanie włącz / wyłącz",
           "description": "Integracja włącza i wyłącza ogrzewanie wokół temperatury docelowej.",
           "data": {
-            "hysteresis": "Histereza",
+            "hysteresis": "Tolerancja zimna",
             "min_on_minutes": "Minimalny czas pracy",
             "min_off_minutes": "Minimalny czas przerwy",
-            "inertia_control": "Korzystaj z nauczonej bezwładności"
+            "inertia_control": "Korzystaj z nauczonej bezwładności",
+            "tolerance_hot": "Tolerancja ciepła"
           },
           "data_description": {
-            "hysteresis": "Grzanie włącza się poniżej celu minus ta wartość i wyłącza powyżej celu plus ta wartość.",
+            "hysteresis": "Grzanie włącza się, gdy pokój spadnie o tyle poniżej celu: 0,5 przy celu 22 włącza je przy 21,5. Przy ochronie przed mrozem działa po obu stronach.",
             "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
             "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
-            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza."
+            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza.",
+            "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
           }
         },
         "control_thermostat": {
           "title": "Termostat",
           "description": "Termostat sam utrzymuje temperaturę; integracja wysyła tylko poziom lub temperaturę.",
           "data": {
-            "hysteresis": "Histereza"
+            "hysteresis": "Tolerancja zimna",
+            "tolerance_hot": "Tolerancja ciepła"
           },
           "data_description": {
-            "hysteresis": "Ten termostat nie raportuje stanu grzania (brak hvac_action): przyjmuje się, że grzeje od tej wartości poniżej nastawy do tej wartości powyżej niej, jak przekaźnik. Używane dla zapotrzebowania na ciepło, kotła, czasu grzania, uczenia oraz jako komfort dla optymalnego stopu."
+            "hysteresis": "Ten termostat nie zgłasza, kiedy grzeje (brak hvac_action): liczy się jako grzejący od tyle poniżej ustawionej temperatury aż do tolerancji ciepłej powyżej, jak przekaźnik. Używana do zapotrzebowania na ciepło, kotła, czasu grzania, uczenia i jako komfort optymalnego zatrzymania.",
+            "tolerance_hot": "Jak wysoko ponad ustawioną temperaturą ten termostat nadal liczy się jako grzejący: 0 zatrzymuje się na ustawionej temperaturze. Dopóki nie jest ustawiona, równa tolerancji zimnej."
           }
         },
         "levels": {
@@ -732,7 +748,7 @@
           "data": {
             "temperature_aggregation": "Kilka czujników",
             "calibration_entities": "Encje kalibracji",
-            "hysteresis": "Histereza"
+            "hysteresis": "Tolerancja zimna"
           },
           "data_description": {
             "temperature_aggregation": "Przy kilku czujnikach: średnia, najniższy odczyt lub mediana.",
@@ -809,13 +825,15 @@
           "description": "Gdy pokój zgłasza zapotrzebowanie na ciepło, głowice TRV otrzymują temperaturę podczas grzania, a poza tym temperaturę docelową. Pokój zgłasza zapotrzebowanie od celu minus histereza do celu plus histereza, według czujnika pokoju.",
           "data": {
             "trv_boost_temperature": "Temperatura podczas grzania",
-            "hysteresis": "Histereza",
-            "inertia_control": "Korzystaj z nauczonej bezwładności"
+            "hysteresis": "Tolerancja zimna",
+            "inertia_control": "Korzystaj z nauczonej bezwładności",
+            "tolerance_hot": "Tolerancja ciepła"
           },
           "data_description": {
             "trv_boost_temperature": "Wysyłana do głowic TRV, gdy pokój zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub głowic TRV. Puste = maksymalna temperatura domu.",
-            "hysteresis": "Pokój zgłasza zapotrzebowanie na ciepło poniżej celu minus ta wartość i kończy powyżej celu plus ta wartość, według czujnika pokoju.",
-            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi pokój do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza."
+            "hysteresis": "Pokój prosi o ciepło, gdy jego czujniki mierzą o tyle poniżej celu: 0,5 przy celu 22 od 21,5. Przy ochronie przed mrozem działa po obu stronach.",
+            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi pokój do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza.",
+            "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
           }
         },
         "occupancy": {

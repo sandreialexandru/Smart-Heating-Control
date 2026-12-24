@@ -119,7 +119,7 @@ When several rooms stop together, the one furthest below its target is chosen.
 - It ends when another room asks for heat, when a stronger rule takes the room
   (window, manual change, pause, mode Off or Summer, out of season, warm
   outside, valve exercise), or when the room itself is cold enough to ask for
-  heat (its target minus the hysteresis); the TRVs then get the target again.
+  heat (its target minus the cold tolerance); the TRVs then get the target again.
 - What you accept by turning it on: the room may get warmer than its target
   (by the heat left in the installation), and its learning skips the time it
   is kept open (an open radiator would look like a room that cools slowly).
@@ -129,7 +129,7 @@ When several rooms stop together, the one furthest below its target is chosen.
 **Top up while the boiler runs** (per room, off by default; only for a room
 with TRVs or relays that heats from the *Heat source*, not a Generic
 Thermostat, which decides its relay by itself): while the boiler runs for other
-rooms, a room that is a little below its target, inside its hysteresis (0.3 °C
+rooms, a room that is a little below its target, less than its cold tolerance (0.3 °C
 by default), so it does not ask for heat yet, opens its TRVs or relay and heats
 up to its target. It would ask soon and start the boiler again; this way the
 boiler starts less often.
@@ -145,10 +145,10 @@ stay below its target until another room starts the boiler again.
   it running and does not count for *Rooms needed*.
 - It ends at the target, when the boiler stops, or when a stronger rule takes
   the room (window, manual change, pause, mode Off or Summer, warm outside, the
-  optimal stop). A TRV still heating inside the hysteresis afterwards does not
+  optimal stop). A TRV still heating inside the cold tolerance afterwards does not
   start the boiler again; below it, the room asks for heat as usual.
 - Once topped up to its target, the room is not topped up again until it fell
-  by the whole hysteresis and asked by itself (a sensor of a tenth of a degree would
+  by the whole cold tolerance and asked by itself (a sensor of a tenth of a degree would
   otherwise start and stop it again and again). When its target changes (e.g.
   from 18 to 21 °C at 06:00), it is looked at again against the new target.
   This holds only for a top up: a room that reached its target by its own
@@ -157,7 +157,7 @@ stay below its target until another room starts the boiler again.
   for a few tenths of a degree). Its learning skips that time, as when kept
   open.
 - With *Keep the last TRV open*: the room kept open is not topped up. When
-  another room asks for heat and the room kept open is inside its hysteresis,
+  another room asks for heat and the room kept open is inside its cold tolerance,
   it goes on topped up at once: its TRVs stay open, without getting the
   target in between.
 
@@ -341,11 +341,11 @@ only help.
 
 | Field | When | Default | What it does |
 | --- | --- | --- | --- |
-| How the thermostat is commanded | a `climate` device | Temperature | *Temperature*: it gets the target of the room and keeps it with its own sensor (most air conditioners). *On / off by the room sensor*: the room temperature turns it on and off, with the hysteresis of the room; while on it gets the room's target plus 2 °C (within the maximum of the house), so it heats, and a device left on when Home Assistant stops does not heat to the maximum. A relay is always switched by the room temperature. |
+| How the thermostat is commanded | a `climate` device | Temperature | *Temperature*: it gets the target of the room and keeps it with its own sensor (most air conditioners). *On / off by the room sensor*: the room temperature turns it on and off, with the tolerances of the room; while on it gets the room's target plus 2 °C (within the maximum of the house), so it heats, and a device left on when Home Assistant stops does not heat to the maximum. A relay is always switched by the room temperature. |
 | Used instead while | Instead | Solar surplus | The condition: *Solar surplus*, *Cheap power*, *Mild outside*, *Cold outside*, *Your own entity*. Only the ones the house has set up are offered. |
 | Switch once the condition has held for | Instead | 15 min (0 – 240) | How long the condition must stay changed before the room switches, so a cloud does not switch it back and forth. |
 | Degrees added on the second device | Instead | 0 (0 – 3 °C) | While it heats instead, its target is this much higher, e.g. 2 makes 19 °C into 21 °C, to store the cheap energy as heat. Not on Away or frost protection, never above the maximum temperature. It **replaces** the surplus adjustment of the house for this device (they are not added). |
-| Help when the room is below its target by | Help | 1 °C (0.2 – 5) | The help starts this far below the target. It stops close to the target: at the hysteresis of the room below it, or at half this value when that is smaller. |
+| Help when the room is below its target by | Help | 1 °C (0.2 – 5) | The help starts this far below the target. It stops close to the target: at the cold tolerance of the room below it, or at half this value when that is smaller. |
 | Help during the optimal start too | Help, with optimal start on | off | During an optimal start the second device helps from the beginning, so the level is reached sooner. |
 | Help only while a condition is met | Help without Instead | off | The help only while a condition is met (e.g. cheap power), chosen on the next form. With Instead on, the help uses no condition of its own. |
 
@@ -487,8 +487,8 @@ runs**:
 - on / off thermostat: when it reports heating (`hvac_action`), else when it
   is on;
 - thermostat or TRV commanded by *Temperature*: when it reports heating
-  (`hvac_action`), else from the hysteresis below its set temperature to the
-  hysteresis above it, like a relay;
+  (`hvac_action`), else from the cold tolerance below its set temperature up to
+  the hot tolerance above it, like a relay;
 - with a *Heat source* set: in addition, only while the source runs (not for a
   room with *Heats from the heat source of the house* off).
 
@@ -524,7 +524,7 @@ attribute:
 | Reason | Meaning |
 | --- | --- |
 | the room is within the thermostat tolerance | only a little below the target, the thermostat still waits |
-| within the hysteresis of … | the relay waits for the room to fall below target − hysteresis |
+| within the cold tolerance of … | the relay waits for the room to fall to target − cold tolerance |
 | stopped early: the heat already given still takes the room to ~… | *Use the learned inertia*: the room still warms by itself up to that |
 | the relay waits for its minimum on / off time | relay protection |
 | the heat source waits for its minimum on / off time | boiler protection |

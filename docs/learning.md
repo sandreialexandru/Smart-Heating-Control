@@ -347,19 +347,19 @@ simulation.
 
 For a relay, an *On / off (hvac mode)* thermostat or TRVs heated by the room sensor
 (their heat demand from the room sensor) with *Use the learned inertia* on
-(the default), inside the hysteresis band:
+(the default), inside the band of the cold and hot tolerance:
 
 - heating on: the simulation runs **without heating** from now (q of now, the
   outdoor temperature of now, the expected sun) until the room turns down;
-  when its highest temperature reaches **target + hysteresis**, the heating
+  when its highest temperature reaches **target + hot tolerance**, the heating
   stops now;
 - heating off: the simulation runs **with heating** until the room turns up;
-  when its lowest temperature reaches **target − hysteresis**, the heating
+  when its lowest temperature reaches **target − cold tolerance**, the heating
   starts now.
 
 At the edges of the band the band decides as before, and the minimum on / off
 times still apply. Example (the room of section 2 with τ = 60 minutes, no
-weather curve, 5 °C outdoors, target 21 °C, hysteresis 0.3, warming up from
+weather curve, 5 °C outdoors, target 21 °C, both tolerances 0.3, warming up from
 20.5 °C with cold radiators): at 21.1 °C q is 0.84 and the simulation without
 heating peaks at 21.37 °C, above 21.3 °C, so the heating stops at 21.1 °C; the
 room peaks at 21.33 °C. With the band alone the heating stops at 21.3 °C
@@ -641,7 +641,7 @@ hours (dotted): the model of section 2 simulated minute by minute along the
 planned target, with the hourly forecast and the expected sun. The heating is
 switched as the device does it (the `band` of the `model` attribute, °C below
 and above the target): the *cold* / *hot tolerance* of Generic Thermostat,
-the hysteresis for relays, on / off control, heating by the room sensor and thermostats
+the cold / hot tolerance for relays, on / off control, heating by the room sensor and thermostats
 without `hvac_action`, with the starting and stopping by the inertia of
 section 7 when `inertia_control` is on. No band when it is not known:
 thermostats and TRVs that regulate by themselves, and a Generic Thermostat

@@ -135,9 +135,9 @@ formular cere apoi doar valorile de care au nevoie și e sărit când nu se apli
 nimic:
 
 - **Încălzire**: sursa, apoi dispozitivele ei (și comanda pentru alte
-  termostate), apoi setările comenzii: histerezis, timpi minimi și *Folosește
+  termostate), apoi setările comenzii: toleranța la rece și la cald, timpi minimi și *Folosește
   inerția învățată* pentru relee și control on / off (releele au nevoie și de un senzor de temperatură în
-  cameră), histerezisul pentru comenzile prin temperatură / preset doar când
+  cameră), toleranțele pentru comenzile prin temperatură / preset doar când
   termostatul nu raportează `hvac_action`, nimic pentru Generic Thermostat.
 - **Camere**: calibrarea TRV și mișcarea robinetelor doar pentru TRV-uri;
   temperatura fixă pentru *aproape* doar cu această alegere; agregarea doar cu
@@ -289,10 +289,10 @@ Fiecare cameră își învață un mic model fizic, continuu, cu și fără înc
   pornită de un termostat care nu e în Home Assistant, învățarea nu e sigură:
   pornirea și oprirea anticipată nu sunt recomandate.**
 - **Cererea de căldură** vine din `hvac_action` (heating). Termostatele care nu
-  îl raportează sunt considerate că încălzesc de la *histerezis* sub
-  temperatura setată până la histerezis peste ea, ca un releu (oprirea
-  anticipată folosește și ea histerezisul ca toleranță); pentru ele apare
-  setarea *Histerezis* (și pentru termostatele indisponibile la configurare,
+  îl raportează sunt considerate că încălzesc de la *toleranța la rece* sub
+  temperatura setată până la *toleranța la cald* peste ea, ca un releu (oprirea
+  anticipată folosește și ea toleranța la rece); pentru ele apar
+  cele două toleranțe (și pentru termostatele indisponibile la configurare,
   care nu pot fi verificate).
 
 Senzorii *Timp de încălzire* numără la fel: o cameră cât merge sursa ei de
@@ -321,7 +321,7 @@ entitatea meteo a casei; fără ea opțiunea nu apare, nu se face oprire
 anticipată, iar valorile de afară salvate înainte se șterg). Coboară nivelul
 înainte de următorul mai rece cât de devreme se poate răci camera rămânând în
 confortul nivelului curent la ora din program. Confortul este *toleranța*:
-*cold tolerance* al Generic Thermostat, *histerezisul* pentru relee, control
+*cold tolerance* al Generic Thermostat, *toleranța la rece* pentru relee, control
 on / off și termostatele care nu raportează `hvac_action`, și setarea de cameră
 *Toleranța opririi anticipate* pentru celelalte termostate (implicit 0).
 Exemplu: home 22 °C până la 22:00, toleranță 0,5 °C, afară 7 °C: dacă camera
@@ -411,7 +411,7 @@ type: custom:smart-heating-control-card
 | `rooms` | toate | Lista senzorilor *Decizie* ai camerelor de arătat |
 | `show_house` | `true` | Prezența și persoanele (cercuri în culoarea locului unde sunt), plăci pentru media temperaturii de afară (pe orele din *Medie pe*), sezon, cererea de căldură și timpul de încălzire, modul (Auto / Plecat / Vacanță / Oprit / Vară) și un rând de butoane: Pauză și Oaspeți (pornit / oprit; modul oaspeți arată o bandă sus), Vacanță (deschide datele), Reevaluează, Automat (anulează toate modificările manuale). Modurile, persoanele, valorile și butoanele afișate urmează opțiunile casei, *Afișare în panou și în card* |
 | `show_rooms` | `true` | Camerele |
-| `show_timeline` | `true` | Un buton **Grafic** în fiecare cameră care deschide, într-o fereastră peste dashboard, graficul: 7 zile de istoric și următoarele 12 ore, deschis pe ultimele 24 de ore și următoarele 12: temperatura camerei, temperatura prezisă de modelul învățat (încălzirea pornită și oprită ca de dispozitiv: toleranțele GT, histerezisul, inerția învățată; ținta ținută la termostatele care se reglează singure), ținta (colorată după nivel), nivelurile planificate și perioadele în care camera s-a încălzit. Valorile se citesc cu mouse-ul, la atingere sau trăgând pe grafic (într-o căsuță opacă). Zoom cu butoanele (1h, 6h, −, +), dublu clic, ciupire sau Ctrl + rotiță, de la 20 de minute până la cele 7 zile (⤢ revine); deplasarea prin istoric se face trăgând fereastra din bara de navigare de sub grafic (vizibilă cât timp mouse-ul sau un deget e pe grafic) sau derulând lateral. Sub grafic, fiecare element din legendă ascunde sau arată seria lui (se păstrează în browser). După ce camera a învățat că soarele o încălzește, soarele așteptat (`sun_forecast`, de la 0 la 1) e o zonă galbenă discretă pe banda temperaturii de afară. Cu un senzor de preț sau de surplus PV, energia e o bandă sus, până acum: prețul mare roșu, prețul mic verde, surplusul PV galben (după limitele ajustărilor lor) |
+| `show_timeline` | `true` | Un buton **Grafic** în fiecare cameră care deschide, într-o fereastră peste dashboard, graficul: 7 zile de istoric și următoarele 12 ore, deschis pe ultimele 24 de ore și următoarele 12: temperatura camerei, temperatura prezisă de modelul învățat (încălzirea pornită și oprită ca de dispozitiv: toleranțele GT, toleranțele la rece și la cald, inerția învățată; ținta ținută la termostatele care se reglează singure), ținta (colorată după nivel), nivelurile planificate și perioadele în care camera s-a încălzit. Valorile se citesc cu mouse-ul, la atingere sau trăgând pe grafic (într-o căsuță opacă). Zoom cu butoanele (1h, 6h, −, +), dublu clic, ciupire sau Ctrl + rotiță, de la 20 de minute până la cele 7 zile (⤢ revine); deplasarea prin istoric se face trăgând fereastra din bara de navigare de sub grafic (vizibilă cât timp mouse-ul sau un deget e pe grafic) sau derulând lateral. Sub grafic, fiecare element din legendă ascunde sau arată seria lui (se păstrează în browser). După ce camera a învățat că soarele o încălzește, soarele așteptat (`sun_forecast`, de la 0 la 1) e o zonă galbenă discretă pe banda temperaturii de afară. Cu un senzor de preț sau de surplus PV, energia e o bandă sus, până acum: prețul mare roșu, prețul mic verde, surplusul PV galben (după limitele ajustărilor lor) |
 | `show_quick_override` | `true` | Setează un nivel sau o temperatură pentru un număr de ore (gol = regula configurată) |
 | `show_target_buttons` | `true` | + / − lângă arcul unei camere deschise: 0,1° la fiecare apăsare față de ținta afișată, trimisă la 2 s după ultima apăsare ca modificare manuală (regula configurată); ținut apăsat, pasul se repetă |
 | `show_levels` | `true` | Temperaturile nivelurilor (camere fără Generic Thermostat, temperatura fixă pentru *aproape*): doar nivelurile pe care le poate primi camera, cele din program plus *away* și *eco* (puse și de reguli); cu un calendar al casei, toate |
@@ -443,7 +443,7 @@ multe deodată) și un buton *Blocare* pentru blocarea modificărilor în camer�
   colorată de lumină când e pornită (`shc-light-cold`, `shc-light-warm`).
   Implicit nu e niciuna ([Poza camerei](guide/10-card.ro.md#poza-camerei)).
 - **Nu încălzește**: sub țintă, camera spune de ce nu încălzește (în toleranța
-  termostatului sau în histerezis, timp minim pornit / oprit, așteaptă alte
+  termostatului sau în toleranța la rece, timp minim pornit / oprit, așteaptă alte
   camere, cameră secundară, circuitul oprit, sursa de căldură oprită sau necunoscută,
   termostatul oprit). Senzorul *Decizie* îl are ca `no_heat_reason`.
 - **Cald afară**: cât încălzirea e oprită pentru că e cald, casa arată de ce,

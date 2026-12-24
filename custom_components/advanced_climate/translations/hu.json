@@ -58,28 +58,32 @@
         "title": "Be- / kikapcsolás",
         "data": {
           "temperature_sensors": "Hőmérséklet-érzékelők",
-          "hysteresis": "Hiszterézis",
+          "hysteresis": "Hideg tűrés",
           "min_on_minutes": "Minimális bekapcsolási idő",
           "min_off_minutes": "Minimális kikapcsolási idő",
-          "inertia_control": "A megtanult tehetetlenség használata"
+          "inertia_control": "A megtanult tehetetlenség használata",
+          "tolerance_hot": "Meleg tűrés"
         },
         "description": "Az integráció a célérték körül be- és kikapcsolja a fűtést.",
         "data_description": {
           "temperature_sensors": "A szobában lévő érzékelők, a termosztát érzékelője helyett (pontosabb, ha a termosztát hőforrás mellett van). Hagyd üresen, ha a termosztát érzékelőjét szeretnéd használni; relék esetén kötelező, mert azoknak nincs érzékelőjük.",
-          "hysteresis": "A fűtés a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél indul, és a célérték plusz ennél az értéknél magasabb hőmérsékletnél áll le.",
+          "hysteresis": "A fűtés akkor indul, amikor a szoba ennyivel a cél alá esik: 0,5 és 22-es cél esetén 21,5-nél indul. A fagyvédelemnél mindkét oldalon ez érvényes.",
           "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
           "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
-          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt."
+          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt.",
+          "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "heating_thermostat": {
         "title": "Termosztát",
         "data": {
-          "hysteresis": "Hiszterézis"
+          "hysteresis": "Hideg tűrés",
+          "tolerance_hot": "Meleg tűrés"
         },
         "description": "A termosztát tartja a hőmérsékletet; az integráció csak a szintet vagy a hőmérsékletet küldi el.",
         "data_description": {
-          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): a beállított hőmérséklete alatt ennyivel kezdve, fölötte ennyivel befejezve fűtőnek számít, mint egy relé. A hőigény, a kazán, a fűtési idő, a tanulás és az optimális leállítás komfortérzete ebből számolódik."
+          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): ennyivel a beállított hőmérséklet alatt fűtőnek számít, egészen a meleg tűrésig fölötte, mint egy relé. A hőigényhez, a kazánhoz, a fűtési időhöz, a tanuláshoz és az optimális leállítás komfortjához használt.",
+          "tolerance_hot": "Mennyivel a beállított hőmérséklet fölött számít még fűtőnek ez a termosztát: 0 a beállított hőmérsékletnél áll le. Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "heating_boost": {
@@ -88,14 +92,16 @@
         "data": {
           "temperature_sensors": "Hőmérséklet-érzékelők",
           "trv_boost_temperature": "Hőmérséklet fűtés közben",
-          "hysteresis": "Hiszterézis",
-          "inertia_control": "A megtanult tehetetlenség használata"
+          "hysteresis": "Hideg tűrés",
+          "inertia_control": "A megtanult tehetetlenség használata",
+          "tolerance_hot": "Meleg tűrés"
         },
         "data_description": {
           "temperature_sensors": "A ház szobáiban lévő érzékelők: a hőigény ezekből dől el, nem a termosztát vagy a termosztátfejek érzékelőjéből.",
           "trv_boost_temperature": "A termosztátnak (vagy a termosztátfejeknek) küldjük, amíg a ház hőt kér; sosem a célérték alatt, és sosem a ház vagy az eszköz maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
-          "hysteresis": "A ház a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél kér hőt, és a célérték plusz ennél az értéknél magasabbnál hagyja abba, az érzékelői alapján.",
-          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a hiszterézis sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a hiszterézis dönt."
+          "hysteresis": "A szoba akkor kér hőt, amikor érzékelői ennyivel a cél alatt mérnek: 0,5 és 22-es cél esetén 21,5-től. A fagyvédelemnél mindkét oldalon ez érvényes.",
+          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a hiszterézis sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a hiszterézis dönt.",
+          "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       }
     },
@@ -301,28 +307,32 @@
         "title": "Be- / kikapcsolás",
         "data": {
           "temperature_sensors": "Hőmérséklet-érzékelők",
-          "hysteresis": "Hiszterézis",
+          "hysteresis": "Hideg tűrés",
           "min_on_minutes": "Minimális bekapcsolási idő",
           "min_off_minutes": "Minimális kikapcsolási idő",
-          "inertia_control": "A megtanult tehetetlenség használata"
+          "inertia_control": "A megtanult tehetetlenség használata",
+          "tolerance_hot": "Meleg tűrés"
         },
         "description": "Az integráció a célérték körül be- és kikapcsolja a fűtést.",
         "data_description": {
           "temperature_sensors": "A szobában lévő érzékelők, a termosztát érzékelője helyett (pontosabb, ha a termosztát hőforrás mellett van). Hagyd üresen, ha a termosztát érzékelőjét szeretnéd használni; relék esetén kötelező, mert azoknak nincs érzékelőjük.",
-          "hysteresis": "A fűtés a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél indul, és a célérték plusz ennél az értéknél magasabb hőmérsékletnél áll le.",
+          "hysteresis": "A fűtés akkor indul, amikor a szoba ennyivel a cél alá esik: 0,5 és 22-es cél esetén 21,5-nél indul. A fagyvédelemnél mindkét oldalon ez érvényes.",
           "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
           "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
-          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt."
+          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt.",
+          "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "heating_thermostat": {
         "title": "Termosztát",
         "data": {
-          "hysteresis": "Hiszterézis"
+          "hysteresis": "Hideg tűrés",
+          "tolerance_hot": "Meleg tűrés"
         },
         "description": "A termosztát tartja a hőmérsékletet; az integráció csak a szintet vagy a hőmérsékletet küldi el.",
         "data_description": {
-          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): a beállított hőmérséklete alatt ennyivel kezdve, fölötte ennyivel befejezve fűtőnek számít, mint egy relé. A hőigény, a kazán, a fűtési idő, a tanulás és az optimális leállítás komfortérzete ebből számolódik."
+          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): ennyivel a beállított hőmérséklet alatt fűtőnek számít, egészen a meleg tűrésig fölötte, mint egy relé. A hőigényhez, a kazánhoz, a fűtési időhöz, a tanuláshoz és az optimális leállítás komfortjához használt.",
+          "tolerance_hot": "Mennyivel a beállított hőmérséklet fölött számít még fűtőnek ez a termosztát: 0 a beállított hőmérsékletnél áll le. Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "presence_details": {
@@ -434,14 +444,16 @@
         "data": {
           "temperature_sensors": "Hőmérséklet-érzékelők",
           "trv_boost_temperature": "Hőmérséklet fűtés közben",
-          "hysteresis": "Hiszterézis",
-          "inertia_control": "A megtanult tehetetlenség használata"
+          "hysteresis": "Hideg tűrés",
+          "inertia_control": "A megtanult tehetetlenség használata",
+          "tolerance_hot": "Meleg tűrés"
         },
         "data_description": {
           "temperature_sensors": "A ház szobáiban lévő érzékelők: a hőigény ezekből dől el, nem a termosztát vagy a termosztátfejek érzékelőjéből.",
           "trv_boost_temperature": "A termosztátnak (vagy a termosztátfejeknek) küldjük, amíg a ház hőt kér; sosem a célérték alatt, és sosem a ház vagy az eszköz maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
-          "hysteresis": "A ház a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél kér hőt, és a célérték plusz ennél az értéknél magasabbnál hagyja abba, az érzékelői alapján.",
-          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a hiszterézis sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a hiszterézis dönt."
+          "hysteresis": "A szoba akkor kér hőt, amikor érzékelői ennyivel a cél alatt mérnek: 0,5 és 22-es cél esetén 21,5-től. A fagyvédelemnél mindkét oldalon ez érvényes.",
+          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a hiszterézis sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a hiszterézis dönt.",
+          "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "boiler_source": {
@@ -574,26 +586,30 @@
           "title": "Be- / kikapcsolás",
           "description": "Az integráció a célérték körül be- és kikapcsolja a fűtést.",
           "data": {
-            "hysteresis": "Hiszterézis",
+            "hysteresis": "Hideg tűrés",
             "min_on_minutes": "Minimális bekapcsolási idő",
             "min_off_minutes": "Minimális kikapcsolási idő",
-            "inertia_control": "A megtanult tehetetlenség használata"
+            "inertia_control": "A megtanult tehetetlenség használata",
+            "tolerance_hot": "Meleg tűrés"
           },
           "data_description": {
-            "hysteresis": "A fűtés a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél indul, és a célérték plusz ennél az értéknél magasabb hőmérsékletnél áll le.",
+            "hysteresis": "A fűtés akkor indul, amikor a szoba ennyivel a cél alá esik: 0,5 és 22-es cél esetén 21,5-nél indul. A fagyvédelemnél mindkét oldalon ez érvényes.",
             "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
             "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
-            "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt."
+            "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt.",
+            "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
           }
         },
         "control_thermostat": {
           "title": "Termosztát",
           "description": "A termosztát tartja a hőmérsékletet; az integráció csak a szintet vagy a hőmérsékletet küldi el.",
           "data": {
-            "hysteresis": "Hiszterézis"
+            "hysteresis": "Hideg tűrés",
+            "tolerance_hot": "Meleg tűrés"
           },
           "data_description": {
-            "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): a beállított hőmérséklete alatt ennyivel kezdve, fölötte ennyivel befejezve fűtőnek számít, mint egy relé. A hőigény, a kazán, a fűtési idő, a tanulás és az optimális leállítás komfortérzete ebből számolódik."
+            "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): ennyivel a beállított hőmérséklet alatt fűtőnek számít, egészen a meleg tűrésig fölötte, mint egy relé. A hőigényhez, a kazánhoz, a fűtési időhöz, a tanuláshoz és az optimális leállítás komfortjához használt.",
+            "tolerance_hot": "Mennyivel a beállított hőmérséklet fölött számít még fűtőnek ez a termosztát: 0 a beállított hőmérsékletnél áll le. Amíg nincs beállítva, megegyezik a hideg tűréssel."
           }
         },
         "levels": {
@@ -732,7 +748,7 @@
           "data": {
             "temperature_aggregation": "Több érzékelő",
             "calibration_entities": "Kalibrációs entitások",
-            "hysteresis": "Hiszterézis"
+            "hysteresis": "Hideg tűrés"
           },
           "data_description": {
             "temperature_aggregation": "Több érzékelő esetén: átlag, a leghidegebb vagy a medián.",
@@ -809,13 +825,15 @@
           "description": "Amíg a szoba hőt kér, a termosztátfejek a Fűtés közbeni hőmérsékletet kapják, máskor a célértéket. A szoba a célérték mínusz hiszterézistől a célérték plusz hiszterézisig kér hőt, a szobaérzékelő mérése szerint.",
           "data": {
             "trv_boost_temperature": "Hőmérséklet fűtés közben",
-            "hysteresis": "Hiszterézis",
-            "inertia_control": "A megtanult tehetetlenség használata"
+            "hysteresis": "Hideg tűrés",
+            "inertia_control": "A megtanult tehetetlenség használata",
+            "tolerance_hot": "Meleg tűrés"
           },
           "data_description": {
             "trv_boost_temperature": "A termosztátfejeknek küldi, amíg a szoba hőt kér; soha nem a célérték alatt és soha nem a ház vagy a termosztátfejek maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
-            "hysteresis": "A szoba a célérték mínusz ez az érték alatt kér hőt, és a célérték plusz ez az érték fölött áll le, a szobaérzékelő mérése szerint.",
-            "inertia_control": "Ha a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban véget ér, ha a már leadott hő magától a hiszterézissáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. A sáv marad a határ. Ki: csak a hiszterézis dönt."
+            "hysteresis": "A szoba akkor kér hőt, amikor érzékelői ennyivel a cél alatt mérnek: 0,5 és 22-es cél esetén 21,5-től. A fagyvédelemnél mindkét oldalon ez érvényes.",
+            "inertia_control": "Ha a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban véget ér, ha a már leadott hő magától a hiszterézissáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. A sáv marad a határ. Ki: csak a hiszterézis dönt.",
+            "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
           }
         },
         "occupancy": {

@@ -24,6 +24,14 @@ GitHub releases.
   and a command it does not take is sent once more, then not again for half an
   hour. A thermostat without a Heat mode is not used (it might cool). Only the fields that apply
   are shown, and nothing changes for rooms without one. Guide: chapter 8.
+- 🎚️ **Cold and hot tolerance instead of the hysteresis**: the heating starts at
+  target − the cold tolerance and stops at target + the hot tolerance, so a room can
+  heat up to its target and stop there (hot tolerance 0). Example: target 22 °C,
+  cold 0.5, hot 0: on at 21.5 °C, off at 22 °C. For relays, on / off control,
+  heating by the room sensor and thermostats without `hvac_action`. The old
+  *Hysteresis* is now the cold tolerance (same value); the hot one starts equal to
+  it, so the rooms keep their band until it is changed. Frost protection uses the
+  cold tolerance on both sides. Guide: chapters 2 and 3.
 
 ### Improved
 

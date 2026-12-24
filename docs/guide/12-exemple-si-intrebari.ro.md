@@ -52,7 +52,7 @@ niciunul, o oprește.
 **Ce există:** radiatoare electrice pe prize smart, senzori de temperatură în fiecare
 cameră, panouri fotovoltaice cu senzor de putere exportată.
 
-1. Fiecare cameră: *Comutator (releu)*, priza, histerezis 0,3 °C, timpi minimi
+1. Fiecare cameră: *Comutator (releu)*, priza, toleranțe 0,3 °C, timpi minimi
    0, senzorul camerei (obligatoriu).
 2. Opțiuni → *Energie*: senzorul de surplus, *Surplus de la* 1000 W, *Ajustare
    cu surplus* +1 °C.

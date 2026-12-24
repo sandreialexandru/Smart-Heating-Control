@@ -32,7 +32,6 @@ from .const import (
     COMMAND_HVAC,
     COMMAND_PRESET,
     COMMAND_TEMPERATURE,
-    CONF_HYSTERESIS,
     CONF_TEMP_SENSORS,
     CONF_TRV_BOOST_TEMP,
     CONF_VERIFY_COMMANDS,
@@ -320,12 +319,12 @@ class RoomDevices(RoomRelay, RoomCalibration):
         )
 
     def _frost_wanted(self, frost: float) -> bool:
-        """Frost protection demand from the room sensor: below it, until it + hysteresis."""
+        """Frost protection demand from the room sensor: below it, up to it + the cold tolerance."""
         if self.current_temp is None:
             return False
         if self.current_temp < frost:
             return True
-        if self.current_temp >= frost + float(self.config[CONF_HYSTERESIS]):
+        if round(self.current_temp, 2) >= round(frost + self.tolerance_cold, 2):
             return False
         return self._boost_demand  # between the limits: as it was
 
@@ -338,13 +337,14 @@ class RoomDevices(RoomRelay, RoomCalibration):
         if temperature is None or self.current_temp is None:
             self.inertia_stop = None
             return False
-        hysteresis = float(self.config[CONF_HYSTERESIS])
+        below, above = self.heat_band(temperature)
         want, by_model = on_off_wanted(
             self._boost_demand,
             self.current_temp,
             temperature,
-            hysteresis,
+            below,
             self._inertia_extreme(dt_util.utcnow()),
+            above=above,
         )
         if want:
             self.inertia_stop = None
@@ -1043,13 +1043,14 @@ class RoomDevices(RoomRelay, RoomCalibration):
             if temperature is None or self.current_temp is None:
                 want = False
             else:
-                hysteresis = float(self.config[CONF_HYSTERESIS])
+                below, above = self.heat_band(temperature)
                 want, by_model = on_off_wanted(
                     band_from,
                     self.current_temp,
                     temperature,
-                    hysteresis,
+                    below,
                     self._inertia_extreme(now),
+                    above=above,
                 )
                 if by_model and not want:
                     self.inertia_stop = self._inertia_peak

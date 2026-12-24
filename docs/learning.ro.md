@@ -353,19 +353,19 @@ schimbare, din aceeași simulare.
 
 Pentru un releu, un termostat *Pornit / oprit (hvac mode)* sau TRV-uri încălzite
 după senzorul camerei (cererea lor de căldură după senzorul camerei) cu *Folosește inerția
-învățată* pornit (implicit), în banda de histerezis:
+învățată* pornit (implicit), în banda toleranțelor la rece și la cald:
 
 - cu încălzirea pornită: simularea rulează **fără încălzire** de acum (q de
   acum, temperatura de afară de acum, soarele așteptat) până când camera începe
-  să scadă; când cea mai mare temperatură a ei ajunge la **țintă + histerezis**,
+  să scadă; când cea mai mare temperatură a ei ajunge la **țintă + toleranța la cald**,
   încălzirea se oprește acum;
 - cu încălzirea oprită: simularea rulează **cu încălzire** până când camera
   începe să crească; când cea mai mică temperatură a ei ajunge la **țintă −
-  histerezis**, încălzirea pornește acum.
+  toleranța la rece**, încălzirea pornește acum.
 
 La marginile benzii decide banda, ca înainte, iar timpii minimi pornit / oprit
 se respectă în continuare. Exemplu (camera din secțiunea 2 cu τ = 60 de minute,
-fără curbă, afară 5 °C, ținta 21 °C, histerezis 0,3, încălzindu-se de la
+fără curbă, afară 5 °C, ținta 21 °C, ambele toleranțe 0,3, încălzindu-se de la
 20,5 °C cu caloriferele reci): la 21,1 °C q e 0,84, iar simularea fără
 încălzire ajunge la 21,37 °C, peste 21,3 °C, deci încălzirea se oprește la
 21,1 °C; camera ajunge la 21,33 °C. Doar cu banda, încălzirea se oprește la
@@ -649,7 +649,7 @@ temperatură* (*+0.050 °C/h*, *pentru fiecare °C mai frig afară*, sau *fără
 12 ore (punctat): modelul din secțiunea 2 simulat minut cu minut după ținta
 planificată, cu prognoza orară și soarele așteptat. Încălzirea pornește și se
 oprește cum o face dispozitivul (`band` din atributul `model`, °C sub și peste
-țintă): *cold* / *hot tolerance* ale Generic Thermostat, histerezisul pentru
+țintă): *cold* / *hot tolerance* ale Generic Thermostat, toleranța la rece / la cald pentru
 relee, control pornit / oprit, încălzirea după senzorul camerei și termostatele fără
 `hvac_action`, cu pornirea și oprirea după inerție din secțiunea 7 când
 `inertia_control` e pornit. Fără bandă când nu se cunoaște: termostatele și

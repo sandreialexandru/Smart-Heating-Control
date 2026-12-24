@@ -58,28 +58,32 @@
         "title": "På/av-styrning",
         "data": {
           "temperature_sensors": "Temperaturgivare",
-          "hysteresis": "Hysteres",
+          "hysteresis": "Kyltolerans",
           "min_on_minutes": "Minsta gångtid",
           "min_off_minutes": "Minsta avstängningstid",
-          "inertia_control": "Använd den inlärda termiska trögheten"
+          "inertia_control": "Använd den inlärda termiska trögheten",
+          "tolerance_hot": "Värmetolerans"
         },
         "description": "Integrationen slår på och av uppvärmningen runt börvärdet.",
         "data_description": {
           "temperature_sensors": "Rumsgivare ersätter termostatens givare, vilket ger bättre mätning om termostaten sitter nära en värmekälla. Lämna tomt för att använda termostatens givare. Reläer kräver en separat givare.",
-          "hysteresis": "Uppvärmningen startar under börvärdet minus det här värdet och stannar över börvärdet plus värdet.",
+          "hysteresis": "Värmen startar när rummet sjunker så långt under målet: 0,5 med målet 22 startar den vid 21,5. Vid frostskyddet gäller den på båda sidor.",
           "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
           "min_off_minutes": "Minsta avstängningstid mellan två starter.",
-          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen."
+          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen.",
+          "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Hysteres"
+          "hysteresis": "Kyltolerans",
+          "tolerance_hot": "Värmetolerans"
         },
         "description": "Termostaten håller temperaturen. Integrationen skickar temperaturnivån eller temperaturen.",
         "data_description": {
-          "hysteresis": "Termostaten rapporterar inte att den värmer (hvac_action saknas). Precis som ett relä räknas den som aktiv från att temperaturen ligger så här långt under börvärdet tills den ligger så här långt över. Det används för värmebehov, pannstyrning, uppvärmningstid och inlärning samt som komfortmarginal för optimerat stopp."
+          "hysteresis": "Den här termostaten talar inte om när den värmer (ingen hvac_action): den räknas som värmande från så långt under sin inställda temperatur upp till värmetoleransen över den, som ett relä. Används för värmebehovet, pannan, värmetiden, inlärningen och som komfort för det optimala stoppet.",
+          "tolerance_hot": "Hur långt över sin inställda temperatur den här termostaten fortfarande räknas som värmande: 0 stannar vid den inställda temperaturen. Tills den ställs in, samma som kyltoleransen."
         }
       },
       "heating_boost": {
@@ -88,14 +92,16 @@
         "data": {
           "temperature_sensors": "Temperaturgivare",
           "trv_boost_temperature": "Temperatur vid uppvärmning",
-          "hysteresis": "Hysteres",
-          "inertia_control": "Använd den inlärda termiska trögheten"
+          "hysteresis": "Kyltolerans",
+          "inertia_control": "Använd den inlärda termiska trögheten",
+          "tolerance_hot": "Värmetolerans"
         },
         "data_description": {
           "temperature_sensors": "Rumsgivarna avgör värmebehovet i stället för givarna i termostaten eller radiatortermostaterna.",
           "trv_boost_temperature": "Skickas till termostaten eller radiatortermostaterna när huset har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och enhetens maxtemperaturer. Lämna tomt för husets maxtemperatur.",
-          "hysteresis": "Rumsgivarna anger värmebehov under börvärdet minus det här värdet och avslutar det över börvärdet plus värdet.",
-          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå hysteresens övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Hysteresgränserna gäller fortfarande. När funktionen är avstängd styr enbart hysteresen."
+          "hysteresis": "Rummet ber om värme när dess givare mäter så långt under målet: 0,5 med målet 22 från 21,5. Vid frostskyddet gäller den på båda sidor.",
+          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå hysteresens övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Hysteresgränserna gäller fortfarande. När funktionen är avstängd styr enbart hysteresen.",
+          "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       }
     },
@@ -301,28 +307,32 @@
         "title": "På/av-styrning",
         "data": {
           "temperature_sensors": "Temperaturgivare",
-          "hysteresis": "Hysteres",
+          "hysteresis": "Kyltolerans",
           "min_on_minutes": "Minsta gångtid",
           "min_off_minutes": "Minsta avstängningstid",
-          "inertia_control": "Använd den inlärda termiska trögheten"
+          "inertia_control": "Använd den inlärda termiska trögheten",
+          "tolerance_hot": "Värmetolerans"
         },
         "description": "Integrationen slår på och av uppvärmningen runt börvärdet.",
         "data_description": {
           "temperature_sensors": "Rumsgivare ersätter termostatens givare, vilket ger bättre mätning om termostaten sitter nära en värmekälla. Lämna tomt för att använda termostatens givare. Reläer kräver en separat givare.",
-          "hysteresis": "Uppvärmningen startar under börvärdet minus det här värdet och stannar över börvärdet plus värdet.",
+          "hysteresis": "Värmen startar när rummet sjunker så långt under målet: 0,5 med målet 22 startar den vid 21,5. Vid frostskyddet gäller den på båda sidor.",
           "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
           "min_off_minutes": "Minsta avstängningstid mellan två starter.",
-          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen."
+          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen.",
+          "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Hysteres"
+          "hysteresis": "Kyltolerans",
+          "tolerance_hot": "Värmetolerans"
         },
         "description": "Termostaten håller temperaturen. Integrationen skickar temperaturnivån eller temperaturen.",
         "data_description": {
-          "hysteresis": "Termostaten rapporterar inte att den värmer (hvac_action saknas). Precis som ett relä räknas den som aktiv från att temperaturen ligger så här långt under börvärdet tills den ligger så här långt över. Det används för värmebehov, pannstyrning, uppvärmningstid och inlärning samt som komfortmarginal för optimerat stopp."
+          "hysteresis": "Den här termostaten talar inte om när den värmer (ingen hvac_action): den räknas som värmande från så långt under sin inställda temperatur upp till värmetoleransen över den, som ett relä. Används för värmebehovet, pannan, värmetiden, inlärningen och som komfort för det optimala stoppet.",
+          "tolerance_hot": "Hur långt över sin inställda temperatur den här termostaten fortfarande räknas som värmande: 0 stannar vid den inställda temperaturen. Tills den ställs in, samma som kyltoleransen."
         }
       },
       "presence_details": {
@@ -434,14 +444,16 @@
         "data": {
           "temperature_sensors": "Temperaturgivare",
           "trv_boost_temperature": "Temperatur vid uppvärmning",
-          "hysteresis": "Hysteres",
-          "inertia_control": "Använd den inlärda termiska trögheten"
+          "hysteresis": "Kyltolerans",
+          "inertia_control": "Använd den inlärda termiska trögheten",
+          "tolerance_hot": "Värmetolerans"
         },
         "data_description": {
           "temperature_sensors": "Rumsgivarna avgör värmebehovet i stället för givarna i termostaten eller radiatortermostaterna.",
           "trv_boost_temperature": "Skickas till termostaten eller radiatortermostaterna när huset har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och enhetens maxtemperaturer. Lämna tomt för husets maxtemperatur.",
-          "hysteresis": "Rumsgivarna anger värmebehov under börvärdet minus det här värdet och avslutar det över börvärdet plus värdet.",
-          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå hysteresens övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Hysteresgränserna gäller fortfarande. När funktionen är avstängd styr enbart hysteresen."
+          "hysteresis": "Rummet ber om värme när dess givare mäter så långt under målet: 0,5 med målet 22 från 21,5. Vid frostskyddet gäller den på båda sidor.",
+          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå hysteresens övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Hysteresgränserna gäller fortfarande. När funktionen är avstängd styr enbart hysteresen.",
+          "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       },
       "boiler_source": {
@@ -574,26 +586,30 @@
           "title": "På/av-styrning",
           "description": "Integrationen slår på och av uppvärmningen runt börvärdet.",
           "data": {
-            "hysteresis": "Hysteres",
+            "hysteresis": "Kyltolerans",
             "min_on_minutes": "Minsta gångtid",
             "min_off_minutes": "Minsta avstängningstid",
-            "inertia_control": "Använd den inlärda termiska trögheten"
+            "inertia_control": "Använd den inlärda termiska trögheten",
+            "tolerance_hot": "Värmetolerans"
           },
           "data_description": {
-            "hysteresis": "Uppvärmningen startar under börvärdet minus det här värdet och stannar över börvärdet plus värdet.",
+            "hysteresis": "Värmen startar när rummet sjunker så långt under målet: 0,5 med målet 22 startar den vid 21,5. Vid frostskyddet gäller den på båda sidor.",
             "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
             "min_off_minutes": "Minsta avstängningstid mellan två starter.",
-            "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen."
+            "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen.",
+            "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
           }
         },
         "control_thermostat": {
           "title": "Termostat",
           "description": "Termostaten håller temperaturen. Integrationen skickar temperaturnivån eller temperaturen.",
           "data": {
-            "hysteresis": "Hysteres"
+            "hysteresis": "Kyltolerans",
+            "tolerance_hot": "Värmetolerans"
           },
           "data_description": {
-            "hysteresis": "Termostaten rapporterar inte att den värmer (hvac_action saknas). Precis som ett relä räknas den som aktiv från att temperaturen ligger så här långt under börvärdet tills den ligger så här långt över. Det används för värmebehov, pannstyrning, uppvärmningstid och inlärning samt som komfortmarginal för optimerat stopp."
+            "hysteresis": "Den här termostaten talar inte om när den värmer (ingen hvac_action): den räknas som värmande från så långt under sin inställda temperatur upp till värmetoleransen över den, som ett relä. Används för värmebehovet, pannan, värmetiden, inlärningen och som komfort för det optimala stoppet.",
+            "tolerance_hot": "Hur långt över sin inställda temperatur den här termostaten fortfarande räknas som värmande: 0 stannar vid den inställda temperaturen. Tills den ställs in, samma som kyltoleransen."
           }
         },
         "levels": {
@@ -732,7 +748,7 @@
           "data": {
             "temperature_aggregation": "Sammanvägning av flera givare",
             "calibration_entities": "Entiteter för kalibrering",
-            "hysteresis": "Hysteres"
+            "hysteresis": "Kyltolerans"
           },
           "data_description": {
             "temperature_aggregation": "Välj medelvärdet, det lägsta värdet eller medianen när det finns flera givare.",
@@ -809,13 +825,15 @@
           "description": "Vid värmebehov får radiatortermostaterna värdet ”Temperatur vid uppvärmning”. Annars får de börvärdet. Rumsgivaren registrerar värmebehov från börvärdet minus hysteres till börvärdet plus hysteres.",
           "data": {
             "trv_boost_temperature": "Temperatur vid uppvärmning",
-            "hysteresis": "Hysteres",
-            "inertia_control": "Använd den inlärda termiska trögheten"
+            "hysteresis": "Kyltolerans",
+            "inertia_control": "Använd den inlärda termiska trögheten",
+            "tolerance_hot": "Värmetolerans"
           },
           "data_description": {
             "trv_boost_temperature": "Skickas till radiatortermostaterna så länge rummet har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och termostaternas maxtemperaturer. Lämna tomt för husets maxtemperatur.",
-            "hysteresis": "Rumsgivaren anger värmebehov under börvärdet minus det här värdet och avslutar det över börvärdet plus värdet.",
-            "inertia_control": "När rummets termiska tröghet har lärts in kan uppvärmningen stanna tidigare om restvärmen väntas räcka till hysteresens övre gräns. Den kan också starta tidigare om rummet annars skulle nå den nedre gränsen innan värmen kommer fram. Hysteresgränserna gäller fortfarande. Med funktionen av styr enbart hysteresen."
+            "hysteresis": "Rummet ber om värme när dess givare mäter så långt under målet: 0,5 med målet 22 från 21,5. Vid frostskyddet gäller den på båda sidor.",
+            "inertia_control": "När rummets termiska tröghet har lärts in kan uppvärmningen stanna tidigare om restvärmen väntas räcka till hysteresens övre gräns. Den kan också starta tidigare om rummet annars skulle nå den nedre gränsen innan värmen kommer fram. Hysteresgränserna gäller fortfarande. Med funktionen av styr enbart hysteresen.",
+            "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
           }
         },
         "occupancy": {

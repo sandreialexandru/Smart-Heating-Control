@@ -287,10 +287,12 @@ TRV set to 7 °C would not open. So in a TRV room with its own temperature
 sensors, frost protection is decided from the room sensor: below the frost
 protection the room asks for heat (the heat source starts) and the TRVs get the
 maximum temperature of the house (or the temperature while heating of the room
-with *Heat by the room sensor*), until the room reaches frost protection + hysteresis. Then they get
-the frost protection temperature again. The hysteresis is the room setting; when
-the earlier steps did not ask for it, the *Sensors: details* step asks for it
-as *Frost protection hysteresis*.
+with *Heat by the room sensor*), until the room reaches frost protection + the
+cold tolerance. Then they get the frost protection temperature again. The cold
+tolerance is the room setting (the hot one is not used at the frost protection,
+so a hot tolerance of 0 gives no band of 0 there); when the earlier steps did
+not ask for it, the *Sensors: details* step asks for it. Relays and on / off
+control use the cold tolerance on both sides of the frost protection.
 
 ## Maximum temperature
 
@@ -336,7 +338,7 @@ A thermostat that did not accept the target is no longer believed when it says
 it heats: a TRV stuck after a reset can stay online with its last values
 (heating, the old setpoint) and would keep the heat source on for hours. Until
 it holds a target again, the room asks for heat by its own temperature and
-target, with the hysteresis, like a thermostat that does not report whether it
+target, with the tolerances, like a thermostat that does not report whether it
 heats.
 
 The same goes for what a thermostat reports in two more cases. A thermostat

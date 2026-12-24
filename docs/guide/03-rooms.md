@@ -39,7 +39,7 @@ heating are skipped.
 | **Heat by the room sensor** | Only for other thermostats / TRVs with the *Temperature* command (otherwise *Heating by the room sensor works only with the Temperature command*), see step 3. Not the same as *Heat by the room sensors* of the whole-house zone, which does the same for a thermostat that heats the whole home. |
 | **Heats from the heat source of the house** | Only when the house has a *Heat source* (on by default). On: the room's radiators are on the boiler; the room starts the boiler when it asks for heat and heats only while the boiler runs. Off: the room has its own heat (electric heater, heat pump, air conditioner); it does not start the boiler, does not count for *Rooms needed* and heats while its own device runs. |
 | **Can start the house heat source** | Only for a room that heats from the heat source of the house, on the next step (on by default). Off: a secondary room; it never starts the boiler for itself, its devices open while it is below its target, so it takes heat only while the boiler runs for another room (frost protection still starts the boiler). See [chapter 8](08-heat-source-and-energy.md). |
-| **Top up while the boiler runs** | Same step; only for TRVs or relays (not a Generic Thermostat). Off by default. While the boiler runs for other rooms, the room heats up to its target when it is only a little below it (inside its hysteresis), so the boiler starts less often. See [chapter 8](08-heat-source-and-energy.md). |
+| **Top up while the boiler runs** | Same step; only for TRVs or relays (not a Generic Thermostat). Off by default. While the boiler runs for other rooms, the room heats up to its target when it is only a little below it (less than its cold tolerance), so the boiler starts less often. See [chapter 8](08-heat-source-and-energy.md). |
 | **Circuit** | Only when the house has *Circuit relays*, on the same step (without a heat source, on its own step after the devices). The heating circuit of the room (its pump or zone valve relay). Empty: the room has no circuit. See [chapter 8](08-heat-source-and-energy.md#heating-circuits). |
 
 At least one device must be picked (otherwise *Select at least one device*),
@@ -50,7 +50,7 @@ boiler of the house, with a temperature sensor in the room (often the living
 room next to TRV rooms). Pick *Switch (relay)*, leave *Switches* empty and keep
 *Heats from the heat source of the house* on. The room then:
 
-- asks for heat by its sensor, with the hysteresis and the *On / off control*
+- asks for heat by its sensor, with the tolerances and the *On / off control*
   settings, as a relay room, and starts the boiler (unless it is a secondary
   room), opening its circuit if it has one;
 - heats whenever the boiler runs (and its circuit is open), also for other
@@ -85,14 +85,15 @@ fight. Sensors (temperature, window, occupancy) may be shared by several rooms.
 
 | Field | Default | What it does |
 | --- | --- | --- |
-| Hysteresis | 0.3 °C (0.1 – 3) | Starts below target − hysteresis, stops above target + hysteresis. With a chosen target of 21 °C: starts at 20.7 °C, stops at 21.3 °C. |
+| Cold tolerance | 0.3 °C (0.1 – 3) | Starts at target − cold tolerance. With a chosen target of 21 °C and 0.3: at 20.7 °C. |
+| Hot tolerance | the cold tolerance (0 – 3) | Stops at target + hot tolerance; 0 stops at the target. With 21 °C and 0.3: at 21.3 °C; with 0: at 21 °C. |
 | Minimum on time | 0 min (0 – 60) | The shortest time it stays on. 0 = no wait. Set a few minutes for a relay that starts a boiler without its own anti-cycling, or to spare a mechanical relay. |
 | Minimum off time | 0 min (0 – 60) | The shortest pause between two starts. 0 = no wait. |
-| Use the learned inertia | on | Once the room has learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to the bottom of the band before the heat arrives. Off: only the hysteresis decides. |
+| Use the learned inertia | on | Once the room has learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to the bottom of the band before the heat arrives. Off: only the tolerances decide. |
 
 The minimum time counts from the last switch, **also one made by hand**. When it
-ends, the room is checked again at once. Inside the hysteresis band (in the
-example between 20.7 and 21.3 °C) the relay stays as it is: if you turned it
+ends, the room is checked again at once. Inside the band (in the example
+between 20.7 and 21.3 °C) the relay stays as it is: if you turned it
 off, it stays off. Only *Use the learned inertia* switches inside the band,
 and only by what the room learned; the band stays the limit (at 21.3 °C it stops,
 at 20.7 °C it starts, whatever the model says).
@@ -112,26 +113,26 @@ or is unavailable during the setup; otherwise this page is skipped.
 TRV (or thermostat) reports `hvac_action` asks for heat, and starts the boiler,
 while the TRV says it heats. The room sensor is shown, written into the TRV with
 the *TRV calibration* and learned from, but it does not decide, and the
-hysteresis is not used. A TRV that keeps heating above its target keeps the
-boiler running. To have the room sensor decide, with the hysteresis, turn on
+tolerances are not used. A TRV that keeps heating above its target keeps the
+boiler running. To have the room sensor decide, with the tolerances, turn on
 *Heat by the room sensor* (below).
 
 | Field | Default | What it does |
 | --- | --- | --- |
-| Hysteresis | 0.3 °C | Only when the thermostat does not report when it heats (`hvac_action`) or is unavailable during the setup. It then counts as heating from hysteresis below its set temperature to hysteresis above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the tolerance of the optimal stop. |
+| Cold tolerance, Hot tolerance | 0.3 °C, the cold one | Only when the thermostat does not report when it heats (`hvac_action`) or is unavailable during the setup. It then counts as heating from the cold tolerance below its set temperature up to the hot one above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning; the cold one also as the tolerance of the optimal stop. |
 
 ### *Temperature* by the room sensor: **Heating by the room sensor**
 
 With this option the *Thermostat* page is not shown: the optimal stop tolerance
-is not used, the hysteresis takes its place.
+is not used, the cold tolerance takes its place.
 
 A TRV measures the temperature next to the radiator, which is warmer than the
 room, so it may close before the room is warm. With *Heat by the room sensor* the
 room sensor decides instead, and the TRV is kept open while the room
 needs heat:
 
-- the room **asks for heat** at target − hysteresis and stops at target +
-  hysteresis, measured by the **room temperature sensors** (required, see step 5);
+- the room **asks for heat** at target − cold tolerance and stops at target +
+  hot tolerance, measured by the **room temperature sensors** (required, see step 5);
 - while it asks for heat, the TRVs get the **Temperature while heating**; the rest of
   the time they get the **target**, so the TRV closes by itself and keeps the
   room even when Home Assistant is down.
@@ -139,13 +140,13 @@ needs heat:
 | Field | Default | What it does |
 | --- | --- | --- |
 | Temperature while heating | empty = the maximum temperature of the house | Sent to the TRVs while the room asks for heat. Between the frost protection and the maximum of the house; never below the target and never above the maximum of the TRVs. |
-| Hysteresis | 0.3 °C (0.1 – 3) | The band of the heat demand, as for relays. |
+| Cold tolerance, Hot tolerance | 0.3 °C (0.1 – 3), the cold one (0 – 3) | The band of the heat demand, as for relays. |
 | Use the learned inertia | on | As for relays: once learned, the heating ends a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom first. |
 
-**Example** (the values chosen in the form): target 20 °C, hysteresis 0.2 °C,
-maximum of the house 25 °C, temperature while heating empty. At 20 − 0.2 = 19.8 °C in
-the room the TRVs get 25 °C; at 20 + 0.2 = 20.2 °C they get 20 °C again. Between
-19.8 and 20.2 °C it stays as it was, or, with the learned inertia, ends or
+**Example** (the values chosen in the form): target 20 °C, cold and hot
+tolerance 0.2 °C, maximum of the house 25 °C, temperature while heating empty. At
+20 − 0.2 = 19.8 °C in the room the TRVs get 25 °C; at 20 + 0.2 = 20.2 °C they get
+20 °C again. Between 19.8 and 20.2 °C it stays as it was, or, with the learned inertia, ends or
 starts early by what the room learned.
 
 It applies to every heat demand, also to frost protection. Without this
@@ -220,6 +221,7 @@ The second form, **Sensors: details**, appears only when needed:
 | --- | --- | --- | --- |
 | Several sensors | Average | with several temperature sensors | *Average*, *Minimum* (the coldest) or *Median*. |
 | Calibration entities | – | with calibration | The TRV number entities (offset or external temperature). The integration finds the TRV of every entity by itself (same device). Required: without them the calibration would do nothing. |
+| Cold tolerance | 0.3 °C (0.1 – 3) | TRVs with a room sensor or *Top up while the boiler runs*, when no earlier page asked for it | Below the frost protection the TRVs are opened, until frost protection + it. With *Top up*, the room is topped up while it is less than this below its target. Only the cold tolerance: the hot one is not used here. |
 
 **Calibration example** (chosen values). The TRV says 22 °C (it sits next to the
 radiator), the wall sensor says 20.5 °C, and the TRV offset is 0 now. With
@@ -414,7 +416,7 @@ source*, pick the boiler or its relay (see
 
 1. *Heated by* Switch (relay).
 2. *Devices*: `switch.bathroom_plug`.
-3. *On / off control*: hysteresis 0.3 °C, minimum times 0 (the default; an
+3. *On / off control*: tolerances 0.3 °C, minimum times 0 (the default; an
    electric heater does not need them).
 4. *Levels*: e.g. `home` 23 °C.
 5. *Sensors*: the bathroom temperature sensor (required).

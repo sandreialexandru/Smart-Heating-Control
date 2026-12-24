@@ -40,7 +40,6 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     COMMAND_HVAC,
-    CONF_HYSTERESIS,
     CONF_MAX_TEMP,
     CONF_MIN_OFF,
     CONF_MIN_ON,
@@ -476,8 +475,7 @@ class RoomSecond:
             self._second_helping = False
             return None
         below = float(self.config.get(CONF_SECOND_HELP_BELOW) or 0)
-        hysteresis = float(self.config[CONF_HYSTERESIS])
-        stop = temp - min(hysteresis, below / 2)
+        stop = temp - min(self.tolerance_cold, below / 2)
         start = bool(self.config.get(CONF_SECOND_HELP_START)) and (
             decision.rule == RULE_OPTIMAL_START
         )
@@ -524,11 +522,13 @@ class RoomSecond:
             if plan.use == SECOND_INSTEAD:
                 # Used instead: the room sensor turns it on and off, around the target.
                 actual = entity_id in self._second_on and _is_on(state)
+                below, above = self.heat_band(plan.target)
                 want, _ = on_off_wanted(
                     actual,
                     self.current_temp,  # type: ignore[arg-type]
                     plan.target,
-                    float(self.config[CONF_HYSTERESIS]),
+                    below,
+                    above=above,
                 )
             else:
                 want = True  # helping: on until the room is near its target

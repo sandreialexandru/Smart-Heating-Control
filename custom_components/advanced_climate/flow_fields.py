@@ -30,6 +30,7 @@ from .const import (
     CONF_SOLAR_OFFSET,
     CONF_SOURCE_COLD_BELOW,
     CONF_STOP_TOLERANCE,
+    CONF_TOLERANCE_HOT,
     CONF_TRV_BOOST_TEMP,
     CONF_WINDOW_DROP_DEGREES,
     CONF_WINDOW_IGNORE_ABOVE,
@@ -101,6 +102,12 @@ def _opt(key: str, values: dict[str, Any]) -> vol.Optional:
     return vol.Optional(key, description={"suggested_value": values.get(key)})
 
 
+def _tolerance_hot(values: dict[str, Any], defaults: dict[str, Any]) -> vol.Required:
+    """The hot tolerance, with the cold one (the hysteresis) when none is saved yet."""
+    cold = values.get(CONF_HYSTERESIS, defaults.get(CONF_HYSTERESIS))
+    return vol.Required(CONF_TOLERANCE_HOT, default=values.get(CONF_TOLERANCE_HOT, cold))
+
+
 def _req(key: str, values: dict[str, Any], defaults: dict[str, Any]) -> vol.Required:
     """Required field with the current value, else the default."""
     return vol.Required(key, default=values.get(key, defaults.get(key)))
@@ -149,6 +156,7 @@ TEMP_DELTA_KEYS = {
     CONF_PV_OFFSET,
     CONF_ROOM_DIFF_ALERT,
     CONF_HYSTERESIS,
+    CONF_TOLERANCE_HOT,
     CONF_STOP_TOLERANCE,
     CONF_WINDOW_DROP_DEGREES,
     CONF_SOLAR_OFFSET,

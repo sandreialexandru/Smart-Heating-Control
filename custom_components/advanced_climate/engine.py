@@ -798,25 +798,33 @@ def on_off_wanted(
     target: float,
     hysteresis: float,
     extreme: Callable[[bool], float] | None = None,
+    *,
+    above: float | None = None,
 ) -> tuple[bool, bool]:
     """Whether a relay (or an on / off thermostat) should heat, and whether the model decided.
 
-    Outside the band target ± hysteresis the band decides, as always. Inside
-    it, with ``extreme`` (the learned model: ``extreme(False)`` the highest
-    temperature ahead without heating, ``extreme(True)`` the lowest one with
-    heating), the heating stops as soon as the heat still on its way would take
-    the room to the top of the band, and starts as soon as the room would fall
-    to the bottom of the band before the heat arrives. Without a model it
-    stays as it is.
+    The band: from ``hysteresis`` below the target (the cold tolerance) to
+    ``above`` over it (the hot tolerance; the same as below when not given).
+    Outside it the band decides, as always: at or below its bottom it heats, at
+    or above its top it stops. Inside it, with ``extreme`` (the learned model:
+    ``extreme(False)`` the highest temperature ahead without heating,
+    ``extreme(True)`` the lowest one with heating), the heating stops as soon as
+    the heat still on its way would take the room to the top of the band, and
+    starts as soon as the room would fall to the bottom of the band before the
+    heat arrives. Without a model it stays as it is. The limits are compared to
+    the hundredth (22 - 0.3 is 21.7, not 21.699999...).
     """
-    if current <= target - hysteresis:
+    top = round(target + (hysteresis if above is None else above), 2)
+    bottom = round(target - hysteresis, 2)
+    current = round(current, 2)
+    if current <= bottom:
         return True, False
-    if current >= target + hysteresis:
+    if current >= top:
         return False, False
     if extreme is None:
         return actual, False
-    if actual and extreme(False) >= target + hysteresis:
+    if actual and extreme(False) >= top:
         return False, True
-    if not actual and extreme(True) <= target - hysteresis:
+    if not actual and extreme(True) <= bottom:
         return True, True
     return actual, False

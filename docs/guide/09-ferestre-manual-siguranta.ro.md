@@ -288,10 +288,12 @@ setat la 7 °C nu s-ar deschide. De aceea, într-o cameră cu TRV-uri și senzor
 de temperatură proprii, antiînghețul se decide după senzorul camerei: sub
 antiîngheț camera cere căldură (pornește sursa de căldură), iar TRV-urile
 primesc temperatura maximă a casei (sau temperatura cât încălzește a camerei, cu
-*Încălzește după senzorul camerei*), până când camera ajunge la antiîngheț + histerezis. Apoi primesc
-iar temperatura de antiîngheț. Histerezisul e setarea camerei; când pașii de
-dinainte nu l-au cerut, pasul *Senzori: detalii* îl cere ca *Histerezis la
-antiîngheț*.
+*Încălzește după senzorul camerei*), până când camera ajunge la antiîngheț +
+toleranța la rece. Apoi primesc iar temperatura de antiîngheț. Toleranța la rece
+e setarea camerei (cea la cald nu se folosește la antiîngheț, deci o toleranță
+la cald 0 nu dă acolo o bandă de 0); când pașii de dinainte nu au cerut-o, pasul
+*Senzori: detalii* o cere. Releele și controlul pornit / oprit folosesc toleranța
+la rece pe ambele părți ale antiînghețului.
 
 ## Temperatura maximă
 
@@ -338,7 +340,7 @@ Un termostat care nu a acceptat ținta nu mai e crezut când spune că încălze
 un TRV blocat după o resetare poate rămâne online cu ultimele valori (încălzire,
 ținta veche) și ar ține sursa de căldură pornită ore întregi. Până când ține din
 nou o țintă, camera cere căldură după propria temperatură și țintă, cu
-histerezisul, ca la un termostat care nu spune dacă încălzește.
+toleranțele, ca la un termostat care nu spune dacă încălzește.
 
 La fel se întâmplă cu ce raportează un termostat în încă două cazuri. Un
 termostat oprit nu cere căldură, orice ar raporta. Unul care spune că încălzește

@@ -35,7 +35,7 @@ from .const import (
     SOURCE_GT,
     SOURCE_SWITCH,
 )
-from .flow_fields import _bool, _entity, _number, _opt, _req, _select
+from .flow_fields import _bool, _entity, _number, _opt, _req, _select, _tolerance_hot
 from .util import (
     as_list,
 )
@@ -247,6 +247,7 @@ def _on_off_schema(d: dict[str, Any], with_sensors: bool) -> vol.Schema:
             "sensor", multiple=True, device_class="temperature"
         )
     fields[_req(CONF_HYSTERESIS, d, ROOM_DEFAULTS)] = _number(0.1, 3, 0.1, "°C")
+    fields[_tolerance_hot(d, ROOM_DEFAULTS)] = _number(0, 3, 0.1, "°C")
     fields[_req(CONF_MIN_ON, d, ROOM_DEFAULTS)] = _number(0, 60, 1, "min")
     fields[_req(CONF_MIN_OFF, d, ROOM_DEFAULTS)] = _number(0, 60, 1, "min")
     fields[_req(CONF_INERTIA_CONTROL, d, ROOM_DEFAULTS)] = _bool()
@@ -276,6 +277,7 @@ def _thermostat_schema(d: dict[str, Any], hass: Any) -> vol.Schema:
     # Without hvac_action the heat demand is decided with the hysteresis.
     if _no_hvac_action(hass, d):
         fields[_req(CONF_HYSTERESIS, d, ROOM_DEFAULTS)] = _number(0.1, 3, 0.1, "°C")
+        fields[_tolerance_hot(d, ROOM_DEFAULTS)] = _number(0, 3, 0.1, "°C")
     return vol.Schema(fields)
 
 
@@ -302,5 +304,6 @@ def _boost_schema(d: dict[str, Any], low: float, high: float, with_sensors: bool
         )
     fields[_opt(CONF_TRV_BOOST_TEMP, d)] = _number(low, high, 0.5, "°C")
     fields[_req(CONF_HYSTERESIS, d, ROOM_DEFAULTS)] = _number(0.1, 3, 0.1, "°C")
+    fields[_tolerance_hot(d, ROOM_DEFAULTS)] = _number(0, 3, 0.1, "°C")
     fields[_req(CONF_INERTIA_CONTROL, d, ROOM_DEFAULTS)] = _bool()
     return vol.Schema(fields)

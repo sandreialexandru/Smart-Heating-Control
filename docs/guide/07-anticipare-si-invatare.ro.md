@@ -118,7 +118,7 @@ poate ajunge mai târziu la țintă.
 Înaintea unei schimbări spre un nivel **mai rece**:
 
 1. **Confortul** nivelului curent: nivelul minus *toleranță*. Toleranța e
-   `cold_tolerance` la Generic Thermostat, histerezisul la relee și termostatele
+   `cold_tolerance` la Generic Thermostat, toleranța la rece la relee și termostatele
    fără `hvac_action`, *Toleranța opririi anticipate* la celelalte termostate.
 2. **Cât poate sta camera fără căldură** până coboară la confort, simulat cu
    pierderea de căldură învățată, inerția (caloriferele calde încă dau căldură)
@@ -141,7 +141,7 @@ implicită de 30 de minute, începe la **21:30**.
 
 Doar pentru camerele pe care integrarea le pornește și le oprește singură: un
 releu, un termostat comandat *Pornit / oprit (hvac mode)* sau TRV-uri cu
-*Încălzește după senzorul camerei* (mai jos). Histerezisul ține
+*Încălzește după senzorul camerei* (mai jos). Toleranțele la rece și la cald țin
 camera într-o bandă, de exemplu 20,7 – 21,3 °C în jurul a 21 °C. Fără altceva,
 încălzirea se oprește la 21,3 °C, iar caloriferele, încă fierbinți, duc camera
 mai sus; pornește din nou la 20,7 °C, iar camera mai coboară până se încălzesc
@@ -173,7 +173,7 @@ noaptea, senzorul rotunjit la 0,1 °C, mici perturbări aleatoare, învățat de
 vreme diferită. Calorifere 20 min: h 2,5 °C/h, k 0,06; 30 și 60 min: h 2,
 k 0,05; pardoseală: h 1,6, k 0,04.
 
-| Cameră (releu, histerezis 0,3 °C) | Distanța medie față de țintă, doar banda → cu inerția | Timp la peste 0,5 °C deasupra / sub țintă, doar banda → cu inerția | Porniri pe oră |
+| Cameră (releu, toleranțe 0,3 °C) | Distanța medie față de țintă, doar banda → cu inerția | Timp la peste 0,5 °C deasupra / sub țintă, doar banda → cu inerția | Porniri pe oră |
 |---|---|---|---|
 | Calorifere, inerție 20 min | 0,24 → 0,19 – 0,20 °C | 0,3 – 0,8 % / 0,7 – 1,1 % → 0 / 0 – 0,2 % | 0,45 → 0,50 |
 | Calorifere, inerție 30 min | 0,26 → 0,21 °C | 2,0 – 2,4 % / 2,4 – 2,9 % → 0 / 1,8 – 2,1 % | 0,31 → 0,36 |
@@ -186,7 +186,7 @@ caloriferele obișnuite, abaterea înjumătățită la încălzirea în pardosea
 → 43 – 45 %), pentru că nu mai merge căldură peste bandă.
 
 **TRV-uri încălzite după senzorul camerei** (*Încălzește după senzorul camerei*): senzorul
-camerei decide cererea de căldură cu histerezisul, ca la un releu, deci inerția
+camerei decide cererea de căldură cu toleranțele, ca la un releu, deci inerția
 învățată se aplică la fel. Într-o simulare cu TRV-uri care urmează după 3
 minute (în rest aceleași ipoteze ca mai sus):
 

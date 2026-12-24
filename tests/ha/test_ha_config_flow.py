@@ -120,7 +120,7 @@ async def test_options_heating_adds_zone(hass: HomeAssistant) -> None:
     )
     assert result["step_id"] == "heating_thermostat"
     # climate.trv is not available now: the hysteresis is asked for.
-    assert _keys(result) == {"hysteresis"}
+    assert _keys(result) == {"hysteresis", "tolerance_hot"}
     result = await flow.async_configure(result["flow_id"], {"hysteresis": 0.4})
     assert result["type"] is FlowResultType.CREATE_ENTRY
     zone = next(iter(entry.subentries.values()))
@@ -293,7 +293,13 @@ async def test_room_subentry_flow(hass: HomeAssistant) -> None:
     result = await flow.async_configure(result["flow_id"], {"switches": ["input_boolean.heater"]})
     # Relays: only the on / off settings.
     assert result["step_id"] == "control_on_off"
-    assert _keys(result) == {"hysteresis", "min_on_minutes", "min_off_minutes", "inertia_control"}
+    assert _keys(result) == {
+        "hysteresis",
+        "tolerance_hot",
+        "min_on_minutes",
+        "min_off_minutes",
+        "inertia_control",
+    }
     result = await flow.async_configure(result["flow_id"], {})
     assert result["step_id"] == "levels"
     assert "nearby_temp" not in _keys(result)
@@ -406,7 +412,7 @@ async def test_room_with_thermostat_presets(hass: HomeAssistant) -> None:
     )
     # This TRV does not report hvac_action: its heat demand uses the hysteresis.
     assert result["step_id"] == "control_thermostat"
-    assert {str(k) for k in result["data_schema"].schema} == {"hysteresis"}
+    assert {str(k) for k in result["data_schema"].schema} == {"hysteresis", "tolerance_hot"}
     result = await hass.config_entries.subentries.async_configure(
         result["flow_id"], {"hysteresis": 0.4}
     )
@@ -1000,7 +1006,12 @@ async def test_trv_boost_in_the_room_form(hass: HomeAssistant) -> None:
     )
     # No Thermostat page: the tolerances are not used with the boost.
     assert result["step_id"] == "control_boost"
-    assert _keys(result) == {"trv_boost_temperature", "hysteresis", "inertia_control"}
+    assert _keys(result) == {
+        "trv_boost_temperature",
+        "hysteresis",
+        "tolerance_hot",
+        "inertia_control",
+    }
     result = await rooms.async_configure(
         result["flow_id"], {"trv_boost_temperature": 23, "hysteresis": 0.2}
     )

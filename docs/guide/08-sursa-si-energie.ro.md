@@ -121,7 +121,7 @@ cea mai departe sub țintă.
 - Se termină când altă cameră cere căldură, când camera e preluată de o regulă
   mai puternică (fereastră, modificare manuală, pauză, modul Oprit sau Vară,
   în afara sezonului, cald afară, mișcarea robinetelor) sau când camera însăși
-  e destul de rece ca să ceară căldură (ținta minus histerezisul); TRV-urile
+  e destul de rece ca să ceară căldură (ținta minus toleranța la rece); TRV-urile
   primesc atunci din nou ținta.
 - Ce accepți când o pornești: camera se poate încălzi peste țintă (cu căldura
   rămasă în instalație), iar învățarea ei sare peste timpul cât e ținută
@@ -132,7 +132,7 @@ cea mai departe sub țintă.
 **Se încălzește la ocazie** (pe cameră, oprit implicit; doar pentru o cameră
 cu TRV-uri sau relee care se încălzește de la *Sursa de căldură*, nu pentru un
 Generic Thermostat, care își decide singur releul): cât centrala merge pentru
-alte camere, o cameră care e puțin sub țintă, în histerezisul ei (implicit
+alte camere, o cameră care e puțin sub țintă, cu mai puțin decât toleranța la rece (implicit
 0,3 °C), deci încă nu cere căldură, își deschide TRV-urile sau releul și se
 încălzește până la țintă. Ar cere curând și ar porni din nou centrala; așa
 centrala pornește mai rar.
@@ -148,11 +148,11 @@ rămână sub țintă până când altă cameră pornește din nou centrala.
   și nu se numără la *Camere necesare*.
 - Se termină la țintă, când se oprește centrala sau când camera e preluată de
   o regulă mai puternică (fereastră, modificare manuală, pauză, modul Oprit sau
-  Vară, cald afară, oprirea optimă). Un TRV care încă încălzește în histerezis
-  după aceea nu pornește din nou centrala; sub histerezis, camera cere căldură
+  Vară, cald afară, oprirea optimă). Un TRV care încă încălzește în toleranța
+  la rece după aceea nu pornește din nou centrala; sub ea, camera cere căldură
   ca de obicei.
 - Odată încălzită la ocazie până la țintă, camera nu mai e încălzită la ocazie
-  până nu coboară cu tot histerezisul și cere singură (altfel un senzor cu o zecime de grad ar
+  până nu coboară cu toată toleranța la rece și cere singură (altfel un senzor cu o zecime de grad ar
   porni-o și opri-o din nou și din nou). Când i se schimbă ținta (de exemplu
   de la 18 la 21 °C la 06:00), se verifică din nou față de ținta nouă.
   Asta e valabil doar pentru încălzirea la ocazie: o cameră care a ajuns la
@@ -163,7 +163,7 @@ rămână sub țintă până când altă cameră pornește din nou centrala.
   ținerea deschisă.
 - Cu *Ține deschis ultimul TRV*: camera ținută deschisă nu se încălzește la
   ocazie. Când altă cameră cere căldură și camera ținută deschisă e în
-  histerezis, trece direct la încălzirea la ocazie: TRV-urile ei rămân
+  toleranța la rece, trece direct la încălzirea la ocazie: TRV-urile ei rămân
   deschise, fără să primească ținta între timp.
 
 **În pauză** integrarea nu comandă nici sursa, nici releele circuitelor, cu o
@@ -345,11 +345,11 @@ poate doar ajuta.
 
 | Câmp | Când | Implicit | Ce face |
 | --- | --- | --- | --- |
-| Cum e comandat termostatul | un aparat `climate` | Temperatură | *Temperatură*: primește ținta camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). *Pornit / oprit după senzorul camerei*: temperatura camerei îl pornește și îl oprește, cu histerezisul camerei; cât e pornit primește ținta camerei plus 2 °C (în limita maximului casei), ca să încălzească, iar un aparat rămas pornit când Home Assistant se oprește nu încălzește până la maxim. Un releu e comandat mereu după temperatura camerei. |
+| Cum e comandat termostatul | un aparat `climate` | Temperatură | *Temperatură*: primește ținta camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). *Pornit / oprit după senzorul camerei*: temperatura camerei îl pornește și îl oprește, cu toleranțele camerei; cât e pornit primește ținta camerei plus 2 °C (în limita maximului casei), ca să încălzească, iar un aparat rămas pornit când Home Assistant se oprește nu încălzește până la maxim. Un releu e comandat mereu după temperatura camerei. |
 | Folosit în loc cât timp | În loc | Surplus solar | Condiția: *Surplus solar*, *Curent ieftin*, *Blând afară*, *Frig afară*, *Entitatea ta*. Sunt oferite doar cele pe care casa le are configurate. |
 | Comută după ce condiția a ținut | În loc | 15 min (0 – 240) | Cât trebuie să rămână schimbată condiția până comută camera, ca un nor să nu o comute încoace și încolo. |
 | Grade în plus pe al doilea aparat | În loc | 0 (0 – 3 °C) | Cât încălzește în loc, ținta lui e mai mare cu atât, de exemplu 2 face din 19 °C 21 °C, ca energia ieftină să fie stocată în căldură. Nu la Plecat și nici la protecția la îngheț, niciodată peste temperatura maximă. **Înlocuiește** ajustarea casei pentru surplus la acest aparat (nu se adună). |
-| Ajută când camera e sub țintă cu | Ajutor | 1 °C (0,2 – 5) | Ajutorul pornește la atât sub țintă. Se oprește aproape de țintă: la histerezisul camerei sub ea, sau la jumătate din această valoare când aceea e mai mică. |
+| Ajută când camera e sub țintă cu | Ajutor | 1 °C (0,2 – 5) | Ajutorul pornește la atât sub țintă. Se oprește aproape de țintă: la toleranța la rece a camerei sub ea, sau la jumătate din această valoare când aceea e mai mică. |
 | Ajută și la pornirea optimă | Ajutor, cu pornirea optimă activă | oprit | La o pornire optimă al doilea aparat ajută de la început, ca nivelul să fie atins mai repede. |
 | Ajută doar cât timp o condiție e îndeplinită | Ajutor fără În loc | oprit | Ajutorul doar cât timp o condiție e îndeplinită (de exemplu curent ieftin), aleasă pe formularul următor. Cu În loc pornit, ajutorul nu are o condiție a lui. |
 
@@ -497,8 +497,8 @@ merge sursa ei**:
 - termostat pornit / oprit: când raportează că încălzește (`hvac_action`),
   altfel când e pornit;
 - termostat sau TRV comandat prin *Temperatură*: când raportează că încălzește
-  (`hvac_action`), altfel de la histerezis sub temperatura setată până la
-  histerezis peste ea, ca un releu;
+  (`hvac_action`), altfel de la toleranța la rece sub temperatura setată până
+  la toleranța la cald peste ea, ca un releu;
 - cu *Sursa de căldură* setată: în plus, doar cât merge și sursa (nu și pentru o
   cameră cu *Se încălzește de la sursa de căldură a casei* oprit).
 
@@ -534,7 +534,7 @@ Cardul spune de ce, iar senzorul *Decizie* are atributul `no_heat_reason`:
 | Motiv | Ce înseamnă |
 | --- | --- |
 | camera e în toleranța termostatului | e foarte puțin sub țintă, termostatul încă așteaptă |
-| în histerezisul de … | releul așteaptă să coboare sub țintă − histerezis |
+| în toleranța la rece de … | releul așteaptă să coboare la ținta − toleranța la rece |
 | oprită mai devreme: căldura deja dată duce camera la ~… | *Folosește inerția învățată*: camera se mai încălzește singură până acolo |
 | releul așteaptă timpul minim pornit / oprit | protecția releului |
 | sursa de căldură așteaptă timpul minim pornit / oprit | protecția centralei |

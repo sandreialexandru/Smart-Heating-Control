@@ -117,7 +117,7 @@ the target later.
 Before a change to a **colder** level:
 
 1. **The comfort** of the current level: the level minus the *tolerance*. The
-   tolerance is the `cold_tolerance` of Generic Thermostat, the hysteresis for
+   tolerance is the `cold_tolerance` of Generic Thermostat, the cold tolerance for
    relays and thermostats without `hvac_action`, and the *Optimal stop
    tolerance* for the other thermostats.
 2. **How long the room can go without heat** until it falls to the comfort,
@@ -140,7 +140,7 @@ default limit of 30 minutes, it starts at **21:30**.
 ## Starting and stopping by the inertia
 
 Only for rooms the integration switches on and off itself: a relay, a
-thermostat commanded *On / off (hvac mode)*, or TRVs with *Heat by the room sensor* (below). The hysteresis keeps the room in a
+thermostat commanded *On / off (hvac mode)*, or TRVs with *Heat by the room sensor* (below). The cold and hot tolerance keep the room in a
 band, e.g. 20.7 – 21.3 °C around 21 °C. Without anything else, the heating stops
 at 21.3 °C and the radiators, still hot, push the room higher; it starts again
 at 20.7 °C and the room still falls until the radiators are warm.
@@ -171,7 +171,7 @@ the start with the code of the integration; days 5 – 20 between 08:00 and
 23:00, three runs with different weather. Radiators 20 min: h 2.5 °C/h,
 k 0.06; 30 and 60 min: h 2, k 0.05; floor: h 1.6, k 0.04.
 
-| Room (relay, hysteresis 0.3 °C) | Mean distance from the target, band alone → with the inertia | Time more than 0.5 °C above / below the target, band alone → with the inertia | Starts per hour |
+| Room (relay, tolerances 0.3 °C) | Mean distance from the target, band alone → with the inertia | Time more than 0.5 °C above / below the target, band alone → with the inertia | Starts per hour |
 |---|---|---|---|
 | Radiators, inertia 20 min | 0.24 → 0.19 – 0.20 °C | 0.3 – 0.8 % / 0.7 – 1.1 % → 0 / 0 – 0.2 % | 0.45 → 0.50 |
 | Radiators, inertia 30 min | 0.26 → 0.21 °C | 2.0 – 2.4 % / 2.4 – 2.9 % → 0 / 1.8 – 2.1 % | 0.31 → 0.36 |
@@ -183,7 +183,7 @@ deviation halved for floor heating. The heating ran as long or less (floor:
 52 – 55 % of the time → 43 – 45 %), since no heat goes above the band.
 
 **TRVs heated by the room sensor** (*Heat by the room sensor*): the room sensor
-decides the heat demand with the hysteresis, like a relay, so the learned
+decides the heat demand with the tolerances, like a relay, so the learned
 inertia works the same way there. In a simulation of TRVs that follow 3
 minutes later (otherwise the same assumptions as above):
 

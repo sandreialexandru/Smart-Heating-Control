@@ -58,28 +58,32 @@
         "title": "Commande marche / arrêt",
         "data": {
           "temperature_sensors": "Capteurs de température",
-          "hysteresis": "Hystérésis",
+          "hysteresis": "Tolérance froide",
           "min_on_minutes": "Durée minimale de marche",
           "min_off_minutes": "Durée minimale d'arrêt",
-          "inertia_control": "Utiliser l'inertie apprise"
+          "inertia_control": "Utiliser l'inertie apprise",
+          "tolerance_hot": "Tolérance chaude"
         },
         "description": "L'intégration allume et éteint le chauffage autour de la consigne.",
         "data_description": {
           "temperature_sensors": "Capteurs dans la pièce, utilisés à la place du capteur du thermostat (plus précis quand le thermostat est près d'une source de chaleur). Laissez vide pour utiliser le capteur du thermostat ; obligatoire pour les relais, qui n'ont pas de capteur.",
-          "hysteresis": "Le chauffage démarre sous la consigne moins cette valeur et s'arrête au-dessus de la consigne plus cette valeur.",
+          "hysteresis": "Le chauffage démarre quand la pièce descend autant sous la consigne : 0,5 avec une consigne de 22 le démarre à 21,5. En protection antigel, elle s'applique des deux côtés.",
           "min_on_minutes": "Durée minimale de marche. 0 pour les appareils que les cycles courts ne dérangent pas.",
           "min_off_minutes": "Durée minimale d'arrêt entre deux démarrages.",
-          "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande d'hystérésis, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seule l'hystérésis décide."
+          "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande d'hystérésis, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seule l'hystérésis décide.",
+          "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       },
       "heating_thermostat": {
         "title": "Thermostat",
         "data": {
-          "hysteresis": "Hystérésis"
+          "hysteresis": "Tolérance froide",
+          "tolerance_hot": "Tolérance chaude"
         },
         "description": "Le thermostat maintient lui-même la température ; l'intégration n'envoie que le niveau ou la température.",
         "data_description": {
-          "hysteresis": "Ce thermostat n'indique pas quand il chauffe (pas de hvac_action) : il est considéré comme en chauffe de cet écart sous sa consigne jusqu'à cet écart au-dessus, comme un relais. Sert pour la demande de chaleur, la chaudière, le temps de chauffe, l'apprentissage et comme marge de confort de l'arrêt optimal."
+          "hysteresis": "Ce thermostat n'indique pas quand il chauffe (pas de hvac_action) : il compte comme chauffant d'autant sous sa température réglée jusqu'à la tolérance chaude au-dessus, comme un relais. Utilisée pour la demande de chaleur, la chaudière, la durée de chauffe, l'apprentissage et comme confort de l'arrêt anticipé.",
+          "tolerance_hot": "Jusqu'où au-dessus de sa température réglée ce thermostat compte encore comme chauffant : 0 s'arrête à la température réglée. Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       },
       "heating_boost": {
@@ -88,14 +92,16 @@
         "data": {
           "temperature_sensors": "Capteurs de température",
           "trv_boost_temperature": "Température pendant la chauffe",
-          "hysteresis": "Hystérésis",
-          "inertia_control": "Utiliser l'inertie apprise"
+          "hysteresis": "Tolérance froide",
+          "inertia_control": "Utiliser l'inertie apprise",
+          "tolerance_hot": "Tolérance chaude"
         },
         "data_description": {
           "temperature_sensors": "Capteurs dans les pièces de la maison : la demande de chaleur se décide d'après eux, pas d'après le capteur du thermostat ou des têtes thermostatiques.",
           "trv_boost_temperature": "Envoyée au thermostat (ou aux têtes thermostatiques) tant que la maison demande de la chaleur, jamais sous la consigne et jamais au-dessus de la température maximale de la maison ou de l'appareil. Vide = température maximale de la maison.",
-          "hysteresis": "La maison demande de la chaleur sous la consigne moins cette valeur et s'arrête au-dessus de la consigne plus cette valeur, mesurée par ses capteurs.",
-          "inertia_control": "Une fois que la maison a appris la lenteur de son chauffage, la température plus élevée prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la maison en haut de la bande d'hystérésis, et commence un peu plus tôt quand la maison descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seule l'hystérésis décide."
+          "hysteresis": "La pièce demande de la chaleur quand ses capteurs mesurent autant sous la consigne : 0,5 avec une consigne de 22 dès 21,5. En protection antigel, elle s'applique des deux côtés.",
+          "inertia_control": "Une fois que la maison a appris la lenteur de son chauffage, la température plus élevée prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la maison en haut de la bande d'hystérésis, et commence un peu plus tôt quand la maison descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seule l'hystérésis décide.",
+          "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       }
     },
@@ -301,28 +307,32 @@
         "title": "Commande marche / arrêt",
         "data": {
           "temperature_sensors": "Capteurs de température",
-          "hysteresis": "Hystérésis",
+          "hysteresis": "Tolérance froide",
           "min_on_minutes": "Durée minimale de marche",
           "min_off_minutes": "Durée minimale d'arrêt",
-          "inertia_control": "Utiliser l'inertie apprise"
+          "inertia_control": "Utiliser l'inertie apprise",
+          "tolerance_hot": "Tolérance chaude"
         },
         "description": "L'intégration allume et éteint le chauffage autour de la consigne.",
         "data_description": {
           "temperature_sensors": "Capteurs dans la pièce, utilisés à la place du capteur du thermostat (plus précis quand le thermostat est près d'une source de chaleur). Laissez vide pour utiliser le capteur du thermostat ; obligatoire pour les relais, qui n'ont pas de capteur.",
-          "hysteresis": "Le chauffage démarre sous la consigne moins cette valeur et s'arrête au-dessus de la consigne plus cette valeur.",
+          "hysteresis": "Le chauffage démarre quand la pièce descend autant sous la consigne : 0,5 avec une consigne de 22 le démarre à 21,5. En protection antigel, elle s'applique des deux côtés.",
           "min_on_minutes": "Durée minimale de marche. 0 pour les appareils que les cycles courts ne dérangent pas.",
           "min_off_minutes": "Durée minimale d'arrêt entre deux démarrages.",
-          "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande d'hystérésis, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seule l'hystérésis décide."
+          "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande d'hystérésis, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seule l'hystérésis décide.",
+          "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       },
       "heating_thermostat": {
         "title": "Thermostat",
         "data": {
-          "hysteresis": "Hystérésis"
+          "hysteresis": "Tolérance froide",
+          "tolerance_hot": "Tolérance chaude"
         },
         "description": "Le thermostat maintient lui-même la température ; l'intégration n'envoie que le niveau ou la température.",
         "data_description": {
-          "hysteresis": "Ce thermostat n'indique pas quand il chauffe (pas de hvac_action) : il est considéré comme en chauffe de cet écart sous sa consigne jusqu'à cet écart au-dessus, comme un relais. Sert pour la demande de chaleur, la chaudière, le temps de chauffe, l'apprentissage et comme marge de confort de l'arrêt optimal."
+          "hysteresis": "Ce thermostat n'indique pas quand il chauffe (pas de hvac_action) : il compte comme chauffant d'autant sous sa température réglée jusqu'à la tolérance chaude au-dessus, comme un relais. Utilisée pour la demande de chaleur, la chaudière, la durée de chauffe, l'apprentissage et comme confort de l'arrêt anticipé.",
+          "tolerance_hot": "Jusqu'où au-dessus de sa température réglée ce thermostat compte encore comme chauffant : 0 s'arrête à la température réglée. Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       },
       "presence_details": {
@@ -434,14 +444,16 @@
         "data": {
           "temperature_sensors": "Capteurs de température",
           "trv_boost_temperature": "Température pendant la chauffe",
-          "hysteresis": "Hystérésis",
-          "inertia_control": "Utiliser l'inertie apprise"
+          "hysteresis": "Tolérance froide",
+          "inertia_control": "Utiliser l'inertie apprise",
+          "tolerance_hot": "Tolérance chaude"
         },
         "data_description": {
           "temperature_sensors": "Capteurs dans les pièces de la maison : la demande de chaleur se décide d'après eux, pas d'après le capteur du thermostat ou des têtes thermostatiques.",
           "trv_boost_temperature": "Envoyée au thermostat (ou aux têtes thermostatiques) tant que la maison demande de la chaleur, jamais sous la consigne et jamais au-dessus de la température maximale de la maison ou de l'appareil. Vide = température maximale de la maison.",
-          "hysteresis": "La maison demande de la chaleur sous la consigne moins cette valeur et s'arrête au-dessus de la consigne plus cette valeur, mesurée par ses capteurs.",
-          "inertia_control": "Une fois que la maison a appris la lenteur de son chauffage, la température plus élevée prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la maison en haut de la bande d'hystérésis, et commence un peu plus tôt quand la maison descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seule l'hystérésis décide."
+          "hysteresis": "La pièce demande de la chaleur quand ses capteurs mesurent autant sous la consigne : 0,5 avec une consigne de 22 dès 21,5. En protection antigel, elle s'applique des deux côtés.",
+          "inertia_control": "Une fois que la maison a appris la lenteur de son chauffage, la température plus élevée prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la maison en haut de la bande d'hystérésis, et commence un peu plus tôt quand la maison descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seule l'hystérésis décide.",
+          "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       },
       "boiler_source": {
@@ -574,26 +586,30 @@
           "title": "Commande marche / arrêt",
           "description": "L'intégration allume et éteint le chauffage autour de la consigne.",
           "data": {
-            "hysteresis": "Hystérésis",
+            "hysteresis": "Tolérance froide",
             "min_on_minutes": "Durée minimale de marche",
             "min_off_minutes": "Durée minimale d'arrêt",
-            "inertia_control": "Utiliser l'inertie apprise"
+            "inertia_control": "Utiliser l'inertie apprise",
+            "tolerance_hot": "Tolérance chaude"
           },
           "data_description": {
-            "hysteresis": "Le chauffage démarre sous la consigne moins cette valeur et s'arrête au-dessus de la consigne plus cette valeur.",
+            "hysteresis": "Le chauffage démarre quand la pièce descend autant sous la consigne : 0,5 avec une consigne de 22 le démarre à 21,5. En protection antigel, elle s'applique des deux côtés.",
             "min_on_minutes": "Durée minimale de marche. 0 pour les appareils que les cycles courts ne dérangent pas.",
             "min_off_minutes": "Durée minimale d'arrêt entre deux démarrages.",
-            "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande d'hystérésis, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seule l'hystérésis décide."
+            "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande d'hystérésis, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seule l'hystérésis décide.",
+            "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
           }
         },
         "control_thermostat": {
           "title": "Thermostat",
           "description": "Le thermostat maintient lui-même la température ; l'intégration n'envoie que le niveau ou la température.",
           "data": {
-            "hysteresis": "Hystérésis"
+            "hysteresis": "Tolérance froide",
+            "tolerance_hot": "Tolérance chaude"
           },
           "data_description": {
-            "hysteresis": "Ce thermostat n'indique pas quand il chauffe (pas de hvac_action) : il est considéré comme en chauffe de cet écart sous sa consigne jusqu'à cet écart au-dessus, comme un relais. Sert pour la demande de chaleur, la chaudière, le temps de chauffe, l'apprentissage et comme marge de confort de l'arrêt optimal."
+            "hysteresis": "Ce thermostat n'indique pas quand il chauffe (pas de hvac_action) : il compte comme chauffant d'autant sous sa température réglée jusqu'à la tolérance chaude au-dessus, comme un relais. Utilisée pour la demande de chaleur, la chaudière, la durée de chauffe, l'apprentissage et comme confort de l'arrêt anticipé.",
+            "tolerance_hot": "Jusqu'où au-dessus de sa température réglée ce thermostat compte encore comme chauffant : 0 s'arrête à la température réglée. Tant qu'elle n'est pas réglée, égale à la tolérance froide."
           }
         },
         "levels": {
@@ -732,7 +748,7 @@
           "data": {
             "temperature_aggregation": "Plusieurs capteurs",
             "calibration_entities": "Entités de calibrage",
-            "hysteresis": "Hystérésis"
+            "hysteresis": "Tolérance froide"
           },
           "data_description": {
             "temperature_aggregation": "Avec plusieurs capteurs : moyenne, le plus froid ou la médiane.",
@@ -809,13 +825,15 @@
           "description": "Tant que la pièce demande de la chaleur, les têtes thermostatiques reçoivent la température pendant la chauffe, le reste du temps la consigne. La pièce demande de la chaleur de la consigne moins l'hystérésis jusqu'à la consigne plus l'hystérésis, mesurée par le capteur de la pièce.",
           "data": {
             "trv_boost_temperature": "Température pendant la chauffe",
-            "hysteresis": "Hystérésis",
-            "inertia_control": "Utiliser l'inertie apprise"
+            "hysteresis": "Tolérance froide",
+            "inertia_control": "Utiliser l'inertie apprise",
+            "tolerance_hot": "Tolérance chaude"
           },
           "data_description": {
             "trv_boost_temperature": "Envoyée aux têtes thermostatiques tant que la pièce demande de la chaleur, jamais sous la consigne et jamais au-dessus de la température maximale de la maison ou des têtes. Vide = température maximale de la maison.",
-            "hysteresis": "La pièce demande de la chaleur sous la consigne moins cette valeur et s'arrête au-dessus de la consigne plus cette valeur, mesurée par le capteur de la pièce.",
-            "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, la chauffe prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la pièce en haut de la bande d'hystérésis, et commence un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seule l'hystérésis décide."
+            "hysteresis": "La pièce demande de la chaleur quand ses capteurs mesurent autant sous la consigne : 0,5 avec une consigne de 22 dès 21,5. En protection antigel, elle s'applique des deux côtés.",
+            "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, la chauffe prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la pièce en haut de la bande d'hystérésis, et commence un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seule l'hystérésis décide.",
+            "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
           }
         },
         "occupancy": {

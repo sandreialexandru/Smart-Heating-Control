@@ -19,7 +19,6 @@ from .const import (
     CONF_BOILER_MIN_ROOMS,
     CONF_CALIBRATION_ENTITIES,
     CONF_HUMIDITY_SENSOR,
-    CONF_HYSTERESIS,
     CONF_LINKED_WINDOW_SENSORS,
     CONF_OCCUPANCY_SENSORS,
     CONF_OTHER_HEAT,
@@ -100,9 +99,7 @@ class RoomStatus:
                 }
             return {
                 "code": "hysteresis",
-                "value": round(
-                    delta_from_celsius(float(self.config[CONF_HYSTERESIS]), house.unit), 2
-                ),
+                "value": round(delta_from_celsius(self.tolerance_cold, house.unit), 2),
             }
         states = [st for eid in self.climates if valid(st := self.hass.states.get(eid))]
         if states and all(st.state == STATE_OFF for st in states):  # type: ignore[union-attr]

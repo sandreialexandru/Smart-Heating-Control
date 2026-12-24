@@ -395,6 +395,11 @@ CONF_TEMP_AGGREGATION: Final = "temperature_aggregation"
 CONF_CALIBRATION_MODE: Final = "calibration_mode"
 CONF_CALIBRATION_ENTITIES: Final = "calibration_entities"
 CONF_HYSTERESIS: Final = "hysteresis"
+# The band around the target: CONF_HYSTERESIS is how far below it the heating
+# starts (the cold tolerance), CONF_TOLERANCE_HOT how far above it it stops. A
+# room without the hot one saved takes the cold one (the band before, the same
+# on both sides), so it is switched as before until it is changed.
+CONF_TOLERANCE_HOT: Final = "tolerance_hot"
 # Temperature command: the TRVs get a higher temperature while the room asks for
 # heat (decided from the room sensor with the hysteresis), the target otherwise.
 CONF_TRV_BOOST: Final = "trv_boost"

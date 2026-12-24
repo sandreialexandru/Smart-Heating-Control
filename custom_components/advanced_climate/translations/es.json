@@ -58,28 +58,32 @@
         "title": "Control de encendido / apagado",
         "data": {
           "temperature_sensors": "Sensores de temperatura",
-          "hysteresis": "Histéresis",
+          "hysteresis": "Tolerancia fría",
           "min_on_minutes": "Tiempo mínimo encendido",
           "min_off_minutes": "Tiempo mínimo apagado",
-          "inertia_control": "Usar la inercia aprendida"
+          "inertia_control": "Usar la inercia aprendida",
+          "tolerance_hot": "Tolerancia caliente"
         },
         "description": "La integración enciende y apaga la calefacción en torno al objetivo.",
         "data_description": {
           "temperature_sensors": "Sensores en la habitación, usados en lugar del sensor del termostato (más precisos cuando el termostato está junto a una fuente de calor). Déjalo vacío para usar el sensor del termostato; son necesarios para los relés, que no tienen sensor.",
-          "hysteresis": "La calefacción se enciende por debajo del objetivo menos este valor y se apaga por encima del objetivo más este valor.",
+          "hysteresis": "La calefacción arranca cuando la habitación baja tanto por debajo del objetivo: 0,5 con un objetivo de 22 la arranca a 21,5. En la protección antiheladas se usa en ambos lados.",
           "min_on_minutes": "Tiempo mínimo encendido. 0 para calefactores a los que no les afectan los ciclos cortos.",
           "min_off_minutes": "Tiempo mínimo apagado entre dos encendidos.",
-          "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda de histéresis, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La propia banda sigue siendo el límite. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo decide la histéresis."
+          "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda de histéresis, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La propia banda sigue siendo el límite. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo decide la histéresis.",
+          "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
         }
       },
       "heating_thermostat": {
         "title": "Termostato",
         "data": {
-          "hysteresis": "Histéresis"
+          "hysteresis": "Tolerancia fría",
+          "tolerance_hot": "Tolerancia caliente"
         },
         "description": "El termostato mantiene la temperatura; la integración solo envía el nivel o la temperatura.",
         "data_description": {
-          "hysteresis": "Este termostato no informa de cuándo calienta (no tiene hvac_action): se considera que calienta desde este valor por debajo de su temperatura fijada hasta este valor por encima, como un relé. Se usa para la demanda de calor, la caldera, el tiempo de calefacción, el aprendizaje y como confort de la parada óptima."
+          "hysteresis": "Este termostato no indica cuándo calienta (sin hvac_action): cuenta como calentando desde tanto por debajo de su temperatura ajustada hasta la tolerancia caliente por encima, como un relé. Se usa para la demanda de calor, la caldera, el tiempo de calefacción, el aprendizaje y como confort de la parada anticipada.",
+          "tolerance_hot": "Cuánto por encima de su temperatura ajustada este termostato aún cuenta como calentando: 0 se detiene en la temperatura ajustada. Hasta que se ajuste, igual a la tolerancia fría."
         }
       },
       "heating_boost": {
@@ -88,14 +92,16 @@
         "data": {
           "temperature_sensors": "Sensores de temperatura",
           "trv_boost_temperature": "Temperatura durante la calefacción",
-          "hysteresis": "Histéresis",
-          "inertia_control": "Usar la inercia aprendida"
+          "hysteresis": "Tolerancia fría",
+          "inertia_control": "Usar la inercia aprendida",
+          "tolerance_hot": "Tolerancia caliente"
         },
         "data_description": {
           "temperature_sensors": "Sensores en las habitaciones de la casa: la demanda de calor se decide a partir de ellos, no del sensor del termostato ni de las válvulas termostáticas.",
           "trv_boost_temperature": "Se envía al termostato (o a las válvulas termostáticas) mientras la casa pide calor, nunca por debajo del objetivo ni por encima de la temperatura máxima de la casa o del dispositivo. Vacío = la temperatura máxima de la casa.",
-          "hysteresis": "La casa pide calor por debajo del objetivo menos este valor y deja de pedirlo por encima del objetivo más este valor, medido por sus sensores.",
-          "inertia_control": "Una vez que la casa ha aprendido lo despacio que reacciona su calefacción, la temperatura más alta termina un poco antes cuando el calor ya aportado llevaría la casa por sí solo al límite superior de la banda de histéresis, y empieza un poco antes cuando la casa bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo decide la histéresis."
+          "hysteresis": "La habitación pide calor cuando sus sensores miden tanto por debajo del objetivo: 0,5 con un objetivo de 22 desde 21,5. En la protección antiheladas se usa en ambos lados.",
+          "inertia_control": "Una vez que la casa ha aprendido lo despacio que reacciona su calefacción, la temperatura más alta termina un poco antes cuando el calor ya aportado llevaría la casa por sí solo al límite superior de la banda de histéresis, y empieza un poco antes cuando la casa bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo decide la histéresis.",
+          "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
         }
       }
     },
@@ -301,28 +307,32 @@
         "title": "Control de encendido / apagado",
         "data": {
           "temperature_sensors": "Sensores de temperatura",
-          "hysteresis": "Histéresis",
+          "hysteresis": "Tolerancia fría",
           "min_on_minutes": "Tiempo mínimo encendido",
           "min_off_minutes": "Tiempo mínimo apagado",
-          "inertia_control": "Usar la inercia aprendida"
+          "inertia_control": "Usar la inercia aprendida",
+          "tolerance_hot": "Tolerancia caliente"
         },
         "description": "La integración enciende y apaga la calefacción en torno al objetivo.",
         "data_description": {
           "temperature_sensors": "Sensores en la habitación, usados en lugar del sensor del termostato (más precisos cuando el termostato está junto a una fuente de calor). Déjalo vacío para usar el sensor del termostato; son necesarios para los relés, que no tienen sensor.",
-          "hysteresis": "La calefacción se enciende por debajo del objetivo menos este valor y se apaga por encima del objetivo más este valor.",
+          "hysteresis": "La calefacción arranca cuando la habitación baja tanto por debajo del objetivo: 0,5 con un objetivo de 22 la arranca a 21,5. En la protección antiheladas se usa en ambos lados.",
           "min_on_minutes": "Tiempo mínimo encendido. 0 para calefactores a los que no les afectan los ciclos cortos.",
           "min_off_minutes": "Tiempo mínimo apagado entre dos encendidos.",
-          "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda de histéresis, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La propia banda sigue siendo el límite. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo decide la histéresis."
+          "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda de histéresis, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La propia banda sigue siendo el límite. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo decide la histéresis.",
+          "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
         }
       },
       "heating_thermostat": {
         "title": "Termostato",
         "data": {
-          "hysteresis": "Histéresis"
+          "hysteresis": "Tolerancia fría",
+          "tolerance_hot": "Tolerancia caliente"
         },
         "description": "El termostato mantiene la temperatura; la integración solo envía el nivel o la temperatura.",
         "data_description": {
-          "hysteresis": "Este termostato no informa de cuándo calienta (no tiene hvac_action): se considera que calienta desde este valor por debajo de su temperatura fijada hasta este valor por encima, como un relé. Se usa para la demanda de calor, la caldera, el tiempo de calefacción, el aprendizaje y como confort de la parada óptima."
+          "hysteresis": "Este termostato no indica cuándo calienta (sin hvac_action): cuenta como calentando desde tanto por debajo de su temperatura ajustada hasta la tolerancia caliente por encima, como un relé. Se usa para la demanda de calor, la caldera, el tiempo de calefacción, el aprendizaje y como confort de la parada anticipada.",
+          "tolerance_hot": "Cuánto por encima de su temperatura ajustada este termostato aún cuenta como calentando: 0 se detiene en la temperatura ajustada. Hasta que se ajuste, igual a la tolerancia fría."
         }
       },
       "presence_details": {
@@ -434,14 +444,16 @@
         "data": {
           "temperature_sensors": "Sensores de temperatura",
           "trv_boost_temperature": "Temperatura durante la calefacción",
-          "hysteresis": "Histéresis",
-          "inertia_control": "Usar la inercia aprendida"
+          "hysteresis": "Tolerancia fría",
+          "inertia_control": "Usar la inercia aprendida",
+          "tolerance_hot": "Tolerancia caliente"
         },
         "data_description": {
           "temperature_sensors": "Sensores en las habitaciones de la casa: la demanda de calor se decide a partir de ellos, no del sensor del termostato ni de las válvulas termostáticas.",
           "trv_boost_temperature": "Se envía al termostato (o a las válvulas termostáticas) mientras la casa pide calor, nunca por debajo del objetivo ni por encima de la temperatura máxima de la casa o del dispositivo. Vacío = la temperatura máxima de la casa.",
-          "hysteresis": "La casa pide calor por debajo del objetivo menos este valor y deja de pedirlo por encima del objetivo más este valor, medido por sus sensores.",
-          "inertia_control": "Una vez que la casa ha aprendido lo despacio que reacciona su calefacción, la temperatura más alta termina un poco antes cuando el calor ya aportado llevaría la casa por sí solo al límite superior de la banda de histéresis, y empieza un poco antes cuando la casa bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo decide la histéresis."
+          "hysteresis": "La habitación pide calor cuando sus sensores miden tanto por debajo del objetivo: 0,5 con un objetivo de 22 desde 21,5. En la protección antiheladas se usa en ambos lados.",
+          "inertia_control": "Una vez que la casa ha aprendido lo despacio que reacciona su calefacción, la temperatura más alta termina un poco antes cuando el calor ya aportado llevaría la casa por sí solo al límite superior de la banda de histéresis, y empieza un poco antes cuando la casa bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo decide la histéresis.",
+          "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
         }
       },
       "boiler_source": {
@@ -574,26 +586,30 @@
           "title": "Control de encendido / apagado",
           "description": "La integración enciende y apaga la calefacción en torno al objetivo.",
           "data": {
-            "hysteresis": "Histéresis",
+            "hysteresis": "Tolerancia fría",
             "min_on_minutes": "Tiempo mínimo encendido",
             "min_off_minutes": "Tiempo mínimo apagado",
-            "inertia_control": "Usar la inercia aprendida"
+            "inertia_control": "Usar la inercia aprendida",
+            "tolerance_hot": "Tolerancia caliente"
           },
           "data_description": {
-            "hysteresis": "La calefacción se enciende por debajo del objetivo menos este valor y se apaga por encima del objetivo más este valor.",
+            "hysteresis": "La calefacción arranca cuando la habitación baja tanto por debajo del objetivo: 0,5 con un objetivo de 22 la arranca a 21,5. En la protección antiheladas se usa en ambos lados.",
             "min_on_minutes": "Tiempo mínimo encendido. 0 para calefactores a los que no les afectan los ciclos cortos.",
             "min_off_minutes": "Tiempo mínimo apagado entre dos encendidos.",
-            "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda de histéresis, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La propia banda sigue siendo el límite. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo decide la histéresis."
+            "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda de histéresis, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La propia banda sigue siendo el límite. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo decide la histéresis.",
+            "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
           }
         },
         "control_thermostat": {
           "title": "Termostato",
           "description": "El termostato mantiene la temperatura; la integración solo envía el nivel o la temperatura.",
           "data": {
-            "hysteresis": "Histéresis"
+            "hysteresis": "Tolerancia fría",
+            "tolerance_hot": "Tolerancia caliente"
           },
           "data_description": {
-            "hysteresis": "Este termostato no informa de cuándo calienta (no tiene hvac_action): se considera que calienta desde este valor por debajo de su temperatura fijada hasta este valor por encima, como un relé. Se usa para la demanda de calor, la caldera, el tiempo de calefacción, el aprendizaje y como confort de la parada óptima."
+            "hysteresis": "Este termostato no indica cuándo calienta (sin hvac_action): cuenta como calentando desde tanto por debajo de su temperatura ajustada hasta la tolerancia caliente por encima, como un relé. Se usa para la demanda de calor, la caldera, el tiempo de calefacción, el aprendizaje y como confort de la parada anticipada.",
+            "tolerance_hot": "Cuánto por encima de su temperatura ajustada este termostato aún cuenta como calentando: 0 se detiene en la temperatura ajustada. Hasta que se ajuste, igual a la tolerancia fría."
           }
         },
         "levels": {
@@ -732,7 +748,7 @@
           "data": {
             "temperature_aggregation": "Varios sensores",
             "calibration_entities": "Entidades de calibración",
-            "hysteresis": "Histéresis"
+            "hysteresis": "Tolerancia fría"
           },
           "data_description": {
             "temperature_aggregation": "Con varios sensores: la media, el más frío o la mediana.",
@@ -809,13 +825,15 @@
           "description": "Mientras la habitación pide calor, las válvulas termostáticas reciben la temperatura durante la calefacción; el resto del tiempo, el objetivo. La habitación pide calor desde el objetivo menos la histéresis hasta el objetivo más la histéresis, medido por el sensor de la habitación.",
           "data": {
             "trv_boost_temperature": "Temperatura durante la calefacción",
-            "hysteresis": "Histéresis",
-            "inertia_control": "Usar la inercia aprendida"
+            "hysteresis": "Tolerancia fría",
+            "inertia_control": "Usar la inercia aprendida",
+            "tolerance_hot": "Tolerancia caliente"
           },
           "data_description": {
             "trv_boost_temperature": "Se envía a las válvulas termostáticas mientras la habitación pide calor, nunca por debajo del objetivo ni por encima de la temperatura máxima de la casa o de las válvulas termostáticas. Vacío = la temperatura máxima de la casa.",
-            "hysteresis": "La habitación pide calor por debajo del objetivo menos este valor y deja de pedirlo por encima del objetivo más este valor, medido por el sensor de la habitación.",
-            "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, la calefacción termina un poco antes cuando el calor ya aportado llevaría la habitación por sí solo al límite superior de la banda de histéresis, y empieza un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo decide la histéresis."
+            "hysteresis": "La habitación pide calor cuando sus sensores miden tanto por debajo del objetivo: 0,5 con un objetivo de 22 desde 21,5. En la protección antiheladas se usa en ambos lados.",
+            "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, la calefacción termina un poco antes cuando el calor ya aportado llevaría la habitación por sí solo al límite superior de la banda de histéresis, y empieza un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo decide la histéresis.",
+            "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
           }
         },
         "occupancy": {

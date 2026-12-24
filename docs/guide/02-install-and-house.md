@@ -137,11 +137,11 @@ uses every option of the house.
   between *Temperature*, *Preset* and *On / off*.
 - **Heat by the room sensors**: only with another thermostat and the
   *Temperature* command. While the house asks for heat, by its own
-  temperature sensors and the hysteresis, the thermostat gets a higher
+  temperature sensors and the cold and hot tolerance, the thermostat gets a higher
   temperature (by default the maximum of the house), so it keeps heating
   until the house is warm; the rest of the time it gets the target. Useful
   when the thermostat measures in the wrong place, e.g. in the hallway. The
-  next page asks for the sensors, the temperature, the hysteresis and *Use
+  next page asks for the sensors, the temperature, the tolerances and *Use
   the learned inertia*. Not the same as *Start and stop the source by its
   temperature*, which is for a thermostat that only starts the boiler for
   rooms with their own TRVs (*Each room heats separately*, with the
@@ -152,10 +152,12 @@ uses every option of the house.
 - **On / off control** (relay, or a thermostat commanded *On / off*):
   - *Temperature sensors*: the sensors in the room. Required for relays, which
     have no sensor of their own.
-  - *Hysteresis* (0.3 °C by default): heating starts below target minus
-    hysteresis and stops above target plus hysteresis. Example with a chosen
-    target of 21 °C: it starts at 21 − 0.3 = 20.7 °C and stops at
-    21 + 0.3 = 21.3 °C.
+  - *Cold tolerance* (0.3 °C by default): heating starts at target minus it.
+  - *Hot tolerance* (by default the same as the cold one): heating stops at
+    target plus it; 0 stops it at the target. Example with a chosen target of
+    21 °C, cold 0.5 and hot 0: it starts at 21 − 0.5 = 20.5 °C and stops at
+    21 + 0 = 21 °C. A tolerance smaller than the step of the sensor acts as
+    that step.
   - *Minimum on time* and *Minimum off time* (0 by default, no wait): set
     them (e.g. a few minutes) when the relay starts a boiler without its own
     anti-cycling, or to spare a mechanical relay; 0 suits electric heaters.
@@ -164,8 +166,9 @@ uses every option of the house.
     (see [chapter 3](03-rooms.md#relay-or-on--off-on--off-control)).
 - **Thermostat** (other thermostats commanded by *Temperature* or *Preset*),
   only when the thermostat does not report when it heats (no `hvac_action`):
-  - *Hysteresis*. The integration then counts it as heating from hysteresis
-    below its set temperature to hysteresis above it.
+  - *Cold tolerance* and *Hot tolerance*. The integration then counts it as
+    heating from the cold tolerance below its set temperature up to the hot
+    tolerance above it.
 - **Generic Thermostat**: no step, GT has its own settings.
 
 After these steps the house exists. For a house with one thermostat you are

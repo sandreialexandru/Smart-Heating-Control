@@ -138,10 +138,10 @@ cameră și folosește toate opțiunile casei.
   diferența dintre *Temperatură*, *Preset* și *Pornit / oprit*.
 - **Încălzește după senzorii camerelor**: doar cu alt termostat și comanda
   *Temperatură*. Cât casa cere căldură, după senzorii ei de temperatură și
-  histerezis, termostatul primește o temperatură mai mare (implicit maximul
+  toleranțele la rece și la cald, termostatul primește o temperatură mai mare (implicit maximul
   casei), ca să încălzească până se face cald; în rest primește ținta. Util
   când termostatul măsoară într-un loc nepotrivit, de exemplu pe hol. Pagina
-  următoare cere senzorii, temperatura, histerezisul și *Folosește inerția
+  următoare cere senzorii, temperatura, toleranțele și *Folosește inerția
   învățată*. Nu e același lucru cu *Pornește și oprește sursa prin
   temperatura ei*, care e pentru un termostat ce doar pornește centrala
   pentru camere cu TRV-urile lor (*Fiecare cameră se încălzește separat*, cu
@@ -152,10 +152,12 @@ cameră și folosește toate opțiunile casei.
 - **Comandă pornit / oprit** (releu, sau termostat comandat *Pornit / oprit*):
   - *Senzori de temperatură*: senzorii din cameră. Obligatorii pentru relee,
     care nu au senzor propriu.
-  - *Histerezis* (implicit 0,3 °C): încălzirea pornește sub țintă minus
-    histerezis și se oprește peste țintă plus histerezis. Exemplu cu ținta
-    aleasă 21 °C: pornește la 21 − 0,3 = 20,7 °C și se oprește la
-    21 + 0,3 = 21,3 °C.
+  - *Toleranța la rece* (implicit 0,3 °C): încălzirea pornește la ținta minus ea.
+  - *Toleranța la cald* (implicit egală cu cea la rece): încălzirea se oprește
+    la ținta plus ea; 0 o oprește la țintă. Exemplu cu ținta aleasă 21 °C, la
+    rece 0,5 și la cald 0: pornește la 21 − 0,5 = 20,5 °C și se oprește la
+    21 + 0 = 21 °C. O toleranță mai mică decât pasul senzorului acționează ca
+    pasul lui.
   - *Timp minim pornit* și *Timp minim oprit* (implicit 0, fără așteptare): se
     setează (de exemplu câteva minute) când releul pornește o centrală fără
     protecție proprie la cicluri scurte sau ca să fie cruțat un releu mecanic;
@@ -165,8 +167,9 @@ cameră și folosește toate opțiunile casei.
     după cât de încet reacționează (vezi [capitolul 3](03-camere.ro.md#releu-sau-pornit--oprit-comandă-pornit--oprit)).
 - **Termostat** (alte termostate comandate prin *Temperatură* sau *Preset*),
   doar dacă termostatul nu spune când încălzește (nu are `hvac_action`):
-  - *Histerezis*. Atunci integrarea consideră că încălzește de la
-    histerezis sub temperatura setată până la histerezis peste ea.
+  - *Toleranța la rece* și *Toleranța la cald*. Atunci integrarea consideră
+    că încălzește de la toleranța la rece sub temperatura setată până la
+    toleranța la cald peste ea.
 - **Generic Thermostat**: niciun pas, GT are propriile setări.
 
 După acești pași casa e creată. Pentru o casă cu un singur termostat,

@@ -211,8 +211,8 @@ următoarele 12 ore și se deschide pe ultimele 24 de ore și următoarele 12:
   soare, inerție) simulat minut cu minut după ținta planificată, cu prognoza
   orară. Încălzirea pornește și se oprește cum o face dispozitivul: Generic
   Thermostat după *cold* și *hot tolerance*, releele, controlul pornit / oprit
-  și încălzirea după senzorul camerei după histerezis (și după inerția învățată, când e pornită),
-  termostatele fără `hvac_action` după histerezis. Linia urcă și coboară în
+  și încălzirea după senzorul camerei după toleranțele la rece și la cald (și după inerția
+  învățată, când e pornită), termostatele fără `hvac_action` după toleranțe. Linia urcă și coboară în
   jurul țintei, cum face camera în realitate. Termostatele și TRV-urile
   comandate prin temperatură sau preset care raportează `hvac_action` se
   reglează singure: pentru ele, ca și pentru un Generic Thermostat configurat

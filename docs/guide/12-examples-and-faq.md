@@ -52,7 +52,7 @@ any more, it stops it.
 **What you have:** electric heaters on smart plugs, temperature sensors in every
 room, solar panels with an exported power sensor.
 
-1. Every room: *Switch (relay)*, the plug, hysteresis 0.3 °C, minimum times 0,
+1. Every room: *Switch (relay)*, the plug, tolerances 0.3 °C, minimum times 0,
    the room sensor (required).
 2. Options → *Energy*: the surplus sensor, *Surplus from* 1000 W, *Adjustment
    with surplus* +1 °C.

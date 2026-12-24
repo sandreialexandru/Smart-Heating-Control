@@ -35,6 +35,9 @@ GitHub releases.
 
 ### Improved
 
+- 🎨 **Softer optimal start / stop bands** on the schedule bars and the today bar:
+  the stripes fade out towards both ends, and the colour meets the levels on
+  both sides without a step.
 - 🌡️ **A new room starts with the *Temperature* command** (before: *Preset*), which
   suits most thermostats. The form and the guide say when *Preset* does not fit: with
   Tado the presets are for the whole home. Saved rooms keep their command.

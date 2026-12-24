@@ -442,7 +442,9 @@ export const STYLE = `
     padding: 2px 6px; border-radius: 6px; background: var(--ac-opaque, var(--card-background-color)); border: 1px solid var(--ac-line);
     font-size: 0.75rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--primary-text-color); white-space: nowrap; }
   .sbar.ro { height: 10px; border-radius: 5px; overflow: hidden; }
-  .sseg { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--c) 70%, transparent);
+  /* A part is coloured between --cl and --cr: the band of an optimal start / stop draws the rest. */
+  .sseg { position: absolute; top: 0; bottom: 0; --k: color-mix(in srgb, var(--c) 70%, transparent);
+    background: linear-gradient(to right, transparent var(--cl, 0%), var(--k) var(--cl, 0%), var(--k) var(--cr, 100%), transparent var(--cr, 100%));
     display: flex; align-items: center; justify-content: center; overflow: hidden; }
   .sseg:first-child { border-radius: 8px 0 0 8px; }
   .sseg span { font-size: 0.7em; color: #fff; text-shadow: 0 1px 1px rgba(0,0,0,.35); white-space: nowrap; position: relative; z-index: 2; }
@@ -464,10 +466,15 @@ export const STYLE = `
   .sseg[data-action] { cursor: pointer; }
   .profile.edit.closed .sbar { height: 22px; }
   /* About when the optimal start / stop begins: the colour going over from one level to the next
-     (opaque, as the parts of the bar: --a), white stripes over it; the other way for the stop. */
+     (as translucent as the parts of the bar: --a; the part under it leaves that piece out, so the
+     ends meet the parts exactly), white stripes over it; the other way for the stop. */
   .pmark { --a: 70%; --ang: 135deg; --sp: 7px; position: absolute; top: 0; bottom: 0; z-index: 1; pointer-events: auto;
-    background: repeating-linear-gradient(var(--ang), rgba(255, 255, 255, 0.42) 0 2px, transparent 2px var(--sp)),
-      linear-gradient(to right, var(--g1), var(--g2)), var(--ac-surface-2); }
+    background: linear-gradient(to right, var(--g1), var(--g2)); }
+  /* The stripes fade out towards both edges; the fade is a share of the band, so it follows its length. */
+  .pmark::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(var(--ang), rgba(255, 255, 255, 0.42) 0 2px, transparent 2px var(--sp));
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 35%, #000 65%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 35%, #000 65%, transparent); }
   .pmark.stop { --ang: 45deg; }
   .pmark span { position: absolute; bottom: calc(100% + 2px); left: 0; font-size: 0.66em; color: var(--ac-hot); white-space: nowrap;
     font-variant-numeric: tabular-nums; }
@@ -696,7 +703,8 @@ export const STYLE = `
   .tlabel { font-size: 0.78em; color: var(--ac-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
   .tlabel b { color: var(--primary-text-color); font-weight: 600; }
   .tbar { position: relative; height: 14px; border-radius: 7px; background: var(--ac-surface-2); }
-  .tbar i { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--c) 85%, transparent); }
+  .tbar i { position: absolute; top: 0; bottom: 0; --k: color-mix(in srgb, var(--c) 85%, transparent);
+    background: linear-gradient(to right, transparent var(--cl, 0%), var(--k) var(--cl, 0%), var(--k) var(--cr, 100%), transparent var(--cr, 100%)); }
   .tbar i:first-child { border-radius: 7px 0 0 7px; }
   .tbar i:last-of-type { border-radius: 0 7px 7px 0; }
   .tbar .pmark { z-index: 1; --a: 85%; --sp: 9px; }

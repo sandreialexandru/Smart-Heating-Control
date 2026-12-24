@@ -2,6 +2,7 @@
 
 import { PRESET_COLORS, TEMP_COLOR } from "../core/constants.js";
 import { esc, hhmm, num, toMinutes } from "../core/format.js";
+import { cutStyle } from "../schedule/editor.js";
 
 export const RoomMixin = (Base) =>
   class extends Base {
@@ -173,22 +174,25 @@ export const RoomMixin = (Base) =>
       if (sorted[0].k > 0) parts.push({ s: 0, e: sorted[0].k, preset: sorted[sorted.length - 1].preset });
       sorted.forEach((sl, i) => parts.push({ s: sl.k, e: i + 1 < sorted.length ? sorted[i + 1].k : 1440, preset: sl.preset }));
       const clock = (k) => hhmm((k + start) % 1440);
+      // About when the optimal start and stop begin, as on the bars of the schedule; first, so
+      // a part leaves out what a band covers.
+      const cuts = [];
+      const marks = this._preheatMarks(
+        a,
+        slots.map((sl) => ({ m: toMinutes(sl.time), preset: sl.preset })).sort((x, y) => x.m - y.m),
+        false,
+        key,
+        cuts
+      );
       const segs = parts
         .filter((sg) => sg.e > sg.s)
         .map(
           (sg) =>
             `<i style="left:${(sg.s / 1440) * 100}%;width:${((sg.e - sg.s) / 1440) * 100}%;--c:${
               PRESET_COLORS[sg.preset] || TEMP_COLOR
-            }" title="${esc(`${this._presetName(a, sg.preset)} ${clock(sg.s)}–${clock(sg.e)}`)}"></i>`
+            }${cutStyle(sg.s, sg.e, cuts)}" title="${esc(`${this._presetName(a, sg.preset)} ${clock(sg.s)}–${clock(sg.e)}`)}"></i>`
         )
         .join("");
-      // About when the optimal start and stop begin, as on the bars of the schedule.
-      const marks = this._preheatMarks(
-        a,
-        slots.map((sl) => ({ m: toMinutes(sl.time), preset: sl.preset })).sort((x, y) => x.m - y.m),
-        false,
-        key
-      );
       const p = this._parts(Date.now());
       const now = (key(p.h * 60 + p.mi) / 1440) * 100;
       const tick = (k) => {

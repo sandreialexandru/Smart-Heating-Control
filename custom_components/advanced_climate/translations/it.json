@@ -51,7 +51,7 @@
           "climates": "Il termostato che comanda la caldaia, per esempio l'entità del Generic Thermostat (climate.climate).",
           "switches": "Solo quando un relè scalda direttamente la casa, senza termostato.",
           "command_mode": "Solo per termostati diversi dal Generic Thermostat. La differenza è spiegata nelle impostazioni della stanza.",
-          "trv_boost": "Finché la casa chiede calore (in base ai suoi sensori di temperatura, con l'isteresi), il termostato o le valvole termostatiche ricevono la Temperatura durante il riscaldamento (per impostazione predefinita la temperatura massima della casa), così continuano a scaldare finché la casa è calda; il resto del tempo ricevono la temperatura obiettivo. Utile quando il dispositivo misura nel posto sbagliato (un termostato in corridoio, una valvola attaccata al termosifone). Serve un sensore di temperatura. Solo con il comando Temperatura. Non è la stessa cosa di 'Accendere e spegnere la fonte tramite la sua temperatura': quella è per un termostato che accende solo la caldaia per stanze con le proprie valvole termostatiche (scegli allora 'Ogni stanza si scalda da sola' e indica il termostato come fonte di calore)."
+          "trv_boost": "Finché la casa chiede calore (in base ai suoi sensori di temperatura, con le tolleranze fredda e calda), il termostato o le valvole termostatiche ricevono la Temperatura durante il riscaldamento (per impostazione predefinita la temperatura massima della casa), così continuano a scaldare finché la casa è calda; il resto del tempo ricevono la temperatura obiettivo. Utile quando il dispositivo misura nel posto sbagliato (un termostato in corridoio, una valvola attaccata al termosifone). Serve un sensore di temperatura. Solo con il comando Temperatura. Non è la stessa cosa di 'Accendere e spegnere la fonte tramite la sua temperatura': quella è per un termostato che accende solo la caldaia per stanze con le proprie valvole termostatiche (scegli allora 'Ogni stanza si scalda da sola' e indica il termostato come fonte di calore)."
         }
       },
       "heating_on_off": {
@@ -70,7 +70,7 @@
           "hysteresis": "Il riscaldamento parte quando la stanza scende così sotto l'obiettivo: 0,5 con un obiettivo di 22 lo avvia a 21,5. Nella protezione antigelo vale da entrambi i lati.",
           "min_on_minutes": "Tempo minimo acceso. 0 per stufette che non soffrono i cicli brevi.",
           "min_off_minutes": "Tempo minimo spento tra due accensioni.",
-          "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia di isteresi, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decide solo l'isteresi.",
+          "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decidono solo le tolleranze.",
           "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
         }
       },
@@ -88,7 +88,7 @@
       },
       "heating_boost": {
         "title": "Riscaldamento in base ai sensori della stanza",
-        "description": "Finché la casa chiede calore, il termostato (o le valvole termostatiche) riceve la temperatura qui sotto, il resto del tempo l'obiettivo. La casa chiede calore da obiettivo meno isteresi fino a obiettivo più isteresi, misurato dai suoi sensori.",
+        "description": "Finché la casa chiede calore, il termostato (o le valvole termostatiche) riceve la temperatura qui sotto, il resto del tempo l'obiettivo. La casa chiede calore da obiettivo meno tolleranza fredda fino a obiettivo più tolleranza calda, misurato dai suoi sensori.",
         "data": {
           "temperature_sensors": "Sensori di temperatura",
           "trv_boost_temperature": "Temperatura durante il riscaldamento",
@@ -100,7 +100,7 @@
           "temperature_sensors": "Sensori nelle stanze della casa: la richiesta di calore si decide da questi, non dal sensore del termostato o delle valvole termostatiche.",
           "trv_boost_temperature": "Inviata al termostato (o alle valvole termostatiche) finché la casa chiede calore, mai sotto l'obiettivo e mai sopra la temperatura massima della casa o del dispositivo. Vuoto = la temperatura massima della casa.",
           "hysteresis": "La stanza chiede calore quando i suoi sensori misurano così sotto l'obiettivo: 0,5 con un obiettivo di 22 da 21,5. Nella protezione antigelo vale da entrambi i lati.",
-          "inertia_control": "Quando la casa ha imparato quanto lentamente reagisce il suo riscaldamento, la temperatura più alta finisce un po' prima se il calore già dato porterebbe da solo la casa in cima alla fascia di isteresi, e comincia un po' prima se la casa scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decide solo l'isteresi.",
+          "inertia_control": "Quando la casa ha imparato quanto lentamente reagisce il suo riscaldamento, la temperatura più alta finisce un po' prima se il calore già dato porterebbe da solo la casa in cima alla fascia, e comincia un po' prima se la casa scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decidono solo le tolleranze.",
           "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
         }
       }
@@ -300,7 +300,7 @@
           "climates": "Il termostato che comanda la caldaia, per esempio l'entità del Generic Thermostat (climate.climate).",
           "switches": "Solo quando un relè scalda direttamente la casa, senza termostato.",
           "command_mode": "Solo per termostati diversi dal Generic Thermostat. La differenza è spiegata nelle impostazioni della stanza.",
-          "trv_boost": "Finché la casa chiede calore (in base ai suoi sensori di temperatura, con l'isteresi), il termostato o le valvole termostatiche ricevono la Temperatura durante il riscaldamento (per impostazione predefinita la temperatura massima della casa), così continuano a scaldare finché la casa è calda; il resto del tempo ricevono la temperatura obiettivo. Utile quando il dispositivo misura nel posto sbagliato (un termostato in corridoio, una valvola attaccata al termosifone). Serve un sensore di temperatura. Solo con il comando Temperatura. Non è la stessa cosa di 'Accendere e spegnere la fonte tramite la sua temperatura': quella è per un termostato che accende solo la caldaia per stanze con le proprie valvole termostatiche (scegli allora 'Ogni stanza si scalda da sola' e indica il termostato come fonte di calore)."
+          "trv_boost": "Finché la casa chiede calore (in base ai suoi sensori di temperatura, con le tolleranze fredda e calda), il termostato o le valvole termostatiche ricevono la Temperatura durante il riscaldamento (per impostazione predefinita la temperatura massima della casa), così continuano a scaldare finché la casa è calda; il resto del tempo ricevono la temperatura obiettivo. Utile quando il dispositivo misura nel posto sbagliato (un termostato in corridoio, una valvola attaccata al termosifone). Serve un sensore di temperatura. Solo con il comando Temperatura. Non è la stessa cosa di 'Accendere e spegnere la fonte tramite la sua temperatura': quella è per un termostato che accende solo la caldaia per stanze con le proprie valvole termostatiche (scegli allora 'Ogni stanza si scalda da sola' e indica il termostato come fonte di calore)."
         }
       },
       "heating_on_off": {
@@ -319,7 +319,7 @@
           "hysteresis": "Il riscaldamento parte quando la stanza scende così sotto l'obiettivo: 0,5 con un obiettivo di 22 lo avvia a 21,5. Nella protezione antigelo vale da entrambi i lati.",
           "min_on_minutes": "Tempo minimo acceso. 0 per stufette che non soffrono i cicli brevi.",
           "min_off_minutes": "Tempo minimo spento tra due accensioni.",
-          "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia di isteresi, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decide solo l'isteresi.",
+          "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decidono solo le tolleranze.",
           "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
         }
       },
@@ -440,7 +440,7 @@
       },
       "heating_boost": {
         "title": "Riscaldamento in base ai sensori della stanza",
-        "description": "Finché la casa chiede calore, il termostato (o le valvole termostatiche) riceve la temperatura qui sotto, il resto del tempo l'obiettivo. La casa chiede calore da obiettivo meno isteresi fino a obiettivo più isteresi, misurato dai suoi sensori.",
+        "description": "Finché la casa chiede calore, il termostato (o le valvole termostatiche) riceve la temperatura qui sotto, il resto del tempo l'obiettivo. La casa chiede calore da obiettivo meno tolleranza fredda fino a obiettivo più tolleranza calda, misurato dai suoi sensori.",
         "data": {
           "temperature_sensors": "Sensori di temperatura",
           "trv_boost_temperature": "Temperatura durante il riscaldamento",
@@ -452,7 +452,7 @@
           "temperature_sensors": "Sensori nelle stanze della casa: la richiesta di calore si decide da questi, non dal sensore del termostato o delle valvole termostatiche.",
           "trv_boost_temperature": "Inviata al termostato (o alle valvole termostatiche) finché la casa chiede calore, mai sotto l'obiettivo e mai sopra la temperatura massima della casa o del dispositivo. Vuoto = la temperatura massima della casa.",
           "hysteresis": "La stanza chiede calore quando i suoi sensori misurano così sotto l'obiettivo: 0,5 con un obiettivo di 22 da 21,5. Nella protezione antigelo vale da entrambi i lati.",
-          "inertia_control": "Quando la casa ha imparato quanto lentamente reagisce il suo riscaldamento, la temperatura più alta finisce un po' prima se il calore già dato porterebbe da solo la casa in cima alla fascia di isteresi, e comincia un po' prima se la casa scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decide solo l'isteresi.",
+          "inertia_control": "Quando la casa ha imparato quanto lentamente reagisce il suo riscaldamento, la temperatura più alta finisce un po' prima se il calore già dato porterebbe da solo la casa in cima alla fascia, e comincia un po' prima se la casa scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decidono solo le tolleranze.",
           "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
         }
       },
@@ -556,7 +556,7 @@
             "climates": "I termostati di questa stanza. Più termostati nella stessa stanza ricevono tutti lo stesso comando.",
             "switches": "I relè che scaldano questa stanza. Vuoto, con Si scalda con la fonte di calore della casa attivo: radiatori semplici senza valvole, che scaldano ogni volta che la caldaia funziona; la stanza avvia la caldaia dal suo sensore di temperatura.",
             "command_mode": "Temperatura: l'integrazione invia la temperatura di ogni livello (quasi tutte le valvole termostatiche); una valvola in automatico (con il suo programma) viene messa in riscaldamento. Preset: ogni livello usa un preset del termostato, con la temperatura del termostato. Acceso / spento: il termostato viene solo acceso e spento, la temperatura la tiene l'integrazione. Chi decide quando scaldare: con Temperatura e Preset il termostato, in base al proprio sensore; con Acceso / spento l'integrazione, in base al sensore della stanza. Per far decidere il sensore della stanza con Temperatura, attiva «Scaldare in base al sensore della stanza» qui sotto. Con alcune marche (ad es. Tado) i preset valgono per tutta la casa, non per la stanza: in quel caso scegli Temperatura.",
-            "trv_boost": "Finché la stanza chiede calore, le valvole termostatiche ricevono la Temperatura durante il riscaldamento (per impostazione predefinita la temperatura massima della casa) e restano aperte finché la stanza è calda; il resto del tempo ricevono l'obiettivo. La richiesta di calore viene allora dal sensore della stanza, con l'isteresi. Serve un sensore di temperatura nella stanza. Solo con il comando Temperatura.",
+            "trv_boost": "Finché la stanza chiede calore, le valvole termostatiche ricevono la Temperatura durante il riscaldamento (per impostazione predefinita la temperatura massima della casa) e restano aperte finché la stanza è calda; il resto del tempo ricevono l'obiettivo. La richiesta di calore viene allora dal sensore della stanza, con le tolleranze fredda e calda. Serve un sensore di temperatura nella stanza. Solo con il comando Temperatura.",
             "use_house_source": "Acceso: il calore della stanza viene dalla fonte di calore della casa (termosifoni sulla caldaia). Accende la caldaia quando chiede calore (a meno che non diventi una stanza secondaria nel passo successivo) e scalda solo mentre la caldaia è accesa. Spento: la stanza ha il suo calore (stufetta elettrica, pompa di calore, condizionatore). Non accende la caldaia e scalda mentre il suo dispositivo è acceso."
           }
         },
@@ -570,7 +570,7 @@
           "data_description": {
             "starts_house_source": "Acceso (predefinito): quando questa stanza chiede calore accende la fonte di calore della casa (la caldaia), come ogni stanza. Spento: una stanza secondaria. Non accende mai la caldaia per sé; le sue valvole termostatiche, valvole o relè si aprono comunque quando è sotto l'obiettivo, quindi prende calore solo mentre la caldaia è accesa per un'altra stanza. Adatta a stanze che non devono essere fredde ma non devono essere calde a un'ora precisa: verande, camera degli ospiti, corridoio, ripostiglio. In una giornata mite la caldaia può accendersi poco, quindi la stanza può restare sotto l'obiettivo per ore. Per sicurezza l'antigelo accende comunque la caldaia per lei. Non conta tra le stanze necessarie per accendere la fonte di calore.",
             "circuit": "Il circuito di riscaldamento di questa stanza (il relè della sua pompa o valvola di zona), tra quelli della casa. Il relè si accende prima della caldaia quando la stanza chiede calore, e si spegne dopo che la caldaia si è fermata quando nessuna stanza del circuito ne ha bisogno. Vuoto: la stanza non ha un circuito.",
-            "top_up": "Spento (predefinito). Acceso: mentre la caldaia è accesa per altre stanze e questa stanza è appena sotto l'obiettivo (dentro la sua isteresi, 0,3 °C per impostazione predefinita, quindi non chiede ancora calore), le sue valvole termostatiche o il relè si aprono e si scalda fino all'obiettivo. Avrebbe chiesto calore a breve e riacceso la caldaia: così la caldaia si accende meno spesso. Non accende mai la caldaia e non la tiene accesa, non conta tra le stanze necessarie e, con un circuito, si scalda solo se quel circuito è già aperto. Non durante una modifica manuale, con una finestra aperta, in pausa o durante lo spegnimento ottimale. Per una stanza secondaria, che non accende la caldaia, prende il calore mentre la caldaia è accesa per altre stanze, così non resta sotto l'obiettivo fino alla prossima accensione."
+            "top_up": "Spento (predefinito). Acceso: mentre la caldaia è accesa per altre stanze e questa stanza è appena sotto l'obiettivo (dentro la sua tolleranza fredda, 0,3 °C per impostazione predefinita, quindi non chiede ancora calore), le sue valvole termostatiche o il relè si aprono e si scalda fino all'obiettivo. Avrebbe chiesto calore a breve e riacceso la caldaia: così la caldaia si accende meno spesso. Non accende mai la caldaia e non la tiene accesa, non conta tra le stanze necessarie e, con un circuito, si scalda solo se quel circuito è già aperto. Non durante una modifica manuale, con una finestra aperta, in pausa o durante lo spegnimento ottimale. Per una stanza secondaria, che non accende la caldaia, prende il calore mentre la caldaia è accesa per altre stanze, così non resta sotto l'obiettivo fino alla prossima accensione."
           }
         },
         "room_circuit": {
@@ -596,7 +596,7 @@
             "hysteresis": "Il riscaldamento parte quando la stanza scende così sotto l'obiettivo: 0,5 con un obiettivo di 22 lo avvia a 21,5. Nella protezione antigelo vale da entrambi i lati.",
             "min_on_minutes": "Tempo minimo acceso. 0 per stufette che non soffrono i cicli brevi.",
             "min_off_minutes": "Tempo minimo spento tra due accensioni.",
-            "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia di isteresi, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decide solo l'isteresi.",
+            "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decidono solo le tolleranze.",
             "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
           }
         },
@@ -822,7 +822,7 @@
         },
         "control_boost": {
           "title": "Riscaldamento in base al sensore della stanza",
-          "description": "Finché la stanza chiede calore, le valvole termostatiche ricevono la temperatura durante il riscaldamento, il resto del tempo l'obiettivo. La stanza chiede calore da obiettivo meno isteresi fino a obiettivo più isteresi, misurato dal sensore della stanza.",
+          "description": "Finché la stanza chiede calore, le valvole termostatiche ricevono la temperatura durante il riscaldamento, il resto del tempo l'obiettivo. La stanza chiede calore da obiettivo meno tolleranza fredda fino a obiettivo più tolleranza calda, misurato dal sensore della stanza.",
           "data": {
             "trv_boost_temperature": "Temperatura durante il riscaldamento",
             "hysteresis": "Tolleranza fredda",
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Inviata alle valvole termostatiche finché la stanza chiede calore, mai sotto l'obiettivo e mai sopra la temperatura massima della casa o delle valvole. Vuoto = la temperatura massima della casa.",
             "hysteresis": "La stanza chiede calore quando i suoi sensori misurano così sotto l'obiettivo: 0,5 con un obiettivo di 22 da 21,5. Nella protezione antigelo vale da entrambi i lati.",
-            "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo finisce un po' prima se il calore già dato porterebbe da solo la stanza in cima alla fascia di isteresi, e comincia un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decide solo l'isteresi.",
+            "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo finisce un po' prima se il calore già dato porterebbe da solo la stanza in cima alla fascia, e comincia un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decidono solo le tolleranze.",
             "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
           }
         },
@@ -895,11 +895,11 @@
             "second_help_criterion": "Aiuta solo finché una condizione è soddisfatta"
           },
           "data_description": {
-            "second_command": "Temperatura: riceve la temperatura della stanza e la mantiene con il proprio sensore (la maggior parte dei condizionatori). Acceso / spento: il sensore di temperatura della stanza lo accende e lo spegne, con l'isteresi della stanza, e acceso riceve l'obiettivo della stanza più 2 °C (entro il massimo della casa), così riscalda. Un relè è sempre acceso e spento secondo la temperatura della stanza.",
+            "second_command": "Temperatura: riceve la temperatura della stanza e la mantiene con il proprio sensore (la maggior parte dei condizionatori). Acceso / spento: il sensore di temperatura della stanza lo accende e lo spegne, con le tolleranze della stanza, e acceso riceve l'obiettivo della stanza più 2 °C (entro il massimo della casa), così riscalda. Un relè è sempre acceso e spento secondo la temperatura della stanza.",
             "second_criterion": "Cosa fa riscaldare il secondo apparecchio al posto del riscaldamento della stanza. Surplus solare ed Energia economica usano i sensori della casa (opzioni Energia), Mite fuori e Freddo fuori la temperatura esterna della casa, La tua entità qualsiasi interruttore, helper o sensore binario acceso. Il valore si imposta nel modulo successivo.",
             "second_switch_minutes": "Per quanto la condizione deve restare cambiata prima che la stanza passi, così una nuvola non la fa passare avanti e indietro. 0 = subito.",
             "second_offset": "Finché il secondo apparecchio riscalda al posto, il suo obiettivo è più alto di tanto, ad es. 2 fa di 19 °C 21 °C, per immagazzinare l'energia come calore. Non in Assente né in antigelo, mai sopra la temperatura massima. Per questo apparecchio sostituisce la regolazione di surplus della casa (non si sommano). 0 = lo stesso obiettivo.",
-            "second_help_below": "Il secondo apparecchio parte quando la stanza è così sotto il suo obiettivo e si ferma vicino a esso (l'isteresi della stanza sotto l'obiettivo, o metà di questo valore se è minore).",
+            "second_help_below": "Il secondo apparecchio parte quando la stanza è così sotto il suo obiettivo e si ferma vicino a esso (la tolleranza fredda della stanza sotto l'obiettivo, o metà di questo valore se è minore).",
             "second_help_optimal_start": "Durante un avvio ottimale il secondo apparecchio aiuta dall'inizio, così la stanza raggiunge prima il suo livello.",
             "second_help_criterion": "Il secondo apparecchio aiuta solo finché una condizione è soddisfatta (surplus solare, energia economica...), scelta nel modulo successivo."
           }

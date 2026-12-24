@@ -51,7 +51,7 @@
           "climates": "Das Thermostat, das den Kessel steuert, z. B. die Generic-Thermostat-Entität (climate.climate).",
           "switches": "Nur wenn ein Relais das Haus direkt heizt, ohne Thermostat.",
           "command_mode": "Nur für andere Thermostate als Generic Thermostat. Den Unterschied findest du in den Raumeinstellungen.",
-          "trv_boost": "Solange das Haus Wärme anfordert (nach seinen Temperatursensoren, mit der Hysterese), bekommen das Thermostat oder die Heizkörperthermostate die Temperatur beim Heizen (standardmäßig die Höchsttemperatur des Hauses) und heizen weiter, bis das Haus warm ist; sonst bekommen sie die Zieltemperatur. Nützlich, wenn das Gerät an der falschen Stelle misst (ein Thermostat im Flur, ein Heizkörperthermostat direkt am Heizkörper). Braucht einen Temperatursensor. Nur mit dem Befehl Temperatur. Nicht dasselbe wie „Quelle über ihre Temperatur starten und stoppen“: Das ist für ein Thermostat gedacht, das nur den Kessel für Räume mit eigenen Heizkörperthermostaten startet (dann „Jeder Raum heizt separat“ wählen und das Thermostat als Wärmequelle auswählen)."
+          "trv_boost": "Solange das Haus Wärme anfordert (nach seinen Temperatursensoren, mit Kälte- und Wärmetoleranz), bekommen das Thermostat oder die Heizkörperthermostate die Temperatur beim Heizen (standardmäßig die Höchsttemperatur des Hauses) und heizen weiter, bis das Haus warm ist; sonst bekommen sie die Zieltemperatur. Nützlich, wenn das Gerät an der falschen Stelle misst (ein Thermostat im Flur, ein Heizkörperthermostat direkt am Heizkörper). Braucht einen Temperatursensor. Nur mit dem Befehl Temperatur. Nicht dasselbe wie „Quelle über ihre Temperatur starten und stoppen“: Das ist für ein Thermostat gedacht, das nur den Kessel für Räume mit eigenen Heizkörperthermostaten startet (dann „Jeder Raum heizt separat“ wählen und das Thermostat als Wärmequelle auswählen)."
         }
       },
       "heating_on_off": {
@@ -70,7 +70,7 @@
           "hysteresis": "Die Heizung startet, wenn der Raum so weit unter das Ziel fällt: 0,5 bei einem Ziel von 22 startet sie bei 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
           "min_on_minutes": "Wie lange mindestens geheizt wird. 0 für Heizgeräte, denen kurze Takte nichts ausmachen.",
           "min_off_minutes": "Wie lange mindestens zwischen zwei Starts pausiert wird.",
-          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, wird diese etwas früher gestoppt, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze der Hysterese bringen wird. Hingegen startet die Heizung etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Hysterese entscheidet.",
+          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, wird diese etwas früher gestoppt, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze des Bands bringen wird. Hingegen startet die Heizung etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Toleranzen entscheiden.",
           "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
@@ -88,7 +88,7 @@
       },
       "heating_boost": {
         "title": "Heizen nach den Raumsensoren",
-        "description": "Solange das Haus Wärme anfordert, bekommt das Thermostat (oder bekommen die Heizkörperthermostate) die Temperatur unten, sonst die Zieltemperatur. Das Haus fordert Wärme von Zieltemperatur minus Hysterese bis Zieltemperatur plus Hysterese an, gemessen von seinen Sensoren.",
+        "description": "Solange das Haus Wärme anfordert, bekommt das Thermostat (oder bekommen die Heizkörperthermostate) die Temperatur unten, sonst die Zieltemperatur. Das Haus fordert Wärme von Zieltemperatur minus Kältetoleranz bis Zieltemperatur plus Wärmetoleranz an, gemessen von seinen Sensoren.",
         "data": {
           "temperature_sensors": "Temperatursensoren",
           "trv_boost_temperature": "Temperatur beim Heizen",
@@ -100,7 +100,7 @@
           "temperature_sensors": "Sensoren in den Räumen des Hauses: Nach ihnen wird der Wärmebedarf entschieden, nicht nach dem Sensor des Thermostats oder der Heizkörperthermostate.",
           "trv_boost_temperature": "Wird an das Thermostat (oder die Heizkörperthermostate) geschickt, solange das Haus Wärme anfordert – nie unter der Zieltemperatur und nie über der Höchsttemperatur des Hauses oder des Geräts. Leer = Höchsttemperatur des Hauses.",
           "hysteresis": "Der Raum fordert Wärme an, wenn seine Sensoren so weit unter dem Ziel messen: 0,5 bei einem Ziel von 22 ab 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
-          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet.",
+          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze des Bands bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Toleranzen entscheiden.",
           "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       }
@@ -300,7 +300,7 @@
           "climates": "Das Thermostat, das den Kessel steuert, z. B. die Generic-Thermostat-Entität (climate.climate).",
           "switches": "Nur wenn ein Relais das Haus direkt heizt, ohne Thermostat.",
           "command_mode": "Nur für andere Thermostate als Generic Thermostat. Den Unterschied findest du in den Raumeinstellungen.",
-          "trv_boost": "Solange das Haus Wärme anfordert (nach seinen Temperatursensoren, mit der Hysterese), bekommen das Thermostat oder die Heizkörperthermostate die Temperatur beim Heizen (standardmäßig die Höchsttemperatur des Hauses) und heizen weiter, bis das Haus warm ist; sonst bekommen sie die Zieltemperatur. Nützlich, wenn das Gerät an der falschen Stelle misst (ein Thermostat im Flur, ein Heizkörperthermostat direkt am Heizkörper). Braucht einen Temperatursensor. Nur mit dem Befehl Temperatur. Nicht dasselbe wie „Quelle über ihre Temperatur starten und stoppen“: Das ist für ein Thermostat gedacht, das nur den Kessel für Räume mit eigenen Heizkörperthermostaten startet (dann „Jeder Raum heizt separat“ wählen und das Thermostat als Wärmequelle auswählen)."
+          "trv_boost": "Solange das Haus Wärme anfordert (nach seinen Temperatursensoren, mit Kälte- und Wärmetoleranz), bekommen das Thermostat oder die Heizkörperthermostate die Temperatur beim Heizen (standardmäßig die Höchsttemperatur des Hauses) und heizen weiter, bis das Haus warm ist; sonst bekommen sie die Zieltemperatur. Nützlich, wenn das Gerät an der falschen Stelle misst (ein Thermostat im Flur, ein Heizkörperthermostat direkt am Heizkörper). Braucht einen Temperatursensor. Nur mit dem Befehl Temperatur. Nicht dasselbe wie „Quelle über ihre Temperatur starten und stoppen“: Das ist für ein Thermostat gedacht, das nur den Kessel für Räume mit eigenen Heizkörperthermostaten startet (dann „Jeder Raum heizt separat“ wählen und das Thermostat als Wärmequelle auswählen)."
         }
       },
       "heating_on_off": {
@@ -319,7 +319,7 @@
           "hysteresis": "Die Heizung startet, wenn der Raum so weit unter das Ziel fällt: 0,5 bei einem Ziel von 22 startet sie bei 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
           "min_on_minutes": "Wie lange mindestens geheizt wird. 0 für Heizgeräte, denen kurze Takte nichts ausmachen.",
           "min_off_minutes": "Wie lange mindestens zwischen zwei Starts pausiert wird.",
-          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze der Hysterese bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Hysterese entscheidet.",
+          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze des Bands bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Toleranzen entscheiden.",
           "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
@@ -440,7 +440,7 @@
       },
       "heating_boost": {
         "title": "Heizen nach den Raumsensoren",
-        "description": "Solange das Haus Wärme anfordert, bekommt das Thermostat (oder bekommen die Heizkörperthermostate) die Temperatur unten, sonst die Zieltemperatur. Das Haus fordert Wärme von Zieltemperatur minus Hysterese bis Zieltemperatur plus Hysterese an, gemessen von seinen Sensoren.",
+        "description": "Solange das Haus Wärme anfordert, bekommt das Thermostat (oder bekommen die Heizkörperthermostate) die Temperatur unten, sonst die Zieltemperatur. Das Haus fordert Wärme von Zieltemperatur minus Kältetoleranz bis Zieltemperatur plus Wärmetoleranz an, gemessen von seinen Sensoren.",
         "data": {
           "temperature_sensors": "Temperatursensoren",
           "trv_boost_temperature": "Temperatur beim Heizen",
@@ -452,7 +452,7 @@
           "temperature_sensors": "Sensoren in den Räumen des Hauses: Nach ihnen wird der Wärmebedarf entschieden, nicht nach dem Sensor des Thermostats oder der Heizkörperthermostate.",
           "trv_boost_temperature": "Wird an das Thermostat (oder die Heizkörperthermostate) geschickt, solange das Haus Wärme anfordert – nie unter der Zieltemperatur und nie über der Höchsttemperatur des Hauses oder des Geräts. Leer = Höchsttemperatur des Hauses.",
           "hysteresis": "Der Raum fordert Wärme an, wenn seine Sensoren so weit unter dem Ziel messen: 0,5 bei einem Ziel von 22 ab 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
-          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet.",
+          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze des Bands bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Toleranzen entscheiden.",
           "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
@@ -556,7 +556,7 @@
             "climates": "Die Thermostate dieses Raums. Mehrere Thermostate in einem Raum bekommen alle denselben Befehl.",
             "switches": "Die Relais, die diesen Raum heizen. Leer, mit Heizt mit der Wärmequelle des Hauses an: einfache Heizkörper ohne Ventile, die heizen, sobald der Kessel läuft; der Raum startet den Kessel über seinen Temperatursensor.",
             "command_mode": "Temperatur: Die Integration schickt die Temperatur jeder Stufe (die meisten Heizkörperthermostate); ein Heizkörperthermostat im Automatikbetrieb (eigener Zeitplan) wird auf Heizen gestellt. Preset: Jede Stufe nutzt ein Preset des Thermostats, mit dessen Temperatur. Ein / Aus: Das Thermostat wird nur ein- und ausgeschaltet, die Integration hält die Temperatur. Wer entscheidet, wann geheizt wird: bei Temperatur und Preset das Thermostat nach seinem eigenen Sensor, bei Ein / Aus die Integration nach dem Raumsensor. Damit bei Temperatur der Raumsensor entscheidet, unten „Nach dem Raumsensor heizen“ einschalten. Bei manchen Marken (z. B. Tado) gelten die Presets für das ganze Zuhause, nicht für den Raum: dort Temperatur wählen.",
-            "trv_boost": "Solange der Raum Wärme anfordert, bekommen die Heizkörperthermostate die Temperatur beim Heizen (standardmäßig die Höchsttemperatur des Hauses) und bleiben offen, bis der Raum warm ist; sonst bekommen sie die Zieltemperatur. Der Wärmebedarf kommt dann vom Raumsensor, mit der Hysterese. Braucht einen Temperatursensor im Raum. Nur mit dem Befehl Temperatur.",
+            "trv_boost": "Solange der Raum Wärme anfordert, bekommen die Heizkörperthermostate die Temperatur beim Heizen (standardmäßig die Höchsttemperatur des Hauses) und bleiben offen, bis der Raum warm ist; sonst bekommen sie die Zieltemperatur. Der Wärmebedarf kommt dann vom Raumsensor, mit Kälte- und Wärmetoleranz. Braucht einen Temperatursensor im Raum. Nur mit dem Befehl Temperatur.",
             "use_house_source": "An: Die Wärme des Raums kommt von der Wärmequelle des Hauses (Heizkörper am Kessel). Er startet den Kessel, wenn er Wärme anfordert (außer er wird im nächsten Schritt zum Nebenraum), und heizt nur, solange der Kessel läuft. Aus: Der Raum hat seine eigene Wärme (Elektroheizung, Wärmepumpe, Klimaanlage). Er startet den Kessel nicht und heizt, solange sein eigenes Gerät läuft."
           }
         },
@@ -570,7 +570,7 @@
           "data_description": {
             "starts_house_source": "An (Standard): Fordert dieser Raum Wärme an, startet er die Wärmequelle des Hauses (den Kessel), wie jeder Raum. Aus: ein Nebenraum. Er startet den Kessel nie für sich selbst; seine Heizkörperthermostate, Ventile oder Relais öffnen trotzdem, wenn er unter seiner Zieltemperatur ist, also bekommt er nur Wärme, solange der Kessel für einen anderen Raum läuft. Gut für Räume, die nicht kalt sein sollen, aber nicht zu einer bestimmten Zeit warm sein müssen: Wintergarten, Gästezimmer, Flur, Abstellraum. An milden Tagen läuft der Kessel vielleicht wenig, dann bleibt der Raum eventuell stundenlang unter seiner Zieltemperatur. Der Frostschutz startet den Kessel zur Sicherheit trotzdem für ihn. Er zählt nicht zu den Räumen, die zum Starten der Wärmequelle nötig sind.",
             "circuit": "Der Heizkreis dieses Raums (sein Pumpen- oder Zonenventilrelais), einer der Kreise des Hauses. Sein Relais wird vor dem Kessel eingeschaltet, wenn der Raum Wärme anfordert, und nach dem Stopp des Kessels ausgeschaltet, wenn kein Raum des Kreises ihn braucht. Leer: Der Raum hat keinen Kreis.",
-            "top_up": "Aus (Standard). An: Solange der Kessel für andere Räume läuft und dieser Raum knapp unter seiner Zieltemperatur liegt (innerhalb seiner Hysterese, standardmäßig 0,3 °C, er fordert also noch keine Wärme an), öffnen seine Heizkörperthermostate oder sein Relais und er heizt bis zur Zieltemperatur. Er würde sonst bald selbst anfordern und den Kessel wieder starten: So startet der Kessel seltener. Er startet den Kessel nie und hält ihn nicht am Laufen, zählt nicht zu den nötigen Räumen und heizt mit einem Kreis nur, solange dieser Kreis schon offen ist. Nicht während einer manuellen Änderung, bei offenem Fenster, in der Pause oder beim optimalen Stopp. Für einen Nebenraum, der den Kessel nicht startet, nimmt er die Wärme mit, solange der Kessel für andere Räume läuft, und bleibt so nicht bis zum nächsten Start unter seiner Zieltemperatur."
+            "top_up": "Aus (Standard). An: Solange der Kessel für andere Räume läuft und dieser Raum knapp unter seiner Zieltemperatur liegt (innerhalb seiner Kältetoleranz, standardmäßig 0,3 °C, er fordert also noch keine Wärme an), öffnen seine Heizkörperthermostate oder sein Relais und er heizt bis zur Zieltemperatur. Er würde sonst bald selbst anfordern und den Kessel wieder starten: So startet der Kessel seltener. Er startet den Kessel nie und hält ihn nicht am Laufen, zählt nicht zu den nötigen Räumen und heizt mit einem Kreis nur, solange dieser Kreis schon offen ist. Nicht während einer manuellen Änderung, bei offenem Fenster, in der Pause oder beim optimalen Stopp. Für einen Nebenraum, der den Kessel nicht startet, nimmt er die Wärme mit, solange der Kessel für andere Räume läuft, und bleibt so nicht bis zum nächsten Start unter seiner Zieltemperatur."
           }
         },
         "room_circuit": {
@@ -596,7 +596,7 @@
             "hysteresis": "Die Heizung startet, wenn der Raum so weit unter das Ziel fällt: 0,5 bei einem Ziel von 22 startet sie bei 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
             "min_on_minutes": "Wie lange mindestens geheizt wird. 0 für Heizgeräte, denen kurze Takte nichts ausmachen.",
             "min_off_minutes": "Wie lange mindestens zwischen zwei Starts pausiert wird.",
-            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze der Hysterese bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Hysterese entscheidet.",
+            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze des Bands bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Toleranzen entscheiden.",
             "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
           }
         },
@@ -822,7 +822,7 @@
         },
         "control_boost": {
           "title": "Heizen nach dem Raumsensor",
-          "description": "Solange der Raum Wärme anfordert, bekommen die Heizkörperthermostate die Temperatur beim Heizen, sonst die Zieltemperatur. Der Raum fordert Wärme von Zieltemperatur minus Hysterese bis Zieltemperatur plus Hysterese an, gemessen vom Raumsensor.",
+          "description": "Solange der Raum Wärme anfordert, bekommen die Heizkörperthermostate die Temperatur beim Heizen, sonst die Zieltemperatur. Der Raum fordert Wärme von Zieltemperatur minus Kältetoleranz bis Zieltemperatur plus Wärmetoleranz an, gemessen vom Raumsensor.",
           "data": {
             "trv_boost_temperature": "Temperatur beim Heizen",
             "hysteresis": "Kältetoleranz",
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Wird an die Heizkörperthermostate geschickt, solange der Raum Wärme anfordert – nie unter der Zieltemperatur und nie über der Höchsttemperatur des Hauses oder der Heizkörperthermostate. Leer = Höchsttemperatur des Hauses.",
             "hysteresis": "Der Raum fordert Wärme an, wenn seine Sensoren so weit unter dem Ziel messen: 0,5 bei einem Ziel von 22 ab 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
-            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, endet das Heizen etwas früher, wenn die bereits abgegebene Wärme den Raum von selbst an die Obergrenze der Hysterese bringt, und beginnt etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Hysterese entscheidet.",
+            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, endet das Heizen etwas früher, wenn die bereits abgegebene Wärme den Raum von selbst an die Obergrenze des Bands bringt, und beginnt etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Toleranzen entscheiden.",
             "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
           }
         },
@@ -895,11 +895,11 @@
             "second_help_criterion": "Nur helfen, solange eine Bedingung erfüllt ist"
           },
           "data_description": {
-            "second_command": "Temperatur: es bekommt die Temperatur des Raums und hält sie mit seinem eigenen Sensor (die meisten Klimageräte). Ein / aus: der Temperatursensor des Raums schaltet es ein und aus, mit der Hysterese des Raums, und eingeschaltet bekommt es das Ziel des Raums plus 2 °C (bis zum Maximum des Hauses), damit es heizt. Ein Relais wird immer nach der Raumtemperatur ein- und ausgeschaltet.",
+            "second_command": "Temperatur: es bekommt die Temperatur des Raums und hält sie mit seinem eigenen Sensor (die meisten Klimageräte). Ein / aus: der Temperatursensor des Raums schaltet es ein und aus, mit den Toleranzen des Raums, und eingeschaltet bekommt es das Ziel des Raums plus 2 °C (bis zum Maximum des Hauses), damit es heizt. Ein Relais wird immer nach der Raumtemperatur ein- und ausgeschaltet.",
             "second_criterion": "Was das zweite Gerät statt der eigenen Heizung heizen lässt. PV-Überschuss und Günstiger Strom nutzen die Sensoren des Hauses (Optionen Energie), Mild draußen und Kalt draußen die Außentemperatur des Hauses, Eigene Entität jeden Schalter, Helfer oder Binärsensor, der an ist. Der Wert wird im nächsten Formular gesetzt.",
             "second_switch_minutes": "Wie lange die Bedingung geändert bleiben muss, bevor der Raum umschaltet, damit eine Wolke ihn nicht hin und her schaltet. 0 = sofort.",
             "second_offset": "Solange das zweite Gerät stattdessen heizt, liegt sein Ziel so viel höher, z. B. macht 2 aus 19 °C 21 °C, um die Energie als Wärme zu speichern. Nicht bei Abwesend oder Frostschutz, nie über der Höchsttemperatur. Für dieses Gerät ersetzt es die Überschuss-Anpassung des Hauses (beide werden nicht addiert). 0 = gleiches Ziel.",
-            "second_help_below": "Das zweite Gerät startet, wenn der Raum so weit unter seinem Ziel ist, und hört nahe am Ziel auf (die Hysterese des Raums unter dem Ziel, oder die Hälfte dieses Werts, wenn das weniger ist).",
+            "second_help_below": "Das zweite Gerät startet, wenn der Raum so weit unter seinem Ziel ist, und hört nahe am Ziel auf (die Kältetoleranz des Raums unter dem Ziel, oder die Hälfte dieses Werts, wenn das weniger ist).",
             "second_help_optimal_start": "Bei einem optimalen Start hilft das zweite Gerät von Anfang an, damit der Raum sein Niveau früher erreicht.",
             "second_help_criterion": "Das zweite Gerät hilft nur, solange eine Bedingung erfüllt ist (PV-Überschuss, günstiger Strom...), die im nächsten Formular gewählt wird."
           }

@@ -51,7 +51,7 @@
           "climates": "Termostaten som styr pannan, t.ex. Generic Thermostat-entiteten (climate.climate).",
           "switches": "Endast när ett relä värmer huset direkt, utan termostat.",
           "command_mode": "Endast för andra termostater än Generic Thermostat. Se rumsinställningarna för skillnaden.",
-          "trv_boost": "När husets rumsgivare visar ett värmebehov enligt hysteresen får termostaten eller radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur). Då fortsätter de att värma tills huset är varmt. Annars får de börvärdet. Detta är användbart om enheten mäter på en plats som är för varm eller kall, som en termostat i hallen eller en radiatortermostat intill radiatorn. Funktionen kräver en temperaturgivare och kommandot Temperatur. Alternativet ”Starta och stoppa värmekällan med dess börvärde” gäller i stället en termostat som bara startar pannan för rum med egna radiatortermostater. Välj då ”Varje rum värms separat” och välj termostaten som värmekälla."
+          "trv_boost": "När husets rumsgivare visar ett värmebehov enligt kyl- och värmetoleransen får termostaten eller radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur). Då fortsätter de att värma tills huset är varmt. Annars får de börvärdet. Detta är användbart om enheten mäter på en plats som är för varm eller kall, som en termostat i hallen eller en radiatortermostat intill radiatorn. Funktionen kräver en temperaturgivare och kommandot Temperatur. Alternativet ”Starta och stoppa värmekällan med dess börvärde” gäller i stället en termostat som bara startar pannan för rum med egna radiatortermostater. Välj då ”Varje rum värms separat” och välj termostaten som värmekälla."
         }
       },
       "heating_on_off": {
@@ -70,7 +70,7 @@
           "hysteresis": "Värmen startar när rummet sjunker så långt under målet: 0,5 med målet 22 startar den vid 21,5. Vid frostskyddet gäller den på båda sidor.",
           "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
           "min_off_minutes": "Minsta avstängningstid mellan två starter.",
-          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen.",
+          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till bandets övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Bandets gränser gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart toleranserna.",
           "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       },
@@ -88,7 +88,7 @@
       },
       "heating_boost": {
         "title": "Forcerad värmestyrning via rumsgivare",
-        "description": "När huset har värmebehov får termostaten eller radiatortermostaterna temperaturen nedan. Annars får de börvärdet. Rumsgivarna registrerar värmebehov från börvärdet minus hysteres till börvärdet plus hysteres.",
+        "description": "När huset har värmebehov får termostaten eller radiatortermostaterna temperaturen nedan. Annars får de börvärdet. Rumsgivarna registrerar värmebehov från börvärdet minus kyltoleransen till börvärdet plus värmetoleransen.",
         "data": {
           "temperature_sensors": "Temperaturgivare",
           "trv_boost_temperature": "Temperatur vid uppvärmning",
@@ -100,7 +100,7 @@
           "temperature_sensors": "Rumsgivarna avgör värmebehovet i stället för givarna i termostaten eller radiatortermostaterna.",
           "trv_boost_temperature": "Skickas till termostaten eller radiatortermostaterna när huset har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och enhetens maxtemperaturer. Lämna tomt för husets maxtemperatur.",
           "hysteresis": "Rummet ber om värme när dess givare mäter så långt under målet: 0,5 med målet 22 från 21,5. Vid frostskyddet gäller den på båda sidor.",
-          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå hysteresens övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Hysteresgränserna gäller fortfarande. När funktionen är avstängd styr enbart hysteresen.",
+          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå bandets övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Bandets gränser gäller fortfarande. När funktionen är avstängd styr enbart toleranserna.",
           "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       }
@@ -300,7 +300,7 @@
           "climates": "Termostaten som styr pannan, t.ex. Generic Thermostat-entiteten (climate.climate).",
           "switches": "Endast när ett relä värmer huset direkt, utan termostat.",
           "command_mode": "Endast för andra termostater än Generic Thermostat. Se rumsinställningarna för skillnaden.",
-          "trv_boost": "När husets rumsgivare visar ett värmebehov enligt hysteresen får termostaten eller radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur). Då fortsätter de att värma tills huset är varmt. Annars får de börvärdet. Detta är användbart om enheten mäter på en plats som är för varm eller kall, som en termostat i hallen eller en radiatortermostat intill radiatorn. Funktionen kräver en temperaturgivare och kommandot Temperatur. Alternativet ”Starta och stoppa värmekällan med dess börvärde” gäller i stället en termostat som bara startar pannan för rum med egna radiatortermostater. Välj då ”Varje rum värms separat” och välj termostaten som värmekälla."
+          "trv_boost": "När husets rumsgivare visar ett värmebehov enligt kyl- och värmetoleransen får termostaten eller radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur). Då fortsätter de att värma tills huset är varmt. Annars får de börvärdet. Detta är användbart om enheten mäter på en plats som är för varm eller kall, som en termostat i hallen eller en radiatortermostat intill radiatorn. Funktionen kräver en temperaturgivare och kommandot Temperatur. Alternativet ”Starta och stoppa värmekällan med dess börvärde” gäller i stället en termostat som bara startar pannan för rum med egna radiatortermostater. Välj då ”Varje rum värms separat” och välj termostaten som värmekälla."
         }
       },
       "heating_on_off": {
@@ -319,7 +319,7 @@
           "hysteresis": "Värmen startar när rummet sjunker så långt under målet: 0,5 med målet 22 startar den vid 21,5. Vid frostskyddet gäller den på båda sidor.",
           "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
           "min_off_minutes": "Minsta avstängningstid mellan två starter.",
-          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen.",
+          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till bandets övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Bandets gränser gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart toleranserna.",
           "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       },
@@ -440,7 +440,7 @@
       },
       "heating_boost": {
         "title": "Forcerad värmestyrning via rumsgivare",
-        "description": "När huset har värmebehov får termostaten eller radiatortermostaterna temperaturen nedan. Annars får de börvärdet. Rumsgivarna registrerar värmebehov från börvärdet minus hysteres till börvärdet plus hysteres.",
+        "description": "När huset har värmebehov får termostaten eller radiatortermostaterna temperaturen nedan. Annars får de börvärdet. Rumsgivarna registrerar värmebehov från börvärdet minus kyltoleransen till börvärdet plus värmetoleransen.",
         "data": {
           "temperature_sensors": "Temperaturgivare",
           "trv_boost_temperature": "Temperatur vid uppvärmning",
@@ -452,7 +452,7 @@
           "temperature_sensors": "Rumsgivarna avgör värmebehovet i stället för givarna i termostaten eller radiatortermostaterna.",
           "trv_boost_temperature": "Skickas till termostaten eller radiatortermostaterna när huset har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och enhetens maxtemperaturer. Lämna tomt för husets maxtemperatur.",
           "hysteresis": "Rummet ber om värme när dess givare mäter så långt under målet: 0,5 med målet 22 från 21,5. Vid frostskyddet gäller den på båda sidor.",
-          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå hysteresens övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Hysteresgränserna gäller fortfarande. När funktionen är avstängd styr enbart hysteresen.",
+          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå bandets övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Bandets gränser gäller fortfarande. När funktionen är avstängd styr enbart toleranserna.",
           "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       },
@@ -556,7 +556,7 @@
             "climates": "Termostaterna i rummet. Om du väljer flera får alla samma kommando.",
             "switches": "Reläerna som värmer detta rum. Tomt, med Använder husets värmekälla på: vanliga radiatorer utan ventiler, som värmer när pannan går; rummet startar pannan via sin temperaturgivare.",
             "command_mode": "Temperatur: integrationen skickar temperaturnivåns börvärde, vilket passar de flesta radiatortermostater. En radiatortermostat i auto (eget schema) växlas till värmeläge. Förinställning: varje temperaturnivå använder en förinställning och dess temperatur i termostaten. På/av: integrationen reglerar temperaturen genom att slå på och av termostaten. Vem som avgör när det värms: med Temperatur och Förinställning termostaten, med sin egen givare; med På/av integrationen, med rumsgivaren. Slå på ”Forcerad värmestyrning via rumsgivare” nedan om rumsgivaren ska avgöra med Temperatur. Hos vissa märken (t.ex. Tado) gäller förinställningarna hela hemmet, inte rummet: välj Temperatur där.",
-            "trv_boost": "När rummet har värmebehov får radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur), så att de förblir öppna tills rummet är varmt. Annars får de börvärdet. Värmebehovet avgörs av rumsgivaren med hänsyn till hysteresen. Funktionen kräver en rumsgivare och kommandot Temperatur.",
+            "trv_boost": "När rummet har värmebehov får radiatortermostaterna värdet ”Temperatur vid uppvärmning” (som standard husets maxtemperatur), så att de förblir öppna tills rummet är varmt. Annars får de börvärdet. Värmebehovet avgörs av rumsgivaren med hänsyn till kyl- och värmetoleransen. Funktionen kräver en rumsgivare och kommandot Temperatur.",
             "use_house_source": "På: rummet värms av husets värmekälla, till exempel via radiatorer kopplade till pannan. Vid värmebehov startar rummet pannan, om du inte gör rummet sekundärt i nästa steg. Rummet värms bara medan pannan är igång. Av: rummet använder sin egen värmekälla, till exempel elelement, värmepump eller luftkonditionering, och startar inte pannan."
           }
         },
@@ -570,7 +570,7 @@
           "data_description": {
             "starts_house_source": "På (standard): rummet kan starta husets värmekälla vid värmebehov. Av: rummet är sekundärt. När temperaturen ligger under börvärdet öppnas radiatortermostater, ventiler eller reläer, men rummet får bara värme när pannan redan går för ett annat rum. Det passar till exempel en inglasad balkong, ett gästrum, en hall eller ett förråd. Vid milt väder kan pannan gå så lite att rummet ligger under börvärdet i flera timmar. Frostskyddet får fortfarande starta pannan. Rummet räknas inte in i minsta antalet rum som krävs för att starta värmekällan.",
             "circuit": "Välj rummets värmekrets bland husets kretsar. Pumpens eller zonventilens relä slås på före pannan när rummet har värmebehov och slås av efter pannan när inget rum i kretsen längre behöver värme. Lämna tomt om rummet saknar värmekrets.",
-            "top_up": "Av som standard. Med funktionen på öppnas rummets radiatortermostat eller relä när pannan redan går för andra rum och rumstemperaturen ligger under börvärdet men inom hysteresen (0,3 °C som standard). Rummet kan då nå börvärdet utan att pannan behöver starta på nytt. Rummet startar eller håller inte igång pannan och räknas inte in i kravet på antal rum. Om rummet tillhör en värmekrets måste den redan vara öppen. Funktionen används inte vid manuell ändring, öppet fönster, paus eller optimerat stopp. Sekundära rum kan på så sätt ta vara på värme när pannan går för andra rum i stället för att förbli under börvärdet till nästa start."
+            "top_up": "Av som standard. Med funktionen på öppnas rummets radiatortermostat eller relä när pannan redan går för andra rum och rumstemperaturen ligger under börvärdet men inom kyltoleransen (0,3 °C som standard). Rummet kan då nå börvärdet utan att pannan behöver starta på nytt. Rummet startar eller håller inte igång pannan och räknas inte in i kravet på antal rum. Om rummet tillhör en värmekrets måste den redan vara öppen. Funktionen används inte vid manuell ändring, öppet fönster, paus eller optimerat stopp. Sekundära rum kan på så sätt ta vara på värme när pannan går för andra rum i stället för att förbli under börvärdet till nästa start."
           }
         },
         "room_circuit": {
@@ -596,7 +596,7 @@
             "hysteresis": "Värmen startar när rummet sjunker så långt under målet: 0,5 med målet 22 startar den vid 21,5. Vid frostskyddet gäller den på båda sidor.",
             "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
             "min_off_minutes": "Minsta avstängningstid mellan två starter.",
-            "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till hysteresens övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Hysteresgränserna gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart hysteresen.",
+            "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till bandets övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Bandets gränser gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart toleranserna.",
             "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
           }
         },
@@ -753,7 +753,7 @@
           "data_description": {
             "temperature_aggregation": "Välj medelvärdet, det lägsta värdet eller medianen när det finns flera givare.",
             "calibration_entities": "Radiatortermostatens numeriska entiteter för korrigeringsvärde eller extern temperatur. Till exempel number.bedroom_trv_local_temperature_calibration för korrigeringsvärde och number.bedroom_trv_external_temperature_input för extern temperatur. Med extern temperatur måste även radiatortermostaten vara inställd på att använda den.",
-            "hysteresis": "Med en rumsgivare styr värdet frostskyddets hysteres. Under frostskyddstemperaturen får radiatortermostaterna ett högre börvärde för att öppna, tills temperaturen når frostskydd plus det här värdet. Med ”Stödvärme vid panndrift” får rummet extra värme medan pannan går för andra rum när det ligger mindre än det här värdet under sitt börvärde och ännu inte har eget värmebehov."
+            "hysteresis": "Med en rumsgivare styr värdet frostskyddets band. Under frostskyddstemperaturen får radiatortermostaterna ett högre börvärde för att öppna, tills temperaturen når frostskydd plus det här värdet. Med ”Stödvärme vid panndrift” får rummet extra värme medan pannan går för andra rum när det ligger mindre än det här värdet under sitt börvärde och ännu inte har eget värmebehov."
           }
         },
         "windows_details": {
@@ -822,7 +822,7 @@
         },
         "control_boost": {
           "title": "Forcerad värmestyrning via rumsgivare",
-          "description": "Vid värmebehov får radiatortermostaterna värdet ”Temperatur vid uppvärmning”. Annars får de börvärdet. Rumsgivaren registrerar värmebehov från börvärdet minus hysteres till börvärdet plus hysteres.",
+          "description": "Vid värmebehov får radiatortermostaterna värdet ”Temperatur vid uppvärmning”. Annars får de börvärdet. Rumsgivaren registrerar värmebehov från börvärdet minus kyltoleransen till börvärdet plus värmetoleransen.",
           "data": {
             "trv_boost_temperature": "Temperatur vid uppvärmning",
             "hysteresis": "Kyltolerans",
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Skickas till radiatortermostaterna så länge rummet har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och termostaternas maxtemperaturer. Lämna tomt för husets maxtemperatur.",
             "hysteresis": "Rummet ber om värme när dess givare mäter så långt under målet: 0,5 med målet 22 från 21,5. Vid frostskyddet gäller den på båda sidor.",
-            "inertia_control": "När rummets termiska tröghet har lärts in kan uppvärmningen stanna tidigare om restvärmen väntas räcka till hysteresens övre gräns. Den kan också starta tidigare om rummet annars skulle nå den nedre gränsen innan värmen kommer fram. Hysteresgränserna gäller fortfarande. Med funktionen av styr enbart hysteresen.",
+            "inertia_control": "När rummets termiska tröghet har lärts in kan uppvärmningen stanna tidigare om restvärmen väntas räcka till bandets övre gräns. Den kan också starta tidigare om rummet annars skulle nå den nedre gränsen innan värmen kommer fram. Bandets gränser gäller fortfarande. Med funktionen av styr enbart toleranserna.",
             "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
           }
         },
@@ -895,11 +895,11 @@
             "second_help_criterion": "Hjälp bara så länge ett villkor är uppfyllt"
           },
           "data_description": {
-            "second_command": "Temperatur: den får rummets temperatur och håller den med sin egen givare (de flesta luftkonditioneringar). Av / på: rummets temperaturgivare slår på och av den, med rummets hysteres, och påslagen får den rummets mål plus 2 °C (inom husets maximum), så att den värmer. Ett relä slås alltid på och av efter rummets temperatur.",
+            "second_command": "Temperatur: den får rummets temperatur och håller den med sin egen givare (de flesta luftkonditioneringar). Av / på: rummets temperaturgivare slår på och av den, med rummets toleranser, och påslagen får den rummets mål plus 2 °C (inom husets maximum), så att den värmer. Ett relä slås alltid på och av efter rummets temperatur.",
             "second_criterion": "Det som får andra apparaten att värma i stället för rummets egen värme. Solöverskott och Billig el använder husets givare (alternativ Energi), Milt ute och Kallt ute husets utetemperatur, Egen entitet en strömbrytare, hjälpare eller binär givare som är på. Värdet anges i nästa formulär.",
             "second_switch_minutes": "Hur länge villkoret måste vara ändrat innan rummet byter, så att ett moln inte byter fram och tillbaka. 0 = direkt.",
             "second_offset": "Så länge andra apparaten värmer i stället är dess mål så mycket högre, t.ex. gör 2 av 19 °C 21 °C, för att lagra energin som värme. Inte på Borta eller frostskydd, aldrig över maxtemperaturen. För denna apparat ersätter det husets överskottsjustering (de läggs inte ihop). 0 = samma mål.",
-            "second_help_below": "Andra apparaten startar när rummet är så långt under sitt mål och slutar nära det (rummets hysteres under målet, eller hälften av detta värde om det är mindre).",
+            "second_help_below": "Andra apparaten startar när rummet är så långt under sitt mål och slutar nära det (rummets kyltolerans under målet, eller hälften av detta värde om det är mindre).",
             "second_help_optimal_start": "Vid en optimal start hjälper andra apparaten från början, så att rummet når sin nivå tidigare.",
             "second_help_criterion": "Andra apparaten hjälper bara så länge ett villkor är uppfyllt (solöverskott, billig el...), som väljs i nästa formulär."
           }

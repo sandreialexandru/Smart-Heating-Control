@@ -51,7 +51,7 @@
           "climates": "Termostat, který ovládá kotel, např. entita Generic Thermostat (climate.climate).",
           "switches": "Pouze pokud dům vytápí přímo relé, bez termostatu.",
           "command_mode": "Pouze pro jiné termostaty než Generic Thermostat. Rozdíl je popsán v nastavení místnosti.",
-          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s hysterezí), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
+          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s tolerancí chladu a tepla), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
         }
       },
       "heating_on_off": {
@@ -70,7 +70,7 @@
           "hysteresis": "Topení se zapne, když místnost klesne o tolik pod cíl: 0,5 při cíli 22 ho zapne při 21,5. U ochrany proti mrazu platí na obou stranách.",
           "min_on_minutes": "Minimální doba, po kterou zůstane zapnuto. 0 pro topidla, kterým nevadí krátké cykly.",
           "min_off_minutes": "Minimální doba vypnutí mezi dvěma starty.",
-          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici hysterezního pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhoduje pouze hystereze.",
+          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhodují pouze tolerance.",
           "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
         }
       },
@@ -88,7 +88,7 @@
       },
       "heating_boost": {
         "title": "Topení podle čidel v místnostech",
-        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus hystereze až do cílové teploty plus hystereze, měřeno jeho čidly.",
+        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus tolerance chladu až do cílové teploty plus tolerance tepla, měřeno jeho čidly.",
         "data": {
           "temperature_sensors": "Teplotní čidla",
           "trv_boost_temperature": "Teplota při topení",
@@ -100,7 +100,7 @@
           "temperature_sensors": "Čidla v místnostech domu: o požadavku na teplo se rozhoduje podle nich, ne podle čidla termostatu nebo TRV hlavic.",
           "trv_boost_temperature": "Posílá se termostatu (nebo TRV hlavicím), dokud dům požaduje teplo; nikdy není nižší než cílová teplota a nikdy vyšší než maximální teplota domu nebo zařízení. Prázdné = maximální teplota domu.",
           "hysteresis": "Místnost žádá teplo, když její čidla měří o tolik pod cílem: 0,5 při cíli 22 od 21,5. U ochrany proti mrazu platí na obou stranách.",
-          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici hysterezního pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze.",
+          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhodují pouze tolerance.",
           "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
         }
       }
@@ -300,7 +300,7 @@
           "climates": "Termostat, který ovládá kotel, např. entita Generic Thermostat (climate.climate).",
           "switches": "Pouze pokud dům vytápí přímo relé, bez termostatu.",
           "command_mode": "Pouze pro jiné termostaty než Generic Thermostat. Rozdíl je popsán v nastavení místnosti.",
-          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s hysterezí), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
+          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s tolerancí chladu a tepla), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
         }
       },
       "heating_on_off": {
@@ -319,7 +319,7 @@
           "hysteresis": "Topení se zapne, když místnost klesne o tolik pod cíl: 0,5 při cíli 22 ho zapne při 21,5. U ochrany proti mrazu platí na obou stranách.",
           "min_on_minutes": "Minimální doba, po kterou zůstane zapnuto. 0 pro topidla, kterým nevadí krátké cykly.",
           "min_off_minutes": "Minimální doba vypnutí mezi dvěma starty.",
-          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici hysterezního pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhoduje pouze hystereze.",
+          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhodují pouze tolerance.",
           "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
         }
       },
@@ -440,7 +440,7 @@
       },
       "heating_boost": {
         "title": "Topení podle čidel v místnostech",
-        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus hystereze až do cílové teploty plus hystereze, měřeno jeho čidly.",
+        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus tolerance chladu až do cílové teploty plus tolerance tepla, měřeno jeho čidly.",
         "data": {
           "temperature_sensors": "Teplotní čidla",
           "trv_boost_temperature": "Teplota při topení",
@@ -452,7 +452,7 @@
           "temperature_sensors": "Čidla v místnostech domu: o požadavku na teplo se rozhoduje podle nich, ne podle čidla termostatu nebo TRV hlavic.",
           "trv_boost_temperature": "Posílá se termostatu (nebo TRV hlavicím), dokud dům požaduje teplo; nikdy není nižší než cílová teplota a nikdy vyšší než maximální teplota domu nebo zařízení. Prázdné = maximální teplota domu.",
           "hysteresis": "Místnost žádá teplo, když její čidla měří o tolik pod cílem: 0,5 při cíli 22 od 21,5. U ochrany proti mrazu platí na obou stranách.",
-          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici hysterezního pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze.",
+          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhodují pouze tolerance.",
           "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
         }
       },
@@ -556,7 +556,7 @@
             "climates": "Termostaty této místnosti. Více termostatů v jedné místnosti dostává stejný příkaz.",
             "switches": "Relé, která tuto místnost vytápějí. Prázdné při zapnuté volbě Topí ze zdroje tepla domu: obyčejné radiátory bez ventilů, které topí, kdykoli běží kotel; místnost spouští kotel podle svého teplotního čidla.",
             "command_mode": "Teplota: integrace posílá teplotu každé úrovně (většina TRV hlavic); hlavice v režimu auto (vlastní rozvrh) se přepne na topení. Předvolba: každá úroveň používá předvolbu termostatu s jeho teplotou. Zapnuto / vypnuto: termostat se jen zapíná a vypíná, teplotu udržuje integrace. Kdo rozhoduje, kdy se topí: u Teploty a Předvolby termostat podle vlastního čidla, u Zapnuto / vypnuto integrace podle čidla v místnosti. Aby u Teploty rozhodovalo čidlo v místnosti, zapněte níže „Topit podle čidla v místnosti“. U některých značek (např. Tado) platí předvolby pro celý dům, ne pro místnost: tam zvolte Teplota.",
-            "trv_boost": "Dokud místnost požaduje teplo, dostávají TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže zůstanou otevřené, dokud se místnost nevyhřeje; po zbytek času dostávají cílovou teplotu. Požadavek na teplo se pak určuje z čidla v místnosti, s hysterezí. Vyžaduje teplotní čidlo v místnosti. Pouze se způsobem ovládání Teplota.",
+            "trv_boost": "Dokud místnost požaduje teplo, dostávají TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže zůstanou otevřené, dokud se místnost nevyhřeje; po zbytek času dostávají cílovou teplotu. Požadavek na teplo se pak určuje z čidla v místnosti, s tolerancí chladu a tepla. Vyžaduje teplotní čidlo v místnosti. Pouze se způsobem ovládání Teplota.",
             "use_house_source": "Zapnuto: místnost bere teplo ze zdroje tepla domu (radiátory na kotli): při požadavku na teplo ho spouští (pokud z ní v dalším kroku neuděláte vedlejší místnost) a topí jen během chodu kotle. Vypnuto: místnost má vlastní zdroj tepla (elektrické topidlo, tepelné čerpadlo, klimatizace): kotel nespouští a topí, když běží její vlastní zařízení."
           }
         },
@@ -570,7 +570,7 @@
           "data_description": {
             "starts_house_source": "Zapnuto (výchozí): když tato místnost požaduje teplo, spustí zdroj tepla domu (kotel), jako každá místnost. Vypnuto: vedlejší místnost. Kotel kvůli sobě nikdy nespustí; její TRV hlavice, ventily nebo relé se i tak otevřou, když je pod cílovou teplotou, takže odebírá teplo jen tehdy, když kotel běží pro jinou místnost. Vhodné pro místnosti, které nemají být studené, ale nemusí být teplé v určitý čas: zasklené lodžie, pokoj pro hosty, chodba, komora. V mírný den může kotel běžet málo a místnost tak může zůstat hodiny pod cílem. Protimrazová ochrana kvůli bezpečnosti kotel spustí i pro ni. Nezapočítává se do Počtu místností potřebného ke spuštění zdroje tepla.",
             "circuit": "Topný okruh této místnosti (relé čerpadla nebo zónového ventilu) z okruhů domu. Relé se zapne před kotlem, když místnost požaduje teplo, a vypne po zastavení kotle, když ho žádná jeho místnost nepotřebuje. Prázdné: místnost nemá okruh.",
-            "top_up": "Vypnuto (výchozí). Zapnuto: když kotel běží pro jiné místnosti a tato je mírně pod cílem (v rámci své hystereze, ve výchozím stavu 0,3 °C, takže ještě teplo nepožaduje), otevřou se její TRV hlavice nebo relé a dotopí se na cíl. Teplo by brzy požadovala a spustila kotel znovu: takto se kotel spouští méně často. Kotel nikdy nespouští ani neudržuje v chodu, nezapočítává se do potřebného počtu místností a s okruhem topí jen tehdy, když je okruh už otevřený. Neplatí během ruční změny, při otevřeném okně, v pauze ani během optimálního vypnutí. Vedlejší místnost, která kotel nespouští, tak zachytí teplo, když kotel běží pro jiné, a nezůstane pod cílem až do dalšího startu."
+            "top_up": "Vypnuto (výchozí). Zapnuto: když kotel běží pro jiné místnosti a tato je mírně pod cílem (v rámci své tolerance chladu, ve výchozím stavu 0,3 °C, takže ještě teplo nepožaduje), otevřou se její TRV hlavice nebo relé a dotopí se na cíl. Teplo by brzy požadovala a spustila kotel znovu: takto se kotel spouští méně často. Kotel nikdy nespouští ani neudržuje v chodu, nezapočítává se do potřebného počtu místností a s okruhem topí jen tehdy, když je okruh už otevřený. Neplatí během ruční změny, při otevřeném okně, v pauze ani během optimálního vypnutí. Vedlejší místnost, která kotel nespouští, tak zachytí teplo, když kotel běží pro jiné, a nezůstane pod cílem až do dalšího startu."
           }
         },
         "room_circuit": {
@@ -596,7 +596,7 @@
             "hysteresis": "Topení se zapne, když místnost klesne o tolik pod cíl: 0,5 při cíli 22 ho zapne při 21,5. U ochrany proti mrazu platí na obou stranách.",
             "min_on_minutes": "Minimální doba, po kterou zůstane zapnuto. 0 pro topidla, kterým nevadí krátké cykly.",
             "min_off_minutes": "Minimální doba vypnutí mezi dvěma starty.",
-            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici hysterezního pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhoduje pouze hystereze.",
+            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhodují pouze tolerance.",
             "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
           }
         },
@@ -822,7 +822,7 @@
         },
         "control_boost": {
           "title": "Topení podle čidla v místnosti",
-          "description": "Dokud místnost požaduje teplo, dostávají TRV hlavice teplotu při topení, po zbytek času cílovou teplotu. Místnost požaduje teplo od cílové teploty minus hystereze až do cílové teploty plus hystereze, měřeno čidlem v místnosti.",
+          "description": "Dokud místnost požaduje teplo, dostávají TRV hlavice teplotu při topení, po zbytek času cílovou teplotu. Místnost požaduje teplo od cílové teploty minus tolerance chladu až do cílové teploty plus tolerance tepla, měřeno čidlem v místnosti.",
           "data": {
             "trv_boost_temperature": "Teplota při topení",
             "hysteresis": "Tolerance chladu",
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Posílá se TRV hlavicím, dokud místnost požaduje teplo; nikdy není nižší než cílová teplota a nikdy vyšší než maximální teplota domu nebo hlavic. Prázdné = maximální teplota domu.",
             "hysteresis": "Místnost žádá teplo, když její čidla měří o tolik pod cílem: 0,5 při cíli 22 od 21,5. U ochrany proti mrazu platí na obou stranách.",
-            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení skončí o něco dříve, když už dodané teplo samo ohřeje místnost k horní hranici hysterezního pásma, a začne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze.",
+            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení skončí o něco dříve, když už dodané teplo samo ohřeje místnost k horní hranici pásma, a začne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhodují pouze tolerance.",
             "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
           }
         },
@@ -895,11 +895,11 @@
             "second_help_criterion": "Pomáhat jen, dokud je splněna podmínka"
           },
           "data_description": {
-            "second_command": "Teplota: dostane teplotu místnosti a drží ji vlastním čidlem (většina klimatizací). Zap / vyp: teplotní čidlo místnosti ho zapíná a vypíná s hysterezí místnosti a zapnuté dostane cíl místnosti plus 2 °C (v rámci maxima domu), aby topilo. Relé se vždy spíná podle teploty místnosti.",
+            "second_command": "Teplota: dostane teplotu místnosti a drží ji vlastním čidlem (většina klimatizací). Zap / vyp: teplotní čidlo místnosti ho zapíná a vypíná s tolerancemi místnosti a zapnuté dostane cíl místnosti plus 2 °C (v rámci maxima domu), aby topilo. Relé se vždy spíná podle teploty místnosti.",
             "second_criterion": "Co způsobí, že druhé zařízení topí místo topení místnosti. Solární přebytek a Levná elektřina používají čidla domu (nastavení Energie), Mírně venku a Chladno venku venkovní teplotu domu, Vaše entita jakýkoli zapnutý vypínač, pomocníka nebo binární senzor. Hodnota se nastaví v dalším formuláři.",
             "second_switch_minutes": "Jak dlouho musí podmínka zůstat změněná, než místnost přepne, aby ji mrak nepřepínal sem a tam. 0 = hned.",
             "second_offset": "Dokud druhé zařízení topí místo topení místnosti, je jeho cíl o tolik vyšší, např. 2 udělá z 19 °C 21 °C, aby se energie uložila jako teplo. Ne v režimu Pryč ani při ochraně proti mrazu, nikdy nad maximální teplotou. Pro toto zařízení nahrazuje úpravu přebytku domu (nesčítají se). 0 = stejný cíl.",
-            "second_help_below": "Druhé zařízení se zapne, když je místnost takto daleko pod cílem, a zastaví se blízko něj (hystereze místnosti pod cílem, nebo polovina této hodnoty, je-li menší).",
+            "second_help_below": "Druhé zařízení se zapne, když je místnost takto daleko pod cílem, a zastaví se blízko něj (tolerance chladu místnosti pod cílem, nebo polovina této hodnoty, je-li menší).",
             "second_help_optimal_start": "Při optimálním startu druhé zařízení pomáhá od začátku, aby místnost dosáhla úrovně dříve.",
             "second_help_criterion": "Druhé zařízení pomáhá jen, dokud je splněna podmínka (solární přebytek, levná elektřina...), zvolená v dalším formuláři."
           }

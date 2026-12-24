@@ -51,7 +51,7 @@
           "climates": "Termostat sterujący kotłem, np. encja Generic Thermostat (climate.climate).",
           "switches": "Tylko gdy przekaźnik ogrzewa dom bezpośrednio, bez termostatu.",
           "command_mode": "Tylko dla termostatów innych niż Generic Thermostat. Różnice są opisane w ustawieniach pokoju.",
-          "trv_boost": "Gdy dom zgłasza zapotrzebowanie na ciepło (według czujników temperatury i histerezy), termostat lub głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu grzeją aż do dogrzania domu; poza tym otrzymują cel. Przydatne, gdy urządzenie mierzy w złym miejscu (termostat w korytarzu, głowica TRV przy grzejniku). Wymaga czujnika temperatury. Działa tylko ze sterowaniem Temperaturą. Nie mylić z „Uruchamiaj i zatrzymuj źródło temperaturą”: tamta opcja dotyczy termostatu, który tylko uruchamia kocioł dla pokojów z własnymi głowicami TRV (wtedy wybierz „Każdy pokój ogrzewany osobno” i wskaż ten termostat jako źródło ciepła)."
+          "trv_boost": "Gdy dom zgłasza zapotrzebowanie na ciepło (według czujników temperatury i tolerancji zimna i ciepła), termostat lub głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu grzeją aż do dogrzania domu; poza tym otrzymują cel. Przydatne, gdy urządzenie mierzy w złym miejscu (termostat w korytarzu, głowica TRV przy grzejniku). Wymaga czujnika temperatury. Działa tylko ze sterowaniem Temperaturą. Nie mylić z „Uruchamiaj i zatrzymuj źródło temperaturą”: tamta opcja dotyczy termostatu, który tylko uruchamia kocioł dla pokojów z własnymi głowicami TRV (wtedy wybierz „Każdy pokój ogrzewany osobno” i wskaż ten termostat jako źródło ciepła)."
         }
       },
       "heating_on_off": {
@@ -70,7 +70,7 @@
           "hysteresis": "Grzanie włącza się, gdy pokój spadnie o tyle poniżej celu: 0,5 przy celu 22 włącza je przy 21,5. Przy ochronie przed mrozem działa po obu stronach.",
           "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
           "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
-          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza.",
+          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy pasma, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decydują wyłącznie tolerancje.",
           "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
@@ -88,7 +88,7 @@
       },
       "heating_boost": {
         "title": "Grzanie według czujników pokojowych",
-        "description": "Gdy dom zgłasza zapotrzebowanie na ciepło, termostat (lub głowice TRV) otrzymuje temperaturę poniżej, a poza tym temperaturę docelową. Dom zgłasza zapotrzebowanie od celu minus histereza do celu plus histereza, według swoich czujników.",
+        "description": "Gdy dom zgłasza zapotrzebowanie na ciepło, termostat (lub głowice TRV) otrzymuje temperaturę poniżej, a poza tym temperaturę docelową. Dom zgłasza zapotrzebowanie od celu minus tolerancja zimna do celu plus tolerancja ciepła, według swoich czujników.",
         "data": {
           "temperature_sensors": "Czujniki temperatury",
           "trv_boost_temperature": "Temperatura podczas grzania",
@@ -100,7 +100,7 @@
           "temperature_sensors": "Czujniki w pokojach domu: zapotrzebowanie na ciepło jest wyznaczane na ich podstawie, a nie z czujnika termostatu lub głowic TRV.",
           "trv_boost_temperature": "Wysyłana do termostatu (lub głowic TRV), gdy dom zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub urządzenia. Puste = maksymalna temperatura domu.",
           "hysteresis": "Pokój prosi o ciepło, gdy jego czujniki mierzą o tyle poniżej celu: 0,5 przy celu 22 od 21,5. Przy ochronie przed mrozem działa po obu stronach.",
-          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza.",
+          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy pasma, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decydują wyłącznie tolerancje.",
           "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       }
@@ -300,7 +300,7 @@
           "climates": "Termostat sterujący kotłem, np. encja Generic Thermostat (climate.climate).",
           "switches": "Tylko gdy przekaźnik ogrzewa dom bezpośrednio, bez termostatu.",
           "command_mode": "Tylko dla termostatów innych niż Generic Thermostat. Różnice są opisane w ustawieniach pokoju.",
-          "trv_boost": "Gdy dom zgłasza zapotrzebowanie na ciepło (według czujników temperatury i histerezy), termostat lub głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu grzeją aż do dogrzania domu; poza tym otrzymują cel. Przydatne, gdy urządzenie mierzy w złym miejscu (termostat w korytarzu, głowica TRV przy grzejniku). Wymaga czujnika temperatury. Działa tylko ze sterowaniem Temperaturą. Nie mylić z „Uruchamiaj i zatrzymuj źródło temperaturą”: tamta opcja dotyczy termostatu, który tylko uruchamia kocioł dla pokojów z własnymi głowicami TRV (wtedy wybierz „Każdy pokój ogrzewany osobno” i wskaż ten termostat jako źródło ciepła)."
+          "trv_boost": "Gdy dom zgłasza zapotrzebowanie na ciepło (według czujników temperatury i tolerancji zimna i ciepła), termostat lub głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu grzeją aż do dogrzania domu; poza tym otrzymują cel. Przydatne, gdy urządzenie mierzy w złym miejscu (termostat w korytarzu, głowica TRV przy grzejniku). Wymaga czujnika temperatury. Działa tylko ze sterowaniem Temperaturą. Nie mylić z „Uruchamiaj i zatrzymuj źródło temperaturą”: tamta opcja dotyczy termostatu, który tylko uruchamia kocioł dla pokojów z własnymi głowicami TRV (wtedy wybierz „Każdy pokój ogrzewany osobno” i wskaż ten termostat jako źródło ciepła)."
         }
       },
       "heating_on_off": {
@@ -319,7 +319,7 @@
           "hysteresis": "Grzanie włącza się, gdy pokój spadnie o tyle poniżej celu: 0,5 przy celu 22 włącza je przy 21,5. Przy ochronie przed mrozem działa po obu stronach.",
           "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
           "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
-          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza.",
+          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy pasma, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decydują wyłącznie tolerancje.",
           "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
@@ -440,7 +440,7 @@
       },
       "heating_boost": {
         "title": "Grzanie według czujników pokojowych",
-        "description": "Gdy dom zgłasza zapotrzebowanie na ciepło, termostat (lub głowice TRV) otrzymuje temperaturę poniżej, a poza tym temperaturę docelową. Dom zgłasza zapotrzebowanie od celu minus histereza do celu plus histereza, według swoich czujników.",
+        "description": "Gdy dom zgłasza zapotrzebowanie na ciepło, termostat (lub głowice TRV) otrzymuje temperaturę poniżej, a poza tym temperaturę docelową. Dom zgłasza zapotrzebowanie od celu minus tolerancja zimna do celu plus tolerancja ciepła, według swoich czujników.",
         "data": {
           "temperature_sensors": "Czujniki temperatury",
           "trv_boost_temperature": "Temperatura podczas grzania",
@@ -452,7 +452,7 @@
           "temperature_sensors": "Czujniki w pokojach domu: zapotrzebowanie na ciepło jest wyznaczane na ich podstawie, a nie z czujnika termostatu lub głowic TRV.",
           "trv_boost_temperature": "Wysyłana do termostatu (lub głowic TRV), gdy dom zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub urządzenia. Puste = maksymalna temperatura domu.",
           "hysteresis": "Pokój prosi o ciepło, gdy jego czujniki mierzą o tyle poniżej celu: 0,5 przy celu 22 od 21,5. Przy ochronie przed mrozem działa po obu stronach.",
-          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza.",
+          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy pasma, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decydują wyłącznie tolerancje.",
           "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
@@ -556,7 +556,7 @@
             "climates": "Termostaty tego pokoju. Kilka termostatów w jednym pokoju otrzymuje to samo polecenie.",
             "switches": "Przekaźniki ogrzewające ten pokój. Puste przy włączonej opcji „Grzeje ze źródła ciepła domu”: zwykłe grzejniki bez zaworów grzejące zawsze podczas pracy kotła; pokój uruchamia kocioł na podstawie swojego czujnika temperatury.",
             "command_mode": "Temperatura: integracja wysyła temperaturę każdego poziomu (większość głowic TRV); głowica w trybie auto (własny harmonogram) jest przełączana na heat. Preset: każdy poziom używa presetu termostatu z jego temperaturą. Włącz / wyłącz: termostat jest tylko włączany i wyłączany, temperaturę reguluje integracja. Kto decyduje, kiedy grzać: przy Temperaturze i Presecie termostat, według własnego czujnika; przy Włącz / wyłącz integracja, według czujnika pokoju. Aby przy Temperaturze decydował czujnik pokoju, włącz poniżej „Grzanie według czujnika pokoju”. U niektórych marek (np. Tado) presety dotyczą całego domu, a nie pokoju: wybierz tam Temperatura.",
-            "trv_boost": "Gdy pokój zgłasza zapotrzebowanie na ciepło, głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu pozostają otwarte aż do nagrzania pokoju; poza tym otrzymują cel. Zapotrzebowanie na ciepło wynika wtedy z czujnika pokoju i histerezy. Wymaga czujnika temperatury w pokoju. Działa tylko ze sterowaniem Temperaturą.",
+            "trv_boost": "Gdy pokój zgłasza zapotrzebowanie na ciepło, głowice TRV otrzymują temperaturę podczas grzania (domyślnie maksymalną temperaturę domu), dzięki czemu pozostają otwarte aż do nagrzania pokoju; poza tym otrzymują cel. Zapotrzebowanie na ciepło wynika wtedy z czujnika pokoju i tolerancji zimna i ciepła. Wymaga czujnika temperatury w pokoju. Działa tylko ze sterowaniem Temperaturą.",
             "use_house_source": "Włączone: ciepło pochodzi ze źródła ciepła domu (grzejniki na kotle) — pokój uruchamia kocioł przy zapotrzebowaniu (chyba że w kolejnym kroku ustawisz go jako pokój dodatkowy) i grzeje tylko podczas pracy kotła. Wyłączone: pokój ma własne źródło ciepła (grzejnik elektryczny, pompa ciepła, klimatyzator) — nie uruchamia kotła i grzeje, gdy działa jego własne urządzenie."
           }
         },
@@ -570,7 +570,7 @@
           "data_description": {
             "starts_house_source": "Włączone (domyślnie): gdy ten pokój zgłasza zapotrzebowanie, uruchamia źródło ciepła domu (kocioł), jak każdy pokój. Wyłączone: pokój dodatkowy. Nigdy sam nie uruchamia kotła; jego głowice TRV, zawory lub przekaźniki otwierają się poniżej celu, więc pobiera ciepło tylko wtedy, gdy kocioł pracuje dla innego pokoju. Dobre dla pomieszczeń, które nie powinny być zimne, ale nie muszą być ciepłe o konkretnej godzinie: zabudowany balkon, pokój gościnny, przedpokój, schowek. W łagodny dzień kocioł może pracować rzadko, więc pokój może długo pozostać poniżej celu. Ochrona przed zamarzaniem nadal uruchamia dla niego kocioł ze względów bezpieczeństwa. Nie wlicza się do liczby pokojów potrzebnych do uruchomienia źródła ciepła.",
             "circuit": "Obieg grzewczy tego pokoju (jego przekaźnik pompy lub zaworu strefowego) spośród obiegów domu. Jego przekaźnik włącza się przed kotłem przy zapotrzebowaniu i wyłącza po zatrzymaniu kotła, gdy żaden pokój tego obiegu nie potrzebuje ciepła. Puste: pokój nie należy do żadnego obiegu.",
-            "top_up": "Wyłączone (domyślnie). Włączone: gdy kocioł pracuje dla innych pokojów, a ten pokój jest nieco poniżej celu (w granicach histerezy, domyślnie 0,3 °C, więc jeszcze nie zgłasza zapotrzebowania), jego głowice TRV lub przekaźnik otwierają się i dogrzewają go do celu. Wkrótce i tak zgłosiłby zapotrzebowanie i ponownie uruchomił kocioł — dzięki temu kocioł startuje rzadziej. Nigdy nie uruchamia kotła ani nie podtrzymuje jego pracy, nie wlicza się do wymaganej liczby pokojów, a z obiegiem grzeje tylko, gdy ten obieg jest już otwarty. Nie działa podczas ręcznej zmiany, przy otwartym oknie, w pauzie ani podczas optymalnego stopu. W pokoju dodatkowym, który nie uruchamia kotła, przechwytuje ciepło przy okazji pracy dla innych pokojów, dzięki czemu nie zostaje poniżej celu do kolejnego startu."
+            "top_up": "Wyłączone (domyślnie). Włączone: gdy kocioł pracuje dla innych pokojów, a ten pokój jest nieco poniżej celu (w granicach tolerancji zimna, domyślnie 0,3 °C, więc jeszcze nie zgłasza zapotrzebowania), jego głowice TRV lub przekaźnik otwierają się i dogrzewają go do celu. Wkrótce i tak zgłosiłby zapotrzebowanie i ponownie uruchomił kocioł — dzięki temu kocioł startuje rzadziej. Nigdy nie uruchamia kotła ani nie podtrzymuje jego pracy, nie wlicza się do wymaganej liczby pokojów, a z obiegiem grzeje tylko, gdy ten obieg jest już otwarty. Nie działa podczas ręcznej zmiany, przy otwartym oknie, w pauzie ani podczas optymalnego stopu. W pokoju dodatkowym, który nie uruchamia kotła, przechwytuje ciepło przy okazji pracy dla innych pokojów, dzięki czemu nie zostaje poniżej celu do kolejnego startu."
           }
         },
         "room_circuit": {
@@ -596,7 +596,7 @@
             "hysteresis": "Grzanie włącza się, gdy pokój spadnie o tyle poniżej celu: 0,5 przy celu 22 włącza je przy 21,5. Przy ochronie przed mrozem działa po obu stronach.",
             "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
             "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
-            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy histerezy, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo histerezy pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decyduje wyłącznie histereza.",
+            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy pasma, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decydują wyłącznie tolerancje.",
             "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
           }
         },
@@ -822,7 +822,7 @@
         },
         "control_boost": {
           "title": "Grzanie według czujnika pokoju",
-          "description": "Gdy pokój zgłasza zapotrzebowanie na ciepło, głowice TRV otrzymują temperaturę podczas grzania, a poza tym temperaturę docelową. Pokój zgłasza zapotrzebowanie od celu minus histereza do celu plus histereza, według czujnika pokoju.",
+          "description": "Gdy pokój zgłasza zapotrzebowanie na ciepło, głowice TRV otrzymują temperaturę podczas grzania, a poza tym temperaturę docelową. Pokój zgłasza zapotrzebowanie od celu minus tolerancja zimna do celu plus tolerancja ciepła, według czujnika pokoju.",
           "data": {
             "trv_boost_temperature": "Temperatura podczas grzania",
             "hysteresis": "Tolerancja zimna",
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Wysyłana do głowic TRV, gdy pokój zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub głowic TRV. Puste = maksymalna temperatura domu.",
             "hysteresis": "Pokój prosi o ciepło, gdy jego czujniki mierzą o tyle poniżej celu: 0,5 przy celu 22 od 21,5. Przy ochronie przed mrozem działa po obu stronach.",
-            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi pokój do górnej granicy histerezy, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decyduje wyłącznie histereza.",
+            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi pokój do górnej granicy pasma, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decydują wyłącznie tolerancje.",
             "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
           }
         },
@@ -895,11 +895,11 @@
             "second_help_criterion": "Pomagaj tylko, dopóki warunek jest spełniony"
           },
           "data_description": {
-            "second_command": "Temperatura: dostaje temperaturę pokoju i utrzymuje ją własnym czujnikiem (większość klimatyzatorów). Wł. / wył.: czujnik temperatury pokoju włącza je i wyłącza z histerezą pokoju, a włączone dostaje cel pokoju plus 2 °C (w granicach maksimum domu), żeby grzało. Przekaźnik jest zawsze włączany i wyłączany według temperatury pokoju.",
+            "second_command": "Temperatura: dostaje temperaturę pokoju i utrzymuje ją własnym czujnikiem (większość klimatyzatorów). Wł. / wył.: czujnik temperatury pokoju włącza je i wyłącza z tolerancjami pokoju, a włączone dostaje cel pokoju plus 2 °C (w granicach maksimum domu), żeby grzało. Przekaźnik jest zawsze włączany i wyłączany według temperatury pokoju.",
             "second_criterion": "Co sprawia, że drugie urządzenie grzeje zamiast ogrzewania pokoju. Nadwyżka PV i Tani prąd używają czujników domu (opcje Energia), Łagodnie na zewnątrz i Zimno na zewnątrz temperatury zewnętrznej domu, Twoja encja dowolnego włączonego przełącznika, pomocnika lub czujnika binarnego. Wartość ustawia się w następnym formularzu.",
             "second_switch_minutes": "Jak długo warunek musi pozostać zmieniony, zanim pokój się przełączy, żeby chmura nie przełączała go tam i z powrotem. 0 = od razu.",
             "second_offset": "Dopóki drugie urządzenie grzeje zamiast, jego cel jest o tyle wyższy, np. 2 robi z 19 °C 21 °C, aby zmagazynować energię jako ciepło. Nie w trybie Poza domem ani przy ochronie przed mrozem, nigdy powyżej temperatury maksymalnej. Dla tego urządzenia zastępuje korektę nadwyżki domu (nie sumują się). 0 = ten sam cel.",
-            "second_help_below": "Drugie urządzenie startuje, gdy pokój jest tak daleko poniżej celu, i zatrzymuje się blisko niego (histereza pokoju poniżej celu albo połowa tej wartości, jeśli jest mniejsza).",
+            "second_help_below": "Drugie urządzenie startuje, gdy pokój jest tak daleko poniżej celu, i zatrzymuje się blisko niego (tolerancja zimna pokoju poniżej celu albo połowa tej wartości, jeśli jest mniejsza).",
             "second_help_optimal_start": "Przy optymalnym starcie drugie urządzenie pomaga od początku, żeby pokój szybciej osiągnął poziom.",
             "second_help_criterion": "Drugie urządzenie pomaga tylko, dopóki warunek jest spełniony (nadwyżka PV, tani prąd...), wybrany w następnym formularzu."
           }

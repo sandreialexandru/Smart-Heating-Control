@@ -51,7 +51,7 @@
           "climates": "De thermostaat die de ketel aanstuurt, bijvoorbeeld de Generic Thermostat-entiteit (climate.climate).",
           "switches": "Alleen als een relais het huis direct verwarmt, zonder thermostaat.",
           "command_mode": "Alleen voor andere thermostaten dan Generic Thermostat. Het verschil staat bij de kamerinstellingen.",
-          "trv_boost": "Zolang het huis om warmte vraagt (volgens zijn temperatuursensoren, met de hysterese), krijgen de thermostaat of de radiatorkranen de Temperatuur tijdens verwarmen (standaard de maximumtemperatuur van het huis), zodat ze blijven verwarmen tot het huis warm is; de rest van de tijd krijgen ze de doeltemperatuur. Handig als het apparaat op de verkeerde plek meet (een thermostaat in de gang, een radiatorkraan vlak naast de radiator). Heeft een temperatuursensor nodig. Alleen met de aansturing Temperatuur. Niet hetzelfde als 'De bron starten en stoppen via de temperatuur': dat is voor een thermostaat die alleen de ketel start voor kamers met eigen radiatorkranen (kies dan 'Elke kamer verwarmt apart' en kies de thermostaat als warmtebron)."
+          "trv_boost": "Zolang het huis om warmte vraagt (volgens zijn temperatuursensoren, met de koude- en warmtetolerantie), krijgen de thermostaat of de radiatorkranen de Temperatuur tijdens verwarmen (standaard de maximumtemperatuur van het huis), zodat ze blijven verwarmen tot het huis warm is; de rest van de tijd krijgen ze de doeltemperatuur. Handig als het apparaat op de verkeerde plek meet (een thermostaat in de gang, een radiatorkraan vlak naast de radiator). Heeft een temperatuursensor nodig. Alleen met de aansturing Temperatuur. Niet hetzelfde als 'De bron starten en stoppen via de temperatuur': dat is voor een thermostaat die alleen de ketel start voor kamers met eigen radiatorkranen (kies dan 'Elke kamer verwarmt apart' en kies de thermostaat als warmtebron)."
         }
       },
       "heating_on_off": {
@@ -70,7 +70,7 @@
           "hysteresis": "De verwarming start als de kamer zo ver onder het doel zakt: 0,5 bij een doel van 22 start ze bij 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
           "min_on_minutes": "Minimale tijd aan. 0 voor kachels die geen last hebben van korte cycli.",
           "min_off_minutes": "Minimale tijd uit tussen twee starts.",
-          "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de hysterese brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen zelf blijven. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de hysterese beslist.",
+          "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de band brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen zelf blijven. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de toleranties beslissen.",
           "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
         }
       },
@@ -88,7 +88,7 @@
       },
       "heating_boost": {
         "title": "Verwarmen op de kamersensoren",
-        "description": "Zolang het huis om warmte vraagt, krijgt de thermostaat (of krijgen de radiatorkranen) de temperatuur hieronder, de rest van de tijd de doeltemperatuur. Het huis vraagt om warmte van doeltemperatuur min hysterese tot doeltemperatuur plus hysterese, gemeten door zijn sensoren.",
+        "description": "Zolang het huis om warmte vraagt, krijgt de thermostaat (of krijgen de radiatorkranen) de temperatuur hieronder, de rest van de tijd de doeltemperatuur. Het huis vraagt om warmte van doeltemperatuur min koudetolerantie tot doeltemperatuur plus warmtetolerantie, gemeten door zijn sensoren.",
         "data": {
           "temperature_sensors": "Temperatuursensoren",
           "trv_boost_temperature": "Temperatuur tijdens verwarmen",
@@ -100,7 +100,7 @@
           "temperature_sensors": "Sensoren in de kamers van het huis: daarmee wordt de warmtevraag bepaald, niet met de sensor van de thermostaat of de radiatorkranen.",
           "trv_boost_temperature": "Wordt naar de thermostaat (of de radiatorkranen) gestuurd zolang het huis om warmte vraagt, nooit onder de doeltemperatuur en nooit boven de maximumtemperatuur van het huis of van het apparaat. Leeg = de maximumtemperatuur van het huis.",
           "hysteresis": "De kamer vraagt warmte als zijn sensoren zo ver onder het doel meten: 0,5 bij een doel van 22 vanaf 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
-          "inertia_control": "Zodra het huis heeft geleerd hoe traag de verwarming reageert, eindigt de hogere temperatuur iets eerder als de al geleverde warmte het huis vanzelf naar de bovengrens van de hysterese brengt, en begint iets eerder als het huis anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de hysterese beslist.",
+          "inertia_control": "Zodra het huis heeft geleerd hoe traag de verwarming reageert, eindigt de hogere temperatuur iets eerder als de al geleverde warmte het huis vanzelf naar de bovengrens van de band brengt, en begint iets eerder als het huis anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de toleranties beslissen.",
           "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
         }
       }
@@ -300,7 +300,7 @@
           "climates": "De thermostaat die de ketel aanstuurt, bijvoorbeeld de Generic Thermostat-entiteit (climate.climate).",
           "switches": "Alleen als een relais het huis direct verwarmt, zonder thermostaat.",
           "command_mode": "Alleen voor andere thermostaten dan Generic Thermostat. Het verschil staat bij de kamerinstellingen.",
-          "trv_boost": "Zolang het huis om warmte vraagt (volgens zijn temperatuursensoren, met de hysterese), krijgen de thermostaat of de radiatorkranen de Temperatuur tijdens verwarmen (standaard de maximumtemperatuur van het huis), zodat ze blijven verwarmen tot het huis warm is; de rest van de tijd krijgen ze de doeltemperatuur. Handig als het apparaat op de verkeerde plek meet (een thermostaat in de gang, een radiatorkraan vlak naast de radiator). Heeft een temperatuursensor nodig. Alleen met de aansturing Temperatuur. Niet hetzelfde als 'De bron starten en stoppen via de temperatuur': dat is voor een thermostaat die alleen de ketel start voor kamers met eigen radiatorkranen (kies dan 'Elke kamer verwarmt apart' en kies de thermostaat als warmtebron)."
+          "trv_boost": "Zolang het huis om warmte vraagt (volgens zijn temperatuursensoren, met de koude- en warmtetolerantie), krijgen de thermostaat of de radiatorkranen de Temperatuur tijdens verwarmen (standaard de maximumtemperatuur van het huis), zodat ze blijven verwarmen tot het huis warm is; de rest van de tijd krijgen ze de doeltemperatuur. Handig als het apparaat op de verkeerde plek meet (een thermostaat in de gang, een radiatorkraan vlak naast de radiator). Heeft een temperatuursensor nodig. Alleen met de aansturing Temperatuur. Niet hetzelfde als 'De bron starten en stoppen via de temperatuur': dat is voor een thermostaat die alleen de ketel start voor kamers met eigen radiatorkranen (kies dan 'Elke kamer verwarmt apart' en kies de thermostaat als warmtebron)."
         }
       },
       "heating_on_off": {
@@ -319,7 +319,7 @@
           "hysteresis": "De verwarming start als de kamer zo ver onder het doel zakt: 0,5 bij een doel van 22 start ze bij 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
           "min_on_minutes": "Minimale tijd aan. 0 voor kachels die geen last hebben van korte cycli.",
           "min_off_minutes": "Minimale tijd uit tussen twee starts.",
-          "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de hysterese brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen zelf blijven. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de hysterese beslist.",
+          "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de band brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen zelf blijven. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de toleranties beslissen.",
           "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
         }
       },
@@ -440,7 +440,7 @@
       },
       "heating_boost": {
         "title": "Verwarmen op de kamersensoren",
-        "description": "Zolang het huis om warmte vraagt, krijgt de thermostaat (of krijgen de radiatorkranen) de temperatuur hieronder, de rest van de tijd de doeltemperatuur. Het huis vraagt om warmte van doeltemperatuur min hysterese tot doeltemperatuur plus hysterese, gemeten door zijn sensoren.",
+        "description": "Zolang het huis om warmte vraagt, krijgt de thermostaat (of krijgen de radiatorkranen) de temperatuur hieronder, de rest van de tijd de doeltemperatuur. Het huis vraagt om warmte van doeltemperatuur min koudetolerantie tot doeltemperatuur plus warmtetolerantie, gemeten door zijn sensoren.",
         "data": {
           "temperature_sensors": "Temperatuursensoren",
           "trv_boost_temperature": "Temperatuur tijdens verwarmen",
@@ -452,7 +452,7 @@
           "temperature_sensors": "Sensoren in de kamers van het huis: daarmee wordt de warmtevraag bepaald, niet met de sensor van de thermostaat of de radiatorkranen.",
           "trv_boost_temperature": "Wordt naar de thermostaat (of de radiatorkranen) gestuurd zolang het huis om warmte vraagt, nooit onder de doeltemperatuur en nooit boven de maximumtemperatuur van het huis of van het apparaat. Leeg = de maximumtemperatuur van het huis.",
           "hysteresis": "De kamer vraagt warmte als zijn sensoren zo ver onder het doel meten: 0,5 bij een doel van 22 vanaf 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
-          "inertia_control": "Zodra het huis heeft geleerd hoe traag de verwarming reageert, eindigt de hogere temperatuur iets eerder als de al geleverde warmte het huis vanzelf naar de bovengrens van de hysterese brengt, en begint iets eerder als het huis anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de hysterese beslist.",
+          "inertia_control": "Zodra het huis heeft geleerd hoe traag de verwarming reageert, eindigt de hogere temperatuur iets eerder als de al geleverde warmte het huis vanzelf naar de bovengrens van de band brengt, en begint iets eerder als het huis anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de toleranties beslissen.",
           "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
         }
       },
@@ -556,7 +556,7 @@
             "climates": "De thermostaten van deze kamer. Meerdere thermostaten in één kamer krijgen allemaal dezelfde opdracht.",
             "switches": "De relais die deze kamer verwarmen. Leeg, met Verwarmt via de warmtebron van het huis aan: gewone radiatoren zonder kranen, die verwarmen zodra de ketel draait; de ruimte start de ketel via haar temperatuursensor.",
             "command_mode": "Temperatuur: de integratie stuurt de temperatuur van elk niveau (de meeste radiatorkranen); een radiatorkraan in automatisch (eigen schema) wordt op verwarmen gezet. Preset: elk niveau gebruikt een preset van de thermostaat, met de temperatuur van de thermostaat. Aan / uit: de thermostaat wordt alleen aan- en uitgezet, de integratie bewaakt de temperatuur. Wie bepaalt wanneer er verwarmd wordt: bij Temperatuur en Preset de thermostaat, op zijn eigen sensor; bij Aan / uit de integratie, op de kamersensor. Zet hieronder 'Verwarmen op de kamersensor' aan om bij Temperatuur de kamersensor te laten bepalen. Bij sommige merken (bijv. Tado) gelden de presets voor het hele huis, niet voor de kamer: kies daar Temperatuur.",
-            "trv_boost": "Zolang de kamer om warmte vraagt, krijgen de radiatorkranen de Temperatuur tijdens verwarmen (standaard de maximumtemperatuur van het huis) en blijven ze open tot de kamer warm is; de rest van de tijd krijgen ze de doeltemperatuur. De warmtevraag komt dan van de kamersensor, met de hysterese. Heeft een temperatuursensor in de kamer nodig. Alleen met de aansturing Temperatuur.",
+            "trv_boost": "Zolang de kamer om warmte vraagt, krijgen de radiatorkranen de Temperatuur tijdens verwarmen (standaard de maximumtemperatuur van het huis) en blijven ze open tot de kamer warm is; de rest van de tijd krijgen ze de doeltemperatuur. De warmtevraag komt dan van de kamersensor, met de koude- en warmtetolerantie. Heeft een temperatuursensor in de kamer nodig. Alleen met de aansturing Temperatuur.",
             "use_house_source": "Aan: de warmte van de kamer komt van de warmtebron van het huis (radiatoren op de ketel). Hij start de ketel als hij om warmte vraagt (tenzij hij in de volgende stap een bijkamer wordt) en verwarmt alleen zolang de ketel draait. Uit: de kamer heeft zijn eigen warmte (elektrische kachel, warmtepomp, airco). Hij start de ketel niet en verwarmt zolang zijn eigen apparaat draait."
           }
         },
@@ -570,7 +570,7 @@
           "data_description": {
             "starts_house_source": "Aan (standaard): vraagt deze kamer om warmte, dan start hij de warmtebron van het huis (de ketel), zoals elke kamer. Uit: een bijkamer. Hij start de ketel nooit voor zichzelf; zijn radiatorkranen, kleppen of relais gaan wel open als hij onder zijn doeltemperatuur is, dus hij krijgt alleen warmte zolang de ketel voor een andere kamer draait. Goed voor ruimtes die niet koud mogen zijn maar niet op een vast tijdstip warm hoeven te zijn: een serre, een logeerkamer, een gang, een berging. Op een zachte dag draait de ketel misschien weinig, dus de kamer kan urenlang onder zijn doeltemperatuur blijven. De vorstbeveiliging start de ketel voor de zekerheid wel. Hij telt niet mee voor de kamers die nodig zijn om de warmtebron te starten.",
             "circuit": "Het verwarmingscircuit van deze kamer (zijn pomp- of zoneklep-relais), een van de circuits van het huis. Het relais gaat aan vóór de ketel als de kamer om warmte vraagt, en uit nadat de ketel stopt als geen kamer van het circuit het nodig heeft. Leeg: de kamer heeft geen circuit.",
-            "top_up": "Uit (standaard). Aan: zolang de ketel voor andere kamers draait en deze kamer net onder zijn doeltemperatuur zit (binnen zijn hysterese, standaard 0,3 °C, dus hij vraagt nog niet om warmte), gaan zijn radiatorkranen of relais open en verwarmt hij tot zijn doeltemperatuur. Hij zou anders binnenkort zelf vragen en de ketel opnieuw starten: zo start de ketel minder vaak. Hij start de ketel nooit en houdt hem niet aan, telt niet mee voor de nodige kamers en verwarmt met een circuit alleen zolang dat circuit al open is. Niet tijdens een handmatige wijziging, met een open raam, in pauze of tijdens de optimale stop. Voor een bijkamer, die de ketel niet start, pakt hij de warmte mee zolang de ketel voor andere kamers draait, zodat hij niet tot de volgende start onder zijn doeltemperatuur blijft."
+            "top_up": "Uit (standaard). Aan: zolang de ketel voor andere kamers draait en deze kamer net onder zijn doeltemperatuur zit (binnen zijn koudetolerantie, standaard 0,3 °C, dus hij vraagt nog niet om warmte), gaan zijn radiatorkranen of relais open en verwarmt hij tot zijn doeltemperatuur. Hij zou anders binnenkort zelf vragen en de ketel opnieuw starten: zo start de ketel minder vaak. Hij start de ketel nooit en houdt hem niet aan, telt niet mee voor de nodige kamers en verwarmt met een circuit alleen zolang dat circuit al open is. Niet tijdens een handmatige wijziging, met een open raam, in pauze of tijdens de optimale stop. Voor een bijkamer, die de ketel niet start, pakt hij de warmte mee zolang de ketel voor andere kamers draait, zodat hij niet tot de volgende start onder zijn doeltemperatuur blijft."
           }
         },
         "room_circuit": {
@@ -596,7 +596,7 @@
             "hysteresis": "De verwarming start als de kamer zo ver onder het doel zakt: 0,5 bij een doel van 22 start ze bij 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
             "min_on_minutes": "Minimale tijd aan. 0 voor kachels die geen last hebben van korte cycli.",
             "min_off_minutes": "Minimale tijd uit tussen twee starts.",
-            "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de hysterese brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen zelf blijven. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de hysterese beslist.",
+            "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de band brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen zelf blijven. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de toleranties beslissen.",
             "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
           }
         },
@@ -822,7 +822,7 @@
         },
         "control_boost": {
           "title": "Verwarmen op de kamersensor",
-          "description": "Zolang de kamer om warmte vraagt, krijgen de radiatorkranen de temperatuur tijdens verwarmen, de rest van de tijd de doeltemperatuur. De kamer vraagt om warmte van doeltemperatuur min hysterese tot doeltemperatuur plus hysterese, gemeten door de kamersensor.",
+          "description": "Zolang de kamer om warmte vraagt, krijgen de radiatorkranen de temperatuur tijdens verwarmen, de rest van de tijd de doeltemperatuur. De kamer vraagt om warmte van doeltemperatuur min koudetolerantie tot doeltemperatuur plus warmtetolerantie, gemeten door de kamersensor.",
           "data": {
             "trv_boost_temperature": "Temperatuur tijdens verwarmen",
             "hysteresis": "Koudetolerantie",
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Wordt naar de radiatorkranen gestuurd zolang de kamer om warmte vraagt, nooit onder de doeltemperatuur en nooit boven de maximumtemperatuur van het huis of van de radiatorkranen. Leeg = de maximumtemperatuur van het huis.",
             "hysteresis": "De kamer vraagt warmte als zijn sensoren zo ver onder het doel meten: 0,5 bij een doel van 22 vanaf 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
-            "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt het verwarmen iets eerder als de al geleverde warmte de kamer vanzelf naar de bovengrens van de hysterese brengt, en begint het iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de hysterese beslist.",
+            "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt het verwarmen iets eerder als de al geleverde warmte de kamer vanzelf naar de bovengrens van de band brengt, en begint het iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de toleranties beslissen.",
             "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
           }
         },
@@ -895,11 +895,11 @@
             "second_help_criterion": "Alleen helpen zolang aan een voorwaarde wordt voldaan"
           },
           "data_description": {
-            "second_command": "Temperatuur: het krijgt de temperatuur van de kamer en houdt die met zijn eigen sensor (de meeste airco's). Aan / uit: de temperatuursensor van de kamer zet het aan en uit, met de hysterese van de kamer, en aan krijgt het het doel van de kamer plus 2 °C (binnen het maximum van het huis), zodat het verwarmt. Een relais wordt altijd op de kamertemperatuur aan- en uitgezet.",
+            "second_command": "Temperatuur: het krijgt de temperatuur van de kamer en houdt die met zijn eigen sensor (de meeste airco's). Aan / uit: de temperatuursensor van de kamer zet het aan en uit, met de toleranties van de kamer, en aan krijgt het het doel van de kamer plus 2 °C (binnen het maximum van het huis), zodat het verwarmt. Een relais wordt altijd op de kamertemperatuur aan- en uitgezet.",
             "second_criterion": "Wat het tweede apparaat laat verwarmen in plaats van de eigen verwarming. Zonne-overschot en Goedkope stroom gebruiken de sensoren van het huis (opties Energie), Zacht buiten en Koud buiten de buitentemperatuur van het huis, Eigen entiteit elke schakelaar, helper of binaire sensor die aan is. De waarde wordt in het volgende formulier ingesteld.",
             "second_switch_minutes": "Hoe lang de voorwaarde veranderd moet blijven voordat de kamer omschakelt, zodat een wolk haar niet heen en weer schakelt. 0 = meteen.",
             "second_offset": "Zolang het tweede apparaat in plaats daarvan verwarmt, ligt zijn doel zoveel hoger, bv. 2 maakt van 19 °C 21 °C, om de energie als warmte op te slaan. Niet op Afwezig of vorstbeveiliging, nooit boven de maximumtemperatuur. Voor dit apparaat vervangt het de overschotaanpassing van het huis (ze worden niet opgeteld). 0 = hetzelfde doel.",
-            "second_help_below": "Het tweede apparaat start als de kamer zo ver onder haar doel is en stopt dichtbij (de hysterese van de kamer onder het doel, of de helft van deze waarde als die kleiner is).",
+            "second_help_below": "Het tweede apparaat start als de kamer zo ver onder haar doel is en stopt dichtbij (de koudetolerantie van de kamer onder het doel, of de helft van deze waarde als die kleiner is).",
             "second_help_optimal_start": "Bij een optimale start helpt het tweede apparaat vanaf het begin, zodat de kamer haar niveau eerder bereikt.",
             "second_help_criterion": "Het tweede apparaat helpt alleen zolang aan een voorwaarde wordt voldaan (zonne-overschot, goedkope stroom...), te kiezen in het volgende formulier."
           }

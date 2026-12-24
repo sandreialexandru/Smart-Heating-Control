@@ -51,7 +51,7 @@
           "climates": "Termostatul care comandă centrala, de ex. entitatea Generic Thermostat (climate.climate).",
           "switches": "Doar când un releu încălzește casa direct, fără termostat.",
           "command_mode": "Doar pentru alte termostate decât Generic Thermostat. Diferența e explicată la setările camerei.",
-          "trv_boost": "Cât casa cere căldură (după senzorii ei de temperatură, cu histerezisul), termostatul sau TRV-urile primesc Temperatura cât încălzește (implicit temperatura maximă a casei), ca să încălzească până se face cald; în rest primesc ținta. Util când dispozitivul măsoară într-un loc nepotrivit (un termostat pe hol, un TRV lângă calorifer). Are nevoie de un senzor de temperatură. Doar cu comanda Temperatură. Nu e același lucru cu „Pornește și oprește sursa prin temperatura ei”: aceea e pentru un termostat care doar pornește centrala pentru camere cu TRV-urile lor (atunci se alege „Fiecare cameră se încălzește separat” și termostatul ca sursă de căldură)."
+          "trv_boost": "Cât casa cere căldură (după senzorii ei de temperatură, cu toleranțele), termostatul sau TRV-urile primesc Temperatura cât încălzește (implicit temperatura maximă a casei), ca să încălzească până se face cald; în rest primesc ținta. Util când dispozitivul măsoară într-un loc nepotrivit (un termostat pe hol, un TRV lângă calorifer). Are nevoie de un senzor de temperatură. Doar cu comanda Temperatură. Nu e același lucru cu „Pornește și oprește sursa prin temperatura ei”: aceea e pentru un termostat care doar pornește centrala pentru camere cu TRV-urile lor (atunci se alege „Fiecare cameră se încălzește separat” și termostatul ca sursă de căldură)."
         }
       },
       "heating_on_off": {
@@ -70,7 +70,7 @@
           "hysteresis": "Încălzirea pornește când camera scade atât sub țintă: 0,5 cu ținta 22 o pornește la 21,5. La protecția la îngheț se folosește pe ambele părți.",
           "min_on_minutes": "Timp minim pornit. 0 pentru încălzitoare cărora nu le strică pornirile scurte.",
           "min_off_minutes": "Timp minim oprit între două porniri.",
-          "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a histerezisului și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Limitele histerezisului rămân valabile. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decide doar histerezisul.",
+          "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Limitele benzii rămân valabile. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decid doar toleranțele.",
           "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
         }
       },
@@ -88,7 +88,7 @@
       },
       "heating_boost": {
         "title": "Încălzire după senzorii camerelor",
-        "description": "Cât casa cere căldură, termostatul (sau TRV-urile) primesc temperatura de mai jos, în rest ținta. Casa cere căldură de la ținta minus histerezisul până la ținta plus histerezisul, măsurat de senzorii ei.",
+        "description": "Cât casa cere căldură, termostatul (sau TRV-urile) primesc temperatura de mai jos, în rest ținta. Casa cere căldură de la ținta minus toleranța la rece până la ținta plus toleranța la cald, măsurat de senzorii ei.",
         "data": {
           "temperature_sensors": "Senzori de temperatură",
           "trv_boost_temperature": "Temperatura cât încălzește",
@@ -100,7 +100,7 @@
           "temperature_sensors": "Senzorii din camerele casei: cererea de căldură se decide după ei, nu după senzorul termostatului sau al TRV-urilor.",
           "trv_boost_temperature": "Trimisă termostatului (sau TRV-urilor) cât casa cere căldură, niciodată sub țintă și niciodată peste temperatura maximă a casei sau a dispozitivului. Gol = temperatura maximă a casei.",
           "hysteresis": "Camera cere căldură când senzorii ei arată atât sub țintă: 0,5 cu ținta 22 de la 21,5. La protecția la îngheț se folosește pe ambele părți.",
-          "inertia_control": "După ce casa a învățat cât de încet reacționează încălzirea, temperatura mai mare se termină puțin mai devreme când căldura deja dată ar duce singură casa până la limita de sus a histerezisului și începe puțin mai devreme când casa ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decide doar histerezisul.",
+          "inertia_control": "După ce casa a învățat cât de încet reacționează încălzirea, temperatura mai mare se termină puțin mai devreme când căldura deja dată ar duce singură casa până la limita de sus a benzii și începe puțin mai devreme când casa ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decid doar toleranțele.",
           "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
         }
       }
@@ -300,7 +300,7 @@
           "climates": "Termostatul care comandă centrala, de ex. entitatea Generic Thermostat (climate.climate).",
           "switches": "Doar când un releu încălzește casa direct, fără termostat.",
           "command_mode": "Doar pentru alte termostate decât Generic Thermostat. Diferența e explicată la setările camerei.",
-          "trv_boost": "Cât casa cere căldură (după senzorii ei de temperatură, cu histerezisul), termostatul sau TRV-urile primesc Temperatura cât încălzește (implicit temperatura maximă a casei), ca să încălzească până se face cald; în rest primesc ținta. Util când dispozitivul măsoară într-un loc nepotrivit (un termostat pe hol, un TRV lângă calorifer). Are nevoie de un senzor de temperatură. Doar cu comanda Temperatură. Nu e același lucru cu „Pornește și oprește sursa prin temperatura ei”: aceea e pentru un termostat care doar pornește centrala pentru camere cu TRV-urile lor (atunci se alege „Fiecare cameră se încălzește separat” și termostatul ca sursă de căldură)."
+          "trv_boost": "Cât casa cere căldură (după senzorii ei de temperatură, cu toleranțele), termostatul sau TRV-urile primesc Temperatura cât încălzește (implicit temperatura maximă a casei), ca să încălzească până se face cald; în rest primesc ținta. Util când dispozitivul măsoară într-un loc nepotrivit (un termostat pe hol, un TRV lângă calorifer). Are nevoie de un senzor de temperatură. Doar cu comanda Temperatură. Nu e același lucru cu „Pornește și oprește sursa prin temperatura ei”: aceea e pentru un termostat care doar pornește centrala pentru camere cu TRV-urile lor (atunci se alege „Fiecare cameră se încălzește separat” și termostatul ca sursă de căldură)."
         }
       },
       "heating_on_off": {
@@ -319,7 +319,7 @@
           "hysteresis": "Încălzirea pornește când camera scade atât sub țintă: 0,5 cu ținta 22 o pornește la 21,5. La protecția la îngheț se folosește pe ambele părți.",
           "min_on_minutes": "Timp minim pornit. 0 pentru încălzitoare cărora nu le strică pornirile scurte.",
           "min_off_minutes": "Timp minim oprit între două porniri.",
-          "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a histerezisului și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Limitele histerezisului rămân valabile. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decide doar histerezisul.",
+          "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Limitele benzii rămân valabile. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decid doar toleranțele.",
           "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
         }
       },
@@ -440,7 +440,7 @@
       },
       "heating_boost": {
         "title": "Încălzire după senzorii camerelor",
-        "description": "Cât casa cere căldură, termostatul (sau TRV-urile) primesc temperatura de mai jos, în rest ținta. Casa cere căldură de la ținta minus histerezisul până la ținta plus histerezisul, măsurat de senzorii ei.",
+        "description": "Cât casa cere căldură, termostatul (sau TRV-urile) primesc temperatura de mai jos, în rest ținta. Casa cere căldură de la ținta minus toleranța la rece până la ținta plus toleranța la cald, măsurat de senzorii ei.",
         "data": {
           "temperature_sensors": "Senzori de temperatură",
           "trv_boost_temperature": "Temperatura cât încălzește",
@@ -452,7 +452,7 @@
           "temperature_sensors": "Senzorii din camerele casei: cererea de căldură se decide după ei, nu după senzorul termostatului sau al TRV-urilor.",
           "trv_boost_temperature": "Trimisă termostatului (sau TRV-urilor) cât casa cere căldură, niciodată sub țintă și niciodată peste temperatura maximă a casei sau a dispozitivului. Gol = temperatura maximă a casei.",
           "hysteresis": "Camera cere căldură când senzorii ei arată atât sub țintă: 0,5 cu ținta 22 de la 21,5. La protecția la îngheț se folosește pe ambele părți.",
-          "inertia_control": "După ce casa a învățat cât de încet reacționează încălzirea, temperatura mai mare se termină puțin mai devreme când căldura deja dată ar duce singură casa până la limita de sus a histerezisului și începe puțin mai devreme când casa ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decide doar histerezisul.",
+          "inertia_control": "După ce casa a învățat cât de încet reacționează încălzirea, temperatura mai mare se termină puțin mai devreme când căldura deja dată ar duce singură casa până la limita de sus a benzii și începe puțin mai devreme când casa ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decid doar toleranțele.",
           "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
         }
       },
@@ -556,7 +556,7 @@
             "climates": "Termostatele camerei. Dacă sunt mai multe în aceeași cameră, primesc toate aceeași comandă.",
             "switches": "Releele care încălzesc camera. Gol, cu Se încălzește de la sursa de căldură a casei pornit: calorifere simple, fără robinete, care încălzesc ori de câte ori merge cazanul; camera pornește cazanul după senzorul ei de temperatură.",
             "command_mode": "Temperatură: integrarea trimite temperatura fiecărui nivel (majoritatea TRV-urilor); un TRV pe auto (programul lui) e trecut pe heat. Preset: fiecare nivel folosește un preset al termostatului, cu temperatura din termostat. Pornit / oprit: termostatul doar e pornit și oprit, integrarea ține temperatura. Cine decide când se încălzește: la Temperatură și Preset, termostatul, după senzorul lui; la Pornit / oprit, integrarea, după senzorul camerei. Ca să decidă senzorul camerei la Temperatură, pornește „Încălzește după senzorul camerei” mai jos. La unele mărci (de exemplu Tado) preseturile sunt pentru toată casa, nu pentru cameră: acolo se alege Temperatură.",
-            "trv_boost": "Cât camera cere căldură, TRV-urile primesc Temperatura cât încălzește (implicit temperatura maximă a casei), ca să rămână deschise până se încălzește camera; în rest primesc ținta. Cererea de căldură vine atunci de la senzorul camerei, cu histerezisul. Are nevoie de un senzor de temperatură în cameră. Doar cu comanda Temperatură.",
+            "trv_boost": "Cât camera cere căldură, TRV-urile primesc Temperatura cât încălzește (implicit temperatura maximă a casei), ca să rămână deschise până se încălzește camera; în rest primesc ținta. Cererea de căldură vine atunci de la senzorul camerei, cu toleranțele. Are nevoie de un senzor de temperatură în cameră. Doar cu comanda Temperatură.",
             "use_house_source": "Pornit: căldura camerei vine de la sursa de căldură a casei (calorifere pe centrală): pornește centrala când cere căldură (doar dacă nu e făcută cameră secundară la pasul următor) și încălzește doar cât merge centrala. Oprit: camera are încălzirea ei (radiator electric, pompă de căldură, aer condiționat): nu pornește centrala și încălzește cât merge propriul dispozitiv."
           }
         },
@@ -570,7 +570,7 @@
           "data_description": {
             "starts_house_source": "Pornit (implicit): când camera cere căldură, pornește sursa de căldură a casei (centrala), ca orice cameră. Oprit: o cameră secundară. Nu pornește niciodată centrala pentru ea; TRV-urile, vanele sau releele ei se deschid totuși cât e sub țintă, deci primește căldură doar cât centrala merge pentru altă cameră. Potrivit pentru camere care nu trebuie să fie reci, dar nici calde la o oră anume: balcoane închise, camera de oaspeți, hol, debara. Într-o zi blândă centrala poate merge puțin, așa că acea cameră poate rămâne ore întregi sub țintă. Antiînghețul pornește totuși centrala pentru ea, din motive de siguranță. Nu se numără la Camere necesare pentru pornirea sursei.",
             "circuit": "Circuitul de încălzire al acestei camere (releul pompei sau al ventilului de zonă), dintre cele ale casei. Releul lui pornește înaintea centralei când camera cere căldură și se oprește după ce centrala se oprește, când nicio cameră a lui nu mai are nevoie. Gol: camera nu are circuit.",
-            "top_up": "Oprit (implicit). Pornit: cât centrala merge pentru alte camere și camera e puțin sub țintă (în histerezisul ei, implicit 0,3 °C, deci încă nu cere căldură), TRV-urile sau releul ei se deschid și se încălzește până la țintă. Ar cere curând și ar porni din nou centrala: așa centrala pornește mai rar. Nu pornește niciodată centrala și nici nu o ține pornită, nu se numără la Camere necesare și, cu un circuit, se încălzește doar cât acel circuit e deja deschis. Nu în timpul unei modificări manuale, cu fereastra deschisă, în pauză sau la oprirea optimă. La o cameră secundară, care nu pornește centrala, prinde căldura cât centrala merge pentru alte camere, ca să nu rămână sub țintă până la următoarea pornire."
+            "top_up": "Oprit (implicit). Pornit: cât centrala merge pentru alte camere și camera e puțin sub țintă (în toleranța ei la rece, implicit 0,3 °C, deci încă nu cere căldură), TRV-urile sau releul ei se deschid și se încălzește până la țintă. Ar cere curând și ar porni din nou centrala: așa centrala pornește mai rar. Nu pornește niciodată centrala și nici nu o ține pornită, nu se numără la Camere necesare și, cu un circuit, se încălzește doar cât acel circuit e deja deschis. Nu în timpul unei modificări manuale, cu fereastra deschisă, în pauză sau la oprirea optimă. La o cameră secundară, care nu pornește centrala, prinde căldura cât centrala merge pentru alte camere, ca să nu rămână sub țintă până la următoarea pornire."
           }
         },
         "room_circuit": {
@@ -596,7 +596,7 @@
             "hysteresis": "Încălzirea pornește când camera scade atât sub țintă: 0,5 cu ținta 22 o pornește la 21,5. La protecția la îngheț se folosește pe ambele părți.",
             "min_on_minutes": "Timp minim pornit. 0 pentru încălzitoare cărora nu le strică pornirile scurte.",
             "min_off_minutes": "Timp minim oprit între două porniri.",
-            "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a histerezisului și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Limitele histerezisului rămân valabile. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decide doar histerezisul.",
+            "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Limitele benzii rămân valabile. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decid doar toleranțele.",
             "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
           }
         },
@@ -822,7 +822,7 @@
         },
         "control_boost": {
           "title": "Încălzire după senzorul camerei",
-          "description": "Cât camera cere căldură, TRV-urile primesc temperatura cât încălzește, în rest ținta. Camera cere căldură de la ținta minus histerezisul până la ținta plus histerezisul, măsurat de senzorul camerei.",
+          "description": "Cât camera cere căldură, TRV-urile primesc temperatura cât încălzește, în rest ținta. Camera cere căldură de la ținta minus toleranța la rece până la ținta plus toleranța la cald, măsurat de senzorul camerei.",
           "data": {
             "trv_boost_temperature": "Temperatura cât încălzește",
             "hysteresis": "Toleranța la rece",
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Trimisă TRV-urilor cât camera cere căldură, niciodată sub țintă și niciodată peste temperatura maximă a casei sau a TRV-urilor. Gol = temperatura maximă a casei.",
             "hysteresis": "Camera cere căldură când senzorii ei arată atât sub țintă: 0,5 cu ținta 22 de la 21,5. La protecția la îngheț se folosește pe ambele părți.",
-            "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se termină puțin mai devreme când căldura deja dată ar duce singură camera până la limita de sus a histerezisului și începe puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decide doar histerezisul.",
+            "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se termină puțin mai devreme când căldura deja dată ar duce singură camera până la limita de sus a benzii și începe puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decid doar toleranțele.",
             "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
           }
         },
@@ -895,11 +895,11 @@
             "second_help_criterion": "Ajută doar cât timp o condiție e îndeplinită"
           },
           "data_description": {
-            "second_command": "Temperatură: primește temperatura camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). Pornit / oprit: senzorul de temperatură al camerei îl pornește și îl oprește, cu histerezisul camerei, iar cât e pornit primește ținta camerei plus 2 °C (în limita maximului casei), ca să încălzească. Un releu e mereu pornit și oprit după temperatura camerei.",
+            "second_command": "Temperatură: primește temperatura camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). Pornit / oprit: senzorul de temperatură al camerei îl pornește și îl oprește, cu toleranțele camerei, iar cât e pornit primește ținta camerei plus 2 °C (în limita maximului casei), ca să încălzească. Un releu e mereu pornit și oprit după temperatura camerei.",
             "second_criterion": "Ce face ca al doilea aparat să încălzească în locul încălzirii camerei. Surplus solar și Curent ieftin folosesc senzorii casei (opțiunile Energie), Blând afară și Frig afară temperatura de afară a casei, Entitatea ta orice comutator, helper sau senzor binar pornit. Valoarea se alege în formularul următor.",
             "second_switch_minutes": "Cât timp trebuie să rămână schimbată condiția până comută camera, ca un nor să nu o comute încoace și încolo. 0 = imediat.",
             "second_offset": "Cât al doilea aparat încălzește în loc, ținta lui e mai mare cu atât, de ex. 2 face din 19 °C 21 °C, ca energia să fie stocată sub formă de căldură. Nu pe Away și nici la protecția la îngheț, niciodată peste temperatura maximă. Pentru acest aparat înlocuiește reglajul de surplus al casei (nu se adună). 0 = aceeași țintă.",
-            "second_help_below": "Al doilea aparat pornește când camera e atât de departe sub țintă și se oprește aproape de ea (histerezisul camerei sub țintă, sau jumătate din această valoare când e mai mică).",
+            "second_help_below": "Al doilea aparat pornește când camera e atât de departe sub țintă și se oprește aproape de ea (toleranța la rece a camerei sub țintă, sau jumătate din această valoare când e mai mică).",
             "second_help_optimal_start": "La o pornire optimă al doilea aparat ajută de la început, ca să ajungă camera mai repede la nivel.",
             "second_help_criterion": "Al doilea aparat ajută doar cât timp o condiție e îndeplinită (surplus solar, curent ieftin...), aleasă în formularul următor."
           }

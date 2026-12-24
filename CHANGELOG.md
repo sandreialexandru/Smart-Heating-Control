@@ -47,6 +47,8 @@ GitHub releases.
   to its people, mode, heat source and scenarios, with a line for the outdoor temperature and
   the heating time. *More* shows the rest and stays open once opened. The grouping
   is in the title of the list of rooms.
+- 📐 **More room in the panel**: on a phone a gap between the house and the list
+  of rooms, and a little more between the rooms.
 - 🎨 **Softer optimal start / stop bands** on the schedule bars and the today bar:
   the stripes fade out towards both ends, and the colour meets the levels on
   both sides without a step.

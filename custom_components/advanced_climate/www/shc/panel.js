@@ -56,6 +56,10 @@ const PANEL_STYLE = `
   .pside .block.room.folded.chosen:hover { background: color-mix(in srgb, var(--ac-accent) 24%, transparent); }
   :host([narrow]) .pbody { padding: 8px; gap: 8px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "house" "side" "main"; }
   :host([narrow]) .pside { position: static; max-height: none; overflow: visible; }
+  /* Some room between the house and the list of rooms on a phone, and between the rooms (their relief needs it). */
+  :host([narrow]) .pbody { gap: 12px; }
+  :host([narrow]) .phouse { margin-bottom: 0; }
+  .pside .block.room.folded + .block.room.folded { margin-top: 6px; }
   /* !important: a card element may set its own display. */
   .pbody > [hidden], :host([narrow][room]) .phouse, :host([narrow][room]) .pside { display: none !important; }
   :host([narrow]:not([room])) .pmain { display: none !important; }

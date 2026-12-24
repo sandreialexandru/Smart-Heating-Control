@@ -386,11 +386,14 @@ vremea).
 nivelurile, pornirea și oprirea optimă, prezența, *Folosită de*, vacanța,
 Plecat, schimbările manuale. Stă oprit, iar încălzirea camerei decide, cu:
 
-- o fereastră deschisă, pauza, modul *Oprit*, *Vară*, în afara sezonului de
+- o fereastră deschisă, modul *Oprit*, *Vară*, în afara sezonului de
   încălzire, cald afară (pragul de afară);
 - protecția la îngheț: minimul e ținut de încălzirea camerei;
 - o schimbare manuală făcută pe dispozitivele camerei (un TRV rotit de mână):
   e ținută ca orice schimbare manuală, implicit 2 ore, pe încălzirea camerei.
+
+În pauză nu i se trimite nimic: rămâne cum era, deci dacă încălzea, încălzește
+în continuare. După pauză SHC decide din nou.
 
 O temperatură pusă de mână pe al doilea aparat cât încălzește în loc devine
 schimbarea manuală a camerei, ținută pe al doilea aparat. O temperatură pusă

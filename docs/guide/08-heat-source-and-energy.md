@@ -379,11 +379,14 @@ Instead, the second device gets the target the room would have: the schedule,
 the levels, optimal start and stop, presence, *Used by*, vacation, Away, the
 manual changes. It stays off, and the room's own heating decides, with:
 
-- a window open, the pause, the mode *Off*, *Summer*, outside the heating
-  season, warm outside (the outdoor cutoff);
+- a window open, the mode *Off*, *Summer*, outside the heating season, warm
+  outside (the outdoor cutoff);
 - frost protection: the minimum is kept by the room's own heating;
 - a manual change made on the room's own devices (a TRV turned by hand): it is
   kept as any manual change, 2 hours by default, on the room's own heating.
+
+In a pause nothing is sent to it: it stays as it was, so if it was heating, it
+keeps heating. After the pause SHC decides again.
 
 A temperature set by hand on the second device while it heats instead becomes
 the manual change of the room, kept on the second device. A temperature set from

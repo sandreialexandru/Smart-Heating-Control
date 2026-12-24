@@ -1356,7 +1356,7 @@
         "guests": "Invités",
         "vacation": "Vacances",
         "reevaluate": "Réévaluer",
-        "automatic": "Automatique (effacer les modifications manuelles)"
+        "automatic": "Effacer les modifications"
       }
     },
     "occupancy_mode": {

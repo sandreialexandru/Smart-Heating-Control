@@ -1356,7 +1356,7 @@
         "guests": "Gasten",
         "vacation": "Vakantie",
         "reevaluate": "Opnieuw beoordelen",
-        "automatic": "Automatisch (handmatige wijzigingen wissen)"
+        "automatic": "Wijzigingen wissen"
       }
     },
     "occupancy_mode": {

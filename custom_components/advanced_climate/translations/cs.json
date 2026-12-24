@@ -1356,7 +1356,7 @@
         "guests": "Hosté",
         "vacation": "Dovolená",
         "reevaluate": "Přehodnotit",
-        "automatic": "Automaticky (zrušit ruční změny)"
+        "automatic": "Zrušit změny"
       }
     },
     "occupancy_mode": {

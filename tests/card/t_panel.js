@@ -766,6 +766,39 @@ test("rooms grouped by floor or by circuit, in the list, the schedule and the de
   await p.evaluate(() => { localStorage.removeItem("shc-panel-group"); localStorage.removeItem("shc-panel-tab"); });
 });
 
+test("phone: room between the house and the list, between the rooms, more above each floor; an open room right under the top", async (p) => {
+  const rooms = [
+    { id: "r1", name: "Bedroom", area: "bed", devices: [["climate.bed", "thermostat"]] },
+    { id: "r2", name: "Kid", area: "kid", devices: [["climate.kid", "thermostat"]] },
+    { id: "r3", name: "Living", area: "living", devices: [["climate.living", "thermostat"]] },
+  ];
+  const areas = { bed: { area_id: "bed", floor_id: "up" }, kid: { area_id: "kid", floor_id: "up" }, living: { area_id: "living", floor_id: "ground" } };
+  const floors = { up: { floor_id: "up", name: "First floor", level: 1 }, ground: { floor_id: "ground", name: "Ground floor", level: 0 } };
+  await p.evaluate(() => { localStorage.setItem("shc-panel-group", "floor"); localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
+  await openPanel(p, { rooms, areas, floors }, { narrow: true });
+  const gaps = await inPanel(p, (sr) => {
+    const box = (e) => e.getBoundingClientRect();
+    const house = box(sr.querySelector(".phouse")), side = box(sr.querySelector(".pside"));
+    const items = [...sr.querySelectorAll(".pside > .block.room.folded, .pside > .hname")];
+    const between = [];
+    for (let i = 1; i < items.length; i++) {
+      const kind = items[i].classList.contains("hname") ? "name" : items[i - 1].classList.contains("hname") ? "under" : "rooms";
+      between.push([kind, Math.round(box(items[i]).top - box(items[i - 1]).bottom)]);
+    }
+    return { house: Math.round(side.top - house.bottom), between };
+  });
+  eq(gaps.house, 12, "between the house and the list");
+  const of = (k) => gaps.between.filter((g) => g[0] === k).map((g) => g[1]);
+  ok(of("rooms").length > 0 && of("rooms").every((v) => v === 18), "between two rooms: " + JSON.stringify(of("rooms")));
+  ok(of("name").length > 0 && of("name").every((v) => v === 28), "above the next floor: " + JSON.stringify(of("name")));
+  ok(of("name")[0] > of("rooms")[0], "the floors stand apart more than the rooms");
+  // An open room: no empty rows of the hidden house and list above it.
+  await clickIn(p, '.pside [data-key="room-r1"]'); await p.waitForTimeout(150);
+  const top = await inPanel(p, (sr) => Math.round(sr.querySelector(".pmain").getBoundingClientRect().top - sr.querySelector(".pbody").getBoundingClientRect().top));
+  eq(top, 8, "the open room right under the top (the page margin only)");
+  await p.evaluate(() => { localStorage.removeItem("shc-panel-group"); localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
+}, { viewport: { width: 390, height: 844 }, touch: true });
+
 test("humidity of every room: those at risk of mold first; a tap opens the Details", async (p) => {
   const rooms = [
     { id: "r1", name: "Bedroom", humidity: 48, wall: 62 },

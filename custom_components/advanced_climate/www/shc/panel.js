@@ -60,6 +60,10 @@ const PANEL_STYLE = `
   :host([narrow]) .pbody { gap: 12px; }
   :host([narrow]) .phouse { margin-bottom: 0; }
   .pside .block.room.folded + .block.room.folded { margin-top: 6px; }
+  /* More above the name of the next floor, circuit or house, so the groups stand apart. */
+  .pside .block.room.folded + .hname { margin-top: 16px; }
+  /* An open room on a phone: the hidden house and list leave no rows (nor their gaps) above it. */
+  :host([narrow][room][tab="rooms"]) .pbody { grid-template-areas: "main"; }
   /* !important: a card element may set its own display. */
   .pbody > [hidden], :host([narrow][room]) .phouse, :host([narrow][room]) .pside { display: none !important; }
   :host([narrow]:not([room])) .pmain { display: none !important; }

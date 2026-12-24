@@ -1356,7 +1356,7 @@
         "guests": "Gästläge",
         "vacation": "Semester",
         "reevaluate": "Omvärdera",
-        "automatic": "Automatisk (återställ manuella ändringar)"
+        "automatic": "Rensa ändringar"
       }
     },
     "occupancy_mode": {

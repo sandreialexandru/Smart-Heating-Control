@@ -1356,7 +1356,7 @@
         "guests": "Vendégek",
         "vacation": "Szabadság",
         "reevaluate": "Újraértékelés",
-        "automatic": "Automatikus (kézi módosítások törlése)"
+        "automatic": "Módosítások törlése"
       }
     },
     "occupancy_mode": {

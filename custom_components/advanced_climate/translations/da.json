@@ -1356,7 +1356,7 @@
         "guests": "Gæster",
         "vacation": "Ferie",
         "reevaluate": "Genberegn",
-        "automatic": "Automatisk (ryd manuelle ændringer)"
+        "automatic": "Ryd ændringer"
       }
     },
     "occupancy_mode": {

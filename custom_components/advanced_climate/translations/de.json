@@ -1356,7 +1356,7 @@
         "guests": "Gäste",
         "vacation": "Urlaub",
         "reevaluate": "Neu bewerten",
-        "automatic": "Automatisch (manuelle Änderungen löschen)"
+        "automatic": "Änderungen löschen"
       }
     },
     "occupancy_mode": {

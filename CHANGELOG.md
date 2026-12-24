@@ -42,13 +42,16 @@ GitHub releases.
 - 🔘 **Two sizes of buttons**: in a room *For a while* and *Schedule* (and *Automatic*
   while there is a manual change) are big, the others smaller under them. In the
   house *Reevaluate* is smaller too, and *Automatic*, which clears the manual changes
-  of all the rooms, is now called *Clear changes*.
+  of all the rooms, is now called *Clear changes*. The house options (*Buttons
+  shown*) use the same name.
 - 📱 **The rooms on the first screen of a phone**: in the panel the house is folded
   to its people, mode, heat source and scenarios, with a line for the outdoor temperature and
   the heating time. *More* shows the rest and stays open once opened. The grouping
   is in the title of the list of rooms.
 - 📐 **More room in the panel**: on a phone a gap between the house and the list
-  of rooms, and a little more between the rooms.
+  of rooms, a little more between the rooms, and more above the name of each
+  floor or circuit, so the groups stand apart. An open room on a phone starts
+  right under the top bar.
 - 🎨 **Softer optimal start / stop bands** on the schedule bars and the today bar:
   the stripes fade out towards both ends, and the colour meets the levels on
   both sides without a step.

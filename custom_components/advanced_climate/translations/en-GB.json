@@ -1356,7 +1356,7 @@
         "guests": "Guests",
         "vacation": "Holiday",
         "reevaluate": "Reevaluate",
-        "automatic": "Automatic (clear manual changes)"
+        "automatic": "Clear changes"
       }
     },
     "occupancy_mode": {

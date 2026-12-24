@@ -351,7 +351,7 @@
         "guests": "Гости",
         "vacation": "Отпуск",
         "reevaluate": "Пересчитать",
-        "automatic": "Авто (сбросить ручные изменения)"
+        "automatic": "Сбросить изменения"
       }
     },
     "occupancy_mode": {

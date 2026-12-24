@@ -339,6 +339,15 @@ camera, iar al doilea aparat ajută când camera e mult sub țintă.
 încălzesc oricând merge centrala, deci nu se pot retrage. Acolo al doilea aparat
 poate doar ajuta.
 
+Al doilea aparat e socotit un aparat care își face singur căldura (un aer
+condiționat, un calorifer electric). **Un TRV pe centrală pus ca al doilea aparat
+nu pornește centrala și nu deschide un circuit**: primește apă caldă doar cât
+merge centrala pentru încălzirea camerei sau pentru alte camere și cât circuitul
+lui e deschis. Folosit ca ajutor, centrala merge atunci deja pentru încălzirea
+camerei; circuitul lui trebuie să fie deschis (fără releu de circuit sau deschis
+pentru alte camere). Folosit în loc, camera nu cere nimic centralei, deci
+caloriferul rămâne rece dacă nu cer căldură alte camere.
+
 ### Formularele
 
 **Al doilea aparat: cum e folosit** arată doar ce se aplică:

@@ -335,6 +335,15 @@ second device helps when the room is far below the target.
 whenever the boiler runs, so they cannot step back. There the second device can
 only help.
 
+A second device is taken as a device that makes its own heat (an air
+conditioner, an electric radiator). **A TRV on the boiler set as the second
+device does not start the boiler and does not open a circuit**: it gets hot
+water only while the boiler runs for the room's own heating or for other rooms,
+and while its circuit is open. Used as a help, the boiler already runs then for
+the room's own heating; its circuit has to be open (no circuit relay, or opened
+for other rooms). Used instead, the room asks the boiler for nothing, so the
+radiator stays cold unless other rooms ask for heat.
+
 ### The forms
 
 **Second device: how it is used** shows only what applies:

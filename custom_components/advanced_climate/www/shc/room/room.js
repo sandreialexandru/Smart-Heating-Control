@@ -250,31 +250,27 @@ export const RoomMixin = (Base) =>
                 .replace("{time}", this._fmtTime(a.next_change))
             )}">${this._icon("skip-next-outline")}<span>${esc(this._t("advance"))}</span></button>`
           : "";
-      const buttons =
-        back +
-        next +
-        defs
-          .map(
-            ([k, label, icon]) => `<button class="sbtn ${open(k) ? "on" : ""}" data-action="fold" data-key="${esc(k)}"
-            aria-expanded="${open(k)}">${this._icon(icon)}<span>${esc(this._t(label))}</span></button>`
-          )
-          .join("") +
-        (lock
-          ? `<button class="sbtn lock ${locked ? "on" : ""}" data-action="toggle" data-entity="${esc(e.child_lock)}" role="switch"
+      const fold = ([k, label, icon]) => `<button class="sbtn ${open(k) ? "on" : ""}" data-action="fold" data-key="${esc(k)}"
+            aria-expanded="${open(k)}">${this._icon(icon)}<span>${esc(this._t(label))}</span></button>`;
+      const lockBtn = lock
+        ? `<button class="sbtn lock ${locked ? "on" : ""}" data-action="toggle" data-entity="${esc(e.child_lock)}" role="switch"
             aria-checked="${locked}" title="${esc(this._t("child_lock"))}">${this._icon(
               locked ? "lock-outline" : "lock-open-variant-outline"
             )}<span>${esc(this._t("lock_short"))}</span></button>`
-          : "");
-      const count = defs.length + (lock ? 1 : 0) + (a.override ? 1 : 0) + (next ? 1 : 0);
+        : "";
+      // What is used most, big: back to automatic, For a while and Schedule; the others smaller, under them.
+      const isMain = ([k]) => k === `quick-${id}` || k === `sched-${id}`;
+      const main = [back, ...defs.filter(isMain).map(fold)].filter(Boolean);
+      const minor = [next, ...defs.filter((d) => !isMain(d)).map(fold), lockBtn].filter(Boolean);
       // The chart is not drawn here: it opens in a window (``_chartPopup``).
       const bodies = defs
         .filter(([k]) => open(k) && !k.startsWith("chart-"))
         .map(([, , , html]) => html())
         .join("");
-      // Up to 3 per row, 4 when 3 would leave one button alone on the last row
-      // (7: 4 + 3), and 4 as two rows of 2.
-      const cols = count <= 3 ? count : count === 4 ? 2 : count % 3 === 1 ? 4 : 3;
-      return { buttons: `<div class="sbtns c${cols}" style="--cols:${cols}">${buttons}</div>`, bodies };
+      const buttons =
+        (main.length ? `<div class="sbtns c${main.length}" style="--cols:${main.length}">${main.join("")}</div>` : "") +
+        (minor.length ? `<div class="minor">${minor.join("")}</div>` : "");
+      return { buttons, bodies };
     }
 
     /**

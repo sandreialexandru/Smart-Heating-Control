@@ -114,7 +114,7 @@ export const GaugeMixin = (Base) =>
         : `<span class="gsub ${e && e.target_temperature ? "link" : ""}" ${
             e && e.target_temperature ? this._more(e.target_temperature) : ""
           }>${esc(this._t("target_tag"))} ${this._temp(tgt)}</span>`;
-      return `<span class="gauge ${link ? "link" : ""} ${blocked ? "blocked" : ""}${nudged !== null ? " nudging" : ""}" style="width:${size}px;height:${size}px;--gs:${size}px" ${link}
+      return `<span class="gauge ${link ? "link" : ""} ${blocked ? "blocked" : ""}${hot ? " heats" : ""}${nudged !== null ? " nudging" : ""}" style="width:${size}px;height:${size}px;--gs:${size}px" ${link}
           ${link ? "" : 'role="img"'} aria-label="${esc(label)}" data-g="${esc(`${a.room_id}-${size}`)}" data-len="${len.toFixed(
             1
           )}" data-deg="${(135 + 270 * f).toFixed(2)}" data-cur="${cur ?? ""}">

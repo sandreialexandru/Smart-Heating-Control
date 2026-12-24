@@ -807,7 +807,7 @@ export const ChartMixin = (Base) =>
       if (rgb && rgb.length === 3) {
         const light = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 140;
         this._scheme = light ? "light" : "dark";
-        this.style.colorScheme = this._scheme;
+        this._setScheme(this._scheme);
       }
     }
 

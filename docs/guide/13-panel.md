@@ -41,7 +41,7 @@ On a wide screen:
 - **The house is a bar**: its name, presence and people, then the outdoor
   temperature, the heating season, the heat demand and the heating time (a tap
   changes its period). Under them the mode, the heat source, the scenarios and
-  the buttons Pause, Guests, Vacation, Reevaluate and Automatic.
+  the buttons Pause, Guests, Vacation, Reevaluate and Clear changes.
 - **The chosen room** has its arc, its reason, what comes next and its buttons
   on the left and its chart, wider, on the right, open from the start (when
   the panel is not wide enough for both, the chart goes under the room). Under them: the
@@ -50,8 +50,12 @@ On a wide screen:
   marked, set by a tap there); the sections opened by the buttons (schedule,
   levels, details) come after them.
 
-On a phone the house and the room are as in the card; the chart opens in its
-window.
+On a phone the room is as in the card and the chart opens in its window. The
+house is folded, so that the rooms start on the first screen: its name, presence,
+people, mode, heat source and scenarios stay, and a line says the outdoor
+temperature, the heating time and a vacation that is set. **More** shows the rest
+(the values and the buttons) and **Less** folds it back; the browser keeps the
+choice. The grouping of the rooms is in the title of their list.
 
 ### Groups of rooms
 

@@ -82,11 +82,11 @@ collapsed: true
   și cele două surse cu numele lor, cu sursa în uz deasupra și, cât Automat
   așteaptă, când se schimbă (vezi
   [capitolul 8](08-sursa-si-energie.ro.md#sursă-secundară)).
-- Butoanele, 3 + 2: **Pauză** și **Oaspeți** (pornit / oprit), **Vacanță**
-  (deschide datele vacanței), apoi **Reevaluează** și **Automat** (anulează
+- Butoanele: **Pauză** și **Oaspeți** (pornit / oprit), **Vacanță**
+  (deschide datele vacanței), apoi, mai mici, **Reevaluează** și **Anulează modificările** (anulează
   toate modificările manuale; nu se poate reveni, așa că prima atingere cere
-  *Confirmi?* câteva secunde, iar a doua anulează); iconița e lângă nume, deasupra lui pe un card
-  îngust. Un buton rămâne colorat cât modul lui e pornit.
+  *Confirmi?* câteva secunde, iar a doua anulează); iconița e lângă nume, iar la cele mari, pe un card
+  îngust, deasupra lui. Un buton rămâne colorat cât modul lui e pornit.
 - **Cald afară**, cât încălzirea e oprită pentru că e cald, cu motivul (media
   măsurată sau prognoza) sau când prognoza lasă încălzirea să pornească
   ([capitolul 6](06-vreme.ro.md)). Nu apare unde nu are efect: modul Oprit sau
@@ -188,7 +188,7 @@ Urmează **alertele** camerei și ale casei, într-o listă cu numărul lor: fie
 cu un titlu (de exemplu *Senzor tăcut*), textul în limba cardului și, când e
 despre o entitate, o săgeată; o atingere deschide entitatea.
 
-Mai jos, butoanele (câte trei pe rând; unul e colorat doar cât e deschisă
+Mai jos, butoanele (*Temporar* și *Program* mari, celelalte mai mici sub ele; unul e colorat doar cât e deschisă
 secțiunea lui, cu culoarea de accent a temei, ca orice buton ales) deschid secțiunile **Temporar** (*Setează temporar*),
 **Program**, **Grafic**, **Niveluri** (*Temperaturile nivelurilor*) și
 **Detalii**, fiecare separat (pot fi deschise mai multe deodată);

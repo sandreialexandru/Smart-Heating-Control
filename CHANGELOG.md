@@ -35,6 +35,18 @@ GitHub releases.
 
 ### Improved
 
+- ✨ **A finer look**: the blocks and the buttons of the card and the panel have a
+  soft relief, the arc of a room glows while it heats, and the sizes of the texts
+  and the corners are more even. The heating time lines up with the other values
+  of the house, and long names of the modes are cut less on a phone.
+- 🔘 **Two sizes of buttons**: in a room *For a while* and *Schedule* (and *Automatic*
+  while there is a manual change) are big, the others smaller under them. In the
+  house *Reevaluate* is smaller too, and *Automatic*, which clears the manual changes
+  of all the rooms, is now called *Clear changes*.
+- 📱 **The rooms on the first screen of a phone**: in the panel the house is folded
+  to its people, mode, heat source and scenarios, with a line for the outdoor temperature and
+  the heating time. *More* shows the rest and stays open once opened. The grouping
+  is in the title of the list of rooms.
 - 🎨 **Softer optimal start / stop bands** on the schedule bars and the today bar:
   the stripes fade out towards both ends, and the colour meets the levels on
   both sides without a step.

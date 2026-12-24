@@ -37,7 +37,7 @@ export const HouseMixin = (Base) =>
       const pause = this._state(e.pause);
 
       const display = this._display(house);
-      const { avatars, overlap, who } = display.people ? this._people(house) : {};
+      const { avatars, overlap, who: names, list } = display.people ? this._people(house) : {};
 
       const modeOptions = this._modeOptions(house, mode);
       const modeCount = modeOptions.length;
@@ -83,46 +83,80 @@ export const HouseMixin = (Base) =>
           )}"><span class="chev open"></span></button>`
         : "";
 
-      const actions = this._houseActions(house);
-      // On 6 columns: 5 buttons as 3 + 2, 4 as 2 + 2, else one row.
-      const spans = { 1: [6], 2: [3, 3], 3: [2, 2, 2], 4: [3, 3, 3, 3], 5: [2, 2, 2, 3, 3] }[actions.length] || actions.map(() => 2);
+      const { main: actions, minor } = this._houseActions(house);
+      // On 6 columns, one row (up to three buttons).
+      const spans = { 1: [6], 2: [3, 3] }[actions.length] || actions.map(() => 2);
       const actionsHtml = actions.map((html, i) => html.replace("<button ", `<button style="--span:${spans[i]}" `)).join("");
       const vacPanel = this._vacPanelHtml(house);
 
+      const who = avatars
+        ? `<div class="who"><div class="avatars ${overlap}">${avatars}</div>${
+            names ? `<span class="whotext muted">${esc(names)}</span>` : ""
+          }</div>`
+        : "";
+      const stats = display.values
+        ? `<div class="stats ${runtime ? "" : "three"}">
+            ${stat("weather-partly-cloudy", this._outdoorLabel(outdoor), this._temp(outdoor?.state), "", e.outdoor_average)}
+            ${stat("calendar-range", this._t("season"), onOff(season), "", e.heating_season)}
+            ${this._demandStat(demand, e.heat_demand, onOff)}
+            ${runtime ? this._runtimeStat(e.heating_runtime) : ""}
+          </div>`
+        : "";
+      const buttons = `${actionsHtml ? `<div class="hactions">${actionsHtml}</div>` : ""}${
+        minor.length ? `<div class="minor">${minor.join("")}</div>` : ""
+      }`;
+      // The panel on a phone: the people small in the title, and the values and the buttons
+      // behind More, so the rooms start on the first screen (kept open once opened).
+      const folds = !!this._narrow && !!(who || stats || buttons);
+      const closed = folds && !this._houseMore && !this._open[`vac-${house.id}`];
+      const more = folds ? this._houseMoreHtml(house, closed) : "";
+
       return `
-        <section class="block house">
+        <section class="block house ${folds ? "folds" : ""}">
           <div class="house-head">
             <div class="htitle-row">
               ${foldBack}${titleHtml}
               ${presencePill(true)}
               ${presence?.attributes?.arriving ? `<span class="pill arriving">${this._icon("arrow-right")}${esc(this._t("arriving"))}</span>` : ""}
               ${demand?.state === "on" ? this._flame(this._houseHeating(house), e.heat_demand) : ""}
+              ${closed && avatars ? `<div class="avatars sm ${overlap}" title="${esc(names)}">${list(true, 4)}</div>` : ""}
             </div>
             <div class="segmented ${modeCount > 4 ? "many" : ""}" style="--n:${modeCount}" role="group" aria-label="${esc(this._t("mode"))}">${modes}</div>
             ${scenarios}
             ${source ? this._sourceHtml(source, e.heat_source) : ""}
           </div>
           ${
-            avatars
-              ? `<div class="who"><div class="avatars ${overlap}">${avatars}</div>${
-                  who ? `<span class="whotext muted">${esc(who)}</span>` : ""
-                }</div>`
-              : ""
-          }
-          ${
-            display.values
-              ? `<div class="stats ${runtime ? "" : "three"}">
-            ${stat("weather-partly-cloudy", this._outdoorLabel(outdoor), this._temp(outdoor?.state), "", e.outdoor_average)}
-            ${stat("calendar-range", this._t("season"), onOff(season), "", e.heating_season)}
-            ${this._demandStat(demand, e.heat_demand, onOff)}
-            ${runtime ? this._runtimeStat(e.heating_runtime) : ""}
-          </div>`
-              : ""
-          }
+            closed
+              ? `${this._cutoffHtml(outdoor, cutoff, e.outdoor_cutoff, mode, season, pause)}<div class="hrest" hidden>${who}${stats}${buttons}</div>`
+              : `${who}
+          ${stats}
           ${this._cutoffHtml(outdoor, cutoff, e.outdoor_cutoff, mode, season, pause)}
-          ${actionsHtml ? `<div class="hactions">${actionsHtml}</div>` : ""}
+          ${buttons}`
+          }
           ${vacPanel}
+          ${more}
         </section>`;
+    }
+
+    /**
+     * The line that opens the rest of the house (its people, values and buttons) and folds it
+     * back. Closed it says the outdoor temperature, the heating time and a vacation that is set.
+     */
+    _houseMoreHtml(house, closed) {
+      const e = house.entities;
+      const parts = [];
+      if (closed && this._display(house).values) {
+        const outdoor = num(this._state(e.outdoor_average)?.state);
+        if (outdoor !== null) parts.push(this._t("house_outside").replace("{temp}", this._temp(outdoor)));
+        const heated = this._state(e.heating_runtime) ? this._runtimeText(e.heating_runtime) : "–";
+        if (heated !== "–") {
+          parts.push(this._t("house_heated").replace("{d}", heated).replace("{period}", this._t(`period_${this._period()}`)));
+        }
+      }
+      const vacation = closed && this._vacationSet(house) ? `<span class="hvac">${this._icon("airplane")}${esc(this._vacationText(house))}</span>` : "";
+      return `<button class="hmore" data-action="house-more" aria-expanded="${!closed}"><span class="hsum">${vacation}${
+        parts.length ? `<span>${esc(parts.join(" · "))}</span>` : ""
+      }</span><span class="hword">${esc(this._t(closed ? "house_more" : "house_less"))}</span><span class="chev ${closed ? "" : "up"}"></span></button>`;
     }
 
     /**
@@ -179,7 +213,7 @@ export const HouseMixin = (Base) =>
         : "";
     }
 
-    /** The buttons of the house: Pause, Guests, Vacation (opens its panel), Reevaluate, Automatic. */
+    /** The buttons of the house: Pause, Guests, Vacation (opens its panel); smaller, Reevaluate and Clear changes. */
     _houseActions(house) {
       const e = house.entities;
       const guest = this._state(e.guest_mode);
@@ -196,7 +230,7 @@ export const HouseMixin = (Base) =>
       // A button unticked in the options of the house is not shown, unless it is on.
       const { buttons } = this._display(house);
       const shown = (key, on = false) => !buttons || buttons.includes(key) || on;
-      return [
+      const main = [
         pause && shown("pause", pause.state === "on")
           ? abtn("pause", this._t("pause"), `data-action="toggle" data-entity="${esc(e.pause)}" role="switch" aria-checked="${pause.state === "on"}"`, pause.state === "on" ? "warn on act act-pause" : "warn")
           : "",
@@ -206,6 +240,8 @@ export const HouseMixin = (Base) =>
         shown("vacation", vacationSet || !!this._open[vacKey])
           ? abtn("airplane", this._t("vacation"), fold(vacKey), `blue ${vacationSet ? "on act act-vacation" : ""} ${this._open[vacKey] ? "open" : ""}`)
           : "",
+      ];
+      const minor = [
         e.reevaluate && shown("reevaluate") ? abtn("refresh", this._t("reevaluate"), `data-action="press" data-entity="${esc(e.reevaluate)}"`) : "",
         e.clear_overrides && shown("automatic")
           ? this._confirmPress === e.clear_overrides
@@ -216,15 +252,25 @@ export const HouseMixin = (Base) =>
                 "warn on",
                 `${this._t("clear_all")}: ${this._t("reset_confirm")}`
               )
-            : abtn("restore", this._t("auto_short"), `data-action="confirm-press" data-entity="${esc(e.clear_overrides)}"`, "", this._t("clear_all"))
+            : abtn("restore", this._t("clear_short"), `data-action="confirm-press" data-entity="${esc(e.clear_overrides)}"`, "", this._t("clear_all"))
           : "",
-      ].filter(Boolean);
+      ];
+      return { main: main.filter(Boolean), minor: minor.filter(Boolean) };
     }
 
     /** True while a vacation is set (a start or an end). */
     _vacationSet(house) {
       const isDate = (s) => s && !Number.isNaN(Date.parse(s.state));
       return isDate(this._state(house.entities.vacation_start)) || isDate(this._state(house.entities.vacation_end));
+    }
+
+    /** From when to when the vacation that is set lasts. */
+    _vacationText(house) {
+      const at = (id) => {
+        const s = this._state(id);
+        return s && !Number.isNaN(Date.parse(s.state)) ? this._fmtTime(s.state) : null;
+      };
+      return `${at(house.entities.vacation_start) ?? this._t("now_tag")} – ${at(house.entities.vacation_end) ?? "…"}`;
     }
 
     /** The vacation panel of the house, while it is open. */
@@ -234,13 +280,8 @@ export const HouseMixin = (Base) =>
       if (!this._open[vacKey]) return "";
       const vStart = this._state(e.vacation_start);
       const vEnd = this._state(e.vacation_end);
-      const isDate = (s) => s && !Number.isNaN(Date.parse(s.state));
-      const vacationSet = isDate(vStart) || isDate(vEnd);
-      const vacationSummary = vacationSet
-        ? `${isDate(vStart) ? esc(this._fmtTime(vStart.state)) : this._t("now_tag")} – ${
-            isDate(vEnd) ? esc(this._fmtTime(vEnd.state)) : "…"
-          }`
-        : this._t("vacation_none");
+      const vacationSet = this._vacationSet(house);
+      const vacationSummary = esc(vacationSet ? this._vacationText(house) : this._t("vacation_none"));
       return `<div class="panel blue">
             <div class="panel-head"><b>${esc(this._t("vacation"))}</b><span class="muted">${vacationSummary}</span></div>
             <div class="dates">

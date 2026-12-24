@@ -909,7 +909,7 @@ test("wide: the house in a bar (its values and buttons with their names); a phon
     stats: [...sr.querySelectorAll(".pbar .pb-stat .k")].map((k) => k.innerText.trim()),
   }));
   eq(wide.bar, true, "a bar");
-  eq(wide.buttons, ["Pause", "Guests", "Vacation", "Reevaluate", "Automatic"], "the buttons with their names");
+  eq(wide.buttons, ["Pause", "Guests", "Vacation", "Reevaluate", "Clear changes"], "the buttons with their names");
   eq(wide.stats, ["Outdoor average", "Heating season", "Heat demand", "Heating time · today"], "the values with their names");
   await openPanel(p, { rooms: ROOMS }, { narrow: true });
   eq(await inPanel(p, (sr) => [!!sr.querySelector(".phouse .pbar"), !!sr.querySelector(".phouse .hactions")]), [false, true], "the phone: as the card");

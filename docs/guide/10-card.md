@@ -81,10 +81,10 @@ collapsed: true
   criterion) and the two sources by their names, with the one in use above
   them and, while Automatic waits, when it will change (see
   [chapter 8](08-heat-source-and-energy.md#secondary-heat-source)).
-- The buttons, 3 + 2: **Pause** and **Guests** (on / off), **Vacation** (opens
-  the vacation dates), then **Reevaluate** and **Automatic** (clears all manual
+- The buttons: **Pause** and **Guests** (on / off), **Vacation** (opens
+  the vacation dates), then, smaller, **Reevaluate** and **Clear changes** (clears all manual
   changes; it cannot be undone, so the first tap asks *Confirm?* for a few
-  seconds and the second one clears); the icon is next to the name, above it on a narrow card. A button
+  seconds and the second one clears); the icon is next to the name, above it for the big ones on a narrow card. A button
   stays coloured while its mode is on.
 - **Warm outside**, while the heating is off because it is warm, with the reason
   (measured average or forecast) or when the forecast lets the heating run (see
@@ -189,7 +189,7 @@ The **alerts** of the room and of the house follow, in a list with their
 number: each with a title (e.g. *Sensor silent*), the text in the language of
 the card and, when it is about an entity, an arrow; a tap opens that entity.
 
-Below, buttons (three per row; one is coloured only while its section is open,
+Below, buttons (*For a while* and *Schedule* big, the others smaller under them; one is coloured only while its section is open,
 with the accent colour of the theme, as every chosen button)
 open the sections **For a while** (*Set for a while*),
 **Schedule**, **Chart**, **Levels** (*Level temperatures*) and **Details**, each on its own (several can be open at once); an

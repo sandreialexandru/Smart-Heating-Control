@@ -43,7 +43,7 @@ Pe un ecran lat:
 - **Casa este o bară**: numele, prezența și persoanele, apoi temperatura de
   afară, sezonul de încălzire, cererea de căldură și timpul de încălzire (o
   atingere îi schimbă perioada). Dedesubt: modul, sursa de căldură,
-  scenariile și butoanele Pauză, Oaspeți, Vacanță, Reevaluează și Automat.
+  scenariile și butoanele Pauză, Oaspeți, Vacanță, Reevaluează și Anulează modificările.
 - **Camera aleasă** are în stânga arcul, motivul, ce urmează și butoanele, iar
   în dreapta graficul, mai lat, deschis de la început (când panoul nu este destul de
   lat pentru amândouă, graficul trece sub cameră). Dedesubt: bara programului
@@ -51,8 +51,12 @@ Pe un ecran lat:
   nivel deschide *Setează temporar* cu el marcat, pus printr-o apăsare acolo);
   secțiunile deschise de butoane (program, niveluri, detalii) vin după ele.
 
-Pe telefon casa și camera sunt ca în card; graficul se deschide în fereastra
-lui.
+Pe telefon camera este ca în card, iar graficul se deschide în fereastra lui.
+Casa este strânsă, ca lista camerelor să înceapă din primul ecran: rămân numele,
+prezența, persoanele, modul, sursa de căldură și scenariile, iar un rând spune
+temperatura de afară, timpul de încălzire și vacanța setată. **Mai mult** arată
+restul (valorile și butoanele), iar **Mai puțin** o strânge la loc; alegerea se
+păstrează în browser. Gruparea camerelor este în titlul listei.
 
 ### Grupuri de camere
 

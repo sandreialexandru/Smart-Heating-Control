@@ -1,10 +1,10 @@
 # Termostate alese ca circuite de încălzire
 
-> **Stare (25.12.2026):** mai târziu. Nu se implementează deocamdată. Recomandarea de a aștepta și condițiile de reluare (secțiunea 7) sunt propuneri rezultate din analiză, nu decizii separate ale lui Andrei.
+> **Stare (25.12.2026):** mai târziu. Nu o implementez deocamdată; condițiile în care o reiau sunt la secțiunea 7.
 
 - Cererea: GitHub D#124 (jarvisquis, 25.12.2026)
 - Cod verificat: `dev` la `05d1368` (2.7.4rc6). Rândurile citate sunt de la acest commit; numele funcțiilor sunt reperul dacă se mută.
-- Analiză din citirea codului; nu s-a scris și nu s-a probat nimic.
+- Analiza e făcută din citirea codului; nu am scris și nu am probat nimic.
 
 ## 1. Cererea
 
@@ -46,11 +46,9 @@ Nu știm încă cine pornește centrala la el: fiecare termostat sau altceva.
 
 ## 4. Riscuri și protecții
 
-Planul protecțiilor e al lui Andrei. Punctele 1 și 6 sunt corectate după verificarea codului.
-
 **1. Camera rămâne rece, fiindcă SHC crede circuitul închis**
-- Plan: „deschis” nu cere potrivire exactă (24,5 °C în loc de 25 °C e tot deschis), iar o comandă neacceptată dă o alertă pe card.
-- Corectură: sursa casei **nu** face asta azi. `_source_is_on` (819) cere cel mult 0,05 sub ținta de pornire, deci 24,5 în loc de 25 înseamnă oprit. Sursa are alertă doar când e indisponibilă, nu și când refuză comanda. Amândouă sunt de scris.
+- „Deschis” nu trebuie să ceară potrivire exactă (24,5 °C în loc de 25 °C e tot deschis), iar o comandă neacceptată trebuie să dea o alertă pe card.
+- Sursa casei **nu** face asta azi. `_source_is_on` (819) cere cel mult 0,05 sub ținta de pornire, deci 24,5 în loc de 25 înseamnă oprit. Sursa are alertă doar când e indisponibilă, nu și când refuză comanda. Amândouă sunt de scris.
 - Nu ajunge nici că temperatura a fost trimisă: un termostat rămas la 7 °C ar părea deschis, iar centrala ar porni cu circuitul închis. „Deschis” înseamnă că e pe încălzire **și** ținta afișată chiar a urcat.
 - După o repornire a Home Assistant, SHC nu mai știe ce a trimis, deci judecă după ținta afișată.
 
@@ -69,7 +67,7 @@ Planul protecțiilor e al lui Andrei. Punctele 1 și 6 sunt corectate după veri
 
 **6. Centrala pornește prea des**
 - Timpii minimi de pornire și oprire există doar la *Heat source*.
-- Corectură: dacă termostatul pornește singur centrala, punerea ei și la *Heat source* **nu ajută**. SHC deschide întâi circuitul, chiar și cât sursa își așteaptă timpul minim, iar termostatul pornește centrala imediat.
+- Dacă termostatul pornește singur centrala, punerea ei și la *Heat source* **nu ajută**. SHC deschide întâi circuitul, chiar și cât sursa își așteaptă timpul minim, iar termostatul pornește centrala imediat.
 - *Heat source* ajută doar când termostatul comandă numai pompa sau vana. Așa trebuie scris în ghid.
 
 **7. Termostat pus de mână pe răcire**
@@ -77,9 +75,9 @@ Planul protecțiilor e al lui Andrei. Punctele 1 și 6 sunt corectate după veri
 
 ## 5. De hotărât dacă se reia
 
-1. **Cât trebuie să urce ținta ca „deschis”?** Recomandare: deschis dacă ținta afișată e mai aproape de temperatura de pornire decât de cea de oprire. Acoperă rotunjirile și nu adaugă o marjă nouă.
-2. **Ținta schimbată de mână pe termostatul de circuit?** Recomandare: SHC o pune la loc, ca la sursa casei.
-3. **Un termostat al cărui interval e temperatura apei (30-80 °C)?** Recomandare: comandat prin mod, *heat* și *off*, cu o alertă, ca la sursă.
+1. **Cât trebuie să urce ținta ca „deschis”?** Înclin spre: deschis dacă ținta afișată e mai aproape de temperatura de pornire decât de cea de oprire. Acoperă rotunjirile și nu adaugă o marjă nouă.
+2. **Ținta schimbată de mână pe termostatul de circuit?** Înclin spre: SHC o pune la loc, ca la sursa casei.
+3. **Un termostat al cărui interval e temperatura apei (30-80 °C)?** Înclin spre: comandat prin mod, *heat* și *off*, cu o alertă, ca la sursă.
 
 ## 6. Teste minime
 
@@ -100,14 +98,14 @@ Planul protecțiilor e al lui Andrei. Punctele 1 și 6 sunt corectate după veri
 - E o singură cerere, iar la jarvisquis merge cu comutatoarele virtuale.
 - Atinge pornirea centralei: o greșeală înseamnă case reci, iarna.
 - E logică nouă (starea „deschis”, alerta, reîncercările, repornirea), nu doar un tip în plus la un câmp.
-- Andrei nu o poate testa acasă.
+- Nu o pot testa acasă.
 
-**De ce nu e respinsă:** e mai generală decât TRV-ul pe centrală ca al doilea aparat. Casele cu câte un termostat pe etaj și TRV-uri în camere pot avea nevoie de ea. Câte sunt printre utilizatori nu se știe.
+**De ce nu o resping:** e mai generală decât TRV-ul pe centrală ca al doilea aparat. Casele cu câte un termostat pe etaj și TRV-uri în camere pot avea nevoie de ea. Câte sunt printre utilizatori nu se știe.
 
-**Condiții de reluare (propuse)**
+**O reiau dacă**
 - o mai cere cineva cu termostat pe fiecare circuit, sau
 - la jarvisquis apar probleme pe care comutatoarele virtuale nu le pot rezolva.
 
-Atunci: pe o ramură alpha, testată de cine o cere, fără să aștepte 2.7.4 stabil (Andrei, 25.12.2026). Întâi trebuie aflat cine pornește centrala, fiindcă de asta depinde riscul 6.
+Atunci: pe o ramură alpha, testată de cine o cere, fără să aștepte 2.7.4 stabil. Întâi trebuie aflat cine pornește centrala, fiindcă de asta depinde riscul 6.
 
 Legătura cu [al doilea aparat pe sursa casei](al-doilea-aparat-pe-sursa-casei.md): sunt independente. Dacă s-ar face amândouă, circuitele cu termostat ar apărea și în lista „De unde vine căldura”.

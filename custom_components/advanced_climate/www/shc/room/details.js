@@ -249,10 +249,11 @@ export const DetailsMixin = (Base) =>
       const on = [start];
       const off = [start];
       const reached = [];
-      let [tOn, qOn, tOff, qOff] = [start, 0, start, 1];
+      let [tOn, qOn, wOn] = [start, 0, model.wall];
+      let [tOff, qOff, wOff] = [start, 1, model.wall];
       for (let minute = 1; minute <= 360 && reached.length < 3; minute++) {
-        [tOn, qOn] = modelMinute(model, tOn, qOn, 1, out);
-        [tOff, qOff] = modelMinute(model, tOff, qOff, 0, out);
+        [tOn, qOn, wOn] = modelMinute(model, tOn, qOn, 1, out, 0, wOn);
+        [tOff, qOff, wOff] = modelMinute(model, tOff, qOff, 0, out, 0, wOff);
         on.push(tOn);
         off.push(tOff);
         while (reached.length < 3 && tOn >= start + (reached.length + 1) * degree) reached.push(minute);

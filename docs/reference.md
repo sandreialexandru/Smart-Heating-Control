@@ -239,6 +239,14 @@ without heating:
   (0 – 720 minutes the same both ways, and eight that warm up faster than they
   cool down, such as 15 / 45 minutes) and the one that predicts the room best
   is used. When the heat fades slower, `inertia_fade_minutes` shows that delay.
+- **Walls** (`g` and `wall` in the attribute `model`): a heavy room first warms up
+  fast, then its walls take the heat. They are followed as a second, slow temperature
+  and used only in rooms where they are clearly seen and the prediction is better with
+  them (after the update, once they learned for a week).
+- **Thermostats and TRVs that regulate by themselves** report heating also while
+  almost closed: only their heating on the way to the target is learned from (not
+  within 0.1 °C of it, nor after it got there until the room is 1 °C below or the
+  target rises). A room that learned before keeps its model until the new one is ready.
 - Every **30 minutes** of measurements is one equation; heating, curve, loss
   and sun gain are its **least squares** fit. Older stretches count less (half after 7 days),
   so the model follows a room that changes; a stretch far from what the model

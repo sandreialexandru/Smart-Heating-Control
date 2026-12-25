@@ -53,8 +53,9 @@ export const thinPoints = (points, xOf) => {
  * One minute of a learned room model (°C, as in learning.py): the temperature and q
  * after it, with the heating on (u = 1) or off (u = 0), at ``out`` outdoors (null:
  * unknown) and the sun signal ``sun``. q rises with ``tau`` and fades with ``tauOff``.
+ * ``wall``: the temperature of the walls (null: none), the third value returned.
  */
-export const modelMinute = (m, temp, q, u, out, sun = 0) => {
+export const modelMinute = (m, temp, q, u, out, sun = 0, wall = null) => {
   let qMean = u;
   let qEnd = u;
   const delay = u < q ? m.tauOff : m.tau;
@@ -65,7 +66,10 @@ export const modelMinute = (m, temp, q, u, out, sun = 0) => {
   }
   const heating = m.constant || out === null ? m.h : Math.max(0, m.h - m.c * out);
   const loss = m.constant ? m.k : out === null ? 0 : m.k * (temp - out);
-  return [temp + (heating * qMean - loss + m.s * sun) / 60, qEnd];
+  const walls = wall === null || !m.g ? 0 : m.g * (temp - wall);
+  const next = temp + (heating * qMean - loss + m.s * sun - walls) / 60;
+  const wallEnd = wall === null ? null : next + (wall - next) * Math.exp(-1 / m.tauWall);
+  return [next, qEnd, wallEnd];
 };
 
 /** The model of a room as modelMinute takes it, from the ``model`` attribute (null: none). */
@@ -80,6 +84,10 @@ export const roomModel = (m) => {
     tau,
     // The inertia while the heat fades (the same as tau before it was learned apart).
     tauOff: num(m.tau_off) ?? tau,
+    // The walls: how much heat they take, their delay and their temperature now.
+    g: num(m.g) ?? 0,
+    tauWall: num(m.tau_wall) || 720,
+    wall: num(m.g) ? num(m.wall) : null,
     constant: !!m.constant_loss,
     mean: num(m.outdoor_mean),
   };
@@ -458,15 +466,16 @@ export const ChartDataMixin = (Base) =>
         if (!next) return t - ta <= 15 * 60000 ? va : 0;
         return va + ((next[1] - va) * (t - ta)) / (next[0] - ta);
       };
-      // One minute of the room: [temperature, q] after it, with input u (0 or 1).
-      const step = (temp, q, u, t) => modelMinute(model, temp, q, u, constant ? null : outdoorAt(t), sunGain ? sunAt(t - 30000) : 0);
+      // One minute of the room: [temperature, q, walls] after it, with input u (0 or 1).
+      const step = (temp, q, wall, u, t) =>
+        modelMinute(model, temp, q, u, constant ? null : outdoorAt(t), sunGain ? sunAt(t - 30000) : 0, wall);
       // As the integration: the highest temperature ahead without heating, or the
       // lowest one with heating (at most 24 hours, twice the longest inertia,
       // until the room turned by 0.05 °C).
-      const extreme = (temp, q, heating, t) => {
+      const extreme = (temp, q, wall, heating, t) => {
         let best = temp;
         for (let j = 1; j <= 1440; j++) {
-          [temp, q] = step(temp, q, heating ? 1 : 0, t + j * 60000);
+          [temp, q, wall] = step(temp, q, wall, heating ? 1 : 0, t + j * 60000);
           if (heating ? temp < best : temp > best) best = temp;
           if (heating ? temp > best + 0.05 : temp < best - 0.05) break;
         }
@@ -474,6 +483,7 @@ export const ChartDataMixin = (Base) =>
       };
       let temp = toC(current);
       let q = Math.min(1, Math.max(0, num(m.q) ?? 0));
+      let wall = model.wall;
       let on = !!a.heating;
       const pts = [[now, current]];
       // The periods the simulation heats: [start, end].
@@ -489,13 +499,13 @@ export const ChartDataMixin = (Base) =>
         else if (!band) on = temp < target;
         else if (temp <= target - band[0]) on = true;
         else if (temp >= target + band[1]) on = false;
-        else if (byInertia && on) on = extreme(temp, q, false, t) < target + band[1];
-        else if (byInertia) on = extreme(temp, q, true, t) <= target - band[0];
+        else if (byInertia && on) on = extreme(temp, q, wall, false, t) < target + band[1];
+        else if (byInertia) on = extreme(temp, q, wall, true, t) <= target - band[0];
         // A device that regulates by itself: its short simulated pulses are one period.
         const gap = band ? 60000 : 30 * 60000;
         if (on && (!heat.length || heat.at(-1)[1] < t - gap)) heat.push([t - 60000, t]);
         else if (on) heat.at(-1)[1] = t;
-        [temp, q] = step(temp, q, on ? 1 : 0, t);
+        [temp, q, wall] = step(temp, q, wall, on ? 1 : 0, t);
         if (i % 5 === 0 || i === minutes) pts.push([t, +fromC(temp).toFixed(2)]);
       }
       return { pts, heat };

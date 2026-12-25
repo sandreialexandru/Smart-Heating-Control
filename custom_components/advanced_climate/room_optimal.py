@@ -141,6 +141,7 @@ class RoomOptimal:
             outdoor,
             self.learner.q,
             self.house.sun_ahead(dt_util.utcnow()),
+            self.learner.wall,
         )
 
     def optimal_estimate(
@@ -188,7 +189,9 @@ class RoomOptimal:
                 return self._minutes_to_heat(next_temp, outdoor, sun)
             if floor is None:
                 return None
-            return model.minutes_to_fall(self.current_temp, floor, outdoor, q, sun)
+            return model.minutes_to_fall(
+                self.current_temp, floor, outdoor, q, sun, self.learner.wall
+            )
 
         def outdoor_for(length: float) -> tuple[float | None, str]:
             begins[0] = max(now, change - timedelta(minutes=length))
@@ -288,12 +291,14 @@ class RoomOptimal:
                 return None, True
             return None, heating and temp < level + band[1]
 
-        def period(minute: float, temp: float, q: float) -> tuple[float, float | None, str]:
+        def period(
+            minute: float, temp: float, q: float, wall: float | None = None
+        ) -> tuple[float, float | None, str]:
             """As ``optimal_estimate`` will find it at that minute."""
             sun = house.sun_ahead(now + timedelta(minutes=minute))
 
             def minutes_for(out: float | None) -> float | None:
-                found = model.minutes_to_heat(temp, target, out, q, sun)
+                found = model.minutes_to_heat(temp, target, out, q, sun, wall)
                 return float(MAX_MINUTES) if found is None else found
 
             return optimal_period(
@@ -311,9 +316,10 @@ class RoomOptimal:
             limit,
             hold,
             outdoor,
-            lambda minute, temp, q: period(minute, temp, q)[0],
+            lambda *state: period(*state)[0],
             house.sun_ahead(now),
             self.heating,
+            self.learner.wall,
         )
         minutes = 0.0 if begins is None else remaining - begins
         out, source = (
@@ -340,7 +346,13 @@ class RoomOptimal:
         if not model.learned:
             return None
         value = model.simulate(
-            self.current_temp, outdoor, self.learner.q, False, minutes, self.house.sun_ahead(now)
+            self.current_temp,
+            outdoor,
+            self.learner.q,
+            False,
+            minutes,
+            self.house.sun_ahead(now),
+            self.learner.wall,
         )
         return {"at": state.next_change.isoformat(), "temperature": value}
 
@@ -366,7 +378,7 @@ class RoomOptimal:
         if self.current_temp is None:
             return float(MAX_MINUTES)
         minutes = self.learner.model.minutes_to_heat(
-            self.current_temp, target, outdoor, self.learner.q, sun
+            self.current_temp, target, outdoor, self.learner.q, sun, self.learner.wall
         )
         return float(MAX_MINUTES) if minutes is None else minutes
 
@@ -391,5 +403,6 @@ class RoomOptimal:
             outdoor,
             self.learner.q,
             self.house.sun_ahead(dt_util.utcnow()),
+            self.learner.wall,
         )
         return None if minutes is None else max(1, round(minutes))

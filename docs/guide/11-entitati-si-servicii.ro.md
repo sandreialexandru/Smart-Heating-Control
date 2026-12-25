@@ -35,7 +35,7 @@ Numele entităților sunt date ca în interfața în română. ID-urile încep c
 | *Temperatură țintă* (senzor) | Ținta, în unitatea casei. |
 | *Temperatura camerei* (senzor) | Temperatura camerei folosită de integrare. |
 | *Următoarea schimbare* (senzor) | Următoarea schimbare din program; atribute: nivelul următor, profilul. |
-| *Viteză de încălzire* (senzor) | Minute pe grad cu încălzirea pornită, la temperatura camerei și cea de afară de acum; atribute: încălzirea învățată (`heating_per_hour`), curba de temperatură (`weather_curve`), câștigul solar învățat (`sun_gain`), pierderea de căldură (`loss_per_hour`), inerția (`inertia_minutes`), căldura care ajunge acum în cameră, minutele pe grad la −10 / 0 / 10 / 20 °C, progresul învățării (`hours_heating`, `hours_idle`, `hours_needed`) ([capitolul 7](07-anticipare-si-invatare.ro.md) și [Cum învață integrarea](../learning.ro.md#12-unde-se-vede)). |
+| *Viteză de încălzire* (senzor) | Minute pe grad cu încălzirea pornită, la temperatura camerei și cea de afară de acum; atribute: încălzirea învățată (`heating_per_hour`), curba de temperatură (`weather_curve`), câștigul solar învățat (`sun_gain`), pierderea de căldură (`loss_per_hour`), inerția (`inertia_minutes`), căldura care ajunge acum în cameră, minutele pe grad la −10 / 0 / 10 / 20 °C, progresul învățării (`hours_heating`, `hours_idle`, `hours_needed`) ([capitolul 7](07-anticipare-si-invatare.ro.md) și [Cum învață integrarea](../learning.ro.md#13-unde-se-vede)). |
 | *Viteză de răcire* (senzor) | Cât de repede scade camera acum fără încălzire (gol până se învață). |
 | *Timp de încălzire* (senzor) | Ore totale de încălzire ale camerei. |
 | *Cerere de căldură* (senzor binar) | Dacă camera cere căldură; atributul `heating` arată dacă sursa ei merge. |
@@ -311,7 +311,7 @@ dashboard ca buton sau se pornește prin voce.
 ## Diagnosticul
 
 Pe pagina integrării, **⋮ → Descarcă diagnosticul** dă configurația, învățarea
-fiecărei camere (`thermal_model`: numerele învățate și cei zece candidați de
+fiecărei camere (`thermal_model`: numerele învățate și cei 24 de candidați de
 inerție cu erorile lor), cum s-au încheiat ultimele porniri anticipate (`optimal_starts`:
 minutele prezise și cele reale) și ultimele 100 de decizii ale
 fiecărei camere. E util la

@@ -69,6 +69,15 @@ GitHub releases.
 - 📊 **The optimal starts in the diagnostics**: for each of the last ones the minutes
   predicted, the minutes it took and the *Maximum early start*, so it shows
   whether a late start comes from the learning or from the limit.
+- 🧱 **The learning knows the walls**: a heavy room (brick, concrete) warms up fast at
+  first, then its walls take the heat. Each room now follows them too, where they are
+  clearly seen, so the optimal start fits better there. Light rooms are predicted as before.
+  Nothing to set.
+- 🎚️ **TRVs and thermostats that regulate by themselves are learned better**: they report
+  heating also while almost closed, so their heating looked far too weak and the
+  optimal start began much too early. Now only the heating on the way to the target is
+  learned from. What the rooms learned is kept: the model in use stays until the new one,
+  learning beside it, is ready.
 - 📝 **A debug log worth reading**: with debug logging on, SHC writes what every room
   decides, each command it sends and what the device answers.
 - 📖 Guide: the card missing on the phone, and the debug log.

@@ -35,7 +35,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | *Target temperature* (sensor) | The target, in the unit of the house. |
 | *Room temperature* (sensor) | The room temperature used by the integration. |
 | *Next change* (sensor) | The next schedule change; attributes: the next level, the profile. |
-| *Heating rate* (sensor) | Minutes per degree with the heating on, at the room and outdoor temperatures now; attributes: the learned heating (`heating_per_hour`), weather curve (`weather_curve`), learned sun gain (`sun_gain`), heat loss (`loss_per_hour`), inertia (`inertia_minutes`), the heat reaching the room now, the minutes per degree at −10 / 0 / 10 / 20 °C, the learning progress (`hours_heating`, `hours_idle`, `hours_needed`) (see [chapter 7](07-optimal-start-stop-and-learning.md) and [How the integration learns](../learning.md#12-where-to-see-it)). |
+| *Heating rate* (sensor) | Minutes per degree with the heating on, at the room and outdoor temperatures now; attributes: the learned heating (`heating_per_hour`), weather curve (`weather_curve`), learned sun gain (`sun_gain`), heat loss (`loss_per_hour`), inertia (`inertia_minutes`), the heat reaching the room now, the minutes per degree at −10 / 0 / 10 / 20 °C, the learning progress (`hours_heating`, `hours_idle`, `hours_needed`) (see [chapter 7](07-optimal-start-stop-and-learning.md) and [How the integration learns](../learning.md#13-where-to-see-it)). |
 | *Cooling rate* (sensor) | How fast the room falls now without heating (empty until learned). |
 | *Heating time* (sensor) | Total heating hours of the room. |
 | *Heat demand* (binary sensor) | Whether the room asks for heat; the `heating` attribute shows whether its source runs. |
@@ -311,8 +311,8 @@ dashboard as a button, or start it by voice.
 ## Diagnostics
 
 On the integration page, **⋮ → Download diagnostics** gives the configuration,
-the learning of every room (`thermal_model`: the learned numbers and the ten
-inertia candidates with their errors), how its last optimal starts ended (`optimal_starts`:
+the learning of every room (`thermal_model`: the learned numbers and the 24
+inertia candidates with their errors, without and with walls), how its last optimal starts ended (`optimal_starts`:
 the minutes predicted and the real ones) and the last 100 decisions of every room. Useful
 when you report a problem. Personal data is left out (shown as `**REDACTED**`):
 the alert recipients, the people and where they are, the nearby zones, the

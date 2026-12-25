@@ -324,19 +324,21 @@ export const ScheduleMixin = (Base) =>
           const to = toC(num(a.levels?.[slot.preset]));
           if (from === null || to === null || to === from) return "";
           let [t, q, minutes] = [from, 0, 0];
+          // The walls as warm as the level it leaves.
+          let wall = model.wall === null ? null : from;
           const stop = to < from;
           if (stop) {
             // Without heat, as long as the room stays in the comfort of the level it leaves.
             if (stopMax === null || tol === null || tol <= 0) return "";
             while (minutes < stopMax) {
-              [t, q] = modelMinute(model, t, q, 0, out);
+              [t, q, wall] = modelMinute(model, t, q, 0, out, 0, wall);
               if (t < from - tol) break;
               minutes++;
             }
           } else {
             if (startMax === null) return "";
             while (t < to && minutes < startMax) {
-              [t, q] = modelMinute(model, t, q, 1, out);
+              [t, q, wall] = modelMinute(model, t, q, 1, out, 0, wall);
               minutes++;
             }
           }

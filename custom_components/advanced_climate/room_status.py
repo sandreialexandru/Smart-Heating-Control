@@ -183,6 +183,16 @@ class RoomStatus:
             "heating_stretches": round(learner.heat_windows, 1),
             "idle_stretches": round(learner.idle_windows, 1),
             "outdoor_mean": model.outdoor_mean,
+            "walls": model.g,
+            "wall_temperature": None if learner.wall is None else round(learner.wall, 2),
+            # Devices that regulate by themselves: learned only on the way to the target.
+            "learned_on_approach": self.learned_on_approach,
+            "next_model": None
+            if self.learner_next is None
+            else {
+                "heating_stretches": round(self.learner_next.heat_windows, 1),
+                "idle_stretches": round(self.learner_next.idle_windows, 1),
+            },
             "candidates": [
                 {
                     "inertia_minutes": fit.tau,
@@ -196,5 +206,15 @@ class RoomStatus:
                     "error": round(fit.error / fit.weight, 5) if fit.weight > 0 else None,
                 }
                 for fit in learner.fits
+            ],
+            "wall_candidates": [
+                {
+                    "inertia_minutes": fit.tau,
+                    "inertia_fade_minutes": fit.pair[1],
+                    "walls": None if (sol := fit.solution()) is None else round(sol[4], 5),
+                    "stretches": fit.windows,
+                    "error": round(fit.error / fit.weight, 5) if fit.weight > 0 else None,
+                }
+                for fit in learner.wall_fits
             ],
         }

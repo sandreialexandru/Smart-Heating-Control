@@ -255,6 +255,15 @@ Fiecare cameră își învață un mic model fizic, continuu, cu și fără înc
   încălzesc mai repede decât se răcesc, de exemplu 15 / 45 de minute) și se
   folosește cel care prezice cel mai bine camera. Când căldura scade mai încet,
   `inertia_fade_minutes` arată acea întârziere.
+- **Pereții** (`g` și `wall` din atributul `model`): o cameră grea se încălzește
+  repede la început, apoi pereții iau căldura. Sunt urmăriți ca o a doua temperatură,
+  lentă, și folosiți doar în camerele în care se văd clar, iar predicția e mai bună cu
+  ei (după actualizare, după ce au învățat o săptămână).
+- **Termostatele și TRV-urile care se reglează singure** raportează încălzire și când
+  sunt aproape închise: se învață doar din încălzirea lor de pe drumul spre țintă (nu
+  la mai puțin de 0,1 °C de ea și nici după ce s-a ajuns acolo, până când camera e cu
+  1 °C mai jos sau ținta crește). O cameră care a învățat înainte își păstrează modelul
+  până când cel nou e gata.
 - Fiecare **30 de minute** de măsurători sunt o ecuație; încălzirea, curba,
   pierderea și câștigul solar sunt soluția ei prin **metoda celor mai mici pătrate**. Intervalele
   mai vechi contează mai puțin (pe jumătate după 7 zile), deci modelul urmează

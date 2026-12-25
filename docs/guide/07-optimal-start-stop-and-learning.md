@@ -45,6 +45,13 @@ and learns five numbers:
   giving heat for a while. Radiators: usually 10 – 30 minutes; floor heating:
   hours. Nothing has to be set: it is learned.
 
+In a **heavy room** (brick, concrete) the walls take part of the heat: it warms up fast
+at first, then slower. The room follows them too, once they are clearly seen in its
+measurements. **TRVs and thermostats that regulate by themselves** say that they
+heat also while almost closed, so such a room learns only from the heating on the way to
+the target. Nothing has to be set for either. Details in
+[How the integration learns](../learning.md#11-the-walls-and-thermostats-that-regulate-by-themselves).
+
 **Example** (values assumed for the example): heating 2 °C per hour, no
 weather curve, loss 0.05
 per hour per degree of difference, inertia 30 minutes. At 19 °C inside and 5 °C

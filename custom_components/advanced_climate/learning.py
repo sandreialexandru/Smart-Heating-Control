@@ -50,6 +50,20 @@ standard error away from 0. Otherwise (a room without sun, a house without a
 weather entity, cooking at noon taken for sun) it is 0. Chosen by simulation
 (docs/learning.md, section 10).
 
+A second set of the same candidates also follows the **walls** (the heavy parts
+of the room), a slow temperature ``W`` that moves towards the room temperature
+with ``WALL_TAU``:
+
+    dT/dt = ... − g · (T − W)          dW/dt = (T − W) / WALL_TAU
+
+The air of a heavy room warms up fast at first, then the walls take the heat.
+``g`` is used only when it is clearly seen (``WALL_T_MIN`` standard errors from
+0), and such a candidate only when it predicts better than those without walls.
+
+A thermostat or TRV that regulates by itself says that it heats also when it is
+almost closed, holding its target: the heating would look far too weak. In such
+rooms only the heating on the way to the target is learned from (``Approach``).
+
 Stretches with a window or door sensor open, with an unknown state of the heat
 source, during the valve exercise, or with the outdoor temperature unknown in a
 house that has one, are not used. Without any outdoor temperature in the house
@@ -64,7 +78,7 @@ from __future__ import annotations
 
 import math
 from collections.abc import Callable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 
 # The sun signal (0 … 1) a given number of minutes from now.
@@ -137,6 +151,20 @@ SUN_T_MIN = 5.0
 # once the room turned by this much (°C).
 EXTREME_MINUTES = 2 * int(TAU_GRID[-1])
 TURN_MARGIN = 0.05
+# The walls: a slow temperature that follows the room temperature with this delay
+# (minutes). Several delays (3, 6 and 12 hours) learned beside each other did not
+# predict better than this one. docs/learning.md, section 11.
+WALL_TAU = 720.0
+# How clearly the walls must be seen: standard errors away from 0, after this many stretches.
+WALL_T_MIN = 3.0
+WALL_MIN_WINDOWS = 16
+
+# Rooms whose devices regulate by themselves: heating closer than this to the
+# target (°C) is not learned from, nor any after it got there, until the room is
+# APPROACH_AGAIN below the target or the target rises.
+APPROACH_NEAR = 0.1
+APPROACH_AGAIN = 1.0
+
 # Predictions look at most this far ahead (minutes), in steps of one minute.
 MAX_MINUTES = 24 * 60
 
@@ -167,6 +195,12 @@ def _q_after(
     return end, mean
 
 
+def _wall_after(wall: float, indoor: float, minutes: float) -> tuple[float, float]:
+    """The wall temperature after ``minutes`` with the room at ``indoor``, and its mean."""
+    end, mean = _q_after(wall, indoor, minutes, WALL_TAU)
+    return end, mean
+
+
 # ---------------------------------------------------------------------------
 # The model
 # ---------------------------------------------------------------------------
@@ -183,6 +217,7 @@ class ThermalModel:
     constant_loss: bool = False
     learned: bool = False
     outdoor_mean: float | None = None
+    g: float = 0.0  # walls: °C per hour less for each degree the room is warmer than them
 
     @property
     def tau_fade(self) -> float:
@@ -199,9 +234,21 @@ class ThermalModel:
             return self.h
         return max(0.0, self.h - self.c * out)
 
-    def rate(self, indoor: float, outdoor: float | None, q: float, sun: float = 0.0) -> float:
-        """Degrees per hour the room changes with ``q`` of the heating and the sun signal ``sun``."""
+    def rate(
+        self,
+        indoor: float,
+        outdoor: float | None,
+        q: float,
+        sun: float = 0.0,
+        wall: float | None = None,
+    ) -> float:
+        """Degrees per hour the room changes with ``q`` of the heating and the sun signal ``sun``.
+
+        ``wall``: the temperature of the walls (None: as warm as the room).
+        """
         gain = self.s * sun
+        if wall is not None:
+            gain -= self.g * (indoor - wall)
         if self.constant_loss:
             return self.h * q - self.k + gain
         out = self._outdoor(outdoor)
@@ -219,6 +266,10 @@ class ThermalModel:
 
     def minutes_per_degree(self, indoor: float, outdoor: float | None) -> float | None:
         """Minutes per degree with the heating fully on, at ``indoor`` (None: it cannot rise)."""
+        if self.g > 0:
+            # The walls take more and more of the heat: the whole degree is worked out.
+            warm = replace(self, tau=0.0, tau_off=None, s=0.0)
+            return warm.minutes_to_heat(indoor, indoor + 1.0, outdoor, 1.0)
         rate = self.rate(indoor, outdoor, 1.0)
         return 60.0 / rate if rate > 0 else None
 
@@ -230,20 +281,31 @@ class ThermalModel:
         heating: bool,
         minutes: float,
         sun: SunAhead | None = None,
+        wall: float | None = None,
     ) -> float:
         """Room temperature after ``minutes`` (heating on or off all the time).
 
         ``sun(minute)`` is the sun signal that many minutes from the start.
+        ``wall``: the temperature of the walls at the start.
         """
         u = 1.0 if heating else 0.0
         t = indoor
+        wall = self._wall(wall, indoor)
         steps = max(0, math.ceil(minutes))
         step = minutes / steps if steps else 0.0
         for index in range(steps):
             q, q_mean = _q_after(q, u, step, self.tau, self.tau_off)
             signal = self._sun(sun, (index + 0.5) * step)
-            t += self.rate(t, outdoor, q_mean, signal) * step / 60
+            t += self.rate(t, outdoor, q_mean, signal, wall) * step / 60
+            if wall is not None:
+                wall, _ = _wall_after(wall, t, step)
         return t
+
+    def _wall(self, wall: float | None, indoor: float) -> float | None:
+        """Where the walls start: None when the model has none."""
+        if self.g <= 0:
+            return None
+        return indoor if wall is None else wall
 
     def _sun(self, sun: SunAhead | None, minute: float) -> float:
         return 0.0 if sun is None or self.s == 0 else sun(minute)
@@ -255,11 +317,12 @@ class ThermalModel:
         outdoor: float | None,
         q: float = 0.0,
         sun: SunAhead | None = None,
+        wall: float | None = None,
     ) -> float | None:
         """Minutes until the room reaches ``target`` with the heating on (None: never)."""
         if indoor >= target:
             return 0.0
-        return self._minutes_until(indoor, outdoor, q, True, target, sun)
+        return self._minutes_until(indoor, outdoor, q, True, target, sun, wall)
 
     def minutes_to_fall(
         self,
@@ -268,13 +331,14 @@ class ThermalModel:
         outdoor: float | None,
         q: float = 0.0,
         sun: SunAhead | None = None,
+        wall: float | None = None,
     ) -> float | None:
         """Minutes until the room falls to ``floor`` without heating (None: not within a day)."""
         if not self.learned:
             return None
         if indoor <= floor:
             return 0.0
-        return self._minutes_until(indoor, outdoor, q, False, floor, sun)
+        return self._minutes_until(indoor, outdoor, q, False, floor, sun, wall)
 
     def extreme(
         self,
@@ -283,6 +347,7 @@ class ThermalModel:
         q: float,
         heating: bool,
         sun: SunAhead | None = None,
+        wall: float | None = None,
     ) -> float:
         """Highest temperature ahead without heating, or the lowest one with heating.
 
@@ -293,9 +358,12 @@ class ThermalModel:
         """
         u = 1.0 if heating else 0.0
         t = best = indoor
+        wall = self._wall(wall, indoor)
         for minute in range(1, EXTREME_MINUTES + 1):
             q, q_mean = _q_after(q, u, 1.0, self.tau, self.tau_off)
-            t += self.rate(t, outdoor, q_mean, self._sun(sun, minute - 0.5)) / 60
+            t += self.rate(t, outdoor, q_mean, self._sun(sun, minute - 0.5), wall) / 60
+            if wall is not None:
+                wall, _ = _wall_after(wall, t, 1.0)
             if heating:
                 best = min(best, t)
                 if t > best + TURN_MARGIN:
@@ -314,14 +382,18 @@ class ThermalModel:
         heating: bool,
         limit: float,
         sun: SunAhead | None = None,
+        wall: float | None = None,
     ) -> float | None:
         """Minutes until the room crosses ``limit`` (up while heating, down without)."""
         u = 1.0 if heating else 0.0
         t = indoor
+        wall = self._wall(wall, indoor)
         for minute in range(1, MAX_MINUTES + 1):
             q, q_mean = _q_after(q, u, 1.0, self.tau, self.tau_off)
             previous = t
-            t += self.rate(t, outdoor, q_mean, self._sun(sun, minute - 0.5)) / 60
+            t += self.rate(t, outdoor, q_mean, self._sun(sun, minute - 0.5), wall) / 60
+            if wall is not None:
+                wall, _ = _wall_after(wall, t, 1.0)
             if (t >= limit) if heating else (t <= limit):
                 # Within the last minute, in proportion.
                 return minute - 1 + (limit - previous) / (t - previous)
@@ -336,9 +408,10 @@ def expected_start(
     limit: float,
     hold: Callable[[float, bool], tuple[float | None, bool]],
     outdoor: Callable[[float], float | None],
-    needed: Callable[[float, float, float], float],
+    needed: Callable[..., float],
     sun: SunAhead | None = None,
     heating: bool = False,
+    wall: float | None = None,
 ) -> float | None:
     """Minutes from now until the optimal start is expected to begin (None: not needed).
 
@@ -352,16 +425,18 @@ def expected_start(
     holds the level of now: the temperature a device that regulates by itself keeps
     (None: above it, or a device that only switches), and whether it heats.
     ``outdoor(minute)`` and ``sun(minute)``: expected that many minutes from now.
-    ``needed(minute, t, q)``: minutes to heat up from ``t`` and ``q`` at that minute.
-    ``heating``: whether it heats now.
+    ``needed(minute, t, q)``: minutes to heat up from ``t`` and ``q`` at that minute
+    (a model with walls also gives it their temperature).
+    ``heating``: whether it heats now. ``wall``: the temperature of the walls now.
     """
     step = max(1.0, remaining / MAX_MINUTES)
     earliest = max(0.0, remaining - limit)
     t, minute = indoor, 0.0
-    path: list[tuple[float, float, float]] = []
+    wall = model._wall(wall, indoor)
+    path: list[tuple[float, ...]] = []
     while True:
         if minute >= earliest - 1e-6:
-            path.append((minute, t, q))
+            path.append((minute, t, q) if wall is None else (minute, t, q, wall))
         length = min(step, remaining - minute)
         if minute < earliest:
             length = min(length, earliest - minute)  # its first moment exactly
@@ -371,21 +446,23 @@ def expected_start(
         held, heating = hold(t, heating)
         signal = 0.0 if sun is None or model.s == 0 else sun(minute + length / 2)
         after_q, mean = _q_after(q, 1.0 if heating else 0.0, length, model.tau, model.tau_off)
-        after = t + model.rate(t, out, mean, signal) * length / 60
+        after = t + model.rate(t, out, mean, signal, wall) * length / 60
         if held is not None and after >= held:
             # Kept there by a device that regulates by itself: just the heat the room loses.
-            full, idle = model.rate(held, out, 1.0, signal), model.rate(held, out, 0.0, signal)
+            full = model.rate(held, out, 1.0, signal, wall)
+            idle = model.rate(held, out, 0.0, signal, wall)
             share = -idle / (full - idle) if full > idle else 0.0
             # (above it the sun or a warm day may still take the room.)
             after = held + max(0.0, idle) * length / 60
             after_q = min(1.0, max(0.0, share))
         t, q = after, after_q
+        if wall is not None:
+            wall, _ = _wall_after(wall, t, length)
         minute += length
 
     def due(index: int) -> bool:
-        at, temp, heat = path[index]
-        left = remaining - at
-        return left > 0 and needed(at, temp, heat) >= left
+        left = remaining - path[index][0]
+        return left > 0 and needed(*path[index]) >= left
 
     # The first moment it is due: looked for in steps, then between two of them.
     stride = max(1, round(START_SCAN_MINUTES / step))
@@ -422,9 +499,9 @@ def _solve(m: list[list[float]], v: list[float]) -> list[float] | None:
     return [a[i][n] / a[i][i] for i in range(n)]
 
 
-# Order of the four unknowns: h (heating), k (loss), c (weather curve), s (sun).
-_PRIOR = (DEFAULT_RATE, 0.0, 0.0, 0.0)
-_N = 4
+# Order of the five unknowns: h (heating), k (loss), c (weather curve), s (sun), g (walls).
+_PRIOR = (DEFAULT_RATE, 0.0, 0.0, 0.0, 0.0)
+_N = 5
 
 
 # Fields of a saved candidate, by data version (see _Fit._FIELDS).
@@ -460,6 +537,17 @@ class _Fit:
     # Window being collected: integrals of q and of q · T_out over it.
     q_area: float = 0.0
     q_out_area: float = 0.0
+    # A candidate with walls: x5 = −(T − W)̄ beside the others.
+    walls: bool = False
+    a15: float = 0.0
+    a25: float = 0.0
+    a35: float = 0.0
+    a45: float = 0.0
+    a55: float = 0.0
+    b5: float = 0.0
+    # The solution of the sums as they are now (worked out once per stretch).
+    _solved: tuple[float, ...] | None = None
+    _solved_for: tuple[float, ...] | None = None
 
     def spread(self) -> float:
         """Standard deviation of the outdoor temperature of the heating (°C)."""
@@ -471,26 +559,45 @@ class _Fit:
 
     def _matrix(self) -> tuple[list[list[float]], list[float]]:
         matrix = [
-            [self.a11, self.a12, self.a13, self.a14],
-            [self.a12, self.a22, self.a23, self.a24],
-            [self.a13, self.a23, self.a33, self.a34],
-            [self.a14, self.a24, self.a34, self.a44],
+            [self.a11, self.a12, self.a13, self.a14, self.a15],
+            [self.a12, self.a22, self.a23, self.a24, self.a25],
+            [self.a13, self.a23, self.a33, self.a34, self.a35],
+            [self.a14, self.a24, self.a34, self.a44, self.a45],
+            [self.a15, self.a25, self.a35, self.a45, self.a55],
         ]
-        return matrix, [self.b1, self.b2, self.b3, self.b4]
+        return matrix, [self.b1, self.b2, self.b3, self.b4, self.b5]
 
     def solve(self) -> tuple[float, float, float, float] | None:
         """(h, k, c, s) with a small pull towards the default; None when impossible."""
+        solved = self.solution()
+        return None if solved is None else (solved[0], solved[1], solved[2], solved[3])
+
+    def solution(self) -> tuple[float, ...] | None:
+        """(h, k, c, s, g), as :meth:`solve`; kept until the sums change."""
+        matrix, rhs = self._matrix()
+        sums = (*(v for row in matrix for v in row), *rhs, self.error, self.weight)
+        if self._solved_for != sums:
+            self._solved, self._solved_for = self._solution(), sums
+        return self._solved
+
+    def _solution(self) -> tuple[float, ...] | None:
         matrix, rhs = self._matrix()
         use = [0, 1]
         if self.spread() >= CURVE_MIN_SPREAD:
             use.append(2)
         if self.a44 >= SUN_MIN:
             use.append(3)
+        if self.walls and self.windows >= WALL_MIN_WINDOWS:
+            use.append(4)
         for _ in range(_N + 1):
             solved = self._solve_for(matrix, rhs, use)
             if solved is None:
                 return None
-            h, k, c, sun = solved
+            h, k, c, sun, wall = solved
+            if 4 in use and not self._seen(matrix, use, 4, wall, WALL_T_MIN):
+                # The walls do not (clearly) take heat.
+                use.remove(4)
+                continue
             if k < 0 and 1 in use:
                 # Without a loss the room would never cool: fit without it.
                 use.remove(1)
@@ -504,30 +611,36 @@ class _Fit:
                 use.remove(3)
                 continue
             break
-        if h <= 0 or not all(math.isfinite(v) for v in (h, k, c, sun)):
+        if h <= 0 or not all(math.isfinite(v) for v in (h, k, c, sun, wall)):
             return None
-        return h, max(0.0, k), c, sun
+        return h, max(0.0, k), c, sun, wall
 
     def _sun_seen(self, matrix: list[list[float]], use: list[int], sun: float) -> bool:
-        """The sun gain is positive and SUN_T_MIN standard errors from 0.
+        """The sun gain is positive and SUN_T_MIN standard errors from 0."""
+        return self._seen(matrix, use, 3, sun, SUN_T_MIN)
 
-        The variance of the gain is the usual squared prediction error times
-        its element of the inverse of the normal equations (of least squares).
+    def _seen(
+        self, matrix: list[list[float]], use: list[int], index: int, value: float, t_min: float
+    ) -> bool:
+        """The unknown ``index`` is positive and ``t_min`` standard errors from 0.
+
+        Its variance is the usual squared prediction error times its element of
+        the inverse of the normal equations (of least squares).
         """
-        if sun <= 0 or self.weight <= 0:
+        if value <= 0 or self.weight <= 0:
             return False
         m = [[matrix[i][j] + (RIDGE if i == j else 0.0) for j in use] for i in use]
-        unit = [1.0 if i == 3 else 0.0 for i in use]
+        unit = [1.0 if i == index else 0.0 for i in use]
         column = _solve(m, unit)
         if column is None:
             return False
-        variance = self.error / self.weight * column[use.index(3)]
-        return variance > 0 and sun >= SUN_T_MIN * math.sqrt(variance)
+        variance = self.error / self.weight * column[use.index(index)]
+        return variance > 0 and value >= t_min * math.sqrt(variance)
 
     @staticmethod
     def _solve_for(
         matrix: list[list[float]], rhs: list[float], use: list[int]
-    ) -> tuple[float, float, float, float] | None:
+    ) -> tuple[float, float, float, float, float] | None:
         """Least squares for the unknowns in ``use``; the others are 0."""
         m = [[matrix[i][j] + (RIDGE if i == j else 0.0) for j in use] for i in use]
         v = [rhs[i] + RIDGE * _PRIOR[i] for i in use]
@@ -537,18 +650,22 @@ class _Fit:
         values = [0.0] * _N
         for i, value in zip(use, solved, strict=True):
             values[i] = value
-        return values[0], values[1], values[2], values[3]
+        return values[0], values[1], values[2], values[3], values[4]
 
-    def predict(self, x1: float, x2: float, x3: float, x4: float = 0.0) -> float | None:
-        solved = self.solve()
+    def predict(
+        self, x1: float, x2: float, x3: float, x4: float = 0.0, x5: float = 0.0
+    ) -> float | None:
+        solved = self.solution()
         if solved is None:
             return None
-        h, k, c, sun = solved
-        return h * x1 + k * x2 + c * x3 + sun * x4
+        h, k, c, sun, wall = solved
+        return h * x1 + k * x2 + c * x3 + sun * x4 + wall * x5
 
-    def add(self, x1: float, x2: float, x3: float, y: float, x4: float = 0.0) -> None:
+    def add(
+        self, x1: float, x2: float, x3: float, y: float, x4: float = 0.0, x5: float = 0.0
+    ) -> None:
         """Learn one stretch (judged first by the model so far)."""
-        predicted = self.predict(x1, x2, x3, x4) if self.windows >= 1 else None
+        predicted = self.predict(x1, x2, x3, x4, x5) if self.windows >= 1 else None
         residual = y - (predicted if predicted is not None else DEFAULT_RATE * x1)
         weight = 1.0
         if self.windows >= ROBUST_MIN_WINDOWS and self.usual > 0:
@@ -570,6 +687,13 @@ class _Fit:
         self.b2 = f * self.b2 + weight * x2 * y
         self.b3 = f * self.b3 + weight * x3 * y
         self.b4 = f * self.b4 + weight * x4 * y
+        if self.walls:
+            self.a15 = f * self.a15 + weight * x1 * x5
+            self.a25 = f * self.a25 + weight * x2 * x5
+            self.a35 = f * self.a35 + weight * x3 * x5
+            self.a45 = f * self.a45 + weight * x4 * x5
+            self.a55 = f * self.a55 + weight * x5 * x5
+            self.b5 = f * self.b5 + weight * x5 * y
         self.error = f * self.error + weight * residual * residual
         self.usual = (
             abs(residual)
@@ -614,6 +738,26 @@ class _Fit:
         fit.windows = int(values[-1])
         return fit
 
+    # The sums of the walls, saved after the others of a candidate with walls.
+    _WALL_FIELDS = ("a15", "a25", "a35", "a45", "a55", "b5")
+
+    def wall_list(self) -> list[float]:
+        """A candidate with walls, saved apart from the others (rounded: 24 more per room)."""
+        values = self.as_list() + [getattr(self, name) for name in self._WALL_FIELDS]
+        return [float(f"{v:.10g}") for v in values]
+
+    @classmethod
+    def from_wall_list(cls, item: list) -> _Fit:
+        count = len(cls._WALL_FIELDS)
+        fit = cls.from_list(item[:-count])
+        values = [float(v) for v in item[-count:]]
+        if not all(math.isfinite(v) for v in values):
+            raise ValueError("bad fit")
+        for name, value in zip(cls._WALL_FIELDS, values, strict=True):
+            setattr(fit, name, value)
+        fit.walls = True
+        return fit
+
 
 def _saved_q_time(data: dict) -> tuple[datetime | None, float]:
     """When the saved q was worked out and the heating then; (None, 0) when not saved."""
@@ -625,6 +769,41 @@ def _saved_q_time(data: dict) -> tuple[datetime | None, float]:
     if at.tzinfo is None or heating not in (0.0, 1.0):
         return None, 0.0
     return at, heating
+
+
+def _wall_fits() -> list[_Fit]:
+    """The candidates with walls, in the order of the ones without."""
+    fits = _fits()
+    for fit in fits:
+        fit.walls = True
+    return fits
+
+
+@dataclass(slots=True)
+class Approach:
+    """Which heating of a device that regulates by itself says how fast the room warms.
+
+    Such a device reports heating also while it is almost closed. Only the way
+    to the target counts: not within ``APPROACH_NEAR`` of it, nor after it got
+    there, until the room is ``APPROACH_AGAIN`` below or the target rises.
+    """
+
+    arrived: bool = False
+    target: float | None = None
+
+    def holding(self, heating: bool, current: float | None, target: float | None) -> bool:
+        """The heating of now only holds the target."""
+        if target is None or current is None:
+            self.arrived, self.target = False, None
+            return False
+        if self.target is not None and target > self.target + 0.01:
+            self.arrived = False
+        self.target = target
+        if current >= target - APPROACH_NEAR - 1e-6:
+            self.arrived = True
+        elif current < target - APPROACH_AGAIN:
+            self.arrived = False
+        return heating and self.arrived
 
 
 @dataclass(slots=True)
@@ -650,6 +829,12 @@ class ThermalLearner:
     # (1 on, 0 off): after a pause q follows it over the time that passed.
     _q_at: datetime | None = None
     _q_input: float = 0.0
+    # The candidates with walls (their q is the one of the candidate without), the
+    # temperature of the walls, and the room temperature it was worked out with last.
+    wall_fits: list[_Fit] = field(default_factory=lambda: _wall_fits())
+    _wall_temp: float | None = None
+    _wall_seen: tuple[datetime, float] | None = None
+    _area_wall: float = 0.0
 
     # ------------------------------------------------------------------ model
     @property
@@ -657,12 +842,25 @@ class ThermalLearner:
         """Enough stretches with and without heating."""
         return self.heat_windows >= LEARNED_WINDOWS and self.idle_windows >= LEARNED_WINDOWS
 
-    def _best(self) -> tuple[_Fit, tuple[float, float, float, float]] | None:
+    def stay_learned(self) -> None:
+        """Keep a learned model in use while the room only holds its target.
+
+        For devices that regulate by themselves: weeks without a warm-up add only
+        stretches without heating, and the count of those with it fades away.
+        """
+        if self.fits[0].windows and not self.learned:
+            self.heat_windows = max(self.heat_windows, float(LEARNED_WINDOWS))
+            self.idle_windows = max(self.idle_windows, float(LEARNED_WINDOWS))
+            self._model = None
+
+    def _best(self) -> tuple[_Fit, tuple[float, ...]] | None:
         best = None
         enough = min(CATCH_UP_WINDOWS, max((fit.windows for fit in self.fits), default=0))
-        for fit in self.fits:
-            solved = fit.solve()
-            if solved is None or fit.weight <= 0 or fit.windows < enough:
+        for fit in (*self.fits, *self.wall_fits):
+            if fit.windows < enough or fit.weight <= 0:
+                continue
+            solved = fit.solution()
+            if solved is None or (fit.walls and solved[4] <= 0):
                 continue
             score = fit.error / fit.weight
             if best is None or score < best[0]:
@@ -678,7 +876,7 @@ class ThermalLearner:
             if best is None:
                 self._model = ThermalModel(constant_loss=self.constant_loss, outdoor_mean=mean)
             else:
-                fit, (h, k, c, sun) = best
+                fit, (h, k, c, sun, wall) = best
                 self._model = ThermalModel(
                     h=round(h, 4),
                     k=round(k, 5),
@@ -689,6 +887,7 @@ class ThermalLearner:
                     constant_loss=self.constant_loss,
                     learned=True,
                     outdoor_mean=mean,
+                    g=round(wall, 5),
                 )
         return self._model
 
@@ -700,6 +899,11 @@ class ThermalLearner:
             if fit.pair == (model.tau, model.tau_fade):
                 return fit.q
         return 0.0
+
+    @property
+    def wall(self) -> float | None:
+        """The temperature of the walls now (None: the model in use has none)."""
+        return self._wall_temp if self.model.g > 0 else None
 
     @property
     def error(self) -> float | None:
@@ -741,6 +945,7 @@ class ThermalLearner:
         if last is None:
             # The first one after a pause (off, summer, a restart, no temperature).
             self._advance_q(now, u)
+            self._advance_wall(now, current)
             self._last = (now, current, outdoor, u, sun_now)
             self._begin(now, current)
             return False
@@ -761,6 +966,7 @@ class ThermalLearner:
                 fit.q = u
         self._last = (now, current, outdoor, u, sun_now)
         self._q_at, self._q_input = now, u
+        self._area_wall += self._advance_wall(now, current)
         if minutes > MAX_GAP_MINUTES:
             self._begin(now, current)
             return False
@@ -794,6 +1000,12 @@ class ThermalLearner:
                 fit.add(x1, x2, x3, y, x4)
                 if fit.pair == (0.0, 0.0):
                     q_mean = x1
+            if not self.constant_loss:
+                x5 = -self._area_wall / self._minutes
+                for fit, base in zip(self.wall_fits, self.fits, strict=True):
+                    x1 = base.q_area / self._minutes
+                    x3 = -base.q_out_area / self._minutes
+                    fit.add(x1, x2, x3, y, x4, x5)
             f = FORGET
             self.heat_windows = f * self.heat_windows + (1.0 if q_mean >= HEAT_WINDOW_Q else 0.0)
             self.idle_windows = f * self.idle_windows + (1.0 if q_mean <= IDLE_WINDOW_Q else 0.0)
@@ -807,6 +1019,7 @@ class ThermalLearner:
         self._start_temp = current
         self._area_loss = 0.0
         self._area_sun = 0.0
+        self._area_wall = 0.0
         self._minutes = 0.0
         self._disturbed = False
         for fit in self.fits:
@@ -818,6 +1031,7 @@ class ThermalLearner:
         self._minutes = 0.0
         self._area_loss = 0.0
         self._area_sun = 0.0
+        self._area_wall = 0.0
         self._disturbed = False
         for fit in self.fits:
             fit.q_area = 0.0
@@ -835,17 +1049,35 @@ class ThermalLearner:
                 fit.q = u
         self._q_at, self._q_input = now, u
 
-    def follow(self, now: datetime, heating: bool) -> None:
+    def _advance_wall(self, now: datetime, current: float) -> float:
+        """Bring the walls to ``now`` (the room at ``current``); the integral of (T − W) since."""
+        area = 0.0
+        if self._wall_temp is None or self._wall_seen is None:
+            self._wall_temp = current
+        else:
+            then, before = self._wall_seen
+            minutes = (now - then).total_seconds() / 60
+            if minutes > 0:
+                middle = (before + current) / 2
+                self._wall_temp, mean = _wall_after(self._wall_temp, middle, minutes)
+                area = (middle - mean) * minutes
+        self._wall_seen = (now, current)
+        return area
+
+    def follow(self, now: datetime, heating: bool, current: float | None = None) -> None:
         """Learn nothing, but keep following how warm the radiators (or the floor) are.
 
         For the time that is not learned from (mode Off or Summer, outside the
         heating season, no room temperature): they cool down then as well, or
-        warm up when the frost protection heats.
+        warm up when the frost protection heats. The walls follow the room
+        temperature ``current``, once it is known again also over the time it was not.
         """
         if self._last is not None:
             self._drop()
             self._last = None
         self._advance_q(now, 1.0 if heating else 0.0)
+        if (current := _finite(current)) is not None:
+            self._advance_wall(now, current)
 
     def cancel(self) -> None:
         """Drop the stretch being collected (e.g. outside the heating season)."""
@@ -857,6 +1089,7 @@ class ThermalLearner:
         if constant_loss is not None:
             self.constant_loss = constant_loss
         self.fits = _fits()
+        self.wall_fits = _wall_fits()
         self.heat_windows = self.idle_windows = 0.0
         self.outdoor_sum = self.outdoor_weight = 0.0
         self._model = None
@@ -875,7 +1108,34 @@ class ThermalLearner:
             # Not in the older data: read apart, so what was learned stays valid.
             "q_at": None if self._q_at is None else self._q_at.isoformat(),
             "q_input": self._q_input,
+            "walls": self._walls_as_dict(),
         }
+
+    def _walls_as_dict(self) -> dict | None:
+        if self._wall_temp is None or self._wall_seen is None:
+            return None
+        return {
+            "temperature": self._wall_temp,
+            "at": self._wall_seen[0].isoformat(),
+            "room": self._wall_seen[1],
+            "fits": [fit.wall_list() for fit in self.wall_fits],
+        }
+
+    def _load_walls(self, data: object) -> None:
+        """The walls, saved apart: when they are missing or broken, only they start anew."""
+        try:
+            temp, room = float(data["temperature"]), float(data["room"])  # type: ignore[index]
+            at = datetime.fromisoformat(data["at"])  # type: ignore[index]
+            saved: dict[tuple[float, float], _Fit] = {}
+            for item in data["fits"]:  # type: ignore[index]
+                fit = _Fit.from_wall_list(item)
+                saved.setdefault(fit.pair, fit)
+        except (KeyError, TypeError, ValueError):
+            return
+        if at.tzinfo is None or not (math.isfinite(temp) and math.isfinite(room)):
+            return
+        self.wall_fits = [saved.get(fit.pair, fit) for fit in self.wall_fits]
+        self._wall_temp, self._wall_seen = temp, (at, room)
 
     @classmethod
     def from_dict(cls, data: dict | None) -> ThermalLearner:
@@ -907,4 +1167,5 @@ class ThermalLearner:
         obj.heat_windows, obj.idle_windows = heat, idle
         obj.outdoor_sum, obj.outdoor_weight = outdoor_sum, outdoor_weight
         obj._q_at, obj._q_input = _saved_q_time(data)
+        obj._load_walls(data.get("walls"))
         return obj

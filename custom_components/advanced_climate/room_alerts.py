@@ -247,6 +247,7 @@ class RoomAlerts:
                 "temp": temp,
                 "outdoor": house.outdoor_now,
                 "q": self.learner.q,
+                "wall": self.learner.wall,
                 "model": self.learner.model,
                 "sun": house.sun_ahead(now),
             }
@@ -263,7 +264,9 @@ class RoomAlerts:
             if mean is not None:
                 outdoor = mean
         expected = (
-            run["model"].simulate(run["temp"], outdoor, run["q"], True, minutes, run["sun"])
+            run["model"].simulate(
+                run["temp"], outdoor, run["q"], True, minutes, run["sun"], run["wall"]
+            )
             - run["temp"]
         )
         if expected < NO_EFFECT_MIN_RISE or rise >= expected * NO_EFFECT_SHARE:

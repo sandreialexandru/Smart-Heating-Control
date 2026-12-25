@@ -44,6 +44,7 @@ from .engine import (
     Decision,
     Target,
 )
+from .learning import ThermalLearner
 from .schedule import (
     ScheduleState,
 )
@@ -230,18 +231,44 @@ class RoomHeating:
                 or self.opened_for_source
                 or self._devices_unavailable()
             )
-            self.learner.observe(
-                now,
-                self.heating,
-                self.current_temp,
-                outdoor,
-                disturbed,
-                house.outdoor_configured,
-                house.sun_now,
+            seen = (now, self.heating, self.current_temp, outdoor)
+            rest = (house.outdoor_configured, house.sun_now)
+            if not self._regulates_itself():
+                self.learned_on_approach, self.learner_next = False, None
+                self.learner.observe(*seen, disturbed, *rest)
+                return
+            holding = self._approach.holding(
+                self.heating, self.current_temp, self.target_temperature
             )
+            if not self.learned_on_approach and self.learner_next is None:
+                if self.learner.fits[0].windows:
+                    self.learner_next = ThermalLearner()
+                else:
+                    self.learned_on_approach = True
+            if self.learner_next is None:
+                was_learned = self.learner.learned
+                self.learner.observe(*seen, disturbed or holding, *rest)
+                if was_learned:
+                    self.learner.stay_learned()
+                return
+            self.learner.observe(*seen, disturbed, *rest)
+            self.learner_next.observe(*seen, disturbed or holding, *rest)
+            if self.learner_next.learned:
+                self.learner, self.learner_next = self.learner_next, None
+                self.learned_on_approach = True
         else:
-            # Nothing to learn, but the radiators cool down all the same.
-            self.learner.follow(now, self.heating)
+            # Nothing to learn, but the radiators and the walls cool down all the same.
+            for learner in (self.learner, self.learner_next):
+                if learner is not None:
+                    learner.follow(now, self.heating, self.current_temp)
+
+    def _regulates_itself(self) -> bool:
+        """The devices hold the target on their own, opening more or less.
+
+        Not a Generic Thermostat, a relay, on / off control or the TRV boost:
+        those heat fully or not at all.
+        """
+        return self._boost_capable and not self.boost
 
     def _devices_unavailable(self) -> bool:
         """True when the room has devices and none of them is available: what the

@@ -24,8 +24,9 @@ display is converted (1 °C = 1.8 °F).
 - [8. A house without an outdoor temperature](#8-a-house-without-an-outdoor-temperature)
 - [9. Fictional simulations](#9-fictional-simulations)
 - [10. The sun](#10-the-sun)
-- [11. Limits](#11-limits)
-- [12. Where to see it](#12-where-to-see-it)
+- [11. The walls, and thermostats that regulate by themselves](#11-the-walls-and-thermostats-that-regulate-by-themselves)
+- [12. Limits](#12-limits)
+- [13. Where to see it](#13-where-to-see-it)
 
 ---
 
@@ -45,7 +46,7 @@ in the configuration.
 
 The room is treated as one thermal mass that gets heat from its heating and
 loses heat to the outdoors, in proportion to how much warmer it is than
-outside:
+outside (heavy walls add a second, slow one: section 11):
 
 ```
 rise per hour = (h − c × outdoor) × q − k × (room − outdoor) + s × sun
@@ -579,7 +580,101 @@ learned an east sun that was not there in 2 of 3 runs. So there is one term.
 
 ---
 
-## 11. Limits
+## 11. The walls, and thermostats that regulate by themselves
+
+### The walls
+
+The air, the furniture and the surface of the walls warm up quickly. The brick
+and the concrete behind them follow over hours, and take heat meanwhile. After a
+cold night a heavy room therefore rises well at first, then slower and slower.
+With one mass alone (section 2) the model learns a mean of the two and starts too
+late or too early, depending on how cold the walls are.
+
+So the model has one more term, and one more temperature that nobody has to
+measure:
+
+```
+rise per hour = … − g × (room − walls)
+walls move towards the room by (room − walls) × minutes ÷ 720
+```
+
+| Number | Name in the attributes | Meaning |
+|---|---|---|
+| g | `g` in `model` | how many °C per hour the walls take for each °C they are colder than the room (they give it back when they are warmer) |
+| walls | `wall` in `model` | their temperature now, followed from the temperature of the room |
+
+**Example** (the room of section 2 with g = 0.3, the walls at the temperature of the
+room, 18 °C, outdoors 5 °C, starting cold): 18 → 19 °C takes **95 minutes**
+instead of 87, but 18 → 21 °C takes **274 minutes** instead of 186: the longer the
+warm-up, the more the walls count. With the walls still at 16 °C, after days away,
+18 → 21 °C takes **505 minutes**.
+
+- The 24 candidates of section 5 are learned a second time, with g as one more
+  unknown of the least squares. The first 24 stay exactly as they were, so nothing
+  learned before is lost.
+- g is used only when it is **clearly seen**: at least 3 standard errors from 0,
+  after 16 stretches (8 hours); and only when the candidate with walls predicts
+  better than those without. A light room goes on without walls. In a room that
+  learned before the update the walls are used after a week, like any candidate
+  added later (section 5).
+- One delay, 720 minutes (12 hours), for every room: in separate simulations three
+  delays together (180, 360 and 720) predicted no better.
+- Without an outdoor temperature in the house (section 8) the walls are not learned.
+
+### Thermostats and TRVs that regulate by themselves
+
+A TRV opens less and less as the room gets near its target, then holds it almost
+closed. Many of them report *heating* all this time. Taken for full heating, it
+would look as if the heating barely warms the room, and the optimal start would
+begin hours too early.
+
+In such rooms **only the heating on the way to the target** is learned from:
+
+- not within **0.1 °C** of the target (one step of a usual sensor);
+- not after the room got there, until it is more than **1 °C** below the target
+  again, or the target rises (the next warm-up).
+
+The stretches without heating are learned from as before. While the room only
+holds its target for weeks, the learned model stays in use.
+
+**Where it applies:** thermostats and TRVs commanded by temperature or preset.
+Not Generic Thermostat, relays, the *On / off* command and TRVs heated by the room
+sensor (their heat demand from the room sensor): those heat fully or not at all, and all their
+heating is learned from.
+
+**After the update** such a room keeps the model it has. A new one learns beside it
+by this rule and takes its place once it has learned (section 6), usually within
+one to two weeks (in the simulations below half of the rooms within 5 days, nine in
+ten within 12). Nothing starts from the beginning.
+
+### Simulations
+
+**Fictional houses**, the numbers chosen at random in plausible ranges, not
+measurements: 899 with a *Maximum early start* of 120 minutes and 300 with 240, half
+with relays and half with devices that regulate by themselves, light to heavy walls,
+radiators to floor heating, 40 days each. The physics has three masses (air, inner
+walls, outer walls), so it is not the model that is learned. Each version runs its own
+house and decides its own starts. Among the houses: a 0.5 °C or a slow sensor, *heating*
+reported all the time, the boiler off at night, a window without a sensor, cooking,
+evenings on Off, heating barely strong enough, targets changed by hand, a missing
+temperature, two weeks at one target, restarts. Days 26 – 39: minutes the room is ready
+before the time (mean) / mornings more than 15 minutes late:
+
+| Room, *Maximum early start* | before (2.7.4rc7) | updated on day 14 | new from day 0 |
+|---|---|---|---|
+| Relays, 120 | 11 / 22.9 % | 8 / 23.1 % | 8 / 23.0 % |
+| Relays, 240 | 19 / 5.5 % | 13 / 6.5 % | 13 / 6.1 % |
+| Regulating by themselves, 120 | 34 / 27.7 % | 16 / 28.0 % | 14 / 28.0 % |
+| Regulating by themselves, 240 | 106 / 18.9 % | 45 / 19.7 % | 30 / 19.6 % |
+
+The gain is less time heated for nothing before the hour. The late mornings do not get
+fewer: most of them come from the *Maximum early start* or from a heating too weak for
+the day. With a maximum of 240 minutes there are slightly more, because a start that is no longer
+too early by hours falls on both sides of the hour.
+
+---
+
+## 12. Limits
 
 - **The weather curve is a straight line.** A boiler whose curve bends, or that
   reaches its highest water temperature in hard frost, is learned as the
@@ -592,8 +687,7 @@ learned an east sun that was not there in 2 of 3 runs. So there is one term.
   with the 0.5 °C sensor but days of different temperatures also at most 5 %.
   It corrects itself once days of other temperatures are seen; the *Maximum
   early start* of the room still limits the start.
-- **Day to day differences are not learned.** People, cooking or walls
-  colder after a long absence change the room; the least squares average
+- **Day to day differences are not learned.** People or cooking change the room; the least squares average
   them. The sun is learned as an average over the hours it reaches the room:
   closed blinds, snow on the ground or a tree with or without leaves change it
   until the recent weeks have followed.
@@ -611,7 +705,7 @@ learned an east sun that was not there in 2 of 3 runs. So there is one term.
 
 ---
 
-## 12. Where to see it
+## 13. Where to see it
 
 **`sensor.<room>_heating_rate`** – state: minutes per degree with the heating
 fully on, at the room and outdoor temperatures of now (`min/°C` or `min/°F`).
@@ -631,7 +725,7 @@ Attributes:
 | `error_per_hour` | the usual prediction error of a stretch (°C per hour) |
 | `minutes_per_degree` | minutes per degree at −10 / 0 / 10 / 20 °C (14 / 32 / 50 / 68 °F) outdoors |
 | `hours_heating`, `hours_idle`, `hours_needed` | learning progress (section 6) |
-| `model` | the model in °C (h, c, k, s, τ, τ_off, q, constant loss, mean outdoor temperature, `band` and `inertia_control`: how the device switches the heating) for the prediction of the card; empty until learned |
+| `model` | the model in °C (h, c, k, s, τ, τ_off, q, g, the delay `tau_wall` and the temperature `wall` of the walls (section 11), constant loss, mean outdoor temperature, `band` and `inertia_control`: how the device switches the heating) for the prediction of the card; empty until learned |
 
 **`sensor.<house>_outdoor_average`** – attribute `sun_forecast`: the expected
 sun signal every 15 minutes for the next 12 hours (with a weather entity).
@@ -676,7 +770,9 @@ than a day), `limit` (*Maximum early start*), `learned`, `outdoor`, `from` and `
 (°C). A late start with `predicted` above `limit` is due to the limit, not to the
 model. Starts from before 2.7.4 have only `at`, `preset`, `started` and `offset`.
 
-`thermal_model` with all the numbers of the model and the
-ten inertia candidates (each with its h, c, k, s, error, `outdoor_spread`, the
+`thermal_model` with all the numbers of the model, the walls (`walls`,
+`wall_temperature`, `wall_candidates`, section 11), whether the room learns only on the
+way to its target (`learned_on_approach`) and the model that learns beside the one in
+use (`next_model`), and the 24 inertia candidates (each with its h, c, k, s, error, `outdoor_spread`, the
 deviation of the outdoor temperatures of its heating, section 4, and
 `sun_seen`, the sum of the squared sun signals, section 10).

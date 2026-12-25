@@ -24,8 +24,9 @@ afișarea (1 °C = 1,8 °F).
 - [8. O casă fără temperatură de afară](#8-o-casă-fără-temperatură-de-afară)
 - [9. Simulări fictive](#9-simulări-fictive)
 - [10. Soarele](#10-soarele)
-- [11. Limite](#11-limite)
-- [12. Unde se vede](#12-unde-se-vede)
+- [11. Pereții și termostatele care se reglează singure](#11-pereții-și-termostatele-care-se-reglează-singure)
+- [12. Limite](#12-limite)
+- [13. Unde se vede](#13-unde-se-vede)
 
 ---
 
@@ -45,7 +46,7 @@ aleg în configurare.
 
 Camera este tratată ca o singură masă termică ce primește căldură de la
 încălzire și pierde căldură spre exterior, proporțional cu cât este mai caldă
-decât afară:
+decât afară (pereții grei adaugă o a doua masă, lentă: secțiunea 11):
 
 ```
 creștere pe oră = (h − c × afară) × q − k × (cameră − afară) + s × soare
@@ -585,7 +586,101 @@ rulări. De aceea există un singur termen.
 
 ---
 
-## 11. Limite
+## 11. Pereții și termostatele care se reglează singure
+
+### Pereții
+
+Aerul, mobila și suprafața pereților se încălzesc repede. Cărămida și betonul din
+spatele lor vin în urmă, în câteva ore, și între timp iau căldură. După o noapte
+rece, o cameră grea urcă deci bine la început, apoi din ce în ce mai încet. Cu o
+singură masă (secțiunea 2) modelul învață o medie a celor două și pornește prea
+târziu sau prea devreme, după cât de reci sunt pereții.
+
+De aceea modelul are încă un termen și încă o temperatură, pe care nu trebuie să o
+măsoare nimeni:
+
+```
+creștere pe oră = … − g × (cameră − pereți)
+pereții se apropie de cameră cu (cameră − pereți) × minute ÷ 720
+```
+
+| Număr | Nume în atribute | Semnificație |
+|---|---|---|
+| g | `g` din `model` | câte °C pe oră iau pereții pentru fiecare °C cu care sunt mai reci decât camera (le dau înapoi când sunt mai calzi) |
+| pereți | `wall` din `model` | temperatura lor de acum, urmărită din temperatura camerei |
+
+**Exemplu** (camera din secțiunea 2 cu g = 0,3, pereții la temperatura camerei,
+18 °C, afară 5 °C, pornind la rece): 18 → 19 °C durează **95 de minute** în loc de
+87, dar 18 → 21 °C durează **274 de minute** în loc de 186: cu cât încălzirea e mai
+lungă, cu atât contează mai mult pereții. Cu pereții încă la 16 °C, după câteva zile
+de absență, 18 → 21 °C durează **505 minute**.
+
+- Cei 24 de candidați din secțiunea 5 se învață încă o dată, cu g ca necunoscută în
+  plus la cele mai mici pătrate. Primii 24 rămân exact cum erau, deci nu se pierde
+  nimic din ce s-a învățat.
+- g se folosește doar când **se vede clar**: la cel puțin 3 erori standard de 0, după
+  16 intervale (8 ore); și doar când candidatul cu pereți prezice mai bine decât cei
+  fără. O cameră ușoară rămâne fără pereți. Într-o cameră care a învățat înainte de
+  actualizare pereții se folosesc după o săptămână, ca orice candidat adăugat mai târziu
+  (secțiunea 5).
+- O singură întârziere, 720 de minute (12 ore), pentru orice cameră: în alte
+  simulări, trei întârzieri împreună (180, 360 și 720) nu au prezis mai bine.
+- Fără temperatură de afară în casă (secțiunea 8) pereții nu se învață.
+
+### Termostate și TRV-uri care se reglează singure
+
+Un TRV se deschide din ce în ce mai puțin când camera se apropie de țintă, apoi o
+ține aproape închis. Multe raportează în tot acest timp *încălzește*. Luată drept
+încălzire completă, ar părea că încălzirea abia ridică temperatura, iar pornirea
+anticipată ar începe cu ore prea devreme.
+
+În astfel de camere se învață **doar din încălzirea de pe drumul spre țintă**:
+
+- nu la mai puțin de **0,1 °C** de țintă (un pas al unui senzor obișnuit);
+- nu după ce camera a ajuns acolo, până când e din nou cu mai mult de **1 °C** sub
+  țintă sau până când ținta crește (următoarea încălzire).
+
+Din intervalele fără încălzire se învață ca înainte. Cât timp camera doar își ține
+ținta, săptămâni la rând, modelul învățat rămâne în folosință.
+
+**Unde se aplică:** la termostatele și TRV-urile comandate prin temperatură sau
+presetare. Nu la Generic Thermostat, relee, comanda *Pornit / oprit* și TRV-urile
+încălzite după senzorul camerei (cererea lor de căldură după senzorul camerei):
+acestea încălzesc complet sau deloc și se învață din toată încălzirea lor.
+
+**După actualizare** o astfel de cameră păstrează modelul pe care îl are. Unul nou
+învață alături după această regulă și îi ia locul după ce a învățat (secțiunea 6), de
+obicei în una – două săptămâni (în simulările de mai jos, jumătate dintre camere în 5
+zile, nouă din zece în 12). Nimic nu o ia de la început.
+
+### Simulări
+
+**Case fictive**, cu numere alese la întâmplare în limite plauzibile, nu măsurători:
+899 cu *Anticipare maximă* de 120 de minute și 300 cu 240, jumătate cu relee și
+jumătate cu aparate care se reglează singure, cu pereți de la ușori la grei, de la
+calorifere la pardoseală, câte 40 de zile. Fizica are trei mase (aer, pereți interiori,
+pereți exteriori), deci nu e chiar modelul care se învață. Fiecare versiune își conduce
+propria casă și își decide singură pornirile. Printre case: un senzor de 0,5 °C sau unul
+lent, *încălzește* raportat tot timpul, centrala oprită noaptea, o fereastră fără senzor,
+gătit, seri pe Oprit, o încălzire abia suficientă, ținte schimbate de mână, temperatura
+lipsă, două săptămâni la aceeași țintă, reporniri. Zilele 26 – 39: cu câte minute înainte
+de oră e gata camera (media) / dimineți cu peste 15 minute întârziere:
+
+| Cameră, *Anticipare maximă* | înainte (2.7.4rc7) | actualizată în ziua 14 | nouă din ziua 0 |
+|---|---|---|---|
+| Relee, 120 | 11 / 22,9 % | 8 / 23,1 % | 8 / 23,0 % |
+| Relee, 240 | 19 / 5,5 % | 13 / 6,5 % | 13 / 6,1 % |
+| Se reglează singure, 120 | 34 / 27,7 % | 16 / 28,0 % | 14 / 28,0 % |
+| Se reglează singure, 240 | 106 / 18,9 % | 45 / 19,7 % | 30 / 19,6 % |
+
+Câștigul e mai puțin timp încălzit degeaba înainte de oră. Diminețile întârziate nu se
+împuținează: cele mai multe vin din *Anticipare maximă* sau dintr-o încălzire
+prea slabă pentru ziua respectivă. Cu un maxim de 240 de minute sunt puțin mai multe,
+pentru că o pornire care nu mai e cu ore prea devreme cade de ambele părți ale orei.
+
+---
+
+## 12. Limite
 
 - **Curba de temperatură este o linie dreaptă.** O centrală a cărei curbă se
   îndoaie sau care ajunge la temperatura maximă a apei la ger se învață ca
@@ -598,8 +693,8 @@ rulări. De aceea există un singur termen.
   cel mult 5 %, iar cu senzorul de 0,5 °C dar zile cu temperaturi diferite tot
   cu cel mult 5 %. Se corectează singur când apar zile cu alte temperaturi;
   *Pornirea anticipată maximă* a camerei limitează în continuare pornirea.
-- **Diferențele de la o zi la alta nu se învață.** Oamenii, gătitul sau pereții
-  mai reci după o absență lungă schimbă camera; metoda celor mai mici pătrate
+- **Diferențele de la o zi la alta nu se învață.** Oamenii sau gătitul
+  schimbă camera; metoda celor mai mici pătrate
   le face media. Soarele se învață ca medie pe orele în care ajunge în cameră:
   jaluzelele trase, zăpada de afară sau un copac cu sau fără frunze îl schimbă
   până când ultimele săptămâni îl urmează.
@@ -618,7 +713,7 @@ rulări. De aceea există un singur termen.
 
 ---
 
-## 12. Unde se vede
+## 13. Unde se vede
 
 **`sensor.<cameră>_heating_rate`** – stare: minute pe grad cu încălzirea
 complet pornită, la temperatura camerei și cea de afară de acum (`min/°C` sau
@@ -638,7 +733,7 @@ complet pornită, la temperatura camerei și cea de afară de acum (`min/°C` sa
 | `error_per_hour` | eroarea obișnuită de predicție a unui interval (°C pe oră) |
 | `minutes_per_degree` | minute pe grad la −10 / 0 / 10 / 20 °C (14 / 32 / 50 / 68 °F) afară |
 | `hours_heating`, `hours_idle`, `hours_needed` | progresul învățării (secțiunea 6) |
-| `model` | modelul în °C (h, c, k, s, τ, τ_off, q, pierdere constantă, temperatura medie de afară, `band` și `inertia_control`: cum pornește și oprește dispozitivul încălzirea) pentru predicția cardului; gol până se învață |
+| `model` | modelul în °C (h, c, k, s, τ, τ_off, q, g, întârzierea `tau_wall` și temperatura `wall` a pereților (secțiunea 11), pierdere constantă, temperatura medie de afară, `band` și `inertia_control`: cum pornește și oprește dispozitivul încălzirea) pentru predicția cardului; gol până se învață |
 
 **`sensor.<casă>_outdoor_average`** – atributul `sun_forecast`: semnalul solar
 așteptat la fiecare 15 minute pentru următoarele 12 ore (cu entitate meteo).
@@ -684,7 +779,9 @@ de o zi), `limit` (*Anticipare maximă*), `learned`, `outdoor`, `from` și `to` 
 O pornire întârziată cu `predicted` peste `limit` vine din limită, nu din model.
 Pornirile dinainte de 2.7.4 au doar `at`, `preset`, `started` și `offset`.
 
-`thermal_model` cu toate numerele modelului și cei zece
-candidați de inerție (fiecare cu h, c, k, s, eroarea, `outdoor_spread`,
+`thermal_model` cu toate numerele modelului, pereții (`walls`, `wall_temperature`,
+`wall_candidates`, secțiunea 11), dacă în cameră se învață doar pe drumul spre țintă
+(`learned_on_approach`) și modelul care învață alături de cel folosit (`next_model`),
+și cei 24 de candidați de inerție (fiecare cu h, c, k, s, eroarea, `outdoor_spread`,
 abaterea temperaturilor de afară ale încălzirii lui, secțiunea 4, și
 `sun_seen`, suma pătratelor semnalului solar, secțiunea 10).

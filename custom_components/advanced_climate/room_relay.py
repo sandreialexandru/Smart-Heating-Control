@@ -48,7 +48,7 @@ class RoomRelay:
         current = self.current_temp
 
         def extreme(heating: bool) -> float:
-            value = learner.model.extreme(current, outdoor, learner.q, heating, sun)
+            value = learner.model.extreme(current, outdoor, learner.q, heating, sun, learner.wall)
             if not heating:
                 self._inertia_peak = value
             return value

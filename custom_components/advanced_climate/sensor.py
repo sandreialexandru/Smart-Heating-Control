@@ -39,7 +39,7 @@ from .const import (
 )
 from .entity import HOUSE_ENTITY_KEYS, ROOM_ENTITY_KEYS, HouseEntity, RoomEntity, entity_map
 from .house import RULE_TIME_GROUPS, House
-from .learning import LEARNED_WINDOWS, WINDOW_MINUTES
+from .learning import LEARNED_WINDOWS, WALL_TAU, WINDOW_MINUTES
 from .room import Room
 from .schedule import profiles_to_dict
 from .util import delta_from_celsius, from_celsius, iso
@@ -597,6 +597,10 @@ class HeatingRateSensor(RoomEntity, SensorEntity):
                 "tau": model.tau,
                 "tau_off": model.tau_fade,
                 "q": round(learner.q, 4),
+                # The walls: how much heat they take, their delay and temperature.
+                "g": model.g,
+                "tau_wall": WALL_TAU,
+                "wall": None if learner.wall is None else round(learner.wall, 3),
                 "constant_loss": model.constant_loss,
                 "outdoor_mean": model.outdoor_mean,
                 # How the heating is switched around the target (°C below and

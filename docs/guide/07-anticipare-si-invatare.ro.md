@@ -44,6 +44,13 @@ Nu trebuie introdus nimic despre casă (calorifere, izolație, centrală,
   căldură o vreme. Calorifere: de obicei 10 – 30 de minute; încălzire în
   pardoseală: ore. Nu se setează nimic: se învață.
 
+Într-o **cameră grea** (cărămidă, beton) pereții iau o parte din căldură: se încălzește
+repede la început, apoi mai încet. Sunt urmăriți și ei, după ce se văd clar în
+măsurători. **TRV-urile și termostatele care se reglează singure** raportează încălzire
+și când sunt aproape închise, deci într-o astfel de cameră se învață doar din încălzirea
+de pe drumul spre țintă. Nu se setează nimic pentru niciuna dintre ele. Detalii în
+[Cum învață integrarea](../learning.ro.md#11-pereții-și-termostatele-care-se-reglează-singure).
+
 **Exemplu** (valori presupuse pentru exemplu): încălzire 2 °C pe oră, fără
 curbă de temperatură, pierdere
 0,05 pe oră pentru fiecare grad de diferență, inerție 30 de minute. La 19 °C în

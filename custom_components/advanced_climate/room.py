@@ -110,7 +110,7 @@ from .engine import (
     optimal_schedule,
     optimal_stop_state,
 )
-from .learning import ThermalLearner
+from .learning import Approach, ThermalLearner
 from .preheat import PreheatTracker
 from .presence import PresenceDebouncer
 from .room_alerts import RoomAlerts
@@ -262,6 +262,13 @@ class Room(
         self.child_lock = bool(stored.get("child_lock", False))
         # The thermal model of the room (heating, heat loss and inertia).
         self.learner = ThermalLearner.from_dict(stored.get("thermal"))
+        # Devices that regulate by themselves: only the heating on the way to the
+        # target is learned from. A model learned before from all of it stays in
+        # use while the next one learns beside it, until that one is ready.
+        self._approach = Approach()
+        self.learned_on_approach = bool(stored.get("thermal_approach", False))
+        waiting = stored.get("thermal_next")
+        self.learner_next = ThermalLearner.from_dict(waiting) if waiting else None
         self.runtime_s = float(stored.get("runtime_s", 0.0))
         self.observed_temps: dict[str, float] = {
             str(k): float(v) for k, v in (stored.get("observed_temps") or {}).items()
@@ -575,6 +582,8 @@ class Room(
             "override": override,
             "child_lock": self.child_lock,
             "thermal": self.learner.as_dict(),
+            "thermal_approach": self.learned_on_approach,
+            "thermal_next": None if self.learner_next is None else self.learner_next.as_dict(),
             "runtime_s": round(self.runtime_s, 1),
             "observed_temps": self.observed_temps,
             "preset_stale": self.preset_stale,
@@ -881,6 +890,7 @@ class Room(
     def reset_learning(self) -> None:
         """Forget the learned thermal model (it is learned again from now)."""
         self.learner.reset()
+        self.learner_next = None
         self.house.async_save()
 
     # ------------------------------------------------------------------

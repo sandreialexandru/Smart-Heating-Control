@@ -403,6 +403,9 @@ class Room(
         self.stop_cancelled = False
         # Optimal start / stop expected for the next scheduled change.
         self.next_estimate: dict[str, Any] | None = None
+        # The expected start shown on the card, kept a few minutes: what it was
+        # worked out from, when, and the result (see expected_start).
+        self._expected_start: tuple[tuple, datetime, dict[str, Any]] | None = None
         # A relay that should switch but waits for its minimum on / off time.
         self.relay_waiting: str | None = None
         # Stopped early by the learned inertia: the temperature it still reaches (°C).
@@ -1116,6 +1119,7 @@ class Room(
             self.level_temp(state.next_preset) if state and state.next_preset else None,
             self.current_temp,
             state.preset if state and decision.rule == RULE_SCHEDULE else None,
+            self._start_plan() if decision.rule == RULE_OPTIMAL_START else None,
         )
         force, self._force_apply = self._force_apply, False
         await self._async_apply(primary, force=force)

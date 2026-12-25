@@ -66,12 +66,23 @@ GitHub releases.
 - 💬 **Errors that say what to do**: a thermostat already used by another room, or by
   the house as its heat source, now comes with the way out.
 - 💬 **TRV calibration**: the field shows an example of the entity to pick.
+- 📊 **The optimal starts in the diagnostics**: for each of the last ones the minutes
+  predicted, the minutes it took and the *Maximum early start*, so it shows
+  whether a late start comes from the learning or from the limit.
 - 📝 **A debug log worth reading**: with debug logging on, SHC writes what every room
   decides, each command it sends and what the device answers.
 - 📖 Guide: the card missing on the phone, and the debug log.
 
 ### Fixed
 
+- 🌙 **The optimal start shown in the evening**: the card counted from the temperature
+  of now, so with a room still warm it said *not needed* for the next morning, or
+  hours too late. It now counts the cooling until then. The start itself was right
+  and is unchanged.
+- 🌡️ **Radiators and floors cool down while nothing is learned**: after the mode
+  *Off* or *Summer*, or after Home Assistant was off for hours, the prediction took
+  them for as warm as before the pause, so the first optimal start could begin much too late,
+  mostly with underfloor heating. What the rooms learned is kept by the update.
 - 🔁 **No short switch between the two heat sources** when the chosen one comes
   back while the criterion waits to go to the other one, already heating in its
   place: that one goes on (before: the chosen one for a few minutes, then back).

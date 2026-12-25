@@ -240,7 +240,8 @@ class RoomHeating:
                 house.sun_now,
             )
         else:
-            self.learner.cancel()
+            # Nothing to learn, but the radiators cool down all the same.
+            self.learner.follow(now, self.heating)
 
     def _devices_unavailable(self) -> bool:
         """True when the room has devices and none of them is available: what the

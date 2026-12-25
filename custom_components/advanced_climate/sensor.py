@@ -675,17 +675,20 @@ def _estimate(room: Room, unit: str) -> dict[str, Any] | None:
         return None
     change = estimate["change"]
     started = estimate.get("started_at")
+    # The start ahead as the room is expected to be by then; the room itself
+    # starts by the estimate of the moment.
+    shown = {**estimate, **(room.expected_start(dt_util.utcnow()) or {})}
     return {
         "kind": estimate["kind"],
         "at": iso(change),
         "preset": estimate["preset"],
         "sent_as": "preset" if room.sends_preset(estimate["preset"]) else "temperature",
         "temperature": _t(room.level_temp(estimate["preset"]), unit, 1),
-        "minutes": round(estimate["minutes"]),
-        "starts_at": iso(change - timedelta(minutes=estimate["minutes"])),
+        "minutes": round(shown["minutes"]),
+        "starts_at": iso(change - timedelta(minutes=shown["minutes"])),
         "started_at": iso(started) if started else None,
-        "outdoor": _t(estimate["outdoor"], unit, 1),
-        "outdoor_source": estimate["outdoor_source"],
+        "outdoor": _t(shown["outdoor"], unit, 1),
+        "outdoor_source": shown["outdoor_source"],
         "learned": estimate["learned"],
     }
 

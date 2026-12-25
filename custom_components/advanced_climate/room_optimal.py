@@ -31,7 +31,7 @@ from .engine import (
     KIND_OFF,
     optimal_period,
 )
-from .learning import MAX_MINUTES, SunAhead
+from .learning import MAX_MINUTES, SunAhead, expected_start
 from .schedule import (
     ScheduleState,
 )
@@ -43,6 +43,11 @@ from .util import (
 
 if TYPE_CHECKING:
     from .house import House
+
+
+# How long the expected start shown on the card stands before it is worked out
+# again (sooner when the room, the schedule or the learned model changed).
+EXPECTED_START_KEEP = timedelta(minutes=5)
 
 
 class RoomOptimal:
@@ -196,13 +201,127 @@ class RoomOptimal:
         return {
             "kind": kind,
             "change": change,
+            "from_preset": state.preset,
             "preset": next_preset,
+            "limit": limit,
             "minutes": minutes,
             "needed": needed,
             "outdoor": outdoor,
             "outdoor_source": source,
             "learned": self.learner.model.learned,
         }
+
+    def _start_plan(self) -> dict[str, Any] | None:
+        """What the running optimal start was worked out with, noted beside how it ended."""
+        estimate = self.next_estimate
+        if estimate is None or estimate["kind"] != RULE_OPTIMAL_START:
+            return None
+        needed = estimate["needed"]
+        return {
+            # None: the learned model does not get there within a day.
+            "predicted": None if needed is None or needed >= MAX_MINUTES else round(needed),
+            "limit": round(estimate["limit"]),
+            "learned": estimate["learned"],
+            "outdoor": estimate["outdoor"],
+        }
+
+    def expected_start(self, now: datetime) -> dict[str, Any] | None:
+        """When the next optimal start is expected to begin, for the card only.
+
+        ``optimal_estimate`` counts from the temperature of now: right at the
+        moment of the start, but in the evening the room is still warm and
+        needs little. Here the room first cools down (or is held at the level
+        of now) until then. Nothing in the room starts or wakes up by it. None
+        when there is nothing to work out: the estimate of now stands.
+        """
+        estimate = self.next_estimate
+        model = self.learner.model
+        if (
+            estimate is None
+            or estimate["kind"] != RULE_OPTIMAL_START
+            or estimate.get("started_at") is not None
+            or not model.learned
+            or self.current_temp is None
+        ):
+            return None
+        change = estimate["change"]
+        level = self.level_temp(estimate["from_preset"])
+        target = self.level_temp(estimate["preset"])
+        if level is None or target is None or change <= now:
+            return None
+        band = self.prediction_band()
+        outdoor_now = self.house.outdoor_now
+        key = (change, level, target, estimate["limit"], band, model, self.current_temp)
+        key = (*key, outdoor_now, self.heating)
+        kept = self._expected_start
+        if kept is not None and kept[0] == key and now - kept[1] < EXPECTED_START_KEEP:
+            return kept[2]
+        result = self._expected_start_from(now, change, level, target, estimate["limit"], band)
+        self._expected_start = (key, now, result)
+        return result
+
+    def _expected_start_from(
+        self,
+        now: datetime,
+        change: datetime,
+        level: float,
+        target: float,
+        limit: float,
+        band: tuple[float, float, bool] | None,
+    ) -> dict[str, Any]:
+        """Work out ``expected_start``: the minutes before the change and the outdoor temperature."""
+        house, model = self.house, self.learner.model
+        remaining = (change - now).total_seconds() / 60
+        hours: dict[int, float | None] = {}
+
+        def outdoor(minute: float) -> float | None:
+            hour = int(minute // 60)
+            if hour not in hours:
+                begin = now + timedelta(hours=hour)
+                hours[hour] = house.outdoor_between(begin, begin + timedelta(hours=1))[0]
+            return hours[hour]
+
+        def hold(temp: float, heating: bool) -> tuple[float | None, bool]:
+            if band is None:
+                return (None, False) if temp > level else (level, True)
+            if temp <= level - band[0]:
+                return None, True
+            return None, heating and temp < level + band[1]
+
+        def period(minute: float, temp: float, q: float) -> tuple[float, float | None, str]:
+            """As ``optimal_estimate`` will find it at that minute."""
+            sun = house.sun_ahead(now + timedelta(minutes=minute))
+
+            def minutes_for(out: float | None) -> float | None:
+                found = model.minutes_to_heat(temp, target, out, q, sun)
+                return float(MAX_MINUTES) if found is None else found
+
+            return optimal_period(
+                limit,
+                minutes_for,
+                lambda length: house.outdoor_between(change - timedelta(minutes=length), change),
+                outdoor(minute),
+            )
+
+        begins = expected_start(
+            model,
+            float(self.current_temp),  # type: ignore[arg-type]
+            self.learner.q,
+            remaining,
+            limit,
+            hold,
+            outdoor,
+            lambda minute, temp, q: period(minute, temp, q)[0],
+            house.sun_ahead(now),
+            self.heating,
+        )
+        minutes = 0.0 if begins is None else remaining - begins
+        out, source = (
+            house.outdoor_between(change - timedelta(minutes=minutes), change)
+            if minutes > 0
+            else (house.outdoor_now, "now")
+        )
+        return {"minutes": minutes, "outdoor": out, "outdoor_source": source}
 
     def stop_forecast(self, now: datetime) -> dict[str, Any] | None:
         """During an optimal stop: the expected temperature at the scheduled change."""

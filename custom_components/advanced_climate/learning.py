@@ -140,6 +140,10 @@ TURN_MARGIN = 0.05
 # Predictions look at most this far ahead (minutes), in steps of one minute.
 MAX_MINUTES = 24 * 60
 
+# The expected optimal start of the card is looked for in steps of this many
+# minutes, then to the minute between two of them.
+START_SCAN_MINUTES = 15
+
 
 def _fits() -> list[_Fit]:
     """A fresh fit for every candidate."""
@@ -322,6 +326,80 @@ class ThermalModel:
                 # Within the last minute, in proportion.
                 return minute - 1 + (limit - previous) / (t - previous)
         return None
+
+
+def expected_start(
+    model: ThermalModel,
+    indoor: float,
+    q: float,
+    remaining: float,
+    limit: float,
+    hold: Callable[[float, bool], tuple[float | None, bool]],
+    outdoor: Callable[[float], float | None],
+    needed: Callable[[float, float, float], float],
+    sun: SunAhead | None = None,
+    heating: bool = False,
+) -> float | None:
+    """Minutes from now until the optimal start is expected to begin (None: not needed).
+
+    The room is followed minute by minute until then: it cools down, and its
+    heating holds the level of now. The start begins at the first moment when
+    heating up takes as long as the time left (at most ``limit``): the rule the
+    room starts by. For the card only; the start itself is worked out from the
+    temperature of the moment.
+
+    ``remaining``: minutes until the change. ``hold(t, heating)``: how the heating
+    holds the level of now: the temperature a device that regulates by itself keeps
+    (None: above it, or a device that only switches), and whether it heats.
+    ``outdoor(minute)`` and ``sun(minute)``: expected that many minutes from now.
+    ``needed(minute, t, q)``: minutes to heat up from ``t`` and ``q`` at that minute.
+    ``heating``: whether it heats now.
+    """
+    step = max(1.0, remaining / MAX_MINUTES)
+    earliest = max(0.0, remaining - limit)
+    t, minute = indoor, 0.0
+    path: list[tuple[float, float, float]] = []
+    while True:
+        if minute >= earliest - 1e-6:
+            path.append((minute, t, q))
+        length = min(step, remaining - minute)
+        if minute < earliest:
+            length = min(length, earliest - minute)  # its first moment exactly
+        if length <= 1e-6:
+            break
+        out = outdoor(minute)
+        held, heating = hold(t, heating)
+        signal = 0.0 if sun is None or model.s == 0 else sun(minute + length / 2)
+        after_q, mean = _q_after(q, 1.0 if heating else 0.0, length, model.tau, model.tau_off)
+        after = t + model.rate(t, out, mean, signal) * length / 60
+        if held is not None and after >= held:
+            # Kept there by a device that regulates by itself: just the heat the room loses.
+            full, idle = model.rate(held, out, 1.0, signal), model.rate(held, out, 0.0, signal)
+            share = -idle / (full - idle) if full > idle else 0.0
+            # (above it the sun or a warm day may still take the room.)
+            after = held + max(0.0, idle) * length / 60
+            after_q = min(1.0, max(0.0, share))
+        t, q = after, after_q
+        minute += length
+
+    def due(index: int) -> bool:
+        at, temp, heat = path[index]
+        left = remaining - at
+        return left > 0 and needed(at, temp, heat) >= left
+
+    # The first moment it is due: looked for in steps, then between two of them.
+    stride = max(1, round(START_SCAN_MINUTES / step))
+    previous = -1
+    for index in [*range(0, len(path) - 1, stride), len(path) - 2]:
+        if index < 0 or index <= previous or not due(index):
+            previous = max(previous, index)
+            continue
+        low, high = previous, index
+        while high - low > 1:
+            middle = (low + high) // 2
+            low, high = (low, middle) if due(middle) else (middle, high)
+        return path[high][0]
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -537,6 +615,18 @@ class _Fit:
         return fit
 
 
+def _saved_q_time(data: dict) -> tuple[datetime | None, float]:
+    """When the saved q was worked out and the heating then; (None, 0) when not saved."""
+    try:
+        at = datetime.fromisoformat(data["q_at"])
+        heating = float(data["q_input"])
+    except (KeyError, TypeError, ValueError):
+        return None, 0.0
+    if at.tzinfo is None or heating not in (0.0, 1.0):
+        return None, 0.0
+    return at, heating
+
+
 @dataclass(slots=True)
 class ThermalLearner:
     """Learn the thermal model of a room (see the module docstring)."""
@@ -556,6 +646,10 @@ class ThermalLearner:
     _minutes: float = 0.0
     _disturbed: bool = False
     _model: ThermalModel | None = None
+    # When the q of the candidates was worked out last, and the heating since then
+    # (1 on, 0 off): after a pause q follows it over the time that passed.
+    _q_at: datetime | None = None
+    _q_input: float = 0.0
 
     # ------------------------------------------------------------------ model
     @property
@@ -642,10 +736,11 @@ class ThermalLearner:
         u = 1.0 if heating else 0.0
         last = self._last
         if current is None:
-            self._drop()
-            self._last = None
+            self.follow(now, heating)
             return False
         if last is None:
+            # The first one after a pause (off, summer, a restart, no temperature).
+            self._advance_q(now, u)
             self._last = (now, current, outdoor, u, sun_now)
             self._begin(now, current)
             return False
@@ -665,6 +760,7 @@ class ThermalLearner:
                 # Without inertia, the heating reaches the room as it starts.
                 fit.q = u
         self._last = (now, current, outdoor, u, sun_now)
+        self._q_at, self._q_input = now, u
         if minutes > MAX_GAP_MINUTES:
             self._begin(now, current)
             return False
@@ -727,6 +823,30 @@ class ThermalLearner:
             fit.q_area = 0.0
             fit.q_out_area = 0.0
 
+    def _advance_q(self, now: datetime, u: float) -> None:
+        """Bring q to ``now``, with the heating as it was since the last time; ``u`` from now on."""
+        if self._q_at is not None:
+            minutes = (now - self._q_at).total_seconds() / 60
+            if minutes > 0:
+                for fit in self.fits:
+                    fit.q, _ = _q_after(fit.q, self._q_input, minutes, fit.tau, fit.tau_off)
+        for fit in self.fits:
+            if fit.pair == (0.0, 0.0):
+                fit.q = u
+        self._q_at, self._q_input = now, u
+
+    def follow(self, now: datetime, heating: bool) -> None:
+        """Learn nothing, but keep following how warm the radiators (or the floor) are.
+
+        For the time that is not learned from (mode Off or Summer, outside the
+        heating season, no room temperature): they cool down then as well, or
+        warm up when the frost protection heats.
+        """
+        if self._last is not None:
+            self._drop()
+            self._last = None
+        self._advance_q(now, 1.0 if heating else 0.0)
+
     def cancel(self) -> None:
         """Drop the stretch being collected (e.g. outside the heating season)."""
         self._drop()
@@ -752,6 +872,9 @@ class ThermalLearner:
             "heat_windows": self.heat_windows,
             "idle_windows": self.idle_windows,
             "outdoor": [self.outdoor_sum, self.outdoor_weight],
+            # Not in the older data: read apart, so what was learned stays valid.
+            "q_at": None if self._q_at is None else self._q_at.isoformat(),
+            "q_input": self._q_input,
         }
 
     @classmethod
@@ -783,4 +906,5 @@ class ThermalLearner:
         obj.fits = fits
         obj.heat_windows, obj.idle_windows = heat, idle
         obj.outdoor_sum, obj.outdoor_weight = outdoor_sum, outdoor_weight
+        obj._q_at, obj._q_input = _saved_q_time(data)
         return obj

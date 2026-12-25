@@ -155,6 +155,15 @@ Nothing is kept per stretch: only the sums of the least squares (section 4),
 so the memory does not grow and a restart keeps everything learned (the
 stretch in progress is dropped).
 
+**q goes on while nothing is learned.** In mode Off or Summer, outside the
+heating season and while the room temperature is missing, q still follows the
+heating, so the radiators or the floor cool down in the model as well. After
+Home Assistant was off, q is brought up to date over the time that passed, with
+the last known state of the heating (the devices keep their target meanwhile).
+Example: a floor heating (h = 1.6, k = 0.04, τ = 180, τ_off = 540 minutes) from
+18 to 21 °C at 0 °C outdoors needs **530 minutes** from cold; taken for still
+warm (q = 1) it would seem to need only 220.
+
 ---
 
 ## 4. How heating and loss are calculated
@@ -315,6 +324,17 @@ For the next scheduled change to a warmer level (for example *Sleep* 18 °C →
    maximum of 120 minutes the start is at 07:00 − 120 minutes = 05:00, else at
    07:00 − 186 minutes = 03:54;
 4. once started it continues until 07:00, even if the room gets warm earlier.
+
+**Shown the evening before.** The start is worked out from the temperature of
+the moment, again and again, so it is right when it begins. In the evening
+that same calculation says little: at 22:00 the room is still at 21 °C and
+seems to need nothing. The card therefore follows the room ahead: it cools
+down without heating, is held at the level of now (*Sleep*, with the
+tolerances of the room), and the first moment when heating up takes as long as the
+time left is the one shown. Example: the room of section 2, 21 °C at 22:00
+with warm radiators (q = 1), *Sleep* 18 °C with tolerances of 0.3 °C, *Home*
+21 °C at 07:00, 5 °C outdoors, a maximum of 240 minutes: shown **03:45**. Only
+the card uses it: the room starts and wakes up by the calculation of the moment.
 
 **Already heating.** q of now is used: a room whose radiators are already warm
 needs less. Example: the room of section 2, 18 → 21 °C at 0 °C, with q = 0.5:
@@ -648,7 +668,15 @@ thermostats and TRVs that regulate by themselves, and a Generic Thermostat
 whose tolerances cannot be read (one set up in YAML). Then the prediction
 holds the target and draws the heating as one period.
 
-**Diagnostics** – `thermal_model` with all the numbers of the model and the
+**Diagnostics** – `optimal_starts`: how the last optimal starts of the room ended
+(at most 100): `at` (the time of the level), `started`, `offset` (minutes after that
+time, negative before it, empty when not reached), `took` (minutes from the start until
+the level was reached), `predicted` (minutes the model expected; empty when more
+than a day), `limit` (*Maximum early start*), `learned`, `outdoor`, `from` and `to`
+(°C). A late start with `predicted` above `limit` is due to the limit, not to the
+model. Starts from before 2.7.4 have only `at`, `preset`, `started` and `offset`.
+
+`thermal_model` with all the numbers of the model and the
 ten inertia candidates (each with its h, c, k, s, error, `outdoor_spread`, the
 deviation of the outdoor temperatures of its heating, section 4, and
 `sun_seen`, the sum of the squared sun signals, section 10).

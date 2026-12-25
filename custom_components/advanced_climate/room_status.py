@@ -158,6 +158,9 @@ class RoomStatus:
             ),
             "levels": {p: self.level_temp(p) for p in PRESETS},
             "thermal_model": self._model_info(),
+            # How the optimal starts ended, with the minutes predicted and the ones
+            # they took (°C and minutes; the ones before 2.7.4 without the prediction).
+            "optimal_starts": list(self.preheats.results),
             "runtime_hours": round(self.runtime_s / 3600, 2),
             "second_device": self.second_info(),
             "decisions": list(self.decisions),

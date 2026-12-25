@@ -106,6 +106,11 @@ minutes the start is at 07:00 − 120 = **05:00** (without the limit it would be
 The integration wakes up exactly at the calculated start, not only at the
 periodic check.
 
+**The time on the card in the evening.** The card shows when the start is
+expected, counting that the room cools down until then. The start itself is worked
+out from the temperature of the moment, so the time shown may still move a little
+overnight.
+
 **Beware of waits that are not learned.** The learned minutes start when the
 room really heats. The time the room asks for heat while the source waits (the
 minimum off time, *Rooms needed to start the heat source* above 1, a secondary

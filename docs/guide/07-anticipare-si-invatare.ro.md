@@ -107,6 +107,10 @@ minute = 03:54).
 Integrarea se trezește exact la momentul calculat al pornirii, nu doar la
 verificarea periodică.
 
+**Ora din card, seara.** Cardul arată ora la care e de așteptat pornirea, ținând cont
+că până atunci camera se răcește. Pornirea propriu-zisă se calculează din
+temperatura de moment, deci ora afișată se mai poate mișca puțin peste noapte.
+
 **Atenție la așteptări care nu se învață.** Minutele învățate încep când camera
 chiar încălzește. Timpul în care camera cere căldură dar sursa așteaptă (timpul
 minim oprit, *Camere necesare pentru pornirea sursei* mai mare de 1, o cameră

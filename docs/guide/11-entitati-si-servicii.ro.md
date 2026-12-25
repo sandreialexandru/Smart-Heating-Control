@@ -312,7 +312,8 @@ dashboard ca buton sau se pornește prin voce.
 
 Pe pagina integrării, **⋮ → Descarcă diagnosticul** dă configurația, învățarea
 fiecărei camere (`thermal_model`: numerele învățate și cei zece candidați de
-inerție cu erorile lor) și ultimele 100 de decizii ale
+inerție cu erorile lor), cum s-au încheiat ultimele porniri anticipate (`optimal_starts`:
+minutele prezise și cele reale) și ultimele 100 de decizii ale
 fiecărei camere. E util la
 raportarea unei probleme. Datele personale sunt lăsate deoparte (apar ca
 `**REDACTED**`): destinatarii alertelor, persoanele și unde sunt, zonele

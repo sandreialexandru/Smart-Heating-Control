@@ -160,6 +160,15 @@ Nu se păstrează nimic pe interval: doar sumele metodei celor mai mici pătrate
 (secțiunea 4), deci memoria nu crește, iar o repornire păstrează tot ce s-a
 învățat (intervalul în curs se pierde).
 
+**q continuă cât nu se învață.** În modul Oprit sau Vară, în afara sezonului de
+încălzire și cât lipsește temperatura camerei, q urmează în continuare încălzirea, deci
+caloriferele sau pardoseala se răcesc și în model. După ce Home Assistant a fost
+oprit, q e adus la zi pentru timpul trecut, cu ultima stare cunoscută a încălzirii
+(dispozitivele își păstrează ținta între timp). Exemplu: o încălzire în pardoseală
+(h = 1,6, k = 0,04, τ = 180, τ_off = 540 de minute) de la 18 la 21 °C, la 0 °C
+afară, are nevoie de **530 de minute** pornind de la rece; crezută încă
+caldă (q = 1), ar părea că are nevoie de doar 220.
+
 ---
 
 ## 4. Cum se calculează încălzirea și pierderea
@@ -322,6 +331,16 @@ Pentru următoarea schimbare programată spre un nivel mai cald (de exemplu
    de minute = 05:00, altfel la 07:00 − 186 de minute = 03:54;
 4. odată pornită continuă până la 07:00, chiar dacă se încălzește camera mai
    devreme.
+
+**Afișată din seara dinainte.** Pornirea se calculează din temperatura de moment,
+din nou și din nou, deci e corectă când începe. Seara, același calcul spune
+puțin: la 22:00 camera e încă la 21 °C și pare că nu are nevoie de nimic. De
+aceea cardul urmărește camera înainte: se răcește fără încălzire, e ținută la
+nivelul de acum (*Somn*, cu toleranțele camerei), iar primul moment în care încălzirea
+durează cât timpul rămas e cel afișat. Exemplu: camera din secțiunea 2, 21 °C la
+22:00 cu caloriferele calde (q = 1), *Somn* 18 °C cu toleranțe de 0,3 °C, *Acasă*
+21 °C la 07:00, 5 °C afară, un maxim de 240 de minute: se afișează **03:45**.
+Doar cardul o folosește: camera pornește și se trezește după calculul de moment.
 
 **Deja încălzește.** Se folosește q de acum: o cameră cu caloriferele deja
 calde are nevoie de mai puțin. Exemplu: camera din secțiunea 2, 18 → 21 °C la
@@ -657,7 +676,15 @@ TRV-urile care se reglează singure și un Generic Thermostat ale cărui toleran
 nu se pot citi (unul configurat în YAML). Atunci predicția ține ținta și
 desenează încălzirea ca o singură perioadă.
 
-**Diagnostic** – `thermal_model` cu toate numerele modelului și cei zece
+**Diagnostic** – `optimal_starts`: cum s-au încheiat ultimele porniri anticipate ale
+camerei (cel mult 100): `at` (ora nivelului), `started`, `offset` (minute după acea
+oră, negativ înainte de ea, gol când nu s-a ajuns), `took` (minute de la pornire până
+la atingerea nivelului), `predicted` (minutele așteptate de model; gol când e mai mult
+de o zi), `limit` (*Anticipare maximă*), `learned`, `outdoor`, `from` și `to` (°C).
+O pornire întârziată cu `predicted` peste `limit` vine din limită, nu din model.
+Pornirile dinainte de 2.7.4 au doar `at`, `preset`, `started` și `offset`.
+
+`thermal_model` cu toate numerele modelului și cei zece
 candidați de inerție (fiecare cu h, c, k, s, eroarea, `outdoor_spread`,
 abaterea temperaturilor de afară ale încălzirii lui, secțiunea 4, și
 `sun_seen`, suma pătratelor semnalului solar, secțiunea 10).

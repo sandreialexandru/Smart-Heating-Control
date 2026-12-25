@@ -312,7 +312,8 @@ dashboard as a button, or start it by voice.
 
 On the integration page, **⋮ → Download diagnostics** gives the configuration,
 the learning of every room (`thermal_model`: the learned numbers and the ten
-inertia candidates with their errors) and the last 100 decisions of every room. Useful
+inertia candidates with their errors), how its last optimal starts ended (`optimal_starts`:
+the minutes predicted and the real ones) and the last 100 decisions of every room. Useful
 when you report a problem. Personal data is left out (shown as `**REDACTED**`):
 the alert recipients, the people and where they are, the nearby zones, the
 distance and travel-time sensors and the text of the calendar event.

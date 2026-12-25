@@ -56,6 +56,7 @@ trecute mai jos.
 | `HALF_LIFE_DAYS` 7, `CATCH_UP_WINDOWS` o săptămână | learning.py | simulare | cât de repede uită modelul datele vechi |
 | `ROBUST_LIMIT` 2,5, `ROBUST_MIN_WINDOWS` 10, `RIDGE` 0,01 | learning.py | simulare | cât contează datele aberante |
 | `CURVE_MIN_SPREAD` 1,0 °C, `SUN_MIN` 1,0, `SUN_T_MIN` 5,0 | learning.py | simulare | când se învață influența vremii și a soarelui |
+| `START_SCAN_MINUTES` 15, `EXPECTED_START_KEEP` 5 min | learning.py, room_optimal.py | raționament | doar ora de pornire afișată din timp: pasul căutării și cât stă până se recalculează |
 | `DEFAULT_RATE` 1 °C/h | learning.py | raționament | estimarea dinainte de învățare |
 | `TURN_MARGIN` 0,05, `MAX_MINUTES` 24 h, `ESTIMATE_PASSES` 3 | learning.py, engine.py | raționament | precizia și orizontul estimărilor |
 | `TREND_MINUTES` 30, `TREND_MIN` 0,2 °C | trend.py | raționament | când o cameră e afișată ca încălzindu-se sau răcindu-se |

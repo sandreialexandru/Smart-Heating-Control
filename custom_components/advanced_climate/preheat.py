@@ -40,12 +40,16 @@ class PreheatTracker:
         target: float | None,
         current: float | None,
         holding: str | None,
+        plan: dict[str, Any] | None = None,
     ) -> None:
         """One evaluation of the room.
 
         ``preheating``: the decision is the optimal start, for the level
         ``preset`` (``target`` °C) of ``change_at``. Else ``holding`` is the
         level the schedule holds now (None when another rule decides).
+        ``plan``: what the start was worked out with (``predicted`` minutes, the
+        ``limit``...), kept with its result: a start that came late because the
+        limit was shorter is not an error of the learned model.
         """
         if self._late is not None and holding != self._late["preset"]:
             self._late = None
@@ -58,6 +62,7 @@ class PreheatTracker:
                     "target": target,
                     "started": now,
                     "reached": None,
+                    "plan": None if plan is None else {**plan, "from": current, "to": target},
                 }
             active["target"] = target
             if active["reached"] is None and current is not None and current >= target:
@@ -106,6 +111,17 @@ class PreheatTracker:
             "reached": reached.astimezone(UTC).isoformat() if reached else None,
         }
 
+    @staticmethod
+    def _plan(active: dict[str, Any], reached: datetime | None) -> dict[str, Any]:
+        """The minutes it took beside the predicted ones, and what they were worked out with."""
+        if active["plan"] is None:
+            return {}
+        took = None if reached is None else reached - active["started"]
+        return {
+            "took": None if took is None else round(took.total_seconds() / 60),
+            **active["plan"],
+        }
+
     def _note(self, active: dict[str, Any], reached: datetime | None) -> None:
         self._active = None
         if reached is not None and reached > active["at"]:
@@ -119,5 +135,6 @@ class PreheatTracker:
                 "offset": None
                 if reached is None
                 else round((reached - active["at"]).total_seconds() / 60),
+                **self._plan(active, reached),
             }
         )

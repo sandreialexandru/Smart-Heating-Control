@@ -108,6 +108,6 @@ Planul protecțiilor e al lui Andrei. Punctele 1 și 6 sunt corectate după veri
 - o mai cere cineva cu termostat pe fiecare circuit, sau
 - la jarvisquis apar probleme pe care comutatoarele virtuale nu le pot rezolva.
 
-Atunci: după 2.7.4 stabil, pe o ramură alpha, testată de cine o cere. Întâi trebuie aflat cine pornește centrala, fiindcă de asta depinde riscul 6.
+Atunci: pe o ramură alpha, testată de cine o cere, fără să aștepte 2.7.4 stabil (Andrei, 25.12.2026). Întâi trebuie aflat cine pornește centrala, fiindcă de asta depinde riscul 6.
 
 Legătura cu [al doilea aparat pe sursa casei](al-doilea-aparat-pe-sursa-casei.md): sunt independente. Dacă s-ar face amândouă, circuitele cu termostat ar apărea și în lista „De unde vine căldura”.

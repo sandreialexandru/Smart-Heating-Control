@@ -24,8 +24,9 @@ GitHub releases.
   and a command it does not take is sent once more, then not again for half an
   hour. A thermostat without a Heat mode is not used (it might cool). A device
   that is on when it is added is taken over by SHC, which turns it off when the
-  room doesn't need it (no need to turn it off first). Only the fields that apply
-  are shown, and nothing changes for rooms without one. Guide: chapter 8.
+  room doesn't need it (no need to turn it off first). A thermostat with no Off
+  mode is set to its minimum instead, and there it counts as off. Only the fields
+  that apply are shown, and nothing changes for rooms without one. Guide: chapter 8.
 - 🎚️ **Cold and hot tolerance instead of the hysteresis**: the heating starts at
   target − the cold tolerance and stops at target + the hot tolerance, so a room can
   heat up to its target and stop there (hot tolerance 0). Example: target 22 °C,

@@ -1302,11 +1302,60 @@ async def test_an_ac_cooling_when_added_is_left_alone(
 ) -> None:
     """Set to cool by a person when added: never SHC's (SHC only heats)."""
     hass.states.async_set("climate.ac2", "cool", {**AC, "temperature": 22})
-    entry, _ = await _home(
-        hass, freezer, [("Living", _trv_room(second_devices=["climate.ac2"]))]
-    )
+    entry, _ = await _home(hass, freezer, [("Living", _trv_room(second_devices=["climate.ac2"]))])
     assert _state(hass, "climate.ac2").state == "cool"
     await _surplus(hass, freezer, 0)
     await _tick(hass, freezer, 600)
     assert _state(hass, "climate.ac2").state == "cool"
+    await _unload(hass, entry)
+
+
+# ---------------------------------------------------------------------------
+# A thermostat with no off mode that does not report whether it heats
+# ---------------------------------------------------------------------------
+NO_OFF = {**RAD, "hvac_modes": ["heat"]}
+
+
+async def test_a_thermostat_without_off_at_its_minimum_is_not_heating_by_hand(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Its off is its minimum in heat mode: the floor goes on heating, no heating
+    time is counted, and the thermostat helps again when the room is cold."""
+    hass.states.async_set("climate.rad", "heat", NO_OFF)
+    entry, _ = await _home(hass, freezer, [("Bath", _bathroom())])
+    room = _room(entry, "Bath")
+    assert room.second_plan.use == "help"
+    hass.states.async_set("sensor.room", "20.8", {"unit_of_measurement": "°C"})
+    await _tick(hass, freezer, 5)
+    assert _temp(hass, "climate.rad") == 5
+    await _tick(hass, freezer, 1800)  # long past the check of the off
+    hass.states.async_set("sensor.room", "20.2", {"unit_of_measurement": "°C"})
+    await _tick(hass, freezer, 600)
+    assert hass.states.get("sensor.bath_decision").state != "other_heat"
+    assert _state(hass, "input_boolean.floor").state == "on"
+    assert not room.second_heating
+    hass.states.async_set("sensor.room", "17.0", {"unit_of_measurement": "°C"})
+    await _tick(hass, freezer, 600)
+    assert room.second_plan.use == "help"
+    assert _temp(hass, "climate.rad") == 21
+    assert _state(hass, "input_boolean.floor").state == "on"
+    await _unload(hass, entry)
+
+
+async def test_a_thermostat_without_off_turned_up_by_hand_is_heating_by_hand(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Above its minimum, set by a person: another device heating, as before."""
+    hass.states.async_set("climate.rad", "heat", {**NO_OFF, "temperature": 5})
+    entry, climates = await _home(hass, freezer, [("Bath", _bathroom(second_help_below=5.0))])
+    await _tick(hass, freezer, 300)
+    assert _state(hass, "input_boolean.floor").state == "on"
+    climates.by_hand("climate.rad", temperature=22)
+    await _tick(hass, freezer, 60)
+    assert hass.states.get("sensor.bath_decision").state == "other_heat"
+    assert _temp(hass, "climate.rad") == 22  # the person's, left alone
+    climates.by_hand("climate.rad", temperature=5)
+    await _tick(hass, freezer, 60)
+    assert hass.states.get("sensor.bath_decision").state != "other_heat"
+    assert _state(hass, "input_boolean.floor").state == "on"
     await _unload(hass, entry)

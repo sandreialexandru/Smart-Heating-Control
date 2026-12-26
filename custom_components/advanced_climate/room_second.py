@@ -896,7 +896,8 @@ def _heats(state: State, *, used: bool = False) -> bool:
 
     A thermostat by what it reports (heating, preheating, defrosting) when it
     reports it; without that, in heat mode while SHC uses it, or in heat mode
-    turned on by a person. A relay: on.
+    turned on by a person. One with no off mode, held at its minimum, is off
+    (that is how SHC turns it off). A relay: on.
     """
     if not state.entity_id.startswith("climate."):
         return state.state == STATE_ON
@@ -905,4 +906,15 @@ def _heats(state: State, *, used: bool = False) -> bool:
     action = state.attributes.get("hvac_action")
     if action is not None:
         return action in (HVACAction.HEATING, HVACAction.PREHEATING, HVACAction.DEFROSTING)
+    if _off_at_minimum(state):
+        return False
     return state.state == "heat" or used
+
+
+def _off_at_minimum(state: State) -> bool:
+    """A thermostat with no off mode, at its minimum: as off as it can be."""
+    if STATE_OFF in (state.attributes.get("hvac_modes") or []):
+        return False
+    minimum = float_attr(state, "min_temp")
+    shown = float_attr(state, ATTR_TEMPERATURE)
+    return minimum is not None and shown is not None and close(shown, minimum, step_margin(state))

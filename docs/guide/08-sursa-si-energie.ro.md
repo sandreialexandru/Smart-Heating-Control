@@ -445,6 +445,11 @@ Un aer condiționat pornit de mână (nu de SHC) contează ca alt dispozitiv car
 încălzește camera: camera se retrage, ca la *Alte dispozitive care încălzesc
 camera*.
 
+Un dispozitiv pornit (sau care încălzește) în momentul în care e adăugat ca al
+doilea dispozitiv este preluat de SHC de la început: SHC îl oprește când camera
+nu are nevoie de el, deci nu trebuie oprit înainte. Pornit de mână după aceea,
+contează ca mai sus.
+
 ### Alegerea camerei
 
 Cu *În loc* pornit, camera primește selectul **Al doilea aparat**, iar cardul

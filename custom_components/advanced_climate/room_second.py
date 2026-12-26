@@ -185,6 +185,17 @@ class RoomSecond:
         # Turned off by a person while SHC used them: left alone until SHC
         # stops wanting them, or the person turns them on again.
         self._second_off_by_hand: set[str] = set(saved.get("off_by_hand") or [])
+        # The devices seen as second devices of the room. One added now is SHC's
+        # from the start: found on, it is SHC's to turn off when not needed (a
+        # device kept for help waits off), never "turned on by a person". A room
+        # saved before this was kept counts its devices as seen.
+        devices = set(self.second_devices)
+        if "known" in saved or not stored:
+            known = set(saved.get("known") or []) & devices
+        else:
+            known = devices
+        self._second_known: set[str] = known
+        self._second_new: set[str] = devices - known
         # The last value sent to each (a thermostat's temperature, or on / off).
         self._second_sent: dict[str, Any] = {}
         self._second_sent_at: dict[str, datetime] = {}
@@ -219,7 +230,26 @@ class RoomSecond:
             "decided": chooser.decided,
             "on": sorted(self._second_on),
             "off_by_hand": sorted(self._second_off_by_hand),
+            "known": sorted(self._second_known),
         }
+
+    def _second_take_new(self) -> None:
+        """A second device just added, seen for the first time: SHC's if on."""
+        if not self._second_new:
+            return
+        for entity_id in list(self._second_new):
+            state = self.hass.states.get(entity_id)
+            if not valid(state):
+                continue  # seen when it reports
+            assert state is not None
+            self._second_new.discard(entity_id)
+            self._second_known.add(entity_id)
+            if _is_on(state) and not (
+                entity_id.startswith("climate.")
+                and self.house.unmanaged_mode(entity_id) is not None
+            ):
+                self._second_on.add(entity_id)
+        self.house.async_save()
 
     # ------------------------------------------------------------------
     # Settings
@@ -418,6 +448,7 @@ class RoomSecond:
         devices = self.second_devices
         if not devices:
             return SecondPlan()
+        self._second_take_new()
         # The criterion is followed also while the device is not used (the
         # switching time counts from its change).
         if not self.second_instead_on and self.second_chooser.choice != HEAT_SOURCE_AUTO:
@@ -786,6 +817,7 @@ class RoomSecond:
 
         Right after SHC turned it off, its late report is no heating by hand.
         """
+        self._second_take_new()
         now = dt_util.utcnow()
         for entity_id in self.second_devices:
             if entity_id in self._second_on:

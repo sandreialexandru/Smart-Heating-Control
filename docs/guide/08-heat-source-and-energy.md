@@ -438,6 +438,11 @@ An air conditioner turned on by hand (not by SHC) counts as another device
 heating the room: the room steps back, as with the *Other devices that heat the
 room*.
 
+A device on (or heating) at the moment it is added as the second device is
+SHC's from the start: SHC turns it off when the room doesn't need it, so it
+doesn't need turning off first. Turned on by hand after that, it counts as
+above.
+
 ### The choice of the room
 
 With *Instead* on, the room gets a select **Second device** and the card a row

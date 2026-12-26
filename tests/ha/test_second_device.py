@@ -1188,3 +1188,125 @@ async def test_cooling_set_with_its_temperature_is_no_manual_change(
     assert _state(hass, "climate.ac").state == "cool"  # the person's
     assert _temp(hass, "climate.trv") == 21.5  # the TRV heats again (21 + the surplus)
     await _unload(hass, entry)
+
+
+# ---------------------------------------------------------------------------
+# A second device added while it heats (a TRV left on heat): SHC's from the start
+# ---------------------------------------------------------------------------
+RAD = {**TRV, "temperature": 22, "current_temperature": 18}
+
+
+def _bathroom(**second: Any) -> dict[str, Any]:
+    """Underfloor on a relay, the radiator's TRV as a help (as in discussion #124)."""
+    return _floor_room(second_devices=["climate.rad"], **second)
+
+
+async def test_a_trv_heating_when_added_as_help_is_used_not_another_device(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """On heat and heating when added, 3 below the target: SHC takes it as its help,
+    the floor heats too (no stepping back), and it goes off near the target."""
+    hass.states.async_set("climate.rad", "heat", {**RAD, "hvac_action": "heating"})
+    entry, _ = await _home(hass, freezer, [("Bath", _bathroom())])
+    room = _room(entry, "Bath")
+    assert room.decision.rule != "other_heat"
+    assert room.second_plan.use == "help"
+    assert _state(hass, "input_boolean.floor").state == "on"
+    assert _state(hass, "climate.rad").state == "heat"
+    hass.states.async_set("sensor.room", "20.8", {"unit_of_measurement": "°C"})
+    await _tick(hass, freezer, 5)
+    assert _state(hass, "climate.rad").state == "off"
+    assert _state(hass, "input_boolean.floor").state == "on"
+    await _unload(hass, entry)
+
+
+async def test_a_trv_heating_when_added_and_not_needed_is_turned_off(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Not needed (help only from 5 below): turned off at once, the floor heats.
+    Turned on by a person afterwards, it is another device heating, as before."""
+    hass.states.async_set("climate.rad", "heat", {**RAD, "hvac_action": "heating"})
+    entry, climates = await _home(hass, freezer, [("Bath", _bathroom(second_help_below=5.0))])
+    room = _room(entry, "Bath")
+    assert _state(hass, "climate.rad").state == "off"
+    assert room.decision.rule != "other_heat"
+    assert _state(hass, "input_boolean.floor").state == "on"
+    await _tick(hass, freezer, 300)  # past the check of the off
+    climates.by_hand("climate.rad", state="heat", hvac_action="heating")
+    await _tick(hass, freezer, 5)
+    assert hass.states.get("sensor.bath_decision").state == "other_heat"
+    await _tick(hass, freezer, 600)
+    assert _state(hass, "climate.rad").state == "heat"  # the person's, left on
+    await _unload(hass, entry)
+
+
+async def test_a_device_heating_by_hand_over_a_restart_is_still_by_hand(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Seen before: on by hand while HA was down, it is not taken over at the start."""
+    hass.states.async_set("climate.rad", "off", RAD)
+    entry, _ = await _home(hass, freezer, [("Bath", _bathroom(second_help_below=5.0))])
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    hass.states.async_set("climate.rad", "heat", {**RAD, "hvac_action": "heating"})
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    await _tick(hass, freezer, 15)
+    assert hass.states.get("sensor.bath_decision").state == "other_heat"
+    assert _state(hass, "climate.rad").state == "heat"
+    await _unload(hass, entry)
+
+
+async def test_a_room_saved_before_counts_its_devices_as_seen(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, hass_storage: dict
+) -> None:
+    """The first start after the update: a device on by hand stays the person's."""
+    hass.states.async_set("climate.rad", "off", RAD)
+    entry, _ = await _home(hass, freezer, [("Bath", _bathroom(second_help_below=5.0))])
+    assert await hass.config_entries.async_unload(entry.entry_id)
+    await hass.async_block_till_done()
+    rooms = hass_storage[f"{DOMAIN}.{entry.entry_id}"]["data"]["rooms"]
+    for room in rooms.values():
+        room["second"].pop("known")  # as saved by the version before
+    hass.states.async_set("climate.rad", "heat", {**RAD, "hvac_action": "heating"})
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    await _tick(hass, freezer, 15)
+    assert hass.states.get("sensor.bath_decision").state == "other_heat"
+    assert _state(hass, "climate.rad").state == "heat"
+    await _unload(hass, entry)
+
+
+async def test_a_device_added_later_while_heating_is_taken_over(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Added to a room that runs, on heat at that moment: turned off when not needed."""
+    hass.states.async_set("climate.rad", "heat", {**RAD, "hvac_action": "heating"})
+    room_data = _floor_room(second_devices=[], second_help=False)
+    entry, _ = await _home(hass, freezer, [("Bath", room_data)])
+    subentry = next(iter(entry.subentries.values()))
+    hass.config_entries.async_update_subentry(
+        entry,
+        subentry,
+        data={**subentry.data, **_bathroom(second_help_below=5.0)},
+    )
+    await hass.async_block_till_done()
+    await _tick(hass, freezer, 15)
+    assert _state(hass, "climate.rad").state == "off"
+    assert hass.states.get("sensor.bath_decision").state != "other_heat"
+    await _unload(hass, entry)
+
+
+async def test_an_ac_cooling_when_added_is_left_alone(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """Set to cool by a person when added: never SHC's (SHC only heats)."""
+    hass.states.async_set("climate.ac2", "cool", {**AC, "temperature": 22})
+    entry, _ = await _home(
+        hass, freezer, [("Living", _trv_room(second_devices=["climate.ac2"]))]
+    )
+    assert _state(hass, "climate.ac2").state == "cool"
+    await _surplus(hass, freezer, 0)
+    await _tick(hass, freezer, 600)
+    assert _state(hass, "climate.ac2").state == "cool"
+    await _unload(hass, entry)

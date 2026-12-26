@@ -22,7 +22,9 @@ GitHub releases.
   History tells when it started and stopped. Commanded like the room's own
   thermostats: a value it rounds to its step or reports late is no manual change,
   and a command it does not take is sent once more, then not again for half an
-  hour. A thermostat without a Heat mode is not used (it might cool). Only the fields that apply
+  hour. A thermostat without a Heat mode is not used (it might cool). A device
+  that is on when it is added is taken over by SHC, which turns it off when the
+  room doesn't need it (no need to turn it off first). Only the fields that apply
   are shown, and nothing changes for rooms without one. Guide: chapter 8.
 - 🎚️ **Cold and hot tolerance instead of the hysteresis**: the heating starts at
   target − the cold tolerance and stops at target + the hot tolerance, so a room can

@@ -116,3 +116,89 @@ test("the relief follows the theme: light or dark", async (p) => {
   await p.evaluate((o) => mount({}, o), { rooms: ROOMS, dark: true });
   eq(await shade(), [false, true], "dark");
 });
+
+test("phone: no card around the house, the rooms and an open room; a wide panel keeps it", async (p) => {
+  const frames = () => inPanel(p, (sr) => [".phouse", ".pside", ".pmain"].map((q) => sr.querySelector(q)).filter((c) => c.checkVisibility()).map((c) => {
+    const s = getComputedStyle(c);
+    return [c.classList[0], s.paddingLeft, s.backgroundColor === "rgba(0, 0, 0, 0)", s.boxShadow];
+  }));
+  await open(p, { rooms: ROOMS });
+  eq(await frames(), [["phouse", "0px", true, "none"], ["pside", "0px", true, "none"]], "the list");
+  const at = await inPanel(p, (sr) => [...sr.querySelectorAll(".phouse > .block, .pside > .block")].map((b) => {
+    const r = b.getBoundingClientRect();
+    return [Math.round(r.left), Math.round(innerWidth - r.right), getComputedStyle(b).backgroundColor !== "rgba(0, 0, 0, 0)"];
+  }));
+  ok(at.length === 4 && at.every((x) => x[0] === 8 && x[1] === 8 && x[2]), "the house and the rooms line up, 8 px from the edges, on their own colour: " + JSON.stringify(at));
+  await tap(p, '.pside .frow[data-key="room-r1"]');
+  eq(await frames(), [["pmain", "0px", true, "none"]], "an open room");
+  await p.evaluate(() => { location.hash = ""; });
+  await open(p, { rooms: ROOMS }, false);
+  eq((await frames()).map((f) => f[1]), ["16px", "16px", "16px"], "wide");
+}, PHONE);
+
+test("a folded room says why it does not heat: its window, another device; else its level", async (p) => {
+  const lines = () => p.evaluate(() => [...card.shadowRoot.querySelectorAll(".freason")].map((x) => x.innerText.trim()));
+  await p.evaluate((o) => mount({ collapsed: true }, o), { rooms: [
+    { id: "r1", name: "Office", target: 7, window: true, state: "window_open", reasonKey: "window_open", demand: false, heating: false, attrs: { preset: null } },
+    { id: "r2", name: "Living", target: 7, state: "other_heat", reasonKey: "other_heat", demand: false, heating: false, attrs: { preset: null } },
+    { id: "r3", name: "Bedroom", demand: false, heating: false },
+  ] });
+  const [plain, other, window] = await lines(); // by name
+  ok(/^window.open · 7\.0°$/i.test(window), window);
+  ok(/^other.heat · 7\.0°$/i.test(other), other);
+  ok(/^Home 21\.0° · Sleep at /.test(plain), plain);
+});
+
+test("optimal start: a folded room says when it is ready, with a bar; later when the model says so", async (p) => {
+  const row = async (r) => {
+    await p.evaluate(([o, h]) => {
+      const iso = (m) => new Date(Date.now() + m * 60000).toISOString();
+      const est = { kind: "optimal_start", at: iso(60), preset: "home", sent_as: "temperature", temperature: 21, minutes: 90, starts_at: iso(-30), started_at: iso(-30), learned: true };
+      mount({ collapsed: true }, { rooms: [{ id: "r1", name: "Bedroom", current: 19, state: "optimal_start", reasonKey: "optimal_start", ...o, attrs: { next_estimate: est, ...h } }] });
+    }, [r, r.attrs || {}]);
+    return p.evaluate(() => {
+      const hm = (m) => new Date(Date.now() + m * 60000).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      const bar = card.shadowRoot.querySelector(".rbar > span");
+      const text = card.shadowRoot.querySelector(".freason").innerText.trim();
+      const min = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+      const at = /ready at (?:\w+ )?(\d\d:\d\d)/.exec(text)?.[1];
+      return { text, bar: bar && parseInt(bar.style.width, 10), after: at ? (min(at) - min(hm(0)) + 1440) % 1440 : null };
+    });
+  };
+  let r = await row({ attrs: { time_to_target: 40 } });
+  ok(r.after >= 59 && r.after <= 61, "the time of the change, also when it gets there sooner: " + r.text);
+  ok(r.bar >= 32 && r.bar <= 34, "30 of the 90 minutes passed: " + r.bar);
+  r = await row({ attrs: { time_to_target: 100 } });
+  ok(r.after >= 100 && r.after <= 106, "later than the change: " + r.text);
+  r = await row({ learned: false, attrs: { time_to_target: 40, rate_learned: false } });
+  ok(!/ready/.test(r.text) && r.bar === null, "not learned yet: " + r.text);
+  r = await row({ state: "schedule", reasonKey: "schedule", attrs: { time_to_target: 40 } });
+  ok(/~40 min/.test(r.text) && r.bar === null, "heating by the schedule, as before: " + r.text);
+});
+
+test("the number of the big dial follows its size on a phone", async (p) => {
+  await p.evaluate((o) => mount({}, o), { rooms: [ROOMS[0]] });
+  const [dial, size] = await p.evaluate(() => { const g = card.shadowRoot.querySelector(".hero .gauge"); return [g.getBoundingClientRect().width, parseFloat(getComputedStyle(g.querySelector(".gnum")).fontSize)]; });
+  eq(Math.round(dial), 136, "the small one");
+  ok(Math.abs(size - 136 * 0.26) < 0.2, "its number: " + size);
+}, PHONE);
+
+test("Details on a phone: a time or a unit never breaks from its number", async (p) => {
+  await p.evaluate((o) => mount({}, o), { rooms: [ROOMS[0]] });
+  await p.evaluate(() => card.shadowRoot.querySelector('[data-key="details-r1"]').click());
+  await p.waitForTimeout(150);
+  const r = await p.evaluate(() => ({ steps: [...card.shadowRoot.querySelectorAll(".lcurve-legend .step")].map((s) => s.getClientRects().length),
+    state: card.shadowRoot.querySelector(".details .wide dd").textContent }));
+  ok(r.steps.length === 3 && r.steps.every((n) => n === 1), "each step on one line: " + r.steps);
+  ok(/0\.12\u00a0°C/.test(r.state), r.state);
+}, PHONE);
+
+test("chart: the outdoor band has its name, gone with its line", async (p) => {
+  await p.evaluate((o) => mountPanel(o, { hash: "r1" }), { rooms: ROOMS });
+  await p.waitForTimeout(400);
+  const name = () => inPanel(p, (sr) => sr.querySelector(".hchart .oname, .oname")?.textContent ?? null);
+  eq(await name(), "Outdoor", "named");
+  await inPanel(p, (sr) => [...sr.querySelectorAll(".chart-card button, .prw-chart button")].find((b) => /Outdoor/.test(b.textContent)).click());
+  await p.waitForTimeout(150);
+  eq(await name(), null, "hidden from the legend");
+}, { viewport: { width: 1300, height: 900 } });

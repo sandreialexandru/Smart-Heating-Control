@@ -64,6 +64,9 @@ const PANEL_STYLE = `
   .pside .block.room.folded + .hname { margin-top: 16px; }
   /* An open room on a phone: the hidden house and list leave no rows (nor their gaps) above it. */
   :host([narrow][room][tab="rooms"]) .pbody { grid-template-areas: "main"; }
+  /* On a phone the house, the rooms and an open room stand on the page: no card around their cards. */
+  :host([narrow]) .phouse, :host([narrow]) .pside, :host([narrow]) .pmain { padding: 0; border: 0; background: none; box-shadow: none; }
+  :host([narrow]) :is(.phouse, .pside, .pmain) > .block { background-color: var(--ha-card-background, var(--card-background-color, #fff)); }
   /* !important: a card element may set its own display. */
   .pbody > [hidden], :host([narrow][room]) .phouse, :host([narrow][room]) .pside { display: none !important; }
   :host([narrow]:not([room])) .pmain { display: none !important; }

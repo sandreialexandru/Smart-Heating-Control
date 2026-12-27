@@ -283,6 +283,8 @@ export const STYLE = `
   .optlab.below { transform: translate(4px, 4px); }
   .optlab.end.below { transform: translate(calc(-100% - 4px), 4px); }
   .ylabels .olab { color: color-mix(in srgb, var(--ac-out) 55%, var(--primary-text-color)); }
+  /* The name of the outdoor band: its scale is not the one of the room above. */
+  .oname { position: absolute; left: 4px; transform: translateY(-100%); font-size: 0.7em; line-height: 1.5; pointer-events: none; color: color-mix(in srgb, var(--ac-out) 55%, var(--primary-text-color)); }
   .lg-out { background: var(--ac-out); }
   .hchart .heatlane { fill: var(--primary-text-color); opacity: 0.05; }
   .hchart .elane { fill: var(--primary-text-color); opacity: 0.05; }
@@ -400,7 +402,8 @@ export const STYLE = `
   .lcurve dt small.sub { display: block; font-size: 0.78em; font-weight: normal; color: var(--ac-muted); }
   .lcurve svg { display: block; width: 100%; height: 84px; overflow: visible; }
   .lcurve-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--ac-muted); font-size: 0.78em; }
-  .lcurve-legend span::before { content: ""; display: inline-block; width: 14px; height: 0; margin: 0 6px 3px 0; vertical-align: middle; }
+  .lcurve-legend .step { white-space: nowrap; }
+  .lcurve-legend > span::before { content: ""; display: inline-block; width: 14px; height: 0; margin: 0 6px 3px 0; vertical-align: middle; }
   .lcurve-legend .on::before { border-top: 2.5px solid var(--ac-hot); }
   .lcurve-legend .off::before { border-top: 2px dashed var(--ac-blue); }
   .details > div > dt { flex: 0 1 auto; }
@@ -668,9 +671,10 @@ export const STYLE = `
   .light .warm { --l: var(--shc-light-warm, #ff7a1e); --l2: color-mix(in srgb, var(--l) 55%, #ffe070); }
   .hero { display: flex; gap: 16px; align-items: center; }
   .hero .chips { flex: 1 1 0; }
+  /* --gs is set on the dial itself: without !important the number would keep the size of the big one. */
   @container (max-width: 400px) {
     .hero { gap: 12px; }
-    .hero .gauge { width: 136px !important; height: 136px !important; --gs: 136px; }
+    .hero .gauge { width: 136px !important; height: 136px !important; --gs: 136px !important; }
     .hero .gauge svg { width: 100%; height: 100%; }
   }
   .gauge { position: relative; display: inline-block; flex: none; }
@@ -771,6 +775,9 @@ export const STYLE = `
   .freason { display: flex; align-items: flex-start; gap: 6px; font-size: 0.88em; line-height: 1.35; color: var(--ac-muted); min-width: 0; }
   .freason .dot { width: 8px; height: 8px; margin-top: 5px; }
   .freason > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+  /* The optimal start running: the time until the room is ready. */
+  .rbar { height: 3px; border-radius: 2px; background: var(--ac-line); overflow: hidden; margin-top: 3px; }
+  .rbar > span { display: block; height: 100%; background: var(--ac-hot); }
   .ficons { display: inline-flex; gap: 6px; flex: none; }
   /* A narrow folded room (a small phone with big text, a narrow column): the icons
      in a column, so the name and the line keep their room. */

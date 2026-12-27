@@ -36,7 +36,8 @@ arată și face cardul.
   (`/shc#<cameră>`), așa că un link sau un semn de carte deschide acea cameră,
   și în browser.
 - Pe telefon camerele sunt o listă; o cameră se deschide pe tot ecranul, cu
-  **Înapoi** în bara de sus.
+  **Înapoi** în bara de sus. Casa, camerele și camera deschisă stau acolo direct
+  pe pagină, fără un card în jurul lor.
 
 Pe un ecran lat:
 

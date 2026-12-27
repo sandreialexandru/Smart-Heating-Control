@@ -165,7 +165,7 @@ export const DetailsMixin = (Base) =>
         let body;
         if (learned) {
           body = esc(
-            err === null ? this._t("learn_state_done_short") : this._t("learn_state_done").replace("{err}", `${err.toFixed(2)} ${deg}`)
+            err === null ? this._t("learn_state_done_short") : this._t("learn_state_done").replace("{err}", `${err.toFixed(2)}\u00a0${deg}`)
           );
         } else {
           // The hours seen so far, of the hours needed with and without heating.
@@ -280,6 +280,7 @@ export const DetailsMixin = (Base) =>
         .map((m) => `<line x1="${x(m)}" x2="${x(m)}" y1="0" y2="${H}" style="stroke:var(--ac-line)" vector-effect="non-scaling-stroke"/>`)
         .join("");
       const steps = reached.map((m, i) => `+${i + 1}° ${this._duration(m)}`).join(" · ");
+      const stepsHtml = reached.map((m, i) => `<span class="step">+${i + 1}° ${esc(this._duration(m))}</span>`).join(" · ");
       const outText = out === null ? "" : this._t("learn_warm_out").replace("{out}", this._temp(+fromC(out).toFixed(1)));
       return `<div class="lcurve link" ${this._more(heat.entity_id)}>
           <dt>${esc(this._t("learn_warm"))}<small class="sub">${esc(
@@ -291,7 +292,7 @@ export const DetailsMixin = (Base) =>
             <polyline points="${line(on)}" fill="none" style="stroke:var(--ac-hot)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
             ${dots}
           </svg>
-          <small class="lcurve-legend"><span class="on">${esc(this._t("learn_warm_on"))}${steps ? `: ${esc(steps)}` : ""}</span>
+          <small class="lcurve-legend"><span class="on">${esc(this._t("learn_warm_on"))}${steps ? `: ${stepsHtml}` : ""}</span>
             <span class="off">${esc(this._t("learn_warm_off"))}</span></small></dd>
         </div>`;
     }

@@ -123,7 +123,12 @@ Flacăra casei deschide *cererea de căldură*: Home Assistant arată de când.
 
 O cameră pliată arată arcul și, sub nume, un rând: nivelul și ținta lui, apoi
 timpul până la țintă cât camera încălzește, altfel următoarea schimbare (de
-exemplu *Acasă 21.0° · Somn la 22:00*); în dreapta iconițe rotunde mici, toate
+exemplu *Acasă 21.0° · Somn la 22:00*). Cât pornirea anticipată o încălzește, rândul
+spune când e gata camera (*Acasă 21.0° · gata la 07:00*, mai târziu decât schimbarea
+dacă așa estimează modelul învățat), cu o bară subțire dedesubt: cât a trecut din
+timpul acesta. O cameră ținută de o fereastră deschisă, de alt dispozitiv care o
+încălzește sau de un termostat pus manual pe răcire spune întâi motivul
+(*Fereastră deschisă · 7.0°*). În dreapta iconițe rotunde mici, toate
 de aceeași mărime: încălzire (flacără), alerte, fereastră deschisă, risc de
 mucegai (o picătură, cât e activă alerta lui), modificare manuală și modul
 oaspeți cât e pornit. O placă compactă arată aceleași iconițe, arcul, ținta sub
@@ -223,7 +228,7 @@ următoarele 12 ore și se deschide pe ultimele 24 de ore și următoarele 12:
 - perioadele în care camera a încălzit, pe o bandă separată, iar înainte, mai
   deschis, perioadele în care încălzește predicția;
 - o linie fină la fiecare miezul nopții, între zile;
-- temperatura de afară pe banda ei (măsurată, apoi prognoza orară punctat) și
+- temperatura de afară pe banda ei, *Afară*, cu scara ei (măsurată, apoi prognoza orară punctat) și
   pragul de oprire ca linie punctată;
 - **soarele** așteptat, ca o zonă galbenă discretă jos pe banda temperaturii
   de afară (de la deloc la soarele plin: la zenit pe cer senin), după ce
@@ -325,7 +330,7 @@ dreapta), câte două grupuri alăturate când cardul e destul de lat:
   4 necesare, cu valoarea implicită dedesubt), cu butonul **Resetează** în
   titlul grupului (cu un al doilea clic pentru confirmare); după ce s-a
   învățat, câte un rând pentru
-  **încălzire** (minutele pe grad acum, de exemplu *45 min/°C*), **inerție**
+  **viteza de încălzire** (minutele pe grad acum, de exemplu *45 min/°C*), **inerție**
   (de exemplu *30 min* sau *15 / 45 min* când căldura pleacă mai încet decât
   vine), **curba de temperatură** (de exemplu *+0.050 °C/h
   pentru fiecare °C mai frig afară* sau *fără*), **soare** (după ce s-a

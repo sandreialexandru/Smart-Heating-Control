@@ -156,7 +156,7 @@ test("learned room: one tile each for heating, inertia, curve and heat loss", as
   await mount(p, {}, { rooms: [ROOMS[0]] });
   await p.evaluate(() => card.shadowRoot.querySelector('[data-key="details-r1"]').click()); await p.waitForTimeout(150);
   const tiles = await p.evaluate(() => [...card.shadowRoot.querySelectorAll(".ltile dt")].map((x) => x.innerText));
-  eq(tiles, ["Heating", "Inertia", "Weather curve", "Heat loss"], "tiles");
+  eq(tiles, ["Heating rate", "Inertia", "Weather curve", "Heat loss"], "tiles");
   eq(await count(p, ".lbar"), 0, "no bars once learned");
 });
 

@@ -122,7 +122,11 @@ The flame of the house opens its *heat demand*: Home Assistant shows since when.
 
 A folded room shows the arc and, under the name, one line: the level and its
 target, then the time to the target while the room heats, else the next change
-(e.g. *Home 21.0° · Sleep at 22:00*); on the right small round icons, all the
+(e.g. *Home 21.0° · Sleep at 22:00*). While the optimal start heats it, the line
+says when the room is ready (*Home 21.0° · ready at 07:00*, later than the change
+when the learned model expects so), with a thin bar under it: how much of that time
+has passed. A room held by an open window, by another device that heats it or by a
+thermostat set to cool by hand says so first (*Window open · 7.0°*). On the right small round icons, all the
 same size: heating (flame), alerts, window open, mold risk (a drop, while its
 alert is active), manual change and guest mode while it is on. A compact tile
 shows the same icons, the arc, the target under *Target*, the same line and
@@ -224,7 +228,7 @@ and opens on the last 24 hours and the next 12:
 - the periods the room heated, in a lane of their own, and ahead, lighter, the
   periods the prediction heats;
 - a fine line at every midnight, between the days;
-- the outdoor temperature in its own band (measured, then the hourly forecast
+- the outdoor temperature in its own band, *Outdoor*, with its own scale (measured, then the hourly forecast
   dashed) and the cutoff as a dotted line;
 - the **sun** expected ahead, as a faint yellow area at the bottom of the
   outdoor band (from nothing to the full sun: overhead in a clear sky), once
@@ -329,7 +333,7 @@ groups side by side when the card is wide enough:
   while learning, two bars with the hours seen with and without heating out of
   the 4 needed, with the default under them), a **Reset** button in the title
   of the group (with a second click to confirm); once learned, one row each
-  for the **heating**
+  for the **heating rate**
   (minutes per degree now, e.g. *45 min/°C*), the **inertia** (e.g. *30 min*,
   or *15 / 45 min* when the heat fades slower than it comes),
   the **weather curve** (e.g. *+0.050 °C/h for each °C colder outdoors*, or

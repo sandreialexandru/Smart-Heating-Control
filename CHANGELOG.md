@@ -55,6 +55,17 @@ GitHub releases.
   of rooms, a little more between the rooms, and more above the name of each
   floor or circuit, so the groups stand apart. An open room on a phone starts
   right under the top bar.
+- 🖼️ **No frame in a frame on a phone**: in the panel the house, the rooms and an
+  open room stand right on the page, wider, without a big card around them.
+- ⏰ **Ready at 07:00**: while the optimal start heats a room, its line in the list
+  of rooms says when the room is ready, with a thin bar under it. When the learned
+  model expects it later than the change, it says the later time.
+- 🪟 **Why a room does not heat, in its line**: *Window open · 7.0°*, the same for a
+  room heated by another device or with its thermostat set to cool by hand.
+- 🔎 **Small fixes of the look**: on a phone the number of an open room has its place
+  inside the arc, times and units in *Details* no longer break over two lines, the
+  *Heating* line of the learning is now called *Heating rate*, like its sensor, and
+  the outdoor band of the chart has its name.
 - 🎨 **Softer optimal start / stop bands** on the schedule bars and the today bar:
   the stripes fade out towards both ends, and the colour meets the levels on
   both sides without a step.

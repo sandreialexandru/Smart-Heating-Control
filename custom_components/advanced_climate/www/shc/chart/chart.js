@@ -499,7 +499,7 @@ export const ChartMixin = (Base) =>
             </svg>
             <div class="overlay">
               ${labels}
-              <div class="ylabels">${yLabels}${outLabels}</div>
+              <div class="ylabels">${yLabels}${outLabels}</div>${hasOut && shows("out") ? `<span class="oname" style="top:${(OTOP / H) * 100}%">${esc(this._t("legend_outdoor"))}</span>` : ""}
               ${optimalLabel}
               ${nowIn ? `<span class="nowlabel" style="left:${pct(d.now)}%">${this._t("now_tag")}</span>` : ""}
               ${

@@ -617,6 +617,8 @@ STARTUP_DELAY: Final = 10  # seconds after HA start before the first command
 VERIFY_DELAY: Final = 120  # seconds before a command is verified
 VALVE_EXERCISE_SECONDS: Final = 300
 TEMP_DROP_HOLD_MINUTES: Final = 15
+# How long a window sensor lost while open still counts as open.
+WINDOW_LOST_HOLD_MINUTES: Final = 5
 # How long a value sent to a thermostat may still come back late as its report.
 SENT_RECENT_MINUTES: Final = 5
 # How long the device must show the last value sent before the older ones are forgotten.

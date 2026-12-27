@@ -87,6 +87,10 @@ GitHub releases.
 
 ### Fixed
 
+- 🪟 **A window sensor that drops out while the window is open** (battery, radio)
+  no longer starts the heating after the *Close delay* (30 seconds by default): the
+  window still counts as open for up to 5 minutes. If the sensor is not back by then,
+  it counts as closed, as before, so a dead sensor does not keep the room cold.
 - 🌙 **The optimal start shown in the evening**: the card counted from the temperature
   of now, so with a room still warm it said *not needed* for the next morning, or
   hours too late. It now counts the cooling until then. The start itself was right

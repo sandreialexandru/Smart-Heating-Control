@@ -37,6 +37,7 @@ trecute mai jos.
 | Valoare | Unde | Tip | Ce se strică dacă e greșită |
 | --- | --- | --- | --- |
 | `TEMP_DROP_HOLD_MINUTES` 15, `DROP_STALE` 15 min | const.py, window.py | raționament | cât contează o scădere bruscă de temperatură drept fereastră deschisă |
+| `WINDOW_LOST_HOLD_MINUTES` 5 | const.py, window.py | raționament | cât mai e socotită deschisă o fereastră al cărei senzor dispare cât era deschisă: prea mic = se încălzește cu fereastra deschisă la o întrerupere scurtă; prea mare = camera stă rece când senzorul a murit și fereastra e deja închisă |
 | `FROST_ALERT_MARGIN` 0,5 °C | room_common.py | raționament | cât sub protecția la îngheț e anunțată o cameră |
 | `NO_EFFECT_BELOW` 0,5, `NO_EFFECT_CLEAR` 0,3, `NO_EFFECT_SHARE` 1/3, `NO_EFFECT_MIN_RISE` 0,3 | room_alerts.py | raționament | alerta *încălzire fără efect*: prea strict = alerte false la încălzirea lentă; prea larg = un robinet blocat nu e anunțat |
 | `ERRORS_TOLD` 3 | house.py | raționament | după câte evaluări eșuate la rând se anunță |

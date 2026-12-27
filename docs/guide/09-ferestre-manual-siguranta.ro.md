@@ -24,7 +24,11 @@ Aerisirile mai scurte decât întârzierea la deschidere sunt ignorate.
 
 **Mai multe surse pentru „fereastră deschisă”:**
 
-- **Senzori de fereastră** ai camerei: oricare deschis = deschis;
+- **Senzori de fereastră** ai camerei: oricare deschis = deschis. Un senzor
+  pierdut cât era deschis (`unavailable` sau `unknown`: baterie, semnal) mai e
+  socotit deschis cel mult 5 minute; dacă nu revine până atunci, e socotit
+  închis și începe *Întârziere la închidere*. Unul pierdut cât era închis rămâne
+  închis;
 - **Ferestre din alte camere**: de exemplu ușa de balcon din sufragerie răcește
   și holul;
 - **Detectarea din temperatură**: o scădere de *Scădere de temperatură*

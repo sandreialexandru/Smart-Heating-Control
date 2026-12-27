@@ -148,7 +148,7 @@ from .util import (
     to_celsius,
     valid,
 )
-from .window import TemperatureDrop, WindowState
+from .window import TemperatureDrop, WindowSensors, WindowState
 
 if TYPE_CHECKING:
     from .house import House
@@ -320,6 +320,7 @@ class Room(
         self.next_wakeup: datetime | None = None
         # The window state after the delays, and a quick drop of the temperature.
         self.window = WindowState()
+        self.window_sensors = WindowSensors()
         # Another device the person uses heats the room (its entity id), and the
         # last state known of each (kept while one is unknown or unavailable).
         self.other_heat: str | None = None
@@ -1000,33 +1001,34 @@ class Room(
         # A second device turned on by a person (not SHC) heats the room too.
         return found or self._second_heats_by_hand()
 
+    def _read_window_sensors(self, now: datetime) -> tuple[bool, datetime | None]:
+        """The window and door sensors (of the room and linked): (any open, when to check again).
+
+        One lost while open still counts for a few minutes (see WindowSensors).
+        """
+        readings: dict[str, bool | None] = {}
+        for entity_id in as_list(self.config.get(CONF_WINDOW_SENSORS)) + as_list(
+            self.config.get(CONF_LINKED_WINDOW_SENSORS)
+        ):
+            state = self.hass.states.get(entity_id)
+            readings[entity_id] = state.state == STATE_ON if valid(state) else None  # type: ignore[union-attr]
+        return self.window_sensors.update(now, readings)
+
     def _window_sensor_open(self) -> bool:
         """A window or door sensor of the room (or a linked one) is open right now."""
-        sensors = as_list(self.config.get(CONF_WINDOW_SENSORS)) + as_list(
-            self.config.get(CONF_LINKED_WINDOW_SENSORS)
-        )
-        return any(
-            (st := self.hass.states.get(eid)) is not None and st.state == STATE_ON
-            for eid in sensors
-        )
+        return self._read_window_sensors(dt_util.utcnow())[0]
 
-    def _window_raw(self, now: datetime) -> bool:
-        """Window state before the delays (sensors or a quick drop)."""
+    def _window_raw(self, now: datetime) -> tuple[bool, datetime | None]:
+        """Window state before the delays (sensors or a quick drop), when to check again."""
+        # Read also while the windows are ignored, to know what each sensor said last.
+        sensor_open, recheck = self._read_window_sensors(now)
         if self.house.windows_ignored:
-            return False
-        sensors = as_list(self.config.get(CONF_WINDOW_SENSORS)) + as_list(
-            self.config.get(CONF_LINKED_WINDOW_SENSORS)
-        )
-        if any(
-            (st := self.hass.states.get(eid)) is not None and st.state == STATE_ON
-            for eid in sensors
-        ):
-            return True
-        return self.temp_drop.active(now)
+            return False, None
+        return sensor_open or self.temp_drop.active(now), recheck
 
     def _update_window(self, now: datetime) -> None:
         """Debounce the window state with the open / close delays."""
-        raw = self._window_raw(now)
+        raw, recheck = self._window_raw(now)
         was_open = self.window.open
         due, closed = self.window.update(
             now,
@@ -1042,6 +1044,8 @@ class Room(
         if closed:
             self._window_closed(now)
             self.house.clear_alert(f"window_{self.id}")
+        if recheck is not None:
+            due = min(due, recheck) if due else recheck
         until = self.temp_drop.until
         if until is not None and now < until:
             due = min(due, until) if due else until

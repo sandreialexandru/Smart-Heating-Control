@@ -24,7 +24,10 @@ Airing shorter than the open delay is ignored.
 
 **Several sources of "window open":**
 
-- the room's **window sensors**: any open = open;
+- the room's **window sensors**: any open = open. A sensor lost while open
+  (`unavailable` or `unknown`: battery, radio) still counts as open for up to 5
+  minutes; if it is not back by then, it counts as closed and the *Close delay*
+  starts. One lost while closed stays closed;
 - **windows of other rooms**: e.g. the living room balcony door also cools the
   hall;
 - **detection from the temperature**: a drop of *Temperature drop* (1 °C by

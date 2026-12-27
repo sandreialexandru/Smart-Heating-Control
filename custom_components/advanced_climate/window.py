@@ -5,14 +5,17 @@ Plain Python, no Home Assistant: the room gives the readings and the times.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from datetime import datetime, timedelta
 
-from .const import TEMP_DROP_HOLD_MINUTES
+from .const import TEMP_DROP_HOLD_MINUTES, WINDOW_LOST_HOLD_MINUTES
 
 # How long a quick drop of the room temperature counts as an open window.
 DROP_HOLD = timedelta(minutes=TEMP_DROP_HOLD_MINUTES)
 # A value read at most this long before the drop window still counts as its start.
 DROP_STALE = timedelta(minutes=15)
+# How long a sensor lost (unavailable, unknown, missing) while open stays open.
+LOST_HOLD = timedelta(minutes=WINDOW_LOST_HOLD_MINUTES)
 
 
 class TemperatureDrop:
@@ -79,6 +82,50 @@ class TemperatureDrop:
     def active(self, now: datetime) -> bool:
         """True while a drop counts as an open window."""
         return self.until is not None and now < self.until
+
+
+class WindowSensors:
+    """The window and door sensors of a room, over a short loss of one of them.
+
+    A sensor lost while open (battery, radio) still counts as open for a few
+    minutes, so the room does not heat with the window open. Only for a while: a
+    sensor that died would otherwise keep the room cold. One lost while closed,
+    or never seen open since the start, counts as closed.
+    """
+
+    def __init__(self) -> None:
+        """Nothing seen yet."""
+        # The sensors last seen open, and since when each is lost (None: it reports).
+        self._open: dict[str, datetime | None] = {}
+
+    def update(
+        self, now: datetime, readings: Mapping[str, bool | None]
+    ) -> tuple[bool, datetime | None]:
+        """Take the readings (None: lost): (any open, when to check again).
+
+        The time to check again is given only while nothing but lost sensors
+        keep it open: no event comes when their time ends.
+        """
+        until: datetime | None = None
+        reported = False
+        for sensor, is_open in readings.items():
+            if is_open:
+                self._open[sensor] = None
+                reported = True
+            elif is_open is False:
+                self._open.pop(sensor, None)
+            elif sensor in self._open:
+                lost = self._open[sensor]
+                if lost is None:
+                    lost = self._open[sensor] = now
+                end = lost + LOST_HOLD
+                if now >= end:
+                    del self._open[sensor]
+                elif until is None or end > until:
+                    until = end
+        if reported:
+            return True, None
+        return until is not None, until
 
 
 class WindowState:

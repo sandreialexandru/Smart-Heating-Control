@@ -153,7 +153,7 @@ se închide, camera revine la ce spun regulile în acel moment.
 
 | Opțiune | Implicit | Descriere |
 | --- | --- | --- |
-| Senzori de fereastră | niciunul | Oricare deschis = deschis |
+| Senzori de fereastră | niciunul | Oricare deschis = deschis; unul pierdut (indisponibil, necunoscut) cât era deschis mai e socotit deschis cel mult 5 min, apoi închis |
 | Întârziere la deschidere | 60 s | Ignoră aerisirile foarte scurte |
 | Întârziere la închidere | 30 s | Așteptare înainte de reluare |
 | Acțiune | antiîngheț | Antiîngheț sau oprit |

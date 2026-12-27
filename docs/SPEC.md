@@ -151,7 +151,7 @@ closes the room returns to whatever the rules say at that moment.
 
 | Option | Default | Description |
 | --- | --- | --- |
-| Window sensors | none | Any of them open = open |
+| Window sensors | none | Any of them open = open; one lost (unavailable, unknown) while open still counts as open for up to 5 min, then as closed |
 | Open delay | 60 s | Ignore very short airing |
 | Close delay | 30 s | Wait before resuming |
 | Action | frost protection | Frost protection or off |

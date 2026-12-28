@@ -800,6 +800,7 @@ def on_off_wanted(
     extreme: Callable[[bool], float] | None = None,
     *,
     above: float | None = None,
+    below_too: bool = False,
 ) -> tuple[bool, bool]:
     """Whether a relay (or an on / off thermostat) should heat, and whether the model decided.
 
@@ -813,11 +814,18 @@ def on_off_wanted(
     starts as soon as the room would fall to the bottom of the band before the
     heat arrives. Without a model it stays as it is. The limits are compared to
     the hundredth (22 - 0.3 is 21.7, not 21.699999...).
+
+    ``below_too``: the model also stops the heating at or below the bottom of the
+    band, by the same rule: a floor still far below the target may already hold
+    more heat than the room needs (#129). Stopped there, it starts again as soon
+    as the heat on its way no longer takes the room to the target.
     """
     top = round(target + (hysteresis if above is None else above), 2)
     bottom = round(target - hysteresis, 2)
     current = round(current, 2)
     if current <= bottom:
+        if below_too and extreme is not None and extreme(False) >= (top if actual else target):
+            return False, True
         return True, False
     if current >= top:
         return False, False

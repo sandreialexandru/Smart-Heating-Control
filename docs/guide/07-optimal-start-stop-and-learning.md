@@ -74,7 +74,8 @@ outside the cold season (mode Off or Summer, outside the season).
 **Until it is learned** (4 hours with heating and 4 hours without, usually
 within the first day) a safe value is used: 60 minutes per degree, no inertia.
 The card shows *learning…* with two bars, *with heating 2 of 4 h* and
-*without heating 1 of 4 h*, and below them *default 60 min/1°C*.
+*without heating 1 of 4 h*, and below them *default 60 min/1°C*. Once learned, a
+room stays learned, also through weeks with little heating.
 
 **Without an outdoor temperature** in the house, the heat loss is learned as a
 constant number of degrees per hour, and no weather curve is learned.
@@ -165,8 +166,12 @@ step), once the room has learned its model:
 - it **starts** as soon as the room would fall to the bottom of the band
   before the heat arrives.
 
-The band stays the limit: at 21.3 °C it always stops, at 20.7 °C it always
-starts, and the minimum on / off times still apply. While stopped early and
+The first rule also holds below the band, while the room warms up from a colder
+level: a floor may already hold enough heat with the room still at 19.5 °C. The
+heating then stops there, and starts again as soon as the heat on its way no
+longer takes the room to the target (21 °C). At 21.3 °C it always stops, and the
+minimum on / off times still apply. At the frost protection, and in a room as cold
+as it, the heating is never stopped early. While stopped early and
 below the target, the card says *stopped early: the heat already given still
 takes the room to ~21.3°*.
 
@@ -193,6 +198,17 @@ k 0.06; 30 and 60 min: h 2, k 0.05; floor: h 1.6, k 0.04.
 The slower the heating, the larger the gain: little for ordinary radiators, the
 deviation halved for floor heating. The heating ran as long or less (floor:
 52 – 55 % of the time → 43 – 45 %), since no heat goes above the band.
+
+Stopping below the band matters mostly for a strong floor heating that needs only
+a few minutes a day. Simulation (112 fictional rooms of 8 kinds, 14 of each, 0 – 3 °C
+colder at night, weather between −8 and 13 °C, days 8 – 21, from 06:30 to 22:30),
+without and with it:
+
+| Rooms | Highest above the target | Time more than 0.5 °C above | Within the cold tolerance in the morning |
+|---|---|---|---|
+| Strong floor (4 – 9 °C/h, inertia 70 – 150 min) | 2.4 → 1.1 °C | 54 → 18 % | 12 → 24 min after the time |
+| Ordinary floor (0.9 – 2 °C/h, inertia 120 – 260 min) | 0.9 → 0.5 °C | 13 → 2 % | 150 → 152 min |
+| Electric, radiators, cast iron, TRVs | 0.4 – 0.6 °C, the same (within 0.05 °C) | 0.5 – 3 → 0.5 – 1.5 % | the same (within a minute) |
 
 **TRVs heated by the room sensor** (*Heat by the room sensor*): the room sensor
 decides the heat demand with the tolerances, like a relay, so the learned

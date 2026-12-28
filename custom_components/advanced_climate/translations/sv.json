@@ -70,7 +70,7 @@
           "hysteresis": "Värmen startar när rummet sjunker så långt under målet: 0,5 med målet 22 startar den vid 21,5. Vid frostskyddet gäller den på båda sidor.",
           "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
           "min_off_minutes": "Minsta avstängningstid mellan två starter.",
-          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till bandets övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Bandets gränser gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart toleranserna.",
+          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till bandets övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart toleranserna.",
           "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Rumsgivarna avgör värmebehovet i stället för givarna i termostaten eller radiatortermostaterna.",
           "trv_boost_temperature": "Skickas till termostaten eller radiatortermostaterna när huset har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och enhetens maxtemperaturer. Lämna tomt för husets maxtemperatur.",
           "hysteresis": "Rummet ber om värme när dess givare mäter så långt under målet: 0,5 med målet 22 från 21,5. Vid frostskyddet gäller den på båda sidor.",
-          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå bandets övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Bandets gränser gäller fortfarande. När funktionen är avstängd styr enbart toleranserna.",
+          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå bandets övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. När funktionen är avstängd styr enbart toleranserna.",
           "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "Värmen startar när rummet sjunker så långt under målet: 0,5 med målet 22 startar den vid 21,5. Vid frostskyddet gäller den på båda sidor.",
           "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
           "min_off_minutes": "Minsta avstängningstid mellan två starter.",
-          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till bandets övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Bandets gränser gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart toleranserna.",
+          "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till bandets övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart toleranserna.",
           "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Rumsgivarna avgör värmebehovet i stället för givarna i termostaten eller radiatortermostaterna.",
           "trv_boost_temperature": "Skickas till termostaten eller radiatortermostaterna när huset har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och enhetens maxtemperaturer. Lämna tomt för husets maxtemperatur.",
           "hysteresis": "Rummet ber om värme när dess givare mäter så långt under målet: 0,5 med målet 22 från 21,5. Vid frostskyddet gäller den på båda sidor.",
-          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå bandets övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. Bandets gränser gäller fortfarande. När funktionen är avstängd styr enbart toleranserna.",
+          "inertia_control": "När husets termiska tröghet har lärts in kan den högre temperaturen upphöra tidigare om restvärmen väntas få huset att nå bandets övre gräns. Den kan också börja användas tidigare om huset annars skulle nå den nedre gränsen innan värmen når fram. När funktionen är avstängd styr enbart toleranserna.",
           "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "Värmen startar när rummet sjunker så långt under målet: 0,5 med målet 22 startar den vid 21,5. Vid frostskyddet gäller den på båda sidor.",
             "min_on_minutes": "Minsta gångtid. Ange 0 om enheten klarar korta driftcykler.",
             "min_off_minutes": "Minsta avstängningstid mellan två starter.",
-            "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till bandets övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Bandets gränser gäller fortfarande. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart toleranserna.",
+            "inertia_control": "När rummet har lärt sig hur långsamt uppvärmningen reagerar kan den stanna tidigare om restvärmen väntas höja rumstemperaturen till bandets övre gräns. Den kan också starta tidigare om rumstemperaturen väntas sjunka till den nedre gränsen innan värmen når rummet. Funktionen är särskilt användbar för golvvärme och gjutjärnsradiatorer. När den är avstängd styr enbart toleranserna.",
             "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Skickas till radiatortermostaterna så länge rummet har värmebehov. Värdet ligger mellan börvärdet och den lägsta av husets och termostaternas maxtemperaturer. Lämna tomt för husets maxtemperatur.",
             "hysteresis": "Rummet ber om värme när dess givare mäter så långt under målet: 0,5 med målet 22 från 21,5. Vid frostskyddet gäller den på båda sidor.",
-            "inertia_control": "När rummets termiska tröghet har lärts in kan uppvärmningen stanna tidigare om restvärmen väntas räcka till bandets övre gräns. Den kan också starta tidigare om rummet annars skulle nå den nedre gränsen innan värmen kommer fram. Bandets gränser gäller fortfarande. Med funktionen av styr enbart toleranserna.",
+            "inertia_control": "När rummets termiska tröghet har lärts in kan uppvärmningen stanna tidigare om restvärmen väntas räcka till bandets övre gräns. Den kan också starta tidigare om rummet annars skulle nå den nedre gränsen innan värmen kommer fram. Med funktionen av styr enbart toleranserna.",
             "tolerance_hot": "Värmen stannar när rummet stiger så långt över målet: 0 stoppar den vid målet, 0,3 med målet 22 vid 22,3. Ett värde mindre än givarens steg fungerar som det steget (med en givare på 0,5 fungerar 0,1 som 0,5). Tills den ställs in, samma som kyltoleransen."
           }
         },

@@ -70,7 +70,7 @@
           "hysteresis": "Varmen starter, når rummet falder så langt under målet: 0,5 med målet 22 starter den ved 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
           "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
           "min_off_minutes": "Minimum tid slukket mellem to starter.",
-          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun tolerancerne afgør.",
+          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun tolerancerne afgør.",
           "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Sensorer i boligens rum: varmebehovet afgøres ud fra dem og ikke ud fra sensoren i termostaten eller radiatortermostaterne.",
           "trv_boost_temperature": "Sendes til termostaten (eller radiatortermostaterne), mens boligen beder om varme, aldrig under måltemperaturen og aldrig over boligens eller enhedens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
           "hysteresis": "Rummet beder om varme, når dets følere måler så langt under målet: 0,5 med målet 22 fra 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
-          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af båndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun tolerancerne afgør.",
+          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af båndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Fra: kun tolerancerne afgør.",
           "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "Varmen starter, når rummet falder så langt under målet: 0,5 med målet 22 starter den ved 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
           "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
           "min_off_minutes": "Minimum tid slukket mellem to starter.",
-          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun tolerancerne afgør.",
+          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun tolerancerne afgør.",
           "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Sensorer i boligens rum: varmebehovet afgøres ud fra dem og ikke ud fra sensoren i termostaten eller radiatortermostaterne.",
           "trv_boost_temperature": "Sendes til termostaten (eller radiatortermostaterne), mens boligen beder om varme, aldrig under måltemperaturen og aldrig over boligens eller enhedens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
           "hysteresis": "Rummet beder om varme, når dets følere måler så langt under målet: 0,5 med målet 22 fra 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
-          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af båndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun tolerancerne afgør.",
+          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af båndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Fra: kun tolerancerne afgør.",
           "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "Varmen starter, når rummet falder så langt under målet: 0,5 med målet 22 starter den ved 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
             "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
             "min_off_minutes": "Minimum tid slukket mellem to starter.",
-            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun tolerancerne afgør.",
+            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun tolerancerne afgør.",
             "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Sendes til radiatortermostaterne, mens rummet beder om varme, aldrig under måltemperaturen og aldrig over boligens eller radiatortermostatens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
             "hysteresis": "Rummet beder om varme, når dets følere måler så langt under målet: 0,5 med målet 22 fra 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
-            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun tolerancerne afgør.",
+            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Fra: kun tolerancerne afgør.",
             "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
           }
         },

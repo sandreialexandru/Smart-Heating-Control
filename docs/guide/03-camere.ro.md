@@ -95,8 +95,9 @@ Timpul minim se numără de la ultima comutare, **și de la una făcută de mân
 Când se termină, camera e verificată din nou imediat. În bandă
 (în exemplu, între 20,7 și 21,3 °C) releul rămâne în starea în care e: dacă
 a fost oprit de mână, rămâne oprit. Doar *Folosește inerția învățată* comută în
-interiorul benzii, și doar după ce a învățat camera; banda rămâne limita (la
-21,3 °C se oprește, la 20,7 °C pornește, orice ar spune modelul).
+interiorul benzii, și doar după ce a învățat camera; la 21,3 °C releul se oprește
+mereu. Sub bandă încălzește, în afară de cazul când căldura deja dată ajunge ca să
+ducă singură camera la țintă (o pardoseală care o mai încălzește ore întregi).
 
 **Exemplu** (calorifere din fontă, inerție învățată 60 de minute, ținta 21 °C):
 doar cu banda, încălzirea se oprește la 21,3 °C, iar caloriferele fierbinți duc

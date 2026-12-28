@@ -70,7 +70,7 @@
           "hysteresis": "Încălzirea pornește când camera scade atât sub țintă: 0,5 cu ținta 22 o pornește la 21,5. La protecția la îngheț se folosește pe ambele părți.",
           "min_on_minutes": "Timp minim pornit. 0 pentru încălzitoare cărora nu le strică pornirile scurte.",
           "min_off_minutes": "Timp minim oprit între două porniri.",
-          "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Limitele benzii rămân valabile. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decid doar toleranțele.",
+          "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decid doar toleranțele.",
           "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Senzorii din camerele casei: cererea de căldură se decide după ei, nu după senzorul termostatului sau al TRV-urilor.",
           "trv_boost_temperature": "Trimisă termostatului (sau TRV-urilor) cât casa cere căldură, niciodată sub țintă și niciodată peste temperatura maximă a casei sau a dispozitivului. Gol = temperatura maximă a casei.",
           "hysteresis": "Camera cere căldură când senzorii ei arată atât sub țintă: 0,5 cu ținta 22 de la 21,5. La protecția la îngheț se folosește pe ambele părți.",
-          "inertia_control": "După ce casa a învățat cât de încet reacționează încălzirea, temperatura mai mare se termină puțin mai devreme când căldura deja dată ar duce singură casa până la limita de sus a benzii și începe puțin mai devreme când casa ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decid doar toleranțele.",
+          "inertia_control": "După ce casa a învățat cât de încet reacționează încălzirea, temperatura mai mare se termină puțin mai devreme când căldura deja dată ar duce singură casa până la limita de sus a benzii și începe puțin mai devreme când casa ar coborî la limita de jos înainte să ajungă căldura. Oprit: decid doar toleranțele.",
           "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "Încălzirea pornește când camera scade atât sub țintă: 0,5 cu ținta 22 o pornește la 21,5. La protecția la îngheț se folosește pe ambele părți.",
           "min_on_minutes": "Timp minim pornit. 0 pentru încălzitoare cărora nu le strică pornirile scurte.",
           "min_off_minutes": "Timp minim oprit între două porniri.",
-          "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Limitele benzii rămân valabile. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decid doar toleranțele.",
+          "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decid doar toleranțele.",
           "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Senzorii din camerele casei: cererea de căldură se decide după ei, nu după senzorul termostatului sau al TRV-urilor.",
           "trv_boost_temperature": "Trimisă termostatului (sau TRV-urilor) cât casa cere căldură, niciodată sub țintă și niciodată peste temperatura maximă a casei sau a dispozitivului. Gol = temperatura maximă a casei.",
           "hysteresis": "Camera cere căldură când senzorii ei arată atât sub țintă: 0,5 cu ținta 22 de la 21,5. La protecția la îngheț se folosește pe ambele părți.",
-          "inertia_control": "După ce casa a învățat cât de încet reacționează încălzirea, temperatura mai mare se termină puțin mai devreme când căldura deja dată ar duce singură casa până la limita de sus a benzii și începe puțin mai devreme când casa ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decid doar toleranțele.",
+          "inertia_control": "După ce casa a învățat cât de încet reacționează încălzirea, temperatura mai mare se termină puțin mai devreme când căldura deja dată ar duce singură casa până la limita de sus a benzii și începe puțin mai devreme când casa ar coborî la limita de jos înainte să ajungă căldura. Oprit: decid doar toleranțele.",
           "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "Încălzirea pornește când camera scade atât sub țintă: 0,5 cu ținta 22 o pornește la 21,5. La protecția la îngheț se folosește pe ambele părți.",
             "min_on_minutes": "Timp minim pornit. 0 pentru încălzitoare cărora nu le strică pornirile scurte.",
             "min_off_minutes": "Timp minim oprit între două porniri.",
-            "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Limitele benzii rămân valabile. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decid doar toleranțele.",
+            "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Cel mai util la încălzirea lentă (calorifere din fontă, încălzire în pardoseală). Oprit: decid doar toleranțele.",
             "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Trimisă TRV-urilor cât camera cere căldură, niciodată sub țintă și niciodată peste temperatura maximă a casei sau a TRV-urilor. Gol = temperatura maximă a casei.",
             "hysteresis": "Camera cere căldură când senzorii ei arată atât sub țintă: 0,5 cu ținta 22 de la 21,5. La protecția la îngheț se folosește pe ambele părți.",
-            "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se termină puțin mai devreme când căldura deja dată ar duce singură camera până la limita de sus a benzii și începe puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Banda rămâne limita. Oprit: decid doar toleranțele.",
+            "inertia_control": "După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se termină puțin mai devreme când căldura deja dată ar duce singură camera până la limita de sus a benzii și începe puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Oprit: decid doar toleranțele.",
             "tolerance_hot": "Încălzirea se oprește când camera urcă atât peste țintă: 0 o oprește la țintă, 0,3 cu ținta 22 la 22,3. O valoare mai mică decât pasul senzorului acționează ca pasul lui (cu un senzor de 0,5, 0,1 acționează ca 0,5). Până se setează, e egală cu toleranța la rece."
           }
         },

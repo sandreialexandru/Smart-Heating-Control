@@ -608,6 +608,8 @@ class HeatingRateSensor(RoomEntity, SensorEntity):
                 # regulates by itself and holds the target.
                 "band": None if band is None else [round(band[0], 3), round(band[1], 3)],
                 "inertia_control": band is not None and band[2],
+                # At the frost protection the inertia never stops the heating below the band.
+                "frost": round(self.room.frost_temp(), 2),
             }
             if model.learned
             else None,

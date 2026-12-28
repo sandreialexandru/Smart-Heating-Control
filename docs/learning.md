@@ -290,7 +290,9 @@ begin almost an hour earlier.
 The model is used once it has seen **8 stretches with the heating on** (mean
 q at least 0.5) **and 8 without** (mean q at most 0.2), that is 4 hours of
 each. Both are needed: with heating only, the heating and the loss cannot be
-told apart. These counts are forgotten like the stretches.
+told apart. These counts are forgotten like the stretches,
+but a room once learned stays learned: with little heating (a mild spell, a strong
+floor that needs minutes a day) the older numbers are still better than the default.
 
 Until then the default is used: **1 °C per hour (60 minutes per degree), no
 curve, no loss, no inertia**, and no optimal stop is calculated (the room *Maximum
@@ -378,8 +380,11 @@ For a relay, an *On / off (hvac mode)* thermostat or TRVs heated by the room sen
   when its lowest temperature reaches **target − cold tolerance**, the heating
   starts now.
 
-At the edges of the band the band decides as before, and the minimum on / off
-times still apply. Example (the room of section 2 with τ = 60 minutes, no
+Below the band the heating runs, but the first rule holds there too: when the
+simulation without heating reaches target + hot tolerance, it stops, and starts
+again when that simulation no longer reaches the **target**. Not at the frost
+protection, nor in a room as cold as it. At the top of the band the heating always
+stops, and the minimum on / off times still apply. Example (the room of section 2 with τ = 60 minutes, no
 weather curve, 5 °C outdoors, target 21 °C, both tolerances 0.3, warming up from
 20.5 °C with cold radiators): at 21.1 °C q is 0.84 and the simulation without
 heating peaks at 21.37 °C, above 21.3 °C, so the heating stops at 21.1 °C; the

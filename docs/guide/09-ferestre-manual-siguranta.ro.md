@@ -494,6 +494,8 @@ temperatura de afară măsurată între timp (media ei în acele ore, deci o noa
 s-a răcit așteaptă mai puțin). Alerta se trimite sub o treime din ea. Pentru că
 numără doar ultimele ore, o sursă de căldură care se oprește la mijlocul unei
 încălziri lungi (o sobă rămasă fără peleți) nu e ascunsă de creșterea dinainte.
+O pauză după inerția învățată (căldura deja dată ar trebui să ajungă) nu întrerupe urmărirea, iar
+modelul o ia în calcul.
 
 Creșterea se numără de la începutul încălzirii în două cazuri: când modelul
 așteaptă sub 0,5° în perioada setată (o pardoseală lentă) și între 0,5° și 0,3° sub

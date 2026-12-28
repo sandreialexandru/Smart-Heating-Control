@@ -235,7 +235,12 @@ class RoomHeating:
             rest = (house.outdoor_configured, house.sun_now)
             if not self._regulates_itself():
                 self.learned_on_approach, self.learner_next = False, None
+                was_learned = self.learner.learned
                 self.learner.observe(*seen, disturbed, *rest)
+                if was_learned:
+                    # Heating only a little (a mild spell, short runs of a strong
+                    # floor) must not send it back to learning (#129).
+                    self.learner.stay_learned()
                 return
             holding = self._approach.holding(
                 self.heating, self.current_temp, self.target_temperature

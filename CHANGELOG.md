@@ -101,10 +101,21 @@ GitHub releases.
   (a stove out of pellets) is told sooner, and a shorter time now helps there too. The
   model must expect at least 0.5° (before: 0.3°), so one step of the sensor decides
   less often. The guide says that the inertia of the room is counted.
+- ♨️ **Strong floor heating overheats much less after a colder level** (#129): with
+  *Use the learned inertia* (on by default), the heating also stops while the room is still
+  below its cold tolerance, once the heat already in the floor is enough, and starts
+  again if it is not. Before, below that limit it always heated. For relays, on / off
+  control and heating by the room sensor; never at the frost protection. In simulated
+  rooms a strong floor went 1.1° above its target instead of 2.4°, and reached it
+  about 12 minutes later in the morning; radiators stay as they were.
 - 📖 Guide: the card missing on the phone, and the debug log.
 
 ### Fixed
 
+- 🎓 **A learned room no longer goes back to *learning…*** (#129): with little
+  heating (a mild spell, a strong floor that needs a few minutes a day) a room
+  switched by SHC lost its learned numbers and used the default of 60 minutes per
+  degree without inertia. *Reset learning* still starts anew.
 - 🪟 **A window sensor that drops out while the window is open** (battery, radio)
   no longer starts the heating after the *Close delay* (30 seconds by default): the
   window still counts as open for up to 5 minutes. If the sensor is not back by then,

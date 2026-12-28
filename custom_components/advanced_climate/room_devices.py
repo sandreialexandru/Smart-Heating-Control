@@ -345,6 +345,7 @@ class RoomDevices(RoomRelay, RoomCalibration):
             below,
             self._inertia_extreme(dt_util.utcnow()),
             above=above,
+            below_too=self._inertia_below(temperature),
         )
         if want:
             self.inertia_stop = None
@@ -1051,6 +1052,7 @@ class RoomDevices(RoomRelay, RoomCalibration):
                     below,
                     self._inertia_extreme(now),
                     above=above,
+                    below_too=self._inertia_below(temperature),
                 )
                 if by_model and not want:
                     self.inertia_stop = self._inertia_peak

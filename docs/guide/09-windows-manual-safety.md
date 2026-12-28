@@ -491,7 +491,9 @@ time until the heat arrives), its heat loss, and the outdoor temperature
 measured meanwhile (its mean over those hours, so a night that got colder
 expects less). The alert is sent below a third of it. Because only the last hours
 count, a heat source that stops in the middle of a long heating (a stove out of
-pellets) is not hidden by the rise before.
+pellets) is not hidden by the rise before. A pause by the learned
+inertia (the heat already given should be enough) does not end the watch, and the
+model counts it.
 
 The rise is counted since the heating started in two cases: when the model
 expects under 0.5° in the set time (a slow floor), and between 0.5° and 0.3° below

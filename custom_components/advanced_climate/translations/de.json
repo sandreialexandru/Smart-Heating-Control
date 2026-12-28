@@ -70,7 +70,7 @@
           "hysteresis": "Die Heizung startet, wenn der Raum so weit unter das Ziel fällt: 0,5 bei einem Ziel von 22 startet sie bei 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
           "min_on_minutes": "Wie lange mindestens geheizt wird. 0 für Heizgeräte, denen kurze Takte nichts ausmachen.",
           "min_off_minutes": "Wie lange mindestens zwischen zwei Starts pausiert wird.",
-          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, wird diese etwas früher gestoppt, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze des Bands bringen wird. Hingegen startet die Heizung etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Toleranzen entscheiden.",
+          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, wird diese etwas früher gestoppt, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze des Bands bringen wird. Hingegen startet die Heizung etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Toleranzen entscheiden.",
           "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Sensoren in den Räumen des Hauses: Nach ihnen wird der Wärmebedarf entschieden, nicht nach dem Sensor des Thermostats oder der Heizkörperthermostate.",
           "trv_boost_temperature": "Wird an das Thermostat (oder die Heizkörperthermostate) geschickt, solange das Haus Wärme anfordert – nie unter der Zieltemperatur und nie über der Höchsttemperatur des Hauses oder des Geräts. Leer = Höchsttemperatur des Hauses.",
           "hysteresis": "Der Raum fordert Wärme an, wenn seine Sensoren so weit unter dem Ziel messen: 0,5 bei einem Ziel von 22 ab 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
-          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze des Bands bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Toleranzen entscheiden.",
+          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze des Bands bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Aus: Nur die Toleranzen entscheiden.",
           "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "Die Heizung startet, wenn der Raum so weit unter das Ziel fällt: 0,5 bei einem Ziel von 22 startet sie bei 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
           "min_on_minutes": "Wie lange mindestens geheizt wird. 0 für Heizgeräte, denen kurze Takte nichts ausmachen.",
           "min_off_minutes": "Wie lange mindestens zwischen zwei Starts pausiert wird.",
-          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze des Bands bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Toleranzen entscheiden.",
+          "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze des Bands bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Toleranzen entscheiden.",
           "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Sensoren in den Räumen des Hauses: Nach ihnen wird der Wärmebedarf entschieden, nicht nach dem Sensor des Thermostats oder der Heizkörperthermostate.",
           "trv_boost_temperature": "Wird an das Thermostat (oder die Heizkörperthermostate) geschickt, solange das Haus Wärme anfordert – nie unter der Zieltemperatur und nie über der Höchsttemperatur des Hauses oder des Geräts. Leer = Höchsttemperatur des Hauses.",
           "hysteresis": "Der Raum fordert Wärme an, wenn seine Sensoren so weit unter dem Ziel messen: 0,5 bei einem Ziel von 22 ab 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
-          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze des Bands bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Toleranzen entscheiden.",
+          "inertia_control": "Sobald das Haus gelernt hat, wie träge seine Heizung reagiert, endet die höhere Temperatur etwas früher, wenn die bereits abgegebene Wärme das Haus von selbst an die Obergrenze des Bands bringt, und beginnt etwas früher, wenn das Haus sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Aus: Nur die Toleranzen entscheiden.",
           "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "Die Heizung startet, wenn der Raum so weit unter das Ziel fällt: 0,5 bei einem Ziel von 22 startet sie bei 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
             "min_on_minutes": "Wie lange mindestens geheizt wird. 0 für Heizgeräte, denen kurze Takte nichts ausmachen.",
             "min_off_minutes": "Wie lange mindestens zwischen zwei Starts pausiert wird.",
-            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze des Bands bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen selbst bleiben. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Toleranzen entscheiden.",
+            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, stoppt sie etwas früher, wenn die bereits abgegebene Wärme den Raum ohnehin an die Obergrenze des Bands bringt, und startet etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Am nützlichsten bei trägen Heizungen (Gussheizkörper, Fußbodenheizung). Aus: Nur die Toleranzen entscheiden.",
             "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Wird an die Heizkörperthermostate geschickt, solange der Raum Wärme anfordert – nie unter der Zieltemperatur und nie über der Höchsttemperatur des Hauses oder der Heizkörperthermostate. Leer = Höchsttemperatur des Hauses.",
             "hysteresis": "Der Raum fordert Wärme an, wenn seine Sensoren so weit unter dem Ziel messen: 0,5 bei einem Ziel von 22 ab 21,5. Beim Frostschutz gilt sie auf beiden Seiten.",
-            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, endet das Heizen etwas früher, wenn die bereits abgegebene Wärme den Raum von selbst an die Obergrenze des Bands bringt, und beginnt etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Die Grenzen bleiben. Aus: Nur die Toleranzen entscheiden.",
+            "inertia_control": "Sobald der Raum gelernt hat, wie träge seine Heizung reagiert, endet das Heizen etwas früher, wenn die bereits abgegebene Wärme den Raum von selbst an die Obergrenze des Bands bringt, und beginnt etwas früher, wenn der Raum sonst unter die Untergrenze fiele, bevor die Wärme ankommt. Aus: Nur die Toleranzen entscheiden.",
             "tolerance_hot": "Die Heizung stoppt, wenn der Raum so weit über das Ziel steigt: 0 stoppt sie am Ziel, 0,3 bei einem Ziel von 22 bei 22,3. Ein Wert kleiner als der Schritt des Sensors wirkt wie dieser Schritt (bei einem Sensor mit 0,5 wirkt 0,1 wie 0,5). Bis sie gesetzt ist, gleich der Kältetoleranz."
           }
         },

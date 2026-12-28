@@ -70,7 +70,7 @@
           "hysteresis": "Il riscaldamento parte quando la stanza scende così sotto l'obiettivo: 0,5 con un obiettivo di 22 lo avvia a 21,5. Nella protezione antigelo vale da entrambi i lati.",
           "min_on_minutes": "Tempo minimo acceso. 0 per stufette che non soffrono i cicli brevi.",
           "min_off_minutes": "Tempo minimo spento tra due accensioni.",
-          "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decidono solo le tolleranze.",
+          "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decidono solo le tolleranze.",
           "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Sensori nelle stanze della casa: la richiesta di calore si decide da questi, non dal sensore del termostato o delle valvole termostatiche.",
           "trv_boost_temperature": "Inviata al termostato (o alle valvole termostatiche) finché la casa chiede calore, mai sotto l'obiettivo e mai sopra la temperatura massima della casa o del dispositivo. Vuoto = la temperatura massima della casa.",
           "hysteresis": "La stanza chiede calore quando i suoi sensori misurano così sotto l'obiettivo: 0,5 con un obiettivo di 22 da 21,5. Nella protezione antigelo vale da entrambi i lati.",
-          "inertia_control": "Quando la casa ha imparato quanto lentamente reagisce il suo riscaldamento, la temperatura più alta finisce un po' prima se il calore già dato porterebbe da solo la casa in cima alla fascia, e comincia un po' prima se la casa scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decidono solo le tolleranze.",
+          "inertia_control": "Quando la casa ha imparato quanto lentamente reagisce il suo riscaldamento, la temperatura più alta finisce un po' prima se il calore già dato porterebbe da solo la casa in cima alla fascia, e comincia un po' prima se la casa scenderebbe sotto il fondo della fascia prima che arrivi il calore. Spento: decidono solo le tolleranze.",
           "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "Il riscaldamento parte quando la stanza scende così sotto l'obiettivo: 0,5 con un obiettivo di 22 lo avvia a 21,5. Nella protezione antigelo vale da entrambi i lati.",
           "min_on_minutes": "Tempo minimo acceso. 0 per stufette che non soffrono i cicli brevi.",
           "min_off_minutes": "Tempo minimo spento tra due accensioni.",
-          "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decidono solo le tolleranze.",
+          "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decidono solo le tolleranze.",
           "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Sensori nelle stanze della casa: la richiesta di calore si decide da questi, non dal sensore del termostato o delle valvole termostatiche.",
           "trv_boost_temperature": "Inviata al termostato (o alle valvole termostatiche) finché la casa chiede calore, mai sotto l'obiettivo e mai sopra la temperatura massima della casa o del dispositivo. Vuoto = la temperatura massima della casa.",
           "hysteresis": "La stanza chiede calore quando i suoi sensori misurano così sotto l'obiettivo: 0,5 con un obiettivo di 22 da 21,5. Nella protezione antigelo vale da entrambi i lati.",
-          "inertia_control": "Quando la casa ha imparato quanto lentamente reagisce il suo riscaldamento, la temperatura più alta finisce un po' prima se il calore già dato porterebbe da solo la casa in cima alla fascia, e comincia un po' prima se la casa scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decidono solo le tolleranze.",
+          "inertia_control": "Quando la casa ha imparato quanto lentamente reagisce il suo riscaldamento, la temperatura più alta finisce un po' prima se il calore già dato porterebbe da solo la casa in cima alla fascia, e comincia un po' prima se la casa scenderebbe sotto il fondo della fascia prima che arrivi il calore. Spento: decidono solo le tolleranze.",
           "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "Il riscaldamento parte quando la stanza scende così sotto l'obiettivo: 0,5 con un obiettivo di 22 lo avvia a 21,5. Nella protezione antigelo vale da entrambi i lati.",
             "min_on_minutes": "Tempo minimo acceso. 0 per stufette che non soffrono i cicli brevi.",
             "min_off_minutes": "Tempo minimo spento tra due accensioni.",
-            "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decidono solo le tolleranze.",
+            "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo si ferma un po' prima se il calore già dato porterebbe comunque la stanza in cima alla fascia, e parte un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. Utile soprattutto con riscaldamenti lenti (termosifoni in ghisa, pavimento radiante). Spento: decidono solo le tolleranze.",
             "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Inviata alle valvole termostatiche finché la stanza chiede calore, mai sotto l'obiettivo e mai sopra la temperatura massima della casa o delle valvole. Vuoto = la temperatura massima della casa.",
             "hysteresis": "La stanza chiede calore quando i suoi sensori misurano così sotto l'obiettivo: 0,5 con un obiettivo di 22 da 21,5. Nella protezione antigelo vale da entrambi i lati.",
-            "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo finisce un po' prima se il calore già dato porterebbe da solo la stanza in cima alla fascia, e comincia un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. La fascia resta il limite. Spento: decidono solo le tolleranze.",
+            "inertia_control": "Quando la stanza ha imparato quanto lentamente reagisce il suo riscaldamento, questo finisce un po' prima se il calore già dato porterebbe da solo la stanza in cima alla fascia, e comincia un po' prima se la stanza scenderebbe sotto il fondo della fascia prima che arrivi il calore. Spento: decidono solo le tolleranze.",
             "tolerance_hot": "Il riscaldamento si ferma quando la stanza sale così sopra l'obiettivo: 0 lo ferma all'obiettivo, 0,3 con un obiettivo di 22 a 22,3. Un valore più piccolo del passo del sensore agisce come quel passo (con un sensore da 0,5, 0,1 agisce come 0,5). Finché non è impostata, uguale alla tolleranza fredda."
           }
         },

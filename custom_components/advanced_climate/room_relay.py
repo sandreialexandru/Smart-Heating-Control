@@ -55,6 +55,15 @@ class RoomRelay:
 
         return extreme
 
+    def _inertia_below(self, temperature: float) -> bool:
+        """The learned inertia may also stop the heating below the band of ``temperature``.
+
+        Never for the frost protection: at that target, or in a room as cold as it,
+        the heating always runs.
+        """
+        frost = self.frost_temp()
+        return temperature > frost + 0.005 and self.current_temp > frost
+
     def _note_relay_state(self, actual: bool, now: datetime) -> None:
         """Remember the real relay state; a switch from outside starts the minimum time."""
         if self._relay_on is not None and actual != self._relay_on:

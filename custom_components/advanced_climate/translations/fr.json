@@ -70,7 +70,7 @@
           "hysteresis": "Le chauffage démarre quand la pièce descend autant sous la consigne : 0,5 avec une consigne de 22 le démarre à 21,5. En protection antigel, elle s'applique des deux côtés.",
           "min_on_minutes": "Durée minimale de marche. 0 pour les appareils que les cycles courts ne dérangent pas.",
           "min_off_minutes": "Durée minimale d'arrêt entre deux démarrages.",
-          "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seules les tolérances décident.",
+          "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seules les tolérances décident.",
           "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Capteurs dans les pièces de la maison : la demande de chaleur se décide d'après eux, pas d'après le capteur du thermostat ou des têtes thermostatiques.",
           "trv_boost_temperature": "Envoyée au thermostat (ou aux têtes thermostatiques) tant que la maison demande de la chaleur, jamais sous la consigne et jamais au-dessus de la température maximale de la maison ou de l'appareil. Vide = température maximale de la maison.",
           "hysteresis": "La pièce demande de la chaleur quand ses capteurs mesurent autant sous la consigne : 0,5 avec une consigne de 22 dès 21,5. En protection antigel, elle s'applique des deux côtés.",
-          "inertia_control": "Une fois que la maison a appris la lenteur de son chauffage, la température plus élevée prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la maison en haut de la bande, et commence un peu plus tôt quand la maison descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seules les tolérances décident.",
+          "inertia_control": "Une fois que la maison a appris la lenteur de son chauffage, la température plus élevée prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la maison en haut de la bande, et commence un peu plus tôt quand la maison descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. Désactivé : seules les tolérances décident.",
           "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "Le chauffage démarre quand la pièce descend autant sous la consigne : 0,5 avec une consigne de 22 le démarre à 21,5. En protection antigel, elle s'applique des deux côtés.",
           "min_on_minutes": "Durée minimale de marche. 0 pour les appareils que les cycles courts ne dérangent pas.",
           "min_off_minutes": "Durée minimale d'arrêt entre deux démarrages.",
-          "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seules les tolérances décident.",
+          "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seules les tolérances décident.",
           "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Capteurs dans les pièces de la maison : la demande de chaleur se décide d'après eux, pas d'après le capteur du thermostat ou des têtes thermostatiques.",
           "trv_boost_temperature": "Envoyée au thermostat (ou aux têtes thermostatiques) tant que la maison demande de la chaleur, jamais sous la consigne et jamais au-dessus de la température maximale de la maison ou de l'appareil. Vide = température maximale de la maison.",
           "hysteresis": "La pièce demande de la chaleur quand ses capteurs mesurent autant sous la consigne : 0,5 avec une consigne de 22 dès 21,5. En protection antigel, elle s'applique des deux côtés.",
-          "inertia_control": "Une fois que la maison a appris la lenteur de son chauffage, la température plus élevée prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la maison en haut de la bande, et commence un peu plus tôt quand la maison descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seules les tolérances décident.",
+          "inertia_control": "Une fois que la maison a appris la lenteur de son chauffage, la température plus élevée prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la maison en haut de la bande, et commence un peu plus tôt quand la maison descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. Désactivé : seules les tolérances décident.",
           "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "Le chauffage démarre quand la pièce descend autant sous la consigne : 0,5 avec une consigne de 22 le démarre à 21,5. En protection antigel, elle s'applique des deux côtés.",
             "min_on_minutes": "Durée minimale de marche. 0 pour les appareils que les cycles courts ne dérangent pas.",
             "min_off_minutes": "Durée minimale d'arrêt entre deux démarrages.",
-            "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seules les tolérances décident.",
+            "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, celui-ci s'arrête un peu plus tôt quand la chaleur déjà fournie suffira à amener la pièce en haut de la bande, et démarre un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. Surtout utile pour les chauffages lents (radiateurs en fonte, plancher chauffant). Désactivé : seules les tolérances décident.",
             "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Envoyée aux têtes thermostatiques tant que la pièce demande de la chaleur, jamais sous la consigne et jamais au-dessus de la température maximale de la maison ou des têtes. Vide = température maximale de la maison.",
             "hysteresis": "La pièce demande de la chaleur quand ses capteurs mesurent autant sous la consigne : 0,5 avec une consigne de 22 dès 21,5. En protection antigel, elle s'applique des deux côtés.",
-            "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, la chauffe prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la pièce en haut de la bande, et commence un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. La bande reste la limite. Désactivé : seules les tolérances décident.",
+            "inertia_control": "Une fois que la pièce a appris la lenteur de son chauffage, la chauffe prend fin un peu plus tôt quand la chaleur déjà fournie amènera d'elle-même la pièce en haut de la bande, et commence un peu plus tôt quand la pièce descendrait sinon sous le bas de la bande avant que la chaleur n'arrive. Désactivé : seules les tolérances décident.",
             "tolerance_hot": "Le chauffage s'arrête quand la pièce monte autant au-dessus de la consigne : 0 l'arrête à la consigne, 0,3 avec une consigne de 22 à 22,3. Une valeur plus petite que le pas du capteur agit comme ce pas (avec un capteur de 0,5, 0,1 agit comme 0,5). Tant qu'elle n'est pas réglée, égale à la tolérance froide."
           }
         },

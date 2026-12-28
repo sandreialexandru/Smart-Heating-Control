@@ -70,7 +70,7 @@
           "hysteresis": "Heating starts when the room falls this far below the target: 0.5 with a target of 22 starts it at 21.5. At the frost protection it is used on both sides.",
           "min_on_minutes": "Minimum time on. 0 for heaters that do not mind short cycles.",
           "min_off_minutes": "Minimum time off between two starts.",
-          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom before the heat arrives. The band itself stays the limit. Most useful for slow heating (cast iron radiators, floor heating). Off: only the tolerances decide.",
+          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom before the heat arrives. Most useful for slow heating (cast iron radiators, floor heating). Off: only the tolerances decide.",
           "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Sensors in the rooms of the house: the heat demand is decided from them, not from the sensor of the thermostat or of the TRVs.",
           "trv_boost_temperature": "Sent to the thermostat (or the TRVs) while the house asks for heat, never below the target and never above the maximum temperature of the house or of the device. Empty = the maximum temperature of the house.",
           "hysteresis": "The room asks for heat when its sensors read this far below the target: 0.5 with a target of 22 from 21.5. At the frost protection it is used on both sides.",
-          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. The band stays the limit. Off: only the tolerances decide.",
+          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. Off: only the tolerances decide.",
           "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "Heating starts when the room falls this far below the target: 0.5 with a target of 22 starts it at 21.5. At the frost protection it is used on both sides.",
           "min_on_minutes": "Minimum time on. 0 for heaters that do not mind short cycles.",
           "min_off_minutes": "Minimum time off between two starts.",
-          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom before the heat arrives. The band itself stays the limit. Most useful for slow heating (cast iron radiators, floor heating). Off: only the tolerances decide.",
+          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom before the heat arrives. Most useful for slow heating (cast iron radiators, floor heating). Off: only the tolerances decide.",
           "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Sensors in the rooms of the house: the heat demand is decided from them, not from the sensor of the thermostat or of the TRVs.",
           "trv_boost_temperature": "Sent to the thermostat (or the TRVs) while the house asks for heat, never below the target and never above the maximum temperature of the house or of the device. Empty = the maximum temperature of the house.",
           "hysteresis": "The room asks for heat when its sensors read this far below the target: 0.5 with a target of 22 from 21.5. At the frost protection it is used on both sides.",
-          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. The band stays the limit. Off: only the tolerances decide.",
+          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. Off: only the tolerances decide.",
           "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "Heating starts when the room falls this far below the target: 0.5 with a target of 22 starts it at 21.5. At the frost protection it is used on both sides.",
             "min_on_minutes": "Minimum time on. 0 for heaters that do not mind short cycles.",
             "min_off_minutes": "Minimum time off between two starts.",
-            "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom before the heat arrives. The band itself stays the limit. Most useful for slow heating (cast iron radiators, floor heating). Off: only the tolerances decide.",
+            "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom before the heat arrives. Most useful for slow heating (cast iron radiators, floor heating). Off: only the tolerances decide.",
             "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Sent to the TRVs while the room asks for heat, never below the target and never above the maximum temperature of the house or of the TRVs. Empty = the maximum temperature of the house.",
             "hysteresis": "The room asks for heat when its sensors read this far below the target: 0.5 with a target of 22 from 21.5. At the frost protection it is used on both sides.",
-            "inertia_control": "Once the room learned how slowly its heating reacts, the heating ends a little early when the heat already given would take the room to the top of the band by itself, and starts a little early when the room would fall to its bottom before the heat arrives. The band stays the limit. Off: only the tolerances decide.",
+            "inertia_control": "Once the room learned how slowly its heating reacts, the heating ends a little early when the heat already given would take the room to the top of the band by itself, and starts a little early when the room would fall to its bottom before the heat arrives. Off: only the tolerances decide.",
             "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
           }
         },

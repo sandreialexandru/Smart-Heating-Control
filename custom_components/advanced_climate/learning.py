@@ -843,10 +843,11 @@ class ThermalLearner:
         return self.heat_windows >= LEARNED_WINDOWS and self.idle_windows >= LEARNED_WINDOWS
 
     def stay_learned(self) -> None:
-        """Keep a learned model in use while the room only holds its target.
+        """Keep a learned model in use while the room heats only a little.
 
-        For devices that regulate by themselves: weeks without a warm-up add only
-        stretches without heating, and the count of those with it fades away.
+        Weeks at one target (devices that regulate by themselves), a mild spell or
+        heating in short runs add few stretches with heating, and their count fades
+        away. What was learned is still there, and better than the default.
         """
         if self.fits[0].windows and not self.learned:
             self.heat_windows = max(self.heat_windows, float(LEARNED_WINDOWS))

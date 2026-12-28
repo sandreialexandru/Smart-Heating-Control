@@ -70,7 +70,7 @@
           "hysteresis": "Grzanie włącza się, gdy pokój spadnie o tyle poniżej celu: 0,5 przy celu 22 włącza je przy 21,5. Przy ochronie przed mrozem działa po obu stronach.",
           "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
           "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
-          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy pasma, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decydują wyłącznie tolerancje.",
+          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy pasma, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decydują wyłącznie tolerancje.",
           "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Czujniki w pokojach domu: zapotrzebowanie na ciepło jest wyznaczane na ich podstawie, a nie z czujnika termostatu lub głowic TRV.",
           "trv_boost_temperature": "Wysyłana do termostatu (lub głowic TRV), gdy dom zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub urządzenia. Puste = maksymalna temperatura domu.",
           "hysteresis": "Pokój prosi o ciepło, gdy jego czujniki mierzą o tyle poniżej celu: 0,5 przy celu 22 od 21,5. Przy ochronie przed mrozem działa po obu stronach.",
-          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy pasma, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decydują wyłącznie tolerancje.",
+          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy pasma, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Wyłączone: decydują wyłącznie tolerancje.",
           "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "Grzanie włącza się, gdy pokój spadnie o tyle poniżej celu: 0,5 przy celu 22 włącza je przy 21,5. Przy ochronie przed mrozem działa po obu stronach.",
           "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
           "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
-          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy pasma, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decydują wyłącznie tolerancje.",
+          "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy pasma, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decydują wyłącznie tolerancje.",
           "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Czujniki w pokojach domu: zapotrzebowanie na ciepło jest wyznaczane na ich podstawie, a nie z czujnika termostatu lub głowic TRV.",
           "trv_boost_temperature": "Wysyłana do termostatu (lub głowic TRV), gdy dom zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub urządzenia. Puste = maksymalna temperatura domu.",
           "hysteresis": "Pokój prosi o ciepło, gdy jego czujniki mierzą o tyle poniżej celu: 0,5 przy celu 22 od 21,5. Przy ochronie przed mrozem działa po obu stronach.",
-          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy pasma, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decydują wyłącznie tolerancje.",
+          "inertia_control": "Gdy dom nauczy się opóźnienia swojego ogrzewania, podwyższona nastawa kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi dom do górnej granicy pasma, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Wyłączone: decydują wyłącznie tolerancje.",
           "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "Grzanie włącza się, gdy pokój spadnie o tyle poniżej celu: 0,5 przy celu 22 włącza je przy 21,5. Przy ochronie przed mrozem działa po obu stronach.",
             "min_on_minutes": "Minimalny czas włączenia. 0 dla źródeł, którym nie przeszkadzają krótkie cykle.",
             "min_off_minutes": "Minimalna przerwa między kolejnymi uruchomieniami.",
-            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy pasma, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Samo pasmo pozostaje limitem. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decydują wyłącznie tolerancje.",
+            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie wyłącza się nieco wcześniej, jeśli dostarczone już ciepło doprowadzi temperaturę do górnej granicy pasma, i włącza nieco wcześniej, jeśli pokój zdążyłby spaść do dolnej granicy przed napływem ciepła. Najbardziej przydatne przy wolnym ogrzewaniu (grzejniki żeliwne, ogrzewanie podłogowe). Wyłączone: decydują wyłącznie tolerancje.",
             "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Wysyłana do głowic TRV, gdy pokój zgłasza zapotrzebowanie na ciepło — nigdy poniżej celu i nigdy powyżej maksymalnej temperatury domu lub głowic TRV. Puste = maksymalna temperatura domu.",
             "hysteresis": "Pokój prosi o ciepło, gdy jego czujniki mierzą o tyle poniżej celu: 0,5 przy celu 22 od 21,5. Przy ochronie przed mrozem działa po obu stronach.",
-            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi pokój do górnej granicy pasma, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Pasmo pozostaje limitem. Wyłączone: decydują wyłącznie tolerancje.",
+            "inertia_control": "Gdy pokój nauczy się opóźnienia swojego ogrzewania, grzanie kończy się nieco wcześniej, jeśli dostarczone już ciepło samo doprowadzi pokój do górnej granicy pasma, i zaczyna nieco wcześniej, jeśli temperatura spadłaby do dolnej granicy przed napływem ciepła. Wyłączone: decydują wyłącznie tolerancje.",
             "tolerance_hot": "Grzanie wyłącza się, gdy pokój wzrośnie o tyle powyżej celu: 0 wyłącza je na celu, 0,3 przy celu 22 na 22,3. Wartość mniejsza niż krok czujnika działa jak ten krok (przy czujniku 0,5 wartość 0,1 działa jak 0,5). Dopóki nie jest ustawiona, równa tolerancji zimnej."
           }
         },

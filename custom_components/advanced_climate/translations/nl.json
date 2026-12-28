@@ -70,7 +70,7 @@
           "hysteresis": "De verwarming start als de kamer zo ver onder het doel zakt: 0,5 bij een doel van 22 start ze bij 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
           "min_on_minutes": "Minimale tijd aan. 0 voor kachels die geen last hebben van korte cycli.",
           "min_off_minutes": "Minimale tijd uit tussen twee starts.",
-          "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de band brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen zelf blijven. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de toleranties beslissen.",
+          "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de band brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de toleranties beslissen.",
           "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Sensoren in de kamers van het huis: daarmee wordt de warmtevraag bepaald, niet met de sensor van de thermostaat of de radiatorkranen.",
           "trv_boost_temperature": "Wordt naar de thermostaat (of de radiatorkranen) gestuurd zolang het huis om warmte vraagt, nooit onder de doeltemperatuur en nooit boven de maximumtemperatuur van het huis of van het apparaat. Leeg = de maximumtemperatuur van het huis.",
           "hysteresis": "De kamer vraagt warmte als zijn sensoren zo ver onder het doel meten: 0,5 bij een doel van 22 vanaf 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
-          "inertia_control": "Zodra het huis heeft geleerd hoe traag de verwarming reageert, eindigt de hogere temperatuur iets eerder als de al geleverde warmte het huis vanzelf naar de bovengrens van de band brengt, en begint iets eerder als het huis anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de toleranties beslissen.",
+          "inertia_control": "Zodra het huis heeft geleerd hoe traag de verwarming reageert, eindigt de hogere temperatuur iets eerder als de al geleverde warmte het huis vanzelf naar de bovengrens van de band brengt, en begint iets eerder als het huis anders onder de ondergrens zakt voordat de warmte aankomt. Uit: alleen de toleranties beslissen.",
           "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "De verwarming start als de kamer zo ver onder het doel zakt: 0,5 bij een doel van 22 start ze bij 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
           "min_on_minutes": "Minimale tijd aan. 0 voor kachels die geen last hebben van korte cycli.",
           "min_off_minutes": "Minimale tijd uit tussen twee starts.",
-          "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de band brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen zelf blijven. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de toleranties beslissen.",
+          "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de band brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de toleranties beslissen.",
           "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Sensoren in de kamers van het huis: daarmee wordt de warmtevraag bepaald, niet met de sensor van de thermostaat of de radiatorkranen.",
           "trv_boost_temperature": "Wordt naar de thermostaat (of de radiatorkranen) gestuurd zolang het huis om warmte vraagt, nooit onder de doeltemperatuur en nooit boven de maximumtemperatuur van het huis of van het apparaat. Leeg = de maximumtemperatuur van het huis.",
           "hysteresis": "De kamer vraagt warmte als zijn sensoren zo ver onder het doel meten: 0,5 bij een doel van 22 vanaf 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
-          "inertia_control": "Zodra het huis heeft geleerd hoe traag de verwarming reageert, eindigt de hogere temperatuur iets eerder als de al geleverde warmte het huis vanzelf naar de bovengrens van de band brengt, en begint iets eerder als het huis anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de toleranties beslissen.",
+          "inertia_control": "Zodra het huis heeft geleerd hoe traag de verwarming reageert, eindigt de hogere temperatuur iets eerder als de al geleverde warmte het huis vanzelf naar de bovengrens van de band brengt, en begint iets eerder als het huis anders onder de ondergrens zakt voordat de warmte aankomt. Uit: alleen de toleranties beslissen.",
           "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "De verwarming start als de kamer zo ver onder het doel zakt: 0,5 bij een doel van 22 start ze bij 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
             "min_on_minutes": "Minimale tijd aan. 0 voor kachels die geen last hebben van korte cycli.",
             "min_off_minutes": "Minimale tijd uit tussen twee starts.",
-            "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de band brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen zelf blijven. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de toleranties beslissen.",
+            "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt die iets eerder als de al geleverde warmte de kamer toch naar de bovengrens van de band brengt, en start iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. Vooral nuttig bij trage verwarming (gietijzeren radiatoren, vloerverwarming). Uit: alleen de toleranties beslissen.",
             "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Wordt naar de radiatorkranen gestuurd zolang de kamer om warmte vraagt, nooit onder de doeltemperatuur en nooit boven de maximumtemperatuur van het huis of van de radiatorkranen. Leeg = de maximumtemperatuur van het huis.",
             "hysteresis": "De kamer vraagt warmte als zijn sensoren zo ver onder het doel meten: 0,5 bij een doel van 22 vanaf 21,5. Bij de vorstbeveiliging geldt ze aan beide kanten.",
-            "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt het verwarmen iets eerder als de al geleverde warmte de kamer vanzelf naar de bovengrens van de band brengt, en begint het iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. De grenzen blijven. Uit: alleen de toleranties beslissen.",
+            "inertia_control": "Zodra de kamer heeft geleerd hoe traag de verwarming reageert, stopt het verwarmen iets eerder als de al geleverde warmte de kamer vanzelf naar de bovengrens van de band brengt, en begint het iets eerder als de kamer anders onder de ondergrens zakt voordat de warmte aankomt. Uit: alleen de toleranties beslissen.",
             "tolerance_hot": "De verwarming stopt als de kamer zo ver boven het doel komt: 0 stopt ze op het doel, 0,3 bij een doel van 22 op 22,3. Een waarde kleiner dan de stap van de sensor werkt als die stap (bij een sensor van 0,5 werkt 0,1 als 0,5). Tot ze is ingesteld, gelijk aan de koudetolerantie."
           }
         },

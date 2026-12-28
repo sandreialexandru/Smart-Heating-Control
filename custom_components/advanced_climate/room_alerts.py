@@ -207,8 +207,9 @@ class RoomAlerts:
         started. Before the model is learned nothing is told: a slow
         heating, such as a floor, could not be told from a stuck one. A room
         whose heating is too weak for the cold outside expects little and is
-        not alerted. A stop of the heating ends the watch; the alert itself ends
-        when the room warms up.
+        not alerted. A stop of the heating ends the watch, but not one by the learned
+        inertia: the heat already given must still warm the room, and with a dead
+        source it would not. The alert itself ends when the room warms up.
         """
         house = self.house
         key = f"no_effect_{self.id}"
@@ -232,7 +233,7 @@ class RoomAlerts:
         watching = (
             hours > 0
             and self.learner.model.learned
-            and self.heating
+            and (self.heating or bool(self._no_effect_run and self.inertia_stop is not None))
             and temp is not None
             and target is not None
             and not self.window_open
@@ -247,18 +248,23 @@ class RoomAlerts:
         if not watching or temp >= target - (NO_EFFECT_CLEAR if run else NO_EFFECT_BELOW):  # type: ignore[operator]
             self._no_effect_run = []
             return
+        reading = {
+            "since": now,
+            "temp": temp,
+            "outdoor": house.outdoor_now,
+            "q": self.learner.q,
+            "wall": self.learner.wall,
+            "model": self.learner.model,
+            "sun": house.sun_ahead(now),
+            "heating": self.heating,
+        }
+        if not run:
+            self._no_effect_switches = []
+        elif self.heating != (self._no_effect_switches or run)[-1]["heating"]:
+            # Stopped by the inertia, or started again after it.
+            self._no_effect_switches.append(reading)
         if not run or now - run[-1]["since"] >= NO_EFFECT_READING_EVERY:
-            run.append(
-                {
-                    "since": now,
-                    "temp": temp,
-                    "outdoor": house.outdoor_now,
-                    "q": self.learner.q,
-                    "wall": self.learner.wall,
-                    "model": self.learner.model,
-                    "sun": house.sun_ahead(now),
-                }
-            )
+            run.append(reading)
         # The first reading is the start of the heating; after it, only the last
         # one from before the set time and those since are needed.
         limit = now - timedelta(hours=hours)
@@ -303,9 +309,16 @@ class RoomAlerts:
             mean = self.house.outdoor.average(now, minutes / 60)
             if mean is not None:
                 outdoor = mean
-        end = reading["model"].simulate(
-            reading["temp"], outdoor, reading["q"], True, minutes, reading["sun"], reading["wall"]
-        )
+        # On and off as it was: in one piece, unless the inertia stopped it meanwhile.
+        parts = [reading]
+        parts += [s for s in self._no_effect_switches if s["since"] > reading["since"]]
+        ends = [part["since"] for part in parts[1:]] + [now]
+        end = reading["temp"]
+        for part, until in zip(parts, ends, strict=True):
+            length = (until - part["since"]).total_seconds() / 60
+            end = reading["model"].simulate(
+                end, outdoor, part["q"], part["heating"], length, part["sun"], part["wall"]
+            )
         return minutes, temp - reading["temp"], end - reading["temp"]
 
     def _check_stale_heating(self, now: datetime, limit: timedelta) -> None:

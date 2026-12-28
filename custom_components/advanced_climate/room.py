@@ -394,6 +394,8 @@ class Room(
         # Heating without effect: the readings of the heating watched now (time,
         # temperature, the model then), and the temperature when it was told.
         self._no_effect_run: list[dict[str, Any]] = []
+        # When the learned inertia stopped and started the heating during it.
+        self._no_effect_switches: list[dict[str, Any]] = []
         self._no_effect_told: float | None = None
         # Mold risk: since when the wall surface is humid enough, and its humidity now.
         self._mold_since: datetime | None = None

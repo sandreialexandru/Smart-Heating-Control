@@ -70,7 +70,7 @@
           "hysteresis": "La calefacción arranca cuando la habitación baja tanto por debajo del objetivo: 0,5 con un objetivo de 22 la arranca a 21,5. En la protección antiheladas se usa en ambos lados.",
           "min_on_minutes": "Tiempo mínimo encendido. 0 para calefactores a los que no les afectan los ciclos cortos.",
           "min_off_minutes": "Tiempo mínimo apagado entre dos encendidos.",
-          "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La propia banda sigue siendo el límite. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo deciden las tolerancias.",
+          "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo deciden las tolerancias.",
           "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "Sensores en las habitaciones de la casa: la demanda de calor se decide a partir de ellos, no del sensor del termostato ni de las válvulas termostáticas.",
           "trv_boost_temperature": "Se envía al termostato (o a las válvulas termostáticas) mientras la casa pide calor, nunca por debajo del objetivo ni por encima de la temperatura máxima de la casa o del dispositivo. Vacío = la temperatura máxima de la casa.",
           "hysteresis": "La habitación pide calor cuando sus sensores miden tanto por debajo del objetivo: 0,5 con un objetivo de 22 desde 21,5. En la protección antiheladas se usa en ambos lados.",
-          "inertia_control": "Una vez que la casa ha aprendido lo despacio que reacciona su calefacción, la temperatura más alta termina un poco antes cuando el calor ya aportado llevaría la casa por sí solo al límite superior de la banda, y empieza un poco antes cuando la casa bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo deciden las tolerancias.",
+          "inertia_control": "Una vez que la casa ha aprendido lo despacio que reacciona su calefacción, la temperatura más alta termina un poco antes cuando el calor ya aportado llevaría la casa por sí solo al límite superior de la banda, y empieza un poco antes cuando la casa bajaría a su límite inferior antes de que llegue el calor. Desactivado: solo deciden las tolerancias.",
           "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "La calefacción arranca cuando la habitación baja tanto por debajo del objetivo: 0,5 con un objetivo de 22 la arranca a 21,5. En la protección antiheladas se usa en ambos lados.",
           "min_on_minutes": "Tiempo mínimo encendido. 0 para calefactores a los que no les afectan los ciclos cortos.",
           "min_off_minutes": "Tiempo mínimo apagado entre dos encendidos.",
-          "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La propia banda sigue siendo el límite. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo deciden las tolerancias.",
+          "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo deciden las tolerancias.",
           "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "Sensores en las habitaciones de la casa: la demanda de calor se decide a partir de ellos, no del sensor del termostato ni de las válvulas termostáticas.",
           "trv_boost_temperature": "Se envía al termostato (o a las válvulas termostáticas) mientras la casa pide calor, nunca por debajo del objetivo ni por encima de la temperatura máxima de la casa o del dispositivo. Vacío = la temperatura máxima de la casa.",
           "hysteresis": "La habitación pide calor cuando sus sensores miden tanto por debajo del objetivo: 0,5 con un objetivo de 22 desde 21,5. En la protección antiheladas se usa en ambos lados.",
-          "inertia_control": "Una vez que la casa ha aprendido lo despacio que reacciona su calefacción, la temperatura más alta termina un poco antes cuando el calor ya aportado llevaría la casa por sí solo al límite superior de la banda, y empieza un poco antes cuando la casa bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo deciden las tolerancias.",
+          "inertia_control": "Una vez que la casa ha aprendido lo despacio que reacciona su calefacción, la temperatura más alta termina un poco antes cuando el calor ya aportado llevaría la casa por sí solo al límite superior de la banda, y empieza un poco antes cuando la casa bajaría a su límite inferior antes de que llegue el calor. Desactivado: solo deciden las tolerancias.",
           "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "La calefacción arranca cuando la habitación baja tanto por debajo del objetivo: 0,5 con un objetivo de 22 la arranca a 21,5. En la protección antiheladas se usa en ambos lados.",
             "min_on_minutes": "Tiempo mínimo encendido. 0 para calefactores a los que no les afectan los ciclos cortos.",
             "min_off_minutes": "Tiempo mínimo apagado entre dos encendidos.",
-            "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La propia banda sigue siendo el límite. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo deciden las tolerancias.",
+            "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, esta se apaga un poco antes cuando el calor ya aportado llevaría la habitación al límite superior de la banda, y se enciende un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. Es más útil con calefacción lenta (radiadores de hierro fundido, suelo radiante). Desactivado: solo deciden las tolerancias.",
             "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "Se envía a las válvulas termostáticas mientras la habitación pide calor, nunca por debajo del objetivo ni por encima de la temperatura máxima de la casa o de las válvulas termostáticas. Vacío = la temperatura máxima de la casa.",
             "hysteresis": "La habitación pide calor cuando sus sensores miden tanto por debajo del objetivo: 0,5 con un objetivo de 22 desde 21,5. En la protección antiheladas se usa en ambos lados.",
-            "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, la calefacción termina un poco antes cuando el calor ya aportado llevaría la habitación por sí solo al límite superior de la banda, y empieza un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. La banda sigue siendo el límite. Desactivado: solo deciden las tolerancias.",
+            "inertia_control": "Una vez que la habitación ha aprendido lo despacio que reacciona su calefacción, la calefacción termina un poco antes cuando el calor ya aportado llevaría la habitación por sí solo al límite superior de la banda, y empieza un poco antes cuando la habitación bajaría a su límite inferior antes de que llegue el calor. Desactivado: solo deciden las tolerancias.",
             "tolerance_hot": "La calefacción se detiene cuando la habitación sube tanto por encima del objetivo: 0 la detiene en el objetivo, 0,3 con un objetivo de 22 a 22,3. Un valor menor que el paso del sensor actúa como ese paso (con un sensor de 0,5, 0,1 actúa como 0,5). Hasta que se ajuste, igual a la tolerancia fría."
           }
         },

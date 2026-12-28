@@ -70,7 +70,7 @@
           "hysteresis": "A fűtés akkor indul, amikor a szoba ennyivel a cél alá esik: 0,5 és 22-es cél esetén 21,5-nél indul. A fagyvédelemnél mindkét oldalon ez érvényes.",
           "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
           "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
-          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a tűrések döntenek.",
+          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a tűrések döntenek.",
           "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
@@ -100,7 +100,7 @@
           "temperature_sensors": "A ház szobáiban lévő érzékelők: a hőigény ezekből dől el, nem a termosztát vagy a termosztátfejek érzékelőjéből.",
           "trv_boost_temperature": "A termosztátnak (vagy a termosztátfejeknek) küldjük, amíg a ház hőt kér; sosem a célérték alatt, és sosem a ház vagy az eszköz maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
           "hysteresis": "A szoba akkor kér hőt, amikor érzékelői ennyivel a cél alatt mérnek: 0,5 és 22-es cél esetén 21,5-től. A fagyvédelemnél mindkét oldalon ez érvényes.",
-          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a tűrések döntenek.",
+          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. Kikapcsolva: csak a tűrések döntenek.",
           "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       }
@@ -319,7 +319,7 @@
           "hysteresis": "A fűtés akkor indul, amikor a szoba ennyivel a cél alá esik: 0,5 és 22-es cél esetén 21,5-nél indul. A fagyvédelemnél mindkét oldalon ez érvényes.",
           "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
           "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
-          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a tűrések döntenek.",
+          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a tűrések döntenek.",
           "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
@@ -452,7 +452,7 @@
           "temperature_sensors": "A ház szobáiban lévő érzékelők: a hőigény ezekből dől el, nem a termosztát vagy a termosztátfejek érzékelőjéből.",
           "trv_boost_temperature": "A termosztátnak (vagy a termosztátfejeknek) küldjük, amíg a ház hőt kér; sosem a célérték alatt, és sosem a ház vagy az eszköz maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
           "hysteresis": "A szoba akkor kér hőt, amikor érzékelői ennyivel a cél alatt mérnek: 0,5 és 22-es cél esetén 21,5-től. A fagyvédelemnél mindkét oldalon ez érvényes.",
-          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a tűrések döntenek.",
+          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. Kikapcsolva: csak a tűrések döntenek.",
           "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
@@ -596,7 +596,7 @@
             "hysteresis": "A fűtés akkor indul, amikor a szoba ennyivel a cél alá esik: 0,5 és 22-es cél esetén 21,5-nél indul. A fagyvédelemnél mindkét oldalon ez érvényes.",
             "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
             "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
-            "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a tűrések döntenek.",
+            "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a tűrések döntenek.",
             "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
           }
         },
@@ -832,7 +832,7 @@
           "data_description": {
             "trv_boost_temperature": "A termosztátfejeknek küldi, amíg a szoba hőt kér; soha nem a célérték alatt és soha nem a ház vagy a termosztátfejek maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
             "hysteresis": "A szoba akkor kér hőt, amikor érzékelői ennyivel a cél alatt mérnek: 0,5 és 22-es cél esetén 21,5-től. A fagyvédelemnél mindkét oldalon ez érvényes.",
-            "inertia_control": "Ha a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban véget ér, ha a már leadott hő magától a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. A sáv marad a határ. Ki: csak a tűrések döntenek.",
+            "inertia_control": "Ha a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban véget ér, ha a már leadott hő magától a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Ki: csak a tűrések döntenek.",
             "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
           }
         },

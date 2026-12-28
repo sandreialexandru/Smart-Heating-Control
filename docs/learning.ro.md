@@ -297,7 +297,10 @@ poate începe cu aproape o oră mai devreme.
 Modelul se folosește după ce a văzut **8 intervale cu încălzirea pornită** (q
 mediu cel puțin 0,5) **și 8 fără** (q mediu cel mult 0,2), adică 4 ore din
 fiecare. Sunt necesare amândouă: doar cu încălzire, încălzirea și pierderea nu
-se pot deosebi. Aceste numărători se uită la fel ca intervalele.
+se pot deosebi. Aceste numărători se uită la fel ca intervalele, dar o cameră
+odată învățată rămâne învățată: cu puțină încălzire (o perioadă caldă, o pardoseală
+puternică cu câteva minute pe zi) numerele mai vechi sunt tot mai bune decât
+valoarea implicită.
 
 Până atunci se folosește valoarea implicită: **1 °C pe oră (60 de minute pe
 grad), fără curbă, fără pierdere, fără inerție**, iar oprirea anticipată nu se calculează
@@ -383,8 +386,11 @@ după senzorul camerei (cererea lor de căldură după senzorul camerei) cu *Fol
   începe să crească; când cea mai mică temperatură a ei ajunge la **țintă −
   toleranța la rece**, încălzirea pornește acum.
 
-La marginile benzii decide banda, ca înainte, iar timpii minimi pornit / oprit
-se respectă în continuare. Exemplu (camera din secțiunea 2 cu τ = 60 de minute,
+Sub bandă încălzirea merge, dar prima regulă e valabilă și acolo: când simularea
+fără încălzire ajunge la țintă + toleranța la cald, încălzirea se oprește și
+pornește din nou când acea simulare nu mai ajunge la **țintă**. Nu la protecția la
+îngheț și nici într-o cameră la fel de rece. La limita de sus a benzii încălzirea
+se oprește mereu, iar timpii minimi pornit / oprit se respectă în continuare. Exemplu (camera din secțiunea 2 cu τ = 60 de minute,
 fără curbă, afară 5 °C, ținta 21 °C, ambele toleranțe 0,3, încălzindu-se de la
 20,5 °C cu caloriferele reci): la 21,1 °C q e 0,84, iar simularea fără
 încălzire ajunge la 21,37 °C, peste 21,3 °C, deci încălzirea se oprește la

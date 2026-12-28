@@ -95,8 +95,9 @@ The minimum time counts from the last switch, **also one made by hand**. When it
 ends, the room is checked again at once. Inside the band (in the example
 between 20.7 and 21.3 °C) the relay stays as it is: if you turned it
 off, it stays off. Only *Use the learned inertia* switches inside the band,
-and only by what the room learned; the band stays the limit (at 21.3 °C it stops,
-at 20.7 °C it starts, whatever the model says).
+and only by what the room learned; at 21.3 °C the relay always stops. Below the
+band it heats, unless the heat already given is enough to take the room to its
+target (a floor that still warms it for hours).
 
 **Example** (cast iron radiators, learned inertia 60 minutes, target 21 °C):
 with the band alone the heating stops at 21.3 °C and the hot radiators take the

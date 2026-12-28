@@ -481,6 +481,8 @@ export const ChartDataMixin = (Base) =>
         }
         return best;
       };
+      const frost = num(m.frost);
+      const belowToo = (temp, target) => byInertia && frost !== null && target > frost + 0.005 && temp > frost;
       let temp = toC(current);
       let q = Math.min(1, Math.max(0, num(m.q) ?? 0));
       let wall = model.wall;
@@ -497,8 +499,10 @@ export const ChartDataMixin = (Base) =>
         const target = sg ? toC(sg.v) : null;
         if (target === null) on = false;
         else if (!band) on = temp < target;
-        else if (temp <= target - band[0]) on = true;
-        else if (temp >= target + band[1]) on = false;
+        else if (temp <= target - band[0]) {
+          // Below the band too: off while the heat on its way is enough (not at the frost protection).
+          on = !(belowToo(temp, target) && extreme(temp, q, wall, false, t) >= (on ? target + band[1] : target));
+        } else if (temp >= target + band[1]) on = false;
         else if (byInertia && on) on = extreme(temp, q, wall, false, t) < target + band[1];
         else if (byInertia) on = extreme(temp, q, wall, true, t) <= target - band[0];
         // A device that regulates by itself: its short simulated pulses are one period.

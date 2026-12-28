@@ -146,9 +146,16 @@ class RoomDevices(RoomRelay, RoomCalibration):
         if self._held_by_pause():
             return False
         entity_id = data.get(ATTR_ENTITY_ID)
+        key = f"{entity_id}:{domain}.{service}"
+        crashed = self.calls_crashed.get(key)
+        if (
+            crashed is not None
+            and crashed[0] == data
+            and dt_util.utcnow() - crashed[1] < timedelta(seconds=VERIFY_DELAY)
+        ):
+            return False  # e.g. a cloud that refuses for too many requests: not at once
         if isinstance(entity_id, str) and not self._command_allowed(entity_id):
             return False
-        key = f"{entity_id}:{domain}.{service}"
         _LOGGER.debug(
             "Room %s: sends %s.%s %s (rule: %s)",
             self.name,
@@ -166,6 +173,24 @@ class RoomDevices(RoomRelay, RoomCalibration):
             log("Room %s: %s.%s failed: %s", self.name, domain, service, err)
             self.calls_failed.add(key)
             return False
+        except Exception as err:
+            # An integration that lets its own error out (Netatmo: too many requests,
+            # #130): a command that failed too, the rest of the room goes on. Told
+            # once with where it comes from, then in the debug log.
+            if key in self.calls_failed:
+                _LOGGER.debug("Room %s: %s.%s failed: %s", self.name, domain, service, err)
+            else:
+                _LOGGER.exception(
+                    "Unexpected error of a device command, room %s: %s.%s for %s",
+                    self.name,
+                    domain,
+                    service,
+                    entity_id,
+                )
+            self.calls_failed.add(key)
+            self.calls_crashed[key] = (dict(data), dt_util.utcnow())
+            return False
+        self.calls_crashed.pop(key, None)
         if key in self.calls_failed:
             self.calls_failed.discard(key)
             _LOGGER.info("Room %s: %s.%s works again", self.name, domain, service)
@@ -530,14 +555,62 @@ class RoomDevices(RoomRelay, RoomCalibration):
         mode), and the Preset command leaves the mode alone (presets may need
         auto). The same for a thermostat on its schedule preset (``schedule``,
         ``auto``, ``program``: e.g. Aqara, Tuya, Moes) that has a ``manual``
-        one: it is put on manual, also before it took the temperature.
+        one: it is put on manual, also before it took the temperature. One already
+        on ``manual`` keeps the temperature, whatever its mode says: Netatmo shows
+        auto there, and heat would be a boost (#130).
         """
+        if _on_manual_preset(state):
+            return False
         if self.command_mode != COMMAND_TEMPERATURE or not (
             _auto_with_heat(state) or _manual_preset(state) is not None
         ):
             return False
         # One that goes back to auto by itself again and again is left in auto.
         return state.entity_id not in self.keeps_auto
+
+    def _schedule_asked_for(self, state: State) -> timedelta | None:
+        """How long after we sent it the temperature it holds it still reports its
+        schedule; None when that temperature was not sent to it on its schedule."""
+        asked = self.schedule_asked.get(state.entity_id)
+        if asked is None or not close(
+            state.attributes.get(ATTR_TEMPERATURE), asked[0], step_margin(state)
+        ):
+            return None
+        return state.last_reported - asked[1]
+
+    def _heat_not_yet(self, state: State) -> bool:
+        """On its schedule preset with no ``manual`` one: a temperature may take it off it.
+
+        Its schedule may have the temperature of the target already, so holding it
+        does not say that it took it from us (Netatmo, where heat is a boost): the
+        temperature is sent first, and heat only when it still reports its schedule
+        after the time a late answer may take. A TRV without such a preset is not
+        concerned.
+        """
+        if not _schedule_without_manual(state):
+            return False
+        asked_for = self._schedule_asked_for(state)
+        return asked_for is None or asked_for < SENT_RECENT
+
+    def _took_off_schedule(
+        self, entity_id: str, old: State | None, new: State | None, context: Context
+    ) -> bool:
+        """The temperature sent took it off its schedule, which had the same one: only
+        its preset or mode changed, by our command and not by a person."""
+        asked = self.schedule_asked.get(entity_id)
+        if asked is None or old is None or not valid(new) or context.user_id is not None:
+            return False
+        assert new is not None
+        return (
+            _schedule_without_manual(old)
+            and (_on_manual_preset(new) or new.state == "heat")
+            and close(new.attributes.get(ATTR_TEMPERATURE), asked[0], step_margin(new))
+        )
+
+    def _note_schedule_left(self, entity_id: str, new: State | None) -> None:
+        """Off its schedule: the next time it is on it, the temperature is sent first again."""
+        if new is None or not _schedule_without_manual(new):
+            self.schedule_asked.pop(entity_id, None)
 
     def _check_auto_return(
         self, entity_id: str, old: State | None, new: State | None, context: Context
@@ -586,6 +659,7 @@ class RoomDevices(RoomRelay, RoomCalibration):
         self.max_sent.clear()
         self.auto_returns.clear()
         self.auto_left_at.clear()
+        self.schedule_asked.clear()
         self._window_before = {}
         self._window_before_until = None
         self.house.async_save()
@@ -628,7 +702,11 @@ class RoomDevices(RoomRelay, RoomCalibration):
         # unknown, is not reached, so the room says so (``preset_missing``).
         # Compared in the unit of the thermostat, as sent; taken in auto (its own
         # schedule) it still has to be put in heat.
-        return self._holds(state, target) and not self._own_schedule_mode(state)
+        return self._holds(state, target) and (
+            not self._own_schedule_mode(state)
+            # Sent it on its schedule: its answer is waited for.
+            or (self._schedule_asked_for(state) is not None and self._heat_not_yet(state))
+        )
 
     async def _async_apply_climate(self, entity_id: str, target: Target, force: bool) -> bool:
         """Bring one thermostat to the target (mode, preset or temperature)."""
@@ -655,7 +733,9 @@ class RoomDevices(RoomRelay, RoomCalibration):
 
         own_schedule = self._own_schedule_mode(state)
         holds = own_schedule and self._holds(state, target)
-        if (state.state == STATE_OFF and on_mode) or (holds and _auto_with_heat(state)):
+        if (state.state == STATE_OFF and on_mode) or (
+            holds and _auto_with_heat(state) and not self._heat_not_yet(state)
+        ):
             if state.state != STATE_OFF:
                 self.auto_left_at[entity_id] = dt_util.utcnow()
             await self._send(
@@ -724,13 +804,22 @@ class RoomDevices(RoomRelay, RoomCalibration):
                 room=self.id,
             )
             return False
-        return await self._send(
-            entity_id,
-            "set_temperature",
-            ATTR_TEMPERATURE,
-            self._device_value(state, temperature),
-            force=force,
-        )
+        value = self._device_value(state, temperature)
+        asking = own_schedule and _schedule_without_manual(state)
+        before = self.schedule_asked.get(entity_id)
+        if asking:
+            # Before the call: it may leave its schedule before the call returns.
+            self.schedule_asked[entity_id] = (value, dt_util.utcnow())
+        sent = await self._send(entity_id, "set_temperature", ATTR_TEMPERATURE, value, force=force)
+        if asking and entity_id in self.schedule_asked:
+            if sent:
+                # Still on it: what it reported during the call is from before.
+                self.schedule_asked[entity_id] = (value, dt_util.utcnow())
+            elif before is not None:
+                self.schedule_asked[entity_id] = before
+            else:
+                del self.schedule_asked[entity_id]
+        return sent
 
     async def _async_preset_temperature(self, entity_id: str, preset: str, sent: float) -> None:
         """After a temperature, the preset sent again: a device still holding that
@@ -1196,6 +1285,17 @@ def _on_schedule_preset(state: State) -> bool:
     """On the preset of its own schedule (e.g. ``schedule``, ``auto``, ``program``)."""
     preset = state.attributes.get("preset_mode")
     return isinstance(preset, str) and preset.lower() in SCHEDULE_PRESETS
+
+
+def _schedule_without_manual(state: State) -> bool:
+    """In auto on its schedule preset, with heat but no ``manual`` preset to choose."""
+    return _auto_with_heat(state) and _on_schedule_preset(state) and _manual_preset(state) is None
+
+
+def _on_manual_preset(state: State) -> bool:
+    """On its ``manual`` preset: it keeps the temperature it was sent."""
+    preset = state.attributes.get("preset_mode")
+    return isinstance(preset, str) and preset.lower() == MANUAL_PRESET
 
 
 def _manual_preset(state: State) -> str | None:

@@ -433,6 +433,9 @@ class Room(
         self.range_min_told: dict[str, float] = {}
         # Thermostats put from auto in heat, and when (to see if they go back by themselves).
         self.auto_left_at: dict[str, datetime] = {}
+        # Thermostats sent a temperature while on their schedule preset: which, and
+        # when (does it take them off their schedule?).
+        self.schedule_asked: dict[str, tuple[float, datetime]] = {}
         # Thermostats that go back to auto by themselves: how often, and those left in auto.
         self.auto_returns: dict[str, int] = {}
         # Kept over a restart: it is not tried in heat again (a moment of "on").
@@ -461,6 +464,9 @@ class Room(
         self.command_times: dict[str, list[datetime]] = {}
         # Devices whose last command failed: told once in the log, not every cycle.
         self.calls_failed: set[str] = set()
+        # Commands that ended in an unexpected error of their integration: the
+        # command, and when (not sent again at once).
+        self.calls_crashed: dict[str, tuple[dict[str, Any], datetime]] = {}
         self.commands_paused_until: dict[str, datetime] = {}
         self.commands_paused_at: dict[str, datetime] = {}
         # A second device of the room (instead of its heating, or as a help).
@@ -851,6 +857,8 @@ class Room(
             # a change of a person not handled yet).
             self.seen_states[entity_id] = new
             self._note_report(entity_id, old, new)
+            taken = self._took_off_schedule(entity_id, old, new, event.context)
+            self._note_schedule_left(entity_id, new)
             cools = self.house.unmanaged_mode(entity_id) is not None
             if not cools:
                 self._remember_preset_temp(new)
@@ -863,6 +871,8 @@ class Room(
                 pass  # its own limit, not a person
             elif self._check_auto_return(entity_id, old, new, event.context):
                 pass  # back in auto by itself after heat, not a person
+            elif taken:
+                self.sent.confirm(entity_id, new, now)  # off its schedule by our temperature
             elif self._is_manual_change(event, old, new):
                 self._device_changed(entity_id, new, old)
                 self.max_sent.discard(entity_id)

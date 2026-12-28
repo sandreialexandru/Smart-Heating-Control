@@ -116,6 +116,17 @@ GitHub releases.
   heating (a mild spell, a strong floor that needs a few minutes a day) a room
   switched by SHC lost its learned numbers and used the default of 60 minutes per
   degree without inertia. *Reset learning* still starts anew.
+- 🔥 **No more boost on a Netatmo thermostat** (#130): a thermostat that shows *auto*
+  while it keeps the temperature sent (its preset says *manual*) was put in *heat*
+  at every evaluation, which on Netatmo is a boost to the maximum. *Manual* now means
+  that it keeps the temperature. One on its *schedule* preset, without a *manual* one,
+  first gets the temperature, also when its schedule has the same one, and is put in
+  *heat* only when it stays on its schedule. TRVs without such presets are put in
+  *heat* as before.
+- 🧯 **A command refused with an unexpected error no longer stops the room** (#130),
+  e.g. a cloud that answers *too many requests*: it counts as a failed command, is
+  written in the log once and is not repeated for 2 minutes, and the rest of the
+  room goes on.
 - 🪟 **A window sensor that drops out while the window is open** (battery, radio)
   no longer starts the heating after the *Close delay* (30 seconds by default): the
   window still counts as open for up to 5 minutes. If the sensor is not back by then,

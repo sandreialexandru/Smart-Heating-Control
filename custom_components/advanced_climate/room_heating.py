@@ -565,6 +565,7 @@ class RoomHeating:
             self._heating_since = None
         if heating != self.heating:
             self.heating_since = now
+            self.heating_from = self.current_temp if heating else None
         self.heating = heating
 
     def _device_heating(self) -> bool | None:

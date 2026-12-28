@@ -120,8 +120,19 @@ export const DetailsMixin = (Base) =>
       const yesNo = (on) => this._t(on ? "hd_yes" : "hd_no");
       let html =
         dl(this._t("asks_heat"), esc(`${yesNo(a.heat_demand)}${since(a.demand_since)}`)) +
-        dl(this._t("heating"), esc(`${yesNo(a.heating)}${since(a.heating_since)}`));
+        dl(this._t("heating"), `${esc(`${yesNo(a.heating)}${since(a.heating_since)}`)}${this._warmedHtml(a)}`);
       return html;
+    }
+
+    /** How much the room warmed since it began to heat ("+0.2° · from 22.2°"), only while it heats. */
+    _warmedHtml(a) {
+      const from = num(a.heating_from);
+      const now = num(a.current_temperature);
+      if (!a.heating || from === null || now === null) return "";
+      // Of the values as shown, so that the start and the change give the temperature of the room.
+      const change = Number(now.toFixed(1)) - Number(from.toFixed(1));
+      const text = `${change < -0.05 ? "−" : "+"}${Math.abs(change).toFixed(1)}° · ${this._t("hd_from").replace("{temp}", this._temp(from))}`;
+      return `<small class="sub">${esc(text)}</small>`;
     }
 
     /** Humidity of the room and at its coldest wall (with a humidity sensor). */

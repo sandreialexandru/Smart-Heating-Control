@@ -64,6 +64,8 @@ GitHub releases.
 - ⏰ **Ready at 07:00**: while the optimal start heats a room, its line in the list
   of rooms says when the room is ready, with a thin bar under it. When the learned
   model expects it later than the change, it says the later time.
+- 📈 **How much the room warmed**: while a room heats, *Details* → *Heating* says how
+  much its temperature changed since the heating started, e.g. *+0.2° · from 22.2°*.
 - 🪟 **Why a room does not heat, in its line**: *Window open · 7.0°*, the same for a
   room heated by another device or with its thermostat set to cool by hand.
 - 🔎 **Small fixes of the look**: on a phone the number of an open room has its place

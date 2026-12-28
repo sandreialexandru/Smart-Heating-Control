@@ -330,7 +330,9 @@ groups side by side when the card is wide enough:
   marked *mold risk* from 80 %), the adjustments when there are some, the
   level temperatures;
 - **Heating**: since when the room asks for heat (*Yes · since 21:40 (25 min)*)
-  and heats, or stopped; the heating time;
+  and heats, or stopped; while it heats, how much the room warmed since the
+  heating started and from what temperature (*+0.2° · from 22.2°*; it can be a
+  little below zero until the heat reaches the room); the heating time;
 - **Schedule**: the next optimal start / stop;
 - **Learning**: its state (*learned* with the usual error of the model, or,
   while learning, two bars with the hours seen with and without heating out of

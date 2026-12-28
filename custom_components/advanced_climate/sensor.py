@@ -287,6 +287,7 @@ class DecisionSensor(RoomEntity, SensorEntity):
             # Shown in the details only; the history keeps the states themselves.
             "demand_since",
             "heating_since",
+            "heating_from",
             "energy",
             "second_device",
         }
@@ -402,6 +403,8 @@ class DecisionSensor(RoomEntity, SensorEntity):
             # Since when it asks for heat / heats (or stopped).
             "demand_since": iso(room.demand_since),
             "heating_since": iso(room.heating_since),
+            # The room temperature when it began to heat: how much it warmed since.
+            "heating_from": _t(room.heating_from, unit),
             "day_boundary": room.house.day_boundary_minutes,
             "source": room.source,
             "custom_levels": room.uses_custom_levels,

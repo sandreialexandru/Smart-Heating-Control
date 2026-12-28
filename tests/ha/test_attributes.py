@@ -588,3 +588,36 @@ async def test_since_when_a_room_asks_for_heat_heats_and_the_heat_source_runs(
     until = dt_util.parse_datetime(held["until"])
     assert abs((until - stopped_at).total_seconds() - 5 * 60) < 60
     await _unload(hass, entry)
+
+
+async def test_the_temperature_from_which_a_room_heats(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory
+) -> None:
+    """The room temperature when the heating began stays while it heats, and is
+    taken again at the next start; none while the room does not heat."""
+    from tests.ha.test_ha_setup import _trv_house
+
+    trv = {"hvac_modes": ["heat", "off"], "temperature": 21.0}
+
+    async def report(temp: float, action: str) -> dict:
+        hass.states.async_set(
+            "climate.trv", "heat", {**trv, "current_temperature": temp, "hvac_action": action}
+        )
+        await _tick(hass, freezer, 5)
+        await _tick(hass, freezer, 5)
+        return hass.states.get("sensor.office_decision").attributes
+
+    hass.states.async_set(
+        "climate.trv", "heat", {**trv, "current_temperature": 18.0, "hvac_action": "heating"}
+    )
+    entry = await _trv_house(hass, freezer)
+    await _tick(hass, freezer, 15)
+    seen = await report(18.0, "heating")
+    assert (seen["heating"], seen["heating_from"]) == (True, 18.0)
+    seen = await report(18.6, "heating")
+    assert (seen["current_temperature"], seen["heating_from"]) == (18.6, 18.0)
+    seen = await report(21.0, "idle")
+    assert (seen["heating"], seen["heating_from"]) == (False, None)
+    seen = await report(20.2, "heating")
+    assert (seen["heating"], seen["heating_from"]) == (True, 20.2)
+    await _unload(hass, entry)

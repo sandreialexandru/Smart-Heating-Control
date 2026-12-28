@@ -325,7 +325,9 @@ dreapta), câte două grupuri alăturate când cardul e destul de lat:
   senzor de umiditate: a aerului și la peretele cel mai rece, marcată *risc de
   mucegai* de la 80 %), ajustările, când există, temperaturile nivelurilor;
 - **Încălzire**: de când camera cere căldură (*Da · de la 21:40 (25 min)*) și
-  încălzește, sau de când s-a oprit; timpul de încălzire;
+  încălzește, sau de când s-a oprit; cât încălzește, cu cât s-a încălzit camera
+  de la pornire și de la ce temperatură (*+0.2° · de la 22.2°*; poate fi puțin
+  sub zero până ajunge căldura în cameră); timpul de încălzire;
 - **Program**: următoarea pornire / oprire anticipată;
 - **Învățare**: starea ei (*învățat*, cu eroarea obișnuită a modelului, sau,
   în timpul învățării, două bare cu orele văzute cu și fără încălzire din cele

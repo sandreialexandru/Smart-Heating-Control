@@ -230,3 +230,20 @@ test("chart: the outdoor band has its name, gone with its line", async (p) => {
   await p.waitForTimeout(150);
   eq(await name(), null, "hidden from the legend");
 }, { viewport: { width: 1300, height: 900 } });
+
+test("details: how much the room warmed since it began to heat, only while it heats", async (p) => {
+  const line = async (attrs, room = {}) => {
+    await p.evaluate(([a, r]) => mount({}, { rooms: [{ id: "r1", name: "A", heating: true, demand: true, ...r, attrs: a }] }), [attrs, room]);
+    await p.evaluate(() => { const f = card.shadowRoot.querySelector('[data-key="details-r1"]'); if (f) f.click(); });
+    await p.waitForTimeout(150);
+    return p.evaluate(() => {
+      const row = [...card.shadowRoot.querySelectorAll("dt")].find((d) => d.innerText.trim() === "Heating");
+      return row.parentElement.querySelector("dd small.sub")?.innerText ?? null;
+    });
+  };
+  eq(await line({ current_temperature: 22.44, heating_from: 22.16 }), "+0.2° · from 22.2°", "warmer, of the values shown");
+  eq(await line({ current_temperature: 20.0, heating_from: 20.0 }), "+0.0° · from 20.0°", "just started");
+  eq(await line({ current_temperature: 19.8, heating_from: 20.0 }), "−0.2° · from 20.0°", "still falling");
+  eq(await line({ current_temperature: 22.4 }), null, "not known (an older integration, no temperature at the start)");
+  eq(await line({ current_temperature: 22.4, heating_from: 22.2 }, { heating: false }), null, "not heating");
+}, PHONE);

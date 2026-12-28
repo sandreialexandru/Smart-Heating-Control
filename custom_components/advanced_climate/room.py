@@ -313,6 +313,8 @@ class Room(
         # since this start of the integration).
         self.demand_since: datetime | None = None
         self.heating_since: datetime | None = None
+        # The room temperature when it began to heat (None: not heating, or not known then).
+        self.heating_from: float | None = None
         # The heat source runs for this room (see _update_demand); the learning
         # and the heating time count only then.
         self.heating = False

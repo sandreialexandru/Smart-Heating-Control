@@ -117,7 +117,7 @@ test("the relief follows the theme: light or dark", async (p) => {
   eq(await shade(), [false, true], "dark");
 });
 
-test("phone: no card around the house, the rooms and an open room; a wide panel keeps it", async (p) => {
+test("no card around the house, the rooms, an open room and the other tabs, on a phone and wide", async (p) => {
   const frames = () => inPanel(p, (sr) => [".phouse", ".pside", ".pmain"].map((q) => sr.querySelector(q)).filter((c) => c.checkVisibility()).map((c) => {
     const s = getComputedStyle(c);
     return [c.classList[0], s.paddingLeft, s.backgroundColor === "rgba(0, 0, 0, 0)", s.boxShadow];
@@ -133,7 +133,35 @@ test("phone: no card around the house, the rooms and an open room; a wide panel 
   eq(await frames(), [["pmain", "0px", true, "none"]], "an open room");
   await p.evaluate(() => { location.hash = ""; });
   await open(p, { rooms: ROOMS }, false);
-  eq((await frames()).map((f) => f[1]), ["16px", "16px", "16px"], "wide");
+  // The list keeps room inside for the glow of its rooms, taken back by its margin.
+  eq(await frames(), [["phouse", "0px", true, "none"], ["pside", "14px", true, "none"], ["pmain", "0px", true, "none"]], "wide");
+  const left = await inPanel(p, (sr) => [".phouse > .block", ".pside > .block"].map((q) => Math.round(sr.querySelector(q).getBoundingClientRect().left)));
+  eq(left[0], left[1], "the house and the list line up");
+  for (const narrow of [true, false]) {
+    await open(p, { rooms: ROOMS }, narrow);
+    for (const tab of ["week", "stats", "history", "devices"]) {
+      await tap(p, `[data-action="panel-tab"][data-option="${tab}"]`);
+      const r = await inPanel(p, (sr) => { const s = getComputedStyle(sr.querySelector(".pextra")); return [s.paddingLeft, s.backgroundColor, s.boxShadow, sr.querySelectorAll(".pextra > .block").length > 0]; });
+      eq(r, ["0px", "rgba(0, 0, 0, 0)", "none", true], `${tab}, narrow ${narrow}`);
+    }
+    await tap(p, '[data-action="panel-tab"][data-option="rooms"]');
+  }
+}, PHONE);
+
+test("a folded room names its alert under its line: the most serious first, not the ones of the house", async (p) => {
+  const al = (code, params = {}) => ({ code, params, message: `text of ${code}` });
+  await p.evaluate((o) => mount({ collapsed: true }, o), { rooms: [
+    { id: "r1", name: "A", alerts: [al("mold_risk", { surface: 82, humidity: 58 }), al("device_unavailable", { entity: "climate.a", minutes: 25 })] },
+    { id: "r2", name: "B", alerts: [al("no_effect", { hours: 3, rise: 0.1, expected: 1.2 }), al("source_unavailable", { entity: "switch.boiler", minutes: 5 })] },
+    { id: "r3", name: "C", alerts: [al("outdoor_unavailable", { entities: ["sensor.out"], minutes: 60 })] },
+    { id: "r4", name: "D" },
+    { id: "r5", name: "E", alerts: [al("something_new")] },
+  ] });
+  const rows = await p.evaluate(() => [...card.shadowRoot.querySelectorAll(".block.room.folded")].map((b) => {
+    const f = b.querySelector(".falert");
+    return [f && f.innerText.replace(/\s+/g, " ").trim(), !!f?.classList.contains("error"), !!b.querySelector(".freason").innerText.trim(), b.scrollWidth <= b.clientWidth];
+  }));
+  eq(rows, [["Device unavailable +1", true, true, true], ["Heating without effect", false, true, true], [null, false, true, true], [null, false, true, true], ["text of something_new", false, true, true]], "the lines");
 }, PHONE);
 
 test("a folded room says why it does not heat: its window, another device; else its level", async (p) => {

@@ -778,6 +778,11 @@ export const STYLE = `
   /* The optimal start running: the time until the room is ready. */
   .rbar { height: 3px; border-radius: 2px; background: var(--ac-line); overflow: hidden; margin-top: 3px; }
   .rbar > span { display: block; height: 100%; background: var(--ac-hot); }
+  /* The alert of a folded room, in the colour of its outline. */
+  .falert { display: flex; gap: 6px; font-size: 0.88em; line-height: 1.35; color: var(--ac-warn-fg); min-width: 0; }
+  .falert.error { color: var(--ac-err-fg); }
+  .falert > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .falert > b { flex: none; font-weight: 600; }
   .ficons { display: inline-flex; gap: 6px; flex: none; }
   /* A narrow folded room (a small phone with big text, a narrow column): the icons
      in a column, so the name and the line keep their room. */

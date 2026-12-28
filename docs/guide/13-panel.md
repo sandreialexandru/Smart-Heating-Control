@@ -34,8 +34,7 @@ the middle, with everything the card shows and does.
 - A tap on a room in the list opens it, with a short fade. The room is kept in the address
   (`/shc#<room>`), so a link or a bookmark opens that room, and in the browser.
 - On a phone the rooms are a list; a room opens on the whole screen, with
-  **Back** in the top bar. The house, the rooms and the open room stand right on
-  the page there, without a card around them.
+  **Back** in the top bar.
 
 On a wide screen:
 

@@ -55,8 +55,12 @@ GitHub releases.
   of rooms, a little more between the rooms, and more above the name of each
   floor or circuit, so the groups stand apart. An open room on a phone starts
   right under the top bar.
-- 🖼️ **No frame in a frame on a phone**: in the panel the house, the rooms and an
-  open room stand right on the page, wider, without a big card around them.
+- 🖼️ **No frame in a frame**: in the panel the house, the rooms, an open room and the
+  other tabs stand right on the page, wider, without a big card around them, on a
+  phone and on a wide screen.
+- ⚠️ **The alert of a room, by its name**: a folded room says *Device unavailable* or
+  *Mold risk* under its line, the most serious one first and *+1* when there are more.
+  An alert of the whole house is not repeated on every room.
 - ⏰ **Ready at 07:00**: while the optimal start heats a room, its line in the list
   of rooms says when the room is ready, with a thin bar under it. When the learned
   model expects it later than the change, it says the later time.

@@ -21,7 +21,7 @@ export const CompactMixin = (Base) =>
           <button class="frow" data-action="fold" data-key="room-${esc(a.room_id)}" aria-expanded="false">
             ${this._gauge(a, null, 60, false, stateObj)}
             <span class="ftext"><span class="fname"><span class="name">${esc(a.room_name)}</span></span>
-              <span class="freason"><span class="dot"></span><span>${esc(line)}</span></span>${this._readyBar(a, stateObj)}</span>
+              <span class="freason"><span class="dot"></span><span>${esc(line)}</span></span>${this._readyBar(a, stateObj)}${this._alertLine(a)}</span>
             ${icons ? `<span class="ficons">${icons}</span>` : ""}
             <span class="chev"></span>
           </button>

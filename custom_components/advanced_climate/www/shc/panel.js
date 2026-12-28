@@ -41,9 +41,16 @@ const PANEL_STYLE = `
   .ptop button[hidden], .ptop a[hidden] { display: none; }
   .pbody { box-sizing: border-box; max-width: 1600px; margin: 0 auto; padding: 16px; display: grid; gap: 16px;
     grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); grid-template-areas: "house house" "side main"; align-items: start; }
-  .phouse { grid-area: house; margin-bottom: -8px; }
-  .pside { grid-area: side; position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: auto; }
+  .phouse { grid-area: house; }
   .pmain { grid-area: main; min-width: 0; }
+  .pmain, .pextra { gap: 16px; }
+  /* The house, the rooms, an open room and the other tabs stand on the page: no card around their cards. */
+  .phouse, .pside, .pmain, .pextra { padding: 0; border: 0; background: none; box-shadow: none; }
+  :is(.phouse, .pside, .pmain, .pextra) > .block:not(.prw-chart), .prw-chart > .chart-card {
+    background-color: var(--ha-card-background, var(--card-background-color, #fff)); }
+  /* The list scrolls on its own: room inside it for the relief and the glow of its rooms (14 px, taken back outside). */
+  .pside { grid-area: side; position: sticky; top: 58px; max-height: calc(100vh - 60px); box-sizing: border-box; overflow: auto;
+    margin: -14px; padding: 14px; }
   .pside .hname { margin: 4px 4px 0; font-size: 0.88em; color: var(--ac-muted); font-weight: 600; }
   /* A row is lit whole on hover (not only the button inside it), the chosen one tinted. */
   .pside .block.room.folded { cursor: pointer; }
@@ -55,18 +62,14 @@ const PANEL_STYLE = `
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac-accent) 55%, transparent), 0 0 12px 1px color-mix(in srgb, var(--ac-accent) 35%, transparent); }
   .pside .block.room.folded.chosen:hover { background: color-mix(in srgb, var(--ac-accent) 24%, transparent); }
   :host([narrow]) .pbody { padding: 8px; gap: 8px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "house" "side" "main"; }
-  :host([narrow]) .pside { position: static; max-height: none; overflow: visible; }
+  :host([narrow]) .pside { position: static; max-height: none; overflow: visible; margin: 0; padding: 0; }
   /* Some room between the house and the list of rooms on a phone, and between the rooms (their relief needs it). */
-  :host([narrow]) .pbody { gap: 12px; }
-  :host([narrow]) .phouse { margin-bottom: 0; }
+  :host([narrow]) :is(.pbody, .pmain, .pextra) { gap: 12px; }
   .pside .block.room.folded + .block.room.folded { margin-top: 6px; }
   /* More above the name of the next floor, circuit or house, so the groups stand apart. */
   .pside .block.room.folded + .hname { margin-top: 16px; }
   /* An open room on a phone: the hidden house and list leave no rows (nor their gaps) above it. */
   :host([narrow][room][tab="rooms"]) .pbody { grid-template-areas: "main"; }
-  /* On a phone the house, the rooms and an open room stand on the page: no card around their cards. */
-  :host([narrow]) .phouse, :host([narrow]) .pside, :host([narrow]) .pmain { padding: 0; border: 0; background: none; box-shadow: none; }
-  :host([narrow]) :is(.phouse, .pside, .pmain) > .block { background-color: var(--ha-card-background, var(--card-background-color, #fff)); }
   /* !important: a card element may set its own display. */
   .pbody > [hidden], :host([narrow][room]) .phouse, :host([narrow][room]) .pside { display: none !important; }
   :host([narrow]:not([room])) .pmain { display: none !important; }

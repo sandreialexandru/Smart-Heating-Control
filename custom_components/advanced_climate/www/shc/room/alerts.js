@@ -1,6 +1,6 @@
 // Alerts of a room: their texts, icons and how serious they are.
 
-import { ALERT_ERRORS } from "../core/constants.js";
+import { ALERT_ERRORS, HOUSE_ALERTS } from "../core/constants.js";
 import { esc } from "../core/format.js";
 
 export const AlertsMixin = (Base) =>
@@ -47,6 +47,19 @@ export const AlertsMixin = (Base) =>
       return `<span class="alerticon ${warn} ${small ? "sm" : ""}" title="${esc(text)}" role="img" aria-label="${esc(
         `${this._t("alerts")}: ${text}`
       )}">${this._icon("alert-outline")}</span>`;
+    }
+
+    /** The alert of a folded room in words, under its line: the most serious of its own, "+1" when it has more. */
+    _alertLine(a) {
+      const own = (a.alerts || []).filter((al) => !HOUSE_ALERTS.includes(al.code));
+      if (!own.length) return "";
+      const isError = (al) => ALERT_ERRORS.includes(al.code);
+      const al = own.find(isError) || own[0];
+      const named = this._t(`at_${al.code}`);
+      const title = named === `at_${al.code}` ? this._alertText(al) || this._t("at_other") : named;
+      return `<span class="falert ${isError(al) ? "error" : ""}"><span title="${esc(title)}">${esc(title)}</span>${
+        own.length > 1 ? `<b>+${own.length - 1}</b>` : ""
+      }</span>`;
     }
 
     /** How serious the alerts of a room are: "al-error", "al-warn" or "" (the outline of the room). */

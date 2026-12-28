@@ -128,7 +128,9 @@ spune când e gata camera (*Acasă 21.0° · gata la 07:00*, mai târziu decât 
 dacă așa estimează modelul învățat), cu o bară subțire dedesubt: cât a trecut din
 timpul acesta. O cameră ținută de o fereastră deschisă, de alt dispozitiv care o
 încălzește sau de un termostat pus manual pe răcire spune întâi motivul
-(*Fereastră deschisă · 7.0°*). În dreapta iconițe rotunde mici, toate
+(*Fereastră deschisă · 7.0°*). O alertă a camerei stă pe un rând al ei dedesubt, cu
+numele ei (*Dispozitiv indisponibil*): cea mai gravă, cu *+1* când sunt mai multe; o
+alertă a întregii case nu se repetă acolo. În dreapta iconițe rotunde mici, toate
 de aceeași mărime: încălzire (flacără), alerte, fereastră deschisă, risc de
 mucegai (o picătură, cât e activă alerta lui), modificare manuală și modul
 oaspeți cât e pornit. O placă compactă arată aceleași iconițe, arcul, ținta sub

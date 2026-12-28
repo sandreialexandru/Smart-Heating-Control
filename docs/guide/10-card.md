@@ -126,7 +126,10 @@ target, then the time to the target while the room heats, else the next change
 says when the room is ready (*Home 21.0° · ready at 07:00*, later than the change
 when the learned model expects so), with a thin bar under it: how much of that time
 has passed. A room held by an open window, by another device that heats it or by a
-thermostat set to cool by hand says so first (*Window open · 7.0°*). On the right small round icons, all the
+thermostat set to cool by hand says so first (*Window open · 7.0°*). An alert of the
+room stands on a line of its own under it, by its name (*Device unavailable*): the most
+serious one, with *+1* when there are more; an alert of the whole house is not repeated
+there. On the right small round icons, all the
 same size: heating (flame), alerts, window open, mold risk (a drop, while its
 alert is active), manual change and guest mode while it is on. A compact tile
 shows the same icons, the arc, the target under *Target*, the same line and

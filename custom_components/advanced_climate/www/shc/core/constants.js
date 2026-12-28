@@ -29,6 +29,20 @@ export const ALERT_ERRORS = [
   "outdoor_unavailable",
   "preset_missing",
 ];
+// The alerts of the whole house: every room carries them too, so the line of a folded
+// room leaves them out (they would repeat on all the rooms).
+export const HOUSE_ALERTS = [
+  "source_unavailable",
+  "source_unavailable_other",
+  "source_by_mode",
+  "source_errors",
+  "circuit_unavailable",
+  "boiler_min_rooms",
+  "room_difference",
+  "weather_without_source",
+  "outdoor_unavailable",
+  "pause_long",
+];
 
 // From warm to cold, by what each level is for; none of them the colour of the
 // heat (the flame, --ac-hot) nor of the alerts (amber, red).

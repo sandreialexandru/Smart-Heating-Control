@@ -94,6 +94,12 @@ GitHub releases.
   learning beside it, is ready.
 - 📝 **A debug log worth reading**: with debug logging on, SHC writes what every room
   decides, each command it sends and what the device answers.
+- 🧯 **Heating without effect looks at the last hours**: the rise of a room is compared
+  over the last *Alert when heating has no effect for* (2 hours by default), no longer
+  since the heating started. A heat source that stops in the middle of a long heating
+  (a stove out of pellets) is told sooner, and a shorter time now helps there too. The
+  model must expect at least 0.5° (before: 0.3°), so one step of the sensor decides
+  less often. The guide says that the inertia of the room is counted.
 - 📖 Guide: the card missing on the phone, and the debug log.
 
 ### Fixed

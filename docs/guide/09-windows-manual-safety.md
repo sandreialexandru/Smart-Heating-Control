@@ -485,12 +485,25 @@ letting the room get too cold, furniture a few centimetres from outer walls.
 A room is watched while it heats without a stop, at least 0.5° below its target
 (a TRV that holds the target keeps reporting heating, and that is fine), with no
 window open, outside frost protection and the pause. After *Alert when heating
-has no effect for* (2 h by default) its rise is compared with the rise the
-learned model expects from the same start, with the outdoor temperature
+has no effect for* (2 h by default) its rise over the last such time is compared
+with the rise the learned model expects for it: with the inertia of the room (the
+time until the heat arrives), its heat loss, and the outdoor temperature
 measured meanwhile (its mean over those hours, so a night that got colder
-expects less). The alert is sent below a third of it. A room whose heating is too weak for the
-cold outside expects little (under 0.3°) and gets no alert: there is nothing
-wrong with it. **Before the room has learned its model there is no alert**: a
+expects less). The alert is sent below a third of it. Because only the last hours
+count, a heat source that stops in the middle of a long heating (a stove out of
+pellets) is not hidden by the rise before.
+
+The rise is counted since the heating started in two cases: when the model
+expects under 0.5° in the set time (a slow floor), and between 0.5° and 0.3° below
+the target, where a TRV may only be holding the temperature. A room whose heating
+is too weak for the cold outside expects under 0.5° also since the start, and gets
+no alert: there is nothing wrong with it.
+
+A shorter time tells sooner, but it must leave the room time to warm up: with a
+time in which the model expects only about 0.5°, a heating that starts a little
+later than usual can already raise the alert.
+
+**Before the room has learned its model there is no alert**: a
 slow heating, such as a floor, can rise very little in the first hours, and
 could not be told from a stuck one.
 
@@ -502,7 +515,8 @@ spot of its own) does not count as heating, so it is not told here: an
 external sensor with calibration ([chapter 3](03-rooms.md)) fixes that.
 
 **Example**: a learned room at 18 °C that should warm about 1.4° in 2 hours
-rose by 0.2°: the alert is sent. Had it risen 0.8°, no alert.
+rose by 0.2°: the alert is sent. Had it risen 0.8°, no alert. Had it
+risen 3° in the first three hours and nothing in the next two: the alert is sent.
 
 ## Restart of Home Assistant
 

@@ -487,12 +487,25 @@ rece, mobila la câțiva centimetri de pereții exteriori.
 O cameră e urmărită cât încălzește fără oprire, cu cel puțin 0,5° sub țintă (un
 TRV care ține ținta raportează încălzire în continuu, și e în regulă), fără
 fereastră deschisă, în afara antiînghețului și a pauzei. După *Alertă când
-încălzirea nu are efect* (implicit 2 h), creșterea ei e comparată cu creșterea
-pe care o așteaptă modelul învățat de la același început, cu temperatura de
-afară măsurată între timp (media ei în acele ore, deci o noapte care s-a răcit
-așteaptă mai puțin). Alerta se trimite sub o treime din ea. O cameră cu
-încălzirea prea slabă pentru frigul de afară așteaptă puțin (sub 0,3°) și nu
-primește alertă: nu are nimic stricat. **Înainte ca o cameră să-și învețe
+încălzirea nu are efect* (implicit 2 h), creșterea ei din ultima astfel de
+perioadă e comparată cu creșterea pe care o așteaptă modelul învățat pentru ea: cu
+inerția camerei (timpul până ajunge căldura), cu pierderea de căldură și cu
+temperatura de afară măsurată între timp (media ei în acele ore, deci o noapte care
+s-a răcit așteaptă mai puțin). Alerta se trimite sub o treime din ea. Pentru că
+numără doar ultimele ore, o sursă de căldură care se oprește la mijlocul unei
+încălziri lungi (o sobă rămasă fără peleți) nu e ascunsă de creșterea dinainte.
+
+Creșterea se numără de la începutul încălzirii în două cazuri: când modelul
+așteaptă sub 0,5° în perioada setată (o pardoseală lentă) și între 0,5° și 0,3° sub
+țintă, unde un TRV poate doar să țină temperatura. O cameră cu încălzirea prea
+slabă pentru frigul de afară așteaptă sub 0,5° și de la început și nu primește
+alertă: nu are nimic stricat.
+
+O perioadă mai scurtă anunță mai repede, dar trebuie să-i lase camerei timp să se
+încălzească: cu o perioadă în care modelul așteaptă doar vreo 0,5°, o încălzire
+care pornește puțin mai târziu ca de obicei poate da deja alerta.
+
+**Înainte ca o cameră să-și învețe
 modelul nu există alertă**: o încălzire lentă, de exemplu în pardoseală, poate
 crește foarte puțin în primele ore și nu s-ar deosebi de una blocată.
 
@@ -506,7 +519,8 @@ rezolvă asta.
 
 **Exemplu**: o cameră învățată la 18 °C, care ar trebui să crească cu
 aproximativ 1,4° în 2 ore, a crescut cu 0,2°: se trimite alerta. Dacă ar fi
-crescut cu 0,8°, nu.
+crescut cu 0,8°, nu. Dacă ar fi crescut cu 3° în primele trei ore și deloc în
+următoarele două, se trimite alerta.
 
 ## Repornirea Home Assistant
 

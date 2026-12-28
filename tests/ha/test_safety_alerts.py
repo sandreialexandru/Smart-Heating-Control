@@ -228,3 +228,58 @@ async def test_no_effect_with_model(
     if told:
         assert alert["code"] == "no_effect"
         assert float(alert["params"]["expected"]) > 2
+
+
+async def _watched(hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch, h: float):
+    """A learned room at 18°, heated towards 24°, with 0° outside."""
+    hass.states.async_set("sensor.outdoor", "0.0", TEMP)
+    entry = await _setup(
+        hass,
+        freezer,
+        house_options={"alert_silent_hours": 0, "outdoor_sensor": "sensor.outdoor"},
+    )
+    house = entry.runtime_data
+    room = next(iter(house.rooms.values()))
+    _learned(room, monkeypatch, h)
+    await hass.services.async_call(
+        "advanced_climate",
+        "set_override",
+        {"room": "Bedroom", "temperature": 24, "duration_hours": 12},
+        blocking=True,
+    )
+    return house, room
+
+
+async def test_no_effect_source_stops_in_the_middle(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Three hours of a good rise, then none: only the last 2 hours count."""
+    house, room = await _watched(hass, freezer, monkeypatch, 1.5)
+    key = f"no_effect_{room.id}"
+    for step in range(19):
+        await _minutes(hass, freezer, 10, f"{18 + step / 6:.2f}")  # 1° an hour
+    assert key not in house.active_alerts
+    # Stopped at 21°. After an hour the last two still hold 1° of about 2.5°.
+    await _minutes(hass, freezer, 60, "21.0")
+    assert key not in house.active_alerts
+    # Told within the second one, though it rose 3° of about 6° since the start.
+    await _minutes(hass, freezer, 60, "21.0")
+    params = house.active_alerts[key]["params"]
+    assert float(params["hours"]) < 2.3
+    assert float(params["rise"]) < 1
+    # Only the readings of the last hours are kept (one every 10 minutes here).
+    assert len(room._no_effect_run) < 20
+
+
+async def test_no_effect_slow_heating_since_its_start(
+    hass: HomeAssistant, freezer: FrozenDateTimeFactory, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Under 0.5° expected in 2 hours: judged since the start, once that expects enough."""
+    # 0.4° an hour less the loss of 0.18°: about 0.44° in 2 hours, 0.5° in 2 h 20 min.
+    house, room = await _watched(hass, freezer, monkeypatch, 0.4)
+    key = f"no_effect_{room.id}"
+    await _minutes(hass, freezer, 130, "18.0")
+    assert key not in house.active_alerts
+    await _minutes(hass, freezer, 40, "18.0")
+    params = house.active_alerts[key]["params"]
+    assert float(params["hours"]) > 2.2

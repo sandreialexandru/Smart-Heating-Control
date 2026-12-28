@@ -80,6 +80,7 @@ GitHub releases.
 - 💬 **Errors that say what to do**: a thermostat already used by another room, or by
   the house as its heat source, now comes with the way out.
 - 💬 **TRV calibration**: the field shows an example of the entity to pick.
+- 🇫🇷 **French texts** that read more naturally (thanks to vicdilou).
 - 📊 **The optimal starts in the diagnostics**: for each of the last ones the minutes
   predicted, the minutes it took and the *Maximum early start*, so it shows
   whether a late start comes from the learning or from the limit.

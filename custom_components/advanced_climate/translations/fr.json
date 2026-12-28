@@ -14,7 +14,7 @@
         "data_description": {
           "temperature_unit": "Toutes les températures de cette maison sont saisies et affichées dans cette unité. Vous pourrez la changer plus tard avec Reconfigurer ; les valeurs sont converties.",
           "name": "Affiché sur les appareils et dans la carte.",
-          "persons": "Personnes dont la position décide si la maison est à la maison / à proximité / loin. Ne laissez vide que si la présence ne doit pas compter : la maison est alors toujours « à la maison » et seul le planning décide.",
+          "persons": "Personnes dont la position décide si la maison est à la maison / à proximité / loin. Ne laissez vide que si vous ne voulez pas tenir compte de la présence : la maison est alors toujours « à la maison » et seul le planning décide.",
           "nearby_zones": "Zones où la maison est « à proximité » (éco), par exemple votre ville. Hors de la maison et de toutes les zones = « loin » (absent). Laissez vide si vous voulez seulement à la maison / loin.",
           "home_rule": "« Au moins une personne » convient à la plupart des foyers. « Tout le monde » baisse le chauffage dès qu'une personne s'en va."
         }
@@ -162,7 +162,7 @@
           "guest_expire_hours": "Le mode invité maintient la maison « à la maison » et s'arrête tout seul après ce nombre d'heures. 0 = seulement manuellement.",
           "proximity_distance": "Capteur de distance de l'intégration Proximity, pour préchauffer sur le chemin du retour (recommandé, avec le capteur de direction). Avec plusieurs personnes, son capteur de distance la plus proche. Laissez vide sans Proximity.",
           "proximity_direction": "Capteur de direction de Proximity (avec plusieurs personnes, la direction de la plus proche). Seule la direction indique que quelqu'un rentre ; elle s'applique aussi au temps de trajet.",
-          "travel_time": "Temps de trajet jusqu'à la maison (Waze, Google Travel Time), un capteur par personne : c'est le trajet le plus court qui compte (pas celui d'une personne déjà à la maison, environ 0 minute). Il dit seulement à quelle distance se trouve quelqu'un, pas s'il rentre : une personne qui reste à proximité garde la maison au chaud. Proximity est recommandé à la place, car il connaît la direction."
+          "travel_time": "Temps de trajet jusqu'à la maison (Waze, Google Travel Time), un capteur par personne : c'est le trajet le plus court qui compte (pas celui d'une personne déjà à la maison, environ 0 minute). Il indique seulement à quelle distance se trouve quelqu'un, pas s'il rentre : une personne qui reste à proximité garde la maison au chaud. Proximity est recommandé à la place, car il connaît la direction."
         }
       },
       "calendar": {
@@ -271,7 +271,7 @@
           "pause_remind_hours": "Un avertissement quand le chauffage reste en pause aussi longtemps, puis une fois par jour (une pause oubliée, c'est une maison froide). 0 = jamais.",
           "alert_window_minutes": "Alerter quand une fenêtre reste ouverte aussi longtemps alors qu'il faut chauffer.",
           "alert_unavailable_minutes": "Alerter quand un thermostat ou un capteur est indisponible aussi longtemps.",
-          "alert_silent_hours": "Alerter quand un capteur de température d'une pièce reste disponible mais n'a envoyé aucune valeur (pas même la même) depuis aussi longtemps : une pile vide ou un signal perdu laissent souvent affichée la dernière valeur. Un capteur muet est écarté jusqu'à ce qu'il se manifeste à nouveau, comme un capteur indisponible (on utilise alors les autres capteurs, sinon le thermostat, sinon éco). 0 = désactivé. Augmentez pour les capteurs qui n'envoient que lorsque la température change, et pour un capteur template ou de groupe (une moyenne), qui n'écrit une valeur que lorsqu'un de ses capteurs change.",
+          "alert_silent_hours": "Alerter si un capteur de température d'une pièce reste disponible mais n'envoie plus aucune valeur (pas même la même) pendant ce délai : une pile vide ou un signal perdu laissent souvent affichée la dernière valeur. Un capteur muet est écarté jusqu'à ce qu'il émette, comme un capteur indisponible (on utilise alors les autres capteurs, sinon le thermostat, sinon éco). 0 = désactivé. Augmentez pour les capteurs qui n'envoient que lorsque la température change, et pour un capteur template ou de groupe (une moyenne), qui n'écrit une valeur que lorsqu'un de ses capteurs change.",
           "alert_no_effect_hours": "Alerter quand une pièce chauffe aussi longtemps, nettement sous sa consigne, et que sa température monte bien moins que ce que prévoit son modèle appris : une vanne bloquée, une source de chaleur qui ne démarre pas, une fenêtre ouverte sans capteur. Seulement une fois que la pièce a appris son modèle (avant, un plancher chauffant lent ne se distingue pas d'un plancher bloqué). 0 = désactivé.",
           "battery_threshold": "Alerter quand la batterie d'un appareil de la pièce (tête thermostatique, capteur) passe sous ce seuil.",
           "verify_commands": "Vérifie au bout de 2 minutes que l'appareil a accepté la commande, réessaie une fois, puis alerte. Ne désactivez que si un appareil remonte son état lentement.",
@@ -380,17 +380,17 @@
           "price_high_entity": "Prix élevé à partir de (entité)",
           "price_high_offset": "Ajustement en prix élevé",
           "price_low": "Prix bas jusqu'à",
-          "price_low_entity": "Prix bas jusqu’à (entité)",
+          "price_low_entity": "Prix bas jusqu'à (entité)",
           "price_low_offset": "Ajustement en prix bas",
           "pv_threshold": "Surplus à partir de",
           "pv_offset": "Ajustement avec surplus"
         },
         "data_description": {
           "price_high": "À partir de ce prix, l'ajustement de prix élevé s'applique.",
-          "price_high_entity": "Facultatif : une entité (un capteur template, un input_number) dont la valeur est le prix élevé, utilisée à la place du prix fixe et suivie quand elle change. Tant qu’elle n’a pas de valeur, pas d’ajustement de prix.",
+          "price_high_entity": "Facultatif : une entité (un capteur template, un input_number) dont la valeur est le prix élevé, utilisée à la place du prix fixe et suivie quand elle change. Tant qu'elle n'a pas de valeur, pas d'ajustement de prix.",
           "price_high_offset": "En général négatif, par exemple -1° quand l'énergie est chère.",
           "price_low": "Jusqu'à ce prix, l'ajustement de prix bas s'applique.",
-          "price_low_entity": "Facultatif : une entité (un capteur template, un input_number) dont la valeur est le prix bas, utilisée à la place du prix fixe et suivie quand elle change. Tant qu’elle n’a pas de valeur, pas d’ajustement de prix.",
+          "price_low_entity": "Facultatif : une entité (un capteur template, un input_number) dont la valeur est le prix bas, utilisée à la place du prix fixe et suivie quand elle change. Tant qu'elle n'a pas de valeur, pas d'ajustement de prix.",
           "price_low_offset": "En général positif, par exemple +1° quand l'énergie est bon marché (chauffage électrique, pompe à chaleur).",
           "pv_threshold": "Surplus à partir duquel l'ajustement s'applique.",
           "pv_offset": "Degrés ajoutés tant qu'il y a du surplus (par exemple +1)."
@@ -412,11 +412,11 @@
           "boiler_min_rooms": "Combien de pièces doivent demander de la chaleur pour la démarrer. 1 = n'importe quelle pièce. Les pièces secondaires (Peut démarrer la source de chaleur de la maison désactivé) ne comptent pas.",
           "boiler_min_on": "Durée minimale de fonctionnement, contre les cycles courts. 0 (par défaut) = la source s'arrête dès qu'aucune pièce ne demande de chaleur. Une durée plus longue nécessite un by-pass ou un radiateur sans tête thermostatique.",
           "boiler_min_off": "Pause minimale entre deux démarrages.",
-          "keep_last_open": "Quand plus aucune pièce ne demande de chaleur, les têtes thermostatiques de la dernière pièce qui en demandait restent ouvertes (elles reçoivent la température maximale de la pièce, ou restent allumées). La chaleur restant dans la source et les tuyaux a ainsi un passage, comme avec un by-pass, et la vanne ne bouge plus de la nuit. Jusqu'à ce qu'une autre pièce demande de la chaleur, qu'une règle plus forte prenne la main sur la pièce (fenêtre, modification manuelle, pause, mode, douceur extérieure) ou que la pièce ait elle-même besoin de chaleur. Pendant ce temps, la pièce ne demande pas de chaleur, mais elle peut dépasser sa consigne, et son apprentissage ignore cette période. Désactivé par défaut.",
+          "keep_last_open": "Quand plus aucune pièce ne demande de chaleur, les têtes thermostatiques de la dernière pièce qui en demandait restent ouvertes (elles reçoivent la température maximale de la pièce, ou restent allumées). La chaleur restant dans la source et les tuyaux a ainsi un passage, comme avec un by-pass, et la vanne reste immobile toute la nuit. Jusqu'à ce qu'une autre pièce demande de la chaleur, qu'une règle plus forte prenne la main sur la pièce (fenêtre, modification manuelle, pause, mode, douceur extérieure) ou que la pièce ait elle-même besoin de chaleur. Pendant ce temps, la pièce ne demande pas de chaleur, mais elle peut dépasser sa consigne, et son apprentissage ignore cette période. Désactivé par défaut.",
           "circuits": "Seulement avec plusieurs circuits de chauffage sur la chaudière (par exemple plancher chauffant et radiateurs), chacun avec son propre relais de circulateur ou de vanne de zone. Une pièce sur la source de chaleur choisit alors son circuit (dans ses réglages) : quand elle demande de la chaleur, son relais de circuit s'allume d'abord, puis la chaudière ; quand plus aucune pièce n'en a besoin, la chaudière s'arrête d'abord, puis le relais. La chaudière ne démarre pas pour une pièce dont le circuit est éteint. Vide (par défaut) : pas de circuits, rien ne change.",
           "boiler_boost": "Un thermostat utilisé comme source de chaleur (par exemple Hive, Nest, Tado, un Generic Thermostat) ne démarre la chaudière que d'après sa propre consigne et son propre capteur. Activé (par défaut) : il reste en mode chauffage ; pour démarrer, il reçoit la température maximale de la maison, pour s'arrêter la température de veille (par défaut celle du hors-gel de la maison), ce qui le laisse protéger contre le gel si Home Assistant s'arrête. Une consigne qu'on lui donne à la main est annulée. Désactivé : seul son mode est basculé (chauffage / arrêt). Un thermostat sans consigne est toujours commandé par son mode. À ne pas confondre avec « Chauffer selon les capteurs de la pièce » de la zone de toute la maison : celle-ci concerne un thermostat qui chauffe lui-même tout le logement.",
           "boiler_idle_temp": "Seulement avec « Démarrer et arrêter la source par sa température » : ce que reçoit le thermostat tant qu'aucune pièce ne demande de chaleur. Vide (par défaut) : la température hors-gel de la maison, pour que la chaudière reste éteinte. Une valeur plus haute (par exemple 17,5 °C) laisse le thermostat maintenir sa propre zone à cette température, d'après son propre capteur : utile s'il chauffe aussi des radiateurs sans tête thermostatique. Elle doit être inférieure à la température maximale de la maison.",
-          "source_criterion": "Ce qui choisit la source secondaire en Automatique : Surplus photovoltaïque (le capteur PV dépasse son seuil, dans Énergie), Froid dehors (sous une température, à l'étape suivante), Électricité bon marché (le prix est au plus à sa limite basse, dans Énergie), Votre entité (une entité marche / arrêt de votre choix : marche = la source secondaire). Seul ce qui est réglé dans la maison apparaît. Aucun (par défaut) : pas d'Automatique, la source se choisit à la main ou par une automatisation. Avec le surplus photovoltaïque, utilisez la production des panneaux ou un surplus qui inclut la pompe à chaleur : un capteur d'injection baisse dès que la pompe démarre, et les sources basculeraient sans cesse."
+          "source_criterion": "Ce qui choisit la source secondaire en Automatique : Surplus photovoltaïque (le capteur PV dépasse son seuil, dans Énergie), Froid dehors (sous une température, à l'étape suivante), Électricité bon marché (le prix est au plus à sa limite basse, dans Énergie), Votre entité (une entité marche / arrêt de votre choix : marche = la source secondaire). Seuls les critères configurés pour la maison apparaissent. Aucun (par défaut) : pas d'Automatique, la source se choisit à la main ou par une automatisation. Avec le surplus photovoltaïque, utilisez la production des panneaux ou un surplus qui inclut la pompe à chaleur : un capteur d'injection baisse dès que la pompe démarre, et les sources basculeraient sans cesse."
         }
       },
       "boiler_circuits": {
@@ -458,7 +458,7 @@
       },
       "boiler_source": {
         "title": "Choix automatique de la source",
-        "description": "La source ne change qu'une fois le critère resté changé pendant le temps de bascule.",
+        "description": "La source ne change qu'une fois le nouveau critère maintenu pendant le temps de bascule.",
         "data": {
           "source_criterion_entity": "Entité du critère",
           "source_cold_below": "Source secondaire en dessous de",
@@ -674,7 +674,7 @@
             "calibration_mode": "Nécessite un capteur de température de la pièce ci-dessus. Décalage : corrige le capteur de la tête. Température externe : écrit la température de la pièce dans la tête (si elle le permet). Sinon désactivé.",
             "occupancy_sensors": "Capteurs de mouvement / présence de la pièce : quand la pièce reste vide un moment, elle passe en éco même si quelqu'un est à la maison. Laissez vide pour les pièces qui doivent suivre seulement le planning.",
             "humidity_sensor": "Seulement pour l'alerte de risque de moisissure : l'humidité de la pièce, avec la température extérieure de la maison, donne l'humidité au mur le plus froid. Sans lui (ou sans température extérieure), pas d'alerte de moisissure.",
-            "room_users": "Les personnes (ou interrupteurs et entrées activés tant que la pièce est utilisée) pour qui la pièce est chauffée. Si d'autres sont à la maison mais aucune de celles-ci, la pièce passe en absent (éco si l'une est à proximité), avec les délais d'arrivée et de départ de la maison. Vide pour la chauffer pour tous, comme le reste de la maison."
+            "room_users": "Les personnes (ou interrupteurs et entrées activés tant que la pièce est utilisée) pour qui la pièce est chauffée. Si d'autres personnes sont à la maison mais aucune de celles sélectionnées ici, la pièce passe en absent (ou en éco si l'une d'elles est à proximité), avec les délais d'arrivée et de départ de la maison. Vide pour la chauffer pour tous, comme le reste de la maison."
           }
         },
         "sensors_gt": {
@@ -688,7 +688,7 @@
           "data_description": {
             "occupancy_sensors": "Capteurs de mouvement / présence de la pièce : quand la pièce reste vide un moment, elle passe en éco même si quelqu'un est à la maison. Laissez vide pour les pièces qui doivent suivre seulement le planning.",
             "humidity_sensor": "Seulement pour l'alerte de risque de moisissure : l'humidité de la pièce, avec la température extérieure de la maison, donne l'humidité au mur le plus froid. Sans lui (ou sans température extérieure), pas d'alerte de moisissure.",
-            "room_users": "Les personnes (ou interrupteurs et entrées activés tant que la pièce est utilisée) pour qui la pièce est chauffée. Si d'autres sont à la maison mais aucune de celles-ci, la pièce passe en absent (éco si l'une est à proximité), avec les délais d'arrivée et de départ de la maison. Vide pour la chauffer pour tous, comme le reste de la maison."
+            "room_users": "Les personnes (ou interrupteurs et entrées activés tant que la pièce est utilisée) pour qui la pièce est chauffée. Si d'autres personnes sont à la maison mais aucune de celles sélectionnées ici, la pièce passe en absent (ou en éco si l'une d'elles est à proximité), avec les délais d'arrivée et de départ de la maison. Vide pour la chauffer pour tous, comme le reste de la maison."
           }
         },
         "windows": {
@@ -704,7 +704,7 @@
             "window_sensors": "Fenêtres et portes de cette pièce. Laissez vide s'il n'y en a pas (la détection par chute de température ci-dessous peut aider).",
             "linked_window_sensors": "Fenêtres d'autres pièces qui refroidissent aussi celle-ci, par exemple la porte du balcon du salon pour le couloir.",
             "window_drop_detect": "Considère une chute rapide de température comme une fenêtre ouverte pendant 15 minutes. Utile pour les pièces sans capteur de fenêtre.",
-            "other_heat": "Appareils que vous utilisez vous-même pour chauffer cette pièce, p. ex. une climatisation split. Tant que l’un chauffe (en mode chauffage ; en auto seulement tant qu’il indique chauffer), la pièce ne chauffe pas avec ses propres appareils, comme avec une fenêtre ouverte en hors-gel, et rien n’est appris. SHC les lit seulement, il ne les commande jamais. Pas un appareil de cette pièce.",
+            "other_heat": "Appareils que vous utilisez vous-même pour chauffer cette pièce, p. ex. une climatisation split. Tant que l'un chauffe (en mode chauffage ; en auto seulement tant qu'il indique chauffer), la pièce ne chauffe pas avec ses propres appareils, comme avec une fenêtre ouverte en hors-gel, et rien n'est appris. SHC les lit seulement, il ne les commande jamais. Pas un appareil de cette pièce.",
             "second_devices": "Un autre appareil qui peut chauffer cette pièce en plus de son chauffage, p. ex. un climatiseur, une pompe à chaleur air-air, un radiateur électrique ou un panneau infrarouge (un thermostat, ou un relais comme une prise connectée). SHC le commande lui-même. Laisser vide si la pièce n'en a pas. Ni un appareil de la pièce, ni un des autres appareils qui chauffent la pièce."
           }
         },
@@ -855,7 +855,7 @@
           },
           "data_description": {
             "occupancy_minutes": "Combien de temps la pièce doit rester vide avant de passer en éco.",
-            "occupancy_return_minutes": "Combien de temps quelqu'un doit être présent sans interruption avant qu'une pièce passée en éco faute d'occupation reprenne son planning. 0 = tout de suite (comme avant). Une visite plus courte (quelqu'un prend quelque chose et repart) laisse la pièce en éco, et le décompte reprend à zéro à la présence suivante. La présence ne compte que sans interruption : un détecteur de mouvement qui s'éteint entre deux mouvements relance le décompte. Un capteur de présence (mmWave) ou un détecteur de mouvement avec un long délai de retombée convient mieux."
+            "occupancy_return_minutes": "Combien de temps quelqu'un doit être présent sans interruption avant qu'une pièce passée en éco faute d'occupation reprenne son planning. 0 = tout de suite (comme avant). Une visite plus courte (quelqu'un prend quelque chose et repart) laisse la pièce en éco, et le décompte reprend à zéro à la présence suivante. La présence ne compte que sans interruption : un détecteur de mouvement qui s'éteint entre deux mouvements relance le décompte. Un capteur de présence (mmWave) ou un détecteur de mouvement avec un long délai de maintien convient mieux."
           }
         },
         "occupancy_raise": {
@@ -1027,13 +1027,13 @@
         "name": "Temps absent"
       },
       "time_unoccupied": {
-        "name": "Temps avec des pièces vides"
+        "name": "Durée pièces vides"
       },
       "time_optimal_stop": {
         "name": "Temps en arrêt optimal"
       },
       "time_window": {
-        "name": "Temps avec une fenêtre ouverte"
+        "name": "Durée fenêtre ouverte"
       },
       "decision": {
         "name": "Décision",
@@ -1061,7 +1061,7 @@
           "optimal_start": "Démarrage optimal",
           "optimal_stop": "Arrêt optimal",
           "outdoor_cutoff": "Doux dehors",
-          "room_users": "Personne de la pièce à la maison"
+          "room_users": "Utilisateurs absents"
         }
       },
       "target_temperature": {
@@ -1494,8 +1494,8 @@
       }
     },
     "advance_schedule": {
-      "name": "Suivant maintenant",
-      "description": "Passe le planning de la pièce à son niveau suivant maintenant, jusqu'à ce changement (ou retour au planning avec Annuler). Seulement tant que la pièce suit son planning.",
+      "name": "Niveau suivant",
+      "description": "Passe tout de suite le planning de la pièce à son niveau suivant, jusqu'à ce changement (ou retour au planning avec Annuler). Seulement tant que la pièce suit son planning.",
       "fields": {
         "room": {
           "name": "Pièce",

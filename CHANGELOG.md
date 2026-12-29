@@ -25,7 +25,8 @@ GitHub releases.
   hour. A thermostat without a Heat mode is not used (it might cool). A device
   that is on when it is added is taken over by SHC, which turns it off when the
   room doesn't need it (no need to turn it off first). A thermostat with no Off
-  mode is set to its minimum instead, and there it counts as off. Only the fields
+  mode is set to its minimum instead, and there it counts as off. In a pause one switched by the room
+  temperature (a relay) is still turned off at the maximum temperature. Only the fields
   that apply are shown, and nothing changes for rooms without one. Guide: chapter 8.
 - 🎚️ **Cold and hot tolerance instead of the hysteresis**: the heating starts at
   target − the cold tolerance and stops at target + the hot tolerance, so a room can
@@ -117,7 +118,8 @@ GitHub releases.
   again if it is not. Before, below that limit it always heated. For relays, on / off
   control and heating by the room sensor; never at the frost protection. In simulated
   rooms a strong floor went 1.1° above its target instead of 2.4°, and reached it
-  about 12 minutes later in the morning; radiators stay as they were.
+  about 12 minutes later in the morning; radiators stay as they were. Only the heat
+  already given counts there, not the sun to come: a cold room does not wait for the sun.
 - 📖 Guide: the card missing on the phone, and the debug log.
 
 ### Fixed

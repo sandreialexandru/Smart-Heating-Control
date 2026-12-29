@@ -395,7 +395,9 @@ manual changes. It stays off, and the room's own heating decides, with:
   kept as any manual change, 2 hours by default, on the room's own heating.
 
 In a pause nothing is sent to it: it stays as it was, so if it was heating, it
-keeps heating. After the pause SHC decides again.
+keeps heating. One switched by the room temperature (a relay, or a thermostat
+commanded *On / off*) is still turned off when the room reaches the maximum
+temperature of the house. After the pause SHC decides again.
 
 A temperature set by hand on the second device while it heats instead becomes
 the manual change of the room, kept on the second device. A temperature set from

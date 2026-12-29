@@ -170,7 +170,8 @@ oprit*), după ce camera și-a învățat modelul:
 Prima regulă e valabilă și sub bandă, cât camera se încălzește de la un nivel mai
 rece: pardoseala poate avea deja destulă căldură când în cameră sunt încă 19,5 °C.
 Încălzirea se oprește atunci și pornește din nou imediat ce căldura aflată pe drum
-nu mai duce camera la țintă (21 °C). La 21,3 °C se oprește mereu, iar timpii
+nu mai duce camera la țintă (21 °C). Aici contează doar căldura deja dată, nu și soarele
+așteptat mai târziu: o cameră rece nu așteaptă soarele. La 21,3 °C se oprește mereu, iar timpii
 minimi pornit / oprit se respectă în continuare. La protecția la îngheț, și într-o
 cameră la fel de rece, încălzirea nu se oprește niciodată mai devreme. Cât e oprită mai
 devreme și camera e sub țintă, cardul arată *oprită mai devreme: căldura deja

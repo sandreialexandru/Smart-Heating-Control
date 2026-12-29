@@ -169,7 +169,8 @@ step), once the room has learned its model:
 The first rule also holds below the band, while the room warms up from a colder
 level: a floor may already hold enough heat with the room still at 19.5 °C. The
 heating then stops there, and starts again as soon as the heat on its way no
-longer takes the room to the target (21 °C). At 21.3 °C it always stops, and the
+longer takes the room to the target (21 °C). There only the heat already given counts,
+not the sun expected later: a cold room does not wait for the sun. At 21.3 °C it always stops, and the
 minimum on / off times still apply. At the frost protection, and in a room as cold
 as it, the heating is never stopped early. While stopped early and
 below the target, the card says *stopped early: the heat already given still

@@ -467,15 +467,15 @@ export const ChartDataMixin = (Base) =>
         return va + ((next[1] - va) * (t - ta)) / (next[0] - ta);
       };
       // One minute of the room: [temperature, q, walls] after it, with input u (0 or 1).
-      const step = (temp, q, wall, u, t) =>
-        modelMinute(model, temp, q, u, constant ? null : outdoorAt(t), sunGain ? sunAt(t - 30000) : 0, wall);
+      const step = (temp, q, wall, u, t, sunny = true) =>
+        modelMinute(model, temp, q, u, constant ? null : outdoorAt(t), sunGain && sunny ? sunAt(t - 30000) : 0, wall);
       // As the integration: the highest temperature ahead without heating, or the
       // lowest one with heating (at most 24 hours, twice the longest inertia,
       // until the room turned by 0.05 °C).
-      const extreme = (temp, q, wall, heating, t) => {
+      const extreme = (temp, q, wall, heating, t, sunny = true) => {
         let best = temp;
         for (let j = 1; j <= 1440; j++) {
-          [temp, q, wall] = step(temp, q, wall, heating ? 1 : 0, t + j * 60000);
+          [temp, q, wall] = step(temp, q, wall, heating ? 1 : 0, t + j * 60000, sunny);
           if (heating ? temp < best : temp > best) best = temp;
           if (heating ? temp > best + 0.05 : temp < best - 0.05) break;
         }
@@ -500,8 +500,9 @@ export const ChartDataMixin = (Base) =>
         if (target === null) on = false;
         else if (!band) on = temp < target;
         else if (temp <= target - band[0]) {
-          // Below the band too: off while the heat on its way is enough (not at the frost protection).
-          on = !(belowToo(temp, target) && extreme(temp, q, wall, false, t) >= (on ? target + band[1] : target));
+          // Below the band too: off while the heat on its way is enough, without the sun
+          // to come (not at the frost protection).
+          on = !(belowToo(temp, target) && extreme(temp, q, wall, false, t, false) >= (on ? target + band[1] : target));
         } else if (temp >= target + band[1]) on = false;
         else if (byInertia && on) on = extreme(temp, q, wall, false, t) < target + band[1];
         else if (byInertia) on = extreme(temp, q, wall, true, t) <= target - band[0];

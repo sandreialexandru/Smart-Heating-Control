@@ -31,11 +31,14 @@ from .util import (
 class RoomRelay:
     """The relays: the learned inertia, what a relay is doing and the check that it did what it was told."""
 
-    def _inertia_extreme(self, now: datetime) -> Callable[[bool], float] | None:
+    def _inertia_extreme(
+        self, now: datetime, bottom: float | None = None
+    ) -> Callable[[bool], float] | None:
         """The learned model for starting and stopping by the inertia (None: the band only).
 
         Only once the room learned its model and with *Use the learned
-        inertia* on.
+        inertia* on. At or below ``bottom`` (of the band) only the heat already
+        given counts, not the sun to come: a cold room does not wait for it.
         """
         if not self.config.get(CONF_INERTIA_CONTROL, True) or self.current_temp is None:
             return None
@@ -46,9 +49,11 @@ class RoomRelay:
         outdoor = house.outdoor_now
         sun = house.sun_ahead(now)
         current = self.current_temp
+        below = bottom is not None and round(current, 2) <= round(bottom, 2)
 
         def extreme(heating: bool) -> float:
-            value = learner.model.extreme(current, outdoor, learner.q, heating, sun, learner.wall)
+            ahead = None if below and not heating else sun
+            value = learner.model.extreme(current, outdoor, learner.q, heating, ahead, learner.wall)
             if not heating:
                 self._inertia_peak = value
             return value

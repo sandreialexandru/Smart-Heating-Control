@@ -238,7 +238,8 @@ safety:
 - **frost protection**: a room that is too cold gets heat (and the heat source
   is started for it, then stopped);
 - **maximum temperature**: a set temperature above the maximum is lowered, and a
-  relay or on / off room is turned off while at the maximum or above;
+  relay or on / off room is turned off while at the maximum or above (also a
+  second device switched that way);
 - **heating by the room sensor**: a higher temperature left on the TRVs when the
   pause starts is taken back to the target once (see [chapter 3](03-rooms.md)).
 

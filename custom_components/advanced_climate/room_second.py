@@ -99,6 +99,7 @@ from .engine import (
     on_off_wanted,
 )
 from .room_common import SENT_RECENT, SENT_STABLE
+from .room_devices import _APPLYING
 from .source_choice import SourceChooser
 from .util import (
     as_list,
@@ -529,6 +530,7 @@ class RoomSecond:
         A device SHC did not turn on is left alone (the person's).
         """
         if plan.hold:
+            await self._second_maximum()
             return
         self._second_wait_until = None
         for entity_id in self.second_devices:
@@ -542,6 +544,20 @@ class RoomSecond:
             # may be used the next time.
             self._second_off_by_hand.clear()
             self.house.async_save()
+
+    async def _second_maximum(self) -> None:
+        """In a pause nothing regulates one switched by the room temperature: at the
+        maximum of the house or above it is turned off, as a relay room is."""
+        maximum = float(self.house.options[CONF_MAX_TEMP])
+        if self.current_temp is None or self.current_temp < maximum:
+            return
+        token = _APPLYING.set(RULE_MAX)
+        try:
+            for entity_id in self.second_devices:
+                if entity_id in self._second_on and self._second_on_off(entity_id):
+                    await self._second_device_off(entity_id)
+        finally:
+            _APPLYING.reset(token)
 
     async def _second_device_on(self, entity_id: str, plan: SecondPlan) -> None:
         """Heat with one second device."""

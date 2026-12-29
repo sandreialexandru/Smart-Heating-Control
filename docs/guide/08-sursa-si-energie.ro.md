@@ -402,7 +402,9 @@ Plecat, schimbările manuale. Stă oprit, iar încălzirea camerei decide, cu:
   e ținută ca orice schimbare manuală, implicit 2 ore, pe încălzirea camerei.
 
 În pauză nu i se trimite nimic: rămâne cum era, deci dacă încălzea, încălzește
-în continuare. După pauză SHC decide din nou.
+în continuare. Unul pornit și oprit după temperatura camerei (un releu sau un
+termostat comandat *Pornit / oprit*) e totuși oprit când camera ajunge la
+temperatura maximă a casei. După pauză SHC decide din nou.
 
 O temperatură pusă de mână pe al doilea aparat cât încălzește în loc devine
 schimbarea manuală a camerei, ținută pe al doilea aparat. O temperatură pusă

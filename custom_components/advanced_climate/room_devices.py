@@ -368,7 +368,7 @@ class RoomDevices(RoomRelay, RoomCalibration):
             self.current_temp,
             temperature,
             below,
-            self._inertia_extreme(dt_util.utcnow()),
+            self._inertia_extreme(dt_util.utcnow(), temperature - below),
             above=above,
             below_too=self._inertia_below(temperature),
         )
@@ -1139,7 +1139,7 @@ class RoomDevices(RoomRelay, RoomCalibration):
                     self.current_temp,
                     temperature,
                     below,
-                    self._inertia_extreme(now),
+                    self._inertia_extreme(now, temperature - below),
                     above=above,
                     below_too=self._inertia_below(temperature),
                 )

@@ -242,7 +242,7 @@ siguranță:
   pornită pentru ea, apoi oprită);
 - **temperatura maximă**: o temperatură setată peste maxim e coborâtă, iar o
   cameră cu releu sau comandată pornit / oprit e oprită cât e la maxim sau
-  peste;
+  peste (la fel și un al doilea aparat comandat așa);
 - **încălzirea după senzorul camerei**: o temperatură mai mare rămasă pe TRV-uri
   când începe pauza e adusă înapoi la țintă o dată ([capitolul 3](03-camere.ro.md)).
 

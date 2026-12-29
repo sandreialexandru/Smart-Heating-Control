@@ -402,6 +402,12 @@ keeps heating. One switched by the room temperature (a relay, or a thermostat
 commanded *On / off*) is still turned off when the room reaches the maximum
 temperature of the house. After the pause SHC decides again.
 
+**Taken out of the room while it heats**, it is turned off once after the room is
+saved, also in a pause, but only if SHC turned it on. One turned on by hand, set to
+cool, or still used by SHC (another room, the heat source, a circuit) is left alone.
+One that is unavailable then is turned off when it is back. The same goes for the
+relay of a room (or a thermostat commanded *On / off*) and for a deleted room.
+
 A temperature set by hand on the second device while it heats instead becomes
 the manual change of the room, kept on the second device. A temperature set from
 the card goes to the second device too.

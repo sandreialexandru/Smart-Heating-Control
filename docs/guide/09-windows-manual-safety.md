@@ -440,6 +440,7 @@ as the recipient of the important alerts and of the warnings.
 | The room is …°, below the frost protection temperature | the room is 0.5° or more below it: the heating cannot keep it (its end is told when it is back) |
 | The heating has been paused for more than … h | the pause is on longer than *Remind when the pause lasts longer than* (12 h by default), then once a day |
 | … the temperature offset sits at its limit (…°) … | offset calibration: the offset is at the minimum or maximum of its entity and more would still be needed, so the TRV measures too far from the room sensor (placed by the radiator or on a cold wall, or the room sensor in a draught). It ends when less is needed |
+| … the TRV does not take the temperature offset into account … | offset calibration: the temperature the TRV reports does not change when its offset does, so its calibration is stopped and the offset stays where it was before the corrections without effect ([chapter 3](03-rooms.md)). It goes away at a restart or once the settings are saved, then the TRV is checked again |
 | The control of the room / of the heat source failed … times in a row | three evaluations in a row ended in an error (the details are in the Home Assistant log); it ends at the first evaluation without one |
 | Mold risk: the coldest wall reached about …% humidity | only for a room with a *Humidity sensor* and a house with an outdoor temperature: see *Mold risk* below |
 

@@ -235,6 +235,25 @@ unchanged, every 30 minutes: some TRVs (the Sonoff TRVZB after about 120
 minutes) go back to their own sensor when no value comes, so 30 minutes leave
 room for a few lost writes.
 
+**A TRV that does not take the offset into account.** Some report their
+temperature without it: the difference from the room sensor stays the same after
+every correction, and the offset would walk to its limit for nothing. After three
+corrections in a row without effect (or once the offset is at its limit) that add
+up to at least 1 °C comes a probe: the offset goes back to where it was before them.
+
+- The TRV shows the jump: the offset works (the radiator warming up was hiding
+  it), and the calibration goes on at once. The probe is not repeated.
+- It does not: the offset is moved to the correction and back once more, about 10
+  minutes each time, or up to an hour while the reported temperature stays exactly
+  the same (some TRVs measure seldom). When these stay unseen too, the calibration
+  of that TRV stops, the offset stays where it was before those corrections, and an
+  alert says so. The room is then controlled as without the calibration.
+
+It all starts again after a restart of Home Assistant or once the settings are
+saved. An offset that reached its limit before this check existed is set to 0 by
+hand once: otherwise nothing is corrected any more, so there is nothing to check.
+*Heat by the room sensor* can be used instead of the calibration.
+
 **Which entity to pick.** With *Offset*, the TRV's temperature calibration
 entity (e.g. `number.bedroom_trv_local_temperature_calibration`). With
 *External temperature input*, the TRV's external temperature entity (e.g.

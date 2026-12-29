@@ -1062,6 +1062,8 @@ class RoomDevices(RoomRelay, RoomCalibration):
         self.sent.record(entity_id, name, value, shown, now)
         ok = await self._call("climate", service, {ATTR_ENTITY_ID: entity_id, key: value})
         if ok:
+            if name == "state" and value != STATE_OFF and entity_id in self.on_off_devices:
+                self.relays_on.add(entity_id)
             return ok
         if pending is None:
             waiting.pop(name, None)
@@ -1228,6 +1230,8 @@ class RoomDevices(RoomRelay, RoomCalibration):
                 waiting.pop("state", None)
             else:
                 waiting["state"] = pending
+        elif on:
+            self.relays_on.add(entity_id)
         return sent
 
     async def _async_heat_to_max(self, entity_id: str, *, turned_on: bool = False) -> None:

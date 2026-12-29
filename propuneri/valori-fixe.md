@@ -23,6 +23,10 @@ trecute mai jos.
 | `VERIFY_DELAY` 120 s | const.py | raționament | prea mică: alerta *nu a acceptat* la dispozitivele lente; prea mare: un TRV blocat e crezut mai mult timp (#104) |
 | `STALE_HEATING_MARGIN` 1,0 °C | device_trust.py | raționament | prea mică: un TRV în reglaj normal peste țintă nu mai e crezut și camera se oprește devreme; prea mare: un raport vechi aproape de țintă ține centrala pornită (#111) |
 | `CALIBRATION_REFRESH_MINUTES` 30 | const.py | dispozitiv | TRVZB revine la senzorul propriu după aproximativ 120 min fără valoare; 30 lasă loc pentru trei scrieri pierdute |
+| `CORRECTIONS_WITHOUT_EFFECT` 3 | offset_check.py | raționament | prea mică: proba se face des degeaba; prea mare: offsetul merge mai departe înainte de probă |
+| `PROBE_JUMP` 1,0 °C | offset_check.py | simulare | prea mică: pasul citirii (0,5 la multe TRV-uri) ascunde mutarea și o calibrare bună pare ignorată; prea mare: abaterile mici ajung greu la probă |
+| `PROBE_JUMPS` 3 | offset_check.py | simulare | prea mică: un calorifer care se răcește în timpul probei oprește o calibrare bună; prea mare: proba durează mai mult |
+| `PROBE_SAME_READING` 60 min | offset_check.py | simulare | prea mică: un TRV care măsoară rar pare că ignoră offsetul; prea mare: proba durează mai mult |
 | `SENT_RECENT_MINUTES` 5 | const.py | raționament | prea mică: un raport întârziat e luat drept schimbare manuală; prea mare: o schimbare reală e ignorată |
 | `SENT_STABLE_SECONDS` 60 | const.py | raționament | idem, pentru valorile mai vechi trimise |
 | `DEVICE_LIMIT_HOURS` 24 | const.py | raționament | cât e ținută o limită învățată a termostatului înainte de a fi încercată din nou |

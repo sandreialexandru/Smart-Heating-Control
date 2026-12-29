@@ -442,6 +442,7 @@ pentru avertizări.
 | Camera are …°, sub temperatura de antiîngheț | camera e cu 0,5° sau mai mult sub ea: încălzirea nu o poate menține (se anunță și când revine) |
 | Încălzirea e în pauză de peste … h | pauza e pornită mai mult de *Amintește când pauza durează mai mult de* (implicit 12 h), apoi o dată pe zi |
 | … offsetul de temperatură stă la limita lui (…°) … | calibrarea cu offset: offsetul e la minimul sau maximul entității lui și ar mai trebui, deci TRV-ul măsoară prea departe de senzorul camerei (așezat lângă calorifer sau pe un perete rece, sau senzorul camerei în curent). Se încheie când trebuie mai puțin |
+| … TRV-ul nu ține cont de offsetul de temperatură … | calibrarea cu offset: temperatura raportată de TRV nu se schimbă când se schimbă offsetul, deci calibrarea lui s-a oprit și offsetul a rămas la valoarea dinaintea corecțiilor fără efect ([capitolul 3](03-camere.ro.md)). Dispare la o repornire sau când setările sunt salvate, apoi TRV-ul e verificat din nou |
 | Controlul camerei / al sursei de căldură a dat eroare de … ori la rând | trei evaluări la rând s-au terminat cu o eroare (detaliile sunt în jurnalul Home Assistant); se încheie la prima evaluare fără eroare |
 | Risc de mucegai: umiditatea la peretele cel mai rece a ajuns la circa …% | doar pentru o cameră cu *Senzor de umiditate* și o casă cu temperatură de afară: vezi *Riscul de mucegai* mai jos |
 

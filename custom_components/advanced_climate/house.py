@@ -66,6 +66,7 @@ from .const import (
 from .house_alerts import HouseAlerts
 from .house_calendar import HouseCalendar
 from .house_presence import HousePresence
+from .house_release import HouseRelease
 from .house_source import RULE_TIME_GROUPS, HouseSource
 from .house_weather import HouseWeather
 from .notifier import Notifier
@@ -88,7 +89,7 @@ _LOGGER = logging.getLogger(__name__)
 ERRORS_TOLD = 3
 
 
-class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts):
+class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts, HouseRelease):
     """Controller for one Smart Heating Control config entry (the house)."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
@@ -202,6 +203,8 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
         self._eval_lock = asyncio.Lock()
         # Errors in a row of the control of each room and of the heat source.
         self._errors: dict[str, int] = {}
+        # Devices taken out of the rooms while SHC had them on: turned off once.
+        self._init_release()
 
     # ------------------------------------------------------------------
     # Setup / teardown
@@ -259,6 +262,7 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
                 continue
             room = Room(self, subentry, room_data.get(subentry.subentry_id, {}))
             self.rooms[subentry.subentry_id] = room
+        self._find_released(house.get("released"), room_data)
 
         self._subscribe()
         for room in self.rooms.values():
@@ -427,6 +431,7 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
                 "workday_cache": dict(list(self.workday_cache.items())[-20:]),
                 "alert_journal": list(self.notifier.journal),
                 "alerts": self.notifier.as_dict(),
+                "released": sorted(self.released),
             },
             "rooms": {room_id: room.as_dict() for room_id, room in self.rooms.items()},
         }
@@ -505,6 +510,11 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
                 self._count_error(f"room_errors_{room.id}", "room_errors", room.id)
             else:
                 self._count_error(f"room_errors_{room.id}", None)
+
+        try:
+            await self._async_turn_off_released(now)
+        except Exception:
+            _LOGGER.exception("Error turning off the removed devices of %s", self.entry.title)
 
         # An unexpected error of the heat source or of the checks does not stop
         # the timer, the saving and the update of the entities.

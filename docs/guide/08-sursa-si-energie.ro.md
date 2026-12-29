@@ -408,6 +408,12 @@ Plecat, schimbările manuale. Stă oprit, iar încălzirea camerei decide, cu:
 termostat comandat *Pornit / oprit*) e totuși oprit când camera ajunge la
 temperatura maximă a casei. După pauză SHC decide din nou.
 
+**Scos din cameră cât încălzește**, e oprit o singură dată după salvare, și în
+pauză, dar numai dacă SHC l-a pornit. Unul pornit de mână, pus pe răcire sau
+folosit în continuare de SHC (altă cameră, sursa, un circuit) nu e atins. Un
+aparat indisponibil atunci e oprit când revine. La fel pentru releul camerei (sau
+termostatul comandat *Pornit / oprit*) și pentru o cameră ștearsă.
+
 O temperatură pusă de mână pe al doilea aparat cât încălzește în loc devine
 schimbarea manuală a camerei, ținută pe al doilea aparat. O temperatură pusă
 din card merge tot la al doilea aparat.

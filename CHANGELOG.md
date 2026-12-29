@@ -124,6 +124,17 @@ GitHub releases.
 
 ### Fixed
 
+- 🔌 **A device taken out of a room no longer stays on**: a second device, a relay or
+  a thermostat commanded *On / off* that SHC had turned on is turned off once when the
+  room is saved without it, or deleted. One turned on by hand, or still used by
+  another room, is left alone.
+- 🌡️ **Offset calibration of a TRV that does not take the offset into account**: such a
+  TRV shows the same difference after every correction, so the offset walked to its
+  limit (−10° in about 100 minutes in a test) and the alert blamed the place of the
+  TRV. Now, after three corrections without effect, SHC puts the offset back and looks
+  whether the TRV follows. If it does, the calibration goes on; if not, it stops, the
+  offset stays where it was before them and the alert says why. If an offset is
+  already at its limit, set it to 0 once by hand. Guide: chapter 3.
 - 🎓 **A learned room no longer goes back to *learning…*** (#129): with little
   heating (a mild spell, a strong floor that needs a few minutes a day) a room
   switched by SHC lost its learned numbers and used the default of 60 minutes per

@@ -111,6 +111,7 @@ from .engine import (
     optimal_stop_state,
 )
 from .learning import Approach, ThermalLearner
+from .offset_check import OffsetCheck
 from .preheat import PreheatTracker
 from .presence import PresenceDebouncer
 from .room_alerts import RoomAlerts
@@ -372,6 +373,9 @@ class Room(
         # still heating inside the hysteresis does not ask for heat (it would
         # start the boiler again at once), until the room leaves the band.
         self._top_up_settle = False
+        # The relays (or on / off thermostats) SHC turned on, until seen off: one taken
+        # out of the room meanwhile is turned off (house_release). Kept over a restart.
+        self.relays_on: set[str] = set(stored.get("relays_on") or []) & set(self.on_off_devices)
         # Kept over a restart: the minimum on / off time of the relay holds.
         self._relay_changed: datetime | None = from_iso(stored.get("relay_changed"))
         self._heating_since: datetime | None = None
@@ -404,6 +408,11 @@ class Room(
         self.humidity: float | None = None
         self.surface_humidity: float | None = None
         self._calibration_written: dict[str, datetime] = {}
+        # Whether each TRV takes its offset into account (offset calibration). Only
+        # the corrections without effect are kept over a restart, not what came of them.
+        self.offset_checks: dict[str, OffsetCheck] = {
+            str(eid): OffsetCheck(kept) for eid, kept in (stored.get("offset_checks") or {}).items()
+        }
         self.sensor_failed = False
         self.external_failed = False
         self.signature: tuple | None = None
@@ -613,6 +622,12 @@ class Room(
             else None,
             "users_presence": self.users_presence.as_dict(),
             "relay_changed": iso(self._relay_changed),
+            "relays_on": sorted(self.relays_on),
+            "offset_checks": {
+                eid: kept
+                for eid, check in self.offset_checks.items()
+                if (kept := check.as_dict()) is not None
+            },
             "last_occupied": iso(self._last_occupied),
             "second": self.second_as_dict(),
             "second_runtime_s": round(self.second_runtime_s, 1),
@@ -851,6 +866,7 @@ class Room(
         new: State | None = event.data["new_state"]
         now = dt_util.utcnow()
         self._log_report(event)
+        self._note_on_by_us(entity_id, new, event.context)
         if entity_id in self.switches:
             # The state sent to it reported: no longer waited for.
             self._note_report(entity_id, old, new)

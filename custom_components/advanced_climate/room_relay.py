@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from homeassistant.const import (
     STATE_OFF,
 )
+from homeassistant.core import Context, State
 from homeassistant.helpers.event import async_call_later
 from homeassistant.util import dt as dt_util
 
@@ -68,6 +69,27 @@ class RoomRelay:
         """
         frost = self.frost_temp()
         return temperature > frost + 0.005 and self.current_temp > frost
+
+    @property
+    def on_off_devices(self) -> list[str]:
+        """The room's own devices SHC turns on and off (none: they regulate themselves)."""
+        if self.source == SOURCE_SWITCH:
+            return self.switches
+        return self.climates if self.command_mode == COMMAND_HVAC else []
+
+    def _note_on_by_us(self, entity_id: str, new: State | None, context: Context) -> None:
+        """A relay reported: off, it is nobody's; on by our command (also one that
+        answered after the call was given up), it is SHC's to turn off."""
+        if entity_id not in self.on_off_devices or not valid(new):
+            return
+        if new.state == STATE_OFF:  # type: ignore[union-attr]
+            self.relays_on.discard(entity_id)
+        elif self.house.is_own_context(context) and self._sent_on(entity_id):
+            self.relays_on.add(entity_id)
+
+    def _sent_on(self, entity_id: str) -> bool:
+        """The last state sent to a relay is on."""
+        return self.sent.last_value(entity_id, "state") not in (None, STATE_OFF)
 
     def _note_relay_state(self, actual: bool, now: datetime) -> None:
         """Remember the real relay state; a switch from outside starts the minimum time."""

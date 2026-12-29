@@ -237,6 +237,25 @@ fiecare 30 de minute: unele TRV-uri (Sonoff TRVZB după circa 120 de minute)
 revin la senzorul lor când nu primesc nicio valoare, deci 30 de minute lasă loc
 pentru câteva scrieri pierdute.
 
+**Un TRV care nu ține cont de offset.** Unele raportează temperatura fără
+offset: diferența față de senzorul camerei rămâne aceeași după fiecare corecție,
+iar offsetul ar ajunge degeaba la limita lui. După trei corecții la rând fără
+efect (sau când offsetul a ajuns la limită), care adună cel puțin 1 °C, se face o
+probă: offsetul e pus înapoi unde era înainte de ele.
+
+- TRV-ul arată mutarea: offsetul funcționează (caloriferul care se încălzea o
+  ascundea), iar calibrarea continuă imediat. Proba nu se mai repetă.
+- Nu o arată: offsetul e mutat încă o dată la corecție și înapoi, câte circa 10
+  minute de fiecare dată, sau cel mult o oră cât timp temperatura raportată
+  rămâne exact aceeași (unele TRV-uri măsoară rar). Dacă nici acestea nu se văd,
+  calibrarea acelui TRV se oprește, offsetul rămâne la valoarea dinaintea acelor
+  corecții și apare o alertă. Camera e apoi controlată ca fără calibrare.
+
+Totul se ia de la capăt după o repornire a Home Assistant sau după ce setările
+sunt salvate. Un offset ajuns la limită înainte de această verificare se pune o
+dată pe 0 de mână: altfel nu se mai corectează nimic, deci nu e ce verifica. În
+locul calibrării se poate folosi *Încălzire după senzorul camerei*.
+
 **Ce entitate se alege.** Cu *Offset*, entitatea de calibrare a temperaturii
 TRV-ului (de exemplu `number.dormitor_trv_local_temperature_calibration`). Cu
 *Temperatură externă*, entitatea de temperatură externă a TRV-ului (de exemplu

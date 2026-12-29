@@ -123,8 +123,8 @@ Flacăra casei deschide *cererea de căldură*: Home Assistant arată de când.
 
 O cameră pliată arată arcul și, sub nume, un rând: nivelul și ținta lui, apoi
 timpul până la țintă cât camera încălzește, altfel următoarea schimbare (de
-exemplu *Acasă 21.0° · Somn la 22:00*). Cât pornirea anticipată o încălzește, rândul
-spune când e gata camera (*Acasă 21.0° · gata la 07:00*, mai târziu decât schimbarea
+exemplu *Home 21.0° · Sleep la 22:00*). Cât pornirea anticipată o încălzește, rândul
+spune când e gata camera (*Home 21.0° · gata la 07:00*, mai târziu decât schimbarea
 dacă așa estimează modelul învățat), cu o bară subțire dedesubt: cât a trecut din
 timpul acesta. O cameră ținută de o fereastră deschisă, de alt dispozitiv care o
 încălzește sau de un termostat pus manual pe răcire spune întâi motivul
@@ -173,7 +173,7 @@ deschisă. Sub antet:
   simplu cât ține nivelul: *21.0° la 07:12, cu 12 min întârziere*), modul oaspeți cât e pornit, **După senzorul camerei** când e pornită pentru
   cameră și ce măsoară dispozitivul însuși când diferă de cameră (camerele cu
   TRV / dispozitive climate; o atingere deschide dispozitivul); la **Următor**, nivelul următor, temperatura lui și ora (de
-  exemplu *Somn 18.5° la 22:00*);
+  exemplu *Sleep 18.5° la 22:00*);
 - cu un [al doilea aparat](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei),
   o etichetă sub **Acum** spune ce încălzește și de ce (*Încălzește cu AC ·
   surplus solar · 23 °C*, *AC ajută · mult sub țintă*, sau de ce încălzește

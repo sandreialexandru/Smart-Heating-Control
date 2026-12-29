@@ -338,6 +338,10 @@ off) is checked the same way: a device that never reported the state sent to
 it gets it once more, then the alert *… did not turn on* or *… did not turn
 off*. Turn the check off only if a device reports its state very slowly.
 
+A command refused with an unexpected error (e.g. a cloud that answers *too many
+requests*) counts as failed: it is written in the log once and is not repeated for
+2 minutes, while the rest of the room goes on.
+
 A thermostat that did not accept the target is no longer believed when it says
 it heats: a TRV stuck after a reset can stay online with its last values
 (heating, the old setpoint) and would keep the heat source on for hours. Until

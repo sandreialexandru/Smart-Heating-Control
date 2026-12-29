@@ -340,6 +340,10 @@ verifică la fel: un dispozitiv care nu a raportat starea trimisă o primește
 încă o dată, apoi vine alerta *… nu a pornit* sau *… nu s-a oprit*. Verificarea
 se oprește doar dacă un dispozitiv își raportează starea foarte încet.
 
+O comandă refuzată cu o eroare neașteptată (de exemplu un cloud care răspunde
+*too many requests*) contează ca nereușită: e scrisă o dată în jurnal și nu se
+repetă timp de 2 minute, iar restul camerei merge mai departe.
+
 Un termostat care nu a acceptat ținta nu mai e crezut când spune că încălzește:
 un TRV blocat după o resetare poate rămâne online cu ultimele valori (încălzire,
 ținta veche) și ar ține sursa de căldură pornită ore întregi. Până când ține din

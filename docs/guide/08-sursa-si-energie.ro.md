@@ -271,7 +271,9 @@ cu numele celor două aparate: `Automat | Centrală | Pompă`.
 Apar doar criteriile pe care casa le are setate. Sursa se schimbă doar după ce
 criteriul a rămas schimbat cât *Timpul de comutare* (implicit 15 min), ca un nor
 să nu comute sursele de colo-colo. Cardul arată sursa în uz și, cât Automat
-așteaptă, când se schimbă.
+așteaptă, când se schimbă. Cât criteriul e necunoscut (senzorul lui e
+indisponibil), sursa rămâne cum e; o întrerupere mai scurtă decât *Timpul de
+comutare* nu reia așteptarea de la început, una mai lungă da.
 
 Exemplu: centrala ca sursă de căldură, pompa ca sursă secundară, criteriul
 *Surplus PV*. Cât panourile dau peste prag încălzește pompa (iar cu *Ajustare cu

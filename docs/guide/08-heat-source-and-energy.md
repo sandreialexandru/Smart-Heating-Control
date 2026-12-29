@@ -268,7 +268,10 @@ the names of the two devices: `Automatic | Boiler | Heat pump`.
 Only the criteria the house has set up are offered. The source changes only
 once the criterion has stayed changed for the *Switching time* (15 min by
 default), so a cloud does not switch the sources back and forth. The card shows
-the source in use and, while Automatic waits, when it will change.
+the source in use and, while Automatic waits, when it will change. While the
+criterion is unknown (its sensor unavailable) the source stays as it is; a gap
+shorter than the *Switching time* does not start the waiting again, a longer one
+does.
 
 Example: the boiler as the heat source, the heat pump as the secondary one,
 the criterion *PV surplus*. While the panels give more than the threshold the

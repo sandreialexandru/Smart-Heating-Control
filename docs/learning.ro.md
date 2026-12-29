@@ -321,7 +321,7 @@ perioadei în care rulează (secțiunea 10).
 ### Pornirea anticipată
 
 Pentru următoarea schimbare programată spre un nivel mai cald (de exemplu
-*Somn* 18 °C → *Acasă* 21 °C la 07:00):
+*Sleep* 18 °C → *Home* 21 °C la 07:00):
 
 1. simularea rulează cu încălzirea pornită până când camera ajunge la nivelul
    presetării următoare. Exemplu: camera din secțiunea 2 la 18 °C, prognoză
@@ -340,9 +340,9 @@ Pentru următoarea schimbare programată spre un nivel mai cald (de exemplu
 din nou și din nou, deci e corectă când începe. Seara, același calcul spune
 puțin: la 22:00 camera e încă la 21 °C și pare că nu are nevoie de nimic. De
 aceea cardul urmărește camera înainte: se răcește fără încălzire, e ținută la
-nivelul de acum (*Somn*, cu toleranțele camerei), iar primul moment în care încălzirea
+nivelul de acum (*Sleep*, cu toleranțele camerei), iar primul moment în care încălzirea
 durează cât timpul rămas e cel afișat. Exemplu: camera din secțiunea 2, 21 °C la
-22:00 cu caloriferele calde (q = 1), *Somn* 18 °C cu toleranțe de 0,3 °C, *Acasă*
+22:00 cu caloriferele calde (q = 1), *Sleep* 18 °C cu toleranțe de 0,3 °C, *Home*
 21 °C la 07:00, 5 °C afară, un maxim de 240 de minute: se afișează **03:45**.
 Doar cardul o folosește: camera pornește și se trezește după calculul de moment.
 
@@ -359,7 +359,7 @@ Cât timp o cameră este sub țintă, cardul arată timpul până la țintă
 
 Înainte de o schimbare spre un nivel mai rece, încălzirea se oprește mai
 devreme, atât cât camera rămâne în **confortul** nivelului curent: nivel −
-toleranță. Exemplu: *Acasă* 21 °C, toleranță 0,5 °C → confort până la 20,5 °C.
+toleranță. Exemplu: *Home* 21 °C, toleranță 0,5 °C → confort până la 20,5 °C.
 Simularea rulează **fără încălzire** până când camera ajunge la confort;
 inerția contează (caloriferele încă dau căldură). Cu camera din secțiunea 2
 imediat după încălzire (q = 1): **82 de minute** la 0 °C afară, **162 de

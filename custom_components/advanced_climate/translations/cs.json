@@ -1061,7 +1061,7 @@
           "optimal_start": "Optimální start",
           "optimal_stop": "Optimální vypnutí",
           "outdoor_cutoff": "Venku je teplo",
-          "room_users": "Nikdo z místnosti není doma"
+          "room_users": "Uživatelé místnosti nejsou doma"
         }
       },
       "target_temperature": {

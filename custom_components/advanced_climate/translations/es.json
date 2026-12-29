@@ -1061,7 +1061,7 @@
           "optimal_start": "Arranque óptimo",
           "optimal_stop": "Parada óptima",
           "outdoor_cutoff": "Calor exterior",
-          "room_users": "Nadie de la habitación en casa"
+          "room_users": "Usuarios de la habitación fuera de casa"
         }
       },
       "target_temperature": {

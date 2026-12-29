@@ -1061,7 +1061,7 @@
           "optimal_start": "Optimal start",
           "optimal_stop": "Optimal stop",
           "outdoor_cutoff": "Warm outside",
-          "room_users": "Nobody of the room home"
+          "room_users": "Room users away"
         }
       },
       "target_temperature": {

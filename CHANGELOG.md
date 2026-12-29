@@ -38,6 +38,10 @@ GitHub releases.
 
 ### Improved
 
+- **Clearer texts about the people of a room**: the decision *Room users away*
+  replaces *Nobody of the room home* (en, cs, de, es, it, nl, ro, ru, sv), and the
+  help of the schedule lists the people the room is used by among what comes
+  before the schedule.
 - ✨ **A finer look**: the blocks and the buttons of the card and the panel have a
   soft relief, the arc of a room glows while it heats, and the sizes of the texts
   and the corners are more even. The heating time lines up with the other values

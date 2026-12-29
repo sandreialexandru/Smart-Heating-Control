@@ -1061,7 +1061,7 @@
           "optimal_start": "Pornire anticipată",
           "optimal_stop": "Oprire anticipată",
           "outdoor_cutoff": "Cald afară",
-          "room_users": "Nimeni din cameră acasă"
+          "room_users": "Utilizatorii camerei nu sunt acasă"
         }
       },
       "target_temperature": {

@@ -1061,7 +1061,7 @@
           "optimal_start": "Optimerad start",
           "optimal_stop": "Optimerat stopp",
           "outdoor_cutoff": "Varmt ute",
-          "room_users": "Ingen från rummet hemma"
+          "room_users": "Rummets användare inte hemma"
         }
       },
       "target_temperature": {

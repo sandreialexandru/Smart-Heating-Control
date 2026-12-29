@@ -56,7 +56,7 @@
           "optimal_start": "Оптимальный старт",
           "optimal_stop": "Оптимальная остановка",
           "outdoor_cutoff": "Тепло на улице",
-          "room_users": "Никого из комнаты нет дома"
+          "room_users": "Пользователей комнаты нет дома"
         }
       },
       "target_temperature": {

@@ -93,7 +93,7 @@ export const HostMixin = (Base) =>
       this._hass = hass;
       this._housesMemo = null; // computed once per update
       // The scheme of the card background when known (a dark theme may not set darkMode).
-      this.style.colorScheme = this._scheme || (hass?.themes?.darkMode ? "dark" : "light");
+      this._setScheme(this._scheme || (hass?.themes?.darkMode ? "dark" : "light"));
       if (this._editing || this._pan) return;
       const active = this.shadowRoot.activeElement;
       if (active && ["INPUT", "SELECT"].includes(active.tagName)) return;
@@ -112,6 +112,12 @@ export const HostMixin = (Base) =>
         this._lastKey = key;
         this._render(true);
       }
+    }
+
+    /** The scheme of the card: for the fields of the browser, and (the ``light`` attribute) for the relief of the blocks. */
+    _setScheme(scheme) {
+      this.style.colorScheme = scheme;
+      this.toggleAttribute("light", scheme === "light");
     }
 
     /** 12 or 24 hour clock, as set in the profile of the user (Time format). */

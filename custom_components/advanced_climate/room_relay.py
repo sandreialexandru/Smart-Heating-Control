@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from homeassistant.const import (
     STATE_OFF,
 )
+from homeassistant.core import Context, State
 from homeassistant.helpers.event import async_call_later
 from homeassistant.util import dt as dt_util
 
@@ -31,11 +32,14 @@ from .util import (
 class RoomRelay:
     """The relays: the learned inertia, what a relay is doing and the check that it did what it was told."""
 
-    def _inertia_extreme(self, now: datetime) -> Callable[[bool], float] | None:
+    def _inertia_extreme(
+        self, now: datetime, bottom: float | None = None
+    ) -> Callable[[bool], float] | None:
         """The learned model for starting and stopping by the inertia (None: the band only).
 
         Only once the room learned its model and with *Use the learned
-        inertia* on.
+        inertia* on. At or below ``bottom`` (of the band) only the heat already
+        given counts, not the sun to come: a cold room does not wait for it.
         """
         if not self.config.get(CONF_INERTIA_CONTROL, True) or self.current_temp is None:
             return None
@@ -46,14 +50,46 @@ class RoomRelay:
         outdoor = house.outdoor_now
         sun = house.sun_ahead(now)
         current = self.current_temp
+        below = bottom is not None and round(current, 2) <= round(bottom, 2)
 
         def extreme(heating: bool) -> float:
-            value = learner.model.extreme(current, outdoor, learner.q, heating, sun)
+            ahead = None if below and not heating else sun
+            value = learner.model.extreme(current, outdoor, learner.q, heating, ahead, learner.wall)
             if not heating:
                 self._inertia_peak = value
             return value
 
         return extreme
+
+    def _inertia_below(self, temperature: float) -> bool:
+        """The learned inertia may also stop the heating below the band of ``temperature``.
+
+        Never for the frost protection: at that target, or in a room as cold as it,
+        the heating always runs.
+        """
+        frost = self.frost_temp()
+        return temperature > frost + 0.005 and self.current_temp > frost
+
+    @property
+    def on_off_devices(self) -> list[str]:
+        """The room's own devices SHC turns on and off (none: they regulate themselves)."""
+        if self.source == SOURCE_SWITCH:
+            return self.switches
+        return self.climates if self.command_mode == COMMAND_HVAC else []
+
+    def _note_on_by_us(self, entity_id: str, new: State | None, context: Context) -> None:
+        """A relay reported: off, it is nobody's; on by our command (also one that
+        answered after the call was given up), it is SHC's to turn off."""
+        if entity_id not in self.on_off_devices or not valid(new):
+            return
+        if new.state == STATE_OFF:  # type: ignore[union-attr]
+            self.relays_on.discard(entity_id)
+        elif self.house.is_own_context(context) and self._sent_on(entity_id):
+            self.relays_on.add(entity_id)
+
+    def _sent_on(self, entity_id: str) -> bool:
+        """The last state sent to a relay is on."""
+        return self.sent.last_value(entity_id, "state") not in (None, STATE_OFF)
 
     def _note_relay_state(self, actual: bool, now: datetime) -> None:
         """Remember the real relay state; a switch from outside starts the minimum time."""
@@ -87,7 +123,7 @@ class RoomRelay:
             return bool(self._relay_on)
         now = dt_util.utcnow()
         found: list[bool] = []
-        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.climates:
+        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.managed_climates:
             state = self.hass.states.get(entity_id)
             if not valid(state):
                 continue
@@ -104,7 +140,7 @@ class RoomRelay:
         """The relays (or on / off thermostats) that never reported the state sent
         to them get it once more, then an alert."""
         mismatched: list[tuple[str, str]] = []
-        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.climates:
+        for entity_id in self.switches if self.source == SOURCE_SWITCH else self.managed_climates:
             state = self.hass.states.get(entity_id)
             pending = self.pending_command.get(entity_id, {}).get("state")
             # Reported (the command, or a person's change) or there already: fine.
@@ -175,7 +211,7 @@ class RoomRelay:
                 await self._async_verify_relay(expected)
                 return
             mismatched = []
-            for eid in self.climates:
+            for eid in self.managed_climates:
                 state = self.hass.states.get(eid)
                 if not valid(state) or self._matches(state, expected):  # type: ignore[arg-type]
                     continue

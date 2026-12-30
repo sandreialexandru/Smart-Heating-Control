@@ -81,10 +81,10 @@ collapsed: true
   criterion) and the two sources by their names, with the one in use above
   them and, while Automatic waits, when it will change (see
   [chapter 8](08-heat-source-and-energy.md#secondary-heat-source)).
-- The buttons, 3 + 2: **Pause** and **Guests** (on / off), **Vacation** (opens
-  the vacation dates), then **Reevaluate** and **Automatic** (clears all manual
+- The buttons: **Pause** and **Guests** (on / off), **Vacation** (opens
+  the vacation dates), then, smaller, **Reevaluate** and **Clear changes** (clears all manual
   changes; it cannot be undone, so the first tap asks *Confirm?* for a few
-  seconds and the second one clears); the icon is next to the name, above it on a narrow card. A button
+  seconds and the second one clears); the icon is next to the name, above it for the big ones on a narrow card. A button
   stays coloured while its mode is on.
 - **Warm outside**, while the heating is off because it is warm, with the reason
   (measured average or forecast) or when the forecast lets the heating run (see
@@ -122,7 +122,14 @@ The flame of the house opens its *heat demand*: Home Assistant shows since when.
 
 A folded room shows the arc and, under the name, one line: the level and its
 target, then the time to the target while the room heats, else the next change
-(e.g. *Home 21.0° · Sleep at 22:00*); on the right small round icons, all the
+(e.g. *Home 21.0° · Sleep at 22:00*). While the optimal start heats it, the line
+says when the room is ready (*Home 21.0° · ready at 07:00*, later than the change
+when the learned model expects so), with a thin bar under it: how much of that time
+has passed. A room held by an open window, by another device that heats it or by a
+thermostat set to cool by hand says so first (*Window open · 7.0°*). An alert of the
+room stands on a line of its own under it, by its name (*Device unavailable*): the most
+serious one, with *+1* when there are more; an alert of the whole house is not repeated
+there. On the right small round icons, all the
 same size: heating (flame), alerts, window open, mold risk (a drop, while its
 alert is active), manual change and guest mode while it is on. A compact tile
 shows the same icons, the arc, the target under *Target*, the same line and
@@ -168,6 +175,14 @@ header:
   room, and what the device itself measures when it differs from the room
   (rooms with TRVs / climate devices; a tap opens the device); under **Next**, the next level, its temperature and when (e.g.
   *Sleep 18.5° at 22:00*);
+- with a [second device](08-heat-source-and-energy.md#second-device-in-a-room),
+  a chip under **Now** says what heats and why (*Heating with AC · solar
+  surplus · 23 °C*, *AC helps · far below the target*, or why the room's own
+  heating heats although the second device is wanted); a tap opens the device.
+  With *Instead*, a row of buttons under the arc: *Automatic*, *Main*,
+  *Second*. Its heating time is a row of *Details*, under the room's own, with
+  the same period. A folded room and a tile show a small icon while it heats
+  or helps;
 - **Today**: the profile of the day and, on the same line, the next change
   (*Next 22:00 → Sleep*), over a bar of the schedule day (from the house
   *Schedule day starts at*, e.g. 00 → 24 or 04 → 04), with the time now. A day
@@ -181,7 +196,7 @@ The **alerts** of the room and of the house follow, in a list with their
 number: each with a title (e.g. *Sensor silent*), the text in the language of
 the card and, when it is about an entity, an arrow; a tap opens that entity.
 
-Below, buttons (three per row; one is coloured only while its section is open,
+Below, buttons (*For a while* and *Schedule* big, the others smaller under them; one is coloured only while its section is open,
 with the accent colour of the theme, as every chosen button)
 open the sections **For a while** (*Set for a while*),
 **Schedule**, **Chart**, **Levels** (*Level temperatures*) and **Details**, each on its own (several can be open at once); an
@@ -204,8 +219,8 @@ and opens on the last 24 hours and the next 12:
   simulated minute by minute along the planned target, with the hourly
   forecast. The heating is switched as the device does it: Generic Thermostat
   by its *cold* and *hot tolerance*, relays, on / off control and heating
-  by the room sensor by the hysteresis (and the learned inertia when it is on), thermostats
-  without `hvac_action` by the hysteresis. So the line goes up and down around
+  by the room sensor by the cold and hot tolerance (and the learned inertia when it is on),
+  thermostats without `hvac_action` by the tolerances. So the line goes up and down around
   the target as the room really does. Thermostats and TRVs commanded by
   temperature or preset that report `hvac_action` regulate by themselves: for
   them, and for a Generic Thermostat set up in YAML (its tolerances cannot be
@@ -216,7 +231,7 @@ and opens on the last 24 hours and the next 12:
 - the periods the room heated, in a lane of their own, and ahead, lighter, the
   periods the prediction heats;
 - a fine line at every midnight, between the days;
-- the outdoor temperature in its own band (measured, then the hourly forecast
+- the outdoor temperature in its own band, *Outdoor*, with its own scale (measured, then the hourly forecast
   dashed) and the cutoff as a dotted line;
 - the **sun** expected ahead, as a faint yellow area at the bottom of the
   outdoor band (from nothing to the full sun: overhead in a clear sky), once
@@ -315,13 +330,15 @@ groups side by side when the card is wide enough:
   marked *mold risk* from 80 %), the adjustments when there are some, the
   level temperatures;
 - **Heating**: since when the room asks for heat (*Yes · since 21:40 (25 min)*)
-  and heats, or stopped; the heating time;
+  and heats, or stopped; while it heats, how much the room warmed since the
+  heating started and from what temperature (*+0.2° · from 22.2°*; it can be a
+  little below zero until the heat reaches the room); the heating time;
 - **Schedule**: the next optimal start / stop;
 - **Learning**: its state (*learned* with the usual error of the model, or,
   while learning, two bars with the hours seen with and without heating out of
   the 4 needed, with the default under them), a **Reset** button in the title
   of the group (with a second click to confirm); once learned, one row each
-  for the **heating**
+  for the **heating rate**
   (minutes per degree now, e.g. *45 min/°C*), the **inertia** (e.g. *30 min*,
   or *15 / 45 min* when the heat fades slower than it comes),
   the **weather curve** (e.g. *+0.050 °C/h for each °C colder outdoors*, or

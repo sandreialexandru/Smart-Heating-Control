@@ -23,6 +23,8 @@ export const ReasonMixin = (Base) =>
         limited: temp(p.limited),
         // The other device that heats the room, by its name.
         name: p.entity ? this._hass?.states?.[p.entity]?.attributes?.friendly_name || p.entity : "",
+        // The mode a thermostat was set to by hand (cool, dry, fan only), as Home Assistant names it.
+        mode: p.mode ? this._label(this._hass?.states?.[p.entity], p.mode) : "",
         would: p.preset ? `${this._presetName(a, p.preset)}${num(p.temperature) !== null ? ` ${this._temp(p.temperature)}` : ""}` : temp(p.temperature),
       };
       const fill = (text) => text.replace(/\{(\w+)\}/g, (m, k) => (values[k] !== undefined ? values[k] : m));
@@ -133,6 +135,35 @@ export const ReasonMixin = (Base) =>
       return `${head}: ${parts.join(", ")}`;
     }
 
+    /**
+     * While the optimal start heats a room: when it is ready, in ms. That is the time of
+     * its change, or a later one (in steps of 5 minutes) when the learned model says so.
+     */
+    _readyTime(a, stateObj) {
+      const est = a.next_estimate;
+      if (stateObj.state !== "optimal_start" || est?.kind !== "optimal_start" || !a.rate_learned) return null;
+      const left = num(a.time_to_target);
+      const at = Date.parse(est.at);
+      if (left === null || Number.isNaN(at)) return null;
+      const step = 5 * 60000;
+      return Math.max(at, Math.ceil((Date.now() + left * 60000) / step) * step);
+    }
+
+    /** "ready at 07:00" while the optimal start heats a room, else nothing. */
+    _readyAt(a, stateObj) {
+      const ready = this._readyTime(a, stateObj);
+      return ready === null ? "" : this._t("ready_at").replace("{time}", this._fmtTime(new Date(ready).toISOString()));
+    }
+
+    /** A thin bar under it: how much of the time from the start until the room is ready has passed. */
+    _readyBar(a, stateObj) {
+      const ready = this._readyTime(a, stateObj);
+      const from = Date.parse(a.next_estimate?.started_at || "");
+      if (ready === null || !(ready > from)) return "";
+      const done = Math.min(1, Math.max(0, (Date.now() - from) / (ready - from)));
+      return `<span class="rbar" aria-hidden="true"><span style="width:${Math.round(done * 100)}%"></span></span>`;
+    }
+
     /** While heating the time to the target, else the next change ("Sleep at 22:00"), else the time to the target. */
     _roomNext(a) {
       const eta = this._eta(a);
@@ -172,6 +203,7 @@ export const ReasonMixin = (Base) =>
       const icons = {
         window_open: "window-open-variant",
         other_heat: "heat-wave",
+        device_mode: "snowflake",
         manual_override: "hand-back-right-outline",
         schedule: "calendar-clock",
         optimal_start: "calendar-clock",

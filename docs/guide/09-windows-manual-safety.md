@@ -24,7 +24,10 @@ Airing shorter than the open delay is ignored.
 
 **Several sources of "window open":**
 
-- the room's **window sensors**: any open = open;
+- the room's **window sensors**: any open = open. A sensor lost while open
+  (`unavailable` or `unknown`: battery, radio) still counts as open for up to 5
+  minutes; if it is not back by then, it counts as closed and the *Close delay*
+  starts. One lost while closed stays closed;
 - **windows of other rooms**: e.g. the living room balcony door also cools the
   hall;
 - **detection from the temperature**: a drop of *Temperature drop* (1 °C by
@@ -96,6 +99,19 @@ stops heating). The weekly valve exercise waits until it stops.
 switched on: the valve closes and the boiler stops. Switched off in the
 evening: the office follows its schedule again and the radiator heats if the
 room is below its target.
+
+## A thermostat set to cool by hand
+
+SHC heats only. A thermostat of a room (a split, an A/C, the master of a ducted
+system as the heat source) that the person sets to **cool**, **dry** or **fan
+only** (in *heat_cool* or *auto*: while it says it cools or dries) is theirs
+until it leaves that mode: SHC sends it nothing, in every mode of the house
+(*Summer* and *Off* do not turn it off), and as the heat source it is neither
+started nor stopped. When every thermostat of the room is in such a mode the
+room says so (*Cooling (or fan) set by hand: left alone*), asks for no heat and
+learns nothing meanwhile; a TRV next to a split on cool still heats as before.
+Set back to *heat* or *off*, that is a manual change like any
+other, and the device then follows the room again.
 
 ## Manual changes
 
@@ -222,7 +238,8 @@ safety:
 - **frost protection**: a room that is too cold gets heat (and the heat source
   is started for it, then stopped);
 - **maximum temperature**: a set temperature above the maximum is lowered, and a
-  relay or on / off room is turned off while at the maximum or above;
+  relay or on / off room is turned off while at the maximum or above (also a
+  second device switched that way);
 - **heating by the room sensor**: a higher temperature left on the TRVs when the
   pause starts is taken back to the target once (see [chapter 3](03-rooms.md)).
 
@@ -274,10 +291,12 @@ TRV set to 7 °C would not open. So in a TRV room with its own temperature
 sensors, frost protection is decided from the room sensor: below the frost
 protection the room asks for heat (the heat source starts) and the TRVs get the
 maximum temperature of the house (or the temperature while heating of the room
-with *Heat by the room sensor*), until the room reaches frost protection + hysteresis. Then they get
-the frost protection temperature again. The hysteresis is the room setting; when
-the earlier steps did not ask for it, the *Sensors: details* step asks for it
-as *Frost protection hysteresis*.
+with *Heat by the room sensor*), until the room reaches frost protection + the
+cold tolerance. Then they get the frost protection temperature again. The cold
+tolerance is the room setting (the hot one is not used at the frost protection,
+so a hot tolerance of 0 gives no band of 0 there); when the earlier steps did
+not ask for it, the *Sensors: details* step asks for it. Relays and on / off
+control use the cold tolerance on both sides of the frost protection.
 
 ## Maximum temperature
 
@@ -319,11 +338,15 @@ off) is checked the same way: a device that never reported the state sent to
 it gets it once more, then the alert *… did not turn on* or *… did not turn
 off*. Turn the check off only if a device reports its state very slowly.
 
+A command refused with an unexpected error (e.g. a cloud that answers *too many
+requests*) counts as failed: it is written in the log once and is not repeated for
+2 minutes, while the rest of the room goes on.
+
 A thermostat that did not accept the target is no longer believed when it says
 it heats: a TRV stuck after a reset can stay online with its last values
 (heating, the old setpoint) and would keep the heat source on for hours. Until
 it holds a target again, the room asks for heat by its own temperature and
-target, with the hysteresis, like a thermostat that does not report whether it
+target, with the tolerances, like a thermostat that does not report whether it
 heats.
 
 The same goes for what a thermostat reports in two more cases. A thermostat
@@ -417,6 +440,7 @@ as the recipient of the important alerts and of the warnings.
 | The room is …°, below the frost protection temperature | the room is 0.5° or more below it: the heating cannot keep it (its end is told when it is back) |
 | The heating has been paused for more than … h | the pause is on longer than *Remind when the pause lasts longer than* (12 h by default), then once a day |
 | … the temperature offset sits at its limit (…°) … | offset calibration: the offset is at the minimum or maximum of its entity and more would still be needed, so the TRV measures too far from the room sensor (placed by the radiator or on a cold wall, or the room sensor in a draught). It ends when less is needed |
+| … the TRV does not take the temperature offset into account … | offset calibration: the temperature the TRV reports does not change when its offset does, so its calibration is stopped and the offset stays where it was before the corrections without effect ([chapter 3](03-rooms.md)). It goes away at a restart or once the settings are saved, then the TRV is checked again |
 | The control of the room / of the heat source failed … times in a row | three evaluations in a row ended in an error (the details are in the Home Assistant log); it ends at the first evaluation without one |
 | Mold risk: the coldest wall reached about …% humidity | only for a room with a *Humidity sensor* and a house with an outdoor temperature: see *Mold risk* below |
 
@@ -467,12 +491,27 @@ letting the room get too cold, furniture a few centimetres from outer walls.
 A room is watched while it heats without a stop, at least 0.5° below its target
 (a TRV that holds the target keeps reporting heating, and that is fine), with no
 window open, outside frost protection and the pause. After *Alert when heating
-has no effect for* (2 h by default) its rise is compared with the rise the
-learned model expects from the same start, with the outdoor temperature
+has no effect for* (2 h by default) its rise over the last such time is compared
+with the rise the learned model expects for it: with the inertia of the room (the
+time until the heat arrives), its heat loss, and the outdoor temperature
 measured meanwhile (its mean over those hours, so a night that got colder
-expects less). The alert is sent below a third of it. A room whose heating is too weak for the
-cold outside expects little (under 0.3°) and gets no alert: there is nothing
-wrong with it. **Before the room has learned its model there is no alert**: a
+expects less). The alert is sent below a third of it. Because only the last hours
+count, a heat source that stops in the middle of a long heating (a stove out of
+pellets) is not hidden by the rise before. A pause by the learned
+inertia (the heat already given should be enough) does not end the watch, and the
+model counts it.
+
+The rise is counted since the heating started in two cases: when the model
+expects under 0.5° in the set time (a slow floor), and between 0.5° and 0.3° below
+the target, where a TRV may only be holding the temperature. A room whose heating
+is too weak for the cold outside expects under 0.5° also since the start, and gets
+no alert: there is nothing wrong with it.
+
+A shorter time tells sooner, but it must leave the room time to warm up: with a
+time in which the model expects only about 0.5°, a heating that starts a little
+later than usual can already raise the alert.
+
+**Before the room has learned its model there is no alert**: a
 slow heating, such as a floor, can rise very little in the first hours, and
 could not be told from a stuck one.
 
@@ -484,7 +523,8 @@ spot of its own) does not count as heating, so it is not told here: an
 external sensor with calibration ([chapter 3](03-rooms.md)) fixes that.
 
 **Example**: a learned room at 18 °C that should warm about 1.4° in 2 hours
-rose by 0.2°: the alert is sent. Had it risen 0.8°, no alert.
+rose by 0.2°: the alert is sent. Had it risen 0.8°, no alert. Had it
+risen 3° in the first three hours and nothing in the next two: the alert is sent.
 
 ## Restart of Home Assistant
 

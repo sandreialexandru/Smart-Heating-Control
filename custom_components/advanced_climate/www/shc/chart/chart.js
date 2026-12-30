@@ -499,7 +499,7 @@ export const ChartMixin = (Base) =>
             </svg>
             <div class="overlay">
               ${labels}
-              <div class="ylabels">${yLabels}${outLabels}</div>
+              <div class="ylabels">${yLabels}${outLabels}</div>${hasOut && shows("out") ? `<span class="oname" style="top:${(OTOP / H) * 100}%">${esc(this._t("legend_outdoor"))}</span>` : ""}
               ${optimalLabel}
               ${nowIn ? `<span class="nowlabel" style="left:${pct(d.now)}%">${this._t("now_tag")}</span>` : ""}
               ${
@@ -807,7 +807,7 @@ export const ChartMixin = (Base) =>
       if (rgb && rgb.length === 3) {
         const light = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] > 140;
         this._scheme = light ? "light" : "dark";
-        this.style.colorScheme = this._scheme;
+        this._setScheme(this._scheme);
       }
     }
 

@@ -54,6 +54,7 @@
       e.manual_override = `binary_sensor.${p}_manual_override`; e.child_lock = `switch.${p}_child_lock`;
       e.clear_override = `button.${p}_clear_override`; e.reset_learning = `button.${p}_reset_learning`;
       for (const lv of ["home", "eco", "away", "sleep", "comfort", "activity", "nearby"]) e[`level_${lv}`] = `number.${p}_level_${lv}`;
+      Object.assign(e, r.entities || {});
       const cur = r.current === undefined ? 20.2 : r.current;
       const plan = [{ at: iso(now), preset: r.preset || "home" }, { at: iso(now + 3 * HOUR), preset: "sleep" }, { at: iso(now + 10 * HOUR), preset: "home" }];
       const learned = r.learned !== false;
@@ -83,7 +84,7 @@
         unit_of_measurement: `min/${unit}`, learned, heating_per_hour: D(2), weather_curve: r.curve ?? 0.05, sun_gain: r.sunGain ?? 0,
         loss_per_hour: 0.05, constant_loss: false, inertia_minutes: r.tau ?? 30, ...(r.tauOff ? { inertia_fade_minutes: r.tauOff } : {}), heat_reaching_now: 0.3, error_per_hour: learned ? D(0.12) : null,
         minutes_per_degree: {}, hours_heating: learned ? 4 : 1.5, hours_idle: learned ? 4 : 0.5, hours_needed: 4,
-        model: learned ? { band: r.band ?? null, inertia_control: !!r.inertia, tau: r.tau ?? 30, ...(r.tauOff ? { tau_off: r.tauOff } : {}), h: 2, c: r.curve ?? 0.05, k: 0.05, s: r.sunGain ?? 0, q: 0.3, constant_loss: false, outdoor_mean: 5 } : null });
+        model: learned ? { band: r.band ?? null, inertia_control: !!r.inertia, ...(r.frost !== undefined ? { frost: r.frost } : {}), tau: r.tau ?? 30, ...(r.tauOff ? { tau_off: r.tauOff } : {}), h: 2, c: r.curve ?? 0.05, k: 0.05, s: r.sunGain ?? 0, q: 0.3, constant_loss: false, outdoor_mean: 5, ...(r.walls || {}) } : null });
       st(e.cooling_rate, learned ? D(0.75) : "unknown", { unit_of_measurement: `${unit}/h`, learned, loss_per_hour: 0.05, inertia_minutes: 30, optimal_stop_tolerance: 0.5 });
       st(e.heating_runtime, 1.2, { unit_of_measurement: "h" });
       st(e.heat_demand, (r.demand ?? true) ? "on" : "off", { heating: r.heating ?? true });
@@ -165,7 +166,7 @@
           // Each room: three decisions; the house: an alert that ended and one that still applies.
           const at = (h) => iso(now - h * HOUR);
           return { houses: [{ entry_id: entry, name: house, temperature_unit: unit,
-            rooms: rooms.map((r) => ({ room_id: r.id, name: r.name, decisions: [
+            rooms: rooms.map((r) => ({ room_id: r.id, name: r.name, ...(r.secondLog ? { second: r.secondLog.map((s) => ({ ...s, time: at(s.h) })) } : {}), decisions: [
               { time: at(26), rule: "schedule", target: { kind: "preset", preset: "sleep", temperature: null }, description: "Schedule: sleep", reason_key: "schedule", reason_params: { preset: "sleep" } },
               { time: at(5), rule: "window_open", target: { kind: "off" }, description: "Window open", reason_key: "window_open", reason_params: {} },
               { time: at(1), rule: "schedule", target: { kind: "preset", preset: "home", temperature: null }, description: "Schedule: home", reason_key: "schedule", reason_params: { preset: "home" } },

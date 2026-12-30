@@ -17,7 +17,8 @@ The panel has five tabs: **Rooms**, **Schedule**, **Statistics**,
 **History** and **Devices**. The tab last used is kept in the
 browser, and the tab shown is in the address (`#week`, `#stats`, `#history`,
 `#devices`), so a link (on a dashboard, a tablet) opens the panel on it. The top bar shows the name of the house (with several houses, the
-name of the integration).
+name of the integration). For administrators, the gear at its right end opens the
+page of the integration, where the house and the rooms are set.
 
 On a keyboard, the arrow keys go from room to room in the list (Home and End:
 the first and the last) and from tab to tab; the place the keyboard is on is
@@ -40,7 +41,7 @@ On a wide screen:
 - **The house is a bar**: its name, presence and people, then the outdoor
   temperature, the heating season, the heat demand and the heating time (a tap
   changes its period). Under them the mode, the heat source, the scenarios and
-  the buttons Pause, Guests, Vacation, Reevaluate and Automatic.
+  the buttons Pause, Guests, Vacation, Reevaluate and Clear changes.
 - **The chosen room** has its arc, its reason, what comes next and its buttons
   on the left and its chart, wider, on the right, open from the start (when
   the panel is not wide enough for both, the chart goes under the room). Under them: the
@@ -49,8 +50,12 @@ On a wide screen:
   marked, set by a tap there); the sections opened by the buttons (schedule,
   levels, details) come after them.
 
-On a phone the house and the room are as in the card; the chart opens in its
-window.
+On a phone the room is as in the card and the chart opens in its window. The
+house is folded, so that the rooms start on the first screen: its name, presence,
+people, mode, heat source and scenarios stay, and a line says the outdoor
+temperature, the heating time and a vacation that is set. **More** shows the rest
+(the values and the buttons) and **Less** folds it back; the browser keeps the
+choice. The grouping of the rooms is in the title of their list.
 
 ### Groups of rooms
 
@@ -144,7 +149,10 @@ foot when a period is shown (not with *reduce motion*).
   version 2.7.1.
 - **The rooms**: each room with its heating time, its share of the time of
   all rooms, its mean temperature and mean target (the lowest and highest when
-  hovered), sorted by time.
+  hovered), sorted by time. A room with a [second
+  device](08-heat-source-and-energy.md#second-device-in-a-room) has a thinner row
+  under it with the time of that device, on the same scale and without a share
+  (the shares are those of the rooms' own heating).
 - **Times the heat source was asked to start**, by day. These come from the
   history of Home Assistant, which is kept for 10 days by default: older days
   have no bar.
@@ -176,7 +184,9 @@ The statistics are asked for again every 5 minutes while the tab is open.
 - Below, **the history**: the decisions of every room and the alerts with
   their start and end, newest first, by day. It can show only the decisions or
   only the alerts, and one room or all (a room shows its alerts and those of
-  the whole house).
+  the whole house). With a second device, its starts are among the decisions:
+  when it heats instead or helps (and why), when it stops, and when it cannot
+  be used (turned off by hand, unavailable…); a tap opens the device.
 
 The integration keeps the last 100 decisions of each room and the last 100
 alerts of each house, also across restarts. An alert still on when Home
@@ -197,8 +207,8 @@ Details.
 ### The devices
 
 Every entity the rooms use, of every house, in one list: thermostats, TRVs,
-switches, temperature and humidity sensors, windows, occupancy sensors and
-calibration entities. An entity used by several rooms (a window shared by two
+switches, temperature and humidity sensors, windows, occupancy sensors,
+calibration entities and second devices. An entity used by several rooms (a window shared by two
 rooms) is listed once, with all its rooms.
 
 - The **unavailable** ones come first (their number is in the title), then

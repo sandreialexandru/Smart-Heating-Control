@@ -66,6 +66,7 @@ from .const import (
 from .house_alerts import HouseAlerts
 from .house_calendar import HouseCalendar
 from .house_presence import HousePresence
+from .house_release import HouseRelease
 from .house_source import RULE_TIME_GROUPS, HouseSource
 from .house_weather import HouseWeather
 from .notifier import Notifier
@@ -74,6 +75,7 @@ from .presence import (
     PresenceDebouncer,
 )
 from .room import Room
+from .room_common import reported_values
 from .source_choice import SourceChooser
 from .util import (
     as_list,
@@ -87,7 +89,7 @@ _LOGGER = logging.getLogger(__name__)
 ERRORS_TOLD = 3
 
 
-class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts):
+class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts, HouseRelease):
     """Controller for one Smart Heating Control config entry (the house)."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:
@@ -163,6 +165,8 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
         self._last_askers: list[str] = []
         self.boiler_on: bool | None = None
         self.source_changed: dict[str, datetime] = {}
+        # Thermostats seen cooling in auto or heat_cool: {entity: (state, mode)}.
+        self._cooled_in: dict[str, tuple[str, str]] = {}
         self._source_running_since: datetime | None = None
         self._frost_started = False  # heat source started for frost protection while paused
         # Circuits turned on in a pause for frost protection: off again once it
@@ -199,6 +203,8 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
         self._eval_lock = asyncio.Lock()
         # Errors in a row of the control of each room and of the heat source.
         self._errors: dict[str, int] = {}
+        # Devices taken out of the rooms while SHC had them on: turned off once.
+        self._init_release()
 
     # ------------------------------------------------------------------
     # Setup / teardown
@@ -256,6 +262,7 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
                 continue
             room = Room(self, subentry, room_data.get(subentry.subentry_id, {}))
             self.rooms[subentry.subentry_id] = room
+        self._find_released(house.get("released"), room_data)
 
         self._subscribe()
         for room in self.rooms.values():
@@ -382,6 +389,16 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
         The learning and the heating time follow the real state of the heat
         source, so they start and stop when it changes.
         """
+        if _LOGGER.isEnabledFor(logging.DEBUG):
+            before, after = (reported_values(event.data[key]) for key in ("old_state", "new_state"))
+            if before != after:
+                _LOGGER.debug(
+                    "%s: %s reports %s, before %s",
+                    self.entry.title,
+                    event.data["entity_id"],
+                    after,
+                    before,
+                )
         self.async_request_evaluate()
 
     # ------------------------------------------------------------------
@@ -414,6 +431,7 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
                 "workday_cache": dict(list(self.workday_cache.items())[-20:]),
                 "alert_journal": list(self.notifier.journal),
                 "alerts": self.notifier.as_dict(),
+                "released": sorted(self.released),
             },
             "rooms": {room_id: room.as_dict() for room_id, room in self.rooms.items()},
         }
@@ -492,6 +510,11 @@ class House(HousePresence, HouseCalendar, HouseWeather, HouseSource, HouseAlerts
                 self._count_error(f"room_errors_{room.id}", "room_errors", room.id)
             else:
                 self._count_error(f"room_errors_{room.id}", None)
+
+        try:
+            await self._async_turn_off_released(now)
+        except Exception:
+            _LOGGER.exception("Error turning off the removed devices of %s", self.entry.title)
 
         # An unexpected error of the heat source or of the checks does not stop
         # the timer, the saving and the update of the entities.

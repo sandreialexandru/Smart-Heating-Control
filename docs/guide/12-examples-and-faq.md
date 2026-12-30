@@ -52,7 +52,7 @@ any more, it stops it.
 **What you have:** electric heaters on smart plugs, temperature sensors in every
 room, solar panels with an exported power sensor.
 
-1. Every room: *Switch (relay)*, the plug, hysteresis 0.3 °C, minimum times 0,
+1. Every room: *Switch (relay)*, the plug, tolerances 0.3 °C, minimum times 0,
    the room sensor (required).
 2. Options → *Energy*: the surplus sensor, *Surplus from* 1000 W, *Adjustment
    with surplus* +1 °C.
@@ -153,6 +153,27 @@ no room of a circuit needs it, the boiler stops first and the circuit closes
 after it. If a circuit relay is removed from the house later, its rooms are
 told in *Settings → Repairs*.
 
+### J. TRVs on a boiler and an air conditioner on solar surplus
+
+**What you have:** TRVs in the living room on a gas boiler, an air conditioner
+in the same room (heat pump in heating mode), solar panels with a sensor of
+their production.
+
+1. Options → *Energy*: the *PV surplus sensor*.
+2. Living room → *Windows and other heat sources*: *Second device* = the air conditioner.
+3. After the schedule: *Use it instead, by a condition*; *Used instead while* =
+   *Solar surplus*; *Solar surplus from* = 1500 W (the panels must cover the
+   air conditioner, about 1000 W, with some left); *Degrees added* = 1.
+
+On a sunny day, once the panels give 1500 W for 15 minutes, the air conditioner
+heats the living room to 22 °C (home 21 + 1) and the TRVs close; the boiler
+starts only for the other rooms. When the sun goes, the air conditioner stops
+and the TRVs heat again. The card shows *Heating with Living AC · solar surplus*
+and the buttons `Automatic | Main | Second` for a choice by hand.
+
+With *Use it as a help* on as well, in the evening the air conditioner also
+helps the radiators when the room is more than 1 °C below its target.
+
 ## Frequent questions
 
 **Do I have to add rooms?**
@@ -202,9 +223,22 @@ detected from a temperature drop.
 Almost everything is kept; only the TRV limits learned from the device are not
 (see [chapter 9](09-windows-manual-safety.md#restart-of-home-assistant)).
 
+**The card is missing on the phone ("Custom element doesn't exist"), but works on the computer.**
+The app still holds an old copy of the page. In the Home Assistant app:
+*Settings → Companion app → Troubleshooting → Reset frontend cache*, then close
+the app completely and open it again. In a browser: reload the page with
+Ctrl + F5.
+
 **Does it work with several houses?**
 Yes, every house is a separate entry of the integration. The house services then
 need `config_entry_id`.
+
+**I have an air conditioner (or a heater) next to the radiators. Can SHC use it?**
+Yes, as the *Second device* of the room: instead of the radiators while a
+condition is met (solar surplus, cheap power, the outdoor temperature, an
+entity of yours), or as a help when the room is far below its target. See
+[second device in a room](08-heat-source-and-energy.md#second-device-in-a-room)
+and example J.
 
 **Does it work for cooling (air conditioning)?**
 No. The integration is for heating.
@@ -219,3 +253,7 @@ No. The integration is for heating.
 5. **Download the diagnostics** (integration page, ⋮) and attach them when you
    report a problem on GitHub: they hold the configuration and the last 100
    decisions.
+6. **Turn on the debug log** when a device does not do what it should
+   (integration page, ⋮ → *Enable debug logging*), wait until it happens, then
+   turn it off: Home Assistant downloads the log. See
+   [chapter 11](11-entities-and-services.md#debug-log).

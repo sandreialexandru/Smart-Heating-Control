@@ -108,6 +108,9 @@ RULE_VALVE_EXERCISE: Final = "valve_exercise"
 RULE_WINDOW: Final = "window_open"
 # Another device the person uses heats the room (a split in heat mode): the room steps back.
 RULE_OTHER_HEAT: Final = "other_heat"
+# A thermostat of the room set by hand to a mode SHC does not run (cooling, drying,
+# fan only): SHC leaves the room's devices alone until it leaves that mode.
+RULE_DEVICE_MODE: Final = "device_mode"
 RULE_OVERRIDE: Final = "manual_override"
 RULE_VACATION: Final = "vacation"
 RULE_HOUSE_AWAY: Final = "house_away"
@@ -135,6 +138,7 @@ RULES: Final = (
     RULE_VALVE_EXERCISE,
     RULE_WINDOW,
     RULE_OTHER_HEAT,
+    RULE_DEVICE_MODE,
     RULE_OVERRIDE,
     RULE_VACATION,
     RULE_HOUSE_AWAY,
@@ -391,6 +395,11 @@ CONF_TEMP_AGGREGATION: Final = "temperature_aggregation"
 CONF_CALIBRATION_MODE: Final = "calibration_mode"
 CONF_CALIBRATION_ENTITIES: Final = "calibration_entities"
 CONF_HYSTERESIS: Final = "hysteresis"
+# The band around the target: CONF_HYSTERESIS is how far below it the heating
+# starts (the cold tolerance), CONF_TOLERANCE_HOT how far above it it stops. A
+# room without the hot one saved takes the cold one (the band before, the same
+# on both sides), so it is switched as before until it is changed.
+CONF_TOLERANCE_HOT: Final = "tolerance_hot"
 # Temperature command: the TRVs get a higher temperature while the room asks for
 # heat (decided from the room sensor with the hysteresis), the target otherwise.
 CONF_TRV_BOOST: Final = "trv_boost"
@@ -436,6 +445,36 @@ CONF_WINDOW_SENSORS: Final = "window_sensors"
 # Other devices that heat the room, used by the person (climate entities): while one
 # heats, the room does not heat from its own system.
 CONF_OTHER_HEAT: Final = "other_heat"
+# A second device of the room (an AC, a heat pump, an electric heater, an infrared
+# panel...): climate entities or relays the room uses besides its own heating.
+CONF_SECOND_DEVICES: Final = "second_devices"
+# How a thermostat among them is commanded: it keeps the temperature sent, or it
+# is turned on and off by the room sensor (relays always are).
+CONF_SECOND_COMMAND: Final = "second_command"
+# Used instead of the room's own heating while its criterion is met.
+CONF_SECOND_INSTEAD: Final = "second_instead"
+# Used with the room's own heating while the room is far below its target.
+CONF_SECOND_HELP: Final = "second_help"
+CONF_SECOND_CRITERION: Final = "second_criterion"
+CONF_SECOND_PV_THRESHOLD: Final = "second_pv_threshold"  # W, with the PV sensor of the house
+CONF_SECOND_OUTDOOR: Final = "second_outdoor"  # °C, the outdoor criteria
+CONF_SECOND_ENTITY: Final = "second_criterion_entity"
+# Minutes the criterion must stay changed before the room switches.
+CONF_SECOND_SWITCH_MINUTES: Final = "second_switch_minutes"
+# Degrees added on the second device while it is used instead (heating levels only).
+CONF_SECOND_OFFSET: Final = "second_offset"
+# Helping: the room at least this far below its target (°C).
+CONF_SECOND_HELP_BELOW: Final = "second_help_below"
+# Helping also during the optimal start, and only while the criterion is met.
+CONF_SECOND_HELP_START: Final = "second_help_optimal_start"
+CONF_SECOND_HELP_CRITERION: Final = "second_help_criterion"
+# The outdoor temperature is above the threshold (an AC heats well when it is mild).
+CRITERION_MILD: Final = "mild"
+SECOND_CRITERIA: Final = ("pv_surplus", "cheap_power", "mild", "cold", "entity")
+# What the room uses now, and the choice of its select.
+SECOND_INSTEAD: Final = "instead"
+SECOND_HELPING: Final = "help"
+SECOND_CHOICES: Final = ("auto", "primary", "secondary")
 # Who uses the room: persons, or switches / helpers on while it is used (empty = everyone).
 CONF_ROOM_USERS: Final = "room_users"
 CONF_LINKED_WINDOW_SENSORS: Final = "linked_window_sensors"
@@ -555,6 +594,18 @@ ROOM_DEFAULTS: Final = {
     CONF_VALVE_DAY: "sun",
     CONF_VALVE_TIME: "10:00:00",
     CONF_DEVICE_CHANGE: DEVICE_CHANGE_DEVICE,
+    CONF_SECOND_DEVICES: [],
+    CONF_SECOND_COMMAND: "temperature",
+    CONF_SECOND_INSTEAD: False,
+    CONF_SECOND_HELP: False,
+    CONF_SECOND_CRITERION: "pv_surplus",
+    CONF_SECOND_PV_THRESHOLD: 1000.0,
+    CONF_SECOND_OUTDOOR: 5.0,
+    CONF_SECOND_SWITCH_MINUTES: 15,
+    CONF_SECOND_OFFSET: 0.0,
+    CONF_SECOND_HELP_BELOW: 1.0,
+    CONF_SECOND_HELP_START: False,
+    CONF_SECOND_HELP_CRITERION: False,
 }
 
 # Generic Thermostat option keys holding the preset temperatures.
@@ -566,6 +617,8 @@ STARTUP_DELAY: Final = 10  # seconds after HA start before the first command
 VERIFY_DELAY: Final = 120  # seconds before a command is verified
 VALVE_EXERCISE_SECONDS: Final = 300
 TEMP_DROP_HOLD_MINUTES: Final = 15
+# How long a window sensor lost while open still counts as open.
+WINDOW_LOST_HOLD_MINUTES: Final = 5
 # How long a value sent to a thermostat may still come back late as its report.
 SENT_RECENT_MINUTES: Final = 5
 # How long the device must show the last value sent before the older ones are forgotten.
@@ -575,3 +628,11 @@ DEVICE_LIMIT_HOURS: Final = 24
 MAX_DECISION_LOG: Final = 100
 # Alerts kept for the history of the panel (each with its start and end), per house.
 MAX_ALERT_LOG: Final = MAX_DECISION_LOG
+
+# The HVAC modes SHC runs a thermostat in: off and heating (heat_cool and auto
+# while it does not say it cools). Any other mode (cool, dry, fan_only...) is the
+# person's: no command goes to the device while it is in it, the heat source
+# included. The one place that says which modes SHC handles: a future cooling
+# would add its modes here and command them instead of leaving them alone.
+MANAGED_HVAC_MODES: Final = frozenset({"off", "heat", "heat_cool", "auto"})
+COOLING_ACTIONS: Final = frozenset({"cooling", "drying"})

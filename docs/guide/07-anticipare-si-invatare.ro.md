@@ -44,6 +44,13 @@ Nu trebuie introdus nimic despre casă (calorifere, izolație, centrală,
   căldură o vreme. Calorifere: de obicei 10 – 30 de minute; încălzire în
   pardoseală: ore. Nu se setează nimic: se învață.
 
+Într-o **cameră grea** (cărămidă, beton) pereții iau o parte din căldură: se încălzește
+repede la început, apoi mai încet. Sunt urmăriți și ei, după ce se văd clar în
+măsurători. **TRV-urile și termostatele care se reglează singure** raportează încălzire
+și când sunt aproape închise, deci într-o astfel de cameră se învață doar din încălzirea
+de pe drumul spre țintă. Nu se setează nimic pentru niciuna dintre ele. Detalii în
+[Cum învață integrarea](../learning.ro.md#11-pereții-și-termostatele-care-se-reglează-singure).
+
 **Exemplu** (valori presupuse pentru exemplu): încălzire 2 °C pe oră, fără
 curbă de temperatură, pierdere
 0,05 pe oră pentru fiecare grad de diferență, inerție 30 de minute. La 19 °C în
@@ -67,7 +74,8 @@ sezonului).
 **Până se învață** (4 ore cu încălzire și 4 ore fără, de obicei în prima zi) se
 folosește o valoare sigură: 60 de minute pe grad, fără inerție. În card apare
 *se învață…* cu două bare, *cu încălzire 2 din 4 h* și *fără încălzire 1 din
-4 h*, iar dedesubt *implicit 60 min/1°C*.
+4 h*, iar dedesubt *implicit 60 min/1°C*. Odată învățată, camera rămâne
+învățată, și în săptămânile cu puțină încălzire.
 
 **Fără temperatură de afară** în casă, pierderea de căldură se învață ca un
 număr constant de grade pe oră, iar curba de temperatură nu se învață.
@@ -107,6 +115,10 @@ minute = 03:54).
 Integrarea se trezește exact la momentul calculat al pornirii, nu doar la
 verificarea periodică.
 
+**Ora din card, seara.** Cardul arată ora la care e de așteptat pornirea, ținând cont
+că până atunci camera se răcește. Pornirea propriu-zisă se calculează din
+temperatura de moment, deci ora afișată se mai poate mișca puțin peste noapte.
+
 **Atenție la așteptări care nu se învață.** Minutele învățate încep când camera
 chiar încălzește. Timpul în care camera cere căldură dar sursa așteaptă (timpul
 minim oprit, *Camere necesare pentru pornirea sursei* mai mare de 1, o cameră
@@ -118,7 +130,7 @@ poate ajunge mai târziu la țintă.
 Înaintea unei schimbări spre un nivel **mai rece**:
 
 1. **Confortul** nivelului curent: nivelul minus *toleranță*. Toleranța e
-   `cold_tolerance` la Generic Thermostat, histerezisul la relee și termostatele
+   `cold_tolerance` la Generic Thermostat, toleranța la rece la relee și termostatele
    fără `hvac_action`, *Toleranța opririi anticipate* la celelalte termostate.
 2. **Cât poate sta camera fără căldură** până coboară la confort, simulat cu
    pierderea de căldură învățată, inerția (caloriferele calde încă dau căldură)
@@ -141,7 +153,7 @@ implicită de 30 de minute, începe la **21:30**.
 
 Doar pentru camerele pe care integrarea le pornește și le oprește singură: un
 releu, un termostat comandat *Pornit / oprit (hvac mode)* sau TRV-uri cu
-*Încălzește după senzorul camerei* (mai jos). Histerezisul ține
+*Încălzește după senzorul camerei* (mai jos). Toleranțele la rece și la cald țin
 camera într-o bandă, de exemplu 20,7 – 21,3 °C în jurul a 21 °C. Fără altceva,
 încălzirea se oprește la 21,3 °C, iar caloriferele, încă fierbinți, duc camera
 mai sus; pornește din nou la 20,7 °C, iar camera mai coboară până se încălzesc
@@ -155,8 +167,13 @@ oprit*), după ce camera și-a învățat modelul:
 - **pornește** imediat ce camera ar coborî la limita de jos a benzii înainte să
   ajungă căldura.
 
-Banda rămâne limita: la 21,3 °C se oprește mereu, la 20,7 °C pornește mereu, iar
-timpii minimi pornit / oprit se respectă în continuare. Cât e oprită mai
+Prima regulă e valabilă și sub bandă, cât camera se încălzește de la un nivel mai
+rece: pardoseala poate avea deja destulă căldură când în cameră sunt încă 19,5 °C.
+Încălzirea se oprește atunci și pornește din nou imediat ce căldura aflată pe drum
+nu mai duce camera la țintă (21 °C). Aici contează doar căldura deja dată, nu și soarele
+așteptat mai târziu: o cameră rece nu așteaptă soarele. La 21,3 °C se oprește mereu, iar timpii
+minimi pornit / oprit se respectă în continuare. La protecția la îngheț, și într-o
+cameră la fel de rece, încălzirea nu se oprește niciodată mai devreme. Cât e oprită mai
 devreme și camera e sub țintă, cardul arată *oprită mai devreme: căldura deja
 dată duce camera la ~21,3°*.
 
@@ -173,7 +190,7 @@ noaptea, senzorul rotunjit la 0,1 °C, mici perturbări aleatoare, învățat de
 vreme diferită. Calorifere 20 min: h 2,5 °C/h, k 0,06; 30 și 60 min: h 2,
 k 0,05; pardoseală: h 1,6, k 0,04.
 
-| Cameră (releu, histerezis 0,3 °C) | Distanța medie față de țintă, doar banda → cu inerția | Timp la peste 0,5 °C deasupra / sub țintă, doar banda → cu inerția | Porniri pe oră |
+| Cameră (releu, toleranțe 0,3 °C) | Distanța medie față de țintă, doar banda → cu inerția | Timp la peste 0,5 °C deasupra / sub țintă, doar banda → cu inerția | Porniri pe oră |
 |---|---|---|---|
 | Calorifere, inerție 20 min | 0,24 → 0,19 – 0,20 °C | 0,3 – 0,8 % / 0,7 – 1,1 % → 0 / 0 – 0,2 % | 0,45 → 0,50 |
 | Calorifere, inerție 30 min | 0,26 → 0,21 °C | 2,0 – 2,4 % / 2,4 – 2,9 % → 0 / 1,8 – 2,1 % | 0,31 → 0,36 |
@@ -185,8 +202,19 @@ caloriferele obișnuite, abaterea înjumătățită la încălzirea în pardosea
 Încălzirea a mers la fel de mult sau mai puțin (pardoseală: 52 – 55 % din timp
 → 43 – 45 %), pentru că nu mai merge căldură peste bandă.
 
+Oprirea sub bandă contează mai ales la o pardoseală puternică, căreia îi ajung
+câteva minute pe zi. Simulare (112 camere fictive de 8 feluri, câte 14 din fiecare,
+cu 0 – 3 °C mai rece noaptea, vreme între −8 și 13 °C, zilele 8 – 21, între 06:30 și
+22:30), fără și cu ea:
+
+| Camere | Cel mai mult peste țintă | Timp cu peste 0,5 °C peste țintă | Dimineața, în toleranța la rece |
+|---|---|---|---|
+| Pardoseală puternică (4 – 9 °C/h, inerție 70 – 150 min) | 2,4 → 1,1 °C | 54 → 18 % | la 12 → 24 min după oră |
+| Pardoseală obișnuită (0,9 – 2 °C/h, inerție 120 – 260 min) | 0,9 → 0,5 °C | 13 → 2 % | la 150 → 152 min |
+| Electric, calorifere, fontă, TRV-uri | 0,4 – 0,6 °C, la fel (diferență sub 0,05 °C) | 0,5 – 3 → 0,5 – 1,5 % | la fel (diferență sub un minut) |
+
 **TRV-uri încălzite după senzorul camerei** (*Încălzește după senzorul camerei*): senzorul
-camerei decide cererea de căldură cu histerezisul, ca la un releu, deci inerția
+camerei decide cererea de căldură cu toleranțele, ca la un releu, deci inerția
 învățată se aplică la fel. Într-o simulare cu TRV-uri care urmează după 3
 minute (în rest aceleași ipoteze ca mai sus):
 

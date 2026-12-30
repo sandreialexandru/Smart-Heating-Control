@@ -19,7 +19,6 @@ from .const import (
     CONF_BOILER_MIN_ROOMS,
     CONF_CALIBRATION_ENTITIES,
     CONF_HUMIDITY_SENSOR,
-    CONF_HYSTERESIS,
     CONF_LINKED_WINDOW_SENSORS,
     CONF_OCCUPANCY_SENSORS,
     CONF_OTHER_HEAT,
@@ -27,6 +26,7 @@ from .const import (
     CONF_TEMP_SENSORS,
     CONF_WINDOW_SENSORS,
     PRESETS,
+    RULE_DEVICE_MODE,
     RULE_PAUSE,
     SOURCE_SWITCH,
 )
@@ -56,13 +56,15 @@ class RoomStatus:
         if (
             decision is None
             or decision.target.kind == KIND_OFF
-            or decision.rule == RULE_PAUSE
+            or decision.rule in (RULE_PAUSE, RULE_DEVICE_MODE)
             or self.current_temp is None
             or self.target_temperature is None
             or self.current_temp >= self.target_temperature
             or self.heating
             or self._exercise_until is not None
             or self.opened_for_source
+            # Its second device heats it (instead or as a help).
+            or self.second_plan.use is not None
         ):
             return None
         house = self.house
@@ -97,9 +99,7 @@ class RoomStatus:
                 }
             return {
                 "code": "hysteresis",
-                "value": round(
-                    delta_from_celsius(float(self.config[CONF_HYSTERESIS]), house.unit), 2
-                ),
+                "value": round(delta_from_celsius(self.tolerance_cold, house.unit), 2),
             }
         states = [st for eid in self.climates if valid(st := self.hass.states.get(eid))]
         if states and all(st.state == STATE_OFF for st in states):  # type: ignore[union-attr]
@@ -112,6 +112,7 @@ class RoomStatus:
         groups = (
             ("thermostat", self.climates),
             ("switch", self.switches),
+            ("second_device", self.second_devices),
             ("temperature", as_list(cfg.get(CONF_TEMP_SENSORS))),
             ("humidity", as_list(cfg.get(CONF_HUMIDITY_SENSOR))),
             ("window", as_list(cfg.get(CONF_WINDOW_SENSORS))),
@@ -157,7 +158,11 @@ class RoomStatus:
             ),
             "levels": {p: self.level_temp(p) for p in PRESETS},
             "thermal_model": self._model_info(),
+            # How the optimal starts ended, with the minutes predicted and the ones
+            # they took (°C and minutes; the ones before 2.7.4 without the prediction).
+            "optimal_starts": list(self.preheats.results),
             "runtime_hours": round(self.runtime_s / 3600, 2),
+            "second_device": self.second_info(),
             "decisions": list(self.decisions),
         }
 
@@ -178,6 +183,16 @@ class RoomStatus:
             "heating_stretches": round(learner.heat_windows, 1),
             "idle_stretches": round(learner.idle_windows, 1),
             "outdoor_mean": model.outdoor_mean,
+            "walls": model.g,
+            "wall_temperature": None if learner.wall is None else round(learner.wall, 2),
+            # Devices that regulate by themselves: learned only on the way to the target.
+            "learned_on_approach": self.learned_on_approach,
+            "next_model": None
+            if self.learner_next is None
+            else {
+                "heating_stretches": round(self.learner_next.heat_windows, 1),
+                "idle_stretches": round(self.learner_next.idle_windows, 1),
+            },
             "candidates": [
                 {
                     "inertia_minutes": fit.tau,
@@ -191,5 +206,15 @@ class RoomStatus:
                     "error": round(fit.error / fit.weight, 5) if fit.weight > 0 else None,
                 }
                 for fit in learner.fits
+            ],
+            "wall_candidates": [
+                {
+                    "inertia_minutes": fit.tau,
+                    "inertia_fade_minutes": fit.pair[1],
+                    "walls": None if (sol := fit.solution()) is None else round(sol[4], 5),
+                    "stretches": fit.windows,
+                    "error": round(fit.error / fit.weight, 5) if fit.weight > 0 else None,
+                }
+                for fit in learner.wall_fits
             ],
         }

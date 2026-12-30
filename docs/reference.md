@@ -126,9 +126,9 @@ Every form shows only what applies. The choices come first; a second form
 then asks only for the values they need, and is skipped when nothing applies:
 
 - **Heating**: the source, then its devices (and the command for other
-  thermostats), then the command settings: hysteresis, minimum times and
+  thermostats), then the command settings: cold and hot tolerance, minimum times and
   *Use the learned inertia* for relays and on / off control (relays also need a room temperature sensor),
-  the hysteresis for temperature / preset commands only when the thermostat
+  the tolerances for temperature / preset commands only when the thermostat
   does not report `hvac_action`, nothing for Generic Thermostat.
 - **Rooms**: TRV calibration and valve exercise only for TRVs; the fixed
   *nearby* temperature only with that choice; aggregation only with several
@@ -204,6 +204,8 @@ Room: *Decision* (enum with the reason in the attributes), *Target temperature*,
 demand*, *Window open*, *Manual change*, *Child lock*
 (switch), *Clear manual change*, *Reset learning* (buttons) and, for rooms without Generic
 Thermostat, the level temperatures (numbers).
+With a second device: *Heating time of the second device* (sensor) and, when it is
+used instead, *Second device* (select: Automatic, Main heating, Second device).
 
 ## Learning
 
@@ -237,6 +239,14 @@ without heating:
   (0 – 720 minutes the same both ways, and eight that warm up faster than they
   cool down, such as 15 / 45 minutes) and the one that predicts the room best
   is used. When the heat fades slower, `inertia_fade_minutes` shows that delay.
+- **Walls** (`g` and `wall` in the attribute `model`): a heavy room first warms up
+  fast, then its walls take the heat. They are followed as a second, slow temperature
+  and used only in rooms where they are clearly seen and the prediction is better with
+  them (after the update, once they learned for a week).
+- **Thermostats and TRVs that regulate by themselves** report heating also while
+  almost closed: only their heating on the way to the target is learned from (not
+  within 0.1 °C of it, nor after it got there until the room is 1 °C below or the
+  target rises). A room that learned before keeps its model until the new one is ready.
 - Every **30 minutes** of measurements is one equation; heating, curve, loss
   and sun gain are its **least squares** fit. Older stretches count less (half after 7 days),
   so the model follows a room that changes; a stretch far from what the model
@@ -269,10 +279,10 @@ without heating:
   Home Assistant the learning is not reliable: optimal start and stop are not
   recommended.**
 - The **heat demand** comes from `hvac_action` (heating). Thermostats that do
-  not report it count as heating from the *hysteresis* below their set
-  temperature until the hysteresis above it, like a relay (the optimal stop
-  uses the hysteresis as its comfort too); the *Hysteresis*
-  setting is shown for them (and for thermostats unavailable during the
+  not report it count as heating from the *cold tolerance* below their set
+  temperature until the *hot tolerance* above it, like a relay (the optimal stop
+  uses the cold tolerance as its comfort too); the two tolerance
+  settings are shown for them (and for thermostats unavailable during the
   setup, which cannot be checked).
 
 The *Heating time* sensors count the same way: a room while its heat
@@ -301,7 +311,7 @@ house; without one the option is not shown and no optimal stop is made, and
 the outdoor values saved before are dropped). It lowers the level before the next colder one as early as the
 room can cool and still stay in the comfort of the current level at the
 scheduled time. The comfort is the *tolerance*: the *cold tolerance* of Generic
-Thermostat, the *hysteresis* for relays, on / off control and thermostats
+Thermostat, the *cold tolerance* for relays, on / off control and thermostats
 that do not report `hvac_action`, and the *Optimal stop tolerance* room setting
 for the other thermostats (default 0).
 Example: home 22 °C until 22:00, tolerance 0.5 °C, 7 °C outside: if the room
@@ -386,7 +396,7 @@ type: custom:smart-heating-control-card
 | `rooms` | all | List of room *Decision* sensors to show |
 | `show_house` | `true` | Presence and people (round badges in the colour of where they are), tiles for the outdoor average (over the *Average over* hours), season, heat demand and heating time, mode (Auto / Away / Vacation / Off / Summer), and a row of buttons: Pause and Guests (on / off; guest mode shows a band at the top), Vacation (opens the dates), Reevaluate, Automatic (clears all manual changes). The modes, people, values and buttons shown follow the options of the house, *Display in the panel and the card* |
 | `show_rooms` | `true` | The rooms |
-| `show_timeline` | `true` | A **Chart** button in every room that opens, in a window over the dashboard, the chart: 7 days of history and the next 12 hours, opened on the last 24 hours and the next 12: room temperature, the temperature the learned model predicts ahead (the heating switched as the device does: the GT tolerances, the hysteresis, the learned inertia; the target held for thermostats that regulate by themselves), target (colored by level), planned levels and the periods when the room heated. Hover, touch or drag on the chart to read the values (in an opaque box). Zoom with the buttons (1h, 6h, −, +), double-click, pinch or Ctrl + wheel, from 20 minutes up to the 7 days (⤢ goes back); move through the history by dragging the window in the navigation bar under the chart (shown while the mouse is over the chart or a finger is on it) or by scrolling sideways. Under the chart, every legend item hides or shows its series (kept in the browser). Once the room has learned that the sun warms it, the expected sun (`sun_forecast`, 0 to 1) is a faint yellow area in the outdoor band. With a price or PV surplus sensor, the energy is a lane at the top until now: high price red, low price green, PV surplus yellow (by the limits of their adjustments) |
+| `show_timeline` | `true` | A **Chart** button in every room that opens, in a window over the dashboard, the chart: 7 days of history and the next 12 hours, opened on the last 24 hours and the next 12: room temperature, the temperature the learned model predicts ahead (the heating switched as the device does: the GT tolerances, the cold and hot tolerance, the learned inertia; the target held for thermostats that regulate by themselves), target (colored by level), planned levels and the periods when the room heated. Hover, touch or drag on the chart to read the values (in an opaque box). Zoom with the buttons (1h, 6h, −, +), double-click, pinch or Ctrl + wheel, from 20 minutes up to the 7 days (⤢ goes back); move through the history by dragging the window in the navigation bar under the chart (shown while the mouse is over the chart or a finger is on it) or by scrolling sideways. Under the chart, every legend item hides or shows its series (kept in the browser). Once the room has learned that the sun warms it, the expected sun (`sun_forecast`, 0 to 1) is a faint yellow area in the outdoor band. With a price or PV surplus sensor, the energy is a lane at the top until now: high price red, low price green, PV surplus yellow (by the limits of their adjustments) |
 | `show_quick_override` | `true` | Set a level or a temperature for a number of hours (empty = the configured rule) |
 | `show_target_buttons` | `true` | + / − beside the arc of an open room: 0.1° per press from the target shown, sent 2 s after the last press as a manual change (the configured rule); held down, the step repeats |
 | `show_levels` | `true` | Level temperatures (rooms without Generic Thermostat, fixed *nearby* temperature): only the levels the room can get, the ones of its schedule plus *away* and *eco* (set by the rules too); with a house calendar, all of them |
@@ -419,7 +429,7 @@ at once), and a *Lock* button for the child lock of the room.
   light when that is on (`shc-light-cold`, `shc-light-warm`). None by default
   ([The picture of a room](guide/10-card.md#the-picture-of-a-room)).
 - **Not heating**: below its target, a room says why it does not heat (within
-  the thermostat tolerance or the hysteresis, a minimum on / off time, waiting
+  the thermostat tolerance or the cold tolerance, a minimum on / off time, waiting
   for other rooms, a secondary room, its circuit off, the heat source off or unknown, the
   thermostat off). The *Decision* sensor has it as `no_heat_reason`.
 - **Warm outside**: while the heating is off because it is warm the house

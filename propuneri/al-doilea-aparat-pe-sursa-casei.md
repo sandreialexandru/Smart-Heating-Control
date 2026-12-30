@@ -1,19 +1,19 @@
-# Al doilea aparat încălzit de sursa casei (TRV pe cazan), versiunea 3
+# Al doilea aparat încălzit de sursa casei (TRV pe cazan)
 
-> **Stare (25.12.2026):** nu se implementează deocamdată. Decizia lui Andrei: fără setări noi cât timp nevoia estimată e mică. Reluată dacă apar și alte cereri. Până atunci, ghidul (capitolul 8) spune că un TRV pe centrală pus ca al doilea aparat nu pornește centrala și nu deschide un circuit. Fișierele `test_probe_*.py` pomenite la secțiunea 8 nu sunt în repo. La secțiunea 11: lui jarvisquis i s-a propus al doilea aparat ca ajutor, nu baia ca două camere.
+> **Stare (25.12.2026):** nu o implementez deocamdată. Nu adaug o setare nouă cât timp nevoia estimată e mică. O reiau dacă apar și alte cereri.
 
-Propunere de modificare, cu deciziile lui Andrei din 24 decembrie 2026. Nu e implementată; implementarea începe doar când o cere el. Înlocuiește versiunile 1 și 2.
+Propunere de modificare, cu deciziile luate pe 24 decembrie 2026. Nu e implementată.
 
 - Repo: `sandreialexandru/Smart-Heating-Control`, domeniu `advanced_climate`, ramura `dev`
 - Commit verificat: `a0630e4` (2.7.4rc6). Rândurile citate sunt de la acest commit; numele funcțiilor sunt reperul dacă se mută.
 - Cererea: GitHub D#124 (jarvisquis)
 - Când: după 2.7.4 stabil, pe o ramură alpha, cu cineva care testează pe două circuite reale
 
-Logica din secțiunile 4 și 5 a fost încercată într-o copie de aruncat a codului. Cele 1.026 de teste Python existente au trecut neschimbate, iar cazurile noi încercate au dat rezultatele din secțiunile 6 și 8. Copia nu are formulare, texte de card, avertizare în Repairs sau ghid.
+Am încercat logica din secțiunile 4 și 5 într-o copie de aruncat a codului. Cele 1.026 de teste Python existente au trecut neschimbate, iar cazurile noi încercate au dat rezultatele din secțiunile 6 și 8. Copia nu are formulare, texte de card, avertizare în Repairs sau ghid.
 
 ## 1. Decizii
 
-| # | Întrebare | Decizia lui Andrei | Unde contează |
+| # | Întrebare | Decizie | Unde contează |
 |---|---|---|---|
 | 1 | TRV-ul pornit de mână cere și el centrala? | **Da.** SHC îi deschide circuitul și pornește centrala cât cere căldură. | 4.2, 4.5 |
 | 2 | Cu pardoseală electrică, TRV-ul din aceeași cameră poate porni centrala? | **Da, doar pentru TRV.** Pardoseala electrică merge ca azi. | 4.3 |
@@ -22,7 +22,7 @@ Logica din secțiunile 4 și 5 a fost încercată într-o copie de aruncat a cod
 | 5 | Senzorul *Heat demand* al camerei e pornit și când cere doar TRV-ul? | **Da.** | 4.6 |
 | 6 | Numele setării | ***Where its heat comes from*** / „De unde vine căldura” | 3 |
 
-**Propunere, nu decizie a lui Andrei (apărută la decizia 4, ușor de schimbat):** dacă TRV-ul a încălzit deja în ziua exercițiului, exercițiul se sare: robinetul s-a mișcat deja, iar altfel s-ar deschide complet imediat după ce camera a ajuns la temperatură. Exercițiul de azi al camerei nu face această verificare și nu se schimbă.
+**La decizia 4, ușor de schimbat:** dacă TRV-ul a încălzit deja în ziua exercițiului, exercițiul se sare: robinetul s-a mișcat deja, iar altfel s-ar deschide complet imediat după ce camera a ajuns la temperatură. Exercițiul de azi al camerei nu face această verificare și nu se schimbă.
 
 ## 2. Problema
 
@@ -30,7 +30,7 @@ Baia lui jarvisquis are pardoseală și calorifer, pe două circuite ale aceleia
 
 SHC tratează al doilea aparat ca pe unul care își face singur căldura (AC, calorifer electric). Un TRV doar deschide un robinet: are nevoie de centrală și de circuitul lui.
 
-Reproduse în teste, cu baia ținută la 18 °C și ținta 21 °C:
+Am reprodus problema în teste, cu baia ținută la 18 °C și ținta 21 °C:
 - ***Instead*:** după 4 ore, centrala e oprită și ambele circuite închise. Încălzirea principală s-a retras, deci `heat_demand` e fals.
 - **Ajutor:** centrala merge pentru pardoseală, dar circuitul caloriferelor e închis. `wanted` conține doar `room.circuit`.
 - **TRV pornit de mână:** camera se dă la o parte, iar centrala se oprește.
@@ -161,7 +161,7 @@ O funcție nouă, chemată la începutul lui `_async_apply_second` (493), după 
 1. **Pornire:** la ziua și ora alese, cu fereastra închisă și `second_plan.use` gol. Se reține temperatura afișată, aparatul intră în `_second_on`, apoi primește *heat* și `max_temp`.
 2. **În timpul lui:** `_async_apply_second` sare peste aparat; altfel l-ar opri la următoarea verificare.
 3. **Sfârșit, după 5 minute sau la deschiderea ferestrei:** întâi temperatura de dinainte, apoi oprit. Fără primul pas, TRV-ul ar rămâne pe 30 °C și ar porni așa când îl deschide cineva.
-4. **O dată pe zi:** ultima zi se reține pentru fiecare aparat, separat de `last_exercise`, și se salvează. Ziua se bifează și când aparatul a fost folosit (propunerea din secțiunea 1).
+4. **O dată pe zi:** ultima zi se reține pentru fiecare aparat, separat de `last_exercise`, și se salvează. Ziua se bifează și când aparatul a fost folosit (secțiunea 1).
 
 `_next_wakeup` (`room_heating.py:252`) include sfârșitul exercițiului.
 
@@ -199,13 +199,13 @@ Pe card, `second_info` primește un semn de exercițiu, cu un text scurt. Altfel
 ## 7. Ce nu intră
 
 - **Două centrale în același timp.** Dacă apare o cerere reală, soluția ar fi ca fiecare circuit să aibă centrala lui, tot într-o singură casă. Setarea de aici ar rămâne la fel. Sursa principală și cea secundară, pe rând, merg fără nimic în plus.
-- **Două case SHC.** Nu se recomandă în niciun caz.
+- **Două case SHC.** Nu le recomand în niciun caz.
 - ***Keep the last TRV open*** pentru al doilea aparat (decizia 3). Ghidul spune clar că nu se aplică.
 - **Cum e comandat al doilea aparat.** Logica din rc2 (pornit sau oprit de mână, retrimiteri) nu se atinge.
 
 ## 8. Teste
 
-Cele vechi trec **neschimbate**. De adăugat, cu ✓ unde comportamentul a fost văzut în copia de aruncat:
+Cele vechi trec **neschimbate**. De adăugat, cu ✓ unde am văzut comportamentul în copia de aruncat:
 
 1. ✓ *Instead* cu circuit: circuitul înaintea centralei la pornire, după ea la oprire.
 2. ✓ *Instead* cu *The heat source of the house*: centrala pornește și se oprește.
@@ -238,7 +238,7 @@ Cele vechi trec **neschimbate**. De adăugat, cu ✓ unde comportamentul a fost 
 26. TRV fără modul *off*, TRV indisponibil la sfârșit, pauză începută în timpul lui, învățarea.
 27. Formularul: opțiunea apare la o cameră pe releu cu un TRV potrivit și dispare fără el.
 
-Punct de plecare: `test_probe_solutie.py` (cazurile 1-9), `test_probe_exercitiu.py` (18-23) și `test_probe_cazan.py` (comportamentul de azi), în același folder. Ele afișează rezultate, nu verifică; trebuie transformate în teste adevărate.
+Punct de plecare: `test_probe_solutie.py` (cazurile 1-9), `test_probe_exercitiu.py` (18-23) și `test_probe_cazan.py` (comportamentul de azi). Nu sunt în repo. Ele afișează rezultate, nu verifică; trebuie transformate în teste adevărate.
 
 ## 9. Texte și documentație
 
@@ -257,5 +257,6 @@ Punct de plecare: `test_probe_solutie.py` (cazurile 1-9), `test_probe_exercitiu.
 
 ## 11. Până atunci
 
-- Pentru jarvisquis: baia ca două camere în **aceeași** casă, cu același senzor, fiecare cu circuitul ei, iar cea cu caloriferul cu 1 °C mai jos. Probat pe `dev`.
-- În ghid ar ajuta o frază: un TRV pe centrală, pus ca al doilea aparat, nu pornește centrala și nu își deschide circuitul. Nu e adăugată; așteaptă acordul lui Andrei.
+- Lui jarvisquis i-am propus TRV-ul ca al doilea aparat, ca ajutor. Caloriferul primește apă caldă când circuitul lui e deschis pentru altă cameră.
+- Dacă nu ajunge, merge și baia ca două camere în **aceeași** casă, cu același senzor, fiecare cu circuitul ei, iar cea cu caloriferul cu 1 °C mai jos. Am probat-o pe `dev`.
+- Ghidul (capitolul 8) spune că un TRV pe centrală, pus ca al doilea aparat, nu pornește centrala și nu deschide un circuit.

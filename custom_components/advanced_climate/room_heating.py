@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from datetime import datetime, timedelta
 
 from homeassistant.const import (
@@ -16,12 +17,14 @@ from .const import (
     CONF_CIRCUIT,
     CONF_HYSTERESIS,
     CONF_STARTS_HOUSE_SOURCE,
+    CONF_TOLERANCE_HOT,
     CONF_TOP_UP,
     CONF_USE_HOUSE_SOURCE,
     DOMAIN,
     EVENT_DECISION_CHANGED,
     MODE_OFF,
     MODE_SUMMER,
+    RULE_DEVICE_MODE,
     RULE_MAX,
     RULE_OVERRIDE,
     RULE_PAUSE,
@@ -41,6 +44,7 @@ from .engine import (
     Decision,
     Target,
 )
+from .learning import ThermalLearner
 from .schedule import (
     ScheduleState,
 )
@@ -48,6 +52,9 @@ from .util import (
     climate_temp,
     valid,
 )
+
+# The same logger as the rest of the room, so the log lines keep their name.
+_LOGGER = logging.getLogger(__name__.rsplit(".", 1)[0] + ".room")
 
 
 class RoomHeating:
@@ -79,6 +86,38 @@ class RoomHeating:
             and not self.follows_source  # it heats anyway while the source runs
             and self.uses_house_source
             and bool(self.house.options.get(CONF_BOILER_ENTITY))
+            # Heated by its second device instead: its own devices stay back.
+            and not self.second_in_use
+        )
+
+    @property
+    def tolerance_cold(self) -> float:
+        """How far below the target the heating starts (°C): the field once named hysteresis."""
+        return float(self.config[CONF_HYSTERESIS])
+
+    @property
+    def tolerance_hot(self) -> float:
+        """How far above the target the heating stops (°C); the cold one when not set."""
+        value = self.config.get(CONF_TOLERANCE_HOT)
+        return float(self.config[CONF_HYSTERESIS] if value is None else value)
+
+    def heat_band(self, temperature: float) -> tuple[float, float]:
+        """(below, above) the temperature where the heating starts and stops.
+
+        The cold and hot tolerance of the room. At the frost protection the cold
+        tolerance on both sides, as the hysteresis was before: a hot tolerance of
+        0 does not make a band of 0 there (on and off at each reading).
+        """
+        if abs(temperature - self.frost_temp()) < 0.005:
+            return self.tolerance_cold, self.tolerance_cold
+        return self.tolerance_cold, self.tolerance_hot
+
+    def _in_band_demand(self, current: float, target: float) -> bool:
+        """Asks for heat by the band: at or below its bottom, or inside it while heating."""
+        below, above = self.heat_band(target)
+        current = round(current, 2)
+        return current <= round(target - below, 2) or (
+            current < round(target + above, 2) and self.heat_demand
         )
 
     def _in_top_up_band(self) -> bool:
@@ -86,7 +125,7 @@ class RoomHeating:
         current, target = self.current_temp, self.target_temperature
         if current is None or target is None:
             return False
-        return target - float(self.config[CONF_HYSTERESIS]) < current < target
+        return round(target - self.tolerance_cold, 2) < round(current, 2) < target
 
     def top_up_wanted(self, active: bool) -> bool:
         """While the heat source runs: a little below the target (inside the
@@ -119,7 +158,7 @@ class RoomHeating:
         self._top_up_target = target
         if active and current >= target:
             self._top_up_reached = True
-        elif current <= target - float(self.config[CONF_HYSTERESIS]):
+        elif round(current, 2) <= round(target - self.tolerance_cold, 2):
             self._top_up_reached = False
 
     @property
@@ -131,8 +170,9 @@ class RoomHeating:
 
     @property
     def can_keep_open(self) -> bool:
-        """A room with TRVs that heats from the heat source of the house."""
-        return self.source == SOURCE_CLIMATE and self.uses_house_source
+        """A room with TRVs that heats from the heat source of the house (not while
+        its second device heats it instead: its TRVs stay back)."""
+        return self.source == SOURCE_CLIMATE and self.uses_house_source and not self.second_in_use
 
     @property
     def keep_open_needs_heat(self) -> bool:
@@ -140,7 +180,8 @@ class RoomHeating:
         return (
             self.current_temp is not None
             and self.target_temperature is not None
-            and self.current_temp <= self.target_temperature - float(self.config[CONF_HYSTERESIS])
+            and round(self.current_temp, 2)
+            <= round(self.target_temperature - self.tolerance_cold, 2)
         )
 
     def _keep_open_temp(self) -> float:
@@ -153,7 +194,12 @@ class RoomHeating:
         """What a decision means for a manual change and the optimal stop."""
         if self.override is not None and decision.rule == RULE_OVERRIDE:
             self.override["applied"] = True
-        if self.override is not None and decision.rule not in (RULE_OVERRIDE, RULE_PAUSE, RULE_MAX):
+        if self.override is not None and decision.rule not in (
+            RULE_OVERRIDE,
+            RULE_PAUSE,
+            RULE_MAX,
+            RULE_DEVICE_MODE,
+        ):
             # A higher rule changes the devices while the manual change lasts:
             # what the person set is set again afterwards. (Pause sends nothing;
             # the maximum limits the manual value for good.)
@@ -177,23 +223,57 @@ class RoomHeating:
             disturbed = (
                 self._window_sensor_open()
                 or self.other_heat is not None
+                or self.second_heating
+                or len(self.managed_climates) < len(self.climates)
                 or (house.outdoor_configured and outdoor is None)
                 or self.source_unknown
                 or self._exercise_until is not None
                 or self.opened_for_source
                 or self._devices_unavailable()
             )
-            self.learner.observe(
-                now,
-                self.heating,
-                self.current_temp,
-                outdoor,
-                disturbed,
-                house.outdoor_configured,
-                house.sun_now,
+            seen = (now, self.heating, self.current_temp, outdoor)
+            rest = (house.outdoor_configured, house.sun_now)
+            if not self._regulates_itself():
+                self.learned_on_approach, self.learner_next = False, None
+                was_learned = self.learner.learned
+                self.learner.observe(*seen, disturbed, *rest)
+                if was_learned:
+                    # Heating only a little (a mild spell, short runs of a strong
+                    # floor) must not send it back to learning (#129).
+                    self.learner.stay_learned()
+                return
+            holding = self._approach.holding(
+                self.heating, self.current_temp, self.target_temperature
             )
+            if not self.learned_on_approach and self.learner_next is None:
+                if self.learner.fits[0].windows:
+                    self.learner_next = ThermalLearner()
+                else:
+                    self.learned_on_approach = True
+            if self.learner_next is None:
+                was_learned = self.learner.learned
+                self.learner.observe(*seen, disturbed or holding, *rest)
+                if was_learned:
+                    self.learner.stay_learned()
+                return
+            self.learner.observe(*seen, disturbed, *rest)
+            self.learner_next.observe(*seen, disturbed or holding, *rest)
+            if self.learner_next.learned:
+                self.learner, self.learner_next = self.learner_next, None
+                self.learned_on_approach = True
         else:
-            self.learner.cancel()
+            # Nothing to learn, but the radiators and the walls cool down all the same.
+            for learner in (self.learner, self.learner_next):
+                if learner is not None:
+                    learner.follow(now, self.heating, self.current_temp)
+
+    def _regulates_itself(self) -> bool:
+        """The devices hold the target on their own, opening more or less.
+
+        Not a Generic Thermostat, a relay, on / off control or the TRV boost:
+        those heat fully or not at all.
+        """
+        return self._boost_capable and not self.boost
 
     def _devices_unavailable(self) -> bool:
         """True when the room has devices and none of them is available: what the
@@ -220,6 +300,10 @@ class RoomHeating:
         # The end of the minimum on / off time the relay waits for.
         if self.relay_waiting and self._relay_wait_until is not None:
             wakeups.append(self._relay_wait_until)
+        # The end of the minimum on / off time a second device waits for.
+        second_wait = getattr(self, "_second_wait_until", None)
+        if second_wait is not None and second_wait > now:
+            wakeups.append(second_wait)
         # The moment the next optimal start / stop is expected to begin (worked
         # out again at every evaluation, so the wakeup moves with it).
         estimate = self.next_estimate
@@ -235,7 +319,7 @@ class RoomHeating:
             return None
         values = [
             v
-            for entity_id in self.climates
+            for entity_id in self.managed_climates
             if (v := climate_temp(self.hass, self.hass.states.get(entity_id), ATTR_TEMPERATURE))
             is not None
         ]
@@ -302,7 +386,7 @@ class RoomHeating:
         if target.kind == KIND_NONE and (stored := self._override_target()) is not None:
             return self._resolve_temperature(stored)
         if target.kind == KIND_NONE:
-            for entity_id in self.climates:
+            for entity_id in self.managed_climates or self.climates:
                 value = climate_temp(self.hass, self.hass.states.get(entity_id), ATTR_TEMPERATURE)
                 if value is not None:
                     return value
@@ -327,6 +411,13 @@ class RoomHeating:
             "params": dict(decision.params),
         }
         self.decisions.append(entry)
+        _LOGGER.debug(
+            "Room %s: decides %s (rule: %s, target: %s)",
+            self.name,
+            decision.description,
+            decision.rule,
+            entry["target"],
+        )
         self.hass.bus.async_fire(
             EVENT_DECISION_CHANGED,
             {
@@ -353,14 +444,17 @@ class RoomHeating:
             # The valves are exercised, or kept open or topped up for the heat
             # source: no heat is asked for.
             pass
+        elif self.device_mode is not None:
+            # Set by hand to cool (or dry, fan only): the room asks for no heat.
+            self.device_verdicts = {}
         elif self.source == SOURCE_SWITCH or self.command_mode == COMMAND_HVAC:
             demand = bool(self._relay_on)
         elif self.boost:
             demand = self._boost_demand  # from the room sensor, with the hysteresis
         else:
-            hysteresis = float(self.config[CONF_HYSTERESIS])
             verdicts: dict[str, Verdict] = {}
-            for entity_id in self.climates:
+            # Not a split set to cool next to TRVs that heat: it asks for no heat.
+            for entity_id in self.managed_climates:
                 state = self.hass.states.get(entity_id)
                 expected = self.not_accepted.get(entity_id)
                 if expected is not None and valid(state) and self._matches(state, expected):  # type: ignore[arg-type]
@@ -393,23 +487,24 @@ class RoomHeating:
                     demand = demand or verdict.heating
                 elif verdict.kind == FALLBACK:
                     # It does not take the target: the room's own temperature and
-                    # target decide, with the hysteresis (#104).
-                    current, target = self.current_temp, self.target_temperature
+                    # target decide, with the hysteresis (#104). The target of the
+                    # room's devices (stepped back while a second device heats).
+                    current = self.current_temp
+                    target = (
+                        self.primary_target_temperature
+                        if self.second_in_use
+                        else self.target_temperature
+                    )
                     if (
                         current is not None
                         and target is not None
-                        and (
-                            current <= target - hysteresis
-                            or (current < target + hysteresis and self.heat_demand)
-                        )
+                        and self._in_band_demand(current, target)
                     ):
                         demand = True  # below the band, or inside it while heating
                 elif verdict.kind == OWN:
                     # No hvac_action: heating is decided with the hysteresis, like a relay.
                     current, target = verdict.current, verdict.target
-                    if current <= target - hysteresis or (  # type: ignore[operator]
-                        current < target + hysteresis and self.heat_demand  # type: ignore[operator]
-                    ):
+                    if self._in_band_demand(current, target):  # type: ignore[arg-type]
                         demand = True
             self.device_verdicts = verdicts
             if self._top_up_settle:
@@ -421,6 +516,14 @@ class RoomHeating:
             demand = demand or self._boost_demand
         if demand != self.heat_demand:
             self.demand_since = dt_util.utcnow()
+            _LOGGER.debug(
+                "Room %s: %s heat (room at %s °C, target %s °C%s)",
+                self.name,
+                "asks for" if demand else "no longer asks for",
+                self.current_temp,
+                self.target_temperature,
+                "".join(f", {e}: {v.kind}" for e, v in self.device_verdicts.items()),
+            )
         self.heat_demand = demand
         self._update_heating()
 
@@ -462,6 +565,7 @@ class RoomHeating:
             self._heating_since = None
         if heating != self.heating:
             self.heating_since = now
+            self.heating_from = self.current_temp if heating else None
         self.heating = heating
 
     def _device_heating(self) -> bool | None:
@@ -486,9 +590,12 @@ class RoomHeating:
     @property
     def frost_demand(self) -> bool:
         """The room asks for heat to stay at the frost protection temperature."""
-        if not self.heat_demand or self.target_temperature is None:
+        # While a second device heats instead, the room's own devices ask only
+        # for frost protection: their target, not the one of that device.
+        target = self.primary_target_temperature if self.second_in_use else self.target_temperature
+        if not self.heat_demand or target is None:
             return False
-        return self.target_temperature <= self.frost_temp()
+        return target <= self.frost_temp()
 
     def _device_minimum(self) -> float | None:
         """The highest min_temp of the thermostat entities (°C), when sent temperatures."""

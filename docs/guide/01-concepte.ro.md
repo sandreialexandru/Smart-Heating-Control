@@ -134,7 +134,7 @@ pagina integrării, iar valorile se convertesc.
 | TRV | Robinet termostatic pe calorifer, comandat prin Zigbee, Z-Wave sau Wi-Fi |
 | Releu | Un comutator (`switch` sau `input_boolean`) care pornește direct încălzirea |
 | Sursa de căldură | Centrala sau releul care o pornește |
-| Histerezis | Cât de mult poate coborî sau urca temperatura în jurul țintei înainte ca releul să pornească sau să se oprească; evită pornirile și opririle dese |
+| Toleranța la rece și la cald | Cât poate coborî temperatura sub țintă până pornește releul (la rece) și cât poate urca peste ea până se oprește (la cald); banda evită pornirile și opririle dese. Toleranța la cald 0 oprește încălzirea la țintă |
 | Toleranță | Cât lasă termostatul camera să coboare sub țintă înainte să încălzească |
 | `hvac_action` | Informația pe care o dă un termostat: încălzește acum sau nu |
 | Reevaluare | Recalcularea deciziei |

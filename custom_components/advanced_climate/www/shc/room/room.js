@@ -2,6 +2,7 @@
 
 import { PRESET_COLORS, TEMP_COLOR } from "../core/constants.js";
 import { esc, hhmm, num, toMinutes } from "../core/format.js";
+import { cutStyle } from "../schedule/editor.js";
 
 export const RoomMixin = (Base) =>
   class extends Base {
@@ -36,6 +37,10 @@ export const RoomMixin = (Base) =>
           )}<span>${esc(parts.join(" · "))}</span></span>`
         );
       }
+      // A second device: what heats now (instead, or helping) and why; or why it is not
+      // used while it is wanted (turned off by hand, unavailable...). A tap opens it.
+      const second = this._secondHtml(a);
+      if (second) chips.push(second);
       // Next: the next change of level and when.
       if (a.next_change) {
         const level = a.next_preset ? num(a.levels?.[a.next_preset]) : null;
@@ -77,6 +82,74 @@ export const RoomMixin = (Base) =>
       return chips.join("");
     }
 
+    /** The second device of the room: a chip when it heats or helps, or why it does not. */
+    _secondHtml(a) {
+      const sd = a.second_device;
+      if (!sd || (!sd.use && !sd.fallback)) return "";
+      const first = (sd.using && sd.using[0]) || (sd.entities && sd.entities[0]);
+      const text = this._secondText(sd, first, sd.use === "instead" ? sd.target : null);
+      return `<span class="chip soft ${sd.use ? "heat" : "neutral"} link" ${this._more(first)}>${this._icon(
+        sd.use === "help" ? "plus-circle-outline" : "swap-horizontal"
+      )}<span>${esc(text)}</span></span>`;
+    }
+
+    /**
+     * What the second device does, in words: "Heating with AC · cheap power · 22°",
+     * "AC helps · far below the target", why it is not used, or that it stopped.
+     * The same for the chip of the room and a line of the history.
+     */
+    _secondText(sd, entity, target = null) {
+      const name = this._state(entity)?.attributes?.friendly_name || entity || "";
+      if (sd.use) {
+        const why = this._t(sd.why === "criterion" ? `second_why_${sd.criterion}` : `second_why_${sd.why}`);
+        const parts = [this._t(sd.use === "help" ? "second_helps" : "second_with").replace("{name}", name)];
+        if (why && !why.startsWith("second_why_")) parts.push(why);
+        if (num(target) !== null) parts.push(this._temp(target));
+        return parts.join(" · ");
+      }
+      if (sd.fallback) return this._t(`second_fb_${sd.fallback}`).replace("{name}", name);
+      return this._t("second_stopped").replace("{name}", name);
+    }
+
+    /** A small icon of a folded room, a tile or the list of the panel while the second device heats or helps. */
+    _secondStat(a, cls) {
+      const sd = a.second_device;
+      if (!sd?.use) return "";
+      const first = (sd.using && sd.using[0]) || sd.entities?.[0];
+      return `<span class="${cls} hot" title="${esc(this._secondText(sd, first))}">${this._icon(
+        sd.use === "help" ? "plus-circle-outline" : "swap-horizontal"
+      )}</span>`;
+    }
+
+    /** The choice of what heats a room with a second device used instead: Automatic, its own heating, the device. */
+    _secondChoiceHtml(a, e) {
+      const sd = a.second_device;
+      const entity = e?.second_device;
+      if (!sd || !sd.instead || !entity || !Array.isArray(sd.options)) return "";
+      const first = sd.entities?.[0];
+      const name = this._state(first)?.attributes?.friendly_name || this._t("second_label");
+      // Short, so the three fit a phone; the name of the device in its title (and in the chip).
+      const label = (opt) =>
+        opt === "auto" ? this._t("second_auto") : opt === "primary" ? this._t("second_own") : this._t("second_short");
+      const title = (opt) => (opt === "secondary" ? name : label(opt));
+      let info = this._t("second_label");
+      if (sd.switch_at) {
+        const time = this._fmt(sd.switch_at, { hour: "2-digit", minute: "2-digit" });
+        const next = sd.use === "instead" ? this._t("second_own") : name;
+        info += ` · ${this._t("source_switch").replace("{name}", next).replace("{time}", time)}`;
+      }
+      const buttons = sd.options
+        .map(
+          (opt) => `<button class="seg ${sd.choice === opt ? "active" : ""}" data-action="mode" title="${esc(title(opt))}"
+            aria-pressed="${sd.choice === opt}" data-entity="${esc(entity)}" data-option="${esc(opt)}">${esc(label(opt))}</button>`
+        )
+        .join("");
+      return `<div class="scenarios sources">
+          <span class="sclabel">${this._icon("swap-horizontal")}<span>${esc(info)}</span></span>
+          <div class="segmented" style="--n:${sd.options.length}" role="group" aria-label="${esc(this._t("second_label"))}">${buttons}</div>
+        </div>`;
+    }
+
     /** Today's profile as a bar from 00 to 24, with the time now. */
     _todayHtml(a) {
       const slots = a.profile && a.schedule ? a.schedule[a.profile] : null;
@@ -101,22 +174,25 @@ export const RoomMixin = (Base) =>
       if (sorted[0].k > 0) parts.push({ s: 0, e: sorted[0].k, preset: sorted[sorted.length - 1].preset });
       sorted.forEach((sl, i) => parts.push({ s: sl.k, e: i + 1 < sorted.length ? sorted[i + 1].k : 1440, preset: sl.preset }));
       const clock = (k) => hhmm((k + start) % 1440);
+      // About when the optimal start and stop begin, as on the bars of the schedule; first, so
+      // a part leaves out what a band covers.
+      const cuts = [];
+      const marks = this._preheatMarks(
+        a,
+        slots.map((sl) => ({ m: toMinutes(sl.time), preset: sl.preset })).sort((x, y) => x.m - y.m),
+        false,
+        key,
+        cuts
+      );
       const segs = parts
         .filter((sg) => sg.e > sg.s)
         .map(
           (sg) =>
             `<i style="left:${(sg.s / 1440) * 100}%;width:${((sg.e - sg.s) / 1440) * 100}%;--c:${
               PRESET_COLORS[sg.preset] || TEMP_COLOR
-            }" title="${esc(`${this._presetName(a, sg.preset)} ${clock(sg.s)}–${clock(sg.e)}`)}"></i>`
+            }${cutStyle(sg.s, sg.e, cuts)}" title="${esc(`${this._presetName(a, sg.preset)} ${clock(sg.s)}–${clock(sg.e)}`)}"></i>`
         )
         .join("");
-      // About when the optimal start and stop begin, as on the bars of the schedule.
-      const marks = this._preheatMarks(
-        a,
-        slots.map((sl) => ({ m: toMinutes(sl.time), preset: sl.preset })).sort((x, y) => x.m - y.m),
-        false,
-        key
-      );
       const p = this._parts(Date.now());
       const now = (key(p.h * 60 + p.mi) / 1440) * 100;
       const tick = (k) => {
@@ -174,31 +250,27 @@ export const RoomMixin = (Base) =>
                 .replace("{time}", this._fmtTime(a.next_change))
             )}">${this._icon("skip-next-outline")}<span>${esc(this._t("advance"))}</span></button>`
           : "";
-      const buttons =
-        back +
-        next +
-        defs
-          .map(
-            ([k, label, icon]) => `<button class="sbtn ${open(k) ? "on" : ""}" data-action="fold" data-key="${esc(k)}"
-            aria-expanded="${open(k)}">${this._icon(icon)}<span>${esc(this._t(label))}</span></button>`
-          )
-          .join("") +
-        (lock
-          ? `<button class="sbtn lock ${locked ? "on" : ""}" data-action="toggle" data-entity="${esc(e.child_lock)}" role="switch"
+      const fold = ([k, label, icon]) => `<button class="sbtn ${open(k) ? "on" : ""}" data-action="fold" data-key="${esc(k)}"
+            aria-expanded="${open(k)}">${this._icon(icon)}<span>${esc(this._t(label))}</span></button>`;
+      const lockBtn = lock
+        ? `<button class="sbtn lock ${locked ? "on" : ""}" data-action="toggle" data-entity="${esc(e.child_lock)}" role="switch"
             aria-checked="${locked}" title="${esc(this._t("child_lock"))}">${this._icon(
               locked ? "lock-outline" : "lock-open-variant-outline"
             )}<span>${esc(this._t("lock_short"))}</span></button>`
-          : "");
-      const count = defs.length + (lock ? 1 : 0) + (a.override ? 1 : 0) + (next ? 1 : 0);
+        : "";
+      // What is used most, big: back to automatic, For a while and Schedule; the others smaller, under them.
+      const isMain = ([k]) => k === `quick-${id}` || k === `sched-${id}`;
+      const main = [back, ...defs.filter(isMain).map(fold)].filter(Boolean);
+      const minor = [next, ...defs.filter((d) => !isMain(d)).map(fold), lockBtn].filter(Boolean);
       // The chart is not drawn here: it opens in a window (``_chartPopup``).
       const bodies = defs
         .filter(([k]) => open(k) && !k.startsWith("chart-"))
         .map(([, , , html]) => html())
         .join("");
-      // Up to 3 per row, 4 when 3 would leave one button alone on the last row
-      // (7: 4 + 3), and 4 as two rows of 2.
-      const cols = count <= 3 ? count : count === 4 ? 2 : count % 3 === 1 ? 4 : 3;
-      return { buttons: `<div class="sbtns c${cols}" style="--cols:${cols}">${buttons}</div>`, bodies };
+      const buttons =
+        (main.length ? `<div class="sbtns c${main.length}" style="--cols:${main.length}">${main.join("")}</div>` : "") +
+        (minor.length ? `<div class="minor">${minor.join("")}</div>` : "");
+      return { buttons, bodies };
     }
 
     /**
@@ -243,6 +315,7 @@ export const RoomMixin = (Base) =>
         head,
         hero,
         overrideMsg,
+        this._secondChoiceHtml(a, e),
         this._noHeatHtml(a),
         this._alertsHtml(a),
         this._sectionsHtml(a, e, stateObj),
@@ -345,6 +418,7 @@ export const RoomMixin = (Base) =>
       icons.push(this._alertIcon(a, true));
       if (a.window_open) icons.push(`<span class="cicon warn" title="${esc(this._t("window"))}">${this._icon("window-open-variant")}</span>`);
       icons.push(this._otherHeatStat(a, "cicon"));
+      icons.push(this._secondStat(a, "cicon"));
       icons.push(this._moldIcon(a, "cicon"));
       if (a.override) icons.push(`<span class="cicon" title="${esc(`${this._t("override")} ${this._overrideUntil(a)}`)}">${this._icon("hand-back-right-outline")}</span>`);
       if (this._guestOn(a)) icons.push(`<span class="cicon teal" title="${esc(this._t("guests_banner"))}">${this._icon("account-group-outline")}</span>`);

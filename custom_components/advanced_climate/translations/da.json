@@ -51,59 +51,65 @@
           "climates": "Den termostat, der styrer fyret, f.eks. Generic Thermostat-entiteten (climate.climate).",
           "switches": "Kun når et relæ opvarmer boligen direkte uden termostat.",
           "command_mode": "Kun til andre termostater end Generic Thermostat. Se rumindstillingerne for forskellen.",
-          "trv_boost": "Mens boligen beder om varme (ud fra sine temperatursensorer med hysterese), får termostaten eller radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de fortsætter med at varme, indtil boligen er varm; resten af tiden får de måltemperaturen. Nyttigt, når enheden måler det forkerte sted (en termostat i gangen, en radiatortermostat lige ved radiatoren). Kræver en temperatursensor. Kun med kommandoen Temperatur. Ikke det samme som 'Start og stop kilden efter dens temperatur': den indstilling er til en termostat, der kun starter fyret for rum med egne radiatortermostater (vælg i så fald 'Hvert rum opvarmes separat' og vælg termostaten som varmekilde)."
+          "trv_boost": "Mens boligen beder om varme (ud fra sine temperatursensorer med kulde- og varmetolerance), får termostaten eller radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de fortsætter med at varme, indtil boligen er varm; resten af tiden får de måltemperaturen. Nyttigt, når enheden måler det forkerte sted (en termostat i gangen, en radiatortermostat lige ved radiatoren). Kræver en temperatursensor. Kun med kommandoen Temperatur. Ikke det samme som 'Start og stop kilden efter dens temperatur': den indstilling er til en termostat, der kun starter fyret for rum med egne radiatortermostater (vælg i så fald 'Hvert rum opvarmes separat' og vælg termostaten som varmekilde)."
         }
       },
       "heating_on_off": {
         "title": "Tænd/sluk-styring",
         "data": {
           "temperature_sensors": "Temperatursensorer",
-          "hysteresis": "Hysterese",
+          "hysteresis": "Kuldetolerance",
           "min_on_minutes": "Minimum tændt tid",
           "min_off_minutes": "Minimum slukket tid",
-          "inertia_control": "Brug den indlærte træghed"
+          "inertia_control": "Brug den indlærte træghed",
+          "tolerance_hot": "Varmetolerance"
         },
         "description": "Integrationen tænder og slukker for varmen omkring måltemperaturen.",
         "data_description": {
           "temperature_sensors": "Sensorer i rummet, som bruges i stedet for termostatens sensor (mere nøjagtigt, når termostaten sidder tæt på en varmekilde). Lad feltet stå tomt for at bruge termostatens sensor; påkrævet for relæer, som ikke har nogen sensor.",
-          "hysteresis": "Opvarmningen starter under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi.",
+          "hysteresis": "Varmen starter, når rummet falder så langt under målet: 0,5 med målet 22 starter den ved 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
           "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
           "min_off_minutes": "Minimum tid slukket mellem to starter.",
-          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør."
+          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun tolerancerne afgør.",
+          "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Hysterese"
+          "hysteresis": "Kuldetolerance",
+          "tolerance_hot": "Varmetolerance"
         },
         "description": "Termostaten holder temperaturen; integrationen sender kun niveauet eller temperaturen.",
         "data_description": {
-          "hysteresis": "Denne termostat rapporterer ikke, hvornår den varmer (ingen hvac_action): den regnes som varmende fra så langt under sin indstillede temperatur til så langt over den, ligesom et relæ. Bruges til varmebehov, fyr, opvarmningstid, indlæring og som komfortgrænse for optimalt stop."
+          "hysteresis": "Denne termostat fortæller ikke, hvornår den varmer (ingen hvac_action): den tæller som varmende fra så langt under sin indstillede temperatur op til varmetolerancen over den, som et relæ. Bruges til varmebehovet, kedlen, varmetiden, indlæringen og som komfort for det optimale stop.",
+          "tolerance_hot": "Hvor langt over sin indstillede temperatur denne termostat stadig tæller som varmende: 0 stopper ved den indstillede temperatur. Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "heating_boost": {
         "title": "Opvarmning efter rumsensorerne",
-        "description": "Mens boligen beder om varme, får termostaten (eller radiatortermostaterne) temperaturen nedenfor, og resten af tiden måltemperaturen. Boligen beder om varme fra måltemperaturen minus hysteresen til måltemperaturen plus hysteresen, målt af dens sensorer.",
+        "description": "Mens boligen beder om varme, får termostaten (eller radiatortermostaterne) temperaturen nedenfor, og resten af tiden måltemperaturen. Boligen beder om varme fra måltemperaturen minus kuldetolerancen til måltemperaturen plus varmetolerancen, målt af dens sensorer.",
         "data": {
           "temperature_sensors": "Temperatursensorer",
           "trv_boost_temperature": "Temperatur under opvarmning",
-          "hysteresis": "Hysterese",
-          "inertia_control": "Brug den indlærte træghed"
+          "hysteresis": "Kuldetolerance",
+          "inertia_control": "Brug den indlærte træghed",
+          "tolerance_hot": "Varmetolerance"
         },
         "data_description": {
           "temperature_sensors": "Sensorer i boligens rum: varmebehovet afgøres ud fra dem og ikke ud fra sensoren i termostaten eller radiatortermostaterne.",
           "trv_boost_temperature": "Sendes til termostaten (eller radiatortermostaterne), mens boligen beder om varme, aldrig under måltemperaturen og aldrig over boligens eller enhedens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
-          "hysteresis": "Boligen beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af dens sensorer.",
-          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af hysteresebåndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
+          "hysteresis": "Rummet beder om varme, når dets følere måler så langt under målet: 0,5 med målet 22 fra 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
+          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af båndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Fra: kun tolerancerne afgør.",
+          "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       }
     },
     "error": {
       "no_devices": "Vælg mindst én enhed.",
       "sensor_required": "Relæer kræver en temperatursensor i rummet.",
-      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum.",
-      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum.",
+      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum. Hvis den varmer flere rum, så behold ét rum og tilføj temperatursensorerne fra dem alle til det. For at bruge den her skal den først fjernes dér.",
+      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum. Hvis den også varmer radiatorer uden ventil, så tilføj et rum til dem, der opvarmes med \"Kontakt (relæ)\" uden valgt relæ, eller indstil, for en termostat, \"Varmekildens hviletemperatur\" for boligen.",
       "entity_is_gt_heater": "{entity} er relæet for en Generic Thermostat, der bruges af {owner}. Den kan ikke også styres her.",
       "room_sensor_is_outdoor": "{entity} er udendørssensoren for {owner}. Vælg en sensor i rummet.",
       "boost_sensor_required": "Opvarmning efter rumsensorerne kræver en temperatursensor.",
@@ -294,35 +300,39 @@
           "climates": "Den termostat, der styrer fyret, f.eks. Generic Thermostat-entiteten (climate.climate).",
           "switches": "Kun når et relæ opvarmer boligen direkte uden termostat.",
           "command_mode": "Kun til andre termostater end Generic Thermostat. Se rumindstillingerne for forskellen.",
-          "trv_boost": "Mens boligen beder om varme (ud fra sine temperatursensorer med hysterese), får termostaten eller radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de fortsætter med at varme, indtil boligen er varm; resten af tiden får de måltemperaturen. Nyttigt, når enheden måler det forkerte sted (en termostat i gangen, en radiatortermostat lige ved radiatoren). Kræver en temperatursensor. Kun med kommandoen Temperatur. Ikke det samme som 'Start og stop kilden efter dens temperatur': den indstilling er til en termostat, der kun starter fyret for rum med egne radiatortermostater (vælg i så fald 'Hvert rum opvarmes separat' og vælg termostaten som varmekilde)."
+          "trv_boost": "Mens boligen beder om varme (ud fra sine temperatursensorer med kulde- og varmetolerance), får termostaten eller radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de fortsætter med at varme, indtil boligen er varm; resten af tiden får de måltemperaturen. Nyttigt, når enheden måler det forkerte sted (en termostat i gangen, en radiatortermostat lige ved radiatoren). Kræver en temperatursensor. Kun med kommandoen Temperatur. Ikke det samme som 'Start og stop kilden efter dens temperatur': den indstilling er til en termostat, der kun starter fyret for rum med egne radiatortermostater (vælg i så fald 'Hvert rum opvarmes separat' og vælg termostaten som varmekilde)."
         }
       },
       "heating_on_off": {
         "title": "Tænd/sluk-styring",
         "data": {
           "temperature_sensors": "Temperatursensorer",
-          "hysteresis": "Hysterese",
+          "hysteresis": "Kuldetolerance",
           "min_on_minutes": "Minimum tændt tid",
           "min_off_minutes": "Minimum slukket tid",
-          "inertia_control": "Brug den indlærte træghed"
+          "inertia_control": "Brug den indlærte træghed",
+          "tolerance_hot": "Varmetolerance"
         },
         "description": "Integrationen tænder og slukker for varmen omkring måltemperaturen.",
         "data_description": {
           "temperature_sensors": "Sensorer i rummet, som bruges i stedet for termostatens sensor (mere nøjagtigt, når termostaten sidder tæt på en varmekilde). Lad feltet stå tomt for at bruge termostatens sensor; påkrævet for relæer, som ikke har nogen sensor.",
-          "hysteresis": "Opvarmningen starter under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi.",
+          "hysteresis": "Varmen starter, når rummet falder så langt under målet: 0,5 med målet 22 starter den ved 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
           "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
           "min_off_minutes": "Minimum tid slukket mellem to starter.",
-          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør."
+          "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun tolerancerne afgør.",
+          "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Hysterese"
+          "hysteresis": "Kuldetolerance",
+          "tolerance_hot": "Varmetolerance"
         },
         "description": "Termostaten holder temperaturen; integrationen sender kun niveauet eller temperaturen.",
         "data_description": {
-          "hysteresis": "Denne termostat rapporterer ikke, hvornår den varmer (ingen hvac_action): den regnes som varmende fra så langt under sin indstillede temperatur til så langt over den, ligesom et relæ. Bruges til varmebehov, fyr, opvarmningstid, indlæring og som komfortgrænse for optimalt stop."
+          "hysteresis": "Denne termostat fortæller ikke, hvornår den varmer (ingen hvac_action): den tæller som varmende fra så langt under sin indstillede temperatur op til varmetolerancen over den, som et relæ. Bruges til varmebehovet, kedlen, varmetiden, indlæringen og som komfort for det optimale stop.",
+          "tolerance_hot": "Hvor langt over sin indstillede temperatur denne termostat stadig tæller som varmende: 0 stopper ved den indstillede temperatur. Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "presence_details": {
@@ -430,18 +440,20 @@
       },
       "heating_boost": {
         "title": "Opvarmning efter rumsensorerne",
-        "description": "Mens boligen beder om varme, får termostaten (eller radiatortermostaterne) temperaturen nedenfor, og resten af tiden måltemperaturen. Boligen beder om varme fra måltemperaturen minus hysteresen til måltemperaturen plus hysteresen, målt af dens sensorer.",
+        "description": "Mens boligen beder om varme, får termostaten (eller radiatortermostaterne) temperaturen nedenfor, og resten af tiden måltemperaturen. Boligen beder om varme fra måltemperaturen minus kuldetolerancen til måltemperaturen plus varmetolerancen, målt af dens sensorer.",
         "data": {
           "temperature_sensors": "Temperatursensorer",
           "trv_boost_temperature": "Temperatur under opvarmning",
-          "hysteresis": "Hysterese",
-          "inertia_control": "Brug den indlærte træghed"
+          "hysteresis": "Kuldetolerance",
+          "inertia_control": "Brug den indlærte træghed",
+          "tolerance_hot": "Varmetolerance"
         },
         "data_description": {
           "temperature_sensors": "Sensorer i boligens rum: varmebehovet afgøres ud fra dem og ikke ud fra sensoren i termostaten eller radiatortermostaterne.",
           "trv_boost_temperature": "Sendes til termostaten (eller radiatortermostaterne), mens boligen beder om varme, aldrig under måltemperaturen og aldrig over boligens eller enhedens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
-          "hysteresis": "Boligen beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af dens sensorer.",
-          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af hysteresebåndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
+          "hysteresis": "Rummet beder om varme, når dets følere måler så langt under målet: 0,5 med målet 22 fra 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
+          "inertia_control": "Når boligen har lært, hvor langsomt opvarmningen reagerer, slutter den højere temperatur lidt før tid, når den allerede tilførte varme i sig selv vil bringe boligen op til toppen af båndet, og starter lidt før tid, når boligen vil falde til bunden, før varmen når frem. Fra: kun tolerancerne afgør.",
+          "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
         }
       },
       "boiler_source": {
@@ -483,8 +495,8 @@
       "outdoor_required": "Kræver en udendørs temperatursensor eller en vejrentitet (ovenfor).",
       "weather_required": "Vejrudsigten kræver en vejrentitet (ovenfor).",
       "cutoff_required": "Vejrudsigten fungerer sammen med afbrydelsen: slå 'Sluk varmen, når det er varmt udenfor' til.",
-      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum.",
-      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum.",
+      "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum. Hvis den varmer flere rum, så behold ét rum og tilføj temperatursensorerne fra dem alle til det. For at bruge den her skal den først fjernes dér.",
+      "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum. Hvis den også varmer radiatorer uden ventil, så tilføj et rum til dem, der opvarmes med \"Kontakt (relæ)\" uden valgt relæ, eller indstil, for en termostat, \"Varmekildens hviletemperatur\" for boligen.",
       "entity_is_gt_heater": "{entity} er relæet for en Generic Thermostat, der bruges af {owner}. Den kan ikke også styres her.",
       "outdoor_is_room_sensor": "{entity} er en temperatursensor for {owner}. Udendørssensoren skal være en anden sensor.",
       "room_sensor_is_outdoor": "{entity} er udendørssensoren for {owner}. Vælg en sensor i rummet.",
@@ -543,8 +555,8 @@
           "data_description": {
             "climates": "Termostaterne i dette rum. Flere termostater i ét rum får alle den samme kommando.",
             "switches": "De relæer, der opvarmer dette rum. Tom, med Opvarmes fra boligens varmekilde slået til: almindelige radiatorer uden ventiler, som varmer, når fyret kører; rummet starter fyret ud fra sin temperatursensor.",
-            "command_mode": "Temperatur: integrationen sender temperaturen for hvert niveau (de fleste radiatortermostater); en radiatortermostat i auto (egen tidsplan) sættes i varmetilstand. Forudindstilling: hvert niveau bruger en forudindstilling på termostaten med termostatens temperatur. Tænd / sluk: termostaten tændes og slukkes kun, integrationen holder temperaturen.",
-            "trv_boost": "Mens rummet beder om varme, får radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de forbliver åbne, indtil rummet er varmt; resten af tiden får de måltemperaturen. Varmebehovet kommer derefter fra rumsensoren med hysterese. Kræver en temperatursensor i rummet. Kun med kommandoen Temperatur.",
+            "command_mode": "Temperatur: integrationen sender temperaturen for hvert niveau (de fleste radiatortermostater); en radiatortermostat i auto (egen tidsplan) sættes i varmetilstand. Forudindstilling: hvert niveau bruger en forudindstilling på termostaten med termostatens temperatur. Tænd / sluk: termostaten tændes og slukkes kun, integrationen holder temperaturen. Hvem afgør, hvornår der varmes: med Temperatur og Forudindstilling termostaten efter sin egen sensor; med Tænd / sluk integrationen efter rumsensoren. Slå \"Opvarm efter rumsensoren\" til nedenfor, hvis rumsensoren skal afgøre det med Temperatur. Hos nogle mærker (f.eks. Tado) gælder forudindstillingerne hele hjemmet, ikke rummet: vælg Temperatur dér.",
+            "trv_boost": "Mens rummet beder om varme, får radiatortermostaterne temperaturen under opvarmning (som standard boligens maksimumtemperatur), så de forbliver åbne, indtil rummet er varmt; resten af tiden får de måltemperaturen. Varmebehovet kommer derefter fra rumsensoren med kulde- og varmetolerance. Kræver en temperatursensor i rummet. Kun med kommandoen Temperatur.",
             "use_house_source": "Til: rummets varme kommer fra boligens varmekilde (radiatorer på fyret): det starter fyret, når det beder om varme (medmindre det gøres til et sekundært rum i næste trin), og det varmer kun, mens fyret kører. Fra: rummet har sin egen varmekilde (elradiator, varmepumpe, klimaanlæg): det starter ikke fyret og varmer, mens dets egen enhed kører."
           }
         },
@@ -558,7 +570,7 @@
           "data_description": {
             "starts_house_source": "Til (standard): når dette rum beder om varme, starter det boligens varmekilde (fyret) ligesom alle andre rum. Fra: et sekundært rum. Det starter aldrig fyret for sig selv; dets radiatortermostater, ventiler eller relæer åbner stadig, når det er under måltemperaturen, så det kun tager varme, mens fyret kører for et andet rum. Godt til rum, der ikke må blive kolde, men ikke behøver at være varme på et bestemt tidspunkt: udestuer, gæsteværelse, gang, depotrum. På en mild dag kører fyret måske kun lidt, så rummet kan forblive under måltemperaturen i timevis. Frostsikring starter stadig fyret for det af sikkerhedshensyn. Det tæller ikke med i 'Rum påkrævet for at starte varmekilden'.",
             "circuit": "Dette rums varmekredsløb (dets pumpe- eller zoneventilrelæ) blandt boligens kredsløb. Relæet tændes før fyret, når rummet beder om varme, og slukkes, efter fyret stopper, når intet rum i kredsløbet har brug for varme. Tomt: rummet har intet kredsløb.",
-            "top_up": "Fra (standard). Til: mens fyret kører for andre rum, og dette rum er en smule under sin måltemperatur (inden for sin hysterese, 0.3 °C som standard, så det endnu ikke beder om varme), åbner dets radiatortermostater eller relæ, og det varmer op til måltemperaturen. Det ville snart bede om varme og starte fyret igen: på denne måde starter fyret sjældnere. Det starter aldrig fyret og holder det ikke i gang, tæller ikke med i påkrævede rum og varmer med et kredsløb kun, mens det kredsløb allerede er åbent. Ikke under en manuel ændring, ved åbent vindue, på pause eller under optimalt stop. For et sekundært rum, der ikke starter fyret, opfanger det varmen, mens fyret kører for andre rum, så det ikke forbliver under måltemperaturen indtil næste start."
+            "top_up": "Fra (standard). Til: mens fyret kører for andre rum, og dette rum er en smule under sin måltemperatur (inden for sin kuldetolerance, 0.3 °C som standard, så det endnu ikke beder om varme), åbner dets radiatortermostater eller relæ, og det varmer op til måltemperaturen. Det ville snart bede om varme og starte fyret igen: på denne måde starter fyret sjældnere. Det starter aldrig fyret og holder det ikke i gang, tæller ikke med i påkrævede rum og varmer med et kredsløb kun, mens det kredsløb allerede er åbent. Ikke under en manuel ændring, ved åbent vindue, på pause eller under optimalt stop. For et sekundært rum, der ikke starter fyret, opfanger det varmen, mens fyret kører for andre rum, så det ikke forbliver under måltemperaturen indtil næste start."
           }
         },
         "room_circuit": {
@@ -574,26 +586,30 @@
           "title": "Tænd/sluk-styring",
           "description": "Integrationen tænder og slukker for varmen omkring måltemperaturen.",
           "data": {
-            "hysteresis": "Hysterese",
+            "hysteresis": "Kuldetolerance",
             "min_on_minutes": "Minimum tændt tid",
             "min_off_minutes": "Minimum slukket tid",
-            "inertia_control": "Brug den indlærte træghed"
+            "inertia_control": "Brug den indlærte træghed",
+            "tolerance_hot": "Varmetolerance"
           },
           "data_description": {
-            "hysteresis": "Opvarmningen starter under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi.",
+            "hysteresis": "Varmen starter, når rummet falder så langt under målet: 0,5 med målet 22 starter den ved 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
             "min_on_minutes": "Minimum tid tændt. 0 for varmeapparater, der ikke tager skade af korte cykler.",
             "min_off_minutes": "Minimum tid slukket mellem to starter.",
-            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Selve båndet forbliver grænsen. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun hysteresen afgør."
+            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Mest nyttigt ved langsom opvarmning (støbejernsradiatorer, gulvvarme). Fra: kun tolerancerne afgør.",
+            "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
           }
         },
         "control_thermostat": {
           "title": "Termostat",
           "description": "Termostaten holder temperaturen; integrationen sender kun niveauet eller temperaturen.",
           "data": {
-            "hysteresis": "Hysterese"
+            "hysteresis": "Kuldetolerance",
+            "tolerance_hot": "Varmetolerance"
           },
           "data_description": {
-            "hysteresis": "Denne termostat rapporterer ikke, hvornår den varmer (ingen hvac_action): den regnes som varmende fra så langt under sin indstillede temperatur til så langt over den, ligesom et relæ. Bruges til varmebehov, fyr, opvarmningstid, indlæring og som komfortgrænse for optimalt stop."
+            "hysteresis": "Denne termostat fortæller ikke, hvornår den varmer (ingen hvac_action): den tæller som varmende fra så langt under sin indstillede temperatur op til varmetolerancen over den, som et relæ. Bruges til varmebehovet, kedlen, varmetiden, indlæringen og som komfort for det optimale stop.",
+            "tolerance_hot": "Hvor langt over sin indstillede temperatur denne termostat stadig tæller som varmende: 0 stopper ved den indstillede temperatur. Indtil den er sat, den samme som kuldetolerancen."
           }
         },
         "levels": {
@@ -654,7 +670,7 @@
             "room_users": "Bruges af"
           },
           "data_description": {
-            "temperature_sensors": "Sensorer i rummet, som bruges i stedet for termostatens sensor (mere nøjagtigt, når termostaten sidder tæt på en varmekilde). Lad feltet stå tomt for at bruge termostatens sensor; påkrævet for relæer, som ikke har nogen sensor.",
+            "temperature_sensors": "Sensorer i rummet: de giver rummets temperatur. Relæer har ingen sensor og kræver en; ved en termostat kan feltet stå tomt for at bruge dens egen. De afgør, hvornår der varmes, med relæer og med kommandoen Tænd / sluk. Med kommandoen Temperatur eller Forudindstilling afgør termostaten det efter sin egen sensor; slå \"Opvarm efter rumsensoren\" til under Enheder, hvis disse sensorer skal afgøre det (kun med kommandoen Temperatur).",
             "calibration_mode": "Kræver en rumtemperatursensor ovenfor. Forskydning (offset): korrigerer radiatortermostatens sensor. Ekstern temperatur: skriver rumtemperaturen ind i radiatortermostaten (hvis den understøtter det). Ellers fra.",
             "occupancy_sensors": "Bevægelses-/tilstedeværelsessensorer i rummet: når rummet har været tomt et stykke tid, skifter det til eco, selvom nogen er hjemme. Lad feltet stå tomt for rum, der kun skal følge tidsplanen.",
             "humidity_sensor": "Kun til advarsel om skimmelrisiko: rummets luftfugtighed giver sammen med boligens udendørstemperatur luftfugtigheden ved den koldeste væg. Uden denne (eller uden udendørstemperatur) sendes ingen skimmeladvarsel.",
@@ -676,18 +692,20 @@
           }
         },
         "windows": {
-          "title": "Vinduer og døre",
+          "title": "Vinduer og andre varmekilder",
           "data": {
             "window_sensors": "Vinduessensorer",
             "linked_window_sensors": "Vinduer i andre rum",
             "window_drop_detect": "Registrer åbne vinduer ud fra temperaturen",
-            "other_heat": "Andre enheder, der opvarmer rummet"
+            "other_heat": "Andre enheder, der opvarmer rummet",
+            "second_devices": "Andet apparat"
           },
           "data_description": {
             "window_sensors": "Vinduer og døre i dette rum. Lad feltet stå tomt, hvis der ingen er (registrering af temperaturfald nedenfor kan hjælpe).",
             "linked_window_sensors": "Vinduer i andre rum, der også afkøler dette rum, f.eks. stuenes altandør til gangen.",
             "window_drop_detect": "Behandler et hurtigt temperaturfald som et åbent vindue i 15 minutter. Nyttigt til rum uden vinduessensorer.",
-            "other_heat": "Enheder, du selv bruger til at opvarme dette rum, f.eks. en split-varmepumpe. Mens en af dem varmer (i varmetilstand; i auto kun mens den melder, at den varmer), varmer rummet ikke fra sine egne enheder, som ved et åbent vindue med frostsikring, og intet læres imens. SHC læser dem kun og styrer dem aldrig. Ikke en enhed i dette rum."
+            "other_heat": "Enheder, du selv bruger til at opvarme dette rum, f.eks. en split-varmepumpe. Mens en af dem varmer (i varmetilstand; i auto kun mens den melder, at den varmer), varmer rummet ikke fra sine egne enheder, som ved et åbent vindue med frostsikring, og intet læres imens. SHC læser dem kun og styrer dem aldrig. Ikke en enhed i dette rum.",
+            "second_devices": "Et andet apparat, der kan varme rummet ud over dets egen varme, fx et aircondition-anlæg, en luft-til-luft-varmepumpe, en elradiator eller et infrarødt panel (en termostat eller et relæ som et smart stik). SHC styrer det selv. Lad være tom, hvis rummet ikke har et. Ikke et af rummets egne apparater og ikke et af de andre apparater, der varmer rummet."
           }
         },
         "schedule": {
@@ -730,11 +748,11 @@
           "data": {
             "temperature_aggregation": "Flere sensorer",
             "calibration_entities": "Kalibreringsentiteter",
-            "hysteresis": "Hysterese"
+            "hysteresis": "Kuldetolerance"
           },
           "data_description": {
             "temperature_aggregation": "Ved flere sensorer: gennemsnit, den koldeste eller medianen.",
-            "calibration_entities": "Radiatortermostatens nummerentiteter (forskydning eller ekstern temperatur).",
+            "calibration_entities": "Radiatortermostatens nummerentiteter (forskydning eller ekstern temperatur). For eksempel number.bedroom_trv_local_temperature_calibration for forskydningen og number.bedroom_trv_external_temperature_input for den eksterne temperatur. Med den eksterne temperatur skal radiatortermostaten selv også være indstillet til at bruge den.",
             "hysteresis": "Med en rumsensor afgør den frostsikringen: under denne værdi åbnes radiatortermostaterne helt indtil frostsikring plus denne værdi. Med 'Eftervarm, mens fyret kører': mens fyret kører for andre rum, eftervarmes rummet, når det er under måltemperaturen med mindre end denne værdi (det beder endnu ikke om varme)."
           }
         },
@@ -804,16 +822,18 @@
         },
         "control_boost": {
           "title": "Opvarmning efter rumsensoren",
-          "description": "Mens rummet beder om varme, får radiatortermostaterne temperaturen under opvarmning, og resten af tiden måltemperaturen. Rummet beder om varme fra måltemperaturen minus hysteresen til måltemperaturen plus hysteresen, målt af rumsensoren.",
+          "description": "Mens rummet beder om varme, får radiatortermostaterne temperaturen under opvarmning, og resten af tiden måltemperaturen. Rummet beder om varme fra måltemperaturen minus kuldetolerancen til måltemperaturen plus varmetolerancen, målt af rumsensoren.",
           "data": {
             "trv_boost_temperature": "Temperatur under opvarmning",
-            "hysteresis": "Hysterese",
-            "inertia_control": "Brug den indlærte træghed"
+            "hysteresis": "Kuldetolerance",
+            "inertia_control": "Brug den indlærte træghed",
+            "tolerance_hot": "Varmetolerance"
           },
           "data_description": {
             "trv_boost_temperature": "Sendes til radiatortermostaterne, mens rummet beder om varme, aldrig under måltemperaturen og aldrig over boligens eller radiatortermostatens maksimumtemperatur. Tom = boligens maksimumtemperatur.",
-            "hysteresis": "Rummet beder om varme under måltemperaturen minus denne værdi og stopper over måltemperaturen plus denne værdi, målt af rumsensoren.",
-            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af hysteresebåndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Båndet forbliver grænsen. Fra: kun hysteresen afgør."
+            "hysteresis": "Rummet beder om varme, når dets følere måler så langt under målet: 0,5 med målet 22 fra 21,5. Ved frostbeskyttelsen gælder den på begge sider.",
+            "inertia_control": "Når rummet har lært, hvor langsomt opvarmningen reagerer, stopper opvarmningen lidt før tid, når den allerede tilførte varme vil bringe rummet op til toppen af båndet, og starter lidt før tid, når rummet vil falde til bunden, før varmen når frem. Fra: kun tolerancerne afgør.",
+            "tolerance_hot": "Varmen stopper, når rummet stiger så langt over målet: 0 stopper den ved målet, 0,3 med målet 22 ved 22,3. En værdi mindre end følerens trin virker som det trin (med en føler på 0,5 virker 0,1 som 0,5). Indtil den er sat, den samme som kuldetolerancen."
           }
         },
         "occupancy": {
@@ -851,6 +871,62 @@
             "occupied_minutes": "Hvor længe nogen skal være til stede uden afbrydelse, før rummet hæves. 0 = med det samme. Et kort besøg (nogen henter noget og går) hæver ikke, og en bevægelsessensor, der slukker mellem bevægelser, starter tællingen forfra: en tilstedeværelsessensor (mmWave) passer bedre. Efter en genstart venter rummet på en ny tilstedeværelse.",
             "occupied_end_minutes": "Hvor længe rummet skal være tomt, før det følger tidsplanen igen."
           }
+        },
+        "second": {
+          "title": "Andet apparat",
+          "data": {
+            "second_instead": "Brug det i stedet, efter en betingelse",
+            "second_help": "Brug det som hjælp"
+          },
+          "data_description": {
+            "second_instead": "Så længe en betingelse er opfyldt (soloverskud, billig strøm, udetemperaturen eller en egen entitet), varmer apparatet rummet i stedet for dets egen varme, som træder tilbage; rummet beder så ikke husets varmekilde om noget. Ellers er apparatet slukket. Ikke for radiatorer uden ventil: de varmer altid, når kedlen kører. I zonen Hele boligen stopper varmekilden for hele boligen, så længe betingelsen er opfyldt.",
+            "second_help": "Så længe rummet er langt under sit mål, varmer apparatet sammen med rummets egen varme og stopper tæt på målet. Nyttigt ved langsom varme som gulvvarme."
+          }
+        },
+        "second_details": {
+          "title": "Andet apparat: hvordan det bruges",
+          "data": {
+            "second_command": "Hvordan termostaten styres",
+            "second_criterion": "Bruges i stedet, så længe",
+            "second_switch_minutes": "Skift når betingelsen har holdt i",
+            "second_offset": "Ekstra grader på det andet apparat",
+            "second_help_below": "Hjælp når rummet er under målet med",
+            "second_help_optimal_start": "Hjælp også ved optimal start",
+            "second_help_criterion": "Hjælp kun, så længe en betingelse er opfyldt"
+          },
+          "data_description": {
+            "second_command": "Temperatur: det får rummets temperatur og holder den med sin egen føler (de fleste aircondition-anlæg). Til / fra: rummets temperaturføler tænder og slukker det, med rummets tolerancer, og tændt får det rummets mål plus 2 °C (inden for husets maksimum), så det varmer. Et relæ tændes og slukkes altid efter rummets temperatur.",
+            "second_criterion": "Det, der får det andet apparat til at varme i stedet for rummets egen varme. Soloverskud og Billig strøm bruger husets følere (indstillinger Energi), Mildt ude og Koldt ude husets udetemperatur, Egen entitet en kontakt, hjælper eller binær føler, der er tændt. Værdien vælges i næste formular.",
+            "second_switch_minutes": "Hvor længe betingelsen skal være ændret, før rummet skifter, så en sky ikke skifter det frem og tilbage. 0 = med det samme.",
+            "second_offset": "Så længe det andet apparat varmer i stedet, er dets mål så meget højere, fx gør 2 19 °C til 21 °C, for at gemme energien som varme. Ikke på Ude eller frostbeskyttelse, aldrig over maksimumtemperaturen. For dette apparat erstatter det husets overskudsjustering (de lægges ikke sammen). 0 = samme mål.",
+            "second_help_below": "Det andet apparat starter, når rummet er så langt under sit mål, og stopper tæt på det (rummets kuldetolerance under målet, eller halvdelen af denne værdi, hvis den er mindre).",
+            "second_help_optimal_start": "Ved en optimal start hjælper det andet apparat fra begyndelsen, så rummet når sit niveau tidligere.",
+            "second_help_criterion": "Det andet apparat hjælper kun, så længe en betingelse er opfyldt (soloverskud, billig strøm...), som vælges i næste formular."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Andet apparat: hvornår det må hjælpe",
+          "data": {
+            "second_criterion": "Hjælp kun, så længe",
+            "second_switch_minutes": "Skift når betingelsen har holdt i"
+          },
+          "data_description": {
+            "second_criterion": "Soloverskud og Billig strøm bruger husets følere (indstillinger Energi), Mildt ude og Koldt ude husets udetemperatur, Egen entitet en kontakt, hjælper eller binær føler, der er tændt. Værdien vælges i næste formular.",
+            "second_switch_minutes": "Hvor længe betingelsen skal være ændret, før den tæller, så en sky ikke tænder og slukker hjælpen. 0 = med det samme."
+          }
+        },
+        "second_criterion": {
+          "title": "Andet apparat: betingelsen",
+          "data": {
+            "second_pv_threshold": "Soloverskud fra",
+            "second_outdoor": "Udetemperatur",
+            "second_criterion_entity": "Entitet"
+          },
+          "data_description": {
+            "second_pv_threshold": "Værdien, som husets føler for soloverskud skal nå. Tænk på det andet apparats effekt: en føler for effekten sendt til nettet falder, så snart apparatet starter, og rummet ville skifte frem og tilbage; panelernes produktion undgår det.",
+            "second_outdoor": "Mildt ude: bruges, så længe det er varmere ude end dette. Koldt ude: så længe det er koldere. 5 °C er kun en startværdi: angiv den udetemperatur, fra hvilken apparatet varmer godt nok, eller billigt nok, for dig.",
+            "second_criterion_entity": "Bruges, så længe denne entitet er tændt: en binær føler, en hjælper eller en af dine kontakter."
+          }
         }
       },
       "abort": {
@@ -862,8 +938,8 @@
         "invalid_schedule": "Ugyldig tidsplan.",
         "helper_required": "Vælg tidsplan-hjælperen.",
         "sensor_required": "Relæer kræver en temperatursensor i rummet.",
-        "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum.",
-        "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum.",
+        "entity_in_room": "{entity} styres allerede af {owner}. En enhed kan kun styres af ét rum. Hvis den varmer flere rum, så behold ét rum og tilføj temperatursensorerne fra dem alle til det. For at bruge den her skal den først fjernes dér.",
+        "entity_is_source": "{entity} er varmekilden for {owner}. Den kan ikke samtidig være en enhed i et rum. Hvis den også varmer radiatorer uden ventil, så tilføj et rum til dem, der opvarmes med \"Kontakt (relæ)\" uden valgt relæ, eller indstil, for en termostat, \"Varmekildens hviletemperatur\" for boligen.",
         "entity_is_gt_heater": "{entity} er relæet for en Generic Thermostat, der bruges af {owner}. Den kan ikke også styres her.",
         "room_sensor_is_outdoor": "{entity} er udendørssensoren for {owner}. Vælg en sensor i rummet.",
         "humidity_sensor_is_outdoor": "{entity} sidder på enheden til udendørssensoren eller vejrentiteten for {owner}: den måler udendørs. Vælg en luftfugtighedssensor i rummet.",
@@ -878,7 +954,16 @@
         "room_users_own_device": "En termostat eller et relæ i rummet kan ikke angive, hvem der bruger det.",
         "no_relay_needs_source": "Uden et relæ skal rummet bruge husets varmekilde: dets radiatorer varmer med fyret.",
         "picture_too_large": "Billedet fylder {size} MB. Vælg et på højst 1 MB: kortet indlæser det, som det er, også på en telefon.",
-        "picture_not_usable": "Dette billede kan ikke bruges. Vælg en JPEG-, PNG-, WebP-, AVIF-, GIF- eller SVG-fil, der ligger i medierne i Home Assistant."
+        "picture_not_usable": "Dette billede kan ikke bruges. Vælg en JPEG-, PNG-, WebP-, AVIF-, GIF- eller SVG-fil, der ligger i medierne i Home Assistant.",
+        "own_second_device": "Dette apparat er rummets andet apparat (formularen Andet apparat): fjern det der først.",
+        "second_own_device": "Dette er et af rummets egne apparater: det andet apparat er et andet.",
+        "second_other_heat": "Dette apparat er blandt de andre apparater, der varmer rummet: et apparat er enten det andet apparat (SHC styrer det) eller et, du selv bruger (SHC læser det kun).",
+        "second_use_needed": "Vælg, hvordan det andet apparat bruges: i stedet, som hjælp eller begge.",
+        "second_needs_sensor": "Et relæ, eller en termostat der tændes og slukkes, styres efter rummets temperatur: rummet skal have en temperaturføler (formularen Følere).",
+        "second_needs_pv": "Soloverskud kræver husets føler for soloverskud (husets indstillinger, Energi).",
+        "second_needs_price": "Billig strøm kræver husets elprisføler og lave pris (husets indstillinger, Energi).",
+        "second_needs_outdoor": "Udetemperaturen kræver en udeføler eller en vejrentitet i huset (husets indstillinger, Vejr og sæson).",
+        "second_no_heat": "{entity} har ingen varmetilstand (kun auto eller heat/cool): den kan køle rummet, så den kan ikke være det andet apparat."
       }
     },
     "scenario": {
@@ -963,6 +1048,7 @@
           "valve_exercise": "Ventilmotionering",
           "window_open": "Vindue åbent",
           "other_heat": "Opvarmet af en anden enhed",
+          "device_mode": "Køling (eller blæser) manuelt: røres ikke",
           "manual_override": "Manuel ændring",
           "vacation": "Ferie",
           "house_away": "Tilstand ude",
@@ -992,6 +1078,9 @@
       },
       "cooling_rate": {
         "name": "Afkølingshastighed"
+      },
+      "second_heating_runtime": {
+        "name": "Det andet apparats varmetid"
       }
     },
     "binary_sensor": {
@@ -1046,6 +1135,23 @@
             "state": {
               "primary": "Primær",
               "secondary": "Sekundær"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Andet apparat",
+        "state": {
+          "auto": "Automatisk",
+          "primary": "Hovedvarme",
+          "secondary": "Andet apparat"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "I brug",
+            "state": {
+              "instead": "I stedet",
+              "help": "Hjælper"
             }
           }
         }
@@ -1250,7 +1356,7 @@
         "guests": "Gæster",
         "vacation": "Ferie",
         "reevaluate": "Genberegn",
-        "automatic": "Automatisk (ryd manuelle ændringer)"
+        "automatic": "Ryd ændringer"
       }
     },
     "occupancy_mode": {
@@ -1274,6 +1380,21 @@
         "garage": "Garage eller værksted",
         "other": "Et andet rum",
         "media": "Fra medierne"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperatur (den holder den)",
+        "hvac_mode": "Til / fra efter rummets føler"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Soloverskud",
+        "cheap_power": "Billig strøm",
+        "mild": "Mildt ude",
+        "cold": "Koldt ude",
+        "entity": "Egen entitet"
       }
     }
   },

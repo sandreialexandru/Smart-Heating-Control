@@ -7,7 +7,7 @@ keeps (``self``), set up in ``Room.__init__``.
 from __future__ import annotations
 
 from datetime import datetime, timedelta
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any
 
 from homeassistant.core import callback
 from homeassistant.helpers import (
@@ -64,7 +64,10 @@ GT_TARGET_SENSOR = "target_sensor"
 NO_EFFECT_BELOW = 0.5
 NO_EFFECT_CLEAR = 0.3
 NO_EFFECT_SHARE = 1 / 3
-NO_EFFECT_MIN_RISE = 0.3
+NO_EFFECT_MIN_RISE = 0.5
+# The readings kept for it, at most one in this time (the room is also evaluated
+# at every change of its sensors).
+NO_EFFECT_READING_EVERY = timedelta(minutes=1)
 
 
 class RoomAlerts:
@@ -196,13 +199,17 @@ class RoomAlerts:
 
         Watched while the room heats without a pause, clearly below its target
         (a TRV that holds the target keeps reporting heating), with no window
-        open, outside frost protection. After the set time the rise is compared
-        with what the learned model expects from the same start (less than a
-        third of it). Before the model is learned nothing is told: a slow
+        open, outside frost protection. After the set time the rise over the last
+        such time is compared with what the learned model expects for it (less
+        than a third of it), so a source that stops in the middle of a long
+        heating is not hidden by the rise before. A heating so slow that the
+        model expects less than the minimum rise in that time is judged since it
+        started. Before the model is learned nothing is told: a slow
         heating, such as a floor, could not be told from a stuck one. A room
         whose heating is too weak for the cold outside expects little and is
-        not alerted. A stop of the heating ends the watch; the alert itself ends
-        when the room warms up.
+        not alerted. A stop of the heating ends the watch, but not one by the learned
+        inertia: the heat already given must still warm the room, and with a dead
+        source it would not. The alert itself ends when the room warms up.
         """
         house = self.house
         key = f"no_effect_{self.id}"
@@ -221,49 +228,57 @@ class RoomAlerts:
             self._no_effect_told = None
             # A new watch from now: else the same run, still well below the
             # expected rise since its start, would tell it again at once.
-            self._no_effect_run = None
+            self._no_effect_run = []
             house.clear_alert(key)
         watching = (
             hours > 0
             and self.learner.model.learned
-            and self.heating
+            and (self.heating or bool(self._no_effect_run and self.inertia_stop is not None))
             and temp is not None
             and target is not None
             and not self.window_open
             and self.other_heat is None
+            and not self.second_heating
+            and self.device_mode is None
             and not house.paused
             and rule
             not in (RULE_SAFETY, RULE_WINDOW, RULE_OTHER_HEAT, RULE_PAUSE, RULE_VALVE_EXERCISE)
         )
         run = self._no_effect_run
         if not watching or temp >= target - (NO_EFFECT_CLEAR if run else NO_EFFECT_BELOW):  # type: ignore[operator]
-            self._no_effect_run = None
+            self._no_effect_run = []
             return
-        if run is None:
-            self._no_effect_run = {
-                "since": now,
-                "temp": temp,
-                "outdoor": house.outdoor_now,
-                "q": self.learner.q,
-                "model": self.learner.model,
-                "sun": house.sun_ahead(now),
-            }
+        reading = {
+            "since": now,
+            "temp": temp,
+            "outdoor": house.outdoor_now,
+            "q": self.learner.q,
+            "wall": self.learner.wall,
+            "model": self.learner.model,
+            "sun": house.sun_ahead(now),
+            "heating": self.heating,
+        }
+        if not run:
+            self._no_effect_switches = []
+        elif self.heating != (self._no_effect_switches or run)[-1]["heating"]:
+            # Stopped by the inertia, or started again after it.
+            self._no_effect_switches.append(reading)
+        if not run or now - run[-1]["since"] >= NO_EFFECT_READING_EVERY:
+            run.append(reading)
+        # The first reading is the start of the heating; after it, only the last
+        # one from before the set time and those since are needed.
+        limit = now - timedelta(hours=hours)
+        while len(run) > 2 and run[2]["since"] <= limit:
+            del run[1]
+        if run[0]["since"] > limit or self._no_effect_told is not None:
             return
-        minutes = (now - run["since"]).total_seconds() / 60
-        if minutes < hours * 60 or self._no_effect_told is not None:
-            return
-        rise = temp - run["temp"]  # type: ignore[operator]
-        # The outdoor temperature measured over the watched hours (its mean): a
-        # night that got colder expects less than the start alone would say.
-        outdoor = run["outdoor"]
-        if outdoor is not None:
-            mean = house.outdoor.average(now, minutes / 60)
-            if mean is not None:
-                outdoor = mean
-        expected = (
-            run["model"].simulate(run["temp"], outdoor, run["q"], True, minutes, run["sun"])
-            - run["temp"]
-        )
+        # Closer to the target than where a watch starts, a TRV may be holding it:
+        # there only the rise since the start counts.
+        below = temp < target - NO_EFFECT_BELOW  # type: ignore[operator]
+        reading = run[1] if below and len(run) > 1 and run[1]["since"] <= limit else run[0]
+        minutes, rise, expected = self._no_effect_since(reading, now, temp)  # type: ignore[arg-type]
+        if expected < NO_EFFECT_MIN_RISE and reading is not run[0]:
+            minutes, rise, expected = self._no_effect_since(run[0], now, temp)  # type: ignore[arg-type]
         if expected < NO_EFFECT_MIN_RISE or rise >= expected * NO_EFFECT_SHARE:
             return
         self._no_effect_told = temp
@@ -281,6 +296,30 @@ class RoomAlerts:
             params={"hours": hours_text, "rise": rise_text, "expected": expected_text},
             room=self.id,
         )
+
+    def _no_effect_since(
+        self, reading: dict[str, Any], now: datetime, temp: float
+    ) -> tuple[float, float, float]:
+        """Minutes since a reading, the rise since then and the rise the model expects."""
+        minutes = (now - reading["since"]).total_seconds() / 60
+        # The outdoor temperature measured meanwhile (its mean): a night that got
+        # colder expects less than the start alone would say.
+        outdoor = reading["outdoor"]
+        if outdoor is not None:
+            mean = self.house.outdoor.average(now, minutes / 60)
+            if mean is not None:
+                outdoor = mean
+        # On and off as it was: in one piece, unless the inertia stopped it meanwhile.
+        parts = [reading]
+        parts += [s for s in self._no_effect_switches if s["since"] > reading["since"]]
+        ends = [part["since"] for part in parts[1:]] + [now]
+        end = reading["temp"]
+        for part, until in zip(parts, ends, strict=True):
+            length = (until - part["since"]).total_seconds() / 60
+            end = reading["model"].simulate(
+                end, outdoor, part["q"], part["heating"], length, part["sun"], part["wall"]
+            )
+        return minutes, temp - reading["temp"], end - reading["temp"]
 
     def _check_stale_heating(self, now: datetime, limit: timedelta) -> None:
         """Alert for a thermostat that keeps saying heating against its own reading.
@@ -347,7 +386,7 @@ class RoomAlerts:
         # Unavailable devices.
         limit = timedelta(minutes=house.alert_unavailable_minutes)
         self._check_stale_heating(now, limit)
-        for entity_id in self.climates + self.switches:
+        for entity_id in [*self.climates, *self.switches, *self.second_devices]:
             state = self.hass.states.get(entity_id)
             if valid(state):
                 if self._unavailable_since.pop(entity_id, None) is not None:

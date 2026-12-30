@@ -283,6 +283,22 @@ test("prediction follows the band of the device; self-regulating holds the targe
   ok(gt.max > 21.3 && inertia.max < gt.max - 0.1 && inertia.max <= 21.36, "inertia " + JSON.stringify([gt, inertia]));
 });
 
+test("prediction: the inertia stops the heating below the band too, not without the frost value", async (p) => {
+  const run = async (room) => {
+    await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", current: 19.5, target: 21, band: [0.3, 0.3], tau: 90, inertia: true, walls: { h: 6 }, ...room }] }); await openChart(p);
+    return p.evaluate(() => { const d = card._charts.r1; return Math.max(...d.pred.filter(([t]) => t < d.now + 5 * 3600e3).map((x) => x[1])); });
+  };
+  const before = await run({}); // an older integration: the band decides below it
+  const now = await run({ frost: 7 });
+  ok(before > 21.6 && now < before - 0.2 && now > 20.7, `${now} vs ${before}`);
+});
+
+test("prediction: a cold room does not wait for the sun, below the band it heats at once", async (p) => {
+  await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", current: 19.5, target: 21, band: [0.3, 0.3], tau: 10, inertia: true, frost: 7, sunGain: 3, heating: false, walls: { q: 0 } }], sun: 0.6 }); await openChart(p);
+  const first = await p.evaluate(() => { const d = card._charts.r1; return d.predHeat.length ? (d.predHeat[0][0] - d.now) / 60000 : null; });
+  ok(first !== null && first <= 5, `heats after ${first} min`);
+});
+
 test("prediction: heat that fades slower keeps the room warm longer after the heating stops", async (p) => {
   const run = async (room) => {
     await mount(p, {}, { rooms: [{ id: "r1", name: "Bedroom", current: 21, target: 21, band: [0.3, 0.3], ...room }] }); await openChart(p);

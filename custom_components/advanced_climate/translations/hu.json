@@ -51,59 +51,65 @@
           "climates": "A kazánt vezérlő termosztát, például a Generic Thermostat entitás (climate.climate).",
           "switches": "Csak akkor, ha egy relé közvetlenül, termosztát nélkül fűti a házat.",
           "command_mode": "Csak a Generic Thermostattól eltérő termosztátokhoz. A különbségről lásd a szoba beállításait.",
-          "trv_boost": "Amíg a ház hőt kér (az érzékelői alapján, a hiszterézissel), a termosztát vagy a termosztátfejek a fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így addig fűtenek, amíg a ház fel nem melegszik; a többi időben a célértéket kapják. Akkor hasznos, ha az eszköz rossz helyen mér (előszobai termosztát, a radiátor melletti termosztátfej). Hőmérséklet-érzékelő szükséges. Csak a Hőmérséklet paranccsal működik. Nem azonos a „Hőforrás indítása és leállítása a saját hőmérséklete alapján” opcióval: az olyan termosztátra való, amely csak a saját termosztátfejes szobákhoz indítja a kazánt (ilyenkor válaszd a „Minden szoba külön fűt” opciót, és a termosztátot add meg hőforrásnak)."
+          "trv_boost": "Amíg a ház hőt kér (az érzékelői alapján, a hideg és meleg tűréssel), a termosztát vagy a termosztátfejek a fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így addig fűtenek, amíg a ház fel nem melegszik; a többi időben a célértéket kapják. Akkor hasznos, ha az eszköz rossz helyen mér (előszobai termosztát, a radiátor melletti termosztátfej). Hőmérséklet-érzékelő szükséges. Csak a Hőmérséklet paranccsal működik. Nem azonos a „Hőforrás indítása és leállítása a saját hőmérséklete alapján” opcióval: az olyan termosztátra való, amely csak a saját termosztátfejes szobákhoz indítja a kazánt (ilyenkor válaszd a „Minden szoba külön fűt” opciót, és a termosztátot add meg hőforrásnak)."
         }
       },
       "heating_on_off": {
         "title": "Be- / kikapcsolás",
         "data": {
           "temperature_sensors": "Hőmérséklet-érzékelők",
-          "hysteresis": "Hiszterézis",
+          "hysteresis": "Hideg tűrés",
           "min_on_minutes": "Minimális bekapcsolási idő",
           "min_off_minutes": "Minimális kikapcsolási idő",
-          "inertia_control": "A megtanult tehetetlenség használata"
+          "inertia_control": "A megtanult tehetetlenség használata",
+          "tolerance_hot": "Meleg tűrés"
         },
         "description": "Az integráció a célérték körül be- és kikapcsolja a fűtést.",
         "data_description": {
           "temperature_sensors": "A szobában lévő érzékelők, a termosztát érzékelője helyett (pontosabb, ha a termosztát hőforrás mellett van). Hagyd üresen, ha a termosztát érzékelőjét szeretnéd használni; relék esetén kötelező, mert azoknak nincs érzékelőjük.",
-          "hysteresis": "A fűtés a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél indul, és a célérték plusz ennél az értéknél magasabb hőmérsékletnél áll le.",
+          "hysteresis": "A fűtés akkor indul, amikor a szoba ennyivel a cél alá esik: 0,5 és 22-es cél esetén 21,5-nél indul. A fagyvédelemnél mindkét oldalon ez érvényes.",
           "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
           "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
-          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt."
+          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a tűrések döntenek.",
+          "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "heating_thermostat": {
         "title": "Termosztát",
         "data": {
-          "hysteresis": "Hiszterézis"
+          "hysteresis": "Hideg tűrés",
+          "tolerance_hot": "Meleg tűrés"
         },
         "description": "A termosztát tartja a hőmérsékletet; az integráció csak a szintet vagy a hőmérsékletet küldi el.",
         "data_description": {
-          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): a beállított hőmérséklete alatt ennyivel kezdve, fölötte ennyivel befejezve fűtőnek számít, mint egy relé. A hőigény, a kazán, a fűtési idő, a tanulás és az optimális leállítás komfortérzete ebből számolódik."
+          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): ennyivel a beállított hőmérséklet alatt fűtőnek számít, egészen a meleg tűrésig fölötte, mint egy relé. A hőigényhez, a kazánhoz, a fűtési időhöz, a tanuláshoz és az optimális leállítás komfortjához használt.",
+          "tolerance_hot": "Mennyivel a beállított hőmérséklet fölött számít még fűtőnek ez a termosztát: 0 a beállított hőmérsékletnél áll le. Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "heating_boost": {
         "title": "Fűtés a szobaérzékelők alapján",
-        "description": "Amíg a ház hőt kér, a termosztát (vagy a termosztátfejek) az alábbi hőmérsékletet kapják, a többi időben a célértéket. A ház a célérték mínusz a hiszterézistől a célérték plusz a hiszterézisig kér hőt, az érzékelői alapján.",
+        "description": "Amíg a ház hőt kér, a termosztát (vagy a termosztátfejek) az alábbi hőmérsékletet kapják, a többi időben a célértéket. A ház a célérték mínusz a hideg tűréstől a célérték plusz a meleg tűrésig kér hőt, az érzékelői alapján.",
         "data": {
           "temperature_sensors": "Hőmérséklet-érzékelők",
           "trv_boost_temperature": "Hőmérséklet fűtés közben",
-          "hysteresis": "Hiszterézis",
-          "inertia_control": "A megtanult tehetetlenség használata"
+          "hysteresis": "Hideg tűrés",
+          "inertia_control": "A megtanult tehetetlenség használata",
+          "tolerance_hot": "Meleg tűrés"
         },
         "data_description": {
           "temperature_sensors": "A ház szobáiban lévő érzékelők: a hőigény ezekből dől el, nem a termosztát vagy a termosztátfejek érzékelőjéből.",
           "trv_boost_temperature": "A termosztátnak (vagy a termosztátfejeknek) küldjük, amíg a ház hőt kér; sosem a célérték alatt, és sosem a ház vagy az eszköz maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
-          "hysteresis": "A ház a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél kér hőt, és a célérték plusz ennél az értéknél magasabbnál hagyja abba, az érzékelői alapján.",
-          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a hiszterézis sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a hiszterézis dönt."
+          "hysteresis": "A szoba akkor kér hőt, amikor érzékelői ennyivel a cél alatt mérnek: 0,5 és 22-es cél esetén 21,5-től. A fagyvédelemnél mindkét oldalon ez érvényes.",
+          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. Kikapcsolva: csak a tűrések döntenek.",
+          "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       }
     },
     "error": {
       "no_devices": "Válassz ki legalább egy eszközt.",
       "sensor_required": "A reléknek szükségük van a szoba hőmérséklet-érzékelőjére.",
-      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet.",
-      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is.",
+      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet. Ha több szobát fűt, tarts meg egyetlen szobát, és add hozzá mindegyik hőmérséklet-érzékelőjét. Ha itt szeretnéd használni, előbb távolítsd el onnan.",
+      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is. Ha szelep nélküli radiátorokat is fűt, vegyél fel nekik egy szobát „Kapcsoló (relé)” fűtéssel, kiválasztott relé nélkül, vagy termosztátnál állítsd be a háznál ezt: „A hőforrás készenléti hőmérséklete”.",
       "entity_is_gt_heater": "A(z) {entity} egy Generic Thermostat relé, amelyet a(z) {owner} használ. Itt nem vezérelhető.",
       "room_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelője. Válassz egy szobán belüli érzékelőt.",
       "boost_sensor_required": "A szobaérzékelők alapján történő fűtéshez hőmérséklet-érzékelő kell.",
@@ -294,35 +300,39 @@
           "climates": "A kazánt vezérlő termosztát, például a Generic Thermostat entitás (climate.climate).",
           "switches": "Csak akkor, ha egy relé közvetlenül, termosztát nélkül fűti a házat.",
           "command_mode": "Csak a Generic Thermostattól eltérő termosztátokhoz. A különbségről lásd a szoba beállításait.",
-          "trv_boost": "Amíg a ház hőt kér (az érzékelői alapján, a hiszterézissel), a termosztát vagy a termosztátfejek a fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így addig fűtenek, amíg a ház fel nem melegszik; a többi időben a célértéket kapják. Akkor hasznos, ha az eszköz rossz helyen mér (előszobai termosztát, a radiátor melletti termosztátfej). Hőmérséklet-érzékelő szükséges. Csak a Hőmérséklet paranccsal működik. Nem azonos a „Hőforrás indítása és leállítása a saját hőmérséklete alapján” opcióval: az olyan termosztátra való, amely csak a saját termosztátfejes szobákhoz indítja a kazánt (ilyenkor válaszd a „Minden szoba külön fűt” opciót, és a termosztátot add meg hőforrásnak)."
+          "trv_boost": "Amíg a ház hőt kér (az érzékelői alapján, a hideg és meleg tűréssel), a termosztát vagy a termosztátfejek a fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így addig fűtenek, amíg a ház fel nem melegszik; a többi időben a célértéket kapják. Akkor hasznos, ha az eszköz rossz helyen mér (előszobai termosztát, a radiátor melletti termosztátfej). Hőmérséklet-érzékelő szükséges. Csak a Hőmérséklet paranccsal működik. Nem azonos a „Hőforrás indítása és leállítása a saját hőmérséklete alapján” opcióval: az olyan termosztátra való, amely csak a saját termosztátfejes szobákhoz indítja a kazánt (ilyenkor válaszd a „Minden szoba külön fűt” opciót, és a termosztátot add meg hőforrásnak)."
         }
       },
       "heating_on_off": {
         "title": "Be- / kikapcsolás",
         "data": {
           "temperature_sensors": "Hőmérséklet-érzékelők",
-          "hysteresis": "Hiszterézis",
+          "hysteresis": "Hideg tűrés",
           "min_on_minutes": "Minimális bekapcsolási idő",
           "min_off_minutes": "Minimális kikapcsolási idő",
-          "inertia_control": "A megtanult tehetetlenség használata"
+          "inertia_control": "A megtanult tehetetlenség használata",
+          "tolerance_hot": "Meleg tűrés"
         },
         "description": "Az integráció a célérték körül be- és kikapcsolja a fűtést.",
         "data_description": {
           "temperature_sensors": "A szobában lévő érzékelők, a termosztát érzékelője helyett (pontosabb, ha a termosztát hőforrás mellett van). Hagyd üresen, ha a termosztát érzékelőjét szeretnéd használni; relék esetén kötelező, mert azoknak nincs érzékelőjük.",
-          "hysteresis": "A fűtés a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél indul, és a célérték plusz ennél az értéknél magasabb hőmérsékletnél áll le.",
+          "hysteresis": "A fűtés akkor indul, amikor a szoba ennyivel a cél alá esik: 0,5 és 22-es cél esetén 21,5-nél indul. A fagyvédelemnél mindkét oldalon ez érvényes.",
           "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
           "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
-          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt."
+          "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a tűrések döntenek.",
+          "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "heating_thermostat": {
         "title": "Termosztát",
         "data": {
-          "hysteresis": "Hiszterézis"
+          "hysteresis": "Hideg tűrés",
+          "tolerance_hot": "Meleg tűrés"
         },
         "description": "A termosztát tartja a hőmérsékletet; az integráció csak a szintet vagy a hőmérsékletet küldi el.",
         "data_description": {
-          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): a beállított hőmérséklete alatt ennyivel kezdve, fölötte ennyivel befejezve fűtőnek számít, mint egy relé. A hőigény, a kazán, a fűtési idő, a tanulás és az optimális leállítás komfortérzete ebből számolódik."
+          "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): ennyivel a beállított hőmérséklet alatt fűtőnek számít, egészen a meleg tűrésig fölötte, mint egy relé. A hőigényhez, a kazánhoz, a fűtési időhöz, a tanuláshoz és az optimális leállítás komfortjához használt.",
+          "tolerance_hot": "Mennyivel a beállított hőmérséklet fölött számít még fűtőnek ez a termosztát: 0 a beállított hőmérsékletnél áll le. Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "presence_details": {
@@ -430,18 +440,20 @@
       },
       "heating_boost": {
         "title": "Fűtés a szobaérzékelők alapján",
-        "description": "Amíg a ház hőt kér, a termosztát (vagy a termosztátfejek) az alábbi hőmérsékletet kapják, a többi időben a célértéket. A ház a célérték mínusz a hiszterézistől a célérték plusz a hiszterézisig kér hőt, az érzékelői alapján.",
+        "description": "Amíg a ház hőt kér, a termosztát (vagy a termosztátfejek) az alábbi hőmérsékletet kapják, a többi időben a célértéket. A ház a célérték mínusz a hideg tűréstől a célérték plusz a meleg tűrésig kér hőt, az érzékelői alapján.",
         "data": {
           "temperature_sensors": "Hőmérséklet-érzékelők",
           "trv_boost_temperature": "Hőmérséklet fűtés közben",
-          "hysteresis": "Hiszterézis",
-          "inertia_control": "A megtanult tehetetlenség használata"
+          "hysteresis": "Hideg tűrés",
+          "inertia_control": "A megtanult tehetetlenség használata",
+          "tolerance_hot": "Meleg tűrés"
         },
         "data_description": {
           "temperature_sensors": "A ház szobáiban lévő érzékelők: a hőigény ezekből dől el, nem a termosztát vagy a termosztátfejek érzékelőjéből.",
           "trv_boost_temperature": "A termosztátnak (vagy a termosztátfejeknek) küldjük, amíg a ház hőt kér; sosem a célérték alatt, és sosem a ház vagy az eszköz maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
-          "hysteresis": "A ház a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél kér hőt, és a célérték plusz ennél az értéknél magasabbnál hagyja abba, az érzékelői alapján.",
-          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a hiszterézis sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. A sáv marad a korlát. Kikapcsolva: csak a hiszterézis dönt."
+          "hysteresis": "A szoba akkor kér hőt, amikor érzékelői ennyivel a cél alatt mérnek: 0,5 és 22-es cél esetén 21,5-től. A fagyvédelemnél mindkét oldalon ez érvényes.",
+          "inertia_control": "Miután a ház megtanulta, milyen lassan reagál a fűtése, a magasabb hőmérséklet kicsit korábban véget ér, ha a már leadott hő magától a sáv tetejére vinné a házat, és kicsit korábban indul, ha a ház a hő megérkezése előtt a sáv aljára esne. Kikapcsolva: csak a tűrések döntenek.",
+          "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
         }
       },
       "boiler_source": {
@@ -483,8 +495,8 @@
       "outdoor_required": "Kültéri hőmérséklet-érzékelő vagy időjárás entitás szükséges (fent).",
       "weather_required": "Az előrejelzéshez időjárás entitás szükséges (fent).",
       "cutoff_required": "Az előrejelzés a lekapcsolással működik: kapcsold be a „A fűtés kikapcsolása, ha kint meleg van” opciót.",
-      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet.",
-      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is.",
+      "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet. Ha több szobát fűt, tarts meg egyetlen szobát, és add hozzá mindegyik hőmérséklet-érzékelőjét. Ha itt szeretnéd használni, előbb távolítsd el onnan.",
+      "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is. Ha szelep nélküli radiátorokat is fűt, vegyél fel nekik egy szobát „Kapcsoló (relé)” fűtéssel, kiválasztott relé nélkül, vagy termosztátnál állítsd be a háznál ezt: „A hőforrás készenléti hőmérséklete”.",
       "entity_is_gt_heater": "A(z) {entity} egy Generic Thermostat relé, amelyet a(z) {owner} használ. Itt nem vezérelhető.",
       "outdoor_is_room_sensor": "A(z) {entity} a(z) {owner} hőmérséklet-érzékelője. A kültéri érzékelőnek másik érzékelőnek kell lennie.",
       "room_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelője. Válassz egy szobán belüli érzékelőt.",
@@ -543,8 +555,8 @@
           "data_description": {
             "climates": "A szoba termosztátjai. Ha egy szobában több termosztát van, mind ugyanazt a parancsot kapja.",
             "switches": "A szobát fűtő relék. Üresen, bekapcsolt „A ház hőforrásából fűt” mellett: szelep nélküli egyszerű radiátorok, amelyek akkor fűtenek, amikor a kazán megy; a szoba a hőmérséklet-érzékelője alapján indítja a kazánt.",
-            "command_mode": "Hőmérséklet: az integráció elküldi az egyes szintek hőmérsékletét (a legtöbb termosztátfej); az automata (saját ütemezésű) termosztátfejet fűtés módba teszi. Előbeállítás: minden szint a termosztát egy előbeállítását használja, a termosztát hőmérsékletével. Be / ki: a termosztátot csak be- és kikapcsolja, a hőmérsékletet az integráció tartja.",
-            "trv_boost": "Amíg a szoba hőt kér, a termosztátfejek a Fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így nyitva maradnak, amíg a szoba fel nem melegszik; máskor a célértéket kapják. A hőigény ilyenkor a szobaérzékelőből jön, a hiszterézissel. Hőmérséklet-érzékelő kell a szobában. Csak a Hőmérséklet paranccsal.",
+            "command_mode": "Hőmérséklet: az integráció elküldi az egyes szintek hőmérsékletét (a legtöbb termosztátfej); az automata (saját ütemezésű) termosztátfejet fűtés módba teszi. Előbeállítás: minden szint a termosztát egy előbeállítását használja, a termosztát hőmérsékletével. Be / ki: a termosztátot csak be- és kikapcsolja, a hőmérsékletet az integráció tartja. Ki dönti el, mikor kell fűteni: Hőmérsékletnél és Előbeállításnál a termosztát, a saját érzékelője alapján; Be / ki esetén az integráció, a szobaérzékelő alapján. Ha Hőmérsékletnél a szobaérzékelő döntsön, kapcsold be lent ezt: „Fűtés a szobaérzékelő alapján”. Egyes márkáknál (pl. Tado) az előbeállítások az egész otthonra vonatkoznak, nem a szobára: ott a(z) Hőmérséklet lehetőséget válaszd.",
+            "trv_boost": "Amíg a szoba hőt kér, a termosztátfejek a Fűtés közbeni hőmérsékletet kapják (alapértelmezés szerint a ház maximális hőmérséklete), így nyitva maradnak, amíg a szoba fel nem melegszik; máskor a célértéket kapják. A hőigény ilyenkor a szobaérzékelőből jön, a hideg és meleg tűréssel. Hőmérséklet-érzékelő kell a szobában. Csak a Hőmérséklet paranccsal.",
             "use_house_source": "Be: a szoba hője a ház hőforrásából jön (kazánra kötött radiátorok): amikor hőt kér, elindítja a kazánt (hacsak a következő lépésben nem másodlagos szoba), és csak akkor fűt, amikor a kazán megy. Ki: a szobának saját hője van (elektromos fűtő, hőszivattyú, légkondicionáló): nem indítja a kazánt, és akkor fűt, amikor a saját eszköze megy."
           }
         },
@@ -558,7 +570,7 @@
           "data_description": {
             "starts_house_source": "Be (alapértelmezés): amikor ez a szoba hőt kér, elindítja a ház hőforrását (a kazánt), mint minden szoba. Ki: másodlagos szoba. Soha nem indítja a kazánt saját magáért; a termosztátfejei, szelepei vagy relék ettől még kinyitnak, ha a célérték alatt van, így csak akkor kap hőt, amikor a kazán egy másik szobáért megy. Jó olyan szobáknak, amelyek ne legyenek hidegek, de nem kell meghatározott időre melegnek lenniük: beépített erkély, vendégszoba, előszoba, kamra. Enyhe napon a kazán keveset megy, így a szoba órákig a célértéke alatt maradhat. A fagyvédelem biztonsági okból ilyenkor is elindítja neki a kazánt. Nem számít bele a hőforrás indításához szükséges szobák számába.",
             "circuit": "A szoba fűtőköre (szivattyú- vagy zónaszelep-relé), a ház körei közül. A relé a kazán előtt kapcsol be, amikor a szoba hőt kér, és a kazán leállása után kapcsol ki, ha a kör egyik szobájának sincs rá szüksége. Üres: a szobának nincs köre.",
-            "top_up": "Ki (alapértelmezés). Be: amíg a kazán más szobákért megy, és ez a szoba kicsit a célértéke alatt van (a hiszterézisen belül, alapértelmezés szerint 0,3 °C, tehát még nem kér hőt), a termosztátfejei vagy a relé kinyit, és felfűt a célértékre. Hamarosan úgyis kérne hőt és újra elindítaná a kazánt: így a kazán ritkábban indul. Soha nem indítja és nem tartja futva a kazánt, nem számít bele a szükséges szobák számába, és körrel csak akkor fűt, ha az a kör már nyitva van. Nem működik kézi módosításkor, nyitott ablaknál, szünetben és az optimális leállítás alatt. A másodlagos szobánál, amely nem indítja a kazánt, elkapja a hőt, amíg a kazán más szobákért megy, így nem marad a célértéke alatt a következő indulásig."
+            "top_up": "Ki (alapértelmezés). Be: amíg a kazán más szobákért megy, és ez a szoba kicsit a célértéke alatt van (a hideg tűrésen belül, alapértelmezés szerint 0,3 °C, tehát még nem kér hőt), a termosztátfejei vagy a relé kinyit, és felfűt a célértékre. Hamarosan úgyis kérne hőt és újra elindítaná a kazánt: így a kazán ritkábban indul. Soha nem indítja és nem tartja futva a kazánt, nem számít bele a szükséges szobák számába, és körrel csak akkor fűt, ha az a kör már nyitva van. Nem működik kézi módosításkor, nyitott ablaknál, szünetben és az optimális leállítás alatt. A másodlagos szobánál, amely nem indítja a kazánt, elkapja a hőt, amíg a kazán más szobákért megy, így nem marad a célértéke alatt a következő indulásig."
           }
         },
         "room_circuit": {
@@ -574,26 +586,30 @@
           "title": "Be- / kikapcsolás",
           "description": "Az integráció a célérték körül be- és kikapcsolja a fűtést.",
           "data": {
-            "hysteresis": "Hiszterézis",
+            "hysteresis": "Hideg tűrés",
             "min_on_minutes": "Minimális bekapcsolási idő",
             "min_off_minutes": "Minimális kikapcsolási idő",
-            "inertia_control": "A megtanult tehetetlenség használata"
+            "inertia_control": "A megtanult tehetetlenség használata",
+            "tolerance_hot": "Meleg tűrés"
           },
           "data_description": {
-            "hysteresis": "A fűtés a célérték mínusz ennél az értéknél alacsonyabb hőmérsékletnél indul, és a célérték plusz ennél az értéknél magasabb hőmérsékletnél áll le.",
+            "hysteresis": "A fűtés akkor indul, amikor a szoba ennyivel a cél alá esik: 0,5 és 22-es cél esetén 21,5-nél indul. A fagyvédelemnél mindkét oldalon ez érvényes.",
             "min_on_minutes": "A minimális bekapcsolt idő. 0 olyan fűtőeszközökhöz, amelyeknek nem árt a rövid ciklus.",
             "min_off_minutes": "A minimális kikapcsolt idő két indítás között.",
-            "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a hiszterézis sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Maga a sáv marad a korlát. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a hiszterézis dönt."
+            "inertia_control": "Miután a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban leáll, ha a már leadott hő a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Leginkább lassú fűtéshez hasznos (öntöttvas radiátorok, padlófűtés). Kikapcsolva: csak a tűrések döntenek.",
+            "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
           }
         },
         "control_thermostat": {
           "title": "Termosztát",
           "description": "A termosztát tartja a hőmérsékletet; az integráció csak a szintet vagy a hőmérsékletet küldi el.",
           "data": {
-            "hysteresis": "Hiszterézis"
+            "hysteresis": "Hideg tűrés",
+            "tolerance_hot": "Meleg tűrés"
           },
           "data_description": {
-            "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): a beállított hőmérséklete alatt ennyivel kezdve, fölötte ennyivel befejezve fűtőnek számít, mint egy relé. A hőigény, a kazán, a fűtési idő, a tanulás és az optimális leállítás komfortérzete ebből számolódik."
+            "hysteresis": "Ez a termosztát nem jelzi, mikor fűt (nincs hvac_action): ennyivel a beállított hőmérséklet alatt fűtőnek számít, egészen a meleg tűrésig fölötte, mint egy relé. A hőigényhez, a kazánhoz, a fűtési időhöz, a tanuláshoz és az optimális leállítás komfortjához használt.",
+            "tolerance_hot": "Mennyivel a beállított hőmérséklet fölött számít még fűtőnek ez a termosztát: 0 a beállított hőmérsékletnél áll le. Amíg nincs beállítva, megegyezik a hideg tűréssel."
           }
         },
         "levels": {
@@ -654,7 +670,7 @@
             "room_users": "Használja"
           },
           "data_description": {
-            "temperature_sensors": "A szobában lévő érzékelők, a termosztát érzékelője helyett (pontosabb, ha a termosztát hőforrás mellett van). Hagyd üresen, ha a termosztát érzékelőjét szeretnéd használni; relék esetén kötelező, mert azoknak nincs érzékelőjük.",
+            "temperature_sensors": "A szobában lévő érzékelők: ezek adják a szoba hőmérsékletét. A reléknek nincs érzékelőjük, ezért náluk kötelező; termosztátnál hagyd üresen, ha a sajátját szeretnéd használni. Reléknél és a Be / ki parancsnál ezek döntik el, mikor kell fűteni. A Hőmérséklet vagy az Előbeállítás parancsnál a termosztát dönt a saját érzékelője alapján; ha ezek az érzékelők döntsenek, kapcsold be ezt: „Fűtés a szobaérzékelő alapján” (Eszközök, csak a Hőmérséklet paranccsal).",
             "calibration_mode": "A fenti szobai hőmérséklet-érzékelő kell hozzá. Eltolás: a termosztátfej érzékelőjét korrigálja. Külső hőmérséklet: a szoba hőmérsékletét beírja a termosztátfejbe (ha támogatja). Egyébként ki.",
             "occupancy_sensors": "A szoba mozgás- / jelenlétérzékelői: ha a szoba egy ideig üres, eco szintre áll akkor is, ha valaki otthon van. Hagyd üresen azoknál a szobáknál, amelyek csak az ütemezést kövessék.",
             "humidity_sensor": "Csak a penészkockázat riasztáshoz: a szoba páratartalma a ház kültéri hőmérsékletével megadja a páratartalmat a leghidegebb falnál. Enélkül (vagy kültéri hőmérséklet nélkül) nem megy penészriasztás.",
@@ -676,18 +692,20 @@
           }
         },
         "windows": {
-          "title": "Ablakok és ajtók",
+          "title": "Ablakok és más hőforrások",
           "data": {
             "window_sensors": "Ablakérzékelők",
             "linked_window_sensors": "Más szobák ablakai",
             "window_drop_detect": "Nyitott ablak felismerése a hőmérsékletből",
-            "other_heat": "Más eszközök, amelyek fűtik a szobát"
+            "other_heat": "Más eszközök, amelyek fűtik a szobát",
+            "second_devices": "Második készülék"
           },
           "data_description": {
             "window_sensors": "A szoba ablakai és ajtói. Hagyd üresen, ha nincs ilyen (az alábbi hőmérsékletesés-felismerés segíthet).",
             "linked_window_sensors": "Más szobák ablakai, amelyek ezt is hűtik, pl. a nappali erkélyajtaja az előszobának.",
             "window_drop_detect": "A gyors hőmérsékletesést 15 percig nyitott ablaknak veszi. Hasznos ablakérzékelő nélküli szobákban.",
-            "other_heat": "Eszközök, amelyekkel te magad fűtöd ezt a szobát, pl. egy split klíma. Amíg valamelyik fűt (fűtés módban; automata módban csak akkor, ha azt jelzi, hogy fűt), a szoba nem fűt a saját eszközeiből, mint nyitott ablaknál fagyvédelmen, és közben nem tanul semmit. Az SHC csak olvassa őket, soha nem kapcsolja. Nem lehet a szoba saját eszköze."
+            "other_heat": "Eszközök, amelyekkel te magad fűtöd ezt a szobát, pl. egy split klíma. Amíg valamelyik fűt (fűtés módban; automata módban csak akkor, ha azt jelzi, hogy fűt), a szoba nem fűt a saját eszközeiből, mint nyitott ablaknál fagyvédelmen, és közben nem tanul semmit. Az SHC csak olvassa őket, soha nem kapcsolja. Nem lehet a szoba saját eszköze.",
+            "second_devices": "Egy másik készülék, amely a szoba saját fűtése mellett fűtheti a szobát, pl. légkondicionáló, levegő-levegő hőszivattyú, elektromos fűtőtest vagy infrapanel (termosztát vagy relé, például okos konnektor). Az SHC maga kapcsolja. Hagyd üresen, ha a szobának nincs ilyenje. Nem a szoba saját készüléke, és nem is a szobát fűtő egyéb eszközök egyike."
           }
         },
         "schedule": {
@@ -730,11 +748,11 @@
           "data": {
             "temperature_aggregation": "Több érzékelő",
             "calibration_entities": "Kalibrációs entitások",
-            "hysteresis": "Hiszterézis"
+            "hysteresis": "Hideg tűrés"
           },
           "data_description": {
             "temperature_aggregation": "Több érzékelő esetén: átlag, a leghidegebb vagy a medián.",
-            "calibration_entities": "A termosztátfejek szám entitásai (eltolás vagy külső hőmérséklet).",
+            "calibration_entities": "A termosztátfejek szám entitásai (eltolás vagy külső hőmérséklet). Például number.bedroom_trv_local_temperature_calibration az eltoláshoz, number.bedroom_trv_external_temperature_input a külső hőmérséklethez. Külső hőmérsékletnél magát a termosztátfejet is be kell állítani, hogy azt használja.",
             "hysteresis": "Szobaérzékelővel ez dönt a fagyvédelemről: ez alatt a termosztátfejek nyitásra kényszerülnek, a fagyvédelem plusz ez az érték eléréséig. Az „Utántöltés, amíg a kazán megy” opcióval: amíg a kazán más szobákért megy, a szoba utántöltést kap, ha a célértéke alatt ennél kisebb mértékben van (még nem kér hőt)."
           }
         },
@@ -804,16 +822,18 @@
         },
         "control_boost": {
           "title": "Fűtés a szobaérzékelő alapján",
-          "description": "Amíg a szoba hőt kér, a termosztátfejek a Fűtés közbeni hőmérsékletet kapják, máskor a célértéket. A szoba a célérték mínusz hiszterézistől a célérték plusz hiszterézisig kér hőt, a szobaérzékelő mérése szerint.",
+          "description": "Amíg a szoba hőt kér, a termosztátfejek a Fűtés közbeni hőmérsékletet kapják, máskor a célértéket. A szoba a célérték mínusz hideg tűréstől a célérték plusz meleg tűrésig kér hőt, a szobaérzékelő mérése szerint.",
           "data": {
             "trv_boost_temperature": "Hőmérséklet fűtés közben",
-            "hysteresis": "Hiszterézis",
-            "inertia_control": "A megtanult tehetetlenség használata"
+            "hysteresis": "Hideg tűrés",
+            "inertia_control": "A megtanult tehetetlenség használata",
+            "tolerance_hot": "Meleg tűrés"
           },
           "data_description": {
             "trv_boost_temperature": "A termosztátfejeknek küldi, amíg a szoba hőt kér; soha nem a célérték alatt és soha nem a ház vagy a termosztátfejek maximális hőmérséklete fölött. Üres = a ház maximális hőmérséklete.",
-            "hysteresis": "A szoba a célérték mínusz ez az érték alatt kér hőt, és a célérték plusz ez az érték fölött áll le, a szobaérzékelő mérése szerint.",
-            "inertia_control": "Ha a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban véget ér, ha a már leadott hő magától a hiszterézissáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. A sáv marad a határ. Ki: csak a hiszterézis dönt."
+            "hysteresis": "A szoba akkor kér hőt, amikor érzékelői ennyivel a cél alatt mérnek: 0,5 és 22-es cél esetén 21,5-től. A fagyvédelemnél mindkét oldalon ez érvényes.",
+            "inertia_control": "Ha a szoba megtanulta, milyen lassan reagál a fűtése, a fűtés kicsit korábban véget ér, ha a már leadott hő magától a sáv tetejére vinné a szobát, és kicsit korábban indul, ha a szoba a hő megérkezése előtt a sáv aljára esne. Ki: csak a tűrések döntenek.",
+            "tolerance_hot": "A fűtés akkor áll le, amikor a szoba ennyivel a cél fölé emelkedik: 0 a célnál állítja le, 0,3 és 22-es cél esetén 22,3-nál. Az érzékelő lépésénél kisebb érték úgy hat, mint a lépés (0,5-ös érzékelőnél a 0,1 úgy hat, mint 0,5). Amíg nincs beállítva, megegyezik a hideg tűréssel."
           }
         },
         "occupancy": {
@@ -851,6 +871,62 @@
             "occupied_minutes": "Mennyi ideig kell valakinek megszakítás nélkül jelen lennie, mielőtt a szoba megemelkedik. 0 = azonnal. Egy rövid látogatás (valaki elvesz valamit és kimegy) nem emeli meg, és a mozgások között kikapcsoló mozgásérzékelő újraindítja a számlálást: jobb egy jelenlét-érzékelő (mmWave). Újraindítás után a szoba új jelenlétre vár.",
             "occupied_end_minutes": "Mennyi ideig kell üresnek lennie a szobának, mielőtt újra az ütemezést követi."
           }
+        },
+        "second": {
+          "title": "Második készülék",
+          "data": {
+            "second_instead": "Helyette használva, feltétel szerint",
+            "second_help": "Segítségként használva"
+          },
+          "data_description": {
+            "second_instead": "Amíg egy feltétel teljesül (napelemes többlet, olcsó áram, a kinti hőmérséklet vagy egy saját entitás), ez a készülék fűti a szobát a saját fűtése helyett, amely visszalép; a szoba ilyenkor semmit sem kér a ház hőforrásától. Egyébként a készülék kikapcsolva marad. Szelep nélküli radiátoroknál nem érhető el: mindig fűtenek, amikor a kazán megy. Az Egész ház zónában a hőforrás az egész házra leáll, amíg a feltétel teljesül.",
+            "second_help": "Amíg a szoba jóval a célja alatt van, ez a készülék a szoba fűtésével együtt fűt, és a cél közelében leáll. Lassú fűtésnél hasznos, például padlófűtésnél."
+          }
+        },
+        "second_details": {
+          "title": "Második készülék: hogyan használja",
+          "data": {
+            "second_command": "Hogyan vezérli a termosztátot",
+            "second_criterion": "Helyette használva, amíg",
+            "second_switch_minutes": "Váltás, ha a feltétel ennyi ideig fennáll",
+            "second_offset": "Plusz fok a második készüléken",
+            "second_help_below": "Segít, ha a szoba ennyivel a cél alatt van",
+            "second_help_optimal_start": "Segít az optimális indításnál is",
+            "second_help_criterion": "Csak akkor segít, ha egy feltétel teljesül"
+          },
+          "data_description": {
+            "second_command": "Hőmérséklet: megkapja a szoba hőmérsékletét, és a saját érzékelőjével tartja (a legtöbb légkondicionáló). Be / ki: a szoba hőmérséklet-érzékelője kapcsolja be és ki a szoba tűréseivel, és bekapcsolva a szoba célját kapja plusz 2 °C-kal (a ház maximumán belül), hogy fűtsön. A relét mindig a szoba hőmérséklete kapcsolja.",
+            "second_criterion": "Ami miatt a második készülék fűt a szoba saját fűtése helyett. A Napelemes többlet és az Olcsó áram a ház érzékelőit használja (Energia beállítások), az Enyhe kint és a Hideg kint a ház kinti hőmérsékletét, a Saját entitás bármely bekapcsolt kapcsolót, segédet vagy bináris érzékelőt. Az értéket a következő űrlapon adod meg.",
+            "second_switch_minutes": "Mennyi ideig kell a feltételnek változva maradnia, mielőtt a szoba vált, hogy egy felhő ne kapcsolja ide-oda. 0 = azonnal.",
+            "second_offset": "Amíg a második készülék helyette fűt, a célja ennyivel magasabb, pl. a 2 a 19 °C-ból 21 °C-ot csinál, hogy az energia hőként tárolódjon. Nem Távol módban és fagyvédelemnél, soha a maximális hőmérséklet fölött. Ennél a készüléknél a ház többlet-igazítását váltja ki (a kettő nem adódik össze). 0 = ugyanaz a cél.",
+            "second_help_below": "A második készülék akkor indul, amikor a szoba ennyivel a célja alatt van, és a cél közelében áll le (a szoba hideg tűrése a cél alatt, vagy ennek az értéknek a fele, ha az kisebb).",
+            "second_help_optimal_start": "Optimális indításnál a második készülék a kezdetektől segít, így a szoba hamarabb eléri a szintjét.",
+            "second_help_criterion": "A második készülék csak addig segít, amíg egy feltétel teljesül (napelemes többlet, olcsó áram...), amelyet a következő űrlapon választasz."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Második készülék: mikor segíthet",
+          "data": {
+            "second_criterion": "Csak akkor segít, amíg",
+            "second_switch_minutes": "Váltás, ha a feltétel ennyi ideig fennáll"
+          },
+          "data_description": {
+            "second_criterion": "A Napelemes többlet és az Olcsó áram a ház érzékelőit használja (Energia beállítások), az Enyhe kint és a Hideg kint a ház kinti hőmérsékletét, a Saját entitás bármely bekapcsolt kapcsolót, segédet vagy bináris érzékelőt. Az értéket a következő űrlapon adod meg.",
+            "second_switch_minutes": "Mennyi ideig kell a feltételnek változva maradnia, mielőtt számít, hogy egy felhő ne kapcsolja ki-be a segítséget. 0 = azonnal."
+          }
+        },
+        "second_criterion": {
+          "title": "Második készülék: a feltétel",
+          "data": {
+            "second_pv_threshold": "Napelemes többlet ettől",
+            "second_outdoor": "Kinti hőmérséklet",
+            "second_criterion_entity": "Entitás"
+          },
+          "data_description": {
+            "second_pv_threshold": "Az érték, amelyet a ház napelemes többlet-érzékelőjének el kell érnie. Gondolj a második készülék teljesítményére: a hálózatba betáplált teljesítmény érzékelője leesik, amint a készülék elindul, és a szoba ide-oda váltana; a panelek termelése ezt elkerüli.",
+            "second_outdoor": "Enyhe kint: akkor használja, ha kint melegebb van ennél. Hideg kint: ha hidegebb. Az 5 °C csak kezdőérték: add meg azt a kinti hőmérsékletet, amelytől ez a készülék neked elég jól vagy elég olcsón fűt.",
+            "second_criterion_entity": "Akkor használja, amíg ez az entitás be van kapcsolva: egy saját bináris érzékelő, segéd vagy kapcsoló."
+          }
         }
       },
       "abort": {
@@ -862,8 +938,8 @@
         "invalid_schedule": "Érvénytelen ütemezés.",
         "helper_required": "Válaszd ki az ütemezés segédet.",
         "sensor_required": "A reléknek szükségük van a szoba hőmérséklet-érzékelőjére.",
-        "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet.",
-        "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is.",
+        "entity_in_room": "A(z) {entity} entitást már vezérli: {owner}. Egy eszközt csak egy szoba vezérelhet. Ha több szobát fűt, tarts meg egyetlen szobát, és add hozzá mindegyik hőmérséklet-érzékelőjét. Ha itt szeretnéd használni, előbb távolítsd el onnan.",
+        "entity_is_source": "A(z) {entity} a(z) {owner} hőforrása. Nem lehet egyben egy szoba eszköze is. Ha szelep nélküli radiátorokat is fűt, vegyél fel nekik egy szobát „Kapcsoló (relé)” fűtéssel, kiválasztott relé nélkül, vagy termosztátnál állítsd be a háznál ezt: „A hőforrás készenléti hőmérséklete”.",
         "entity_is_gt_heater": "A(z) {entity} egy Generic Thermostat relé, amelyet a(z) {owner} használ. Itt nem vezérelhető.",
         "room_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelője. Válassz egy szobán belüli érzékelőt.",
         "humidity_sensor_is_outdoor": "A(z) {entity} a(z) {owner} kültéri érzékelőjének vagy időjárás entitásának eszközén van: kint mér. Válassz páratartalom-érzékelőt a szobában.",
@@ -878,7 +954,16 @@
         "room_users_own_device": "A szoba termosztátja vagy relé nem tudja megmondani, ki használja.",
         "no_relay_needs_source": "Relé nélkül a szobának szüksége van a ház hőforrására: a radiátorai a kazánnal fűtenek.",
         "picture_too_large": "A kép {size} MB méretű. Válassz legfeljebb 1 MB-osat: a kártya változtatás nélkül tölti be, telefonon is.",
-        "picture_not_usable": "Ez a kép nem használható. Válassz egy JPEG, PNG, WebP, AVIF, GIF vagy SVG fájlt a Home Assistant médiatárából."
+        "picture_not_usable": "Ez a kép nem használható. Válassz egy JPEG, PNG, WebP, AVIF, GIF vagy SVG fájlt a Home Assistant médiatárából.",
+        "own_second_device": "Ez a készülék a szoba második készüléke (Második készülék űrlap): előbb onnan vedd ki.",
+        "second_own_device": "Ez a szoba egyik saját készüléke: a második készülék egy másik.",
+        "second_other_heat": "Ez a készülék a szobát fűtő egyéb eszközök között van: egy készülék vagy a második készülék (az SHC kapcsolja), vagy olyan, amelyet te használsz (az SHC csak olvassa).",
+        "second_use_needed": "Válaszd ki, hogyan használja a második készüléket: helyette, segítségként vagy mindkettő.",
+        "second_needs_sensor": "Egy relét, vagy egy be- és kikapcsolt termosztátot a szoba hőmérséklete kapcsol: a szobának hőmérséklet-érzékelő kell (Érzékelők űrlap).",
+        "second_needs_pv": "A napelemes többlethez kell a ház napelemes többlet-érzékelője (a ház beállításai, Energia).",
+        "second_needs_price": "Az olcsó áramhoz kell a ház árérzékelője és alacsony ára (a ház beállításai, Energia).",
+        "second_needs_outdoor": "A kinti hőmérséklethez kell egy kinti érzékelő vagy időjárás-entitás a házban (a ház beállításai, Időjárás és szezon).",
+        "second_no_heat": "{entity} nem rendelkezik fűtés üzemmóddal (csak auto vagy heat/cool): hűthetné a szobát, ezért nem lehet a második készülék."
       }
     },
     "scenario": {
@@ -963,6 +1048,7 @@
           "valve_exercise": "Szelepmozgatás",
           "window_open": "Nyitott ablak",
           "other_heat": "Más eszköz fűti",
+          "device_mode": "Kézi hűtés (vagy ventilátor): nem vezérli",
           "manual_override": "Kézi módosítás",
           "vacation": "Szabadság",
           "house_away": "Away mód",
@@ -992,6 +1078,9 @@
       },
       "cooling_rate": {
         "name": "Hűlési sebesség"
+      },
+      "second_heating_runtime": {
+        "name": "A második készülék fűtési ideje"
       }
     },
     "binary_sensor": {
@@ -1046,6 +1135,23 @@
             "state": {
               "primary": "Elsődleges",
               "secondary": "Másodlagos"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Második készülék",
+        "state": {
+          "auto": "Automatikus",
+          "primary": "Fő fűtés",
+          "secondary": "Második készülék"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "Használatban",
+            "state": {
+              "instead": "Helyette",
+              "help": "Segít"
             }
           }
         }
@@ -1250,7 +1356,7 @@
         "guests": "Vendégek",
         "vacation": "Szabadság",
         "reevaluate": "Újraértékelés",
-        "automatic": "Automatikus (kézi módosítások törlése)"
+        "automatic": "Módosítások törlése"
       }
     },
     "occupancy_mode": {
@@ -1274,6 +1380,21 @@
         "garage": "Garázs vagy műhely",
         "other": "Másik helyiség",
         "media": "A médiatárból"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Hőmérséklet (ő tartja)",
+        "hvac_mode": "Be / ki a szoba érzékelője szerint"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Napelemes többlet",
+        "cheap_power": "Olcsó áram",
+        "mild": "Enyhe kint",
+        "cold": "Hideg kint",
+        "entity": "Saját entitás"
       }
     }
   },

@@ -45,6 +45,13 @@ and learns five numbers:
   giving heat for a while. Radiators: usually 10 – 30 minutes; floor heating:
   hours. Nothing has to be set: it is learned.
 
+In a **heavy room** (brick, concrete) the walls take part of the heat: it warms up fast
+at first, then slower. The room follows them too, once they are clearly seen in its
+measurements. **TRVs and thermostats that regulate by themselves** say that they
+heat also while almost closed, so such a room learns only from the heating on the way to
+the target. Nothing has to be set for either. Details in
+[How the integration learns](../learning.md#11-the-walls-and-thermostats-that-regulate-by-themselves).
+
 **Example** (values assumed for the example): heating 2 °C per hour, no
 weather curve, loss 0.05
 per hour per degree of difference, inertia 30 minutes. At 19 °C inside and 5 °C
@@ -67,7 +74,8 @@ outside the cold season (mode Off or Summer, outside the season).
 **Until it is learned** (4 hours with heating and 4 hours without, usually
 within the first day) a safe value is used: 60 minutes per degree, no inertia.
 The card shows *learning…* with two bars, *with heating 2 of 4 h* and
-*without heating 1 of 4 h*, and below them *default 60 min/1°C*.
+*without heating 1 of 4 h*, and below them *default 60 min/1°C*. Once learned, a
+room stays learned, also through weeks with little heating.
 
 **Without an outdoor temperature** in the house, the heat loss is learned as a
 constant number of degrees per hour, and no weather curve is learned.
@@ -106,6 +114,11 @@ minutes the start is at 07:00 − 120 = **05:00** (without the limit it would be
 The integration wakes up exactly at the calculated start, not only at the
 periodic check.
 
+**The time on the card in the evening.** The card shows when the start is
+expected, counting that the room cools down until then. The start itself is worked
+out from the temperature of the moment, so the time shown may still move a little
+overnight.
+
 **Beware of waits that are not learned.** The learned minutes start when the
 room really heats. The time the room asks for heat while the source waits (the
 minimum off time, *Rooms needed to start the heat source* above 1, a secondary
@@ -117,7 +130,7 @@ the target later.
 Before a change to a **colder** level:
 
 1. **The comfort** of the current level: the level minus the *tolerance*. The
-   tolerance is the `cold_tolerance` of Generic Thermostat, the hysteresis for
+   tolerance is the `cold_tolerance` of Generic Thermostat, the cold tolerance for
    relays and thermostats without `hvac_action`, and the *Optimal stop
    tolerance* for the other thermostats.
 2. **How long the room can go without heat** until it falls to the comfort,
@@ -140,7 +153,7 @@ default limit of 30 minutes, it starts at **21:30**.
 ## Starting and stopping by the inertia
 
 Only for rooms the integration switches on and off itself: a relay, a
-thermostat commanded *On / off (hvac mode)*, or TRVs with *Heat by the room sensor* (below). The hysteresis keeps the room in a
+thermostat commanded *On / off (hvac mode)*, or TRVs with *Heat by the room sensor* (below). The cold and hot tolerance keep the room in a
 band, e.g. 20.7 – 21.3 °C around 21 °C. Without anything else, the heating stops
 at 21.3 °C and the radiators, still hot, push the room higher; it starts again
 at 20.7 °C and the room still falls until the radiators are warm.
@@ -153,8 +166,13 @@ step), once the room has learned its model:
 - it **starts** as soon as the room would fall to the bottom of the band
   before the heat arrives.
 
-The band stays the limit: at 21.3 °C it always stops, at 20.7 °C it always
-starts, and the minimum on / off times still apply. While stopped early and
+The first rule also holds below the band, while the room warms up from a colder
+level: a floor may already hold enough heat with the room still at 19.5 °C. The
+heating then stops there, and starts again as soon as the heat on its way no
+longer takes the room to the target (21 °C). There only the heat already given counts,
+not the sun expected later: a cold room does not wait for the sun. At 21.3 °C it always stops, and the
+minimum on / off times still apply. At the frost protection, and in a room as cold
+as it, the heating is never stopped early. While stopped early and
 below the target, the card says *stopped early: the heat already given still
 takes the room to ~21.3°*.
 
@@ -171,7 +189,7 @@ the start with the code of the integration; days 5 – 20 between 08:00 and
 23:00, three runs with different weather. Radiators 20 min: h 2.5 °C/h,
 k 0.06; 30 and 60 min: h 2, k 0.05; floor: h 1.6, k 0.04.
 
-| Room (relay, hysteresis 0.3 °C) | Mean distance from the target, band alone → with the inertia | Time more than 0.5 °C above / below the target, band alone → with the inertia | Starts per hour |
+| Room (relay, tolerances 0.3 °C) | Mean distance from the target, band alone → with the inertia | Time more than 0.5 °C above / below the target, band alone → with the inertia | Starts per hour |
 |---|---|---|---|
 | Radiators, inertia 20 min | 0.24 → 0.19 – 0.20 °C | 0.3 – 0.8 % / 0.7 – 1.1 % → 0 / 0 – 0.2 % | 0.45 → 0.50 |
 | Radiators, inertia 30 min | 0.26 → 0.21 °C | 2.0 – 2.4 % / 2.4 – 2.9 % → 0 / 1.8 – 2.1 % | 0.31 → 0.36 |
@@ -182,8 +200,19 @@ The slower the heating, the larger the gain: little for ordinary radiators, the
 deviation halved for floor heating. The heating ran as long or less (floor:
 52 – 55 % of the time → 43 – 45 %), since no heat goes above the band.
 
+Stopping below the band matters mostly for a strong floor heating that needs only
+a few minutes a day. Simulation (112 fictional rooms of 8 kinds, 14 of each, 0 – 3 °C
+colder at night, weather between −8 and 13 °C, days 8 – 21, from 06:30 to 22:30),
+without and with it:
+
+| Rooms | Highest above the target | Time more than 0.5 °C above | Within the cold tolerance in the morning |
+|---|---|---|---|
+| Strong floor (4 – 9 °C/h, inertia 70 – 150 min) | 2.4 → 1.1 °C | 54 → 18 % | 12 → 24 min after the time |
+| Ordinary floor (0.9 – 2 °C/h, inertia 120 – 260 min) | 0.9 → 0.5 °C | 13 → 2 % | 150 → 152 min |
+| Electric, radiators, cast iron, TRVs | 0.4 – 0.6 °C, the same (within 0.05 °C) | 0.5 – 3 → 0.5 – 1.5 % | the same (within a minute) |
+
 **TRVs heated by the room sensor** (*Heat by the room sensor*): the room sensor
-decides the heat demand with the hysteresis, like a relay, so the learned
+decides the heat demand with the tolerances, like a relay, so the learned
 inertia works the same way there. In a simulation of TRVs that follow 3
 minutes later (otherwise the same assumptions as above):
 

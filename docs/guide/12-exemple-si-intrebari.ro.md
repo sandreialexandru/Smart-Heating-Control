@@ -52,7 +52,7 @@ niciunul, o oprește.
 **Ce există:** radiatoare electrice pe prize smart, senzori de temperatură în fiecare
 cameră, panouri fotovoltaice cu senzor de putere exportată.
 
-1. Fiecare cameră: *Comutator (releu)*, priza, histerezis 0,3 °C, timpi minimi
+1. Fiecare cameră: *Comutator (releu)*, priza, toleranțe 0,3 °C, timpi minimi
    0, senzorul camerei (obligatoriu).
 2. Opțiuni → *Energie*: senzorul de surplus, *Surplus de la* 1000 W, *Ajustare
    cu surplus* +1 °C.
@@ -157,6 +157,29 @@ centrala; când nicio cameră a unui circuit nu mai are nevoie, întâi se
 oprește centrala, apoi se închide circuitul. Dacă un releu de circuit e scos
 mai târziu din casă, camerele lui sunt semnalate în *Setări → Reparații*.
 
+### J. TRV-uri pe centrală și un aer condiționat pe surplus solar
+
+**Ce există:** TRV-uri în sufragerie pe o centrală pe gaz, un aer condiționat
+în aceeași cameră (pompă de căldură pe încălzire), panouri solare cu un senzor
+al producției.
+
+1. Opțiuni → *Energie*: *Senzor surplus fotovoltaic*.
+2. Sufragerie → *Ferestre și alte surse de căldură*: *Al doilea aparat* = aerul condiționat.
+3. După program: *Folosește-l în loc, după o condiție*; *Folosit în loc cât
+   timp* = *Surplus solar*; *Surplus solar de la* = 1500 W (panourile trebuie
+   să acopere aerul condiționat, cam 1000 W, și să mai rămână); *Grade în plus*
+   = 1.
+
+Într-o zi însorită, după ce panourile dau 1500 W timp de 15 minute, aerul
+condiționat încălzește sufrageria la 22 °C (acasă 21 + 1), iar TRV-urile se
+închid; centrala pornește doar pentru celelalte camere. Când pleacă soarele,
+aerul condiționat se oprește și încălzesc din nou TRV-urile. Cardul arată
+*Încălzește cu AC sufragerie · surplus solar* și butoanele `Automat |
+Principal | Al doilea` pentru o alegere de mână.
+
+Cu *Folosește-l ca ajutor* pornit și el, seara aerul condiționat ajută și
+caloriferele când camera e cu peste 1 °C sub țintă.
+
 ## Întrebări frecvente
 
 **Trebuie adăugate camere?**
@@ -204,9 +227,21 @@ scăderea temperaturii.
 Aproape totul se păstrează; nu se păstrează doar limitele TRV învățate de pe
 dispozitiv ([capitolul 9](09-ferestre-manual-siguranta.ro.md#repornirea-home-assistant)).
 
+**Cardul lipsește pe telefon („Custom element doesn't exist”), dar pe calculator merge.**
+Aplicația păstrează o copie veche a paginii. În aplicația Home Assistant:
+*Settings → Companion app → Troubleshooting → Reset frontend cache*, apoi
+aplicația se închide complet și se deschide din nou. În browser: pagina se
+reîncarcă cu Ctrl + F5.
+
 **Merge cu mai multe case?**
 Da, fiecare casă e o intrare separată a integrării. Serviciile casei cer atunci
 `config_entry_id`.
+
+**Există un aer condiționat (sau un radiator) lângă calorifere. Îl poate folosi SHC?**
+Da, ca *Al doilea aparat* al camerei: în locul caloriferelor cât timp o condiție
+e îndeplinită (surplus solar, curent ieftin, temperatura de afară, o entitate
+proprie), sau ca ajutor când camera e mult sub țintă. Vezi [al doilea aparat al
+camerei](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei) și exemplul J.
 
 **Merge pentru răcire (aer condiționat)?**
 Nu. Integrarea e pentru încălzire.
@@ -220,3 +255,7 @@ Nu. Integrarea e pentru încălzire.
 4. **Butonul *Reevaluează*** (casa), ca decizia să fie recalculată imediat.
 5. **Diagnosticul** (pagina integrării, ⋮), atașat la raportarea unei probleme
    pe GitHub: are configurația și ultimele 100 de decizii.
+6. **Jurnalul de depanare**, când un dispozitiv nu face ce trebuie (pagina
+   integrării, ⋮ → *Enable debug logging*): se așteaptă până
+   apare problema, apoi se oprește, iar Home Assistant descarcă jurnalul. Vezi
+   [capitolul 11](11-entitati-si-servicii.ro.md#jurnalul-de-depanare).

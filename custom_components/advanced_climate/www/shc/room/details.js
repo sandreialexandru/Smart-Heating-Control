@@ -13,6 +13,7 @@ const DEVICE_ICONS = {
   window: "window-closed-variant",
   window_linked: "window-closed-variant",
   other_heat: "heat-wave",
+  second_device: "swap-horizontal",
   occupancy: "motion-sensor",
   user: "account",
   calibration: "tune-vertical",
@@ -61,6 +62,10 @@ export const DetailsMixin = (Base) =>
           }</dd></div>`
         : "";
       const runtimeHtml = runtime ? `<div>${this._runtimeButton(e.heating_runtime, "dt")}</div>` : "";
+      // The heating time of the second device, in the same period, apart from the room's own.
+      const secondRuntime = this._state(e.second_heating_runtime)
+        ? `<div>${this._runtimeButton(e.second_heating_runtime, "dt", "second_label")}</div>`
+        : "";
       const temps = `<dl class="details">
           ${dl(this._t("room_temp"), esc(this._temp(a.current_temperature)))}
           ${dl(
@@ -91,7 +96,7 @@ export const DetailsMixin = (Base) =>
             : ""
         }`;
       const program = estimate ? `<dl class="details">${estimate}</dl>` : "";
-      const heating = `<dl class="details">${this._heatingHtml(a, dl)}${runtimeHtml}</dl>`;
+      const heating = `<dl class="details">${this._heatingHtml(a, dl)}${runtimeHtml}${secondRuntime}</dl>`;
       const learning = this._learnHtml(e, a);
       const html = `${a.schedule_error ? `<p class="error">${esc(a.schedule_error)}</p>` : ""}
         <div class="dgroups">
@@ -115,8 +120,19 @@ export const DetailsMixin = (Base) =>
       const yesNo = (on) => this._t(on ? "hd_yes" : "hd_no");
       let html =
         dl(this._t("asks_heat"), esc(`${yesNo(a.heat_demand)}${since(a.demand_since)}`)) +
-        dl(this._t("heating"), esc(`${yesNo(a.heating)}${since(a.heating_since)}`));
+        dl(this._t("heating"), `${esc(`${yesNo(a.heating)}${since(a.heating_since)}`)}${this._warmedHtml(a)}`);
       return html;
+    }
+
+    /** How much the room warmed since it began to heat ("+0.2° · from 22.2°"), only while it heats. */
+    _warmedHtml(a) {
+      const from = num(a.heating_from);
+      const now = num(a.current_temperature);
+      if (!a.heating || from === null || now === null) return "";
+      // Of the values as shown, so that the start and the change give the temperature of the room.
+      const change = Number(now.toFixed(1)) - Number(from.toFixed(1));
+      const text = `${change < -0.05 ? "−" : "+"}${Math.abs(change).toFixed(1)}° · ${this._t("hd_from").replace("{temp}", this._temp(from))}`;
+      return `<small class="sub">${esc(text)}</small>`;
     }
 
     /** Humidity of the room and at its coldest wall (with a humidity sensor). */
@@ -160,7 +176,7 @@ export const DetailsMixin = (Base) =>
         let body;
         if (learned) {
           body = esc(
-            err === null ? this._t("learn_state_done_short") : this._t("learn_state_done").replace("{err}", `${err.toFixed(2)} ${deg}`)
+            err === null ? this._t("learn_state_done_short") : this._t("learn_state_done").replace("{err}", `${err.toFixed(2)}\u00a0${deg}`)
           );
         } else {
           // The hours seen so far, of the hours needed with and without heating.
@@ -244,10 +260,11 @@ export const DetailsMixin = (Base) =>
       const on = [start];
       const off = [start];
       const reached = [];
-      let [tOn, qOn, tOff, qOff] = [start, 0, start, 1];
+      let [tOn, qOn, wOn] = [start, 0, model.wall];
+      let [tOff, qOff, wOff] = [start, 1, model.wall];
       for (let minute = 1; minute <= 360 && reached.length < 3; minute++) {
-        [tOn, qOn] = modelMinute(model, tOn, qOn, 1, out);
-        [tOff, qOff] = modelMinute(model, tOff, qOff, 0, out);
+        [tOn, qOn, wOn] = modelMinute(model, tOn, qOn, 1, out, 0, wOn);
+        [tOff, qOff, wOff] = modelMinute(model, tOff, qOff, 0, out, 0, wOff);
         on.push(tOn);
         off.push(tOff);
         while (reached.length < 3 && tOn >= start + (reached.length + 1) * degree) reached.push(minute);
@@ -274,6 +291,7 @@ export const DetailsMixin = (Base) =>
         .map((m) => `<line x1="${x(m)}" x2="${x(m)}" y1="0" y2="${H}" style="stroke:var(--ac-line)" vector-effect="non-scaling-stroke"/>`)
         .join("");
       const steps = reached.map((m, i) => `+${i + 1}° ${this._duration(m)}`).join(" · ");
+      const stepsHtml = reached.map((m, i) => `<span class="step">+${i + 1}° ${esc(this._duration(m))}</span>`).join(" · ");
       const outText = out === null ? "" : this._t("learn_warm_out").replace("{out}", this._temp(+fromC(out).toFixed(1)));
       return `<div class="lcurve link" ${this._more(heat.entity_id)}>
           <dt>${esc(this._t("learn_warm"))}<small class="sub">${esc(
@@ -285,7 +303,7 @@ export const DetailsMixin = (Base) =>
             <polyline points="${line(on)}" fill="none" style="stroke:var(--ac-hot)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
             ${dots}
           </svg>
-          <small class="lcurve-legend"><span class="on">${esc(this._t("learn_warm_on"))}${steps ? `: ${esc(steps)}` : ""}</span>
+          <small class="lcurve-legend"><span class="on">${esc(this._t("learn_warm_on"))}${steps ? `: ${stepsHtml}` : ""}</span>
             <span class="off">${esc(this._t("learn_warm_off"))}</span></small></dd>
         </div>`;
     }
@@ -313,7 +331,7 @@ export const DetailsMixin = (Base) =>
       } else if (st.state === "unavailable" || st.state === "unknown") {
         value = this._t(st.state === "unavailable" ? "dev_unavailable" : "dev_unknown");
         bad = true;
-      } else if (role === "thermostat") {
+      } else if (role === "thermostat" || (role === "second_device" && entityId.startsWith("climate."))) {
         const at = st.attributes || {};
         const parts = [];
         if (num(at.current_temperature) !== null) parts.push(this._temp(at.current_temperature));
@@ -329,7 +347,7 @@ export const DetailsMixin = (Base) =>
         value = this._label(st);
       } else if (role === "occupancy") {
         value = this._t(st.state === "on" ? "dev_present" : "dev_clear");
-      } else if (role === "switch") {
+      } else if (role === "switch" || role === "second_device") {
         value = this._t(st.state === "on" ? "on" : "off");
       } else {
         const unit = st.attributes?.unit_of_measurement || "";

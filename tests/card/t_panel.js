@@ -766,6 +766,39 @@ test("rooms grouped by floor or by circuit, in the list, the schedule and the de
   await p.evaluate(() => { localStorage.removeItem("shc-panel-group"); localStorage.removeItem("shc-panel-tab"); });
 });
 
+test("phone: room between the house and the list, between the rooms, more above each floor; an open room right under the top", async (p) => {
+  const rooms = [
+    { id: "r1", name: "Bedroom", area: "bed", devices: [["climate.bed", "thermostat"]] },
+    { id: "r2", name: "Kid", area: "kid", devices: [["climate.kid", "thermostat"]] },
+    { id: "r3", name: "Living", area: "living", devices: [["climate.living", "thermostat"]] },
+  ];
+  const areas = { bed: { area_id: "bed", floor_id: "up" }, kid: { area_id: "kid", floor_id: "up" }, living: { area_id: "living", floor_id: "ground" } };
+  const floors = { up: { floor_id: "up", name: "First floor", level: 1 }, ground: { floor_id: "ground", name: "Ground floor", level: 0 } };
+  await p.evaluate(() => { localStorage.setItem("shc-panel-group", "floor"); localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
+  await openPanel(p, { rooms, areas, floors }, { narrow: true });
+  const gaps = await inPanel(p, (sr) => {
+    const box = (e) => e.getBoundingClientRect();
+    const house = box(sr.querySelector(".phouse")), side = box(sr.querySelector(".pside"));
+    const items = [...sr.querySelectorAll(".pside > .block.room.folded, .pside > .hname")];
+    const between = [];
+    for (let i = 1; i < items.length; i++) {
+      const kind = items[i].classList.contains("hname") ? "name" : items[i - 1].classList.contains("hname") ? "under" : "rooms";
+      between.push([kind, Math.round(box(items[i]).top - box(items[i - 1]).bottom)]);
+    }
+    return { house: Math.round(side.top - house.bottom), between };
+  });
+  eq(gaps.house, 12, "between the house and the list");
+  const of = (k) => gaps.between.filter((g) => g[0] === k).map((g) => g[1]);
+  ok(of("rooms").length > 0 && of("rooms").every((v) => v === 18), "between two rooms: " + JSON.stringify(of("rooms")));
+  ok(of("name").length > 0 && of("name").every((v) => v === 28), "above the next floor: " + JSON.stringify(of("name")));
+  ok(of("name")[0] > of("rooms")[0], "the floors stand apart more than the rooms");
+  // An open room: no empty rows of the hidden house and list above it.
+  await clickIn(p, '.pside [data-key="room-r1"]'); await p.waitForTimeout(150);
+  const top = await inPanel(p, (sr) => Math.round(sr.querySelector(".pmain").getBoundingClientRect().top - sr.querySelector(".pbody").getBoundingClientRect().top));
+  eq(top, 8, "the open room right under the top (the page margin only)");
+  await p.evaluate(() => { localStorage.removeItem("shc-panel-group"); localStorage.removeItem("shc-panel-room"); history.replaceState(null, "", location.pathname); });
+}, { viewport: { width: 390, height: 844 }, touch: true });
+
 test("humidity of every room: those at risk of mold first; a tap opens the Details", async (p) => {
   const rooms = [
     { id: "r1", name: "Bedroom", humidity: 48, wall: 62 },
@@ -909,7 +942,7 @@ test("wide: the house in a bar (its values and buttons with their names); a phon
     stats: [...sr.querySelectorAll(".pbar .pb-stat .k")].map((k) => k.innerText.trim()),
   }));
   eq(wide.bar, true, "a bar");
-  eq(wide.buttons, ["Pause", "Guests", "Vacation", "Reevaluate", "Automatic"], "the buttons with their names");
+  eq(wide.buttons, ["Pause", "Guests", "Vacation", "Reevaluate", "Clear changes"], "the buttons with their names");
   eq(wide.stats, ["Outdoor average", "Heating season", "Heat demand", "Heating time · today"], "the values with their names");
   await openPanel(p, { rooms: ROOMS }, { narrow: true });
   eq(await inPanel(p, (sr) => [!!sr.querySelector(".phouse .pbar"), !!sr.querySelector(".phouse .hactions")]), [false, true], "the phone: as the card");
@@ -1042,4 +1075,61 @@ test("the panel shows why a thermostat is not believed, as the card (device_trus
   await clickIn(p, '.pmain [data-key="details-r1"]'); await p.waitForTimeout(150);
   const note = await inPanel(p, (sr) => [...sr.querySelectorAll(".pmain .details.devices small.trust")].map((el) => el.innerText.trim()));
   eq(note, ["Not believed: says it heats above its own target (an old report)"], "the line in the panel");
+});
+
+test("the gear of the top bar opens the page of the integration, for administrators only", async (p) => {
+  const url = "/config/integrations/integration/advanced_climate";
+  for (const narrow of [false, true]) {
+    await openPanel(p, { rooms: ROOMS, lang: "ro" }, { narrow });
+    ok(await shown(p, ".psettings"), "shown to an administrator");
+    eq(await inPanel(p, (sr) => sr.querySelector(".psettings").getAttribute("aria-label")), "Setări", "its name");
+  }
+  const got = await p.evaluate(() => {
+    const at = location.pathname + location.search + location.hash;
+    let event = null;
+    window.addEventListener("location-changed", (ev) => { event = ev.detail; }, { once: true });
+    const link = panel.shadowRoot.querySelector(".psettings");
+    link.click();
+    const res = { path: location.pathname, event, href: link.getAttribute("href") };
+    history.replaceState(null, "", at);
+    return res;
+  });
+  eq(got, { path: url, event: { replace: false }, href: url }, "opened inside Home Assistant");
+  await p.evaluate((rooms) => { panel.hass = { ...makeHass({ rooms }), user: { name: "Ioana", is_admin: false } }; }, ROOMS);
+  await p.waitForTimeout(250);
+  eq(await shown(p, ".psettings"), false, "hidden for the others");
+});
+
+test("statistics and history: the second device of a room apart, its starts and stops", async (p) => {
+  const second = { entities: ["climate.ac"], use: "instead", why: "criterion", using: ["climate.ac"], target: 22, instead: true, help: false, choice: "auto", options: ["auto", "primary", "secondary"], criterion: "cheap_power" };
+  const rooms = [
+    { id: "r1", name: "Living", devices: [["climate.ac", "second_device"]], entities: { second_device: "select.living_second_device", second_heating_runtime: "sensor.living_second_heating_runtime" }, attrs: { second_device: second },
+      secondLog: [
+        { h: 4, use: "instead", why: "criterion", criterion: "cheap_power", devices: ["climate.ac"], fallback: null },
+        { h: 2, use: null, why: null, criterion: null, devices: ["climate.ac"], fallback: null },
+        { h: 1.5, use: null, why: null, criterion: null, devices: ["climate.ac"], fallback: "off_by_hand" },
+      ] },
+    { id: "r2", name: "Kitchen" },
+  ];
+  const extra = [["climate.ac", "heat", { friendly_name: "Living AC" }], ["sensor.living_second_heating_runtime", "1.5", { unit_of_measurement: "h" }]];
+  await openPanel(p, { rooms, extra });
+  await tab(p, "stats");
+  const r = await inPanel(p, (sr) => ({
+    rows: [...sr.querySelectorAll(".ps-row")].map((n) => [n.classList.contains("ps-second"), n.querySelector(".ps-name").innerText.trim(), n.querySelector(".ps-pct").innerText]),
+  }));
+  const i = r.rows.findIndex(([, n]) => n === "Living");
+  eq(r.rows[i + 1].slice(0, 2), [true, "Living AC"], "under its room");
+  eq(r.rows[i + 1][2], "", "no share of the rooms' heat");
+  eq(r.rows.filter(([s]) => s).length, 1, "only the room with one");
+  const ask = await p.evaluate(() => calls.ws.filter((m) => m.type === "recorder/statistics_during_period").at(-1));
+  ok(ask.statistic_ids.includes("sensor.living_second_heating_runtime"), "its statistic asked");
+  await tab(p, "history");
+  const lines = await inPanel(p, (sr) => [...sr.querySelectorAll(".ph-list li")].map((li) => li.innerText.replace(/\s+/g, " ")));
+  ok(lines.some((l) => l.includes("Living Heating with Living AC · cheap power")), "started: " + lines.join(" | "));
+  ok(lines.some((l) => l.includes("Living AC stopped: the room's own heating heats")), "stopped");
+  ok(lines.some((l) => l.includes("Living AC turned off by hand")), "turned off by hand");
+  await tab(p, "devices");
+  const dev = await inPanel(p, (sr) => [...sr.querySelectorAll(".pd-row")].map((li) => li.innerText.replace(/\s+/g, " ")).find((t) => t.includes("Living AC")));
+  ok(dev && dev.includes("Second device"), "listed with its role: " + dev);
+  await p.evaluate(() => localStorage.removeItem("shc-panel-tab"));
 });

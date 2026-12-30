@@ -18,7 +18,8 @@ Panoul are cinci taburi: **Camere**, **Program**, **Statistici**,
 păstrează în browser, iar tabul arătat este în adresă (`#week`, `#stats`,
 `#history`, `#devices`), așa că un link (într-un dashboard, pe o tabletă)
 deschide panoul direct pe el. Bara de sus arată numele casei (cu mai multe case,
-numele integrării).
+numele integrării). Pentru administratori, rotița din capătul din dreapta deschide
+pagina integrării, unde se setează casa și camerele.
 
 De la tastatură, săgețile trec de la o cameră la alta în listă (Home și End:
 prima și ultima) și de la un tab la altul; locul pe care este tastatura este
@@ -42,7 +43,7 @@ Pe un ecran lat:
 - **Casa este o bară**: numele, prezența și persoanele, apoi temperatura de
   afară, sezonul de încălzire, cererea de căldură și timpul de încălzire (o
   atingere îi schimbă perioada). Dedesubt: modul, sursa de căldură,
-  scenariile și butoanele Pauză, Oaspeți, Vacanță, Reevaluează și Automat.
+  scenariile și butoanele Pauză, Oaspeți, Vacanță, Reevaluează și Anulează modificările.
 - **Camera aleasă** are în stânga arcul, motivul, ce urmează și butoanele, iar
   în dreapta graficul, mai lat, deschis de la început (când panoul nu este destul de
   lat pentru amândouă, graficul trece sub cameră). Dedesubt: bara programului
@@ -50,8 +51,12 @@ Pe un ecran lat:
   nivel deschide *Setează temporar* cu el marcat, pus printr-o apăsare acolo);
   secțiunile deschise de butoane (program, niveluri, detalii) vin după ele.
 
-Pe telefon casa și camera sunt ca în card; graficul se deschide în fereastra
-lui.
+Pe telefon camera este ca în card, iar graficul se deschide în fereastra lui.
+Casa este strânsă, ca lista camerelor să înceapă din primul ecran: rămân numele,
+prezența, persoanele, modul, sursa de căldură și scenariile, iar un rând spune
+temperatura de afară, timpul de încălzire și vacanța setată. **Mai mult** arată
+restul (valorile și butoanele), iar **Mai puțin** o strânge la loc; alegerea se
+păstrează în browser. Gruparea camerelor este în titlul listei.
 
 ### Grupuri de camere
 
@@ -146,7 +151,10 @@ perioadă (nu și cu *mișcare redusă*).
   numărați de la versiunea 2.7.1.
 - **Camerele**: fiecare cameră cu timpul ei de încălzire, partea ei din timpul
   tuturor camerelor, temperatura medie și ținta medie (minimul și maximul la
-  trecerea cu mouse-ul), în ordinea timpului.
+  trecerea cu mouse-ul), în ordinea timpului. O cameră cu [al doilea
+  aparat](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei) are sub ea un
+  rând mai subțire cu timpul acelui aparat, pe aceeași scară și fără procent
+  (procentele sunt ale încălzirii camerelor).
 - **De câte ori a fost cerută pornirea sursei de căldură**, pe zile. Acestea
   vin din istoricul Home Assistant, păstrat implicit 10 zile: zilele mai vechi
   nu au bară.
@@ -180,7 +188,10 @@ Cât timp tabul este deschis, statisticile se cer din nou la fiecare 5 minute.
 - Dedesubt, **istoricul**: deciziile fiecărei camere și alertele, cu începutul
   și sfârșitul lor, cele mai noi primele, pe zile. Se pot arăta doar deciziile
   sau doar alertele, și o cameră sau toate (o cameră arată alertele ei și pe
-  cele ale întregii case).
+  cele ale întregii case). Cu un al doilea aparat, pornirile lui sunt printre
+  decizii: când încălzește în loc sau ajută (și de ce), când se oprește și când
+  nu poate fi folosit (oprit de mână, indisponibil…); o atingere deschide
+  aparatul.
 
 Integrarea păstrează ultimele 100 de decizii ale fiecărei camere și ultimele
 100 de alerte ale fiecărei case, și după reporniri. O alertă încă activă când
@@ -202,7 +213,7 @@ Detaliile ei. Numărul camerelor cu risc apare în titlu; o atingere pe o camer�
 
 Toate entitățile folosite de camere, din toate casele, într-o singură listă:
 termostate, TRV-uri, relee, senzori de temperatură și umiditate, ferestre,
-senzori de prezență și entități de calibrare. O entitate folosită de mai multe
+senzori de prezență, entități de calibrare și al doilea aparat. O entitate folosită de mai multe
 camere (o fereastră comună a două camere) apare o singură dată, cu toate
 camerele ei.
 

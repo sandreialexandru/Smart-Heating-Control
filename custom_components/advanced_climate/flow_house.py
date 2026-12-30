@@ -8,6 +8,7 @@ import voluptuous as vol
 from homeassistant.helpers import selector
 
 from .const import (
+    COMMAND_TEMPERATURE,
     CONF_ALERT_NO_EFFECT_HOURS,
     CONF_ALERT_SILENT_HOURS,
     CONF_ALERT_UNAVAILABLE_MINUTES,
@@ -26,6 +27,7 @@ from .const import (
     CONF_CALENDAR,
     CONF_CIRCUITS,
     CONF_CLIMATES,
+    CONF_COMMAND_MODE,
     CONF_COMP_BELOW,
     CONF_COMP_ENABLED,
     CONF_COMP_OFFSET,
@@ -574,7 +576,13 @@ class _HouseHeatingSteps:
         if user_input is not None:
             if user_input[CONF_SOURCE] == SOURCE_NONE:
                 return await self._async_heating_done(None)
-            self._zone = {**ROOM_DEFAULTS, **base, CONF_SOURCE: user_input[CONF_SOURCE]}
+            # A new zone starts at the Temperature command, like a new room.
+            defaults = {**ROOM_DEFAULTS, CONF_COMMAND_MODE: COMMAND_TEMPERATURE}
+            self._zone = {
+                **(ROOM_DEFAULTS if base else defaults),
+                **base,
+                CONF_SOURCE: user_input[CONF_SOURCE],
+            }
             return await self.async_step_heating_devices()
         schema = vol.Schema(
             {

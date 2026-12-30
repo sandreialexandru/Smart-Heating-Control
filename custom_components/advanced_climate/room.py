@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import logging
 from collections import deque
 from collections.abc import Callable
@@ -94,6 +95,7 @@ from .const import (
     RULE_SCHEDULE,
     RULE_STARTING,
     SCHEDULE_HELPER,
+    SECOND_INSTEAD,
     SOURCE_CLIMATE,
     SOURCE_GT,
     SOURCE_SWITCH,
@@ -108,7 +110,8 @@ from .engine import (
     optimal_schedule,
     optimal_stop_state,
 )
-from .learning import ThermalLearner
+from .learning import Approach, ThermalLearner
+from .offset_check import OffsetCheck
 from .preheat import PreheatTracker
 from .presence import PresenceDebouncer
 from .room_alerts import RoomAlerts
@@ -123,6 +126,7 @@ from .room_optimal import RoomOptimal
 from .room_override import RoomOverride
 from .room_presence import RoomPresence
 from .room_schedule import RoomSchedule
+from .room_second import RoomSecond
 from .room_status import RoomStatus
 from .schedule import (
     Schedule,
@@ -145,7 +149,7 @@ from .util import (
     to_celsius,
     valid,
 )
-from .window import TemperatureDrop, WindowState
+from .window import TemperatureDrop, WindowSensors, WindowState
 
 if TYPE_CHECKING:
     from .house import House
@@ -162,6 +166,7 @@ class Room(
     RoomPresence,
     RoomSchedule,
     RoomHeating,
+    RoomSecond,
 ):
     """Controller for one room (config subentry)."""
 
@@ -258,6 +263,13 @@ class Room(
         self.child_lock = bool(stored.get("child_lock", False))
         # The thermal model of the room (heating, heat loss and inertia).
         self.learner = ThermalLearner.from_dict(stored.get("thermal"))
+        # Devices that regulate by themselves: only the heating on the way to the
+        # target is learned from. A model learned before from all of it stays in
+        # use while the next one learns beside it, until that one is ready.
+        self._approach = Approach()
+        self.learned_on_approach = bool(stored.get("thermal_approach", False))
+        waiting = stored.get("thermal_next")
+        self.learner_next = ThermalLearner.from_dict(waiting) if waiting else None
         self.runtime_s = float(stored.get("runtime_s", 0.0))
         self.observed_temps: dict[str, float] = {
             str(k): float(v) for k, v in (stored.get("observed_temps") or {}).items()
@@ -294,11 +306,16 @@ class Room(
         self.decision: Decision | None = None
         self.current_temp: float | None = None
         self.target_temperature: float | None = None
+        # The target of the room's own devices: the room's, or what they step
+        # back to while a second device heats instead of them.
+        self.primary_target_temperature: float | None = None
         self.heat_demand = False
         # Since when the room asks for heat and heats, or stopped (None: not
         # since this start of the integration).
         self.demand_since: datetime | None = None
         self.heating_since: datetime | None = None
+        # The room temperature when it began to heat (None: not heating, or not known then).
+        self.heating_from: float | None = None
         # The heat source runs for this room (see _update_demand); the learning
         # and the heating time count only then.
         self.heating = False
@@ -306,10 +323,14 @@ class Room(
         self.next_wakeup: datetime | None = None
         # The window state after the delays, and a quick drop of the temperature.
         self.window = WindowState()
+        self.window_sensors = WindowSensors()
         # Another device the person uses heats the room (its entity id), and the
         # last state known of each (kept while one is unknown or unavailable).
         self.other_heat: str | None = None
         self._other_heat_known: dict[str, bool] = {}
+        # Every thermostat of the room set by hand to cool (or dry, fan only):
+        # the first one and its mode; SHC leaves the room alone meanwhile.
+        self.device_mode: tuple[str, str] | None = None
         self.temp_drop = TemperatureDrop()
         # What the thermostats held before the window took the room, and until
         # when a device may still report those values as its own: a sleepy TRV
@@ -352,6 +373,9 @@ class Room(
         # still heating inside the hysteresis does not ask for heat (it would
         # start the boiler again at once), until the room leaves the band.
         self._top_up_settle = False
+        # The relays (or on / off thermostats) SHC turned on, until seen off: one taken
+        # out of the room meanwhile is turned off (house_release). Kept over a restart.
+        self.relays_on: set[str] = set(stored.get("relays_on") or []) & set(self.on_off_devices)
         # Kept over a restart: the minimum on / off time of the relay holds.
         self._relay_changed: datetime | None = from_iso(stored.get("relay_changed"))
         self._heating_since: datetime | None = None
@@ -373,15 +397,22 @@ class Room(
         self._unavailable_since: dict[str, datetime] = {}
         # Temperature sensors told as silent (no report for long).
         self._silent: set[str] = set()
-        # Heating without effect: the heating watched now (start, temperature,
-        # the model then), and the temperature when it was told.
-        self._no_effect_run: dict[str, Any] | None = None
+        # Heating without effect: the readings of the heating watched now (time,
+        # temperature, the model then), and the temperature when it was told.
+        self._no_effect_run: list[dict[str, Any]] = []
+        # When the learned inertia stopped and started the heating during it.
+        self._no_effect_switches: list[dict[str, Any]] = []
         self._no_effect_told: float | None = None
         # Mold risk: since when the wall surface is humid enough, and its humidity now.
         self._mold_since: datetime | None = None
         self.humidity: float | None = None
         self.surface_humidity: float | None = None
         self._calibration_written: dict[str, datetime] = {}
+        # Whether each TRV takes its offset into account (offset calibration). Only
+        # the corrections without effect are kept over a restart, not what came of them.
+        self.offset_checks: dict[str, OffsetCheck] = {
+            str(eid): OffsetCheck(kept) for eid, kept in (stored.get("offset_checks") or {}).items()
+        }
         self.sensor_failed = False
         self.external_failed = False
         self.signature: tuple | None = None
@@ -393,6 +424,9 @@ class Room(
         self.stop_cancelled = False
         # Optimal start / stop expected for the next scheduled change.
         self.next_estimate: dict[str, Any] | None = None
+        # The expected start shown on the card, kept a few minutes: what it was
+        # worked out from, when, and the result (see expected_start).
+        self._expected_start: tuple[tuple, datetime, dict[str, Any]] | None = None
         # A relay that should switch but waits for its minimum on / off time.
         self.relay_waiting: str | None = None
         # Stopped early by the learned inertia: the temperature it still reaches (°C).
@@ -410,6 +444,9 @@ class Room(
         self.range_min_told: dict[str, float] = {}
         # Thermostats put from auto in heat, and when (to see if they go back by themselves).
         self.auto_left_at: dict[str, datetime] = {}
+        # Thermostats sent a temperature while on their schedule preset: which, and
+        # when (does it take them off their schedule?).
+        self.schedule_asked: dict[str, tuple[float, datetime]] = {}
         # Thermostats that go back to auto by themselves: how often, and those left in auto.
         self.auto_returns: dict[str, int] = {}
         # Kept over a restart: it is not tried in heat again (a moment of "on").
@@ -438,8 +475,13 @@ class Room(
         self.command_times: dict[str, list[datetime]] = {}
         # Devices whose last command failed: told once in the log, not every cycle.
         self.calls_failed: set[str] = set()
+        # Commands that ended in an unexpected error of their integration: the
+        # command, and when (not sent again at once).
+        self.calls_crashed: dict[str, tuple[dict[str, Any], datetime]] = {}
         self.commands_paused_until: dict[str, datetime] = {}
         self.commands_paused_at: dict[str, datetime] = {}
+        # A second device of the room (instead of its heating, or as a help).
+        self._init_second(stored)
 
     # ------------------------------------------------------------------
     # Setup
@@ -515,6 +557,7 @@ class Room(
         tracked |= set(as_list(cfg.get(CONF_WINDOW_SENSORS)))
         tracked |= set(as_list(cfg.get(CONF_LINKED_WINDOW_SENSORS)))
         tracked |= set(as_list(cfg.get(CONF_OTHER_HEAT)))
+        tracked |= set(self.second_devices)
         tracked |= set(as_list(cfg.get(CONF_OCCUPANCY_SENSORS)))
         tracked |= set(as_list(cfg.get(CONF_ROOM_USERS)))
         if cfg.get(CONF_SCHEDULE_SOURCE) == SCHEDULE_HELPER and cfg.get(CONF_SCHEDULE_HELPER):
@@ -559,6 +602,8 @@ class Room(
             "override": override,
             "child_lock": self.child_lock,
             "thermal": self.learner.as_dict(),
+            "thermal_approach": self.learned_on_approach,
+            "thermal_next": None if self.learner_next is None else self.learner_next.as_dict(),
             "runtime_s": round(self.runtime_s, 1),
             "observed_temps": self.observed_temps,
             "preset_stale": self.preset_stale,
@@ -577,7 +622,16 @@ class Room(
             else None,
             "users_presence": self.users_presence.as_dict(),
             "relay_changed": iso(self._relay_changed),
+            "relays_on": sorted(self.relays_on),
+            "offset_checks": {
+                eid: kept
+                for eid, check in self.offset_checks.items()
+                if (kept := check.as_dict()) is not None
+            },
             "last_occupied": iso(self._last_occupied),
+            "second": self.second_as_dict(),
+            "second_runtime_s": round(self.second_runtime_s, 1),
+            "second_log": list(self.second_log),
         }
 
     # ------------------------------------------------------------------
@@ -811,6 +865,8 @@ class Room(
         old: State | None = event.data["old_state"]
         new: State | None = event.data["new_state"]
         now = dt_util.utcnow()
+        self._log_report(event)
+        self._note_on_by_us(entity_id, new, event.context)
         if entity_id in self.switches:
             # The state sent to it reported: no longer waited for.
             self._note_report(entity_id, old, new)
@@ -819,11 +875,22 @@ class Room(
             # a change of a person not handled yet).
             self.seen_states[entity_id] = new
             self._note_report(entity_id, old, new)
-            self._remember_preset_temp(new)
-            if self._check_device_limit(entity_id, old, new):
+            taken = self._took_off_schedule(entity_id, old, new, event.context)
+            self._note_schedule_left(entity_id, new)
+            cools = self.house.unmanaged_mode(entity_id) is not None
+            if not cools:
+                self._remember_preset_temp(new)
+            if cools:
+                # Set by hand to cool (dry, fan only): its temperature is no
+                # heating target, for this room or the others; left alone.
+                self.sent.forget(entity_id)
+                self.pending_command.pop(entity_id, None)
+            elif self._check_device_limit(entity_id, old, new):
                 pass  # its own limit, not a person
             elif self._check_auto_return(entity_id, old, new, event.context):
                 pass  # back in auto by itself after heat, not a person
+            elif taken:
+                self.sent.confirm(entity_id, new, now)  # off its schedule by our temperature
             elif self._is_manual_change(event, old, new):
                 self._device_changed(entity_id, new, old)
                 self.max_sent.discard(entity_id)
@@ -844,6 +911,8 @@ class Room(
             ):
                 self._device_changed(entity_id, new, old)
                 self.max_sent.discard(entity_id)
+        if entity_id in self.second_devices:
+            self._second_changed(entity_id, old, new, event.context)
         if entity_id in as_list(self.config.get(CONF_TEMP_SENSORS)) or entity_id in self.climates:
             self._update_temperature(now)
         self._update_window(now)
@@ -852,6 +921,7 @@ class Room(
     def reset_learning(self) -> None:
         """Forget the learned thermal model (it is learned again from now)."""
         self.learner.reset()
+        self.learner_next = None
         self.house.async_save()
 
     # ------------------------------------------------------------------
@@ -910,6 +980,31 @@ class Room(
         ]
         return aggregate(values, self.config[CONF_TEMP_AGGREGATION])
 
+    @property
+    def managed_climates(self) -> list[str]:
+        """The thermostats SHC commands now: not one set by hand to cool."""
+        return [e for e in self.climates if self.house.unmanaged_mode(e) is None]
+
+    def _device_mode_now(self) -> tuple[str, str] | None:
+        """The first thermostat and its mode, when every thermostat of the room
+        that reports a state is in a mode SHC does not run (cool, dry, fan only).
+
+        One still heating (a TRV next to a split set to cool) keeps the room
+        SHC's: the split is still left alone, by ``_send``. Unknown or
+        unavailable ones do not count.
+        """
+        found: tuple[str, str] | None = None
+        for entity_id in self.climates:
+            state = self.hass.states.get(entity_id)
+            if not valid(state):
+                continue
+            mode = self.house.unmanaged_mode(entity_id)
+            if mode is None:
+                return None
+            if found is None:
+                found = (entity_id, mode)
+        return found
+
     def _other_heat_now(self) -> str | None:
         """The other device that heats the room now (the first one), or None.
 
@@ -933,35 +1028,37 @@ class Room(
                 self._other_heat_known[entity_id] = heats
             if heats and found is None:
                 found = entity_id
-        return found
+        # A second device turned on by a person (not SHC) heats the room too.
+        return found or self._second_heats_by_hand()
+
+    def _read_window_sensors(self, now: datetime) -> tuple[bool, datetime | None]:
+        """The window and door sensors (of the room and linked): (any open, when to check again).
+
+        One lost while open still counts for a few minutes (see WindowSensors).
+        """
+        readings: dict[str, bool | None] = {}
+        for entity_id in as_list(self.config.get(CONF_WINDOW_SENSORS)) + as_list(
+            self.config.get(CONF_LINKED_WINDOW_SENSORS)
+        ):
+            state = self.hass.states.get(entity_id)
+            readings[entity_id] = state.state == STATE_ON if valid(state) else None  # type: ignore[union-attr]
+        return self.window_sensors.update(now, readings)
 
     def _window_sensor_open(self) -> bool:
         """A window or door sensor of the room (or a linked one) is open right now."""
-        sensors = as_list(self.config.get(CONF_WINDOW_SENSORS)) + as_list(
-            self.config.get(CONF_LINKED_WINDOW_SENSORS)
-        )
-        return any(
-            (st := self.hass.states.get(eid)) is not None and st.state == STATE_ON
-            for eid in sensors
-        )
+        return self._read_window_sensors(dt_util.utcnow())[0]
 
-    def _window_raw(self, now: datetime) -> bool:
-        """Window state before the delays (sensors or a quick drop)."""
+    def _window_raw(self, now: datetime) -> tuple[bool, datetime | None]:
+        """Window state before the delays (sensors or a quick drop), when to check again."""
+        # Read also while the windows are ignored, to know what each sensor said last.
+        sensor_open, recheck = self._read_window_sensors(now)
         if self.house.windows_ignored:
-            return False
-        sensors = as_list(self.config.get(CONF_WINDOW_SENSORS)) + as_list(
-            self.config.get(CONF_LINKED_WINDOW_SENSORS)
-        )
-        if any(
-            (st := self.hass.states.get(eid)) is not None and st.state == STATE_ON
-            for eid in sensors
-        ):
-            return True
-        return self.temp_drop.active(now)
+            return False, None
+        return sensor_open or self.temp_drop.active(now), recheck
 
     def _update_window(self, now: datetime) -> None:
         """Debounce the window state with the open / close delays."""
-        raw = self._window_raw(now)
+        raw, recheck = self._window_raw(now)
         was_open = self.window.open
         due, closed = self.window.update(
             now,
@@ -977,6 +1074,8 @@ class Room(
         if closed:
             self._window_closed(now)
             self.house.clear_alert(f"window_{self.id}")
+        if recheck is not None:
+            due = min(due, recheck) if due else recheck
         until = self.temp_drop.until
         if until is not None and now < until:
             due = min(due, until) if due else until
@@ -1040,6 +1139,21 @@ class Room(
             if self.opened_for_source
             else self._resolve_temperature(decision.target)
         )
+        # A second device: used instead of the room's own devices (they step
+        # back, as for another device heating the room), as a help, or not.
+        plan = self._second_plan_for(now, decision)
+        self.second_plan = plan
+        primary = decision.target
+        self.primary_target_temperature = self.target_temperature
+        if plan.use == SECOND_INSTEAD:
+            back = decide(
+                dataclasses.replace(
+                    inputs, other_heat=plan.devices[0], keep_open=False, top_up=False
+                )
+            )
+            primary = back.target
+            self.primary_target_temperature = self._resolve_temperature(primary)
+            self.target_temperature = plan.target
 
         self.preheats.observe(
             now,
@@ -1049,9 +1163,12 @@ class Room(
             self.level_temp(state.next_preset) if state and state.next_preset else None,
             self.current_temp,
             state.preset if state and decision.rule == RULE_SCHEDULE else None,
+            self._start_plan() if decision.rule == RULE_OPTIMAL_START else None,
         )
         force, self._force_apply = self._force_apply, False
-        await self._async_apply(decision.target, force=force)
+        await self._async_apply(primary, force=force)
+        await self._async_apply_second(plan)
+        self._account_second(now)
         await self._async_calibrate(now)
         self._update_demand()
         self._learn(now)
@@ -1145,6 +1262,7 @@ class Room(
         """
         house = self.house
         self.other_heat = self._other_heat_now()
+        self.device_mode = self._device_mode_now()
         vacation = house.vacation_active(now)
         preheat = not vacation and house.vacation_preheating(now)
         room_users = self._room_users(now)
@@ -1210,5 +1328,6 @@ class Room(
             keep_open_temp=self._keep_open_temp(),
             top_up=self.id in house.top_up_rooms,
             other_heat=self.other_heat,
+            device_mode=self.device_mode,
             room_users=room_users,
         )

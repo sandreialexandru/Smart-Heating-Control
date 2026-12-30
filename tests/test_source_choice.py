@@ -52,3 +52,26 @@ class SourceChooserTest(unittest.TestCase):
         chooser = SourceChooser("auto", "primary")
         self.assertEqual(chooser.wanted(T0, True, True, DELAY), "primary")
         self.assertEqual(chooser.wanted(T0 + DELAY, True, True, DELAY), "secondary")
+
+
+class StaysOnTheRunningSourceTest(unittest.TestCase):
+    """The criterion waits to choose the source already running: it is kept."""
+
+    def test_kept_while_waiting_then_chosen(self) -> None:
+        chooser = SourceChooser("auto", "secondary", "primary")  # the pump heats for the boiler
+        chooser.wanted(T0, False, True, DELAY)
+        self.assertEqual(chooser.wanted(T0 + timedelta(minutes=1), True, True, DELAY), "secondary")
+        self.assertEqual(chooser.decided, "primary")  # not chosen yet
+        self.assertEqual(chooser.wanted(T0 + timedelta(minutes=17), True, True, DELAY), "secondary")
+        self.assertEqual(chooser.decided, "secondary")
+
+    def test_the_chosen_one_when_the_criterion_goes_back(self) -> None:
+        chooser = SourceChooser("auto", "secondary", "primary")
+        chooser.wanted(T0, False, True, DELAY)
+        self.assertEqual(chooser.wanted(T0 + timedelta(minutes=1), True, True, DELAY), "secondary")
+        self.assertEqual(chooser.wanted(T0 + timedelta(minutes=5), False, True, DELAY), "primary")
+
+    def test_not_while_the_chosen_one_runs(self) -> None:
+        chooser = SourceChooser("auto", "primary", "primary")
+        chooser.wanted(T0, False, True, DELAY)
+        self.assertEqual(chooser.wanted(T0 + timedelta(minutes=1), True, True, DELAY), "primary")

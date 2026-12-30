@@ -39,7 +39,7 @@ heating are skipped.
 | **Heat by the room sensor** | Only for other thermostats / TRVs with the *Temperature* command (otherwise *Heating by the room sensor works only with the Temperature command*), see step 3. Not the same as *Heat by the room sensors* of the whole-house zone, which does the same for a thermostat that heats the whole home. |
 | **Heats from the heat source of the house** | Only when the house has a *Heat source* (on by default). On: the room's radiators are on the boiler; the room starts the boiler when it asks for heat and heats only while the boiler runs. Off: the room has its own heat (electric heater, heat pump, air conditioner); it does not start the boiler, does not count for *Rooms needed* and heats while its own device runs. |
 | **Can start the house heat source** | Only for a room that heats from the heat source of the house, on the next step (on by default). Off: a secondary room; it never starts the boiler for itself, its devices open while it is below its target, so it takes heat only while the boiler runs for another room (frost protection still starts the boiler). See [chapter 8](08-heat-source-and-energy.md). |
-| **Top up while the boiler runs** | Same step; only for TRVs or relays (not a Generic Thermostat). Off by default. While the boiler runs for other rooms, the room heats up to its target when it is only a little below it (inside its hysteresis), so the boiler starts less often. See [chapter 8](08-heat-source-and-energy.md). |
+| **Top up while the boiler runs** | Same step; only for TRVs or relays (not a Generic Thermostat). Off by default. While the boiler runs for other rooms, the room heats up to its target when it is only a little below it (less than its cold tolerance), so the boiler starts less often. See [chapter 8](08-heat-source-and-energy.md). |
 | **Circuit** | Only when the house has *Circuit relays*, on the same step (without a heat source, on its own step after the devices). The heating circuit of the room (its pump or zone valve relay). Empty: the room has no circuit. See [chapter 8](08-heat-source-and-energy.md#heating-circuits). |
 
 At least one device must be picked (otherwise *Select at least one device*),
@@ -50,7 +50,7 @@ boiler of the house, with a temperature sensor in the room (often the living
 room next to TRV rooms). Pick *Switch (relay)*, leave *Switches* empty and keep
 *Heats from the heat source of the house* on. The room then:
 
-- asks for heat by its sensor, with the hysteresis and the *On / off control*
+- asks for heat by its sensor, with the tolerances and the *On / off control*
   settings, as a relay room, and starts the boiler (unless it is a secondary
   room), opening its circuit if it has one;
 - heats whenever the boiler runs (and its circuit is open), also for other
@@ -75,8 +75,8 @@ fight. Sensors (temperature, window, occupancy) may be shared by several rooms.
 
 | Command | What the integration does | Suits |
 | --- | --- | --- |
-| **Temperature** | Sends the temperature of every level (e.g. 21 °C for `home`). The thermostat keeps it. A TRV found in *auto* (its own schedule, e.g. the one stored in Zigbee2MQTT) is put in *heat* once it took the temperature and stayed in *auto*, so its schedule no longer changes the target. A thermostat that leaves *auto* by itself when a temperature is set (Netatmo, Tado) gets no mode command; a return to *auto* that is not chosen in Home Assistant (the device goes back by itself, whenever: some Tuya TRVs at once, Netatmo or Tado when their manual time ends) is not a manual change, the target is sent again; one that went back twice, each time within the hour after being put in *heat* (e.g. TRV602Z), is left in *auto* until the room is reconfigured; a device with only *auto* stays in it. *Auto* pressed on the device itself is taken the same way; a temperature changed on it stays a manual change. The same for a thermostat on its schedule preset (`schedule`, `auto`, `program`, e.g. Aqara, Tuya, Moes) that has a `manual` preset: it is put on `manual` (also when it refuses the temperature on its schedule). | Most TRVs |
-| **Preset** | Every level uses a preset of the thermostat, with the temperature set in the thermostat. A level without a preset gets its temperature, and the thermostat is first taken off the preset of the level before (e.g. *away* after a vacation), when it has *none*. The mode of the thermostat is left as it is (some presets need *auto*). | Thermostats with well set presets |
+| **Temperature** | Sends the temperature of every level (e.g. 21 °C for `home`). The thermostat keeps it. A TRV found in *auto* (its own schedule, e.g. the one stored in Zigbee2MQTT) is put in *heat* once it took the temperature and stayed in *auto*, so its schedule no longer changes the target. A thermostat that leaves *auto* by itself when a temperature is set (Netatmo, Tado) gets no mode command, nor does one that shows *auto* with its preset on `manual` (it keeps the temperature); a return to *auto* that is not chosen in Home Assistant (the device goes back by itself, whenever: some Tuya TRVs at once, Netatmo or Tado when their manual time ends) is not a manual change, the target is sent again; one that went back twice, each time within the hour after being put in *heat* (e.g. TRV602Z), is left in *auto* until the room is reconfigured; a device with only *auto* stays in it. *Auto* pressed on the device itself is taken the same way; a temperature changed on it stays a manual change. The same for a thermostat on its schedule preset (`schedule`, `auto`, `program`, e.g. Aqara, Tuya, Moes) that has a `manual` preset: it is put on `manual` (also when it refuses the temperature on its schedule). One on its schedule preset without a `manual` one (Netatmo) first gets the temperature and is put in *heat* only when it stays on its schedule. | Most TRVs |
+| **Preset** | Every level uses a preset of the thermostat, with the temperature set in the thermostat. A level without a preset gets its temperature, and the thermostat is first taken off the preset of the level before (e.g. *away* after a vacation), when it has *none*. The mode of the thermostat is left as it is (some presets need *auto*). Not for thermostats whose presets are for the whole home, such as Tado: *home* there follows the schedule in the Tado app and *away* switches every room, so use *Temperature*. | Thermostats with well set presets |
 | **On / off (hvac mode)** | The thermostat is turned on and off; the integration keeps the temperature, from the room sensor. Turned on, or found on already, it also gets the maximum of the room (when its own target is another), so its own target does not close it before the room is warm; once each time it is on (one that keeps its own limit is not sent it again), and one on its schedule preset with a `manual` preset is put on manual first. Its heating time follows what it reports (`hvac_action`: heating), once it reported heating at least once, else the time it is on. | Simple thermostats or ones with a badly placed sensor |
 
 ## Step 3: the command settings
@@ -85,17 +85,19 @@ fight. Sensors (temperature, window, occupancy) may be shared by several rooms.
 
 | Field | Default | What it does |
 | --- | --- | --- |
-| Hysteresis | 0.3 °C (0.1 – 3) | Starts below target − hysteresis, stops above target + hysteresis. With a chosen target of 21 °C: starts at 20.7 °C, stops at 21.3 °C. |
+| Cold tolerance | 0.3 °C (0.1 – 3) | Starts at target − cold tolerance. With a chosen target of 21 °C and 0.3: at 20.7 °C. |
+| Hot tolerance | the cold tolerance (0 – 3) | Stops at target + hot tolerance; 0 stops at the target. With 21 °C and 0.3: at 21.3 °C; with 0: at 21 °C. |
 | Minimum on time | 0 min (0 – 60) | The shortest time it stays on. 0 = no wait. Set a few minutes for a relay that starts a boiler without its own anti-cycling, or to spare a mechanical relay. |
 | Minimum off time | 0 min (0 – 60) | The shortest pause between two starts. 0 = no wait. |
-| Use the learned inertia | on | Once the room has learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to the bottom of the band before the heat arrives. Off: only the hysteresis decides. |
+| Use the learned inertia | on | Once the room has learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to the bottom of the band before the heat arrives. Off: only the tolerances decide. |
 
 The minimum time counts from the last switch, **also one made by hand**. When it
-ends, the room is checked again at once. Inside the hysteresis band (in the
-example between 20.7 and 21.3 °C) the relay stays as it is: if you turned it
+ends, the room is checked again at once. Inside the band (in the example
+between 20.7 and 21.3 °C) the relay stays as it is: if you turned it
 off, it stays off. Only *Use the learned inertia* switches inside the band,
-and only by what the room learned; the band stays the limit (at 21.3 °C it stops,
-at 20.7 °C it starts, whatever the model says).
+and only by what the room learned; at 21.3 °C the relay always stops. Below the
+band it heats, unless the heat already given is enough to take the room to its
+target (a floor that still warms it for hours).
 
 **Example** (cast iron radiators, learned inertia 60 minutes, target 21 °C):
 with the band alone the heating stops at 21.3 °C and the hot radiators take the
@@ -112,26 +114,26 @@ or is unavailable during the setup; otherwise this page is skipped.
 TRV (or thermostat) reports `hvac_action` asks for heat, and starts the boiler,
 while the TRV says it heats. The room sensor is shown, written into the TRV with
 the *TRV calibration* and learned from, but it does not decide, and the
-hysteresis is not used. A TRV that keeps heating above its target keeps the
-boiler running. To have the room sensor decide, with the hysteresis, turn on
+tolerances are not used. A TRV that keeps heating above its target keeps the
+boiler running. To have the room sensor decide, with the tolerances, turn on
 *Heat by the room sensor* (below).
 
 | Field | Default | What it does |
 | --- | --- | --- |
-| Hysteresis | 0.3 °C | Only when the thermostat does not report when it heats (`hvac_action`) or is unavailable during the setup. It then counts as heating from hysteresis below its set temperature to hysteresis above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the tolerance of the optimal stop. |
+| Cold tolerance, Hot tolerance | 0.3 °C, the cold one | Only when the thermostat does not report when it heats (`hvac_action`) or is unavailable during the setup. It then counts as heating from the cold tolerance below its set temperature up to the hot one above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning; the cold one also as the tolerance of the optimal stop. |
 
 ### *Temperature* by the room sensor: **Heating by the room sensor**
 
 With this option the *Thermostat* page is not shown: the optimal stop tolerance
-is not used, the hysteresis takes its place.
+is not used, the cold tolerance takes its place.
 
 A TRV measures the temperature next to the radiator, which is warmer than the
 room, so it may close before the room is warm. With *Heat by the room sensor* the
 room sensor decides instead, and the TRV is kept open while the room
 needs heat:
 
-- the room **asks for heat** at target − hysteresis and stops at target +
-  hysteresis, measured by the **room temperature sensors** (required, see step 5);
+- the room **asks for heat** at target − cold tolerance and stops at target +
+  hot tolerance, measured by the **room temperature sensors** (required, see step 5);
 - while it asks for heat, the TRVs get the **Temperature while heating**; the rest of
   the time they get the **target**, so the TRV closes by itself and keeps the
   room even when Home Assistant is down.
@@ -139,13 +141,13 @@ needs heat:
 | Field | Default | What it does |
 | --- | --- | --- |
 | Temperature while heating | empty = the maximum temperature of the house | Sent to the TRVs while the room asks for heat. Between the frost protection and the maximum of the house; never below the target and never above the maximum of the TRVs. |
-| Hysteresis | 0.3 °C (0.1 – 3) | The band of the heat demand, as for relays. |
+| Cold tolerance, Hot tolerance | 0.3 °C (0.1 – 3), the cold one (0 – 3) | The band of the heat demand, as for relays. |
 | Use the learned inertia | on | As for relays: once learned, the heating ends a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom first. |
 
-**Example** (the values chosen in the form): target 20 °C, hysteresis 0.2 °C,
-maximum of the house 25 °C, temperature while heating empty. At 20 − 0.2 = 19.8 °C in
-the room the TRVs get 25 °C; at 20 + 0.2 = 20.2 °C they get 20 °C again. Between
-19.8 and 20.2 °C it stays as it was, or, with the learned inertia, ends or
+**Example** (the values chosen in the form): target 20 °C, cold and hot
+tolerance 0.2 °C, maximum of the house 25 °C, temperature while heating empty. At
+20 − 0.2 = 19.8 °C in the room the TRVs get 25 °C; at 20 + 0.2 = 20.2 °C they get
+20 °C again. Between 19.8 and 20.2 °C it stays as it was, or, with the learned inertia, ends or
 starts early by what the room learned.
 
 It applies to every heat demand, also to frost protection. Without this
@@ -208,7 +210,7 @@ roles stay the same: "Work" is still the `home` level.
 
 | Field | What to do |
 | --- | --- |
-| **Temperature sensors** | Not shown with Generic Thermostat: GT keeps the temperature by the sensor of its own configuration, and the integration uses that one too (another sensor is changed in the GT settings). Sensors in the room, used instead of the thermostat sensor (more accurate when the thermostat sits next to the radiator). Empty = the thermostat sensor. **Required for relays**, which have no sensor (otherwise *Relays need a temperature sensor of the room*), and for heating by the room sensor (otherwise *Heating by the room sensor needs a temperature sensor of the room*). The outdoor sensor of a house is refused. A sensor that reports no unit is read in the unit of the house. |
+| **Temperature sensors** | Not shown with Generic Thermostat: GT keeps the temperature by the sensor of its own configuration, and the integration uses that one too (another sensor is changed in the GT settings). Sensors in the room: they give the room temperature. Empty = the thermostat sensor. They decide when to heat for relays and with the *On / off* command; with the *Temperature* or *Preset* command the thermostat decides, by its own sensor, unless *Heat by the room sensor* is on ([step 3](#temperature-or-preset-thermostat)). **Required for relays**, which have no sensor (otherwise *Relays need a temperature sensor of the room*), and for heating by the room sensor (otherwise *Heating by the room sensor needs a temperature sensor of the room*). The outdoor sensor of a house is refused. A sensor that reports no unit is read in the unit of the house. |
 | **TRV calibration** | Only for TRVs and only with a room sensor (otherwise *TRV calibration writes the room temperature into the TRV, so it needs a temperature sensor of the room*). *Offset*: corrects the TRV sensor. *External temperature input*: writes the room temperature into the TRV (if it has that input). *Off* otherwise. |
 | **Occupancy sensors** | Motion / presence sensors of the room: when the room is empty for a while it goes to `eco` even if someone is home. Empty for rooms that should only follow the schedule. |
 | **Used by** | People, or switches / helpers that are on while the room is used (guests, a winter garden), the room is heated for. Empty = for everyone, as the rest of the house. Not offered on the whole-house zone. See [chapter 5](05-presence.md#who-uses-a-room). |
@@ -220,6 +222,7 @@ The second form, **Sensors: details**, appears only when needed:
 | --- | --- | --- | --- |
 | Several sensors | Average | with several temperature sensors | *Average*, *Minimum* (the coldest) or *Median*. |
 | Calibration entities | – | with calibration | The TRV number entities (offset or external temperature). The integration finds the TRV of every entity by itself (same device). Required: without them the calibration would do nothing. |
+| Cold tolerance | 0.3 °C (0.1 – 3) | TRVs with a room sensor or *Top up while the boiler runs*, when no earlier page asked for it | Below the frost protection the TRVs are opened, until frost protection + it. With *Top up*, the room is topped up while it is less than this below its target. Only the cold tolerance: the hot one is not used here. |
 
 **Calibration example** (chosen values). The TRV says 22 °C (it sits next to the
 radiator), the wall sensor says 20.5 °C, and the TRV offset is 0 now. With
@@ -231,6 +234,25 @@ the entity (usually 0.1 °C). The external temperature is also written again,
 unchanged, every 30 minutes: some TRVs (the Sonoff TRVZB after about 120
 minutes) go back to their own sensor when no value comes, so 30 minutes leave
 room for a few lost writes.
+
+**A TRV that does not take the offset into account.** Some report their
+temperature without it: the difference from the room sensor stays the same after
+every correction, and the offset would walk to its limit for nothing. After three
+corrections in a row without effect (or once the offset is at its limit) that add
+up to at least 1 °C comes a probe: the offset goes back to where it was before them.
+
+- The TRV shows the jump: the offset works (the radiator warming up was hiding
+  it), and the calibration goes on at once. The probe is not repeated.
+- It does not: the offset is moved to the correction and back once more, about 10
+  minutes each time, or up to an hour while the reported temperature stays exactly
+  the same (some TRVs measure seldom). When these stay unseen too, the calibration
+  of that TRV stops, the offset stays where it was before those corrections, and an
+  alert says so. The room is then controlled as without the calibration.
+
+It all starts again after a restart of Home Assistant or once the settings are
+saved. An offset that reached its limit before this check existed is set to 0 by
+hand once: otherwise nothing is corrected any more, so there is nothing to check.
+*Heat by the room sensor* can be used instead of the calibration.
 
 **Which entity to pick.** With *Offset*, the TRV's temperature calibration
 entity (e.g. `number.bedroom_trv_local_temperature_calibration`). With
@@ -303,7 +325,7 @@ It suits a room that heats up fast (an A/C, a convector, a small room). With
 slow radiators or underfloor heating, a short stay may end before the room is
 warm.
 
-## Step 6: Windows and doors
+## Step 6: Windows and other heat sources
 
 | Field | What to do |
 | --- | --- |
@@ -311,6 +333,7 @@ warm.
 | **Windows of other rooms** | Windows that also cool this room, e.g. the living room balcony door for the hall. |
 | **Detect open windows from the temperature** | A quick temperature drop counts as an open window for 15 minutes. Useful for rooms without window sensors. |
 | **Other devices that heat the room** | Devices you use yourself to heat this room, e.g. a split A/C (`climate` entities, not one of the room's own devices). While one heats, the room steps back. See [another device heats the room](09-windows-manual-safety.md#another-device-heats-the-room). |
+| **Second device** | Another device that SHC switches itself to heat this room: an air conditioner, an electric heater, an infrared panel (a `climate` thermostat or a relay). Used instead of the room's heating by a condition, or as a help. Empty = none, and nothing more is asked. See [second device in a room](08-heat-source-and-energy.md#second-device-in-a-room). |
 
 The second form, **Windows: delays and action**:
 
@@ -354,6 +377,20 @@ With optimal start or stop on, **Optimal start / stop** appears:
 
 Details: [chapter 4](04-schedule.md) and
 [chapter 7](07-optimal-start-stop-and-learning.md).
+
+## Step 7b: Second device (only with one)
+
+With a **Second device** chosen at step 6, after the schedule come:
+
+1. **Second device**: two switches, *Use it instead, by a condition* and *Use it
+   as a help* (at least one). *Instead* is not offered for plain radiators.
+2. **Second device: how it is used**: only the fields of the switches chosen
+   (the command of a thermostat, the condition, the switching time, the degrees
+   added, the help threshold, the help during the optimal start).
+3. **Second device: the condition**: only when the condition needs a value
+   (surplus threshold, outdoor temperature, entity).
+
+Every field: [second device in a room](08-heat-source-and-energy.md#second-device-in-a-room).
 
 ## Step 8: Extras
 
@@ -399,7 +436,7 @@ source*, pick the boiler or its relay (see
 
 1. *Heated by* Switch (relay).
 2. *Devices*: `switch.bathroom_plug`.
-3. *On / off control*: hysteresis 0.3 °C, minimum times 0 (the default; an
+3. *On / off control*: tolerances 0.3 °C, minimum times 0 (the default; an
    electric heater does not need them).
 4. *Levels*: e.g. `home` 23 °C.
 5. *Sensors*: the bathroom temperature sensor (required).

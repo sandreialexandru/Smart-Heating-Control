@@ -51,59 +51,65 @@
           "climates": "Termostat, který ovládá kotel, např. entita Generic Thermostat (climate.climate).",
           "switches": "Pouze pokud dům vytápí přímo relé, bez termostatu.",
           "command_mode": "Pouze pro jiné termostaty než Generic Thermostat. Rozdíl je popsán v nastavení místnosti.",
-          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s hysterezí), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
+          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s tolerancí chladu a tepla), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
         }
       },
       "heating_on_off": {
         "title": "Řízení zapnuto / vypnuto",
         "data": {
           "temperature_sensors": "Teplotní čidla",
-          "hysteresis": "Hystereze",
+          "hysteresis": "Tolerance chladu",
           "min_on_minutes": "Minimální doba zapnutí",
           "min_off_minutes": "Minimální doba vypnutí",
-          "inertia_control": "Využít naučenou setrvačnost"
+          "inertia_control": "Využít naučenou setrvačnost",
+          "tolerance_hot": "Tolerance tepla"
         },
         "description": "Integrace zapíná a vypíná topení okolo cílové teploty.",
         "data_description": {
           "temperature_sensors": "Čidla v místnosti, která se použijí místo čidla termostatu (přesnější, když je termostat blízko zdroje tepla). Nechte prázdné pro použití čidla termostatu; u relé, která čidlo nemají, je nutné je vyplnit.",
-          "hysteresis": "Topení se zapne pod cílovou teplotou sníženou o tuto hodnotu a vypne nad cílovou teplotou zvýšenou o tuto hodnotu.",
+          "hysteresis": "Topení se zapne, když místnost klesne o tolik pod cíl: 0,5 při cíli 22 ho zapne při 21,5. U ochrany proti mrazu platí na obou stranách.",
           "min_on_minutes": "Minimální doba, po kterou zůstane zapnuto. 0 pro topidla, kterým nevadí krátké cykly.",
           "min_off_minutes": "Minimální doba vypnutí mezi dvěma starty.",
-          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici hysterezního pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhoduje pouze hystereze."
+          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhodují pouze tolerance.",
+          "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Hystereze"
+          "hysteresis": "Tolerance chladu",
+          "tolerance_hot": "Tolerance tepla"
         },
         "description": "Teplotu udržuje termostat; integrace mu posílá pouze úroveň nebo teplotu.",
         "data_description": {
-          "hysteresis": "Tento termostat nehlásí, kdy topí (nemá hvac_action): považuje se za topící od této hodnoty pod nastavenou teplotou až po tuto hodnotu nad ní, stejně jako relé. Používá se pro požadavek na teplo, kotel, dobu topení, učení a jako komfort pro optimální vypnutí."
+          "hysteresis": "Tento termostat nehlásí, kdy topí (bez hvac_action): počítá se jako topící od tolika pod nastavenou teplotou až do tolerance tepla nad ní, jako relé. Používá se pro požadavek tepla, kotel, dobu topení, učení a jako komfort optimálního zastavení.",
+          "tolerance_hot": "Jak vysoko nad nastavenou teplotou se tento termostat ještě počítá jako topící: 0 se zastaví na nastavené teplotě. Dokud není nastavena, rovná se toleranci chladu."
         }
       },
       "heating_boost": {
         "title": "Topení podle čidel v místnostech",
-        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus hystereze až do cílové teploty plus hystereze, měřeno jeho čidly.",
+        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus tolerance chladu až do cílové teploty plus tolerance tepla, měřeno jeho čidly.",
         "data": {
           "temperature_sensors": "Teplotní čidla",
           "trv_boost_temperature": "Teplota při topení",
-          "hysteresis": "Hystereze",
-          "inertia_control": "Využít naučenou setrvačnost"
+          "hysteresis": "Tolerance chladu",
+          "inertia_control": "Využít naučenou setrvačnost",
+          "tolerance_hot": "Tolerance tepla"
         },
         "data_description": {
           "temperature_sensors": "Čidla v místnostech domu: o požadavku na teplo se rozhoduje podle nich, ne podle čidla termostatu nebo TRV hlavic.",
           "trv_boost_temperature": "Posílá se termostatu (nebo TRV hlavicím), dokud dům požaduje teplo; nikdy není nižší než cílová teplota a nikdy vyšší než maximální teplota domu nebo zařízení. Prázdné = maximální teplota domu.",
-          "hysteresis": "Dům požaduje teplo pod cílovou teplotou minus tato hodnota a přestane nad cílovou teplotou plus tato hodnota, měřeno jeho čidly.",
-          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici hysterezního pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze."
+          "hysteresis": "Místnost žádá teplo, když její čidla měří o tolik pod cílem: 0,5 při cíli 22 od 21,5. U ochrany proti mrazu platí na obou stranách.",
+          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Vypnuto: rozhodují pouze tolerance.",
+          "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
         }
       }
     },
     "error": {
       "no_devices": "Vyberte alespoň jedno zařízení.",
       "sensor_required": "Relé vyžadují teplotní čidlo místnosti.",
-      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost.",
-      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti.",
+      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost. Pokud vytápí více místností, ponechte jednu místnost a přidejte do ní teplotní čidla ze všech. Chcete-li jej použít zde, nejdříve jej odeberte tam.",
+      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti. Pokud vytápí i radiátory bez hlavic, přidejte pro ně místnost vytápěnou přes „Spínač (relé)“ bez vybraného relé, nebo u termostatu nastavte v domě „Klidová teplota zdroje tepla“.",
       "entity_is_gt_heater": "{entity} je relé termostatu Generic Thermostat, který používá {owner}. Nelze ho ovládat i zde.",
       "room_sensor_is_outdoor": "{entity} je venkovní čidlo pro {owner}. Vyberte čidlo v místnosti.",
       "boost_sensor_required": "Topení podle čidel v místnostech vyžaduje teplotní čidlo.",
@@ -294,35 +300,39 @@
           "climates": "Termostat, který ovládá kotel, např. entita Generic Thermostat (climate.climate).",
           "switches": "Pouze pokud dům vytápí přímo relé, bez termostatu.",
           "command_mode": "Pouze pro jiné termostaty než Generic Thermostat. Rozdíl je popsán v nastavení místnosti.",
-          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s hysterezí), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
+          "trv_boost": "Dokud dům požaduje teplo (podle svých teplotních čidel, s tolerancí chladu a tepla), dostává termostat nebo TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže topí, dokud dům není vyhřátý; po zbytek času dostávají cílovou teplotu. Užitečné, když zařízení měří na nevhodném místě (termostat na chodbě, TRV hlavice u radiátoru). Vyžaduje teplotní čidlo. Pouze se způsobem ovládání Teplota. Není to totéž jako „Spouštět a zastavovat zdroj jeho teplotou“: ta volba je pro termostat, který jen spouští kotel pro místnosti s vlastními TRV hlavicemi (pak zvolte „Každá místnost se vytápí samostatně“ a termostat vyberte jako zdroj tepla)."
         }
       },
       "heating_on_off": {
         "title": "Řízení zapnuto / vypnuto",
         "data": {
           "temperature_sensors": "Teplotní čidla",
-          "hysteresis": "Hystereze",
+          "hysteresis": "Tolerance chladu",
           "min_on_minutes": "Minimální doba zapnutí",
           "min_off_minutes": "Minimální doba vypnutí",
-          "inertia_control": "Využít naučenou setrvačnost"
+          "inertia_control": "Využít naučenou setrvačnost",
+          "tolerance_hot": "Tolerance tepla"
         },
         "description": "Integrace zapíná a vypíná topení okolo cílové teploty.",
         "data_description": {
           "temperature_sensors": "Čidla v místnosti, která se použijí místo čidla termostatu (přesnější, když je termostat blízko zdroje tepla). Nechte prázdné pro použití čidla termostatu; u relé, která čidlo nemají, je nutné je vyplnit.",
-          "hysteresis": "Topení se zapne pod cílovou teplotou sníženou o tuto hodnotu a vypne nad cílovou teplotou zvýšenou o tuto hodnotu.",
+          "hysteresis": "Topení se zapne, když místnost klesne o tolik pod cíl: 0,5 při cíli 22 ho zapne při 21,5. U ochrany proti mrazu platí na obou stranách.",
           "min_on_minutes": "Minimální doba, po kterou zůstane zapnuto. 0 pro topidla, kterým nevadí krátké cykly.",
           "min_off_minutes": "Minimální doba vypnutí mezi dvěma starty.",
-          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici hysterezního pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhoduje pouze hystereze."
+          "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhodují pouze tolerance.",
+          "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
         }
       },
       "heating_thermostat": {
         "title": "Termostat",
         "data": {
-          "hysteresis": "Hystereze"
+          "hysteresis": "Tolerance chladu",
+          "tolerance_hot": "Tolerance tepla"
         },
         "description": "Teplotu udržuje termostat; integrace mu posílá pouze úroveň nebo teplotu.",
         "data_description": {
-          "hysteresis": "Tento termostat nehlásí, kdy topí (nemá hvac_action): považuje se za topící od této hodnoty pod nastavenou teplotou až po tuto hodnotu nad ní, stejně jako relé. Používá se pro požadavek na teplo, kotel, dobu topení, učení a jako komfort pro optimální vypnutí."
+          "hysteresis": "Tento termostat nehlásí, kdy topí (bez hvac_action): počítá se jako topící od tolika pod nastavenou teplotou až do tolerance tepla nad ní, jako relé. Používá se pro požadavek tepla, kotel, dobu topení, učení a jako komfort optimálního zastavení.",
+          "tolerance_hot": "Jak vysoko nad nastavenou teplotou se tento termostat ještě počítá jako topící: 0 se zastaví na nastavené teplotě. Dokud není nastavena, rovná se toleranci chladu."
         }
       },
       "presence_details": {
@@ -430,18 +440,20 @@
       },
       "heating_boost": {
         "title": "Topení podle čidel v místnostech",
-        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus hystereze až do cílové teploty plus hystereze, měřeno jeho čidly.",
+        "description": "Dokud dům požaduje teplo, dostává termostat (nebo TRV hlavice) níže uvedenou teplotu, po zbytek času cílovou teplotu. Dům požaduje teplo od cílové teploty minus tolerance chladu až do cílové teploty plus tolerance tepla, měřeno jeho čidly.",
         "data": {
           "temperature_sensors": "Teplotní čidla",
           "trv_boost_temperature": "Teplota při topení",
-          "hysteresis": "Hystereze",
-          "inertia_control": "Využít naučenou setrvačnost"
+          "hysteresis": "Tolerance chladu",
+          "inertia_control": "Využít naučenou setrvačnost",
+          "tolerance_hot": "Tolerance tepla"
         },
         "data_description": {
           "temperature_sensors": "Čidla v místnostech domu: o požadavku na teplo se rozhoduje podle nich, ne podle čidla termostatu nebo TRV hlavic.",
           "trv_boost_temperature": "Posílá se termostatu (nebo TRV hlavicím), dokud dům požaduje teplo; nikdy není nižší než cílová teplota a nikdy vyšší než maximální teplota domu nebo zařízení. Prázdné = maximální teplota domu.",
-          "hysteresis": "Dům požaduje teplo pod cílovou teplotou minus tato hodnota a přestane nad cílovou teplotou plus tato hodnota, měřeno jeho čidly.",
-          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici hysterezního pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze."
+          "hysteresis": "Místnost žádá teplo, když její čidla měří o tolik pod cílem: 0,5 při cíli 22 od 21,5. U ochrany proti mrazu platí na obou stranách.",
+          "inertia_control": "Jakmile se dům naučí, jak pomalu jeho vytápění reaguje, vyšší teplota skončí o něco dříve, když už dodané teplo samo ohřeje dům k horní hranici pásma, a začne o něco dříve, když by dům klesl k dolní hranici dřív, než teplo dorazí. Vypnuto: rozhodují pouze tolerance.",
+          "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
         }
       },
       "boiler_source": {
@@ -483,8 +495,8 @@
       "outdoor_required": "Vyžaduje čidlo venkovní teploty nebo entitu počasí (výše).",
       "weather_required": "Předpověď vyžaduje entitu počasí (výše).",
       "cutoff_required": "Předpověď funguje s vypínací mezí: zapněte Vypnout topení, když je venku teplo.",
-      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost.",
-      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti.",
+      "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost. Pokud vytápí více místností, ponechte jednu místnost a přidejte do ní teplotní čidla ze všech. Chcete-li jej použít zde, nejdříve jej odeberte tam.",
+      "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti. Pokud vytápí i radiátory bez hlavic, přidejte pro ně místnost vytápěnou přes „Spínač (relé)“ bez vybraného relé, nebo u termostatu nastavte v domě „Klidová teplota zdroje tepla“.",
       "entity_is_gt_heater": "{entity} je relé termostatu Generic Thermostat, který používá {owner}. Nelze ho ovládat i zde.",
       "outdoor_is_room_sensor": "{entity} je teplotní čidlo, které používá {owner}. Venkovní čidlo musí být jiné.",
       "room_sensor_is_outdoor": "{entity} je venkovní čidlo pro {owner}. Vyberte čidlo v místnosti.",
@@ -543,8 +555,8 @@
           "data_description": {
             "climates": "Termostaty této místnosti. Více termostatů v jedné místnosti dostává stejný příkaz.",
             "switches": "Relé, která tuto místnost vytápějí. Prázdné při zapnuté volbě Topí ze zdroje tepla domu: obyčejné radiátory bez ventilů, které topí, kdykoli běží kotel; místnost spouští kotel podle svého teplotního čidla.",
-            "command_mode": "Teplota: integrace posílá teplotu každé úrovně (většina TRV hlavic); hlavice v režimu auto (vlastní rozvrh) se přepne na topení. Předvolba: každá úroveň používá předvolbu termostatu s jeho teplotou. Zapnuto / vypnuto: termostat se jen zapíná a vypíná, teplotu udržuje integrace.",
-            "trv_boost": "Dokud místnost požaduje teplo, dostávají TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže zůstanou otevřené, dokud se místnost nevyhřeje; po zbytek času dostávají cílovou teplotu. Požadavek na teplo se pak určuje z čidla v místnosti, s hysterezí. Vyžaduje teplotní čidlo v místnosti. Pouze se způsobem ovládání Teplota.",
+            "command_mode": "Teplota: integrace posílá teplotu každé úrovně (většina TRV hlavic); hlavice v režimu auto (vlastní rozvrh) se přepne na topení. Předvolba: každá úroveň používá předvolbu termostatu s jeho teplotou. Zapnuto / vypnuto: termostat se jen zapíná a vypíná, teplotu udržuje integrace. Kdo rozhoduje, kdy se topí: u Teploty a Předvolby termostat podle vlastního čidla, u Zapnuto / vypnuto integrace podle čidla v místnosti. Aby u Teploty rozhodovalo čidlo v místnosti, zapněte níže „Topit podle čidla v místnosti“. U některých značek (např. Tado) platí předvolby pro celý dům, ne pro místnost: tam zvolte Teplota.",
+            "trv_boost": "Dokud místnost požaduje teplo, dostávají TRV hlavice Teplotu při topení (ve výchozím stavu maximální teplotu domu), takže zůstanou otevřené, dokud se místnost nevyhřeje; po zbytek času dostávají cílovou teplotu. Požadavek na teplo se pak určuje z čidla v místnosti, s tolerancí chladu a tepla. Vyžaduje teplotní čidlo v místnosti. Pouze se způsobem ovládání Teplota.",
             "use_house_source": "Zapnuto: místnost bere teplo ze zdroje tepla domu (radiátory na kotli): při požadavku na teplo ho spouští (pokud z ní v dalším kroku neuděláte vedlejší místnost) a topí jen během chodu kotle. Vypnuto: místnost má vlastní zdroj tepla (elektrické topidlo, tepelné čerpadlo, klimatizace): kotel nespouští a topí, když běží její vlastní zařízení."
           }
         },
@@ -558,7 +570,7 @@
           "data_description": {
             "starts_house_source": "Zapnuto (výchozí): když tato místnost požaduje teplo, spustí zdroj tepla domu (kotel), jako každá místnost. Vypnuto: vedlejší místnost. Kotel kvůli sobě nikdy nespustí; její TRV hlavice, ventily nebo relé se i tak otevřou, když je pod cílovou teplotou, takže odebírá teplo jen tehdy, když kotel běží pro jinou místnost. Vhodné pro místnosti, které nemají být studené, ale nemusí být teplé v určitý čas: zasklené lodžie, pokoj pro hosty, chodba, komora. V mírný den může kotel běžet málo a místnost tak může zůstat hodiny pod cílem. Protimrazová ochrana kvůli bezpečnosti kotel spustí i pro ni. Nezapočítává se do Počtu místností potřebného ke spuštění zdroje tepla.",
             "circuit": "Topný okruh této místnosti (relé čerpadla nebo zónového ventilu) z okruhů domu. Relé se zapne před kotlem, když místnost požaduje teplo, a vypne po zastavení kotle, když ho žádná jeho místnost nepotřebuje. Prázdné: místnost nemá okruh.",
-            "top_up": "Vypnuto (výchozí). Zapnuto: když kotel běží pro jiné místnosti a tato je mírně pod cílem (v rámci své hystereze, ve výchozím stavu 0,3 °C, takže ještě teplo nepožaduje), otevřou se její TRV hlavice nebo relé a dotopí se na cíl. Teplo by brzy požadovala a spustila kotel znovu: takto se kotel spouští méně často. Kotel nikdy nespouští ani neudržuje v chodu, nezapočítává se do potřebného počtu místností a s okruhem topí jen tehdy, když je okruh už otevřený. Neplatí během ruční změny, při otevřeném okně, v pauze ani během optimálního vypnutí. Vedlejší místnost, která kotel nespouští, tak zachytí teplo, když kotel běží pro jiné, a nezůstane pod cílem až do dalšího startu."
+            "top_up": "Vypnuto (výchozí). Zapnuto: když kotel běží pro jiné místnosti a tato je mírně pod cílem (v rámci své tolerance chladu, ve výchozím stavu 0,3 °C, takže ještě teplo nepožaduje), otevřou se její TRV hlavice nebo relé a dotopí se na cíl. Teplo by brzy požadovala a spustila kotel znovu: takto se kotel spouští méně často. Kotel nikdy nespouští ani neudržuje v chodu, nezapočítává se do potřebného počtu místností a s okruhem topí jen tehdy, když je okruh už otevřený. Neplatí během ruční změny, při otevřeném okně, v pauze ani během optimálního vypnutí. Vedlejší místnost, která kotel nespouští, tak zachytí teplo, když kotel běží pro jiné, a nezůstane pod cílem až do dalšího startu."
           }
         },
         "room_circuit": {
@@ -574,26 +586,30 @@
           "title": "Řízení zapnuto / vypnuto",
           "description": "Integrace zapíná a vypíná topení okolo cílové teploty.",
           "data": {
-            "hysteresis": "Hystereze",
+            "hysteresis": "Tolerance chladu",
             "min_on_minutes": "Minimální doba zapnutí",
             "min_off_minutes": "Minimální doba vypnutí",
-            "inertia_control": "Využít naučenou setrvačnost"
+            "inertia_control": "Využít naučenou setrvačnost",
+            "tolerance_hot": "Tolerance tepla"
           },
           "data_description": {
-            "hysteresis": "Topení se zapne pod cílovou teplotou sníženou o tuto hodnotu a vypne nad cílovou teplotou zvýšenou o tuto hodnotu.",
+            "hysteresis": "Topení se zapne, když místnost klesne o tolik pod cíl: 0,5 při cíli 22 ho zapne při 21,5. U ochrany proti mrazu platí na obou stranách.",
             "min_on_minutes": "Minimální doba, po kterou zůstane zapnuto. 0 pro topidla, kterým nevadí krátké cykly.",
             "min_off_minutes": "Minimální doba vypnutí mezi dvěma starty.",
-            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici hysterezního pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhoduje pouze hystereze."
+            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení se vypne o něco dříve, když už dodané teplo ohřeje místnost k horní hranici pásma, a zapne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Nejužitečnější u pomalého vytápění (litinové radiátory, podlahové topení). Vypnuto: rozhodují pouze tolerance.",
+            "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
           }
         },
         "control_thermostat": {
           "title": "Termostat",
           "description": "Teplotu udržuje termostat; integrace mu posílá pouze úroveň nebo teplotu.",
           "data": {
-            "hysteresis": "Hystereze"
+            "hysteresis": "Tolerance chladu",
+            "tolerance_hot": "Tolerance tepla"
           },
           "data_description": {
-            "hysteresis": "Tento termostat nehlásí, kdy topí (nemá hvac_action): považuje se za topící od této hodnoty pod nastavenou teplotou až po tuto hodnotu nad ní, stejně jako relé. Používá se pro požadavek na teplo, kotel, dobu topení, učení a jako komfort pro optimální vypnutí."
+            "hysteresis": "Tento termostat nehlásí, kdy topí (bez hvac_action): počítá se jako topící od tolika pod nastavenou teplotou až do tolerance tepla nad ní, jako relé. Používá se pro požadavek tepla, kotel, dobu topení, učení a jako komfort optimálního zastavení.",
+            "tolerance_hot": "Jak vysoko nad nastavenou teplotou se tento termostat ještě počítá jako topící: 0 se zastaví na nastavené teplotě. Dokud není nastavena, rovná se toleranci chladu."
           }
         },
         "levels": {
@@ -654,7 +670,7 @@
             "room_users": "Kdo místnost používá"
           },
           "data_description": {
-            "temperature_sensors": "Čidla v místnosti, která se použijí místo čidla termostatu (přesnější, když je termostat blízko zdroje tepla). Nechte prázdné pro použití čidla termostatu; u relé, která čidlo nemají, je nutné je vyplnit.",
+            "temperature_sensors": "Čidla v místnosti: udávají teplotu místnosti. Relé čidlo nemají, proto je u nich nutné; u termostatu nechte prázdné pro použití jeho vlastního. O tom, kdy se topí, rozhodují u relé a u způsobu ovládání Zapnuto / vypnuto. U způsobu ovládání Teplota nebo Předvolba rozhoduje termostat podle vlastního čidla; aby rozhodovala tato čidla, zapněte „Topit podle čidla v místnosti“ v kroku Zařízení (pouze se způsobem ovládání Teplota).",
             "calibration_mode": "Vyžaduje výše uvedené teplotní čidlo v místnosti. Offset: koriguje čidlo TRV hlavice. Externí teplota: zapisuje teplotu místnosti do hlavice (pokud to podporuje). Jinak Vypnuto.",
             "occupancy_sensors": "Pohybová čidla / čidla přítomnosti v místnosti: když je místnost nějakou dobu prázdná, přejde na eco, i když je někdo doma. U místností, které se mají řídit jen rozvrhem, nechte prázdné.",
             "humidity_sensor": "Pouze pro upozornění na riziko plísní: vlhkost v místnosti spolu s venkovní teplotou domu udává vlhkost na nejchladnější stěně. Bez ní (nebo bez venkovní teploty) se upozornění na plíseň neposílá.",
@@ -676,18 +692,20 @@
           }
         },
         "windows": {
-          "title": "Okna a dveře",
+          "title": "Okna a další zdroje tepla",
           "data": {
             "window_sensors": "Okenní čidla",
             "linked_window_sensors": "Okna jiných místností",
             "window_drop_detect": "Rozpoznat otevřené okno z teploty",
-            "other_heat": "Jiná zařízení, která místnost vytápějí"
+            "other_heat": "Jiná zařízení, která místnost vytápějí",
+            "second_devices": "Druhé zařízení"
           },
           "data_description": {
             "window_sensors": "Okna a dveře této místnosti. Pokud žádná nejsou, nechte prázdné (může pomoci rozpoznání poklesu teploty níže).",
             "linked_window_sensors": "Okna jiných místností, která ochlazují i tuto, např. balkonové dveře v obýváku pro chodbu.",
             "window_drop_detect": "Rychlý pokles teploty považuje po dobu 15 minut za otevřené okno. Užitečné v místnostech bez okenních čidel.",
-            "other_heat": "Zařízení, kterými místnost vytápíte sami, např. klimatizace typu split. Dokud některé topí (v režimu topení; v režimu auto jen když hlásí, že topí), místnost netopí vlastními zařízeními, stejně jako při otevřeném okně na protimrazové ochraně, a nic se přitom neučí. SHC je pouze čte, nikdy je nepřepíná. Nesmí to být zařízení této místnosti."
+            "other_heat": "Zařízení, kterými místnost vytápíte sami, např. klimatizace typu split. Dokud některé topí (v režimu topení; v režimu auto jen když hlásí, že topí), místnost netopí vlastními zařízeními, stejně jako při otevřeném okně na protimrazové ochraně, a nic se přitom neučí. SHC je pouze čte, nikdy je nepřepíná. Nesmí to být zařízení této místnosti.",
+            "second_devices": "Jiné zařízení, které může vytápět místnost vedle jejího vlastního topení, např. klimatizace, tepelné čerpadlo vzduch-vzduch, elektrický přímotop nebo infrapanel (termostat nebo relé, třeba chytrá zásuvka). SHC ho spíná samo. Nechte prázdné, pokud místnost žádné nemá. Ne vlastní zařízení místnosti ani jedno z ostatních zařízení, která místnost vytápějí."
           }
         },
         "schedule": {
@@ -730,11 +748,11 @@
           "data": {
             "temperature_aggregation": "Více čidel",
             "calibration_entities": "Kalibrační entity",
-            "hysteresis": "Hystereze"
+            "hysteresis": "Tolerance chladu"
           },
           "data_description": {
             "temperature_aggregation": "Při více čidlech: průměr, nejnižší hodnota nebo medián.",
-            "calibration_entities": "Číselné (number) entity TRV hlavic (offset nebo externí teplota).",
+            "calibration_entities": "Číselné (number) entity TRV hlavic (offset nebo externí teplota). Například number.bedroom_trv_local_temperature_calibration pro offset, number.bedroom_trv_external_temperature_input pro externí teplotu. U externí teploty musí být i samotná hlavice nastavena tak, aby ji používala.",
             "hysteresis": "S čidlem v místnosti rozhoduje o protimrazové ochraně: pod ní se TRV hlavice naplno otevřou, až do teploty protimrazové ochrany plus tato hodnota. S volbou Dotápět, když běží kotel: když kotel běží pro jiné místnosti, místnost se dotopí, pokud je pod cílem o méně než tuto hodnotu (zatím teplo nepožaduje)."
           }
         },
@@ -804,16 +822,18 @@
         },
         "control_boost": {
           "title": "Topení podle čidla v místnosti",
-          "description": "Dokud místnost požaduje teplo, dostávají TRV hlavice teplotu při topení, po zbytek času cílovou teplotu. Místnost požaduje teplo od cílové teploty minus hystereze až do cílové teploty plus hystereze, měřeno čidlem v místnosti.",
+          "description": "Dokud místnost požaduje teplo, dostávají TRV hlavice teplotu při topení, po zbytek času cílovou teplotu. Místnost požaduje teplo od cílové teploty minus tolerance chladu až do cílové teploty plus tolerance tepla, měřeno čidlem v místnosti.",
           "data": {
             "trv_boost_temperature": "Teplota při topení",
-            "hysteresis": "Hystereze",
-            "inertia_control": "Využít naučenou setrvačnost"
+            "hysteresis": "Tolerance chladu",
+            "inertia_control": "Využít naučenou setrvačnost",
+            "tolerance_hot": "Tolerance tepla"
           },
           "data_description": {
             "trv_boost_temperature": "Posílá se TRV hlavicím, dokud místnost požaduje teplo; nikdy není nižší než cílová teplota a nikdy vyšší než maximální teplota domu nebo hlavic. Prázdné = maximální teplota domu.",
-            "hysteresis": "Místnost požaduje teplo pod cílovou teplotou minus tato hodnota a přestane nad cílovou teplotou plus tato hodnota, měřeno čidlem v místnosti.",
-            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení skončí o něco dříve, když už dodané teplo samo ohřeje místnost k horní hranici hysterezního pásma, a začne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Mezí zůstává samotné pásmo. Vypnuto: rozhoduje pouze hystereze."
+            "hysteresis": "Místnost žádá teplo, když její čidla měří o tolik pod cílem: 0,5 při cíli 22 od 21,5. U ochrany proti mrazu platí na obou stranách.",
+            "inertia_control": "Jakmile se místnost naučí, jak pomalu její vytápění reaguje, topení skončí o něco dříve, když už dodané teplo samo ohřeje místnost k horní hranici pásma, a začne o něco dříve, když by místnost klesla k dolní hranici dřív, než teplo dorazí. Vypnuto: rozhodují pouze tolerance.",
+            "tolerance_hot": "Topení se vypne, když místnost stoupne o tolik nad cíl: 0 ho vypne na cíli, 0,3 při cíli 22 na 22,3. Hodnota menší než krok čidla působí jako tento krok (u čidla s krokem 0,5 působí 0,1 jako 0,5). Dokud není nastavena, rovná se toleranci chladu."
           }
         },
         "occupancy": {
@@ -851,6 +871,62 @@
             "occupied_minutes": "Jak dlouho musí být někdo přítomen bez přerušení, než se místnost zvýší. 0 = hned. Krátká návštěva (někdo si něco vezme a odejde) ji nezvýší a pohybový senzor, který mezi pohyby zhasne, začne počítat znovu: lépe se hodí senzor přítomnosti (mmWave). Po restartu místnost čeká na novou přítomnost.",
             "occupied_end_minutes": "Jak dlouho musí být místnost prázdná, než se znovu řídí rozvrhem."
           }
+        },
+        "second": {
+          "title": "Druhé zařízení",
+          "data": {
+            "second_instead": "Použít místo, podle podmínky",
+            "second_help": "Použít jako pomoc"
+          },
+          "data_description": {
+            "second_instead": "Dokud je splněna podmínka (solární přebytek, levná elektřina, venkovní teplota nebo vaše entita), toto zařízení vytápí místnost místo jejího topení, které ustoupí; místnost pak nic nežádá od zdroje tepla domu. Jinak zůstává zařízení vypnuté. Nenabízí se u radiátorů bez ventilu: topí vždy, když běží kotel. V zóně Celý dům se zdroj tepla zastaví pro celý dům, dokud je podmínka splněna.",
+            "second_help": "Dokud je místnost hodně pod cílem, toto zařízení topí spolu s topením místnosti a zastaví se blízko cíle. Užitečné u pomalého topení, jako je podlahové."
+          }
+        },
+        "second_details": {
+          "title": "Druhé zařízení: jak se používá",
+          "data": {
+            "second_command": "Jak se ovládá termostat",
+            "second_criterion": "Použito místo, dokud",
+            "second_switch_minutes": "Přepnout, když podmínka trvá",
+            "second_offset": "Stupně navíc na druhém zařízení",
+            "second_help_below": "Pomáhat, když je místnost pod cílem o",
+            "second_help_optimal_start": "Pomáhat i při optimálním startu",
+            "second_help_criterion": "Pomáhat jen, dokud je splněna podmínka"
+          },
+          "data_description": {
+            "second_command": "Teplota: dostane teplotu místnosti a drží ji vlastním čidlem (většina klimatizací). Zap / vyp: teplotní čidlo místnosti ho zapíná a vypíná s tolerancemi místnosti a zapnuté dostane cíl místnosti plus 2 °C (v rámci maxima domu), aby topilo. Relé se vždy spíná podle teploty místnosti.",
+            "second_criterion": "Co způsobí, že druhé zařízení topí místo topení místnosti. Solární přebytek a Levná elektřina používají čidla domu (nastavení Energie), Mírně venku a Chladno venku venkovní teplotu domu, Vaše entita jakýkoli zapnutý vypínač, pomocníka nebo binární senzor. Hodnota se nastaví v dalším formuláři.",
+            "second_switch_minutes": "Jak dlouho musí podmínka zůstat změněná, než místnost přepne, aby ji mrak nepřepínal sem a tam. 0 = hned.",
+            "second_offset": "Dokud druhé zařízení topí místo topení místnosti, je jeho cíl o tolik vyšší, např. 2 udělá z 19 °C 21 °C, aby se energie uložila jako teplo. Ne v režimu Pryč ani při ochraně proti mrazu, nikdy nad maximální teplotou. Pro toto zařízení nahrazuje úpravu přebytku domu (nesčítají se). 0 = stejný cíl.",
+            "second_help_below": "Druhé zařízení se zapne, když je místnost takto daleko pod cílem, a zastaví se blízko něj (tolerance chladu místnosti pod cílem, nebo polovina této hodnoty, je-li menší).",
+            "second_help_optimal_start": "Při optimálním startu druhé zařízení pomáhá od začátku, aby místnost dosáhla úrovně dříve.",
+            "second_help_criterion": "Druhé zařízení pomáhá jen, dokud je splněna podmínka (solární přebytek, levná elektřina...), zvolená v dalším formuláři."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Druhé zařízení: kdy smí pomáhat",
+          "data": {
+            "second_criterion": "Pomáhat jen, dokud",
+            "second_switch_minutes": "Přepnout, když podmínka trvá"
+          },
+          "data_description": {
+            "second_criterion": "Solární přebytek a Levná elektřina používají čidla domu (nastavení Energie), Mírně venku a Chladno venku venkovní teplotu domu, Vaše entita jakýkoli zapnutý vypínač, pomocníka nebo binární senzor. Hodnota se nastaví v dalším formuláři.",
+            "second_switch_minutes": "Jak dlouho musí podmínka zůstat změněná, než se počítá, aby mrak pomoc nezapínal a nevypínal. 0 = hned."
+          }
+        },
+        "second_criterion": {
+          "title": "Druhé zařízení: podmínka",
+          "data": {
+            "second_pv_threshold": "Solární přebytek od",
+            "second_outdoor": "Venkovní teplota",
+            "second_criterion_entity": "Entita"
+          },
+          "data_description": {
+            "second_pv_threshold": "Hodnota, které musí dosáhnout čidlo solárního přebytku domu. Myslete na příkon druhého zařízení: čidlo výkonu dodávaného do sítě klesne, jakmile se zařízení zapne, a místnost by přepínala sem a tam; výroba panelů tomu zabrání.",
+            "second_outdoor": "Mírně venku: použito, dokud je venku tepleji než toto. Chladno venku: dokud je chladněji. 5 °C je jen výchozí hodnota: nastavte venkovní teplotu, od které vám toto zařízení topí dost dobře nebo dost levně.",
+            "second_criterion_entity": "Použito, dokud je tato entita zapnutá: váš binární senzor, pomocník nebo vypínač."
+          }
         }
       },
       "abort": {
@@ -862,8 +938,8 @@
         "invalid_schedule": "Neplatný rozvrh.",
         "helper_required": "Vyberte pomocníka Rozvrh.",
         "sensor_required": "Relé vyžadují teplotní čidlo místnosti.",
-        "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost.",
-        "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti.",
+        "entity_in_room": "{entity} už ovládá {owner}. Zařízení může ovládat pouze jedna místnost. Pokud vytápí více místností, ponechte jednu místnost a přidejte do ní teplotní čidla ze všech. Chcete-li jej použít zde, nejdříve jej odeberte tam.",
+        "entity_is_source": "{entity} je zdrojem tepla pro {owner}. Nemůže být zároveň zařízením místnosti. Pokud vytápí i radiátory bez hlavic, přidejte pro ně místnost vytápěnou přes „Spínač (relé)“ bez vybraného relé, nebo u termostatu nastavte v domě „Klidová teplota zdroje tepla“.",
         "entity_is_gt_heater": "{entity} je relé termostatu Generic Thermostat, který používá {owner}. Nelze ho ovládat i zde.",
         "room_sensor_is_outdoor": "{entity} je venkovní čidlo pro {owner}. Vyberte čidlo v místnosti.",
         "humidity_sensor_is_outdoor": "{entity} patří k zařízení venkovního čidla nebo entity počasí, kterou používá {owner}: měří venku. Vyberte čidlo vlhkosti v místnosti.",
@@ -878,7 +954,16 @@
         "room_users_own_device": "Termostat nebo relé místnosti nemůže určovat, kdo ji používá.",
         "no_relay_needs_source": "Bez relé potřebuje místnost zdroj tepla domu: její radiátory topí s kotlem.",
         "picture_too_large": "Obrázek má {size} MB. Vyberte obrázek do 1 MB: karta ho načítá tak, jak je, i na telefonu.",
-        "picture_not_usable": "Tento obrázek nelze použít. Vyberte soubor JPEG, PNG, WebP, AVIF, GIF nebo SVG uložený v médiích Home Assistantu."
+        "picture_not_usable": "Tento obrázek nelze použít. Vyberte soubor JPEG, PNG, WebP, AVIF, GIF nebo SVG uložený v médiích Home Assistantu.",
+        "own_second_device": "Toto zařízení je druhé zařízení místnosti (formulář Druhé zařízení): nejdřív ho odeberte tam.",
+        "second_own_device": "Toto je jedno z vlastních zařízení místnosti: druhé zařízení je jiné.",
+        "second_other_heat": "Toto zařízení je mezi ostatními zařízeními, která místnost vytápějí: zařízení je buď druhé zařízení (spíná ho SHC), nebo takové, které používáte sami (SHC ho jen čte).",
+        "second_use_needed": "Zvolte, jak se druhé zařízení použije: místo, jako pomoc, nebo obojí.",
+        "second_needs_sensor": "Relé, nebo termostat, který se zapíná a vypíná, se spíná podle teploty místnosti: místnost potřebuje teplotní čidlo (formulář Čidla).",
+        "second_needs_pv": "Solární přebytek potřebuje čidlo solárního přebytku domu (nastavení domu, Energie).",
+        "second_needs_price": "Levná elektřina potřebuje čidlo ceny a nízkou cenu domu (nastavení domu, Energie).",
+        "second_needs_outdoor": "Venkovní teplota potřebuje venkovní čidlo nebo entitu počasí v domě (nastavení domu, Počasí a sezóna).",
+        "second_no_heat": "{entity} nemá režim topení (jen auto nebo heat/cool): mohlo by místnost chladit, proto nemůže být druhým zařízením."
       }
     },
     "scenario": {
@@ -963,6 +1048,7 @@
           "valve_exercise": "Protáčení ventilů",
           "window_open": "Otevřené okno",
           "other_heat": "Vytápí jiné zařízení",
+          "device_mode": "Chlazení (nebo ventilátor) ručně: neřízeno",
           "manual_override": "Ruční změna",
           "vacation": "Dovolená",
           "house_away": "Režim pryč",
@@ -975,7 +1061,7 @@
           "optimal_start": "Optimální start",
           "optimal_stop": "Optimální vypnutí",
           "outdoor_cutoff": "Venku je teplo",
-          "room_users": "Nikdo z místnosti není doma"
+          "room_users": "Uživatelé místnosti nejsou doma"
         }
       },
       "target_temperature": {
@@ -992,6 +1078,9 @@
       },
       "cooling_rate": {
         "name": "Rychlost chladnutí"
+      },
+      "second_heating_runtime": {
+        "name": "Doba topení druhého zařízení"
       }
     },
     "binary_sensor": {
@@ -1046,6 +1135,23 @@
             "state": {
               "primary": "Primární",
               "secondary": "Sekundární"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Druhé zařízení",
+        "state": {
+          "auto": "Automaticky",
+          "primary": "Hlavní topení",
+          "secondary": "Druhé zařízení"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "Používá se",
+            "state": {
+              "instead": "Místo",
+              "help": "Pomáhá"
             }
           }
         }
@@ -1250,7 +1356,7 @@
         "guests": "Hosté",
         "vacation": "Dovolená",
         "reevaluate": "Přehodnotit",
-        "automatic": "Automaticky (zrušit ruční změny)"
+        "automatic": "Zrušit změny"
       }
     },
     "occupancy_mode": {
@@ -1274,6 +1380,21 @@
         "garage": "Garáž nebo dílna",
         "other": "Jiná místnost",
         "media": "Z médií"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Teplota (drží ji samo)",
+        "hvac_mode": "Zap / vyp podle čidla místnosti"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Solární přebytek",
+        "cheap_power": "Levná elektřina",
+        "mild": "Mírně venku",
+        "cold": "Chladno venku",
+        "entity": "Vaše entita"
       }
     }
   },

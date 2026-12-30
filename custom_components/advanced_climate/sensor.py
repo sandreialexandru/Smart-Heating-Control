@@ -39,7 +39,7 @@ from .const import (
 )
 from .entity import HOUSE_ENTITY_KEYS, ROOM_ENTITY_KEYS, HouseEntity, RoomEntity, entity_map
 from .house import RULE_TIME_GROUPS, House
-from .learning import LEARNED_WINDOWS, WINDOW_MINUTES
+from .learning import LEARNED_WINDOWS, WALL_TAU, WINDOW_MINUTES
 from .room import Room
 from .schedule import profiles_to_dict
 from .util import delta_from_celsius, from_celsius, iso
@@ -74,6 +74,8 @@ async def async_setup_entry(
             ],
             config_subentry_id=room.id,
         )
+        if room.second_devices:
+            async_add_entities([RoomSecondRuntimeSensor(room)], config_subentry_id=room.id)
 
 
 class PresenceSensor(HouseEntity, SensorEntity):
@@ -285,7 +287,9 @@ class DecisionSensor(RoomEntity, SensorEntity):
             # Shown in the details only; the history keeps the states themselves.
             "demand_since",
             "heating_since",
+            "heating_from",
             "energy",
+            "second_device",
         }
     )
 
@@ -385,6 +389,8 @@ class DecisionSensor(RoomEntity, SensorEntity):
             "circuit": room.circuit,
             # The entities of the room with their role, for the Details of the card.
             "devices": room.devices(),
+            # The second device: used instead, as a help or not, and why (None: none).
+            "second_device": room.second_info(),
             # What the room made of each thermostat's own report (device_trust):
             # believed, off, did not take the target, an old report...
             "device_trust": {
@@ -397,6 +403,8 @@ class DecisionSensor(RoomEntity, SensorEntity):
             # Since when it asks for heat / heats (or stopped).
             "demand_since": iso(room.demand_since),
             "heating_since": iso(room.heating_since),
+            # The room temperature when it began to heat: how much it warmed since.
+            "heating_from": _t(room.heating_from, unit),
             "day_boundary": room.house.day_boundary_minutes,
             "source": room.source,
             "custom_levels": room.uses_custom_levels,
@@ -592,6 +600,10 @@ class HeatingRateSensor(RoomEntity, SensorEntity):
                 "tau": model.tau,
                 "tau_off": model.tau_fade,
                 "q": round(learner.q, 4),
+                # The walls: how much heat they take, their delay and temperature.
+                "g": model.g,
+                "tau_wall": WALL_TAU,
+                "wall": None if learner.wall is None else round(learner.wall, 3),
                 "constant_loss": model.constant_loss,
                 "outdoor_mean": model.outdoor_mean,
                 # How the heating is switched around the target (°C below and
@@ -599,6 +611,8 @@ class HeatingRateSensor(RoomEntity, SensorEntity):
                 # regulates by itself and holds the target.
                 "band": None if band is None else [round(band[0], 3), round(band[1], 3)],
                 "inertia_control": band is not None and band[2],
+                # At the frost protection the inertia never stops the heating below the band.
+                "frost": round(self.room.frost_temp(), 2),
             }
             if model.learned
             else None,
@@ -670,17 +684,20 @@ def _estimate(room: Room, unit: str) -> dict[str, Any] | None:
         return None
     change = estimate["change"]
     started = estimate.get("started_at")
+    # The start ahead as the room is expected to be by then; the room itself
+    # starts by the estimate of the moment.
+    shown = {**estimate, **(room.expected_start(dt_util.utcnow()) or {})}
     return {
         "kind": estimate["kind"],
         "at": iso(change),
         "preset": estimate["preset"],
         "sent_as": "preset" if room.sends_preset(estimate["preset"]) else "temperature",
         "temperature": _t(room.level_temp(estimate["preset"]), unit, 1),
-        "minutes": round(estimate["minutes"]),
-        "starts_at": iso(change - timedelta(minutes=estimate["minutes"])),
+        "minutes": round(shown["minutes"]),
+        "starts_at": iso(change - timedelta(minutes=shown["minutes"])),
         "started_at": iso(started) if started else None,
-        "outdoor": _t(estimate["outdoor"], unit, 1),
-        "outdoor_source": estimate["outdoor_source"],
+        "outdoor": _t(shown["outdoor"], unit, 1),
+        "outdoor_source": shown["outdoor_source"],
         "learned": estimate["learned"],
     }
 
@@ -740,3 +757,21 @@ class RoomRuntimeSensor(RoomEntity, SensorEntity):
     def native_value(self) -> float:
         """Hours."""
         return round(self.room.runtime_s / 3600, 3)
+
+
+class RoomSecondRuntimeSensor(RoomEntity, SensorEntity):
+    """Total time the second device of the room heated (by SHC or by hand)."""
+
+    _attr_device_class = SensorDeviceClass.DURATION
+    _attr_native_unit_of_measurement = UnitOfTime.HOURS
+    _attr_state_class = SensorStateClass.TOTAL_INCREASING
+    _attr_suggested_display_precision = 2
+
+    def __init__(self, room: Room) -> None:
+        """Initialize."""
+        super().__init__(room, "second_heating_runtime")
+
+    @property
+    def native_value(self) -> float:
+        """Hours."""
+        return round(self.room.second_runtime_s / 3600, 3)

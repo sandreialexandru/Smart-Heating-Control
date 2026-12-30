@@ -85,7 +85,9 @@ class HouseAlerts:
         gaps = {
             room.name: gap
             for room in self.rooms.values()
+            # Not a room its second device heats (its gap is of that device).
             if (gap := room.temperature_gap()) is not None
+            and not getattr(room, "second_in_use", False)
         }
         if not gaps:
             return

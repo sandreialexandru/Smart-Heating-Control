@@ -5,7 +5,184 @@ release (and of each beta pre-release) are taken from here: a beta shows the
 *Unreleased* section, a release its own section. Older versions: see the
 GitHub releases.
 
-## Unreleased
+## 2.7.4 – 2026-12-30
+
+### New
+
+- 🔁 **A second device in a room**: an air conditioner, an air-to-air heat pump,
+  an electric heater or an infrared panel next to the room's own heating, switched
+  by SHC (room options, *Windows and other heat sources* → *Second device*). Two switches, each
+  with its explanation: *Use it instead, by a condition* (solar surplus, cheap
+  power, mild or cold outside, an entity of yours; the room's own heating steps
+  back and the boiler is not asked for that room) and *Use it as a help* (it heats
+  together with the room's heating while the room is far below its target, 1 °C by
+  default). Both can be on. A select and a row of buttons in the card choose
+  *Automatic*, *Main* or *Second*; a chip under *Now* says what heats and why;
+  its heating time is apart (card details, panel Statistics) and the panel
+  History tells when it started and stopped. Commanded like the room's own
+  thermostats: a value it rounds to its step or reports late is no manual change,
+  and a command it does not take is sent once more, then not again for half an
+  hour. A thermostat without a Heat mode is not used (it might cool). A device
+  that is on when it is added is taken over by SHC, which turns it off when the
+  room doesn't need it (no need to turn it off first). A thermostat with no Off
+  mode is set to its minimum instead, and there it counts as off. In a pause one switched by the room
+  temperature (a relay) is still turned off at the maximum temperature. Only the fields
+  that apply are shown, and nothing changes for rooms without one. Guide: chapter 8.
+- 🎚️ **Cold and hot tolerance instead of the hysteresis**: the heating starts at
+  target − the cold tolerance and stops at target + the hot tolerance, so a room can
+  heat up to its target and stop there (hot tolerance 0). Example: target 22 °C,
+  cold 0.5, hot 0: on at 21.5 °C, off at 22 °C. For relays, on / off control,
+  heating by the room sensor and thermostats without `hvac_action`. The old
+  *Hysteresis* is now the cold tolerance (same value); the hot one starts equal to
+  it, so the rooms keep their band until it is changed. Frost protection uses the
+  cold tolerance on both sides. Guide: chapters 2 and 3.
+
+### Improved
+
+- **Clearer texts about the people of a room**: the decision *Room users away*
+  replaces *Nobody of the room home* (en, cs, de, es, it, nl, ro, ru, sv), and the
+  help of the schedule lists the people the room is used by among what comes
+  before the schedule.
+- ✨ **A finer look**: the blocks and the buttons of the card and the panel have a
+  soft relief, the arc of a room glows while it heats, and the sizes of the texts
+  and the corners are more even. The heating time lines up with the other values
+  of the house, and long names of the modes are cut less on a phone.
+- 🔘 **Two sizes of buttons**: in a room *For a while* and *Schedule* (and *Automatic*
+  while there is a manual change) are big, the others smaller under them. In the
+  house *Reevaluate* is smaller too, and *Automatic*, which clears the manual changes
+  of all the rooms, is now called *Clear changes*. The house options (*Buttons
+  shown*) use the same name.
+- 📱 **The rooms on the first screen of a phone**: in the panel the house is folded
+  to its people, mode, heat source and scenarios, with a line for the outdoor temperature and
+  the heating time. *More* shows the rest and stays open once opened. The grouping
+  is in the title of the list of rooms.
+- 📐 **More room in the panel**: on a phone a gap between the house and the list
+  of rooms, a little more between the rooms, and more above the name of each
+  floor or circuit, so the groups stand apart. An open room on a phone starts
+  right under the top bar.
+- 🖼️ **No frame in a frame**: in the panel the house, the rooms, an open room and the
+  other tabs stand right on the page, wider, without a big card around them, on a
+  phone and on a wide screen.
+- ⚠️ **The alert of a room, by its name**: a folded room says *Device unavailable* or
+  *Mold risk* under its line, the most serious one first and *+1* when there are more.
+  An alert of the whole house is not repeated on every room.
+- ⏰ **Ready at 07:00**: while the optimal start heats a room, its line in the list
+  of rooms says when the room is ready, with a thin bar under it. When the learned
+  model expects it later than the change, it says the later time.
+- 📈 **How much the room warmed**: while a room heats, *Details* → *Heating* says how
+  much its temperature changed since the heating started, e.g. *+0.2° · from 22.2°*.
+- 🪟 **Why a room does not heat, in its line**: *Window open · 7.0°*, the same for a
+  room heated by another device or with its thermostat set to cool by hand.
+- 🔎 **Small fixes of the look**: on a phone the number of an open room has its place
+  inside the arc, times and units in *Details* no longer break over two lines, the
+  *Heating* line of the learning is now called *Heating rate*, like its sensor, and
+  the outdoor band of the chart has its name.
+- 🎨 **Softer optimal start / stop bands** on the schedule bars and the today bar:
+  the stripes fade out towards both ends, and the colour meets the levels on
+  both sides without a step.
+- 🌡️ **A new room starts with the *Temperature* command** (before: *Preset*), which
+  suits most thermostats. The form and the guide say when *Preset* does not fit: with
+  Tado the presets are for the whole home. Saved rooms keep their command.
+- ⚙️ **Settings from the panel**: a gear in the top bar opens the page of the integration
+  (administrators only).
+- 💬 **The room settings say who decides when to heat**: with the *Temperature* or
+  *Preset* command the thermostat does, by its own sensor; with relays and *On / off*
+  the room sensor does. *Heat by the room sensor* is named where the sensors are picked.
+- 💬 **Errors that say what to do**: a thermostat already used by another room, or by
+  the house as its heat source, now comes with the way out.
+- 💬 **TRV calibration**: the field shows an example of the entity to pick.
+- 🇫🇷 **French texts** that read more naturally (thanks to vicdilou).
+- 📊 **The optimal starts in the diagnostics**: for each of the last ones the minutes
+  predicted, the minutes it took and the *Maximum early start*, so it shows
+  whether a late start comes from the learning or from the limit.
+- 🧱 **The learning knows the walls**: a heavy room (brick, concrete) warms up fast at
+  first, then its walls take the heat. Each room now follows them too, where they are
+  clearly seen, so the optimal start fits better there. Light rooms are predicted as before.
+  Nothing to set.
+- 🎚️ **TRVs and thermostats that regulate by themselves are learned better**: they report
+  heating also while almost closed, so their heating looked far too weak and the
+  optimal start began much too early. Now only the heating on the way to the target is
+  learned from. What the rooms learned is kept: the model in use stays until the new one,
+  learning beside it, is ready.
+- 📝 **A debug log worth reading**: with debug logging on, SHC writes what every room
+  decides, each command it sends and what the device answers.
+- 🧯 **Heating without effect looks at the last hours**: the rise of a room is compared
+  over the last *Alert when heating has no effect for* (2 hours by default), no longer
+  since the heating started. A heat source that stops in the middle of a long heating
+  (a stove out of pellets) is told sooner, and a shorter time now helps there too. The
+  model must expect at least 0.5° (before: 0.3°), so one step of the sensor decides
+  less often. The guide says that the inertia of the room is counted.
+- ♨️ **Strong floor heating overheats much less after a colder level** (#129): with
+  *Use the learned inertia* (on by default), the heating also stops while the room is still
+  below its cold tolerance, once the heat already in the floor is enough, and starts
+  again if it is not. Before, below that limit it always heated. For relays, on / off
+  control and heating by the room sensor; never at the frost protection. In simulated
+  rooms a strong floor went 1.1° above its target instead of 2.4°, and reached it
+  about 12 minutes later in the morning; radiators stay as they were. Only the heat
+  already given counts there, not the sun to come: a cold room does not wait for the sun.
+- 📖 Guide: the card missing on the phone, and the debug log.
+
+### Fixed
+
+- 🔌 **A device taken out of a room no longer stays on**: a second device, a relay or
+  a thermostat commanded *On / off* that SHC had turned on is turned off once when the
+  room is saved without it, or deleted. One turned on by hand, or still used by
+  another room, is left alone.
+- 🌡️ **Offset calibration of a TRV that does not take the offset into account**: such a
+  TRV shows the same difference after every correction, so the offset walked to its
+  limit (−10° in about 100 minutes in a test) and the alert blamed the place of the
+  TRV. Now, after three corrections without effect, SHC puts the offset back and looks
+  whether the TRV follows. If it does, the calibration goes on; if not, it stops, the
+  offset stays where it was before them and the alert says why. If an offset is
+  already at its limit, set it to 0 once by hand. Guide: chapter 3.
+- 🎓 **A learned room no longer goes back to *learning…*** (#129): with little
+  heating (a mild spell, a strong floor that needs a few minutes a day) a room
+  switched by SHC lost its learned numbers and used the default of 60 minutes per
+  degree without inertia. *Reset learning* still starts anew.
+- 🔥 **No more boost on a Netatmo thermostat** (#130): a thermostat that shows *auto*
+  while it keeps the temperature sent (its preset says *manual*) was put in *heat*
+  at every evaluation, which on Netatmo is a boost to the maximum. *Manual* now means
+  that it keeps the temperature. One on its *schedule* preset, without a *manual* one,
+  first gets the temperature, also when its schedule has the same one, and is put in
+  *heat* only when it stays on its schedule. TRVs without such presets are put in
+  *heat* as before.
+- 🧯 **A command refused with an unexpected error no longer stops the room** (#130),
+  e.g. a cloud that answers *too many requests*: it counts as a failed command, is
+  written in the log once and is not repeated for 2 minutes, and the rest of the
+  room goes on.
+- 🪟 **A window sensor that drops out while the window is open** (battery, radio)
+  no longer starts the heating after the *Close delay* (30 seconds by default): the
+  window still counts as open for up to 5 minutes. If the sensor is not back by then,
+  it counts as closed, as before, so a dead sensor does not keep the room cold.
+- 🌙 **The optimal start shown in the evening**: the card counted from the temperature
+  of now, so with a room still warm it said *not needed* for the next morning, or
+  hours too late. It now counts the cooling until then. The start itself was right
+  and is unchanged.
+- 🌡️ **Radiators and floors cool down while nothing is learned**: after the mode
+  *Off* or *Summer*, or after Home Assistant was off for hours, the prediction took
+  them for as warm as before the pause, so the first optimal start could begin much too late,
+  mostly with underfloor heating. What the rooms learned is kept by the update.
+- 🔁 **No short switch between the two heat sources** when the chosen one comes
+  back while the criterion waits to go to the other one, already heating in its
+  place: that one goes on (before: the chosen one for a few minutes, then back).
+
+- ❄️ **A thermostat set to cool by hand is left alone**: a split, an A/C or the
+  master of a ducted system put on cool, dry or fan only gets no command while
+  it stays there (before, the heating target came back after the manual change,
+  e.g. 18 °C at night on cool, and the *Summer* mode turned it off). The room
+  says so, asks for no heat and learns nothing meanwhile; as the heat source it
+  is neither started nor stopped. Set back to heat or off, it is SHC's again.
+- 🏠 **Presence no longer stays on *Far* once the people are removed**: with no
+  people chosen nobody can be away, so the house counts as home (before, the last
+  presence was kept, also across restarts, and the rooms stayed on *away*).
+- 🇺🇦 Ukrainian: the *On / off* command said that the thermostat keeps the
+  temperature; the integration does.
+
+- 🔁 **A criterion that drops out for a few seconds no longer holds the heat
+  source back**: in *Automatic*, each short gap of the criterion (a price or PV
+  sensor unavailable for a moment) started the switching time again, so with a
+  sensor that dropped out often the source never changed. The waiting now starts
+  again only after the criterion was unknown for at least the switching time.
 
 ## 2.7.3 – 2026-12-22
 

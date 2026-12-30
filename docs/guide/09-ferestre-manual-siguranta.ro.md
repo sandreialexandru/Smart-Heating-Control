@@ -24,7 +24,11 @@ Aerisirile mai scurte decât întârzierea la deschidere sunt ignorate.
 
 **Mai multe surse pentru „fereastră deschisă”:**
 
-- **Senzori de fereastră** ai camerei: oricare deschis = deschis;
+- **Senzori de fereastră** ai camerei: oricare deschis = deschis. Un senzor
+  pierdut cât era deschis (`unavailable` sau `unknown`: baterie, semnal) mai e
+  socotit deschis cel mult 5 minute; dacă nu revine până atunci, e socotit
+  închis și începe *Întârziere la închidere*. Unul pierdut cât era închis rămâne
+  închis;
 - **Ferestre din alte camere**: de exemplu ușa de balcon din sufragerie răcește
   și holul;
 - **Detectarea din temperatură**: o scădere de *Scădere de temperatură*
@@ -97,6 +101,20 @@ robinetelor așteaptă până se oprește.
 18 °C caloriferul încălzește și centrala merge doar pentru birou. Se pornește
 splitul: robinetul se închide și centrala se oprește. Seara splitul e oprit:
 biroul urmează din nou programul, iar caloriferul încălzește dacă e sub țintă.
+
+## Un termostat pus manual pe răcire
+
+SHC face doar încălzire. Un termostat al camerei (un split, un aparat de aer
+condiționat, termostatul principal al unui sistem pe tubulatură pus ca sursă de
+căldură) pus manual pe **răcire**, **dezumidificare** sau **doar ventilator** (pe
+*heat_cool* sau *auto*: cât raportează că răcește sau dezumidifică) rămâne al
+utilizatorului cât stă în acel mod: SHC nu îi trimite nimic, în orice mod al
+casei (*Summer* și *Off* nu îl opresc), iar ca sursă de căldură nu e nici
+pornit, nici oprit. Când toate termostatele camerei sunt într-un astfel de mod,
+camera o spune (*Răcire (sau ventilator) pusă manual: lăsat în pace*), nu cere
+căldură și nu învață nimic între timp; un TRV de lângă un split pe răcire
+încălzește în continuare. Pus înapoi pe *heat* sau *off*, e o modificare
+manuală ca oricare alta, apoi aparatul urmează din nou camera.
 
 ## Modificările manuale
 
@@ -224,7 +242,7 @@ siguranță:
   pornită pentru ea, apoi oprită);
 - **temperatura maximă**: o temperatură setată peste maxim e coborâtă, iar o
   cameră cu releu sau comandată pornit / oprit e oprită cât e la maxim sau
-  peste;
+  peste (la fel și un al doilea aparat comandat așa);
 - **încălzirea după senzorul camerei**: o temperatură mai mare rămasă pe TRV-uri
   când începe pauza e adusă înapoi la țintă o dată ([capitolul 3](03-camere.ro.md)).
 
@@ -274,10 +292,12 @@ setat la 7 °C nu s-ar deschide. De aceea, într-o cameră cu TRV-uri și senzor
 de temperatură proprii, antiînghețul se decide după senzorul camerei: sub
 antiîngheț camera cere căldură (pornește sursa de căldură), iar TRV-urile
 primesc temperatura maximă a casei (sau temperatura cât încălzește a camerei, cu
-*Încălzește după senzorul camerei*), până când camera ajunge la antiîngheț + histerezis. Apoi primesc
-iar temperatura de antiîngheț. Histerezisul e setarea camerei; când pașii de
-dinainte nu l-au cerut, pasul *Senzori: detalii* îl cere ca *Histerezis la
-antiîngheț*.
+*Încălzește după senzorul camerei*), până când camera ajunge la antiîngheț +
+toleranța la rece. Apoi primesc iar temperatura de antiîngheț. Toleranța la rece
+e setarea camerei (cea la cald nu se folosește la antiîngheț, deci o toleranță
+la cald 0 nu dă acolo o bandă de 0); când pașii de dinainte nu au cerut-o, pasul
+*Senzori: detalii* o cere. Releele și controlul pornit / oprit folosesc toleranța
+la rece pe ambele părți ale antiînghețului.
 
 ## Temperatura maximă
 
@@ -320,11 +340,15 @@ verifică la fel: un dispozitiv care nu a raportat starea trimisă o primește
 încă o dată, apoi vine alerta *… nu a pornit* sau *… nu s-a oprit*. Verificarea
 se oprește doar dacă un dispozitiv își raportează starea foarte încet.
 
+O comandă refuzată cu o eroare neașteptată (de exemplu un cloud care răspunde
+*too many requests*) contează ca nereușită: e scrisă o dată în jurnal și nu se
+repetă timp de 2 minute, iar restul camerei merge mai departe.
+
 Un termostat care nu a acceptat ținta nu mai e crezut când spune că încălzește:
 un TRV blocat după o resetare poate rămâne online cu ultimele valori (încălzire,
 ținta veche) și ar ține sursa de căldură pornită ore întregi. Până când ține din
 nou o țintă, camera cere căldură după propria temperatură și țintă, cu
-histerezisul, ca la un termostat care nu spune dacă încălzește.
+toleranțele, ca la un termostat care nu spune dacă încălzește.
 
 La fel se întâmplă cu ce raportează un termostat în încă două cazuri. Un
 termostat oprit nu cere căldură, orice ar raporta. Unul care spune că încălzește
@@ -418,6 +442,7 @@ pentru avertizări.
 | Camera are …°, sub temperatura de antiîngheț | camera e cu 0,5° sau mai mult sub ea: încălzirea nu o poate menține (se anunță și când revine) |
 | Încălzirea e în pauză de peste … h | pauza e pornită mai mult de *Amintește când pauza durează mai mult de* (implicit 12 h), apoi o dată pe zi |
 | … offsetul de temperatură stă la limita lui (…°) … | calibrarea cu offset: offsetul e la minimul sau maximul entității lui și ar mai trebui, deci TRV-ul măsoară prea departe de senzorul camerei (așezat lângă calorifer sau pe un perete rece, sau senzorul camerei în curent). Se încheie când trebuie mai puțin |
+| … TRV-ul nu ține cont de offsetul de temperatură … | calibrarea cu offset: temperatura raportată de TRV nu se schimbă când se schimbă offsetul, deci calibrarea lui s-a oprit și offsetul a rămas la valoarea dinaintea corecțiilor fără efect ([capitolul 3](03-camere.ro.md)). Dispare la o repornire sau când setările sunt salvate, apoi TRV-ul e verificat din nou |
 | Controlul camerei / al sursei de căldură a dat eroare de … ori la rând | trei evaluări la rând s-au terminat cu o eroare (detaliile sunt în jurnalul Home Assistant); se încheie la prima evaluare fără eroare |
 | Risc de mucegai: umiditatea la peretele cel mai rece a ajuns la circa …% | doar pentru o cameră cu *Senzor de umiditate* și o casă cu temperatură de afară: vezi *Riscul de mucegai* mai jos |
 
@@ -467,12 +492,27 @@ rece, mobila la câțiva centimetri de pereții exteriori.
 O cameră e urmărită cât încălzește fără oprire, cu cel puțin 0,5° sub țintă (un
 TRV care ține ținta raportează încălzire în continuu, și e în regulă), fără
 fereastră deschisă, în afara antiînghețului și a pauzei. După *Alertă când
-încălzirea nu are efect* (implicit 2 h), creșterea ei e comparată cu creșterea
-pe care o așteaptă modelul învățat de la același început, cu temperatura de
-afară măsurată între timp (media ei în acele ore, deci o noapte care s-a răcit
-așteaptă mai puțin). Alerta se trimite sub o treime din ea. O cameră cu
-încălzirea prea slabă pentru frigul de afară așteaptă puțin (sub 0,3°) și nu
-primește alertă: nu are nimic stricat. **Înainte ca o cameră să-și învețe
+încălzirea nu are efect* (implicit 2 h), creșterea ei din ultima astfel de
+perioadă e comparată cu creșterea pe care o așteaptă modelul învățat pentru ea: cu
+inerția camerei (timpul până ajunge căldura), cu pierderea de căldură și cu
+temperatura de afară măsurată între timp (media ei în acele ore, deci o noapte care
+s-a răcit așteaptă mai puțin). Alerta se trimite sub o treime din ea. Pentru că
+numără doar ultimele ore, o sursă de căldură care se oprește la mijlocul unei
+încălziri lungi (o sobă rămasă fără peleți) nu e ascunsă de creșterea dinainte.
+O pauză după inerția învățată (căldura deja dată ar trebui să ajungă) nu întrerupe urmărirea, iar
+modelul o ia în calcul.
+
+Creșterea se numără de la începutul încălzirii în două cazuri: când modelul
+așteaptă sub 0,5° în perioada setată (o pardoseală lentă) și între 0,5° și 0,3° sub
+țintă, unde un TRV poate doar să țină temperatura. O cameră cu încălzirea prea
+slabă pentru frigul de afară așteaptă sub 0,5° și de la început și nu primește
+alertă: nu are nimic stricat.
+
+O perioadă mai scurtă anunță mai repede, dar trebuie să-i lase camerei timp să se
+încălzească: cu o perioadă în care modelul așteaptă doar vreo 0,5°, o încălzire
+care pornește puțin mai târziu ca de obicei poate da deja alerta.
+
+**Înainte ca o cameră să-și învețe
 modelul nu există alertă**: o încălzire lentă, de exemplu în pardoseală, poate
 crește foarte puțin în primele ore și nu s-ar deosebi de una blocată.
 
@@ -486,7 +526,8 @@ rezolvă asta.
 
 **Exemplu**: o cameră învățată la 18 °C, care ar trebui să crească cu
 aproximativ 1,4° în 2 ore, a crescut cu 0,2°: se trimite alerta. Dacă ar fi
-crescut cu 0,8°, nu.
+crescut cu 0,8°, nu. Dacă ar fi crescut cu 3° în primele trei ore și deloc în
+următoarele două, se trimite alerta.
 
 ## Repornirea Home Assistant
 

@@ -5,6 +5,23 @@ import { PRESET_COLORS } from "../core/constants.js";
 import { esc, hhmm, num, toMinutes } from "../core/format.js";
 import { WEEKDAY_KEYS, guessDays, uncoveredDays } from "./profiles.js";
 
+/**
+ * The part of a piece of the bar [start, end) (minutes) that the bands in ``cuts`` leave
+ * free, as the CSS variables --cl / --cr (percent of the piece): its colour is drawn only
+ * between them. Nothing when no band falls on it.
+ */
+export const cutStyle = (start, end, cuts) => {
+  let [l, r] = [start, end];
+  for (const [s, e] of cuts) {
+    if (e <= start || s >= end) continue;
+    if (s <= l) l = Math.max(l, e);
+    if (e >= r) r = Math.min(r, s);
+  }
+  if (l === start && r === end) return "";
+  const pc = (m) => Math.round(((m - start) / (end - start)) * 10000) / 100;
+  return r <= l ? ";--cl:0%;--cr:0%" : `;--cl:${pc(l)}%;--cr:${pc(r)}%`;
+};
+
 export const ScheduleMixin = (Base) =>
   class extends Base {
     /** Help text of the schedule and whether it decides the room right now. */
@@ -245,6 +262,10 @@ export const ScheduleMixin = (Base) =>
       const parts = [];
       if (sorted[0].m > 0) parts.push({ start: 0, end: sorted[0].m, slot: last });
       sorted.forEach((slot, k) => parts.push({ start: slot.m, end: k + 1 < sorted.length ? sorted[k + 1].m : 1440, slot }));
+      // The bands of the optimal start / stop first: a part leaves out what a band covers,
+      // so the band is not drawn over the colour of the part (the bar shows through both).
+      const cuts = [];
+      const marks = this._preheatMarks(a, sorted, editable, undefined, cuts);
       const segs = parts
         .filter((p) => p.end > p.start)
         .map((p) => {
@@ -256,10 +277,9 @@ export const ScheduleMixin = (Base) =>
           const tap = editable ? ` data-action="seg" data-profile="${esc(name)}" data-index="${p.slot.i}"` : "";
           return `<div class="sseg" style="left:${(p.start / 1440) * 100}%;width:${w}%;--c:${
             PRESET_COLORS[preset] || "var(--ac-accent)"
-          }"${tap} title="${esc(pname)} ${hhmm(p.start)}–${hhmm(p.end % 1440)}"><span>${esc(label)}</span></div>`;
+          }${cutStyle(p.start, p.end, cuts)}"${tap} title="${esc(pname)} ${hhmm(p.start)}–${hhmm(p.end % 1440)}"><span>${esc(label)}</span></div>`;
         })
         .join("");
-      const marks = this._preheatMarks(a, sorted, editable);
       if (!editable) return segs + marks;
       const handles = slots
         .map((slot, i) => {
@@ -285,7 +305,7 @@ export const ScheduleMixin = (Base) =>
      * Nothing when they are off or the room has not learned yet. ``key`` places a
      * time of day on the bar (the today bar starts at the day start of the house).
      */
-    _preheatMarks(a, sorted, labelled, key = (m) => m) {
+    _preheatMarks(a, sorted, labelled, key = (m) => m, cuts = null) {
       const startMax = num(a.optimal_start_max);
       const stopMax = num(a.optimal_stop_max);
       const heat = this._state(a.entities?.heating_rate);
@@ -304,19 +324,21 @@ export const ScheduleMixin = (Base) =>
           const to = toC(num(a.levels?.[slot.preset]));
           if (from === null || to === null || to === from) return "";
           let [t, q, minutes] = [from, 0, 0];
+          // The walls as warm as the level it leaves.
+          let wall = model.wall === null ? null : from;
           const stop = to < from;
           if (stop) {
             // Without heat, as long as the room stays in the comfort of the level it leaves.
             if (stopMax === null || tol === null || tol <= 0) return "";
             while (minutes < stopMax) {
-              [t, q] = modelMinute(model, t, q, 0, out);
+              [t, q, wall] = modelMinute(model, t, q, 0, out, 0, wall);
               if (t < from - tol) break;
               minutes++;
             }
           } else {
             if (startMax === null) return "";
             while (t < to && minutes < startMax) {
-              [t, q] = modelMinute(model, t, q, 1, out);
+              [t, q, wall] = modelMinute(model, t, q, 1, out, 0, wall);
               minutes++;
             }
           }
@@ -330,6 +352,7 @@ export const ScheduleMixin = (Base) =>
           const c2 = PRESET_COLORS[slot.preset] || "var(--ac-hot)";
           const mix = (f) => `color-mix(in srgb, color-mix(in srgb, ${c2} ${Math.round(f * 100)}%, ${c1}) var(--a), transparent)`;
           const band = (s, e, f0, f1, label) =>
+            (cuts && cuts.push([s, e]), "") +
             `<div class="pmark ${stop ? "stop" : ""}" style="left:${(s / 1440) * 100}%;width:${((e - s) / 1440) * 100}%;--g1:${mix(
               f0
             )};--g2:${mix(f1)}" title="${tip}">${label && labelled ? `<span>~${hhmm(at)}</span>` : ""}</div>`;

@@ -82,11 +82,11 @@ collapsed: true
   și cele două surse cu numele lor, cu sursa în uz deasupra și, cât Automat
   așteaptă, când se schimbă (vezi
   [capitolul 8](08-sursa-si-energie.ro.md#sursă-secundară)).
-- Butoanele, 3 + 2: **Pauză** și **Oaspeți** (pornit / oprit), **Vacanță**
-  (deschide datele vacanței), apoi **Reevaluează** și **Automat** (anulează
+- Butoanele: **Pauză** și **Oaspeți** (pornit / oprit), **Vacanță**
+  (deschide datele vacanței), apoi, mai mici, **Reevaluează** și **Anulează modificările** (anulează
   toate modificările manuale; nu se poate reveni, așa că prima atingere cere
-  *Confirmi?* câteva secunde, iar a doua anulează); iconița e lângă nume, deasupra lui pe un card
-  îngust. Un buton rămâne colorat cât modul lui e pornit.
+  *Confirmi?* câteva secunde, iar a doua anulează); iconița e lângă nume, iar la cele mari, pe un card
+  îngust, deasupra lui. Un buton rămâne colorat cât modul lui e pornit.
 - **Cald afară**, cât încălzirea e oprită pentru că e cald, cu motivul (media
   măsurată sau prognoza) sau când prognoza lasă încălzirea să pornească
   ([capitolul 6](06-vreme.ro.md)). Nu apare unde nu are efect: modul Oprit sau
@@ -123,7 +123,14 @@ Flacăra casei deschide *cererea de căldură*: Home Assistant arată de când.
 
 O cameră pliată arată arcul și, sub nume, un rând: nivelul și ținta lui, apoi
 timpul până la țintă cât camera încălzește, altfel următoarea schimbare (de
-exemplu *Acasă 21.0° · Somn la 22:00*); în dreapta iconițe rotunde mici, toate
+exemplu *Home 21.0° · Sleep la 22:00*). Cât pornirea anticipată o încălzește, rândul
+spune când e gata camera (*Home 21.0° · gata la 07:00*, mai târziu decât schimbarea
+dacă așa estimează modelul învățat), cu o bară subțire dedesubt: cât a trecut din
+timpul acesta. O cameră ținută de o fereastră deschisă, de alt dispozitiv care o
+încălzește sau de un termostat pus manual pe răcire spune întâi motivul
+(*Fereastră deschisă · 7.0°*). O alertă a camerei stă pe un rând al ei dedesubt, cu
+numele ei (*Dispozitiv indisponibil*): cea mai gravă, cu *+1* când sunt mai multe; o
+alertă a întregii case nu se repetă acolo. În dreapta iconițe rotunde mici, toate
 de aceeași mărime: încălzire (flacără), alerte, fereastră deschisă, risc de
 mucegai (o picătură, cât e activă alerta lui), modificare manuală și modul
 oaspeți cât e pornit. O placă compactă arată aceleași iconițe, arcul, ținta sub
@@ -166,7 +173,15 @@ deschisă. Sub antet:
   simplu cât ține nivelul: *21.0° la 07:12, cu 12 min întârziere*), modul oaspeți cât e pornit, **După senzorul camerei** când e pornită pentru
   cameră și ce măsoară dispozitivul însuși când diferă de cameră (camerele cu
   TRV / dispozitive climate; o atingere deschide dispozitivul); la **Următor**, nivelul următor, temperatura lui și ora (de
-  exemplu *Somn 18.5° la 22:00*);
+  exemplu *Sleep 18.5° la 22:00*);
+- cu un [al doilea aparat](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei),
+  o etichetă sub **Acum** spune ce încălzește și de ce (*Încălzește cu AC ·
+  surplus solar · 23 °C*, *AC ajută · mult sub țintă*, sau de ce încălzește
+  camera deși e dorit al doilea aparat); o atingere deschide aparatul. Cu *În
+  loc*, un rând de butoane sub arc: *Automat*, *Principal*, *Al doilea*.
+  Timpul lui de încălzire e un rând în *Detalii*, sub al camerei, cu aceeași
+  perioadă. O cameră strânsă și o dală arată o iconiță mică cât încălzește sau
+  ajută;
 - **Azi**: profilul zilei și, pe același rând, următoarea schimbare (*Următor
   22:00 → Sleep*), peste o bară a zilei programului (de la *Ziua programului începe
   la* a casei, de exemplu 00 → 24 sau 04 → 04), cu ora de acum. O zi fără profil
@@ -180,7 +195,7 @@ Urmează **alertele** camerei și ale casei, într-o listă cu numărul lor: fie
 cu un titlu (de exemplu *Senzor tăcut*), textul în limba cardului și, când e
 despre o entitate, o săgeată; o atingere deschide entitatea.
 
-Mai jos, butoanele (câte trei pe rând; unul e colorat doar cât e deschisă
+Mai jos, butoanele (*Temporar* și *Program* mari, celelalte mai mici sub ele; unul e colorat doar cât e deschisă
 secțiunea lui, cu culoarea de accent a temei, ca orice buton ales) deschid secțiunile **Temporar** (*Setează temporar*),
 **Program**, **Grafic**, **Niveluri** (*Temperaturile nivelurilor*) și
 **Detalii**, fiecare separat (pot fi deschise mai multe deodată);
@@ -203,8 +218,8 @@ următoarele 12 ore și se deschide pe ultimele 24 de ore și următoarele 12:
   soare, inerție) simulat minut cu minut după ținta planificată, cu prognoza
   orară. Încălzirea pornește și se oprește cum o face dispozitivul: Generic
   Thermostat după *cold* și *hot tolerance*, releele, controlul pornit / oprit
-  și încălzirea după senzorul camerei după histerezis (și după inerția învățată, când e pornită),
-  termostatele fără `hvac_action` după histerezis. Linia urcă și coboară în
+  și încălzirea după senzorul camerei după toleranțele la rece și la cald (și după inerția
+  învățată, când e pornită), termostatele fără `hvac_action` după toleranțe. Linia urcă și coboară în
   jurul țintei, cum face camera în realitate. Termostatele și TRV-urile
   comandate prin temperatură sau preset care raportează `hvac_action` se
   reglează singure: pentru ele, ca și pentru un Generic Thermostat configurat
@@ -215,7 +230,7 @@ următoarele 12 ore și se deschide pe ultimele 24 de ore și următoarele 12:
 - perioadele în care camera a încălzit, pe o bandă separată, iar înainte, mai
   deschis, perioadele în care încălzește predicția;
 - o linie fină la fiecare miezul nopții, între zile;
-- temperatura de afară pe banda ei (măsurată, apoi prognoza orară punctat) și
+- temperatura de afară pe banda ei, *Afară*, cu scara ei (măsurată, apoi prognoza orară punctat) și
   pragul de oprire ca linie punctată;
 - **soarele** așteptat, ca o zonă galbenă discretă jos pe banda temperaturii
   de afară (de la deloc la soarele plin: la zenit pe cer senin), după ce
@@ -310,14 +325,16 @@ dreapta), câte două grupuri alăturate când cardul e destul de lat:
   senzor de umiditate: a aerului și la peretele cel mai rece, marcată *risc de
   mucegai* de la 80 %), ajustările, când există, temperaturile nivelurilor;
 - **Încălzire**: de când camera cere căldură (*Da · de la 21:40 (25 min)*) și
-  încălzește, sau de când s-a oprit; timpul de încălzire;
+  încălzește, sau de când s-a oprit; cât încălzește, cu cât s-a încălzit camera
+  de la pornire și de la ce temperatură (*+0.2° · de la 22.2°*; poate fi puțin
+  sub zero până ajunge căldura în cameră); timpul de încălzire;
 - **Program**: următoarea pornire / oprire anticipată;
 - **Învățare**: starea ei (*învățat*, cu eroarea obișnuită a modelului, sau,
   în timpul învățării, două bare cu orele văzute cu și fără încălzire din cele
   4 necesare, cu valoarea implicită dedesubt), cu butonul **Resetează** în
   titlul grupului (cu un al doilea clic pentru confirmare); după ce s-a
   învățat, câte un rând pentru
-  **încălzire** (minutele pe grad acum, de exemplu *45 min/°C*), **inerție**
+  **viteza de încălzire** (minutele pe grad acum, de exemplu *45 min/°C*), **inerție**
   (de exemplu *30 min* sau *15 / 45 min* când căldura pleacă mai încet decât
   vine), **curba de temperatură** (de exemplu *+0.050 °C/h
   pentru fiecare °C mai frig afară* sau *fără*), **soare** (după ce s-a

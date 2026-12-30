@@ -121,7 +121,7 @@ cea mai departe sub țintă.
 - Se termină când altă cameră cere căldură, când camera e preluată de o regulă
   mai puternică (fereastră, modificare manuală, pauză, modul Oprit sau Vară,
   în afara sezonului, cald afară, mișcarea robinetelor) sau când camera însăși
-  e destul de rece ca să ceară căldură (ținta minus histerezisul); TRV-urile
+  e destul de rece ca să ceară căldură (ținta minus toleranța la rece); TRV-urile
   primesc atunci din nou ținta.
 - Ce accepți când o pornești: camera se poate încălzi peste țintă (cu căldura
   rămasă în instalație), iar învățarea ei sare peste timpul cât e ținută
@@ -132,7 +132,7 @@ cea mai departe sub țintă.
 **Se încălzește la ocazie** (pe cameră, oprit implicit; doar pentru o cameră
 cu TRV-uri sau relee care se încălzește de la *Sursa de căldură*, nu pentru un
 Generic Thermostat, care își decide singur releul): cât centrala merge pentru
-alte camere, o cameră care e puțin sub țintă, în histerezisul ei (implicit
+alte camere, o cameră care e puțin sub țintă, cu mai puțin decât toleranța la rece (implicit
 0,3 °C), deci încă nu cere căldură, își deschide TRV-urile sau releul și se
 încălzește până la țintă. Ar cere curând și ar porni din nou centrala; așa
 centrala pornește mai rar.
@@ -148,11 +148,11 @@ rămână sub țintă până când altă cameră pornește din nou centrala.
   și nu se numără la *Camere necesare*.
 - Se termină la țintă, când se oprește centrala sau când camera e preluată de
   o regulă mai puternică (fereastră, modificare manuală, pauză, modul Oprit sau
-  Vară, cald afară, oprirea optimă). Un TRV care încă încălzește în histerezis
-  după aceea nu pornește din nou centrala; sub histerezis, camera cere căldură
+  Vară, cald afară, oprirea optimă). Un TRV care încă încălzește în toleranța
+  la rece după aceea nu pornește din nou centrala; sub ea, camera cere căldură
   ca de obicei.
 - Odată încălzită la ocazie până la țintă, camera nu mai e încălzită la ocazie
-  până nu coboară cu tot histerezisul și cere singură (altfel un senzor cu o zecime de grad ar
+  până nu coboară cu toată toleranța la rece și cere singură (altfel un senzor cu o zecime de grad ar
   porni-o și opri-o din nou și din nou). Când i se schimbă ținta (de exemplu
   de la 18 la 21 °C la 06:00), se verifică din nou față de ținta nouă.
   Asta e valabil doar pentru încălzirea la ocazie: o cameră care a ajuns la
@@ -163,7 +163,7 @@ rămână sub țintă până când altă cameră pornește din nou centrala.
   ținerea deschisă.
 - Cu *Ține deschis ultimul TRV*: camera ținută deschisă nu se încălzește la
   ocazie. Când altă cameră cere căldură și camera ținută deschisă e în
-  histerezis, trece direct la încălzirea la ocazie: TRV-urile ei rămân
+  toleranța la rece, trece direct la încălzirea la ocazie: TRV-urile ei rămân
   deschise, fără să primească ținta între timp.
 
 **În pauză** integrarea nu comandă nici sursa, nici releele circuitelor, cu o
@@ -271,7 +271,9 @@ cu numele celor două aparate: `Automat | Centrală | Pompă`.
 Apar doar criteriile pe care casa le are setate. Sursa se schimbă doar după ce
 criteriul a rămas schimbat cât *Timpul de comutare* (implicit 15 min), ca un nor
 să nu comute sursele de colo-colo. Cardul arată sursa în uz și, cât Automat
-așteaptă, când se schimbă.
+așteaptă, când se schimbă. Cât criteriul e necunoscut (senzorul lui e
+indisponibil), sursa rămâne cum e; o întrerupere mai scurtă decât *Timpul de
+comutare* nu reia așteptarea de la început, una mai lungă da.
 
 Exemplu: centrala ca sursă de căldură, pompa ca sursă secundară, criteriul
 *Surplus PV*. Cât panourile dau peste prag încălzește pompa (iar cu *Ajustare cu
@@ -290,7 +292,11 @@ Ce face integrarea:
 - Dacă sursa aleasă e indisponibilă și cealaltă merge, încălzește cealaltă.
   Indisponibilă mai mult decât *Alertă când un dispozitiv e indisponibil mai
   mult de*: un avertisment care spune care încălzește între timp; amândouă
-  indisponibile: alerta importantă, ca la o singură sursă.
+  indisponibile: alerta importantă, ca la o singură sursă. La revenire
+  încălzește din nou cea aleasă; dar dacă între timp criteriul a trecut pe cea
+  care deja încălzește și așteaptă timpul de comutare, aceea continuă (nu cea
+  aleasă câteva minute și apoi înapoi) și devine cea aleasă după ce criteriul a
+  ținut.
 - Camerele, circuitele, *Camere necesare*, timpii minimi și pauza merg ca la o
   singură sursă. În pauză sursele nu sunt comutate, în afară de antiîngheț.
 - Învățarea camerelor e una pentru ambele surse: o pompă pe pardoseală
@@ -303,6 +309,211 @@ Ce face integrarea:
   folosește o automatizare. Un aparat hibrid care alege singur (un termostat
   pentru ambele) nu are nevoie de sursă secundară.
 
+## Al doilea aparat al camerei
+
+Multe camere au și altceva care încălzește, pe lângă calorifere sau pardoseală:
+un aer condiționat, o pompă de căldură aer-aer, un radiator electric, un panou
+cu infraroșu, un port-prosop pe o priză smart. **Al doilea aparat** al camerei
+îl lasă pe SHC să îl pornească și să îl oprească singur, doar pentru acea
+cameră. Sursa de căldură a casei (și sursa ei secundară) rămâne cum e.
+
+Se alege în opțiunile camerei, la **Ferestre și alte surse de căldură**: câmpul **Al doilea
+aparat** (un termostat `climate` sau un releu, de exemplu un `switch`). Cu un
+aparat ales, după program urmează formularele **Al doilea aparat**. Fără el nu
+se schimbă nimic și nu se mai cere nimic.
+
+Nu poate fi un dispozitiv al camerei și nici unul dintre *Alte dispozitive care
+încălzesc camera*: acelea sunt aparatele folosite de mână, pe care SHC doar le
+citește.
+
+### Două feluri de folosire
+
+| Comutator | Ce face al doilea aparat |
+| --- | --- |
+| **Folosește-l în loc, după o condiție** | Cât timp o condiție e îndeplinită, încălzește camera **în locul** încălzirii ei. Dispozitivele camerei se retrag, ca atunci când [alt dispozitiv încălzește camera](09-ferestre-manual-siguranta.ro.md#alt-dispozitiv-încălzește-camera), iar camera nu mai cere nimic sursei casei. Altfel stă oprit. |
+| **Folosește-l ca ajutor** | Cât timp camera e mult sub țintă, încălzește **împreună cu** încălzirea camerei și se oprește aproape de țintă. |
+
+Trebuie ales cel puțin unul; pot fi pornite amândouă. Cu amândouă: cât timp
+condiția e îndeplinită încălzește doar al doilea aparat; altfel încălzește
+camera, iar al doilea aparat ajută când camera e mult sub țintă.
+
+*În loc* nu e oferit pentru caloriferele simple (fără TRV, fără releu): ele
+încălzesc oricând merge centrala, deci nu se pot retrage. Acolo al doilea aparat
+poate doar ajuta.
+
+Al doilea aparat e socotit un aparat care își face singur căldura (un aer
+condiționat, un calorifer electric). **Un TRV pe centrală pus ca al doilea aparat
+nu pornește centrala și nu deschide un circuit**: primește apă caldă doar cât
+merge centrala pentru încălzirea camerei sau pentru alte camere și cât circuitul
+lui e deschis. Folosit ca ajutor, centrala merge atunci deja pentru încălzirea
+camerei; circuitul lui trebuie să fie deschis (fără releu de circuit sau deschis
+pentru alte camere). Folosit în loc, camera nu cere nimic centralei, deci
+caloriferul rămâne rece dacă nu cer căldură alte camere.
+
+### Formularele
+
+**Al doilea aparat: cum e folosit** arată doar ce se aplică:
+
+| Câmp | Când | Implicit | Ce face |
+| --- | --- | --- | --- |
+| Cum e comandat termostatul | un aparat `climate` | Temperatură | *Temperatură*: primește ținta camerei și o ține cu senzorul lui (majoritatea aparatelor de aer condiționat). *Pornit / oprit după senzorul camerei*: temperatura camerei îl pornește și îl oprește, cu toleranțele camerei; cât e pornit primește ținta camerei plus 2 °C (în limita maximului casei), ca să încălzească, iar un aparat rămas pornit când Home Assistant se oprește nu încălzește până la maxim. Un releu e comandat mereu după temperatura camerei. |
+| Folosit în loc cât timp | În loc | Surplus solar | Condiția: *Surplus solar*, *Curent ieftin*, *Blând afară*, *Frig afară*, *Entitatea ta*. Sunt oferite doar cele pe care casa le are configurate. |
+| Comută după ce condiția a ținut | În loc | 15 min (0 – 240) | Cât trebuie să rămână schimbată condiția până comută camera, ca un nor să nu o comute încoace și încolo. |
+| Grade în plus pe al doilea aparat | În loc | 0 (0 – 3 °C) | Cât încălzește în loc, ținta lui e mai mare cu atât, de exemplu 2 face din 19 °C 21 °C, ca energia ieftină să fie stocată în căldură. Nu la Plecat și nici la protecția la îngheț, niciodată peste temperatura maximă. **Înlocuiește** ajustarea casei pentru surplus la acest aparat (nu se adună). |
+| Ajută când camera e sub țintă cu | Ajutor | 1 °C (0,2 – 5) | Ajutorul pornește la atât sub țintă. Se oprește aproape de țintă: la toleranța la rece a camerei sub ea, sau la jumătate din această valoare când aceea e mai mică. |
+| Ajută și la pornirea optimă | Ajutor, cu pornirea optimă activă | oprit | La o pornire optimă al doilea aparat ajută de la început, ca nivelul să fie atins mai repede. |
+| Ajută doar cât timp o condiție e îndeplinită | Ajutor fără În loc | oprit | Ajutorul doar cât timp o condiție e îndeplinită (de exemplu curent ieftin), aleasă pe formularul următor. Cu În loc pornit, ajutorul nu are o condiție a lui. |
+
+Apoi, doar când condiția are nevoie de o valoare, **Al doilea aparat:
+condiția**:
+
+| Condiție | Câmp | Implicit |
+| --- | --- | --- |
+| Surplus solar | *Surplus solar de la*: valoarea pe care trebuie să o atingă senzorul de surplus al casei | 1000 W |
+| Blând afară / Frig afară | *Temperatura de afară*: folosit cât e mai cald (Blând) sau mai frig (Frig) afară decât atât | 5 °C |
+| Entitatea ta | *Entitate*: folosit cât e pornită (`binary_sensor`, `input_boolean`, `switch`) | – |
+
+*Curent ieftin* nu cere nicio valoare: folosește senzorul de preț și *Preț mic
+până la* (sau entitatea de preț mic) ale casei, ca la [tariful
+dinamic](#tariful-dinamic).
+
+Cele 5 °C de la *Blând afară* sunt doar un punct de plecare: se pune
+temperatura de afară de la care aparatul încălzește destul de bine (sau destul
+de ieftin). Exemplu: un aer condiționat mai ieftin decât gazul peste 3 °C
+primește *Blând afară* și 3 °C.
+
+La *Surplus solar* contează puterea aparatului: un senzor al puterii trimise în
+rețea scade imediat ce aparatul pornește, iar camera ar comuta încoace și
+încolo. Producția panourilor evită asta.
+
+Verificările formularelor: un releu (sau un termostat pornit și oprit) cere un
+senzor de temperatură în cameră; o condiție cere ce folosește casa pentru ea
+(senzorul fotovoltaic, senzorul de preț și prețul mic, senzorul de afară sau
+vremea).
+
+### Ce urmează
+
+În loc, al doilea aparat primește ținta pe care ar avea-o camera: programul,
+nivelurile, pornirea și oprirea optimă, prezența, *Folosită de*, vacanța,
+Plecat, schimbările manuale. Stă oprit, iar încălzirea camerei decide, cu:
+
+- o fereastră deschisă, modul *Oprit*, *Vară*, în afara sezonului de
+  încălzire, cald afară (pragul de afară);
+- protecția la îngheț: minimul e ținut de încălzirea camerei;
+- o schimbare manuală făcută pe dispozitivele camerei (un TRV rotit de mână):
+  e ținută ca orice schimbare manuală, implicit 2 ore, pe încălzirea camerei.
+
+În pauză nu i se trimite nimic: rămâne cum era, deci dacă încălzea, încălzește
+în continuare. Unul pornit și oprit după temperatura camerei (un releu sau un
+termostat comandat *Pornit / oprit*) e totuși oprit când camera ajunge la
+temperatura maximă a casei. După pauză SHC decide din nou.
+
+**Scos din cameră cât încălzește**, e oprit o singură dată după salvare, și în
+pauză, dar numai dacă SHC l-a pornit. Unul pornit de mână, pus pe răcire sau
+folosit în continuare de SHC (altă cameră, sursa, un circuit) nu e atins. Un
+aparat indisponibil atunci e oprit când revine. La fel pentru releul camerei (sau
+termostatul comandat *Pornit / oprit*) și pentru o cameră ștearsă.
+
+O temperatură pusă de mână pe al doilea aparat cât încălzește în loc devine
+schimbarea manuală a camerei, ținută pe al doilea aparat. O temperatură pusă
+din card merge tot la al doilea aparat.
+
+Încălzirea camerei preia imediat, iar cardul spune de ce, când al doilea aparat:
+
+- e indisponibil (dacă trebuie oprit tocmai atunci, e oprit imediat ce revine:
+  rămâne al lui SHC până e văzut oprit, și peste restart);
+- a fost oprit de mână (până se termină condiția sau se schimbă alegerea);
+- a fost pus de mână pe răcire, uscare sau ventilație (e lăsat în pace);
+- nu poate coborî până la țintă (de exemplu un aer condiționat cu minimul de
+  16 °C și un nivel Eco de 15 °C);
+- ar fi comandat după temperatura camerei, iar camera nu o are acum;
+- e un termostat fără modul *Heat* (doar *auto* sau *heat/cool*): ar putea răci
+  o cameră mai caldă decât ținta, deci nu e folosit niciodată (nici formularul nu
+  îl acceptă).
+
+**Cum e comandat.** Ca termostatele camerei: o temperatură arătată în limita a
+jumătate din pasul lui e considerată ținută (un aer condiționat cu pasul de 1 °C
+care arată 22 pentru 21,7 nu primește valoarea din nou și nici nu e luat drept
+schimbare manuală), iar un raport întârziat cu o valoare mai veche, în minutele
+de după o comandă (aparatele care răspund prin cloud), nu e o schimbare făcută
+de mână. O comandă pe care nu o ia e trimisă încă o dată după 2 minute, apoi nu
+mai e trimisă timp de o jumătate de oră, ca un aparat care piuie la fiecare
+comandă să nu primească una la câteva minute.
+
+Cât al doilea aparat încălzește în loc, camera nu ține niciodată un ventil
+deschis pentru centrală și nu e încălzită în plus; exercițiul ventilelor
+așteaptă să se termine.
+
+Un aparat comandat după temperatura camerei (un releu sau *Pornit / oprit după
+senzorul camerei*) respectă *Timp minim pornit* și *Timp minim oprit* ale camerei, când
+camera le are. *Blocare modificări* a camerei acoperă și al doilea aparat: o
+temperatură pusă pe el sau oprirea lui sunt anulate cât SHC îl folosește.
+Indisponibil mai mult decât *Alertă când un dispozitiv e indisponibil mai mult
+de*: aceeași alertă ca pentru dispozitivele camerei.
+
+Un aer condiționat pornit de mână (nu de SHC) contează ca alt dispozitiv care
+încălzește camera: camera se retrage, ca la *Alte dispozitive care încălzesc
+camera*.
+
+Un dispozitiv pornit (sau care încălzește) în momentul în care e adăugat ca al
+doilea dispozitiv este preluat de SHC de la început: SHC îl oprește când camera
+nu are nevoie de el, deci nu trebuie oprit înainte. Pornit de mână după aceea,
+contează ca mai sus.
+
+### Alegerea camerei
+
+Cu *În loc* pornit, camera primește selectul **Al doilea aparat**, iar cardul
+un rând de butoane sub arc: `Automat | Principal | Al doilea` (numele aparatului
+apare când cursorul stă pe *Al doilea* și în etichetă).
+
+- **Automat**: decide condiția.
+- **Principal** (*Încălzirea principală* în select) sau **Al doilea** (*Al
+  doilea aparat*): încălzește doar acela, orice ar zice condiția. O alegere de
+  mână se aplică imediat.
+
+Sub *Acum* o etichetă spune ce încălzește și de ce: *Încălzește cu AC · surplus
+solar · 23 °C*, *AC ajută · mult sub țintă* sau *AC oprit de mână: încălzește
+încălzirea camerei*. O atingere deschide aparatul. O cameră strânsă, o
+dală și lista de camere a panoului arată o iconiță mică cât al doilea aparat
+încălzește sau ajută.
+
+### Timpul de încălzire și învățarea
+
+Timpul de încălzire al celui de-al doilea aparat e separat: senzorul *Timpul de
+încălzire al celui de-al doilea aparat*, un rând *Al doilea aparat · azi* sub
+timpul de încălzire al camerei, în detaliile cardului (o atingere schimbă
+perioada, ca la al camerei), și un rând sub camera lui în *Statistici* din panou,
+pe aceeași scară, fără procent (procentele sunt ale încălzirii camerelor).
+Timpul de încălzire al camerei numără doar încălzirea ei. *Istoricul* din panou
+arată când a pornit al doilea aparat (în loc sau ca ajutor, și de ce), când s-a
+oprit sau când nu a putut fi folosit.
+
+Cât încălzește al doilea aparat, învățarea camerei așteaptă: camera se
+încălzește mai repede decât prin încălzirea ei și ar strica ce a învățat. Nici
+alerta *Încălzire fără efect* nu apare atunci.
+
+### Exemple
+
+- **Calorifere cu TRV și un aer condiționat, panouri solare.** În loc, *Surplus
+  solar* de la 1500 W, 2 grade în plus. La prânz aerul condiționat încălzește
+  sufrageria la 23 °C (21 + 2), TRV-urile se închid, centrala nu pornește pentru
+  acea cameră; seara preiau TRV-urile.
+- **Încălzire în pardoseală și un radiator electric.** Ajutor, 1,5 °C, cu
+  pornirea optimă. Într-o dimineață rece radiatorul pornește odată cu
+  pardoseala și se oprește aproape de țintă, iar pardoseala continuă singură.
+- **Centrală și pompă de căldură aer-aer în dormitor.** În loc după *Blând
+  afară* peste 3 °C, plus Ajutor. Toamna încălzește doar pompa; în ianuarie
+  încălzesc caloriferele, iar pompa ajută când camera e mult sub țintă.
+- **Baie cu calorifere simple și un port-prosop pe o priză.** E oferit doar
+  Ajutorul; camera are nevoie de senzorul ei de temperatură, care comandă
+  priza.
+- **O cameră cu Generic Thermostat.** Al doilea aparat merge la fel: Generic
+  Thermostat se retrage cât timp acesta încălzește în loc.
+- **Zona Toată casa.** Poate avea și ea un al doilea aparat, de exemplu un aer
+  condiționat într-un apartament deschis. Folosit în loc, sursa de căldură se
+  oprește pentru toată casa cât timp condiția e îndeplinită (camerele fără aer
+  condiționat nu primesc căldură între timp); ca ajutor, doar adaugă.
+
 ## Când „încălzește” o cameră
 
 Pentru învățare și pentru timpul de încălzire, o cameră **încălzește doar cât
@@ -313,8 +524,8 @@ merge sursa ei**:
 - termostat pornit / oprit: când raportează că încălzește (`hvac_action`),
   altfel când e pornit;
 - termostat sau TRV comandat prin *Temperatură*: când raportează că încălzește
-  (`hvac_action`), altfel de la histerezis sub temperatura setată până la
-  histerezis peste ea, ca un releu;
+  (`hvac_action`), altfel de la toleranța la rece sub temperatura setată până
+  la toleranța la cald peste ea, ca un releu;
 - cu *Sursa de căldură* setată: în plus, doar cât merge și sursa (nu și pentru o
   cameră cu *Se încălzește de la sursa de căldură a casei* oprit).
 
@@ -350,7 +561,7 @@ Cardul spune de ce, iar senzorul *Decizie* are atributul `no_heat_reason`:
 | Motiv | Ce înseamnă |
 | --- | --- |
 | camera e în toleranța termostatului | e foarte puțin sub țintă, termostatul încă așteaptă |
-| în histerezisul de … | releul așteaptă să coboare sub țintă − histerezis |
+| în toleranța la rece de … | releul așteaptă să coboare la ținta − toleranța la rece |
 | oprită mai devreme: căldura deja dată duce camera la ~… | *Folosește inerția învățată*: camera se mai încălzește singură până acolo |
 | releul așteaptă timpul minim pornit / oprit | protecția releului |
 | sursa de căldură așteaptă timpul minim pornit / oprit | protecția centralei |

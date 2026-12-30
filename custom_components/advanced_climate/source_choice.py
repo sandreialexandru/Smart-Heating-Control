@@ -33,6 +33,8 @@ class SourceChooser:
         self.decided: str | None = decided if decided in sources else None
         self._criterion: bool | None = None
         self._since: datetime | None = None
+        # Since when the criterion is unknown (None: known).
+        self._unknown_since: datetime | None = None
 
     def effective_choice(self, auto_available: bool) -> str:
         """The choice that applies: Automatic needs a criterion, else the primary source."""
@@ -47,34 +49,46 @@ class SourceChooser:
 
         A source chosen by hand applies at once. In Automatic the criterion
         decides once it has stayed the same for ``delay``; an unknown criterion
-        keeps the source chosen last, and the time it was unknown does not count
-        (the delay starts again once it is known). The source chosen, not the
-        other one heating while it is unavailable: back, it is used again.
+        keeps the source chosen last. Unknown for at least ``delay`` (a sensor
+        that was gone), the waiting starts again once it is known; a shorter gap
+        (a sensor that drops out for a few seconds) changes nothing. The source
+        chosen, not the other one heating while it is unavailable: back, it is
+        used again.
         """
-        result = self._wanted(now, criterion, auto_available, delay)
-        self.decided = result
-        return result
+        use, decided = self._wanted(now, criterion, auto_available, delay)
+        self.decided = decided
+        return use
 
     def _wanted(
         self, now: datetime, criterion: bool | None, auto_available: bool, delay: timedelta
-    ) -> str:
+    ) -> tuple[str, str]:
+        """The source to use now and the source chosen (the same, but while waiting)."""
         choice = self.effective_choice(auto_available)
         if choice != HEAT_SOURCE_AUTO:
-            return choice
+            return choice, choice
         current = self.decided or self.active or HEAT_SOURCE_PRIMARY
         if criterion is None:
-            self._criterion = None
-            self._since = None
-            return current
+            if self._unknown_since is None:
+                self._unknown_since = now
+            return current, current
+        if self._unknown_since is not None:
+            if now - self._unknown_since >= delay:
+                self._criterion = None  # gone for long: the waiting starts again
+            self._unknown_since = None
         if criterion != self._criterion:
             self._criterion = criterion
             self._since = now
         want = HEAT_SOURCE_SECONDARY if criterion else HEAT_SOURCE_PRIMARY
         if want == current:
-            return want
+            return want, want
         if self.active is None or self._since is None or now - self._since >= delay:
-            return want
-        return current
+            return want, want
+        if self.active == want:
+            # Waiting to go to the source already running (it heats while the
+            # one chosen was unavailable): it stays on it, not switched to the one
+            # chosen and back. Still the one chosen until the criterion has held.
+            return want, current
+        return current, current
 
     def switch_at(self, criterion: bool | None, delay: timedelta) -> datetime | None:
         """When Automatic will switch to what the criterion says (None: not waiting)."""

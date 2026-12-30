@@ -38,6 +38,7 @@ from .const import (
     PRESET_ECO,
     PRESET_FROST,
     RULE_CUTOFF,
+    RULE_DEVICE_MODE,
     RULE_FAR,
     RULE_HOUSE_AWAY,
     RULE_MAX,
@@ -161,6 +162,9 @@ class RoomInputs:
     top_up: bool = False
     # Another device heats the room (its entity id), or None.
     other_heat: str | None = None
+    # Every thermostat of the room set by hand to a mode SHC does not run
+    # (cooling, drying, fan only): the first one and its mode, or None.
+    device_mode: tuple[str, str] | None = None
     # The people the room is used by (room option *Used by*), when the house is
     # home: home, nearby or far; None when the room has no such list.
     room_users: str | None = None
@@ -210,6 +214,17 @@ def base_decision(inputs: RoomInputs) -> Decision:
     if inputs.paused:
         return Decision(
             RULE_PAUSE, Target(KIND_NONE), "Paused: only safety commands are sent", key="pause"
+        )
+    if inputs.device_mode is not None:
+        # Set by hand to cool (or dry, fan only): the person's, in every mode of
+        # the house, summer and off included. Nothing is sent, not even safety.
+        entity, mode = inputs.device_mode
+        return Decision(
+            RULE_DEVICE_MODE,
+            Target(KIND_NONE),
+            f"{entity} is on {mode}, set by hand: left alone",
+            key="device_mode",
+            params={"entity": entity, "mode": mode},
         )
     # The valves are exercised in every mode (above all in summer), but not
     # with a window open.
@@ -486,6 +501,7 @@ def decide(inputs: RoomInputs) -> Decision:
             RULE_VALVE_EXERCISE,
             RULE_WINDOW,
             RULE_OTHER_HEAT,
+            RULE_DEVICE_MODE,
             RULE_OVERRIDE,
             # Heating off (frost protection on a device that cannot be turned off).
             RULE_SUMMER,
@@ -579,6 +595,9 @@ def decide(inputs: RoomInputs) -> Decision:
 
 def apply_safety(decision: Decision, inputs: RoomInputs) -> Decision:
     """Clamp to the safety limits and enforce frost protection."""
+    if decision.rule == RULE_DEVICE_MODE:
+        # The devices are the person's while they cool: no limit is sent either.
+        return decision
     target = decision.target
     frost, maximum = inputs.frost_temp, inputs.max_temp
     if target.kind == KIND_TEMPERATURE and target.temperature is not None:
@@ -779,25 +798,41 @@ def on_off_wanted(
     target: float,
     hysteresis: float,
     extreme: Callable[[bool], float] | None = None,
+    *,
+    above: float | None = None,
+    below_too: bool = False,
 ) -> tuple[bool, bool]:
     """Whether a relay (or an on / off thermostat) should heat, and whether the model decided.
 
-    Outside the band target ± hysteresis the band decides, as always. Inside
-    it, with ``extreme`` (the learned model: ``extreme(False)`` the highest
-    temperature ahead without heating, ``extreme(True)`` the lowest one with
-    heating), the heating stops as soon as the heat still on its way would take
-    the room to the top of the band, and starts as soon as the room would fall
-    to the bottom of the band before the heat arrives. Without a model it
-    stays as it is.
+    The band: from ``hysteresis`` below the target (the cold tolerance) to
+    ``above`` over it (the hot tolerance; the same as below when not given).
+    Outside it the band decides, as always: at or below its bottom it heats, at
+    or above its top it stops. Inside it, with ``extreme`` (the learned model:
+    ``extreme(False)`` the highest temperature ahead without heating,
+    ``extreme(True)`` the lowest one with heating), the heating stops as soon as
+    the heat still on its way would take the room to the top of the band, and
+    starts as soon as the room would fall to the bottom of the band before the
+    heat arrives. Without a model it stays as it is. The limits are compared to
+    the hundredth (22 - 0.3 is 21.7, not 21.699999...).
+
+    ``below_too``: the model also stops the heating at or below the bottom of the
+    band, by the same rule: a floor still far below the target may already hold
+    more heat than the room needs (#129). Stopped there, it starts again as soon
+    as the heat on its way no longer takes the room to the target.
     """
-    if current <= target - hysteresis:
+    top = round(target + (hysteresis if above is None else above), 2)
+    bottom = round(target - hysteresis, 2)
+    current = round(current, 2)
+    if current <= bottom:
+        if below_too and extreme is not None and extreme(False) >= (top if actual else target):
+            return False, True
         return True, False
-    if current >= target + hysteresis:
+    if current >= top:
         return False, False
     if extreme is None:
         return actual, False
-    if actual and extreme(False) >= target + hysteresis:
+    if actual and extreme(False) >= top:
         return False, True
-    if not actual and extreme(True) <= target - hysteresis:
+    if not actual and extreme(True) <= bottom:
         return True, True
     return actual, False

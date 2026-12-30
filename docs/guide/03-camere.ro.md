@@ -39,7 +39,7 @@ de încălzire sunt săriți.
 | **Încălzește după senzorul camerei** | Doar pentru alte termostate / TRV-uri cu comanda *Temperatură* (altfel apare *Încălzirea după senzorul camerei merge doar cu comanda Temperatură*), detalii la pasul 3. Nu e același lucru cu *Încălzește după senzorii camerelor* de la zona pentru toată casa, care face același lucru pentru un termostat ce încălzește toată casa. |
 | **Se încălzește de la sursa de căldură a casei** | Doar când casa are o *Sursă de căldură* (implicit pornit). Pornit: caloriferele camerei sunt pe centrală; camera pornește centrala când cere căldură și încălzește doar cât merge centrala. Oprit: camera are încălzirea ei (radiator electric, pompă de căldură, aer condiționat); nu pornește centrala, nu contează la *Camere necesare* și încălzește cât merge propriul dispozitiv. |
 | **Poate porni sursa de căldură a casei** | Doar pentru o cameră care se încălzește de la sursa casei, la pasul următor (implicit pornit). Oprit: o cameră secundară; nu pornește niciodată centrala pentru ea, dispozitivele ei se deschid cât e sub țintă, deci primește căldură doar cât centrala merge pentru altă cameră (antiînghețul pornește totuși centrala). Vezi [capitolul 8](08-sursa-si-energie.ro.md). |
-| **Se încălzește la ocazie** | Același pas; doar pentru TRV-uri sau relee (nu Generic Thermostat). Oprit implicit. Cât centrala merge pentru alte camere, camera se încălzește până la țintă când e doar puțin sub ea (în histerezis), ca centrala să pornească mai rar. Vezi [capitolul 8](08-sursa-si-energie.ro.md). |
+| **Se încălzește la ocazie** | Același pas; doar pentru TRV-uri sau relee (nu Generic Thermostat). Oprit implicit. Cât centrala merge pentru alte camere, camera se încălzește până la țintă când e doar puțin sub ea (mai puțin decât toleranța la rece), ca centrala să pornească mai rar. Vezi [capitolul 8](08-sursa-si-energie.ro.md). |
 | **Circuit** | Doar când casa are *Releele circuitelor*, la același pas (fără sursă de căldură, pe un pas al lui după dispozitive). Circuitul de încălzire al camerei (releul pompei sau al ventilului de zonă). Gol: camera nu are circuit. Vezi [capitolul 8](08-sursa-si-energie.ro.md#circuite-de-încălzire). |
 
 Trebuie ales cel puțin un dispozitiv (altfel apare *Alege cel puțin un
@@ -50,7 +50,7 @@ centrala casei, cu un senzor de temperatură în cameră (deseori livingul, lân
 camere cu TRV). Se alege *Comutator (releu)*, *Comutatoare* rămâne gol și *Se
 încălzește de la sursa de căldură a casei* rămâne pornit. Camera atunci:
 
-- cere căldură după senzorul ei, cu histerezisul și setările *Comandă pornit /
+- cere căldură după senzorul ei, cu toleranțele și setările *Comandă pornit /
   oprit*, ca o cameră cu releu, și pornește centrala (dacă nu e cameră
   secundară), deschizând circuitul ei, dacă are;
 - se încălzește ori de câte ori merge centrala (și circuitul ei e deschis), și
@@ -75,8 +75,8 @@ camere care trimit comenzi opuse aceluiași dispozitiv s-ar contrazice. Senzorii
 
 | Comandă | Ce face integrarea | Potrivit pentru |
 | --- | --- | --- |
-| **Temperatură** | Trimite temperatura fiecărui nivel (de exemplu 21 °C pentru `home`). Termostatul o menține. Un TRV găsit pe *auto* (programul lui, de exemplu cel salvat în Zigbee2MQTT) e trecut pe *heat* după ce a primit temperatura și a rămas pe *auto*, ca programul lui să nu mai schimbe ținta. Un termostat care iese singur din *auto* când primește o temperatură (Netatmo, Tado) nu primește nicio comandă de mod; o revenire pe *auto* care nu e aleasă în Home Assistant (dispozitivul revine singur, oricând: unele TRV-uri Tuya imediat, Netatmo sau Tado când li se termină timpul manual) nu e o modificare manuală, ținta e trimisă din nou; unul care a revenit de două ori, de fiecare dată în ora de după ce a fost trecut pe *heat* (de exemplu TRV602Z), e lăsat pe *auto* până la reconfigurarea camerei; un dispozitiv care are doar *auto* rămâne pe el. *Auto* apăsat chiar pe dispozitiv e luat la fel; o temperatură schimbată pe el rămâne modificare manuală. La fel pentru un termostat pe presetul programului lui (`schedule`, `auto`, `program`, de exemplu Aqara, Tuya, Moes) care are un preset `manual`: e trecut pe `manual` (și când refuză temperatura cât e pe program). | Cele mai multe TRV-uri |
-| **Preset** | Fiecare nivel folosește un preset al termostatului, cu temperatura setată în termostat. Un nivel fără preset primește temperatura lui, iar termostatul e scos întâi de pe presetul nivelului de dinainte (de exemplu *away* după vacanță), dacă are *none*. Modul termostatului rămâne cum e (unele preseturi cer *auto*). | Termostate cu preseturi bine configurate |
+| **Temperatură** | Trimite temperatura fiecărui nivel (de exemplu 21 °C pentru `home`). Termostatul o menține. Un TRV găsit pe *auto* (programul lui, de exemplu cel salvat în Zigbee2MQTT) e trecut pe *heat* după ce a primit temperatura și a rămas pe *auto*, ca programul lui să nu mai schimbe ținta. Un termostat care iese singur din *auto* când primește o temperatură (Netatmo, Tado) nu primește nicio comandă de mod, la fel unul care arată *auto* cu presetul pe `manual` (ține temperatura); o revenire pe *auto* care nu e aleasă în Home Assistant (dispozitivul revine singur, oricând: unele TRV-uri Tuya imediat, Netatmo sau Tado când li se termină timpul manual) nu e o modificare manuală, ținta e trimisă din nou; unul care a revenit de două ori, de fiecare dată în ora de după ce a fost trecut pe *heat* (de exemplu TRV602Z), e lăsat pe *auto* până la reconfigurarea camerei; un dispozitiv care are doar *auto* rămâne pe el. *Auto* apăsat chiar pe dispozitiv e luat la fel; o temperatură schimbată pe el rămâne modificare manuală. La fel pentru un termostat pe presetul programului lui (`schedule`, `auto`, `program`, de exemplu Aqara, Tuya, Moes) care are un preset `manual`: e trecut pe `manual` (și când refuză temperatura cât e pe program). Unul pe presetul programului lui, dar fără preset `manual` (Netatmo), primește întâi temperatura și e trecut pe *heat* doar dacă rămâne pe program. | Cele mai multe TRV-uri |
+| **Preset** | Fiecare nivel folosește un preset al termostatului, cu temperatura setată în termostat. Un nivel fără preset primește temperatura lui, iar termostatul e scos întâi de pe presetul nivelului de dinainte (de exemplu *away* după vacanță), dacă are *none*. Modul termostatului rămâne cum e (unele preseturi cer *auto*). Nu pentru termostate ale căror preseturi sunt pentru toată casa, cum e Tado: acolo *home* urmează programul din aplicația Tado, iar *away* schimbă toate camerele, deci se folosește *Temperatură*. | Termostate cu preseturi bine configurate |
 | **Pornit / oprit (hvac mode)** | Termostatul e pornit și oprit; temperatura o ține integrarea, după senzorul camerei. Când e pornit, sau e găsit deja pornit, primește și maximul camerei (dacă are altă țintă), ca ținta lui proprie să nu-l închidă înainte să se încălzească camera; o dată de fiecare dată când e pornit (unul care își ține limita lui nu îl mai primește din nou), iar unul pe presetul lui de program care are presetul `manual` e pus întâi pe manual. Timpul lui de încălzire urmează ce raportează (`hvac_action`: heating), după ce a raportat măcar o dată că încălzește, altfel timpul cât e pornit. | Termostate simple sau cu senzor prost așezat |
 
 ## Pasul 3: setările comenzii
@@ -85,17 +85,19 @@ camere care trimit comenzi opuse aceluiași dispozitiv s-ar contrazice. Senzorii
 
 | Câmp | Implicit | Ce face |
 | --- | --- | --- |
-| Histerezis | 0,3 °C (0,1 – 3) | Pornește sub țintă − histerezis, oprește peste țintă + histerezis. Cu ținta aleasă 21 °C: pornește la 20,7 °C, oprește la 21,3 °C. |
+| Toleranța la rece | 0,3 °C (0,1 – 3) | Pornește la ținta − toleranța la rece. Cu ținta aleasă 21 °C și 0,3: la 20,7 °C. |
+| Toleranța la cald | cea la rece (0 – 3) | Se oprește la ținta + toleranța la cald; 0 oprește la țintă. Cu 21 °C și 0,3: la 21,3 °C; cu 0: la 21 °C. |
 | Timp minim pornit | 0 min (0 – 60) | Cel mai scurt timp cât rămâne pornit. 0 = fără așteptare. Câteva minute pentru un releu care pornește o centrală fără protecție proprie la cicluri scurte sau ca să fie cruțat un releu mecanic. |
 | Timp minim oprit | 0 min (0 – 60) | Cea mai scurtă pauză între două porniri. 0 = fără așteptare. |
-| Folosește inerția învățată | pornit | După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Oprit: decide doar histerezisul. |
+| Folosește inerția învățată | pornit | După ce camera a învățat cât de încet reacționează încălzirea, încălzirea se oprește puțin mai devreme când căldura deja dată ar duce camera până la limita de sus a benzii și pornește puțin mai devreme când camera ar coborî la limita de jos înainte să ajungă căldura. Oprit: decid doar toleranțele. |
 
 Timpul minim se numără de la ultima comutare, **și de la una făcută de mână**.
-Când se termină, camera e verificată din nou imediat. În banda de histerezis
+Când se termină, camera e verificată din nou imediat. În bandă
 (în exemplu, între 20,7 și 21,3 °C) releul rămâne în starea în care e: dacă
 a fost oprit de mână, rămâne oprit. Doar *Folosește inerția învățată* comută în
-interiorul benzii, și doar după ce a învățat camera; banda rămâne limita (la
-21,3 °C se oprește, la 20,7 °C pornește, orice ar spune modelul).
+interiorul benzii, și doar după ce a învățat camera; la 21,3 °C releul se oprește
+mereu. Sub bandă încălzește, în afară de cazul când căldura deja dată ajunge ca să
+ducă singură camera la țintă (o pardoseală care o mai încălzește ore întregi).
 
 **Exemplu** (calorifere din fontă, inerție învățată 60 de minute, ținta 21 °C):
 doar cu banda, încălzirea se oprește la 21,3 °C, iar caloriferele fierbinți duc
@@ -111,27 +113,27 @@ indisponibil la configurare; altfel pagina se sare.
 **Când cere camera căldură.** Cu comanda *Temperatură*, o cameră al cărei TRV
 (sau termostat) raportează `hvac_action` cere căldură, și pornește centrala, cât
 timp TRV-ul spune că încălzește. Senzorul camerei e afișat, scris în TRV cu
-*Calibrare TRV* și folosit la învățare, dar nu decide, iar histerezisul nu se
-folosește. Un TRV care continuă să încălzească peste ținta lui ține centrala
-pornită. Ca să decidă senzorul camerei, cu histerezisul, se pornește
+*Calibrare TRV* și folosit la învățare, dar nu decide, iar toleranțele nu se
+folosesc. Un TRV care continuă să încălzească peste ținta lui ține centrala
+pornită. Ca să decidă senzorul camerei, cu toleranțele, se pornește
 *Încălzește după senzorul camerei* (mai jos).
 
 | Câmp | Implicit | Ce face |
 | --- | --- | --- |
-| Histerezis | 0,3 °C | Apare doar dacă termostatul nu raportează când încălzește (`hvac_action`) sau e indisponibil la configurare. Atunci se consideră că încălzește de la histerezis sub temperatura setată până la histerezis peste ea, ca un releu. Se folosește pentru cererea de căldură, centrală, timpul de încălzire, învățare și ca toleranță a opririi anticipate. |
+| Toleranța la rece, Toleranța la cald | 0,3 °C, cea la rece | Apar doar dacă termostatul nu raportează când încălzește (`hvac_action`) sau e indisponibil la configurare. Atunci se consideră că încălzește de la toleranța la rece sub temperatura setată până la cea la cald peste ea, ca un releu. Folosite pentru cererea de căldură, centrală, timpul de încălzire, învățare; cea la rece și ca toleranță a opririi anticipate. |
 
 ### *Temperatură* după senzorul camerei: **Încălzire după senzorul camerei**
 
 Cu această opțiune, pagina *Termostat* nu mai apare: toleranța opririi anticipate nu
-se folosește, histerezisul îi ține locul.
+se folosește, toleranța la rece îi ține locul.
 
 Un TRV măsoară temperatura lângă calorifer, unde e mai cald decât în cameră, așa
 că se poate închide înainte să se încălzească camera. Cu *Încălzește după senzorul
 camerei* decide senzorul camerei, iar TRV-ul e ținut deschis cât
 camera are nevoie de căldură:
 
-- camera **cere căldură** de la ținta − histerezis și se oprește la ținta +
-  histerezis, măsurat de **senzorii de temperatură ai camerei** (obligatorii,
+- camera **cere căldură** de la ținta − toleranța la rece și se oprește la ținta +
+  toleranța la cald, măsurat de **senzorii de temperatură ai camerei** (obligatorii,
   pasul 5);
 - cât cere căldură, TRV-urile primesc **Temperatura cât încălzește**; în rest
   primesc **ținta**, așa că TRV-ul se închide singur și ține camera și când Home
@@ -140,10 +142,10 @@ camera are nevoie de căldură:
 | Câmp | Implicit | Ce face |
 | --- | --- | --- |
 | Temperatura cât încălzește | gol = temperatura maximă a casei | Trimisă TRV-urilor cât camera cere căldură. Între antiîngheț și maximul casei; niciodată sub țintă și niciodată peste maximul TRV-urilor. |
-| Histerezis | 0,3 °C (0,1 – 3) | Banda cererii de căldură, ca la relee. |
+| Toleranța la rece, Toleranța la cald | 0,3 °C (0,1 – 3), cea la rece (0 – 3) | Banda cererii de căldură, ca la relee. |
 | Folosește inerția învățată | pornit | Ca la relee: după ce s-a învățat, încălzirea se termină puțin mai devreme când căldura deja dată ar duce camera la limita de sus a benzii și începe puțin mai devreme când camera ar coborî întâi la limita de jos. |
 
-**Exemplu** (valorile alese în formular): ținta 20 °C, histerezis 0,2 °C,
+**Exemplu** (valorile alese în formular): ținta 20 °C, toleranțele 0,2 °C,
 maximul casei 25 °C, temperatura cât încălzește goală. La 20 − 0,2 = 19,8 °C în
 cameră, TRV-urile primesc 25 °C; la 20 + 0,2 = 20,2 °C primesc iar 20 °C. Între
 19,8 și 20,2 °C rămâne cum era sau, cu inerția învățată, se termină ori începe
@@ -210,7 +212,7 @@ rămân aceleași: „Lucru” e tot nivelul `home`.
 
 | Câmp | Ce se completează |
 | --- | --- |
-| **Senzori de temperatură** | Nu apare la Generic Thermostat: GT-ul ține temperatura după senzorul din propria configurare, iar integrarea îl folosește tot pe acela (alt senzor se schimbă în setările GT-ului). Senzorii din cameră, folosiți în locul senzorului termostatului (mai exacți când termostatul stă lângă calorifer). Gol = senzorul termostatului. **Obligatorii pentru relee**, care nu au senzor (altfel apare *Releele au nevoie de un senzor de temperatură al camerei*), și pentru încălzirea după senzorul camerei (altfel apare *Încălzirea după senzorul camerei are nevoie de un senzor de temperatură al camerei*). Senzorul exterior al unei case e refuzat. Un senzor care nu raportează unitatea e citit în unitatea casei. |
+| **Senzori de temperatură** | Nu apare la Generic Thermostat: GT-ul ține temperatura după senzorul din propria configurare, iar integrarea îl folosește tot pe acela (alt senzor se schimbă în setările GT-ului). Senzorii din cameră: ei dau temperatura camerei. Gol = senzorul termostatului. Ei decid când se încălzește la relee și la comanda *Pornit / oprit*; la comanda *Temperatură* sau *Preset* decide termostatul, după senzorul lui, dacă nu e pornit *Încălzește după senzorul camerei* ([pasul 3](#temperatură-sau-preset-termostat)). **Obligatorii pentru relee**, care nu au senzor (altfel apare *Releele au nevoie de un senzor de temperatură al camerei*), și pentru încălzirea după senzorul camerei (altfel apare *Încălzirea după senzorul camerei are nevoie de un senzor de temperatură al camerei*). Senzorul exterior al unei case e refuzat. Un senzor care nu raportează unitatea e citit în unitatea casei. |
 | **Calibrare TRV** | Doar pentru TRV-uri și doar cu un senzor de cameră (altfel *Calibrarea TRV scrie temperatura camerei în TRV, deci are nevoie de un senzor de temperatură al camerei*). *Offset*: corectează senzorul TRV-ului. *Temperatură externă*: scrie temperatura camerei în TRV (dacă TRV-ul are această intrare). *Oprit* altfel. |
 | **Senzori de ocupare** | Senzori de mișcare / prezență ai camerei: dacă camera e goală un timp, trece pe `eco` chiar dacă e cineva acasă. Gol pentru camerele care urmează doar programul. |
 | **Folosită de** | Persoanele, sau comutatoarele / helperele pornite cât camera e folosită (oaspeți, o grădină de iarnă), pentru care se încălzește camera. Gol = pentru toți, ca restul casei. Nu apare la zona pentru toată casa. Vezi [capitolul 5](05-prezenta.ro.md#cine-folosește-o-cameră). |
@@ -222,6 +224,7 @@ Al doilea formular, **Senzori: detalii**, apare doar când e nevoie:
 | --- | --- | --- | --- |
 | Mai mulți senzori | Medie | cu mai mulți senzori de temperatură | *Medie*, *Minim* (cel mai rece) sau *Mediană*. |
 | Entități de calibrare | – | cu calibrare | Entitățile număr ale TRV-urilor (offset sau temperatură externă). Integrarea găsește singură TRV-ul fiecărei entități (același dispozitiv). Obligatorii: fără ele calibrarea n-ar face nimic. |
+| Toleranța la rece | 0,3 °C (0,1 – 3) | TRV-uri cu senzor de cameră sau *Se încălzește la ocazie*, când nicio pagină de dinainte nu a cerut-o | Sub antiîngheț TRV-urile sunt deschise, până la antiîngheț + ea. Cu *Se încălzește la ocazie*, camera e încălzită cât e sub țintă cu mai puțin decât ea. Doar toleranța la rece: cea la cald nu se folosește aici. |
 
 **Exemplu de calibrare** (valori alese). TRV-ul spune 22 °C (e lângă
 calorifer), senzorul de pe perete spune 20,5 °C, iar offsetul TRV-ului e acum 0.
@@ -233,6 +236,25 @@ la 5 minute, și nimic în pauză. O schimbare se scrie de la un pas al entită�
 fiecare 30 de minute: unele TRV-uri (Sonoff TRVZB după circa 120 de minute)
 revin la senzorul lor când nu primesc nicio valoare, deci 30 de minute lasă loc
 pentru câteva scrieri pierdute.
+
+**Un TRV care nu ține cont de offset.** Unele raportează temperatura fără
+offset: diferența față de senzorul camerei rămâne aceeași după fiecare corecție,
+iar offsetul ar ajunge degeaba la limita lui. După trei corecții la rând fără
+efect (sau când offsetul a ajuns la limită), care adună cel puțin 1 °C, se face o
+probă: offsetul e pus înapoi unde era înainte de ele.
+
+- TRV-ul arată mutarea: offsetul funcționează (caloriferul care se încălzea o
+  ascundea), iar calibrarea continuă imediat. Proba nu se mai repetă.
+- Nu o arată: offsetul e mutat încă o dată la corecție și înapoi, câte circa 10
+  minute de fiecare dată, sau cel mult o oră cât timp temperatura raportată
+  rămâne exact aceeași (unele TRV-uri măsoară rar). Dacă nici acestea nu se văd,
+  calibrarea acelui TRV se oprește, offsetul rămâne la valoarea dinaintea acelor
+  corecții și apare o alertă. Camera e apoi controlată ca fără calibrare.
+
+Totul se ia de la capăt după o repornire a Home Assistant sau după ce setările
+sunt salvate. Un offset ajuns la limită înainte de această verificare se pune o
+dată pe 0 de mână: altfel nu se mai corectează nimic, deci nu e ce verifica. În
+locul calibrării se poate folosi *Încălzire după senzorul camerei*.
 
 **Ce entitate se alege.** Cu *Offset*, entitatea de calibrare a temperaturii
 TRV-ului (de exemplu `number.dormitor_trv_local_temperature_calibration`). Cu
@@ -303,7 +325,7 @@ Se potrivește unei camere care se încălzește repede (aer condiționat,
 convector, cameră mică). Cu calorifere lente sau încălzire în pardoseală, o
 ședere scurtă se poate termina înainte să se încălzească camera.
 
-## Pasul 6: Ferestre și uși
+## Pasul 6: Ferestre și alte surse de căldură
 
 | Câmp | Ce se completează |
 | --- | --- |
@@ -311,6 +333,7 @@ convector, cameră mică). Cu calorifere lente sau încălzire în pardoseală, 
 | **Ferestre din alte camere** | Ferestre care răcesc și camera aceasta, de exemplu ușa de balcon din sufragerie pentru hol. |
 | **Detectează ferestrele deschise din temperatură** | O scădere rapidă a temperaturii e tratată ca fereastră deschisă 15 minute. Util pentru camere fără senzori de fereastră. |
 | **Alte dispozitive care încălzesc camera** | Dispozitive folosite de om pentru a încălzi camera, de exemplu un split (entități `climate`, nu dispozitive ale camerei). Cât unul încălzește, camera se retrage. Vezi [alt dispozitiv încălzește camera](09-ferestre-manual-siguranta.ro.md#alt-dispozitiv-încălzește-camera). |
+| **Al doilea aparat** | Alt aparat pe care SHC îl comandă singur ca să încălzească această cameră: un aer condiționat, un radiator electric, un panou cu infraroșu (un termostat `climate` sau un releu). Folosit în locul încălzirii camerei după o condiție, sau ca ajutor. Gol = niciunul și nu se mai cere nimic. Vezi [al doilea aparat al camerei](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei). |
 
 Al doilea formular, **Ferestre: întârzieri și acțiune**:
 
@@ -355,6 +378,21 @@ anticipată**:
 
 Detalii: [capitolul 4](04-program.ro.md) și
 [capitolul 7](07-anticipare-si-invatare.ro.md).
+
+## Pasul 7b: Al doilea aparat (doar cu unul)
+
+Cu un **Al doilea aparat** ales la pasul 6, după program urmează:
+
+1. **Al doilea aparat**: două comutatoare, *Folosește-l în loc, după o
+   condiție* și *Folosește-l ca ajutor* (cel puțin unul). *În loc* nu e oferit
+   pentru caloriferele simple.
+2. **Al doilea aparat: cum e folosit**: doar câmpurile comutatoarelor alese
+   (comanda unui termostat, condiția, timpul de comutare, gradele în plus,
+   pragul ajutorului, ajutorul la pornirea optimă).
+3. **Al doilea aparat: condiția**: doar când condiția cere o valoare (pragul
+   de surplus, temperatura de afară, entitatea).
+
+Toate câmpurile: [al doilea aparat al camerei](08-sursa-si-energie.ro.md#al-doilea-aparat-al-camerei).
 
 ## Pasul 8: Extra
 
@@ -401,7 +439,7 @@ Cu TRV-uri, centrala trebuie să știe când să pornească: la opțiunile casei
 
 1. *Încălzită prin* Comutator (releu).
 2. *Dispozitive*: `switch.priza_baie`.
-3. *Comandă pornit / oprit*: histerezis 0,3 °C, timpi minimi 0 (implicit; un
+3. *Comandă pornit / oprit*: toleranțe 0,3 °C, timpi minimi 0 (implicit; un
    radiator electric nu are nevoie de ei).
 4. *Niveluri*: de exemplu `home` 23 °C.
 5. *Senzori*: senzorul de temperatură al băii (obligatoriu).

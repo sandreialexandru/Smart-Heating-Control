@@ -134,6 +134,8 @@ const hassFor = () => {
   const hass = makeHass(house);
   const presence = Object.values(hass.states).find((s) => s.attributes.advanced_climate_house);
   if (presence) presence.attributes.persons = { "person.mark": "home", "person.anna": "nearby", "person.leo": "home" };
+  // No Home Assistant behind the demo: no gear to its settings page.
+  hass.user = { ...hass.user, is_admin: false };
   window.demoHass = hass;
   hass.callService = async (domain, service, data) => {
     answer(domain, service, data);

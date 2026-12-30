@@ -51,59 +51,65 @@
           "climates": "The thermostat that controls the boiler, e.g. the Generic Thermostat entity (climate.climate).",
           "switches": "Only when a relay heats the house directly, without a thermostat.",
           "command_mode": "Only for thermostats other than Generic Thermostat. See the room settings for the difference.",
-          "trv_boost": "While the house asks for heat (by its temperature sensors, with the hysteresis), the thermostat or the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they keep heating until the house is warm; the rest of the time they get the target. Useful when the device measures in the wrong place (a thermostat in the hallway, a TRV next to the radiator). Needs a temperature sensor. Only with the Temperature command. Not the same as 'Start and stop the source by its temperature': that one is for a thermostat that only starts the boiler for rooms with their own TRVs (then choose 'Each room heats separately' and pick the thermostat as the heat source)."
+          "trv_boost": "While the house asks for heat (by its temperature sensors, with the cold and hot tolerance), the thermostat or the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they keep heating until the house is warm; the rest of the time they get the target. Useful when the device measures in the wrong place (a thermostat in the hallway, a TRV next to the radiator). Needs a temperature sensor. Only with the Temperature command. Not the same as 'Start and stop the source by its temperature': that one is for a thermostat that only starts the boiler for rooms with their own TRVs (then choose 'Each room heats separately' and pick the thermostat as the heat source)."
         }
       },
       "heating_on_off": {
         "title": "On / off control",
         "data": {
           "temperature_sensors": "Temperature sensors",
-          "hysteresis": "Hysteresis",
+          "hysteresis": "Cold tolerance",
           "min_on_minutes": "Minimum on time",
           "min_off_minutes": "Minimum off time",
-          "inertia_control": "Use the learned inertia"
+          "inertia_control": "Use the learned inertia",
+          "tolerance_hot": "Hot tolerance"
         },
         "description": "The integration switches the heating on and off around the target.",
         "data_description": {
           "temperature_sensors": "Sensors in the room, used instead of the thermostat sensor (more accurate when the thermostat sits next to a heat source). Leave empty to use the thermostat sensor; needed for relays, which have no sensor.",
-          "hysteresis": "Heating starts below target minus this value and stops above target plus this value.",
+          "hysteresis": "Heating starts when the room falls this far below the target: 0.5 with a target of 22 starts it at 21.5. At the frost protection it is used on both sides.",
           "min_on_minutes": "Minimum time on. 0 for heaters that do not mind short cycles.",
           "min_off_minutes": "Minimum time off between two starts.",
-          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the hysteresis band, and starts a little early when the room would fall to its bottom before the heat arrives. The band itself stays the limit. Most useful for slow heating (cast iron radiators, floor heating). Off: only the hysteresis decides."
+          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom before the heat arrives. Most useful for slow heating (cast iron radiators, floor heating). Off: only the tolerances decide.",
+          "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
         }
       },
       "heating_thermostat": {
         "title": "Thermostat",
         "data": {
-          "hysteresis": "Hysteresis"
+          "hysteresis": "Cold tolerance",
+          "tolerance_hot": "Hot tolerance"
         },
         "description": "The thermostat keeps the temperature; the integration only sends the level or the temperature.",
         "data_description": {
-          "hysteresis": "This thermostat does not report when it heats (no hvac_action): it counts as heating from this far below its set temperature until this far above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the comfort of the optimal stop."
+          "hysteresis": "This thermostat does not report when it heats (no hvac_action): it counts as heating from this far below its set temperature up to the hot tolerance above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the comfort of the optimal stop.",
+          "tolerance_hot": "How far above its set temperature this thermostat still counts as heating: 0 stops at the set temperature. Until set, the same as the cold tolerance."
         }
       },
       "heating_boost": {
         "title": "Heating by the room sensors",
-        "description": "While the house asks for heat the thermostat (or the TRVs) get the temperature below, the rest of the time the target. The house asks for heat from target minus the hysteresis until target plus the hysteresis, measured by its sensors.",
+        "description": "While the house asks for heat the thermostat (or the TRVs) get the temperature below, the rest of the time the target. The house asks for heat from target minus the cold tolerance until target plus the hot tolerance, measured by its sensors.",
         "data": {
           "temperature_sensors": "Temperature sensors",
           "trv_boost_temperature": "Temperature while heating",
-          "hysteresis": "Hysteresis",
-          "inertia_control": "Use the learned inertia"
+          "hysteresis": "Cold tolerance",
+          "inertia_control": "Use the learned inertia",
+          "tolerance_hot": "Hot tolerance"
         },
         "data_description": {
           "temperature_sensors": "Sensors in the rooms of the house: the heat demand is decided from them, not from the sensor of the thermostat or of the TRVs.",
           "trv_boost_temperature": "Sent to the thermostat (or the TRVs) while the house asks for heat, never below the target and never above the maximum temperature of the house or of the device. Empty = the maximum temperature of the house.",
-          "hysteresis": "The house asks for heat below target minus this value and stops above target plus this value, measured by its sensors.",
-          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the hysteresis band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. The band stays the limit. Off: only the hysteresis decides."
+          "hysteresis": "The room asks for heat when its sensors read this far below the target: 0.5 with a target of 22 from 21.5. At the frost protection it is used on both sides.",
+          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. Off: only the tolerances decide.",
+          "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
         }
       }
     },
     "error": {
       "no_devices": "Select at least one device.",
       "sensor_required": "Relays need a temperature sensor of the room.",
-      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only.",
-      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room.",
+      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only. If it heats several rooms, keep a single room and add the temperature sensors of all of them to it. To use it here, remove it there first.",
+      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room. If it also heats radiators without valves, add a room for them, heated by 'Switch (relay)' with no relay chosen, or, for a thermostat, set the 'Heat source idle temperature' of the house.",
       "entity_is_gt_heater": "{entity} is the relay of a Generic Thermostat used by {owner}. It cannot also be controlled here.",
       "room_sensor_is_outdoor": "{entity} is the outdoor sensor of {owner}. Choose a sensor in the room.",
       "boost_sensor_required": "Heating by the room sensors needs a temperature sensor.",
@@ -294,35 +300,39 @@
           "climates": "The thermostat that controls the boiler, e.g. the Generic Thermostat entity (climate.climate).",
           "switches": "Only when a relay heats the house directly, without a thermostat.",
           "command_mode": "Only for thermostats other than Generic Thermostat. See the room settings for the difference.",
-          "trv_boost": "While the house asks for heat (by its temperature sensors, with the hysteresis), the thermostat or the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they keep heating until the house is warm; the rest of the time they get the target. Useful when the device measures in the wrong place (a thermostat in the hallway, a TRV next to the radiator). Needs a temperature sensor. Only with the Temperature command. Not the same as 'Start and stop the source by its temperature': that one is for a thermostat that only starts the boiler for rooms with their own TRVs (then choose 'Each room heats separately' and pick the thermostat as the heat source)."
+          "trv_boost": "While the house asks for heat (by its temperature sensors, with the cold and hot tolerance), the thermostat or the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they keep heating until the house is warm; the rest of the time they get the target. Useful when the device measures in the wrong place (a thermostat in the hallway, a TRV next to the radiator). Needs a temperature sensor. Only with the Temperature command. Not the same as 'Start and stop the source by its temperature': that one is for a thermostat that only starts the boiler for rooms with their own TRVs (then choose 'Each room heats separately' and pick the thermostat as the heat source)."
         }
       },
       "heating_on_off": {
         "title": "On / off control",
         "data": {
           "temperature_sensors": "Temperature sensors",
-          "hysteresis": "Hysteresis",
+          "hysteresis": "Cold tolerance",
           "min_on_minutes": "Minimum on time",
           "min_off_minutes": "Minimum off time",
-          "inertia_control": "Use the learned inertia"
+          "inertia_control": "Use the learned inertia",
+          "tolerance_hot": "Hot tolerance"
         },
         "description": "The integration switches the heating on and off around the target.",
         "data_description": {
           "temperature_sensors": "Sensors in the room, used instead of the thermostat sensor (more accurate when the thermostat sits next to a heat source). Leave empty to use the thermostat sensor; needed for relays, which have no sensor.",
-          "hysteresis": "Heating starts below target minus this value and stops above target plus this value.",
+          "hysteresis": "Heating starts when the room falls this far below the target: 0.5 with a target of 22 starts it at 21.5. At the frost protection it is used on both sides.",
           "min_on_minutes": "Minimum time on. 0 for heaters that do not mind short cycles.",
           "min_off_minutes": "Minimum time off between two starts.",
-          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the hysteresis band, and starts a little early when the room would fall to its bottom before the heat arrives. The band itself stays the limit. Most useful for slow heating (cast iron radiators, floor heating). Off: only the hysteresis decides."
+          "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom before the heat arrives. Most useful for slow heating (cast iron radiators, floor heating). Off: only the tolerances decide.",
+          "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
         }
       },
       "heating_thermostat": {
         "title": "Thermostat",
         "data": {
-          "hysteresis": "Hysteresis"
+          "hysteresis": "Cold tolerance",
+          "tolerance_hot": "Hot tolerance"
         },
         "description": "The thermostat keeps the temperature; the integration only sends the level or the temperature.",
         "data_description": {
-          "hysteresis": "This thermostat does not report when it heats (no hvac_action): it counts as heating from this far below its set temperature until this far above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the comfort of the optimal stop."
+          "hysteresis": "This thermostat does not report when it heats (no hvac_action): it counts as heating from this far below its set temperature up to the hot tolerance above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the comfort of the optimal stop.",
+          "tolerance_hot": "How far above its set temperature this thermostat still counts as heating: 0 stops at the set temperature. Until set, the same as the cold tolerance."
         }
       },
       "presence_details": {
@@ -430,18 +440,20 @@
       },
       "heating_boost": {
         "title": "Heating by the room sensors",
-        "description": "While the house asks for heat the thermostat (or the TRVs) get the temperature below, the rest of the time the target. The house asks for heat from target minus the hysteresis until target plus the hysteresis, measured by its sensors.",
+        "description": "While the house asks for heat the thermostat (or the TRVs) get the temperature below, the rest of the time the target. The house asks for heat from target minus the cold tolerance until target plus the hot tolerance, measured by its sensors.",
         "data": {
           "temperature_sensors": "Temperature sensors",
           "trv_boost_temperature": "Temperature while heating",
-          "hysteresis": "Hysteresis",
-          "inertia_control": "Use the learned inertia"
+          "hysteresis": "Cold tolerance",
+          "inertia_control": "Use the learned inertia",
+          "tolerance_hot": "Hot tolerance"
         },
         "data_description": {
           "temperature_sensors": "Sensors in the rooms of the house: the heat demand is decided from them, not from the sensor of the thermostat or of the TRVs.",
           "trv_boost_temperature": "Sent to the thermostat (or the TRVs) while the house asks for heat, never below the target and never above the maximum temperature of the house or of the device. Empty = the maximum temperature of the house.",
-          "hysteresis": "The house asks for heat below target minus this value and stops above target plus this value, measured by its sensors.",
-          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the hysteresis band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. The band stays the limit. Off: only the hysteresis decides."
+          "hysteresis": "The room asks for heat when its sensors read this far below the target: 0.5 with a target of 22 from 21.5. At the frost protection it is used on both sides.",
+          "inertia_control": "Once the house learned how slowly its heating reacts, the higher temperature ends a little early when the heat already given would take the house to the top of the band by itself, and starts a little early when the house would fall to its bottom before the heat arrives. Off: only the tolerances decide.",
+          "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
         }
       },
       "boiler_source": {
@@ -483,8 +495,8 @@
       "outdoor_required": "Needs an outdoor temperature sensor or a weather entity (above).",
       "weather_required": "The forecast needs a weather entity (above).",
       "cutoff_required": "The forecast works with the cutoff: turn on Turn heating off when it is warm outside.",
-      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only.",
-      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room.",
+      "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only. If it heats several rooms, keep a single room and add the temperature sensors of all of them to it. To use it here, remove it there first.",
+      "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room. If it also heats radiators without valves, add a room for them, heated by 'Switch (relay)' with no relay chosen, or, for a thermostat, set the 'Heat source idle temperature' of the house.",
       "entity_is_gt_heater": "{entity} is the relay of a Generic Thermostat used by {owner}. It cannot also be controlled here.",
       "outdoor_is_room_sensor": "{entity} is a temperature sensor of {owner}. The outdoor sensor must be a different sensor.",
       "room_sensor_is_outdoor": "{entity} is the outdoor sensor of {owner}. Choose a sensor in the room.",
@@ -543,8 +555,8 @@
           "data_description": {
             "climates": "The thermostats of this room. Several thermostats in one room all get the same command.",
             "switches": "The relays that heat this room. Empty, with Heats from the heat source of the house on: plain radiators without valves, which heat whenever the boiler runs; the room starts the boiler by its temperature sensor.",
-            "command_mode": "Temperature: the integration sends the temperature of each level (most TRVs); a TRV in auto (its own schedule) is put in heat. Preset: each level uses a preset of the thermostat, with the thermostat's temperature. On / off: the thermostat is only switched on and off, the integration keeps the temperature.",
-            "trv_boost": "While the room asks for heat, the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they stay open until the room is warm; the rest of the time they get the target. The heat demand then comes from the room sensor, with the hysteresis. Needs a temperature sensor in the room. Only with the Temperature command.",
+            "command_mode": "Temperature: the integration sends the temperature of each level (most TRVs); a TRV in auto (its own schedule) is put in heat. Preset: each level uses a preset of the thermostat, with the thermostat's temperature. On / off: the thermostat is only switched on and off, the integration keeps the temperature. Who decides when to heat: with Temperature and Preset, the thermostat, by its own sensor; with On / off, the integration, by the room sensor. To have the room sensor decide with Temperature, turn on 'Heat by the room sensor' below. With some brands (e.g. Tado) the presets are for the whole home, not for the room: pick Temperature there.",
+            "trv_boost": "While the room asks for heat, the TRVs get the Temperature while heating (by default the maximum temperature of the house), so they stay open until the room is warm; the rest of the time they get the target. The heat demand then comes from the room sensor, with the cold and hot tolerance. Needs a temperature sensor in the room. Only with the Temperature command.",
             "use_house_source": "On: the room's heat comes from the heat source of the house (radiators on the boiler): it starts the boiler when it asks for heat (unless it is made a secondary room on the next step), and it heats only while the boiler runs. Off: the room has its own heat (electric heater, heat pump, air conditioner): it does not start the boiler, and it heats while its own device runs."
           }
         },
@@ -558,7 +570,7 @@
           "data_description": {
             "starts_house_source": "On (default): when this room asks for heat it starts the heat source of the house (the boiler), like every room. Off: a secondary room. It never starts the boiler for itself; its TRVs, valves or relays still open when it is below its target, so it takes heat only while the boiler runs for another room. Good for rooms that should not be cold but do not need to be warm at a set time: enclosed balconies, a guest room, a hall, a storage room. On a mild day the boiler may run little, so the room may stay below its target for hours. Frost protection still starts the boiler for it, for safety. It does not count for Rooms needed to start the heat source.",
             "circuit": "The heating circuit of this room (its pump or zone valve relay), among those of the house. Its relay is turned on before the boiler when the room asks for heat, and off after the boiler stops when no room of it needs it. Empty: the room has no circuit.",
-            "top_up": "Off (default). On: while the boiler runs for other rooms and this room is a little below its target (within its hysteresis, 0.3 °C by default, so it does not ask for heat yet), its TRVs or relay open and it heats up to its target. It would ask soon and start the boiler again: this way the boiler starts less often. It never starts the boiler nor keeps it running, does not count for Rooms needed and, with a circuit, heats only while that circuit is already open. Not during a manual change, with a window open, in pause or during the optimal stop. For a secondary room, which does not start the boiler, it catches the heat while the boiler runs for other rooms, so it does not stay below its target until the next start."
+            "top_up": "Off (default). On: while the boiler runs for other rooms and this room is a little below its target (within its cold tolerance, 0.3 °C by default, so it does not ask for heat yet), its TRVs or relay open and it heats up to its target. It would ask soon and start the boiler again: this way the boiler starts less often. It never starts the boiler nor keeps it running, does not count for Rooms needed and, with a circuit, heats only while that circuit is already open. Not during a manual change, with a window open, in pause or during the optimal stop. For a secondary room, which does not start the boiler, it catches the heat while the boiler runs for other rooms, so it does not stay below its target until the next start."
           }
         },
         "room_circuit": {
@@ -574,26 +586,30 @@
           "title": "On / off control",
           "description": "The integration switches the heating on and off around the target.",
           "data": {
-            "hysteresis": "Hysteresis",
+            "hysteresis": "Cold tolerance",
             "min_on_minutes": "Minimum on time",
             "min_off_minutes": "Minimum off time",
-            "inertia_control": "Use the learned inertia"
+            "inertia_control": "Use the learned inertia",
+            "tolerance_hot": "Hot tolerance"
           },
           "data_description": {
-            "hysteresis": "Heating starts below target minus this value and stops above target plus this value.",
+            "hysteresis": "Heating starts when the room falls this far below the target: 0.5 with a target of 22 starts it at 21.5. At the frost protection it is used on both sides.",
             "min_on_minutes": "Minimum time on. 0 for heaters that do not mind short cycles.",
             "min_off_minutes": "Minimum time off between two starts.",
-            "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the hysteresis band, and starts a little early when the room would fall to its bottom before the heat arrives. The band itself stays the limit. Most useful for slow heating (cast iron radiators, floor heating). Off: only the hysteresis decides."
+            "inertia_control": "Once the room learned how slowly its heating reacts, the heating stops a little early when the heat already given would take the room to the top of the band, and starts a little early when the room would fall to its bottom before the heat arrives. Most useful for slow heating (cast iron radiators, floor heating). Off: only the tolerances decide.",
+            "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
           }
         },
         "control_thermostat": {
           "title": "Thermostat",
           "description": "The thermostat keeps the temperature; the integration only sends the level or the temperature.",
           "data": {
-            "hysteresis": "Hysteresis"
+            "hysteresis": "Cold tolerance",
+            "tolerance_hot": "Hot tolerance"
           },
           "data_description": {
-            "hysteresis": "This thermostat does not report when it heats (no hvac_action): it counts as heating from this far below its set temperature until this far above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the comfort of the optimal stop."
+            "hysteresis": "This thermostat does not report when it heats (no hvac_action): it counts as heating from this far below its set temperature up to the hot tolerance above it, like a relay. Used for the heat demand, the boiler, the heating time, the learning and as the comfort of the optimal stop.",
+            "tolerance_hot": "How far above its set temperature this thermostat still counts as heating: 0 stops at the set temperature. Until set, the same as the cold tolerance."
           }
         },
         "levels": {
@@ -654,7 +670,7 @@
             "room_users": "Used by"
           },
           "data_description": {
-            "temperature_sensors": "Sensors in the room, used instead of the thermostat sensor (more accurate when the thermostat sits next to a heat source). Leave empty to use the thermostat sensor; needed for relays, which have no sensor.",
+            "temperature_sensors": "Sensors in the room: they give the room temperature. Relays have no sensor and need one; for a thermostat, leave empty to use its own. They decide when to heat with relays and with the On / off command. With the Temperature or Preset command the thermostat decides, by its own sensor; to have these sensors decide, turn on 'Heat by the room sensor' at Devices (only with the Temperature command).",
             "calibration_mode": "Needs a room temperature sensor above. Offset: corrects the TRV sensor. External temperature: writes the room temperature into the TRV (if it supports it). Off otherwise.",
             "occupancy_sensors": "Motion / presence sensors of the room: when the room is empty for a while it goes to eco even if someone is home. Leave empty for rooms that should follow only the schedule.",
             "humidity_sensor": "Only for the mold risk alert: the humidity of the room, with the outdoor temperature of the house, gives the humidity at the coldest wall. Without it (or without an outdoor temperature) no mold alert is sent.",
@@ -676,18 +692,20 @@
           }
         },
         "windows": {
-          "title": "Windows and doors",
+          "title": "Windows and other heat sources",
           "data": {
             "window_sensors": "Window sensors",
             "linked_window_sensors": "Windows of other rooms",
             "window_drop_detect": "Detect open windows from the temperature",
-            "other_heat": "Other devices that heat the room"
+            "other_heat": "Other devices that heat the room",
+            "second_devices": "Second device"
           },
           "data_description": {
             "window_sensors": "Windows and doors of this room. Leave empty if there are none (the temperature drop detection below can help).",
             "linked_window_sensors": "Windows of other rooms that also cool this one, e.g. the living room balcony door for the hall.",
             "window_drop_detect": "Treats a quick temperature drop as an open window for 15 minutes. Useful for rooms without window sensors.",
-            "other_heat": "Devices you use yourself to heat this room, e.g. a split A/C. While one heats (in heat mode; in auto only while it says it heats), the room does not heat from its own devices, as with a window open on frost protection, and nothing is learned meanwhile. SHC only reads them, it never switches them. Not a device of this room."
+            "other_heat": "Devices you use yourself to heat this room, e.g. a split A/C. While one heats (in heat mode; in auto only while it says it heats), the room does not heat from its own devices, as with a window open on frost protection, and nothing is learned meanwhile. SHC only reads them, it never switches them. Not a device of this room.",
+            "second_devices": "Another device that can heat this room besides its own heating, e.g. an air conditioner, an air-to-air heat pump, an electric heater or an infrared panel (a thermostat, or a relay such as a smart plug). SHC switches it itself. Leave empty if the room has none. Not one of the room's own devices, nor one of the other devices that heat the room."
           }
         },
         "schedule": {
@@ -730,11 +748,11 @@
           "data": {
             "temperature_aggregation": "Several sensors",
             "calibration_entities": "Calibration entities",
-            "hysteresis": "Hysteresis"
+            "hysteresis": "Cold tolerance"
           },
           "data_description": {
             "temperature_aggregation": "With several sensors: average, the coldest or the median.",
-            "calibration_entities": "The TRV number entities (offset or external temperature).",
+            "calibration_entities": "The TRV number entities (offset or external temperature). For example number.bedroom_trv_local_temperature_calibration for the offset, number.bedroom_trv_external_temperature_input for the external temperature. With the external temperature, the TRV itself must also be set to use it.",
             "hysteresis": "With a room sensor, it decides the frost protection: below it the TRVs are boosted to open, until frost protection plus this value. With Top up while the boiler runs: while the boiler runs for other rooms, the room is topped up when it is below its target by less than this value (it does not ask for heat yet)."
           }
         },
@@ -804,16 +822,18 @@
         },
         "control_boost": {
           "title": "Heating by the room sensor",
-          "description": "While the room asks for heat the TRVs get the temperature while heating, the rest of the time the target. The room asks for heat from target minus the hysteresis until target plus the hysteresis, measured by the room sensor.",
+          "description": "While the room asks for heat the TRVs get the temperature while heating, the rest of the time the target. The room asks for heat from target minus the cold tolerance until target plus the hot tolerance, measured by the room sensor.",
           "data": {
             "trv_boost_temperature": "Temperature while heating",
-            "hysteresis": "Hysteresis",
-            "inertia_control": "Use the learned inertia"
+            "hysteresis": "Cold tolerance",
+            "inertia_control": "Use the learned inertia",
+            "tolerance_hot": "Hot tolerance"
           },
           "data_description": {
             "trv_boost_temperature": "Sent to the TRVs while the room asks for heat, never below the target and never above the maximum temperature of the house or of the TRVs. Empty = the maximum temperature of the house.",
-            "hysteresis": "The room asks for heat below target minus this value and stops above target plus this value, measured by the room sensor.",
-            "inertia_control": "Once the room learned how slowly its heating reacts, the heating ends a little early when the heat already given would take the room to the top of the hysteresis band by itself, and starts a little early when the room would fall to its bottom before the heat arrives. The band stays the limit. Off: only the hysteresis decides."
+            "hysteresis": "The room asks for heat when its sensors read this far below the target: 0.5 with a target of 22 from 21.5. At the frost protection it is used on both sides.",
+            "inertia_control": "Once the room learned how slowly its heating reacts, the heating ends a little early when the heat already given would take the room to the top of the band by itself, and starts a little early when the room would fall to its bottom before the heat arrives. Off: only the tolerances decide.",
+            "tolerance_hot": "Heating stops when the room rises this far above the target: 0 stops it at the target, 0.3 with a target of 22 at 22.3. A value smaller than the step of the sensor acts as that step (with a sensor of 0.5, 0.1 acts as 0.5). Until set, the same as the cold tolerance."
           }
         },
         "occupancy": {
@@ -851,6 +871,62 @@
             "occupied_minutes": "How long someone must be present without a break before the room is raised. 0 = at once. A short visit (someone takes something and leaves) does not raise it, and a motion sensor that turns off between movements starts the count again: a presence sensor (mmWave) suits better. After a restart the room waits for a new presence.",
             "occupied_end_minutes": "How long the room must be empty before it follows its schedule again."
           }
+        },
+        "second": {
+          "title": "Second device",
+          "data": {
+            "second_instead": "Use it instead, by a condition",
+            "second_help": "Use it as a help"
+          },
+          "data_description": {
+            "second_instead": "While a condition is met (solar surplus, cheap power, the outdoor temperature or an entity of yours), this device heats the room instead of its own heating, which steps back; the room then asks the heat source of the house for nothing. Otherwise this device stays off. Not offered for plain radiators without valves: they heat whenever the boiler runs. On the Whole house zone the heat source stops for the whole house while the condition is met.",
+            "second_help": "While the room is far below its target, this device heats together with the room's own heating, and stops when the room is close to its target. Useful for slow heating, such as underfloor heating."
+          }
+        },
+        "second_details": {
+          "title": "Second device: how it is used",
+          "data": {
+            "second_command": "How the thermostat is commanded",
+            "second_criterion": "Used instead while",
+            "second_switch_minutes": "Switch once the condition has held for",
+            "second_offset": "Degrees added on the second device",
+            "second_help_below": "Help when the room is below its target by",
+            "second_help_optimal_start": "Help during the optimal start too",
+            "second_help_criterion": "Help only while a condition is met"
+          },
+          "data_description": {
+            "second_command": "Temperature: it gets the temperature of the room and keeps it with its own sensor (most air conditioners). On / off: the room temperature sensor turns it on and off, with the tolerances of the room, and while on it gets the room's target plus 2 °C (within the maximum of the house), so it heats. A relay is always turned on and off by the room temperature.",
+            "second_criterion": "What makes the second device heat instead of the room's own heating. Solar surplus and Cheap power use the sensors of the house (Energy options), Mild outside and Cold outside the outdoor temperature of the house, Your own entity any switch, helper or binary sensor that is on. Its value is set on the next form.",
+            "second_switch_minutes": "How long the condition must stay changed before the room switches, so a passing cloud does not switch it back and forth. 0 = at once.",
+            "second_offset": "While the second device heats instead, its target is this much higher, e.g. 2 makes 19 °C into 21 °C, to store the energy as heat. Not on Away or frost protection, never above the maximum temperature. For this device it replaces the surplus adjustment of the house (the two are not added). 0 = the same target.",
+            "second_help_below": "The second device starts when the room is this far below its target, and stops close to it (the cold tolerance of the room below the target, or half this value when that is smaller).",
+            "second_help_optimal_start": "During an optimal start the second device helps from the beginning, so the room reaches its level sooner.",
+            "second_help_criterion": "The second device helps only while a condition is met (solar surplus, cheap power...), chosen on the next form."
+          }
+        },
+        "second_help_criterion": {
+          "title": "Second device: when it may help",
+          "data": {
+            "second_criterion": "Help only while",
+            "second_switch_minutes": "Switch once the condition has held for"
+          },
+          "data_description": {
+            "second_criterion": "Solar surplus and Cheap power use the sensors of the house (Energy options), Mild outside and Cold outside the outdoor temperature of the house, Your own entity any switch, helper or binary sensor that is on. Its value is set on the next form.",
+            "second_switch_minutes": "How long the condition must stay changed before it counts, so a passing cloud does not switch the help on and off. 0 = at once."
+          }
+        },
+        "second_criterion": {
+          "title": "Second device: the condition",
+          "data": {
+            "second_pv_threshold": "Solar surplus from",
+            "second_outdoor": "Outdoor temperature",
+            "second_criterion_entity": "Entity"
+          },
+          "data_description": {
+            "second_pv_threshold": "The value the PV surplus sensor of the house must reach. Mind the power of the second device: a sensor of the power sent to the grid drops as soon as the device starts, and the room would switch back and forth; the production of the panels avoids that.",
+            "second_outdoor": "Mild outside: used while it is warmer outside than this. Cold outside: while it is colder. 5 °C is only a starting value: set the outdoor temperature from which this device heats well enough, or cheaply enough, for you.",
+            "second_criterion_entity": "Used while this entity is on: a binary sensor, a helper or a switch of yours."
+          }
         }
       },
       "abort": {
@@ -862,8 +938,8 @@
         "invalid_schedule": "Invalid schedule.",
         "helper_required": "Select the schedule helper.",
         "sensor_required": "Relays need a temperature sensor of the room.",
-        "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only.",
-        "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room.",
+        "entity_in_room": "{entity} is already controlled by {owner}. A device can be controlled by one room only. If it heats several rooms, keep a single room and add the temperature sensors of all of them to it. To use it here, remove it there first.",
+        "entity_is_source": "{entity} is the heat source of {owner}. It cannot also be a device of a room. If it also heats radiators without valves, add a room for them, heated by 'Switch (relay)' with no relay chosen, or, for a thermostat, set the 'Heat source idle temperature' of the house.",
         "entity_is_gt_heater": "{entity} is the relay of a Generic Thermostat used by {owner}. It cannot also be controlled here.",
         "room_sensor_is_outdoor": "{entity} is the outdoor sensor of {owner}. Choose a sensor in the room.",
         "humidity_sensor_is_outdoor": "{entity} is on the device of the outdoor sensor or of the weather entity of {owner}: it measures outdoors. Choose a humidity sensor in the room.",
@@ -878,7 +954,16 @@
         "room_users_own_device": "A thermostat or relay of the room cannot say who uses it.",
         "no_relay_needs_source": "Without a relay the room needs the heat source of the house: its radiators heat with the boiler.",
         "picture_too_large": "The image has {size} MB. Choose one of at most 1 MB: the card loads it as it is, also on a phone.",
-        "picture_not_usable": "This image cannot be used. Choose a JPEG, PNG, WebP, AVIF, GIF or SVG file kept in the media of Home Assistant."
+        "picture_not_usable": "This image cannot be used. Choose a JPEG, PNG, WebP, AVIF, GIF or SVG file kept in the media of Home Assistant.",
+        "own_second_device": "This device is the second device of the room (form Second device): remove it there first.",
+        "second_own_device": "This is one of the room's own devices: the second device is another one.",
+        "second_other_heat": "This device is among the other devices that heat the room: a device is either the second device (SHC switches it) or one you use yourself (SHC only reads it).",
+        "second_use_needed": "Choose how the second device is used: instead, as a help, or both.",
+        "second_needs_sensor": "A relay, or a thermostat turned on and off, is switched by the room temperature: the room needs a temperature sensor (form Sensors).",
+        "second_needs_pv": "Solar surplus needs the PV surplus sensor of the house (house options, Energy).",
+        "second_needs_price": "Cheap power needs the energy price sensor and the low price of the house (house options, Energy).",
+        "second_needs_outdoor": "The outdoor temperature needs an outdoor sensor or a weather entity in the house (house options, Weather and season).",
+        "second_no_heat": "{entity} has no Heat mode (only auto or heat/cool): it might cool the room, so it cannot be the second device."
       }
     },
     "scenario": {
@@ -963,6 +1048,7 @@
           "valve_exercise": "Valve exercise",
           "window_open": "Window open",
           "other_heat": "Heated by another device",
+          "device_mode": "Cooling (or fan) set by hand: left alone",
           "manual_override": "Manual change",
           "vacation": "Vacation",
           "house_away": "Mode away",
@@ -975,7 +1061,7 @@
           "optimal_start": "Optimal start",
           "optimal_stop": "Optimal stop",
           "outdoor_cutoff": "Warm outside",
-          "room_users": "Nobody of the room home"
+          "room_users": "Room users away"
         }
       },
       "target_temperature": {
@@ -992,6 +1078,9 @@
       },
       "cooling_rate": {
         "name": "Cooling rate"
+      },
+      "second_heating_runtime": {
+        "name": "Heating time of the second device"
       }
     },
     "binary_sensor": {
@@ -1046,6 +1135,23 @@
             "state": {
               "primary": "Primary",
               "secondary": "Secondary"
+            }
+          }
+        }
+      },
+      "second_device": {
+        "name": "Second device",
+        "state": {
+          "auto": "Automatic",
+          "primary": "Main heating",
+          "secondary": "Second device"
+        },
+        "state_attributes": {
+          "in_use": {
+            "name": "In use",
+            "state": {
+              "instead": "Instead",
+              "help": "Helping"
             }
           }
         }
@@ -1250,7 +1356,7 @@
         "guests": "Guests",
         "vacation": "Vacation",
         "reevaluate": "Reevaluate",
-        "automatic": "Automatic (clear manual changes)"
+        "automatic": "Clear changes"
       }
     },
     "occupancy_mode": {
@@ -1274,6 +1380,21 @@
         "garage": "Garage or workshop",
         "other": "Another room",
         "media": "From the media"
+      }
+    },
+    "second_command": {
+      "options": {
+        "temperature": "Temperature (it keeps it)",
+        "hvac_mode": "On / off by the room sensor"
+      }
+    },
+    "second_criterion": {
+      "options": {
+        "pv_surplus": "Solar surplus",
+        "cheap_power": "Cheap power",
+        "mild": "Mild outside",
+        "cold": "Cold outside",
+        "entity": "Your own entity"
       }
     }
   },

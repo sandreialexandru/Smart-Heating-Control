@@ -35,7 +35,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | *Target temperature* (sensor) | The target, in the unit of the house. |
 | *Room temperature* (sensor) | The room temperature used by the integration. |
 | *Next change* (sensor) | The next schedule change; attributes: the next level, the profile. |
-| *Heating rate* (sensor) | Minutes per degree with the heating on, at the room and outdoor temperatures now; attributes: the learned heating (`heating_per_hour`), weather curve (`weather_curve`), learned sun gain (`sun_gain`), heat loss (`loss_per_hour`), inertia (`inertia_minutes`), the heat reaching the room now, the minutes per degree at −10 / 0 / 10 / 20 °C, the learning progress (`hours_heating`, `hours_idle`, `hours_needed`) (see [chapter 7](07-optimal-start-stop-and-learning.md) and [How the integration learns](../learning.md#12-where-to-see-it)). |
+| *Heating rate* (sensor) | Minutes per degree with the heating on, at the room and outdoor temperatures now; attributes: the learned heating (`heating_per_hour`), weather curve (`weather_curve`), learned sun gain (`sun_gain`), heat loss (`loss_per_hour`), inertia (`inertia_minutes`), the heat reaching the room now, the minutes per degree at −10 / 0 / 10 / 20 °C, the learning progress (`hours_heating`, `hours_idle`, `hours_needed`) (see [chapter 7](07-optimal-start-stop-and-learning.md) and [How the integration learns](../learning.md#13-where-to-see-it)). |
 | *Cooling rate* (sensor) | How fast the room falls now without heating (empty until learned). |
 | *Heating time* (sensor) | Total heating hours of the room. |
 | *Heat demand* (binary sensor) | Whether the room asks for heat; the `heating` attribute shows whether its source runs. |
@@ -44,6 +44,8 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | *Child lock* (switch) | The child lock. |
 | *Clear manual change* (button) | Clears the room's manual change. |
 | *Reset learning* (button) | Forgets the room's learning; the room learns again within about a day. |
+| *Second device* (select) | Only with a second device used *Instead*: *Automatic* (the condition decides), *Main heating* or *Second device*. Attributes: `in_use` (`instead`, `help` or empty), `criterion`, `switch_at` (when Automatic will switch) (see [chapter 8](08-heat-source-and-energy.md#second-device-in-a-room)). |
+| *Heating time of the second device* (sensor) | Only with a second device: its heating hours, apart from the room's own. |
 | *Schedule profile* (select) | The profile chosen last while it is on, else the one used today (attribute *Used today*: the profile used today); choosing one turns it on (see [chapter 4](04-schedule.md#the-profile-select)). Only for rooms with their own schedule. |
 | *Level Home* … *Level Activity*, *Nearby temperature* (numbers) | The level temperatures, only for rooms without Generic Thermostat. A level with its own name appears as *Level "name"*. In steps of 0.1 (also in the room options and the temporary target of the card): a room regulated by its sensor uses the value as it is; a thermostat rounds it to its own step (many TRVs use 0.5, so 19.8 becomes 20.0 there); one that tells its step (`target_temp_step`) holds the target within half of it, so it is neither a manual change nor sent again. |
 
@@ -61,6 +63,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | `valve_exercise` | Valve exercise |
 | `window_open` | Window open |
 | `other_heat` | Another device heats the room |
+| `device_mode` | A thermostat set to cool (dry, fan only) by hand: left alone |
 | `manual_override` | Manual change |
 | `vacation` | Vacation |
 | `house_away` | Mode away |
@@ -99,6 +102,7 @@ the house or the room, e.g. `sensor.bedroom_decision`.
 | `advance`, `can_advance` | The schedule moved on early (the change it skipped and its level), and whether *Next* is offered now |
 | `alerts` | The room's alerts |
 | `window_open`, `presence`, `heat_demand`, `heating` | The current states |
+| `second_device` | Only with a second device: `entities`, `use` (`instead`, `help` or empty), `why` (`criterion`, `chosen`, `help`, `optimal_start`), `using`, `fallback` (why the room's own heating heats although the second device is wanted: `unavailable`, `off_by_hand`, `cooling`, `below_minimum`, `no_temperature`), `target`, `heating`, `instead`, `help`, `choice`, `options`, `criterion`, `criterion_on`, `switch_at`, `runtime_hours`; not kept in the history |
 
 ## Services
 
@@ -307,8 +311,25 @@ dashboard as a button, or start it by voice.
 ## Diagnostics
 
 On the integration page, **⋮ → Download diagnostics** gives the configuration,
-the learning of every room (`thermal_model`: the learned numbers and the ten
-inertia candidates with their errors) and the last 100 decisions of every room. Useful
+the learning of every room (`thermal_model`: the learned numbers and the 24
+inertia candidates with their errors, without and with walls), how its last optimal starts ended (`optimal_starts`:
+the minutes predicted and the real ones) and the last 100 decisions of every room. Useful
 when you report a problem. Personal data is left out (shown as `**REDACTED**`):
 the alert recipients, the people and where they are, the nearby zones, the
 distance and travel-time sensors and the text of the calendar event.
+
+## Debug log
+
+The diagnostics show what SHC decided; the debug log also shows what it sent and
+what the devices answered. On the integration page: **⋮ → Enable debug logging**,
+wait until the problem happens, then **⋮ → Disable debug logging**: Home Assistant
+downloads the log. The lines of SHC start with
+`custom_components.advanced_climate` and tell:
+
+- what each room decides and when it asks for heat, with the temperatures;
+- every command sent to a thermostat, TRV, relay, calibration entity, circuit or
+  heat source, before it is sent (one that fails is told apart);
+- what the device reports afterwards (mode, preset, target, whether it heats),
+  and whether the change was taken as a manual one.
+
+The log is of the whole Home Assistant: look through it before you post it.

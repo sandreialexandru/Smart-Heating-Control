@@ -21,6 +21,8 @@ const STORE = "shc-panel-room";
 const TAB_STORE = "shc-panel-tab";
 // How the rooms are grouped (none, by floor, by circuit), kept in the browser.
 const GROUP_STORE = "shc-panel-group";
+// The house on a phone: its values and buttons shown (More), kept in the browser.
+const MORE_STORE = "shc-panel-house-more";
 const TABS = ["rooms", "week", "stats", "history", "devices"];
 // On a phone each tab has its icon above its name (on up to two lines).
 const TAB_ICONS = { rooms: "home-thermometer-outline", week: "calendar-week", stats: "chart-bar", history: "history", devices: "devices" };
@@ -33,16 +35,23 @@ const PANEL_STYLE = `
     padding: 0 8px; background: var(--app-header-background-color, var(--primary-color));
     color: var(--app-header-text-color, var(--text-primary-color, #fff)); }
   .ptop h1 { margin: 0 0 0 8px; font-size: 20px; font-weight: 400; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .ptop button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer;
+  .ptop button, .ptop a { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-  .ptop button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
-  .ptop button[hidden] { display: none; }
+  .ptop button:hover, .ptop a:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .ptop button[hidden], .ptop a[hidden] { display: none; }
   .pbody { box-sizing: border-box; max-width: 1600px; margin: 0 auto; padding: 16px; display: grid; gap: 16px;
     grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); grid-template-areas: "house house" "side main"; align-items: start; }
-  .phouse { grid-area: house; margin-bottom: -8px; }
-  .pside { grid-area: side; position: sticky; top: 72px; max-height: calc(100vh - 88px); overflow: auto; }
+  .phouse { grid-area: house; }
   .pmain { grid-area: main; min-width: 0; }
-  .pside .hname { margin: 4px 4px 0; font-size: 0.85em; color: var(--ac-muted); font-weight: 600; }
+  .pmain, .pextra { gap: 16px; }
+  /* The house, the rooms, an open room and the other tabs stand on the page: no card around their cards. */
+  .phouse, .pside, .pmain, .pextra { padding: 0; border: 0; background: none; box-shadow: none; }
+  :is(.phouse, .pside, .pmain, .pextra) > .block:not(.prw-chart), .prw-chart > .chart-card {
+    background-color: var(--ha-card-background, var(--card-background-color, #fff)); }
+  /* The list scrolls on its own: room inside it for the relief and the glow of its rooms (14 px, taken back outside). */
+  .pside { grid-area: side; position: sticky; top: 58px; max-height: calc(100vh - 60px); box-sizing: border-box; overflow: auto;
+    margin: -14px; padding: 14px; }
+  .pside .hname { margin: 4px 4px 0; font-size: 0.88em; color: var(--ac-muted); font-weight: 600; }
   /* A row is lit whole on hover (not only the button inside it), the chosen one tinted. */
   .pside .block.room.folded { cursor: pointer; }
   .pside .frow:hover { background: none; }
@@ -53,7 +62,14 @@ const PANEL_STYLE = `
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac-accent) 55%, transparent), 0 0 12px 1px color-mix(in srgb, var(--ac-accent) 35%, transparent); }
   .pside .block.room.folded.chosen:hover { background: color-mix(in srgb, var(--ac-accent) 24%, transparent); }
   :host([narrow]) .pbody { padding: 8px; gap: 8px; grid-template-columns: minmax(0, 1fr); grid-template-areas: "house" "side" "main"; }
-  :host([narrow]) .pside { position: static; max-height: none; overflow: visible; }
+  :host([narrow]) .pside { position: static; max-height: none; overflow: visible; margin: 0; padding: 0; }
+  /* Some room between the house and the list of rooms on a phone, and between the rooms (their relief needs it). */
+  :host([narrow]) :is(.pbody, .pmain, .pextra) { gap: 12px; }
+  .pside .block.room.folded + .block.room.folded { margin-top: 6px; }
+  /* More above the name of the next floor, circuit or house, so the groups stand apart. */
+  .pside .block.room.folded + .hname { margin-top: 16px; }
+  /* An open room on a phone: the hidden house and list leave no rows (nor their gaps) above it. */
+  :host([narrow][room][tab="rooms"]) .pbody { grid-template-areas: "main"; }
   /* !important: a card element may set its own display. */
   .pbody > [hidden], :host([narrow][room]) .phouse, :host([narrow][room]) .pside { display: none !important; }
   :host([narrow]:not([room])) .pmain { display: none !important; }
@@ -64,27 +80,31 @@ const PANEL_STYLE = `
   /* The tabs and the grouping, laid out by the bar of the tabs. */
   .ptabrow { display: contents; }
   .pgroup { height: 40px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--ac-line); background: var(--ac-surface-2);
-    color: var(--primary-text-color); font: inherit; font-size: 0.9em; }
-  .gname { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.04em; }
-  .pw-group, .pd-group { grid-column: 1 / -1; margin-top: 8px; font-size: 0.8em; font-weight: 600; color: var(--ac-muted);
+    color: var(--primary-text-color); font: inherit; font-size: 0.88em; }
+  .gname { font-size: 0.78em; text-transform: uppercase; letter-spacing: 0.04em; }
+  .pw-group, .pd-group { grid-column: 1 / -1; margin-top: 8px; font-size: 0.78em; font-weight: 600; color: var(--ac-muted);
     text-transform: uppercase; letter-spacing: 0.04em; }
   /* The name of a house when there are several (two of their rooms can share a name). */
   .pw-group.ps-house, .pd-group.pd-house { margin-top: 14px; font-size: 1em; text-transform: none; letter-spacing: 0; color: var(--primary-text-color); }
   .pw-group.ps-house:first-child, .pd-group.pd-house:first-child { margin-top: 0; }
   :host([narrow]) .ptabs { padding: 8px 8px 0; }
   :host([narrow]) .pgroup { flex: 1 1 100%; }
+  /* The title of the list on a phone, with its grouping. */
+  .plhead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 4px -4px; }
+  .plhead h2 { margin: 0; font-size: 1.15em; font-weight: 600; }
+  :host([narrow]) .plhead .pgroup { flex: 0 1 auto; min-width: 0; font-size: 0.88em; border-color: transparent; background: none; color: var(--ac-muted); }
   :host([narrow][room][tab="rooms"]) .ptabs { display: none; }
   .pextra { grid-column: 1 / -1; }
   :host(:not([tab="rooms"])) .phouse, :host(:not([tab="rooms"])) .pside, :host(:not([tab="rooms"])) .pmain,
   :host([tab="rooms"]) .pextra { display: none !important; }
   .ps-stats .segmented, .ph-filters .segmented { max-width: 420px; }
-  .ps-title { margin: 8px 0 0; font-size: 0.95em; font-weight: 600; }
+  .ps-title { margin: 8px 0 0; font-size: 0.88em; font-weight: 600; }
   .ps-pres { display: flex; flex-direction: column; }
   .ps-pre { display: grid; grid-template-columns: minmax(70px, 160px) 1fr; gap: 10px; padding: 6px 0;
     border-bottom: 1px solid color-mix(in srgb, var(--primary-text-color) 6%, transparent); }
   .ps-pre:last-child { border-bottom: none; }
   :host([narrow]) .ps-pre { grid-template-columns: 1fr; gap: 2px; }
-  .ps-house { margin: 12px 0 0; font-size: 1.1em; }
+  .ps-house { margin: 12px 0 0; font-size: 1.15em; }
   /* The columns touch (their room is padding), so the centre of column i is at (i + ½) / n of the width:
      the line of the outdoor temperature is drawn over them in those units. */
   .ps-cols { height: 190px; overflow-x: auto; }
@@ -99,7 +119,7 @@ const PANEL_STYLE = `
   svg.ps-line circle.on { fill: var(--primary-text-color); }
   /* The mean, lowest and highest of a point tapped, next to it. */
   .ps-tip { position: absolute; top: calc(18px + (100% - 36px) * var(--y)); transform: translate(10px, -50%); z-index: 1;
-    display: flex; flex-direction: column; padding: 4px 8px; border-radius: 8px; font-size: 0.8em; white-space: nowrap;
+    display: flex; flex-direction: column; padding: 4px 8px; border-radius: 10px; font-size: 0.78em; white-space: nowrap;
     background: var(--ha-card-background, var(--card-background-color, #fff)); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
     pointer-events: none; }
   .ps-tip.right { transform: translate(calc(-100% - 10px), -50%); }
@@ -110,12 +130,12 @@ const PANEL_STYLE = `
   svg.ps-line text { fill: var(--ac-out); font-size: 11px; font-weight: 600; paint-order: stroke;
     stroke: var(--ha-card-background, var(--card-background-color, #fff)); stroke-width: 3px; }
   svg.ps-line circle { fill: var(--ac-out); stroke: var(--ha-card-background, var(--card-background-color, #fff)); stroke-width: 1.5; }
-  .ps-legend { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 0.85em; font-weight: 400;
+  .ps-legend { display: inline-flex; align-items: center; gap: 6px; margin-left: 10px; font-size: 0.88em; font-weight: 400;
     color: var(--ac-muted); }
   .ps-legend i { width: 16px; height: 2px; border-radius: 1px; background: var(--ac-out); }
   .ps-area { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; }
   .ps-bar { width: 100%; max-width: 40px; background: var(--c); border-radius: 6px 6px 2px 2px; }
-  .ps-val, .ps-lab { font-size: 0.72em; color: var(--ac-muted); white-space: nowrap; }
+  .ps-val, .ps-lab { font-size: 0.78em; color: var(--ac-muted); white-space: nowrap; }
   button.ps-col { border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: 6px; }
   button.ps-col:hover .ps-bar { filter: brightness(1.1); }
   .ps-col.dim .ps-bar { opacity: 0.35; }
@@ -129,18 +149,23 @@ const PANEL_STYLE = `
   /* One grid for all the rooms, so their bars and values line up. */
   .ps-rows { display: grid; grid-template-columns: minmax(70px, 160px) minmax(40px, 1fr) auto auto 3em; gap: 8px 10px; }
   .ps-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
-  .ps-temp { font-size: 0.85em; color: var(--ac-muted); white-space: nowrap; text-align: right; }
-  .ps-out { font-size: 0.68em; color: var(--ac-out); white-space: nowrap; min-height: 1.2em; }
+  .ps-temp { font-size: 0.88em; color: var(--ac-muted); white-space: nowrap; text-align: right; }
+  .ps-out { font-size: 0.7em; color: var(--ac-out); white-space: nowrap; min-height: 1.2em; }
   .ps-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* The second device of a room, under it, a little in. */
+  .ps-second { margin-top: -4px; font-size: 0.88em; color: var(--ac-muted); }
+  .ps-second .ps-name { padding-left: 12px; }
+  .ps-second .ps-name ha-icon { --mdc-icon-size: 14px; margin-right: 4px; }
+  .ps-second .ps-track { height: 6px; }
   .ps-track { height: 10px; border-radius: 5px; background: var(--ac-surface-2); overflow: hidden; }
   .ps-fill { display: block; height: 100%; background: var(--c); border-radius: 5px; }
-  .ps-h, .ps-pct { font-size: 0.9em; text-align: right; white-space: nowrap; }
+  .ps-h, .ps-pct { font-size: 0.88em; text-align: right; white-space: nowrap; }
   /* What SHC did: a row per rule, its icon in its colour. */
   .ps-rules { display: grid; grid-template-columns: auto minmax(70px, 160px) minmax(40px, 1fr) auto; gap: 8px 10px; }
   .ps-rule { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; }
   .ps-rule ha-icon { --mdc-icon-size: 18px; color: var(--c); }
   /* A period against the one before, for the same cold (less heating in green). */
-  .ps-weather { margin: 4px 0 0; font-size: 0.9em; }
+  .ps-weather { margin: 4px 0 0; font-size: 0.88em; }
   .ps-weather.less { color: color-mix(in srgb, var(--ac-ok) 75%, var(--primary-text-color)); }
   .ps-pct { color: var(--ac-muted); }
   /* On a phone: narrower bars without their values (the title of a bar has it), a room on two lines. */
@@ -154,7 +179,7 @@ const PANEL_STYLE = `
   :host([narrow]) .ps-track { grid-column: 1 / -1; grid-row: 2; }
   .ph-filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
   .ph-filters .segmented { flex: 1 1 260px; }
-  .ph-day { margin: 12px 0 0; font-size: 0.9em; font-weight: 600; color: var(--ac-muted); }
+  .ph-day { margin: 12px 0 0; font-size: 0.88em; font-weight: 600; color: var(--ac-muted); }
   .ph-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
   .ph-list li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--ac-line); }
   .ph-list li:last-child { border-bottom: 0; }
@@ -167,7 +192,7 @@ const PANEL_STYLE = `
   .pw-days .seg { position: relative; }
   /* On a phone the weekday over the day of the month, so both fit. */
   :host([narrow]) .pw-days .seg { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.15; height: auto; min-height: 44px; }
-  :host([narrow]) .pw-wd { font-size: 0.85em; }
+  :host([narrow]) .pw-wd { font-size: 0.88em; }
   :host([narrow]) .pw-dn { font-weight: 600; }
   .pw-today { position: absolute; left: 50%; bottom: 3px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: currentColor; }
   .pw-rows { display: grid; grid-template-columns: minmax(70px, 180px) minmax(0, 1fr) minmax(0, 8em) 40px; gap: 4px 12px; margin-top: 8px; }
@@ -189,9 +214,9 @@ const PANEL_STYLE = `
   .pw-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
   .pw-bar.sbar.ro { height: 22px; border-radius: 6px; }
   .pw-now { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--primary-text-color); border-radius: 1px; }
-  .pw-gap { height: 22px; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; font-size: 0.8em;
+  .pw-gap { height: 22px; border-radius: 6px; display: flex; align-items: center; padding: 0 8px; font-size: 0.78em;
     background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, transparent) 0 6px, transparent 6px 12px); }
-  .pw-prof, .pw-ext { font-size: 0.85em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pw-prof, .pw-ext { font-size: 0.88em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pw-ext { grid-column: 2 / -1; }
   :host([narrow]) .pw-rows { grid-template-columns: minmax(0, 1fr) auto 40px; }
   :host([narrow]) .pw-ticks > span:not(.bar-ticks) { display: none; }
@@ -204,7 +229,7 @@ const PANEL_STYLE = `
   .pw-ov { position: absolute; top: 0; bottom: 0; box-sizing: border-box; border: 2px solid var(--c); border-radius: 4px;
     background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 75%, transparent) 0 5px, color-mix(in srgb, var(--c) 35%, transparent) 5px 10px); }
   .pw-notes { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
-  .pw-notes li { padding: 4px 10px; border-radius: 12px; font-size: 0.85em; background: var(--ac-active-bg); box-shadow: inset 0 0 0 1px var(--ac-active-line); }
+  .pw-notes li { padding: 4px 10px; border-radius: 14px; font-size: 0.88em; background: var(--ac-active-bg); box-shadow: inset 0 0 0 1px var(--ac-active-line); }
   :host([narrow]) .pw-ticks > span:first-child, :host([narrow]) .pw-ticks > span:last-child { display: none; }
   :host([narrow]) .pw-bar, :host([narrow]) .pw-gap, :host([narrow]) .pw-ext { grid-column: 1 / -1; grid-row: 2; }
   :host([narrow]) .pw-row { row-gap: 6px; }
@@ -212,7 +237,7 @@ const PANEL_STYLE = `
   .pd-badcount { color: var(--ac-err); }
   .pd-humidity { margin-bottom: 16px; }
   .ph-hum.risk .pd-ico, .ph-hum.risk .pd-name small { color: var(--ac-warn); }
-  .ph-hum .pl-lab { font-size: 0.75em; color: var(--ac-muted); }
+  .ph-hum .pl-lab { font-size: 0.78em; color: var(--ac-muted); }
   .pd-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; }
   .pd-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) minmax(0, 14em) 6em 9em; gap: 4px 12px; align-items: center;
     padding: 8px 6px; margin: 0 -6px; border-radius: 10px; border-bottom: 1px solid var(--ac-line); cursor: pointer; }
@@ -223,11 +248,11 @@ const PANEL_STYLE = `
   .pd-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pd-name small { color: var(--ac-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pd-val { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .pd-bat { display: inline-flex; align-items: center; gap: 2px; font-size: 0.9em; white-space: nowrap; }
+  .pd-bat { display: inline-flex; align-items: center; gap: 2px; font-size: 0.88em; white-space: nowrap; }
   .pd-bat.low { color: var(--ac-err); }
-  .pd-ago { font-size: 0.85em; text-align: right; white-space: nowrap; }
+  .pd-ago { font-size: 0.88em; text-align: right; white-space: nowrap; }
   :host([narrow]) .pd-row { grid-template-columns: 28px minmax(0, 1fr) auto; }
-  :host([narrow]) .pd-val { grid-column: 2 / 3; grid-row: 2; font-size: 0.9em; }
+  :host([narrow]) .pd-val { grid-column: 2 / 3; grid-row: 2; font-size: 0.88em; }
   :host([narrow]) .pd-bat { grid-column: 3; grid-row: 1; }
   :host([narrow]) .pd-ago { grid-column: 3; grid-row: 2; }
   /* The heating by hour: a row of 24 hours for each room, the darker the more minutes heated. */
@@ -235,28 +260,28 @@ const PANEL_STYLE = `
   .hm-days { margin: 8px 0; }
   .hm-grid { display: grid; gap: 3px; }
   .hm-row { display: grid; grid-template-columns: minmax(70px, 140px) repeat(24, minmax(0, 1fr)); gap: 2px; align-items: center; }
-  .hm-name { font-size: 0.85em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 6px; }
-  .hm-hour { font-size: 0.68em; color: var(--ac-muted); }
+  .hm-name { font-size: 0.88em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding-right: 6px; }
+  .hm-hour { font-size: 0.7em; color: var(--ac-muted); }
   .hm-cell { height: 22px; border-radius: 3px; background: color-mix(in srgb, var(--ac-hot) var(--p), var(--ac-surface-2)); }
   .hm-cell.none { background: none; box-shadow: inset 0 0 0 1px var(--ac-line); }
   button.hm-cell { border: 0; padding: 0; margin: 0; cursor: pointer; font: inherit; min-width: 0; }
   button.hm-cell:hover { filter: brightness(1.1); }
   .hm-cell.picked { box-shadow: 0 0 0 2px var(--primary-text-color); }
   .hm-detail { margin-top: 8px; }
-  .hm-legend { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.75em; color: var(--ac-muted); }
+  .hm-legend { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 0.78em; color: var(--ac-muted); }
   .hm-legend i { width: 120px; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--ac-surface-2), var(--ac-hot)); }
   /* On a phone: the name of a room on a line of its own, above its 24 hours. */
   :host([narrow]) .hm-row { grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 1px; }
   :host([narrow]) .hm-name { grid-column: 1 / -1; padding: 4px 0 1px; }
   :host([narrow]) .hm-head > span:first-child { display: none; }
   :host([narrow]) .hm-cell { height: 18px; border-radius: 2px; }
-  :host([narrow]) .hm-days .seg { font-size: 0.8em; padding: 0 1px; }
+  :host([narrow]) .hm-days .seg { font-size: 0.78em; padding: 0 1px; }
   /* The Mean chip as wide as its word, the 7 days share the rest. */
   :host([narrow]) .hm-days { grid-template-columns: auto repeat(calc(var(--n) - 1), minmax(0, 1fr)); }
   :host([narrow]) .hm-days .seg:first-child { padding: 0 6px; }
   /* The alerts on now, on top of the history. */
   .pa-now { margin-bottom: 16px; }
-  .pa-now .acount { display: inline-flex; min-width: 1.4em; justify-content: center; padding: 0 6px; border-radius: 999px; font-size: 0.8em;
+  .pa-now .acount { display: inline-flex; min-width: 1.4em; justify-content: center; padding: 0 6px; border-radius: 999px; font-size: 0.78em;
     background: var(--ac-warn); color: #000; }
   .pa-list li { align-items: center; flex-wrap: wrap; }
   :host([narrow]) .pa-list .ph-text { flex-basis: calc(100% - 40px); }
@@ -275,22 +300,24 @@ const PANEL_STYLE = `
      word (Habitaciones, Estadísticas) smaller on a narrow screen, so it is not cut. */
   :host([narrow]) .tabname { white-space: normal; overflow-wrap: normal; text-align: center; max-width: 100%;
     font-size: clamp(9px, 2.6vw, 1em); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-  :host([narrow]) .tabcount { position: absolute; top: 1px; right: 1px; margin: 0; min-width: 1.1em; padding: 0 3px; font-size: 0.68em; }
+  :host([narrow]) .tabcount { position: absolute; top: 1px; right: 1px; margin: 0; min-width: 1.1em; padding: 0 3px; font-size: 0.7em; }
   /* The house on a wide screen: the name, the people and the values on a row; the mode, the source, the scenarios and the buttons under it. */
   .pbar { gap: 10px; padding: 12px 16px; }
   .pb-row { display: flex; align-items: center; gap: 8px 12px; flex-wrap: wrap; min-width: 0; }
   .pb-row .avatars { padding: 2px; }
   .pb-stats { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-left: auto; }
-  .pb-stat { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 4px 12px; border-radius: 8px; border: 0;
+  .pb-stat { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 4px 12px; border-radius: 10px; border: 0;
     border-left: 1px solid var(--ac-line); background: none; font: inherit; color: inherit; text-align: left; white-space: nowrap; cursor: default; }
-  .pb-stat .k { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75em; color: var(--ac-muted); }
-  .pb-stat .v { font-size: 1.1em; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pb-stat .k { display: inline-flex; align-items: center; gap: 4px; font-size: 0.78em; color: var(--ac-muted); }
+  .pb-stat .v { font-size: 1.15em; font-weight: 600; font-variant-numeric: tabular-nums; }
   .pb-stat.link, button.pb-stat { cursor: pointer; }
   .pb-stat.link:hover, button.pb-stat:hover { background: var(--ac-surface-2); }
   .pb-stat ha-icon { --mdc-icon-size: 14px; }
   .pb-stat.hot .v { color: var(--ac-hot); }
   .pb-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
   .pb-actions .abtn { min-height: 40px; padding: 0 12px; border-radius: 10px; }
+  .pb-actions .minor { flex-wrap: nowrap; align-items: center; margin: 0; }
+  .pb-actions .minor .abtn { min-height: 36px; padding: 0 10px; }
   .pb-row2 { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; }
   .pb-row2 > .segmented { flex: 1 1 420px; max-width: 640px; }
   .pb-row2 .scenarios { flex-direction: row; align-items: center; flex: 1 1 320px; }
@@ -311,14 +338,14 @@ const PANEL_STYLE = `
     .pmain.wide > .prw-chart .hchart { flex: 1 0 auto; }
   }
   .pmain.wide > .prw-below { grid-column: 1 / -1; }
-  .pmain.wide > .prw-chart { padding: 0; min-width: 0; border: 0; background: none; }
+  .pmain.wide > .prw-chart { padding: 0; min-width: 0; border: 0; background: none; box-shadow: none; }
   .prw-chart .chart-card { margin: 0; }
   .prw-levels { display: flex; flex-wrap: wrap; gap: 6px; }
-  .prw-level { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.85em;
+  .prw-level { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 0.88em;
     background: var(--ac-surface-2); }
   .prw-level .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
   .prw-level b { font-variant-numeric: tabular-nums; }
-  button.prw-level { border: 0; font: inherit; font-size: 0.85em; color: inherit; cursor: pointer; }
+  button.prw-level { border: 0; font: inherit; font-size: 0.88em; color: inherit; cursor: pointer; }
   button.prw-level:hover, button.prw-level:focus-visible { background: var(--ac-surface); outline: 1px solid var(--c); }
   .prw-level.on { box-shadow: inset 0 0 0 1.5px var(--c); font-weight: 600; }
   /* The scale of the outdoor temperature of the statistics, on its own right of the columns. */
@@ -340,7 +367,7 @@ const PANEL_STYLE = `
   /* The keyboard: every place it is on is seen. */
   .pside .frow:focus-visible, .ptabs .seg:focus-visible, .pb-stat:focus-visible {
     outline: 2px solid var(--ac-accent); outline-offset: 2px; }
-  .pside .frow:focus-visible { outline-offset: -2px; border-radius: 12px; }
+  .pside .frow:focus-visible { outline-offset: -2px; border-radius: 14px; }
   /* The open room is not folded from its title in the panel. */
   .pmain .room-title { cursor: default; }
   .pmain .room-title .chev { display: none; }
@@ -348,6 +375,10 @@ const PANEL_STYLE = `
 
 const menuIcon = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3V6m0 5h18v2H3v-2m0 5h18v2H3v-2Z"/></svg>`;
 const backIcon = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12Z"/></svg>`;
+
+const settingsIcon = `<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8M12,10A2,2 0 0,0 10,12A2,2 0 0,0 12,14A2,2 0 0,0 14,12A2,2 0 0,0 12,10M10,22C9.75,22 9.54,21.82 9.5,21.58L9.13,18.93C8.5,18.68 7.96,18.34 7.44,17.94L4.95,18.95C4.73,19.03 4.46,18.95 4.34,18.73L2.34,15.27C2.21,15.05 2.27,14.78 2.46,14.63L4.57,12.97L4.5,12L4.57,11L2.46,9.37C2.27,9.22 2.21,8.95 2.34,8.73L4.34,5.27C4.46,5.05 4.73,4.96 4.95,5.05L7.44,6.05C7.96,5.66 8.5,5.32 9.13,5.07L9.5,2.42C9.54,2.18 9.75,2 10,2H14C14.25,2 14.46,2.18 14.5,2.42L14.87,5.07C15.5,5.32 16.04,5.66 16.56,6.05L19.05,5.05C19.27,4.96 19.54,5.05 19.66,5.27L21.66,8.73C21.79,8.95 21.73,9.22 21.54,9.37L19.43,11L19.5,12L19.43,13L21.54,14.63C21.73,14.78 21.79,15.05 21.66,15.27L19.66,18.73C19.54,18.95 19.27,19.04 19.05,18.95L16.56,17.95C16.04,18.34 15.5,18.68 14.87,18.93L14.5,21.58C14.46,21.82 14.25,22 14,22H10M11.25,4L10.88,6.61C9.68,6.86 8.62,7.5 7.85,8.39L5.44,7.35L4.69,8.65L6.8,10.2C6.4,11.37 6.4,12.64 6.8,13.8L4.68,15.36L5.43,16.66L7.86,15.62C8.63,16.5 9.68,17.14 10.87,17.38L11.24,20H12.76L13.13,17.39C14.32,17.14 15.37,16.5 16.14,15.62L18.57,16.66L19.32,15.36L17.2,13.81C17.6,12.64 17.6,11.37 17.2,10.2L19.31,8.65L18.56,7.35L16.15,8.39C15.38,7.5 14.32,6.86 13.12,6.62L12.75,4H11.25Z"/></svg>`;
+// The page of the integration, where the house and the rooms are set.
+const SETTINGS_URL = "/config/integrations/integration/advanced_climate";
 
 const readStore = () => {
   try {
@@ -378,6 +409,13 @@ const readGroup = () => {
     return "none";
   }
 };
+const readMore = () => {
+  try {
+    return localStorage.getItem(MORE_STORE) === "1";
+  } catch (_err) {
+    return false;
+  }
+};
 // The address: "#<room>" a room on the Rooms tab, "#week", "#stats", ... another tab (a room id is never a tab name).
 const readHash = () => {
   const h = decodeURIComponent((location.hash || "").slice(1)) || null;
@@ -393,6 +431,7 @@ class ShcPanel extends ShcBase {
     this._room = room;
     this._tab = tab || readTab();
     this._group = readGroup();
+    this._houseMore = readMore();
     // A changed address: its tab (kept as the last one) and its room.
     this._onHash = () => {
       const { tab, room } = readHash();
@@ -462,6 +501,17 @@ class ShcPanel extends ShcBase {
     }
   }
 
+  /** The house on a phone shown whole or folded (its vacation dates fold with it), kept in the browser. */
+  _keepMore(on) {
+    this._houseMore = on;
+    if (!on) for (const key of Object.keys(this._open)) if (key.startsWith("vac-")) this._open[key] = false;
+    try {
+      localStorage.setItem(MORE_STORE, on ? "1" : "0");
+    } catch (_err) {
+      // No storage: open until the page is left.
+    }
+  }
+
   /** Show a tab (rooms, schedule, statistics, history, devices), in the address too. */
   _showTab(tab) {
     this._keepTab(tab);
@@ -477,11 +527,19 @@ class ShcPanel extends ShcBase {
     const top = document.createElement("div");
     top.className = "ptop";
     top.innerHTML = `<button class="pmenu" aria-label="Menu">${menuIcon}</button>
-      <button class="pback" hidden>${backIcon}</button><h1>SHC</h1>`;
+      <button class="pback" hidden>${backIcon}</button><h1>SHC</h1>
+      <a class="psettings" href="${SETTINGS_URL}" hidden>${settingsIcon}</a>`;
     top.querySelector(".pmenu").addEventListener("click", () =>
       this.dispatchEvent(new Event("hass-toggle-menu", { bubbles: true, composed: true }))
     );
     top.querySelector(".pback").addEventListener("click", () => this._choose(null));
+    // Inside Home Assistant, without loading the page again (a click for a new tab stays the browser's).
+    top.querySelector(".psettings").addEventListener("click", (ev) => {
+      if (ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      ev.preventDefault();
+      history.pushState(null, "", SETTINGS_URL);
+      window.dispatchEvent(new CustomEvent("location-changed", { detail: { replace: false } }));
+    });
     const body = document.createElement("div");
     body.className = "pbody";
     body.innerHTML = `<ha-card class="phouse"></ha-card><ha-card class="pside"></ha-card><ha-card class="pmain"></ha-card>
@@ -564,6 +622,7 @@ class ShcPanel extends ShcBase {
       ? `<button class="pb-stat" data-action="period" title="${esc(this._t("period_hint"))}"><span class="k">${this._icon("timer-outline")}<span>${esc(`${this._t("runtime")} · ${this._t(`period_${period}`)}`)}</span></span><span
           class="v">${esc(this._runtimeText(e.heating_runtime))}</span></button>`
       : "";
+    const { main, minor } = this._houseActions(house);
     const modeOptions = this._modeOptions(house, mode);
     const modes = modeOptions
       .map(
@@ -597,7 +656,7 @@ class ShcPanel extends ShcBase {
           )}">${modes}</div>
           ${source ? this._sourceHtml(source, e.heat_source) : ""}
           ${this._scenariosHtml(house)}
-          <div class="pb-actions">${this._houseActions(house).join("")}</div>
+          <div class="pb-actions">${main.join("")}${minor.length ? `<div class="minor">${minor.join("")}</div>` : ""}</div>
         </div>
         ${this._cutoffHtml(outdoor, cutoff, e.outdoor_cutoff, mode, season, pause)}
         ${this._vacPanelHtml(house)}
@@ -638,6 +697,7 @@ class ShcPanel extends ShcBase {
           head,
           hero,
           overrideMsg,
+          this._secondChoiceHtml(a, e),
           this._noHeatHtml(a),
           this._alertsHtml(a),
           sections ? sections.buttons : "",
@@ -696,6 +756,8 @@ class ShcPanel extends ShcBase {
             .map((m) => `<option value="${m}" ${m === gmode ? "selected" : ""}>${esc(this._t(`gr_${m}`))}</option>`)
             .join("")}</select>`
         : "";
+    // On a phone the grouping of the list is chosen in its title, not on a row of its own.
+    const listHead = this._narrow && tab === "rooms" && !!groupPick;
     this._patch(this._tabs, [
       {
         k: "tabs",
@@ -704,7 +766,7 @@ class ShcPanel extends ShcBase {
             data-option="${t}"><span class="tabico">${this._icon(TAB_ICONS[t])}</span><span class="tabname">${esc(this._t(`tab_${t}`))}</span>${
               t === "history" && alerts ? `<span class="tabcount" aria-label="${esc(`${this._t("an_title")}: ${alerts}`)}">${alerts}</span>` : ""
             }</button>`
-        ).join("")}</div>${groupPick}</div>`,
+        ).join("")}</div>${listHead ? "" : groupPick}</div>`,
       },
     ]);
 
@@ -716,6 +778,11 @@ class ShcPanel extends ShcBase {
     // so ours only on a phone or with the sidebar always hidden.
     const sidebar = this._hass?.dockedSidebar === "always_hidden";
     this._top.querySelector(".pmenu").hidden = !!(this._narrow && chosen) || !(this._narrow || sidebar);
+    // The settings: only an administrator can open them.
+    const settings = this._top.querySelector(".psettings");
+    settings.hidden = !this._hass?.user?.is_admin;
+    settings.title = this._t("settings");
+    settings.setAttribute("aria-label", settings.title);
     // The name of the house; with several houses (or none named) the name of the integration.
     const title = houses.length === 1 && houses[0].name ? houses[0].name : NAME;
     this._top.querySelector("h1").textContent = this._narrow && chosen && tab === "rooms" ? chosen.attributes.room_name : title;
@@ -736,6 +803,7 @@ class ShcPanel extends ShcBase {
 
     // The rooms: a folded row each, the chosen one marked; the house names when there are several.
     const list = [];
+    if (listHead) list.push({ k: "list-head", html: `<div class="plhead"><h2>${esc(this._t("tab_rooms"))}</h2>${groupPick}</div>` });
     for (const house of houses) {
       if (houses.length > 1) list.push({ k: `hname-${house.id}`, html: `<p class="hname">${esc(house.name || "")}</p>` });
       for (const g of this._roomGroups(house.rooms, gmode)) {
@@ -829,6 +897,13 @@ class ShcPanel extends ShcBase {
         action === "week-edit" || action === "week-copy" ? `sched-${room}` : action === "humidity-room" ? `details-${room}` : null;
       if (key) this._open[key] = true;
       this._openRoom(room, key);
+      return;
+    }
+    // The rest of the house on a phone.
+    const more = ev.target.closest?.('[data-action="house-more"]');
+    if (more) {
+      this._keepMore(more.getAttribute("aria-expanded") !== "true");
+      this._render();
       return;
     }
     const own = ev.target.closest?.(

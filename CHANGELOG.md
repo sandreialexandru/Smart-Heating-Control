@@ -5,6 +5,14 @@ release (and of each beta pre-release) are taken from here: a beta shows the
 *Unreleased* section, a release its own section. Older versions: see the
 GitHub releases.
 
+## Unreleased
+
+### ⭐ Do you like Smart Heating Control? Give it a star on GitHub
+
+It takes one click, at the top of the
+[project page](https://github.com/sandreialexandru/Smart-Heating-Control), and it
+helps other people find it. Thank you!
+
 ## 2.7.4 – 2026-12-30
 
 ### New

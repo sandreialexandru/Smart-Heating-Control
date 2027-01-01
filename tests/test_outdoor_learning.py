@@ -21,6 +21,31 @@ class OutdoorTest(unittest.TestCase):
         self.assertAlmostEqual(tracker.average(t0 + timedelta(hours=6), 6), 15.0)
         self.assertAlmostEqual(tracker.average(t0 + timedelta(hours=6), 3), 20.0)
 
+    def test_average_with_evaluations_under_a_minute(self) -> None:
+        # #133: 6 h at 10 °C, then 0 °C with a value every 20 s. The average
+        # follows the real one (10 °C until 0 h, 5 at 3 h, 0 from 6 h), also over
+        # a restart, and the samples stay few (at most two a minute).
+        for restart in (False, True):
+            tracker = outdoor.OutdoorTracker(max_age=timedelta(hours=6), tz=TZ)
+            t0 = datetime(2026, 10, 12, 6, tzinfo=TZ)
+            tracker.add(t0 - timedelta(hours=6), 10.0)
+            for minute in range(-359, 0):
+                tracker.add(t0 + timedelta(minutes=minute), 10.0)
+            for step in range(18 * 180):
+                now = t0 + timedelta(seconds=20 * step)
+                tracker.add(now, 0.0)
+                if restart and step == 2 * 180:
+                    tracker = outdoor.OutdoorTracker.from_dict(tracker.as_dict())
+                    tracker.max_age, tracker.tz = timedelta(hours=6), TZ
+                if step == 3 * 180:
+                    self.assertAlmostEqual(tracker.average(now, 6), 5.0, delta=0.05)
+                elif step >= 6 * 180 + 3:
+                    self.assertEqual(tracker.average(now, 6), 0.0)
+            self.assertLessEqual(len(tracker.samples), 24 * 60 * 2)
+            # The mean of the day counts no time twice: 6 h at 10 °C of 24 h.
+            tracker.add(t0 + timedelta(hours=18), 0.0)
+            self.assertEqual(tracker.daily_means["2026-10-12"], 2.5)
+
     def test_daily_mean_of_the_local_day(self) -> None:
         # 22:30 UTC on 12 October is already 13 October in Bucharest (UTC+3).
         from zoneinfo import ZoneInfo

@@ -101,7 +101,10 @@ class OutdoorTracker:
         if self.samples:
             # The previous value held until now (at most max_age).
             self._accumulate(*self.samples[-1], now)
-        if self.samples and (now - self.samples[-1][0]) < timedelta(minutes=1):
+        # Values less than a minute after the sample before the last one replace the
+        # last one. Counted from the last one itself, whose time moves with each
+        # value, no sample would ever be added and the old one would fill the window.
+        if len(self.samples) > 1 and (now - self.samples[-2][0]) < timedelta(minutes=1):
             self.samples[-1] = (now, value)
         else:
             self.samples.append((now, value))

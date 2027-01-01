@@ -13,6 +13,13 @@ It takes one click, at the top of the
 [project page](https://github.com/sandreialexandru/Smart-Heating-Control), and it
 helps other people find it. Thank you!
 
+### Fixed
+
+- **The outdoor average follows the last hours again** (#133): in a house with
+  many changes (evaluations less than a minute apart) it could stay on an old
+  value for up to two days. It is used by *Turn heating off when it is warm
+  outside* and by the alert *Heating without effect*.
+
 ## 2.7.4 – 2026-12-30
 
 ### New
